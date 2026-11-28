@@ -22,18 +22,23 @@ but the staples.
 
 # The daily flow, next
 
-Decided on 2026-11-28 ([daily flow](decisions/daily-flow.md)); tracking
-issue [26](https://github.com/nexumia-de/domus/issues/26). Lanes that
-can be worked on at the same time:
+Decided on 2026-11-28 ([daily flow](decisions/daily-flow.md)); the order
+follows the owner's answers of the same day (same record): the web app on
+one device, the core first, then a pause in which the owner cooks with
+it. Tracking issue [26](https://github.com/nexumia-de/domus/issues/26).
+One agent works through the phases in order, since the issues share the
+Cook screen and these documents.
 
-| Step of the flow          | Issues                                                                                          | Goal below |
-| ------------------------- | ----------------------------------------------------------------------------------------------- | ---------- |
-| Today: three ideas        | 23 today's ideas (proven, new but close, in season), 41 season table                            | 9          |
-| I have / Cooking now      | 19 the screen, 20 when to add, 21 what it still needs, 22 offers by role, 38 what it can become | 8          |
-| One learning point a dish | 42                                                                                              | 5          |
-| After cooking             | 43 the day for every dish and how it was                                                        | 9          |
-| Staples, no inventory     | 39 set up once, 40 gone onto the list and back when bought                                      | 4          |
-| Native app                | 25, last                                                                                        | 8          |
+| Phase          | Issues, in order                                                                                                                                                      | Goal below |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. The core    | 39 staples, 43 the day and the verdict, 41 season, 63 time of a dish, 23 today's ideas, 42 one learning point                                                         | 4, 5, 9    |
+| Pause          | the owner cooks with it and gives verdicts                                                                                                                            |            |
+| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 38 what it can become, 40 a staple that is gone | 8          |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family                                                                                                  | 7          |
+| Later          | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                               | 8, 10      |
+
+"Without meat and fish", the one filter kept on the device, holds for
+every screen of the daily flow.
 
 # Built
 
@@ -104,7 +109,12 @@ can be worked on at the same time:
    its source; the 31 shipped dishes that are no base are taken apart
    into components, and what cannot be goes to the optional pack (the
    import pack of 2026-11-22 has its folder and no dish, and its switch
-   is not built). Nothing of this is built yet.
+   is not built). Nothing of this is built yet. **Confirmed by the owner
+   on 2026-11-28** ([daily flow](decisions/daily-flow.md), answer 7):
+   every common base stays the goal, built after the core of the daily
+   flow and the owner's first verdicts, each base with all its data at
+   once; issue [64](https://github.com/nexumia-de/domus/issues/64)
+   replaces 34.
 8. **Taste profiles.** A taste profile per ingredient or group, and
    from the profiles of what is in a dish: what it still needs and what
    fits. This goal takes in what was planned apart: the correction
@@ -152,13 +162,19 @@ can be worked on at the same time:
    (issue 23); a season table written by an AI model and marked, for
    Germany (issue 41); shipped dishes keep the day they were cooked and
    every dish a short verdict, the latest only (issue 43), which answers
-   the owner's question above.
+   the owner's question above. **Time of a dish**, decided by the owner
+   later that day (answer 3): a band per dish (quick, medium, long),
+   written by an AI model and marked, and a filter "Quick" (issue
+   [63](https://github.com/nexumia-de/domus/issues/63)); this settles the
+   plan's item 4.
 10. **Sync of the notebook.** Components, dishes, own ingredients and
     tasting notes, and the user's settings, as collections of a space
     like the stock ([stock in spaces](decisions/stock-in-spaces.md)).
     The three units with a passphrase each of the
     [sync decision](decisions/sync.md) were replaced by spaces
     ([one address, spaces, storages](../../../docs/decisions/one-origin-spaces-storages.md)).
+    Waits: the owner cooks alone on one device (2026-11-28,
+    [daily flow](decisions/daily-flow.md), answer 1).
 11. **Handing missing ingredients to Emptio.** Decided in the
     [recipe book](decisions/recipe-book.md) record as an offer once
     Emptio exists. First step built on 2026-11-24, below the screens: the

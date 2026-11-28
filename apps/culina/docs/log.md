@@ -1,5 +1,11 @@
 # Log
 
+## 2026-11-28 (the owner's answers on the daily flow)
+
+- **Decision** ([daily flow](decisions/daily-flow.md), "Answered by the owner later on 2026-11-28"): the web app on one device, cooking alone (native app and the notebook's sync wait); the core first (staples, the verdict, season, the time of a dish, today's ideas, the learning point), then a pause in which the owner cooks with it, then "Cooking now"; a time band per dish written by an AI model and marked, with a filter "Quick"; no settings for variety; "Without meat and fish" holds for every screen of the flow; every common base stays the goal, after the core, each base with all its data at once; agents merge their own pull requests, a new screen or model-written table waits for the owner.
+- **Docs**: the [roadmap](roadmap.md) (phases instead of lanes, goals 7, 9, 10), the [plan](feel-like-plan.md) (item 4 decided), the root [owner checks](../../../docs/owner-checks.md) (the correction checklist no longer blocks).
+- **Issues** of nexumia-de/domus: new 63 (the time of a dish) and 64 (every common base, replacing 34, whose part 2 the building kit's answer 2 had overtaken); 34 and 33 (regional classics, on hold since 2026-11-22) closed; 19, 21 and 22 carry the filter rule; 26 lists the phases. No code changed.
+
 ## 2026-11-28 (design of the family)
 
 - **Update**: [design](design.md) points to the new [root design](../../../docs/design.md), which holds what the four apps share; `AGENTS.md` keeps only the rules of this app, the shared ones stand in the root file. Findings of the review for this app are issues of nexumia-de/domus under 48.
