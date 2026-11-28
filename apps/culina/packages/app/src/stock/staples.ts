@@ -25,7 +25,6 @@ export const STAPLES: readonly Staple[] = [
   { id: 'fdc-group-soup-stock' },
   { id: 'fdc-group-vinegar' },
   { id: 'fdc-172234' }, // mustard, prepared
-  { id: 'fdc-170459' }, // tomato paste
   { id: 'fdc-group-tomato-products-canned' },
   { id: 'fdc-group-egg' },
   { id: 'fdc-group-milk' },

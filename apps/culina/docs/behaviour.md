@@ -1675,7 +1675,7 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   stock list ("Change staples") and from a quiet one-time offer on Cook's
   first visit ("Set up your staples" or "Not now"; either is remembered on
   the device under `culina.staples-offer`). The screen lists the app's
-  preselection, 32 catalogue ingredients of a central European home kitchen
+  preselection, 31 catalogue ingredients of a central European home kitchen
   (`src/stock/staples.ts`; the list is the app's judgement and says so on the
   screen), all ticked; the cook unticks what is not there and adds others
   from the catalogue search. "Save staples" writes each ticked entry as a
