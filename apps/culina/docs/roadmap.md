@@ -29,13 +29,13 @@ it. Tracking issue [26](https://github.com/nexumia-de/domus/issues/26).
 One agent works through the phases in order, since the issues share the
 Cook screen and these documents.
 
-| Phase                    | Issues, in order                                                                                                    | Goal below |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core              | 39 staples, 43 the day and the verdict, 41 season, 63 time of a dish, 23 today's ideas, 42 one learning point         | 4, 5, 9    |
-| Pause                    | the owner cooks with it and gives verdicts                                                                          |            |
-| 2. Cooking now           | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 38 what it can become, 40 a staple that is gone | 8          |
-| 3. Every base            | 64 the 31 older dishes taken apart, then every common base by family                                                | 7          |
-| Later                    | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                              | 8, 10      |
+| Phase          | Issues, in order                                                                                                                                                      | Goal below |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. The core    | 39 staples, 43 the day and the verdict, 41 season, 63 time of a dish, 23 today's ideas, 42 one learning point                                                         | 4, 5, 9    |
+| Pause          | the owner cooks with it and gives verdicts                                                                                                                            |            |
+| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 38 what it can become, 40 a staple that is gone | 8          |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family                                                                                                  | 7          |
+| Later          | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                               | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
