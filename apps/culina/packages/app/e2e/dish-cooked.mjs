@@ -114,13 +114,16 @@ export const dishCooked = async (browser, server) => {
     );
     await page.getByLabel(t.order).selectOption({ label: t.byName });
 
-    // Control first: a shipped dish cooked to its end keeps nothing.
+    // Since issue 43 a shipped dish cooked to its end keeps its day too (by its id).
     await go(page, at(origin, NOV2, 'classic/pot-au-feu/cook'));
     await cookToEnd(page);
     await page.locator('.classic-finish').waitFor();
+    const shippedDay = await listStore(page, 'cooked');
     check(
-      (await listStore(page, 'cooked')).length === 0,
-      `${label}: a shipped dish cooked to its end keeps no day`,
+      shippedDay.length === 1 &&
+        shippedDay[0].origin === 'shipped' &&
+        shippedDay[0].dish === 'pot-au-feu',
+      `${label}: a shipped dish cooked to its end keeps its day (${JSON.stringify(shippedDay)})`,
     );
 
     const gratin = await keep(page, origin, 'gratin-dauphinois', t);
@@ -142,7 +145,7 @@ export const dishCooked = async (browser, server) => {
       (await status.innerText()).trim() === t.kept,
       `${label}: the end of cooking says ${t.kept}`,
     );
-    const stored = await listStore(page, 'cooked');
+    const stored = (await listStore(page, 'cooked')).filter((r) => r.origin === 'own');
     check(
       stored.length === 1 && stored[0].date === '2026-11-02' && stored[0].dish === gratin.own,
       `${label}: one record, the family and the day (${JSON.stringify(stored)})`,
@@ -233,7 +236,10 @@ export const dishCooked = async (browser, server) => {
     await page.waitForFunction(() => document.querySelectorAll('.dish-group').length === 0);
     const names = await page.locator('.dish-rows .entry-name').allInnerTexts();
     check(
-      names[0] === gratin.name && names[1] === potatoes.name,
+      // The shipped Pot-au-feu cooked above has its day too (since issue 43), the same one as the gratin.
+      names.slice(0, 3).filter((n) => /pot-au-feu/i.test(n)).length === 1 &&
+        names.indexOf(gratin.name) < names.indexOf(potatoes.name) &&
+        names.indexOf(potatoes.name) === 2,
       `${label}: "${t.notCooked}" puts the earliest day first (${names.slice(0, 3).join(' | ')})`,
     );
     const firstMeta = await page.locator('.dish-rows .entry-meta').first().innerText();
@@ -353,7 +359,7 @@ const midnight = async (browser, server) => {
       t.none,
     );
     const shown = (await page.locator('.dish-cooked-line').innerText()).trim();
-    const stored = (await listStore(page, 'cooked'))[0]?.date;
+    const stored = (await listStore(page, 'cooked')).find((r) => r.origin === 'own')?.date;
     check(
       shown === want && stored === (lang === 'de' ? '2026-11-25' : '2026-11-24'),
       `${label}: Cooked today keeps the local day (${shown}, stored ${stored})`,

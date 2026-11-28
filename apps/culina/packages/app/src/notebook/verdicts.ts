@@ -58,7 +58,8 @@ export const giveVerdict = async (
   }
   const record = verdictRecord(origin, dish, verdict, note);
   const kept = state.verdicts.find((v) => v.id === record.id);
-  if (kept !== undefined && kept.verdict === verdict && kept.note === record.note) return { ok: true };
+  if (kept !== undefined && kept.verdict === verdict && kept.note === record.note)
+    return { ok: true };
   const written = await state.store.put('verdicts', record);
   if (!written.ok) return written;
   state.verdicts = [...state.verdicts.filter((v) => v.id !== record.id), record];

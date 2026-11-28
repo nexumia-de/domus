@@ -47,7 +47,7 @@ export const verdictPrompt = (
   label.htmlFor = field.id;
   const buttons = el('div', 'actions verdict-buttons');
   const status = el('p', 'note-quiet verdict-status');
-  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
   let busy = false;
 
   const choose = (verdict: Verdict): void => {

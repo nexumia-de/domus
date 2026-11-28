@@ -46,7 +46,9 @@ describe('the day a dish was cooked', () => {
     expect(cookedOn('own', DISH)).toBe('2026-11-24');
     // Control: the other dish has no day.
     expect(cookedOn('own', OTHER)).toBeUndefined();
-    expect(state.cooked).toEqual([{ id: cookedId('own', DISH), origin: 'own', dish: DISH, date: '2026-11-24' }]);
+    expect(state.cooked).toEqual([
+      { id: cookedId('own', DISH), origin: 'own', dish: DISH, date: '2026-11-24' },
+    ]);
   });
 
   test('cooking again replaces the day: one record, no history, no count', async () => {

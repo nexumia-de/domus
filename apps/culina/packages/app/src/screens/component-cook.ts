@@ -255,7 +255,9 @@ export const cookClassicScreen = (id: string | undefined): HTMLElement => {
     // The day the dish was cooked: kept for the shipped dish by its id.
     onFinish: async () => {
       const done = await markCooked('shipped', classic.id);
-      return done.ok ? strings.dishes.cookedKept(formatDate(done.date)) : storeText(done.error.code);
+      return done.ok
+        ? strings.dishes.cookedKept(formatDate(done.date))
+        : storeText(done.error.code);
     },
   });
 };

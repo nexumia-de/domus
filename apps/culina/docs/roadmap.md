@@ -151,8 +151,11 @@ every screen of the daily flow.
    2026-11-24: one day per own dish, set at the end of cooking step by
    step and by "Cooked today", in the export since format 4, and Cook's
    order "Not cooked for long"
-   ([behaviour](behaviour.md#the-date-a-dish-was-cooked)). Open for the
-   owner: whether cooking a shipped dish keeps a day (now it keeps none).
+   ([behaviour](behaviour.md#the-date-a-dish-was-cooked)). Since
+   2026-11-28 (issue 43) a shipped dish keeps its day too, and a verdict
+   after cooking (good / okay / not for me, one line) is kept per dish, both
+   in the export since format 6
+   ([behaviour](behaviour.md#verdict-after-cooking)).
    Favourites are built (2026-11-27, issue 24): a star on the page of every
    dish, own or shipped, "Favourites only" in the one dish filter, Cook's
    order "Favourites first", in the export since format 5

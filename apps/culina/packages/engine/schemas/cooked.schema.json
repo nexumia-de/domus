@@ -4,12 +4,7 @@
   "title": "Day a dish was cooked",
   "description": "The calendar day a dish, own or shipped, was last cooked. A stored personal record, one per dish; its id is cooked-, the origin and the dish id. No time, no history, no count: the notebook keeps the day a dish was cooked and no more.",
   "type": "object",
-  "required": [
-    "id",
-    "origin",
-    "dish",
-    "date"
-  ],
+  "required": ["id", "origin", "dish", "date"],
   "additionalProperties": false,
   "patternProperties": {
     "^x-": true
@@ -22,10 +17,7 @@
     },
     "origin": {
       "description": "Where the dish lives: own (the user's notebook) or shipped (the collection the app ships). The ids of the two are not disjoint.",
-      "enum": [
-        "own",
-        "shipped"
-      ]
+      "enum": ["own", "shipped"]
     },
     "dish": {
       "description": "The id of the dish: a shipped dish's id, or the family id of an own dish (the id of its first version).",

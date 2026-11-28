@@ -13,6 +13,7 @@ import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
 import { dishFavourite } from './dish-favourite.mjs';
+import { dishVerdict } from './dish-verdict.mjs';
 import { dishCharacters } from './dish-characters.mjs';
 import { dishLike } from './dish-like.mjs';
 import { dishPairing } from './dish-pairing.mjs';
@@ -59,6 +60,7 @@ try {
   await dishCook(browser, server);
   await dishCooked(browser, server);
   await dishFavourite(browser, server);
+  await dishVerdict(browser, server);
   await amountsWritten(browser, server);
   await dishSwap(browser, server);
   await dishCharacters(browser, server);

@@ -792,7 +792,7 @@ entries). Every link, button and field is at least 44 x 44 px.
 Built on 2026-11-24 under the owner's answer of 2026-11-23 ("the notebook
 keeps when a dish was cooked, and no more",
 [building kit](decisions/building-kit.md), answer 3). The notebook keeps
-**one day per own dish**: the day it was last cooked, a calendar date with
+**one day per dish, own or shipped**: the day it was last cooked, a calendar date with
 no time, no list of earlier days and no count, so it is no food diary
 ([data model](data-model.md#date-a-dish-was-cooked)).
 
@@ -1302,6 +1302,52 @@ facts of a dish and of a classic, shipped dishes by name),
 dishes, 360 px; the ingredients there are the user's own, so only a
 technique gives a character). Not verified:
 desktop width, the German texts in a browser, a screen reader on the chips.
+
+- **Shipped dishes keep the day too** (issue 43, 2026-11-28: "new for me"
+  needs it). Finish on the last step of a shipped dish or frame
+  (`#/classic/<id>/cook`) keeps today as the day (the same sentence under
+  the heading), and its page has the same box: "Cooked today", "Clear the
+  date", the quiet line. The day is kept under the shipped dish's id; an own
+  dish with the same id has its own. "Not cooked for long" orders shipped
+  dishes by it too, and their rows say "cooked 3 Nov 2026" as the own rows do.
+  Cooking an own component keeps nothing (as before).
+- **What the end of cooking does with the dish page's day for older data:**
+  a day kept before 2026-11-28 was an own dish's and stays so (the local
+  store and a file of an older format are migrated,
+  [data model](data-model.md#date-a-dish-was-cooked)).
+
+## Verdict after cooking
+
+Built on 2026-11-28 (issue 43, [daily flow](decisions/daily-flow.md): "ten
+seconds, good / okay / not for me and an optional line"). One record per
+dish, own or shipped, frames included: the latest verdict and note only
+([data model](data-model.md#verdict)); no date, no count, no history.
+
+- **Asked at the end of cooking.** On the end screen of a dish cooked step
+  by step (an own dish, a shipped dish, a frame), under "That was the last
+  step.", a small prompt: "How was it?" ("Wie war es?"), a line "A line about
+  it (optional)" (120 characters at most), and the buttons **Good** / **Okay**
+  / **Not for me** (German **Gut** / **Geht so** / **Nichts für mich**) and
+  "Skip" ("Überspringen"). A tap on a verdict keeps it with the note as it
+  stands and the prompt becomes "Kept." ("Gespeichert."). **Skip writes
+  nothing**, and so does leaving the screen. An own component and a dish with
+  no steps have no prompt.
+- **After "Cooked today".** The dish page's "Cooked today" opens the same
+  prompt under the day's line (the focus stays on the status line, as
+  before); it closes after a verdict or "Skip".
+- **Shown as one quiet line** on the dish page, own or shipped: "Last time:
+  good – less salt" ("Letztes Mal: gut – weniger Salz"), or "No verdict yet."
+  ("Noch kein Urteil."). **Change** ("Ändern", "Give a verdict" / "Urteil
+  geben" while none is given) opens the prompt with the note filled in; a new
+  verdict replaces the old one, note included. "Remove the verdict" ("Urteil
+  entfernen") takes it away. The line says nothing about when.
+- **Store refuses:** the prompt says the store's sentence and stays open.
+- **Read by others** through `cookedDishes()` and `verdictOf(origin, id)` of
+  the notebook (pure functions of the engine underneath), so that today's
+  ideas (issue 23) use them without knowing the store.
+- **Not here:** the verdict is not in the lists' rows (issue 23 uses it), the
+  native Linux app neither shows nor writes it (the export it reads is not
+  broken by the new kinds).
 
 ## Favourites
 

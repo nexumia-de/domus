@@ -19,7 +19,9 @@ import { must } from './must';
 const DISH = 'example-vegetable-plate';
 const OTHER = 'example-flat-dough-with-sauce';
 const GONE = 'u-00000000-0000-4000-8000-0000000000ff';
-const day = (family: string, date: string): ExportRecord => ({ ...cookedRecord('own', family, date) });
+const day = (family: string, date: string): ExportRecord => ({
+  ...cookedRecord('own', family, date),
+});
 const mineNow = async () =>
   fullSets(must(await liveRecords().then((r) => (r.ok ? r.records : undefined))));
 const storedDays = async (): Promise<string[]> => {
@@ -32,7 +34,9 @@ describe('a day without its dish', () => {
     await startWithStock();
     await markCooked('own', DISH);
     // A remnant written by an older state of the code, or by another tab.
-    expect((await must(state.store).put('cooked', cookedRecord('own', GONE, '2026-11-01'))).ok).toBe(true);
+    expect(
+      (await must(state.store).put('cooked', cookedRecord('own', GONE, '2026-11-01'))).ok,
+    ).toBe(true);
     const live = await liveRecords();
     if (!live.ok) throw new Error(live.error.code);
     expect((live.records.cooked ?? []).map((r) => r.dish)).toEqual([DISH]);

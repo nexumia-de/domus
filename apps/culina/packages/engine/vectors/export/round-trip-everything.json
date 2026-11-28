@@ -8,9 +8,7 @@
         {
           "id": "u-00000000-0000-4000-8000-000000000001",
           "name": "Flour",
-          "roles": [
-            "flour"
-          ],
+          "roles": ["flour"],
           "densityGPerMl": {
             "value": 0.53,
             "source": "user"

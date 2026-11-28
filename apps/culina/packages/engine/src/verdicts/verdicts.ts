@@ -60,7 +60,9 @@ export const verdictOf = (
   origin: DishOrigin,
   dish: string,
 ): { verdict: Verdict; note?: string } | undefined => {
-  const r = records.find((v) => v.id === verdictId(origin, dish) && v.origin === origin && v.dish === dish);
+  const r = records.find(
+    (v) => v.id === verdictId(origin, dish) && v.origin === origin && v.dish === dish,
+  );
   return r === undefined
     ? undefined
     : { verdict: r.verdict, ...(r.note === undefined ? {} : { note: r.note }) };

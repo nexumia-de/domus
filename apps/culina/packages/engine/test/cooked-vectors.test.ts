@@ -11,9 +11,9 @@ describe('cooked vectors', () => {
       const i = vector.inputs;
       switch (i.kind) {
         case 'cooked_record':
-          return expect(cookedRecord(i.origin as 'own' | 'shipped', i.dish as string, i.date as string)).toEqual(
-            vector.expected,
-          );
+          return expect(
+            cookedRecord(i.origin as 'own' | 'shipped', i.dish as string, i.date as string),
+          ).toEqual(vector.expected);
         case 'cooked_dishes': {
           const days = cookedDishes(i.records as CookedRecord[]);
           return expect({

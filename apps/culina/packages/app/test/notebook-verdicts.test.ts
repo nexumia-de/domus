@@ -72,7 +72,14 @@ describe('the day of a shipped dish and a frame', () => {
       complete: true,
     });
     const entries = [entry('a', 'Apple'), entry('b', 'Bean'), entry('c', 'Cabbage')];
-    const days = cookedDaysByKey([], new Map(), new Map([['c', '2026-10-01'], ['b', '2026-11-01']]));
+    const days = cookedDaysByKey(
+      [],
+      new Map(),
+      new Map([
+        ['c', '2026-10-01'],
+        ['b', '2026-11-01'],
+      ]),
+    );
     const view = dishListView(entries, {}, '', 'en', { cooked: days, notCookedFirst: true });
     expect(view.rows.map((r) => r.entry.name)).toEqual(['Cabbage', 'Bean', 'Apple']);
     expect(view.rows[0]?.meta.cooked).toBe('2026-10-01');

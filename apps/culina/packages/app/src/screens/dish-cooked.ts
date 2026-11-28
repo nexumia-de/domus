@@ -78,7 +78,11 @@ export const cookedSection = (origin: FavouriteOrigin, dishId: string): HTMLElem
       );
     } else {
       verdict.append(el('p', 'muted dish-verdict-line', last ?? t.verdictNoneYet));
-      const change = el('button', 'btn quiet dish-verdict-change', last === undefined ? t.verdictGive : t.verdictChange);
+      const change = el(
+        'button',
+        'btn quiet dish-verdict-change',
+        last === undefined ? t.verdictGive : t.verdictChange,
+      );
       change.type = 'button';
       change.addEventListener('click', () => {
         asking = true;

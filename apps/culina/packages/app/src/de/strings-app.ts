@@ -814,8 +814,7 @@ export const appStringsDe: typeof appStrings = {
       'Die Datei ist älter und enthält keine Lernmarkierungen; die hier als gelernt markierten Fertigkeiten bleiben.',
     cookedNotInFile:
       'Die Datei ist älter und enthält keine Kochdaten; die hier vermerkten bleiben.',
-    verdictsNotInFile:
-      'Die Datei ist älter und enthält keine Urteile; die hier gegebenen bleiben.',
+    verdictsNotInFile: 'Die Datei ist älter und enthält keine Urteile; die hier gegebenen bleiben.',
     favouritesNotInFile:
       'Die Datei ist älter und enthält keine Favoriten; die hier markierten bleiben.',
     modeLegend: 'Wie übernehmen',

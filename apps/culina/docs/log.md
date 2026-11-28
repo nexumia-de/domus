@@ -1,5 +1,12 @@
 # Log
 
+## 2026-11-28 (after cooking, issue 43)
+
+- **Built** ([behaviour](behaviour.md#verdict-after-cooking), [data model](data-model.md#verdict)): the store kind `cooked` holds one day per dish for both origins (id `cooked-<origin>-<dish>`), a new kind `verdicts` holds the latest verdict and note per dish; a prompt "How was it?" at the end of cooking step by step and after "Cooked today", one quiet line on the dish page, shipped dishes and frames have the day box; `cookedDishes()` and `verdictOf()` are the readers for today's ideas.
+- **Format**: export version 6 (`verdicts`; `cooked` with an origin; migration 5 to 6 gives older days `origin: own`). **Store**: data schema version 2, the first shipped migration (days of own dishes get the new id and the origin), IndexedDB layout 7.
+- **Tests**: the engine vectors (`cooked`, `verdicts`, `export`), `store-migrate-cooked` (the move, a second open, a store that fails half way), `notebook-verdicts` (day of a shipped dish and a frame, "Not cooked for long", replace and clear, delete and Undo, round trip, the format 5 file, replace), e2e `dish-verdict.mjs`. Not proved: a real browser's IndexedDB, a real device.
+- **Changed in old tests**: the layout tests of `tastings` now seed the schema version 2 (their fixture breaks the current schema on purpose and would stop the migration), the others expect version 2 after the open.
+
 ## 2026-11-28 (the owner's answers on the daily flow)
 
 - **Decision** ([daily flow](decisions/daily-flow.md), "Answered by the owner later on 2026-11-28"): the web app on one device, cooking alone (native app and the notebook's sync wait); the core first (staples, the verdict, season, the time of a dish, today's ideas, the learning point), then a pause in which the owner cooks with it, then "Cooking now"; a time band per dish written by an AI model and marked, with a filter "Quick"; no settings for variety; "Without meat and fish" holds for every screen of the flow; every common base stays the goal, after the core, each base with all its data at once; agents merge their own pull requests, a new screen or model-written table waits for the owner.
