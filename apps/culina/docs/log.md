@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28 (design of the family)
+
+- **Update**: [design](design.md) points to the new [root design](../../../docs/design.md), which holds what the four apps share; `AGENTS.md` keeps only the rules of this app, the shared ones stand in the root file. Findings of the review for this app are issues of nexumia-de/domus under 48.
+
 ## 2026-11-28 (the daily flow, decision and issues)
 
 - **Decision** ([daily flow](decisions/daily-flow.md)), by the owner in a session in German: Culina is the daily driver of a cook who wants to get better at cooking and more varied and who has ingredients without knowing what goes together. One flow: today's ideas without any input (proven, new but close, in season), "I have" and "Cooking now" with what fits and what it can become, one learning point per dish, a short verdict after cooking. No inventory is kept except the staples, set up once; dated stock and "Use up first" leave the daily flow and stay as built. The [building kit](decisions/building-kit.md) and the [daily helper](decisions/daily-helper.md) records carry a status line pointing to it.

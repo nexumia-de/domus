@@ -4,78 +4,79 @@
 
 The household apps and what they share, in one repository
 ([decision](docs/decisions/one-repository.md)). Knowledge of the whole:
-[docs/index.md](docs/index.md); each part has its own `docs/` and its
-own `AGENTS.md`, which apply in addition to this file when you work
-there.
+[docs/index.md](docs/index.md). Each part has its own `AGENTS.md` and
+`docs/`; they add to this file and do not repeat it.
 
-| Folder           | What                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| `packages/model` | materia, the general model: pure, no domain, no host API                                |
-| `packages/host`  | hospes, the host code two apps need: sync cipher, WebDAV adapter                        |
-| `packages/list`  | the list package (name provisional): the shopping list's entry and rules, pure          |
-| `packages/gjs`   | gjs, what the native Linux apps share: Web Crypto subset, libsoup fetch, files, tooling |
-| `apps/mixtura`   | Mixtura (Drink Builder), a workbench for mixed drinks, with a native Linux app          |
-| `apps/culina`    | Culina (Cook's Workbench), the daily driver for cooking better and more varied          |
-| `apps/emptio`    | Emptio (Shopping List), the household's shopping list, with a native Linux app          |
-| `apps/domus`     | Household (`@domus/app`): the app at the root of the address, where sync is set up      |
-| `scripts`        | checks and the site build that span the parts                                           |
+| Folder           | What                                                                     |
+| ---------------- | ------------------------------------------------------------------------ |
+| `packages/model` | materia, the general model: pure, no domain, no host API                 |
+| `packages/host`  | hospes, host code the apps share: spaces, sync, storages, the frame      |
+| `packages/list`  | the list package (name provisional): the shopping list's entry, pure     |
+| `packages/gjs`   | what the native Linux apps share                                         |
+| `apps/mixtura`   | Mixtura (Drink Builder)                                                  |
+| `apps/culina`    | Culina (Cook's Workbench)                                                |
+| `apps/emptio`    | Emptio (Shopping List)                                                   |
+| `apps/domus`     | Household (`@domus/app`), the app at the root of the address: sync setup |
+| `scripts`        | checks and the site build that span the parts                            |
 
-These are web apps (PWA) and libraries, not GTK apps; the GTK rules do
-not apply. The exception is an app's native Linux package
-(`apps/<app>/packages/linux`,
-[decision](docs/decisions/native-linux-gjs.md)), which has its own
-`AGENTS.md` with the GTK rules.
+The apps are web apps (PWA); the GTK rules do not apply, except in an
+app's native package `apps/<app>/packages/linux`
+([decision](docs/decisions/native-linux-gjs.md)), whose `AGENTS.md`
+imports them.
 
-## Rules
+## Rules for every part
 
-- **Parts stay apart.** An app imports nothing of another app, and a
-  shared package imports nothing of an app; `npm run boundaries` checks
-  it. What two apps need moves to a shared package, never in advance
-  and never as a copy. The app shell (header, navigation, settings,
-  sync display, toasts, banners) is shared
-  ([decision](docs/decisions/shared-shell.md)): an app builds none of
-  its own.
-- **A shared package is changed together with its users.** A change to
-  `packages/model` that breaks an app is fixed in the app in the same
-  commit; there are no version tags to wait for.
-- **Each part keeps its rules.** Read the `AGENTS.md` of the part you
-  change: the purity of the model, the sources and licences of data,
-  no language model in Culina, and so on.
 - **Own local data, offline first.** No server of ours, no account, no
-  telemetry, in every app.
+  telemetry. Requests go only to a storage or connector the household
+  set up; without one, none.
+- **Parts stay apart.** An app imports nothing of another app, a shared
+  package nothing of an app (`npm run boundaries`). Code moves to a
+  shared package when a second app needs it, never in advance and never
+  as a copy, and its users change in the same commit; a bug in it is
+  fixed there. A shared package's public entry is a contract: a changed
+  export gets a line in its `docs/log.md`.
+- **One shell.** Header, navigation, settings, sync display, toasts and
+  banners are shared ([decision](docs/decisions/shared-shell.md)); an
+  app builds none of its own.
+- **One design.** Tokens only, one accent per app, the frame, the copy
+  rules and the checklist of [docs/design.md](docs/design.md); an app's
+  own `docs/design.md` adds to it.
+- **Engines and models are pure**: no clock, no randomness, no host API;
+  every rule has a test vector run through the public entry.
+- **Derive, don't store**: only what a person entered is stored.
+- **Sources and licences.** Every data set, ratio, recipe and pairing
+  names its source and licence; what the project wrote itself says so.
+- **Screens** work at 360 × 720 with touch and at desktop size, light
+  and dark, English and German.
 
 ## Fixes and reviews
 
-Taken from a study of another agent-built project on 2026-11-20
+From a study of another agent-built project on 2026-11-20
 ([reviews](docs/reviews.md#where-these-rules-come-from)).
 
-- **A fix proves its test.** The commit message of a fix names the test
-  that pins it, the commit on which that test fails (run it there; do
-  not assume), and the neighbouring cases that passed before and after
-  (the controls). A test that passes without the fix proves nothing and
+- **A fix proves its test.** Its commit message names the test, the
+  commit on which that test fails (run it there) and the neighbouring
+  cases that passed before and after. A test that passes without the fix
   is said to be such or removed.
-- **One document per class of defect.** A defect about the order of
-  events (a change during a sync cycle, two tabs, a storage that fails
-  half way) gets a row in the ordering table of its part, with the
-  intended behaviour and the test that pins it; the first is
-  [sync orderings](packages/host/docs/sync-orderings.md). An ordering
-  that matters and has no test is listed there as not pinned.
+- **Ordering defects** (a change during a sync, two tabs, a storage that
+  fails half way) get a row in their part's ordering table, first
+  [sync orderings](packages/host/docs/sync-orderings.md); one without a
+  test is listed as not pinned.
 - **Say what a test does not prove** next to the claim: a fake storage,
   an injected clock, no real device.
-- **Work done by several agents is recorded.** When a change was made
-  by more than one agent, [docs/reviews.md](docs/reviews.md) gets an
-  entry in the same pull request: who did which part, who checked what
-  (an agent does not count as the reviewer of its own part), what the
-  checks found, the test counts, and what nobody verified.
-- **What a check finds is fixed where it is wrong.** When a browser
-  check or a reviewer finds a defect in the app, the app is fixed, never
-  the check bent around it, and the entry names the finding.
+- **Work by several agents** gets an entry in
+  [docs/reviews.md](docs/reviews.md) in the same pull request: who did
+  what, who checked what (never their own part), the findings, the
+  counts, what nobody verified.
+- **What a check finds is fixed in the app**, never by bending the check.
 
 ## Before committing
 
-1. From the root: `npm run check:<part>` for every part you changed
-   (`model`, `host`, `list`, `gjs`, `mixtura`, `culina`, `emptio`), and `npm run check` (all
-   parts, the boundaries and the root files) when you changed
-   `packages/`, a root file or more than one part.
-2. `docs/` of the part updated in the same commit; a change that
+1. From the root `npm run check:<part>` for every part you changed
+   (`model`, `host`, `list`, `gjs`, `mixtura`, `culina`, `emptio`,
+   `domus`); `npm run check` when you changed `packages/`, a root file or
+   more than one part; after a change to a screen also
+   `npm run e2e -w <app>` (`mixtura`, `culina`, `emptio`, `@domus/app`).
+   A part's `AGENTS.md` names further checks.
+2. The part's `docs/` (and `docs/log.md`) in the same commit; what
    concerns the whole repository goes into the root `docs/`.

@@ -1,5 +1,10 @@
 # Log
 
+## 2026-11-28
+
+- **Creation**: [design](design.md), the design of the household apps as one family (what was only in Mixtura's and Culina's own design documents, and nothing for Emptio and Household), from a review of the four web apps by an agent (Chromium, 390 × 844 and 1280 × 820, light and dark; no device, no screen reader, no person). Its findings are issue 48 with twelve sub-issues (49 to 60); five questions for the owner (D1 to D5) are in the document.
+- **Update**: the `AGENTS.md` files are shorter (about 4800 words to 3100): the rules every part had (own local data, parts apart, pure engines with vectors, derive don't store, sources and licences, screen sizes, the checks before committing, e2e after a screen change) stand once in the root file, which also points to the design; each part keeps only its own. No rule was dropped; the native apps' files are unchanged.
+
 ## 2026-11-24
 
 - **Creation**: a fourth shared package, [the list package](../packages/list/docs/index.md) (`packages/list`, `@nexumia-de/list`; the name is provisional and the owner's to choose): the household's shopping list as every app writes it (the entry, its record in the collection `list`, rules 4 and 5, the usual items), pure, moved out of Emptio without a change of behaviour, because Culina now puts what a dish lacks on the list ([Culina's roadmap, goal 11](../apps/culina/docs/roadmap.md)). Wired: `npm run check:list` in `npm run check`, the CI job `list-check` (a change under `packages/list` runs Culina and Emptio too), and `npm run boundaries` now also fails when a pure package (`packages/model`, `packages/list`) imports a host package in its `src/`.

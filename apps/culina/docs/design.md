@@ -15,7 +15,9 @@ sources:
 
 # Design
 
-One calm look for a notebook: system fonts, one accent, no decoration.
+One calm look for a notebook: system fonts, one accent, no decoration. What every household app shares (tokens, the four accents, frame,
+controls, copy, icons, the questions open for the family) is in the
+[root design](../../../docs/design.md); this file adds what is this app's own.
 The screens and rules of use are in [behaviour](behaviour.md). Same
 design language as the sister app Mixtura (token names, 44 px targets,
 the focus ring, light and dark blocks)[^mixtura]; the accent differs.

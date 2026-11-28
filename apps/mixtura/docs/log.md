@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28 (design of the family)
+
+- **Update**: [design](design.md) points to the new [root design](../../../docs/design.md), which holds what the four apps share; `AGENTS.md` keeps only the rules of this app, the shared ones stand in the root file. Findings of the review for this app are issues of nexumia-de/domus under 48.
+
 ## 2026-11-27 (ratings)
 
 - **Creation**: [ratings](ratings.md) and the [decision](decisions/ratings.md): collection `ratings` in the space, card Your rating on the spec screen, filter Rating; the sync loop also keeps `ratings` and `space`. Preferred version and tasting notes are issues.
