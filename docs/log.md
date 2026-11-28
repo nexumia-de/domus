@@ -4,6 +4,7 @@
 
 - **Creation**: [design](design.md), the design of the household apps as one family (what was only in Mixtura's and Culina's own design documents, and nothing for Emptio and Household), from a review of the four web apps by an agent (Chromium, 390 × 844 and 1280 × 820, light and dark; no device, no screen reader, no person). Its findings are issue 48 with twelve sub-issues (49 to 60); five questions for the owner (D1 to D5) are in the document.
 - **Update**: the `AGENTS.md` files are shorter (about 4800 words to 3100): the rules every part had (own local data, parts apart, pure engines with vectors, derive don't store, sources and licences, screen sizes, the checks before committing, e2e after a screen change) stand once in the root file, which also points to the design; each part keeps only its own. No rule was dropped; the native apps' files are unchanged.
+- **Update**: the native apps are released from nexumia-de/domus ([move](move-to-nexumia-de.md)): the 5 old tags and releases copied from suitably/domus, phosh-apps' `apps.txt` reads the new place, and `culina-v0.2.0`, `mixtura-v0.2.0` and `emptio-v0.3.0` released (pull requests 45 to 47). The release pull requests and tags were made by hand: the secret `RELEASE_TOKEN` is set but may not write to this repository (HTTP 403), and the session's token may not start a workflow.
 
 ## 2026-11-24
 

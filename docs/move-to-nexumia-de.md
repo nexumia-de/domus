@@ -1,7 +1,7 @@
 ---
 type: Plan
 title: Move of the repository to nexumia-de/domus
-description: Asked by the owner on 2026-11-22 - the repository moves from suitably/domus to the existing, empty nexumia-de/domus; credentials follow. What exists on both sides, the two ways to move (transfer or copy) with what each keeps, the mapping of every address in this and the other nexumia-de repositories that names the old place, the owner's steps, and what the agent does once it may push. Begun on 2026-11-23 by copying: branches and the addresses in this repository are done; tags, releases, issues, secrets and the other repositories are not.
+description: Asked by the owner on 2026-11-22 - the repository moves from suitably/domus to the existing, empty nexumia-de/domus; credentials follow. What exists on both sides, the two ways to move (transfer or copy) with what each keeps, the mapping of every address in this and the other nexumia-de repositories that names the old place, the owner's steps, and what the agent does once it may push. Begun on 2026-11-23 by copying: branches and the addresses in this repository are done; on 2026-11-28 tags, releases and phosh-apps followed; issues, secrets, phosh-toolkit and archiving are not.
 tags: [plan, repository, migration, github, owner]
 generated: { by: claude-code/2.1.326, at: 2026-11-22 }
 sources:
@@ -42,6 +42,30 @@ could do no more: a push of the tags was refused again, and its GitHub
 access covers nexumia-de/domus only, so it could not read the open
 issues of suitably/domus to open them again (it reads that repository
 through git alone).
+
+**Done on 2026-11-28: tags, releases, phosh-apps and the first releases
+in the new place.** The 5 tags were pushed in one push (more than three
+tags in one push start no workflows, so the old commits were not built
+again), and the 5 releases recreated in their original order with their
+files, copied from suitably/domus (same count and sizes; each note links
+the original). phosh-apps' `apps.txt` names `nexumia-de/domus <app>-v*`
+(phosh-apps pull request 21); its publish run after the merge imported
+the three apps from nexumia-de/domus. Then `culina-v0.2.0`,
+`mixtura-v0.2.0` and `emptio-v0.3.0` were released here (pull requests
+45 to 47): the release pull requests were made with the toolkit's
+`release.py prepare` by hand, because the session's token may not start
+a workflow, and the tags were pushed by hand, because the secret
+`RELEASE_TOKEN` is set here but may not write to this repository (the
+job "Tag release" on the merge of pull request 45: `gh: Resource not
+accessible by personal access token (HTTP 403)`; most likely a
+fine-grained token made for suitably/domus). `PUBLISH_TOKEN` works: each
+tag build told phosh-apps, whose runs published the three new versions. Emptio's screenshots now point at
+`emptio-v0.3.0` in the new place. **Still to do:** a new
+`RELEASE_TOKEN` with Contents and Pull requests read and write on
+nexumia-de/domus (until then the Monday run cannot push its branch and
+no merge tags), the open issues and pull request 52, the
+pull request to phosh-toolkit (`docs/releases.md`), archiving the old
+repositories.
 
 # What there is
 
