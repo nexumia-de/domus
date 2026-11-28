@@ -22,6 +22,7 @@ its own bundle. Change history is in [log.md](log.md).
 
 # Reference
 
+- [Design](design.md) - What the four apps share in look and use: principle, tokens and the four accents, type, layout, frame, controls, copy, icons; where they still differ (issue 48), the questions for the owner, the checklist for a screen.
 - [What only the owner can do](owner-checks.md) - The checks that need a device, the owner's accounts, a book or a legal check, collected from the closed issues; none was run by an agent.
 - [Deployment](deployment.md) - The one address domus.nexumia.de: layout of the site, headers per folder, the browser check that the apps stay apart, the deploy job, the owner's steps.
 - [Report a problem from the apps](feedback.md) - The in-app Report a Problem dialog of every app: the shared code in hospes and gjs, the issue forms and their field ids, where the token is kept (keyring on Linux, localStorage in the browser), what is sent and what is checked.

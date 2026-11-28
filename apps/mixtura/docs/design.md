@@ -14,7 +14,9 @@ sources:
 # Design
 
 One calm look for a working tool: system fonts, one accent, no
-decoration. The screens and flows are in [behaviour](behaviour.md); the
+decoration. What every household app shares (tokens, the four accents, frame,
+controls, copy, icons, the questions open for the family) is in the
+[root design](../../../docs/design.md); this file adds what is this app's own. The screens and flows are in [behaviour](behaviour.md); the
 fixed texts in [UI strings](ui-strings.md). The mock-ups in
 [`mockups/`](mockups/index.html) implement this file; where they differ,
 this file wins and the mock-up is fixed.
