@@ -6,7 +6,9 @@ has ingredients without knowing what goes together
 ([daily flow](docs/decisions/daily-flow.md)): ideas for today, what fits
 with what is at hand, one learning point per dish, a short verdict after
 cooking. Dishes are built from a building kit of bases, components and
-frames ([building kit](docs/decisions/building-kit.md)). Knowledge of this
+frames ([building kit](docs/decisions/building-kit.md)); a frame slot may
+be a role with a ratio and a choice of ingredients
+([frameworks](docs/decisions/frameworks.md)). Knowledge of this
 part: [docs/index.md](docs/index.md); the [root rules](../../AGENTS.md)
 apply.
 

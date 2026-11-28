@@ -17,6 +17,7 @@ links. Change history is in [log.md](log.md).
 
 # Research
 
+- [Cook Well, read against Culina](cookwell.md) - Study of 2026-11-28 of a paid recipe and planning app built around frameworks: how one framework and one technique page are built, against Culina, what Culina takes (the structure, not the content) and what not, what nobody verified.
 - [Existing tools and data](existing-tools.md) - Survey of FOSS cooking software and data sets with licences, and the gap Culina fills.
 - [Evaluation of nutrition values and food tracking](nutrition-evaluation.md) - Nutrient databases and licences read at the source, per-portion figures by weight and their precision, hand-over to trackers, EU rules, and the recommendation: derived per-portion figures from bundled USDA data, dishes handed to an existing tracker, no diary, no backend; and what was built (issue 94).
 - [How chefs work](chef-practice.md) - Ratios, components, seasoning, pairing, cooking from stock, operations; what a tool should do and the data model that follows.
@@ -57,6 +58,7 @@ links. Change history is in [log.md](log.md).
 - [App name](decisions/app-name.md) - Code name Culina, visible name Cook's Workbench since 2026-11-23 (Cook's Notebook before).
 - [After Mixtura](decisions/after-mixtura.md) - Culina is the second app on the engine Mixtura builds first, as a PWA with own local data.
 - [Shared model](decisions/shared-model.md) - Accepted: the general model comes from nexumia-de/materia at an exact version tag; Culina's engine adds the kitchen rules.
+- [Frameworks](decisions/frameworks.md) - Decided 2026-11-28 after the study of Cook Well: frame slots of ingredients with a ratio, a why and a technique per slot, "taste and adjust", named combinations and questions, saved variations linked back, "Without shopping", technique pages, variety without streaks; nothing of Cook Well's content; issues 68 to 73.
 - [The daily flow](decisions/daily-flow.md) - Decided 2026-11-28: Culina is the daily driver of a cook who wants to get better and more varied; today's ideas without input (proven, new but close, in season), "I have" and "Cooking now" with what it can become, one learning point per dish, a short verdict after cooking; no inventory but the staples, set up once; issues 19 to 23, 25 and 38 to 43 under issue 26.
 - [The daily helper](decisions/daily-helper.md) - Decided 2026-11-27: inspiration and what fits while cooking; "Cooking now" with fit in bands and the reason, stage and taste-effect tables written by an AI model and marked, today's ideas, favourites, offers by role, the native app; issues 18 to 26.
 - [Prompt import](decisions/ai-prompt-import.md) - Decided 2026-11-22: a prompt for the user's own language model writes recipes in a small JSON import format the user pastes; Culina checks and matches with confirmation, runs no model itself; Cooklang sections become components of a dish.

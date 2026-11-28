@@ -29,16 +29,25 @@ it. Tracking issue [26](https://github.com/nexumia-de/domus/issues/26).
 One agent works through the phases in order, since the issues share the
 Cook screen and these documents.
 
-| Phase          | Issues, in order                                                                                                                                                      | Goal below |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core    | 39 staples, 43 the day and the verdict, 41 season, 63 time of a dish, 23 today's ideas, 42 one learning point                                                         | 4, 5, 9    |
-| Pause          | the owner cooks with it and gives verdicts                                                                                                                            |            |
-| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 38 what it can become, 40 a staple that is gone | 8          |
-| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family                                                                                                  | 7          |
-| Later          | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                               | 8, 10      |
+| Phase          | Issues, in order                                                                                                                                                                                      | Goal below |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. The core    | 39 staples, 69 without shopping, 43 the day and the verdict (built), 41 season, 63 time of a dish, 23 today's ideas, 42 one learning point                                                            | 4, 5, 9    |
+| Pause          | the owner cooks with it and gives verdicts                                                                                                                                                            |            |
+| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 68 frameworks, 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages, 73 variety this year                                                    | 5, 7, 9    |
+| Later          | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                               | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
+
+**Frameworks**, decided by the owner later on 2026-11-28
+([frameworks](decisions/frameworks.md), after the
+[study of Cook Well](cookwell.md)): a frame slot may be a role with a
+ratio and a choice of ingredients (68); each frame says why each slot is
+there, ends with "taste and adjust", and offers named combinations and
+questions (71); a chosen filling is saved as one's own variation, linked
+back (70); "Without shopping" from the staples alone (69); technique
+pages (72) and a view of variety without streaks (73).
 
 # Built
 
@@ -114,7 +123,17 @@ every screen of the daily flow.
    every common base stays the goal, built after the core of the daily
    flow and the owner's first verdicts, each base with all its data at
    once; issue [64](https://github.com/nexumia-de/domus/issues/64)
-   replaces 34.
+   replaces 34. **Frameworks, decided by the owner later on 2026-11-28**
+   ([frameworks](decisions/frameworks.md)): beside slots filled by
+   recipes, a frame slot may be a role with its share by mass and a
+   choice of catalogue ingredients, the grams derived (issue
+   [68](https://github.com/nexumia-de/domus/issues/68), with a grain
+   salad as the first); each frame gets a why and a technique per slot,
+   a last step "taste and adjust", named combinations and questions,
+   written as the project's own when its bases are done
+   ([71](https://github.com/nexumia-de/domus/issues/71)); a chosen
+   filling can be saved as one's own variation linked back
+   ([70](https://github.com/nexumia-de/domus/issues/70)).
 8. **Taste profiles.** A taste profile per ingredient or group, and
    from the profiles of what is in a dish: what it still needs and what
    fits. This goal takes in what was planned apart: the correction

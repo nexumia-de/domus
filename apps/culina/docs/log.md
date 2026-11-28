@@ -1,5 +1,12 @@
 # Log
 
+## 2026-11-28 (frameworks, after Cook Well)
+
+- **Research** ([Cook Well](cookwell.md)): Cook Well's home, team and help pages, its list of frameworks, the one open framework (a grain salad), the fundamentals and one technique page read without an account; what it is, how a framework is built (slots as roles with a share and a choice of single ingredients, each with a word for what it brings; a why and a technique per slot; "taste and adjust"; named combinations; questions), against Culina, what is taken and what not. Read by one agent; only one framework seen in full.
+- **Decision** of the owner ([frameworks](decisions/frameworks.md)): the proposal accepted as a whole: ingredient slots with a ratio, what a framework says, my variation linked back, "Without shopping", technique pages, variety this year, texture and look effects in the taste-effect table; no meal plans, chat, import, account, streaks, nothing of Cook Well's content.
+- **Docs**: the [roadmap](roadmap.md) (phases, the frameworks note, goal 7), the [index](index.md), `AGENTS.md` (frames may have ingredient slots).
+- **Issues** of nexumia-de/domus: new 68 (frameworks), 69 (without shopping), 70 (my variation), 71 (what a framework says), 72 (technique pages), 73 (variety this year), all under 26; notes on 21, 23, 38, 42 and on 68 and 70 (cross references); 26 rewritten with the new phases. No code changed.
+
 ## 2026-11-28 (after cooking, issue 43)
 
 - **Built** ([behaviour](behaviour.md#verdict-after-cooking), [data model](data-model.md#verdict)): the store kind `cooked` holds one day per dish for both origins (id `cooked-<origin>-<dish>`), a new kind `verdicts` holds the latest verdict and note per dish; a prompt "How was it?" at the end of cooking step by step and after "Cooked today", one quiet line on the dish page, shipped dishes and frames have the day box; `cookedDishes()` and `verdictOf()` are the readers for today's ideas.
