@@ -8,7 +8,7 @@
 // one step; a filling swapped on the dish screen (`src/dishes/session.ts`) is the one cooked. At the
 // end a shipped dish can be kept in the notebook (and records no day of cooking); an own one keeps
 // today as the day it was cooked (docs/behaviour.md#the-date-a-dish-was-cooked) and leads back.
-import type { Classic } from '@culina/engine';
+import type { Classic, FavouriteOrigin } from '@culina/engine';
 import { characterLookup } from '../characters/lookup';
 import { asChosen, withChoices } from '../classics/choices';
 import { classicOf, handlingRulesList, techniques } from '../classics/content';
@@ -42,6 +42,7 @@ import { handlingNote } from './classics/handling-note';
 import { ingredientsBlock, lineList, methodBlock } from './classics/recipe';
 import { insteadFor } from './classics/substitute-block';
 import { techniqueNote } from './classics/technique-note';
+import { endVerdict } from './dish-verdict';
 import { storeText } from './editor/store-text';
 
 const t = strings.classics;
@@ -215,11 +216,19 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
 
 /** The end of an own recipe: a heading and the way back. */
 const ownFinish =
-  (noSteps: string, done: string, backHash: string, backLabel: string) =>
+  (
+    noSteps: string,
+    done: string,
+    backHash: string,
+    backLabel: string,
+    verdictOf?: readonly [FavouriteOrigin, string],
+  ) =>
   (total: number, status: HTMLElement): HTMLElement[] => {
     const link = el('a', 'btn primary', backLabel);
     link.href = backHash;
-    return [el('h2', 'cook-step-heading', total === 0 ? noSteps : done), status, link];
+    const verdict =
+      verdictOf === undefined || total === 0 ? [] : [endVerdict(verdictOf[0], verdictOf[1])];
+    return [el('h2', 'cook-step-heading', total === 0 ? noSteps : done), status, ...verdict, link];
   };
 
 export const cookClassicScreen = (id: string | undefined): HTMLElement => {
@@ -240,8 +249,14 @@ export const cookClassicScreen = (id: string | undefined): HTMLElement => {
     finish: (total, status) => [
       ...(total === 0 ? [el('p', 'note-quiet', t.noSteps)] : []),
       status,
+      ...(total === 0 ? [] : [endVerdict('shipped', classic.id)]),
       finishPanel(withChoices(classic), portions, currentLang()),
     ],
+    // The day the dish was cooked: kept for the shipped dish by its id.
+    onFinish: async () => {
+      const done = await markCooked('shipped', classic.id);
+      return done.ok ? strings.dishes.cookedKept(formatDate(done.date)) : storeText(done.error.code);
+    },
   });
 };
 
@@ -292,10 +307,10 @@ export const cookDishScreen = (id: string | undefined): HTMLElement => {
         context(learned),
         stockOptions,
       ),
-    finish: ownFinish(own.noSteps, own.cookDone, backHash, own.backToDish),
+    finish: ownFinish(own.noSteps, own.cookDone, backHash, own.backToDish, ['own', dish.id]),
     // The day the dish was cooked: kept for its family, whichever version was cooked.
     onFinish: async () => {
-      const done = await markCooked(dish.id);
+      const done = await markCooked('own', dish.id);
       return done.ok ? own.cookedKept(formatDate(done.date)) : storeText(done.error.code);
     },
   });

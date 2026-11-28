@@ -8,15 +8,23 @@ import { getDish } from '../../notebook';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 
+/** A dish record's dish by its name where this notebook has it or the app ships it, else the id. */
+const dishName = (record: ExportRecord): string => {
+  const id = String(record.dish);
+  if (record.origin === 'own') return getDish(id)?.name ?? id;
+  const classic = classicOf(id);
+  return classic === undefined ? id : pickText(classic.name, currentLang());
+};
+
 export const recordLabel = (kind: ExportKind, record: ExportRecord): string => {
   if (kind === 'tastings')
     return `${formatDate(String(record.date))} ${String(record.text).slice(0, 40)}`;
   if (kind === 'cooked') {
     // The day and the dish, by the name of its first version where this notebook has it.
-    const dish = getDish(String(record.dish));
     const day = formatDate(String(record.date));
-    return dish === undefined ? `${day} ${String(record.dish)}` : `${day} ${dish.name}`;
+    return `${day} ${dishName(record)}`;
   }
+  if (kind === 'verdicts') return `${String(record.verdict)} ${dishName(record)}`;
   if (kind === 'favourites') {
     // The dish by its name where this notebook has it or the app ships it, else the id.
     const id = String(record.dish);

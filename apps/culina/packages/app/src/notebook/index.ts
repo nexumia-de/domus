@@ -4,7 +4,15 @@ export * from './read';
 export { removeRecord, saveRecord } from './actions';
 export type { WritableKind } from './actions';
 export { learnedSkills, setLearned } from './skills';
-export { clearCooked, cookedByFamily, cookedOn, markCooked, onCookedChange } from './cooked';
+export {
+  clearCooked,
+  cookedByFamily,
+  cookedDishes,
+  cookedOn,
+  markCooked,
+  onCookedChange,
+} from './cooked';
+export { clearVerdict, giveVerdict, onVerdictChange, verdictOf } from './verdicts';
 export { isFavourite, markedDishes, onFavouriteChange, setFavourite } from './favourites';
 export type { Marked } from './favourites';
 export { addExamples } from './examples';

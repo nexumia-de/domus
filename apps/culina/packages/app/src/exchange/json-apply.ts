@@ -37,7 +37,8 @@ export async function applyMerge(
   ]);
   const writes = merged.filter(
     (w) =>
-      (w.kind !== 'cooked' || daysOfLiveDishes([w.record], families).length === 1) &&
+      ((w.kind !== 'cooked' && w.kind !== 'verdicts') ||
+        daysOfLiveDishes([w.record], families).length === 1) &&
       (w.kind !== 'favourites' || favouritesOfLiveDishes([w.record], families).length === 1),
   );
   const entries = writes.map((w) => ({ kind: w.kind, record: w.record }));
@@ -52,9 +53,10 @@ export async function applyMerge(
 /**
  * Makes the notebook exactly the file's records; the old ones stay reachable through Undo. Kinds
  * the file's version could not hold (`heldKinds`) are left as they are: an older file has no skills.
- * The days of cooking and the favourites are the exception: whatever the file's version, only those
- * of the dishes the notebook then has stay (the file's own from format 4 and 5, the notebook's
- * before), so that a replace leaves no day and no own favourite of a dish it removed.
+ * The days of cooking, the favourites and the verdicts are the exception: whatever the file's
+ * version, only those of the dishes the notebook then has stay (the file's own from format 4, 5 and
+ * 6, the notebook's before), so that a replace leaves none of an own dish it removed. A file older
+ * than 6 has the days of own dishes only, so the days of shipped dishes stay.
  */
 export async function applyReplace(
   file: FullRecordSets,
@@ -63,11 +65,22 @@ export async function applyReplace(
 ): Promise<Result> {
   if (state.store === undefined) return fail({ code: 'unavailable' });
   const held = heldKinds(fileVersion);
-  const kept = (['cooked', 'favourites'] as const).filter((kind) => !held.includes(kind));
+  const kept = (['cooked', 'favourites', 'verdicts'] as const).filter(
+    (kind) => !held.includes(kind),
+  );
   const kinds: ExportKind[] = [...held, ...kept];
   const given = Object.fromEntries(kinds.map((kind) => [kind, file[kind]])) as FullRecordSets;
   const families = dishFamilies(file.dishes);
-  given.cooked = daysOfLiveDishes(held.includes('cooked') ? file.cooked : prior.cooked, families);
+  // A file older than 6 holds days of own dishes only: the days of shipped dishes stay.
+  const shippedDays = fileVersion < 6 ? prior.cooked.filter((r) => r.origin === 'shipped') : [];
+  given.cooked = daysOfLiveDishes(
+    held.includes('cooked') ? [...file.cooked, ...shippedDays] : prior.cooked,
+    families,
+  );
+  given.verdicts = daysOfLiveDishes(
+    held.includes('verdicts') ? file.verdicts : prior.verdicts,
+    families,
+  );
   given.favourites = favouritesOfLiveDishes(
     held.includes('favourites') ? file.favourites : prior.favourites,
     families,

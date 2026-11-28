@@ -19,7 +19,7 @@ import { must } from './must';
 const DISH = 'example-vegetable-plate';
 const OTHER = 'example-flat-dough-with-sauce';
 const GONE = 'u-00000000-0000-4000-8000-0000000000ff';
-const day = (family: string, date: string): ExportRecord => ({ ...cookedRecord(family, date) });
+const day = (family: string, date: string): ExportRecord => ({ ...cookedRecord('own', family, date) });
 const mineNow = async () =>
   fullSets(must(await liveRecords().then((r) => (r.ok ? r.records : undefined))));
 const storedDays = async (): Promise<string[]> => {
@@ -30,9 +30,9 @@ const storedDays = async (): Promise<string[]> => {
 describe('a day without its dish', () => {
   test('is not exported; the day of a live dish is', async () => {
     await startWithStock();
-    await markCooked(DISH);
+    await markCooked('own', DISH);
     // A remnant written by an older state of the code, or by another tab.
-    expect((await must(state.store).put('cooked', cookedRecord(GONE, '2026-11-01'))).ok).toBe(true);
+    expect((await must(state.store).put('cooked', cookedRecord('own', GONE, '2026-11-01'))).ok).toBe(true);
     const live = await liveRecords();
     if (!live.ok) throw new Error(live.error.code);
     expect((live.records.cooked ?? []).map((r) => r.dish)).toEqual([DISH]);
@@ -40,8 +40,8 @@ describe('a day without its dish', () => {
 
   test('"replace everything" with a format 3 file drops the days of the dishes it removes; Undo brings them back', async () => {
     await startWithStock();
-    await markCooked(DISH);
-    await markCooked(OTHER);
+    await markCooked('own', DISH);
+    await markCooked('own', OTHER);
     const mine = await mineNow();
     // A format 3 file that holds only OTHER of the two dishes.
     const old = JSON.stringify({
@@ -55,10 +55,10 @@ describe('a day without its dish', () => {
     if (!read.ok) throw new Error(read.error.code);
     expect((await applyReplace(read.content.records, mine, 3)).ok).toBe(true);
     expect(await storedDays()).toEqual([OTHER]);
-    expect(cookedOn(OTHER)).toBeDefined();
+    expect(cookedOn('own', OTHER)).toBeDefined();
     expect((await undoImport()).ok).toBe(true);
     expect(await storedDays()).toEqual([OTHER, DISH].sort());
-    expect(cookedOn(DISH)).toBeDefined();
+    expect(cookedOn('own', DISH)).toBeDefined();
   });
 
   test('"replace everything" with a format 4 file keeps only its days of its dishes', async () => {
@@ -91,6 +91,6 @@ describe('a day without its dish', () => {
     const done = await applyMerge(plan, new Map(), mine);
     expect(done.ok).toBe(true);
     expect(await storedDays()).toEqual([DISH]);
-    expect(cookedOn(DISH)).toBe('2026-11-02');
+    expect(cookedOn('own', DISH)).toBe('2026-11-02');
   });
 });

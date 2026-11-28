@@ -1,49 +1,74 @@
-// The date a dish was cooked: the calendar day an own dish was last cooked, one stored personal
-// record per dish family (docs/data-model.md, Date a dish was cooked). No time, no history of dates
+// The day a dish was cooked: the calendar day an own or a shipped dish was last cooked, one stored personal
+// record per dish (docs/data-model.md, Day a dish was cooked). No time, no history of dates
 // and no count: the notebook keeps the date a dish was cooked and no more (AGENTS.md, no food
 // diary). The engine has no clock: the date comes in from the host.
 
-/** The stored record: `id` is `cooked-` plus the family id of the dish. */
+import type { FavouriteOrigin as DishOrigin } from '../favourites/favourites';
+
+/** The stored record: `id` is `cooked-`, the origin and the id of the dish. */
 export interface CookedRecord {
   id: string;
-  /** The family of the dish: the id of its first version. */
+  /** Where the dish lives: the user's notebook, or the collection the app ships. */
+  origin: DishOrigin;
+  /** A shipped dish's id, or the family id of an own dish (the id of its first version). */
   dish: string;
   /** `YYYY-MM-DD`. */
   date: string;
 }
 
 /**
- * The record id of a dish family's date.
+ * The record id of a dish's day.
  *
- * @param family - The family id of a dish (`version.family`).
- * @returns `cooked-<family>`: one record per dish, so cooking it again writes the same row, and
- *   two devices that cook the same dish merge by `updatedAt`.
+ * @param origin - `own` for a dish of the notebook, `shipped` for a dish the app ships.
+ * @param dish - The id of a shipped dish, or the family id of an own dish.
+ * @returns `cooked-<origin>-<dish>`: one record per dish, so cooking it again writes the same row,
+ *   and two devices that cook the same dish merge by `updatedAt`. The origin is in the id because
+ *   the ids of the two origins are not disjoint (as for the favourites).
  */
-export const cookedId = (family: string): string => `cooked-${family}`;
+export const cookedId = (origin: DishOrigin, dish: string): string => `cooked-${origin}-${dish}`;
 
 /**
  * The record to write when a dish was cooked on a day.
  *
- * @param family - The family id of the dish.
+ * @param origin - `own` or `shipped`.
+ * @param dish - The id of a shipped dish, or the family id of an own dish.
  * @param date - The calendar day, `YYYY-MM-DD`, from the host's clock.
  * @returns The record, valid against `cooked.schema.json`.
  */
-export const cookedRecord = (family: string, date: string): CookedRecord => ({
-  id: cookedId(family),
-  dish: family,
+export const cookedRecord = (origin: DishOrigin, dish: string, date: string): CookedRecord => ({
+  id: cookedId(origin, dish),
+  origin,
+  dish,
   date,
 });
 
 /**
- * The date of each dish family. A record whose id is not the id of its family is ignored, so a
- * stray record cannot date a dish.
+ * Which dishes have a day, and which. A record whose id is not the id of its origin and dish is
+ * ignored, so a stray record cannot date a dish.
  *
  * @param records - The live records.
- * @returns Family id to `YYYY-MM-DD`.
+ * @returns Per origin: the id of the dish (the family id of an own dish) to `YYYY-MM-DD`.
  */
-export function cookedDates(records: readonly CookedRecord[]): Map<string, string> {
-  return new Map(records.filter((r) => r.id === cookedId(r.dish)).map((r) => [r.dish, r.date]));
+export function cookedDishes(
+  records: readonly CookedRecord[],
+): Record<DishOrigin, Map<string, string>> {
+  const days: Record<DishOrigin, Map<string, string>> = { own: new Map(), shipped: new Map() };
+  for (const r of records) {
+    if (r.id === cookedId(r.origin, r.dish)) days[r.origin].set(r.dish, r.date);
+  }
+  return days;
 }
+
+/**
+ * The export migration 5 to 6 for one record: a day of the older shape (`cooked-<family>`, no
+ * origin) was only ever kept for an own dish.
+ *
+ * @param record - A cooked record of either shape.
+ */
+export const cookedRecordOfVersion6 = (record: Record<string, unknown>): Record<string, unknown> =>
+  'origin' in record || typeof record.dish !== 'string'
+    ? record
+    : { ...record, id: cookedId('own', record.dish), origin: 'own' };
 
 /**
  * True when `YYYY-MM-DD` names a day the calendar has: the schema's pattern lets `2026-02-30`

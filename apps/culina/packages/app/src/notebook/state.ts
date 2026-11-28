@@ -1,7 +1,7 @@
 // The notebook cache: every record in memory (every version of a component or dish), so the screens stay synchronous. The store is
 // opened and read once at startup (start.ts); writes go through the store first and only then
 // change the cache (actions.ts). Without a store the cache is the empty, read-only notebook.
-import type { CookedRecord, FavouriteRecord, SkillRecord } from '@culina/engine';
+import type { CookedRecord, FavouriteRecord, SkillRecord, VerdictRecord } from '@culina/engine';
 import type { StockSpace } from '../shared-stock/space';
 import type { ErrorCode, Store } from '../store';
 import type { ComponentRecord, DishRecord, IngredientRecord, TastingRecord } from '../records';
@@ -19,10 +19,12 @@ export interface NotebookState {
   stockSpace: StockSpace | undefined;
   /** Which techniques the user marked as learned: one record per technique. */
   skills: SkillRecord[];
-  /** The day each own dish was last cooked: one record per dish family. */
+  /** The day each dish was last cooked: one record per dish, own (by family) or shipped. */
   cooked: CookedRecord[];
   /** The dishes marked as favourites: one record per dish, own or shipped. */
   favourites: FavouriteRecord[];
+  /** How each dish was after cooking: one record per dish, the latest only. */
+  verdicts: VerdictRecord[];
   /** Undefined when the store could not be opened. */
   store: Store | undefined;
   /** Why the store could not be opened. */
@@ -45,6 +47,7 @@ export const state: NotebookState = {
   skills: [],
   cooked: [],
   favourites: [],
+  verdicts: [],
   store: undefined,
   problem: undefined,
   now: () => new Date().toISOString(),
@@ -95,6 +98,7 @@ export const reset = (): void => {
   state.skills = [];
   state.cooked = [];
   state.favourites = [];
+  state.verdicts = [];
   state.store = undefined;
   state.problem = undefined;
   state.timeZone = undefined;

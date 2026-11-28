@@ -1,7 +1,7 @@
 // Reads an export file: version first, older versions migrated step by step, then every record
 // validated against its schema. Nothing is returned for a file that does not pass, so the host
 // can refuse it before touching stored data.
-import { isCalendarDay } from '../cooked/cooked';
+import { cookedRecordOfVersion6, isCalendarDay } from '../cooked/cooked';
 import { EXPORT_FORMAT, EXPORT_VERSION } from './build';
 import {
   EXPORT_KINDS,
@@ -38,6 +38,16 @@ export const EXPORT_MIGRATIONS: readonly ExportMigration[] = [
   { from: 3, to: 4, migrate: (file) => file },
   // 4 -> 5 adds the collection `favourites`; a file of version 4 has none, so nothing changes.
   { from: 4, to: 5, migrate: (file) => file },
+  // 5 -> 6 adds `verdicts` and gives `cooked` an origin: a day of the older shape was kept for an
+  // own dish only.
+  {
+    from: 5,
+    to: 6,
+    migrate: (file) =>
+      Array.isArray(file.cooked)
+        ? { ...file, cooked: file.cooked.map((r) => cookedRecordOfVersion6(r)) }
+        : file,
+  },
 ];
 
 export interface ParseOptions {

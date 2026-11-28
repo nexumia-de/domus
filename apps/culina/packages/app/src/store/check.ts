@@ -15,7 +15,7 @@ export const checkStore = async (
   for (const kind of KINDS) {
     // Skill state, the dates dishes were cooked and the favourites have no cross-record rule; the
     // model knows no such collection.
-    if (kind === 'skills' || kind === 'cooked' || kind === 'favourites') continue;
+    if (kind === 'skills' || kind === 'cooked' || kind === 'favourites' || kind === 'verdicts') continue;
     const listed = await store.list(kind);
     if (!listed.ok) return fail(listed.error);
     model[kind] = [...((seed[kind] as unknown[] | undefined) ?? []), ...listed.records];

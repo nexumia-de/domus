@@ -149,13 +149,13 @@ describe('a database from before the favourites kind existed', () => {
     await createLayout5(factory);
     const before = await dumpRaw(factory);
     const store = await open(factory);
-    expect(store.schemaVersion).toBe(1);
+    expect(store.schemaVersion).toBe(2);
     expect((await store.put('favourites', own)).ok).toBe(true);
     store.close();
     const raw = await dumpRaw(factory);
     expect(raw.ingredients).toEqual(before.ingredients);
     expect(raw.skills).toEqual(before.skills);
-    expect(raw.meta).toEqual(before.meta);
+    expect(raw.meta).toEqual([{ key: 'schemaVersion', value: 2 }]);
     expect(raw.favourites).toHaveLength(1);
   });
 

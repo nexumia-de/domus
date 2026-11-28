@@ -64,14 +64,12 @@ export interface CookNarrowing {
   /** The order "Use up first": the marks of the dishes that use a dated item (`useUpMarks`). */
   useUp?: ReadonlyMap<string, UseUpMark>;
   /**
-   * The day each own dish was last cooked, by entry key (`own:<id>`): said on its row. Only own
-   * dishes have one; a shipped dish is not in the notebook.
+   * The day each dish was last cooked, by entry key (`own:<id>`, `shipped:<id>`): said on its row.
    */
   cooked?: ReadonlyMap<string, string>;
   /**
    * The order "Not cooked for long": the dishes with a kept day first, the earliest day first
-   * (`byNotCookedForLong`); the rest, never cooked as far as the notebook knows and every shipped
-   * dish, follow by name.
+   * (`byNotCookedForLong`); the rest, never cooked as far as the notebook knows, follow by name.
    */
   notCookedFirst?: boolean;
   /** The order "Favourites first": the favourites, own and shipped, before the rest. */

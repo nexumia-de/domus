@@ -207,6 +207,20 @@ export const appStringsDe: typeof appStrings = {
     cookedClear: 'Datum entfernen',
     cookedKept: (date: string): string => `Als gekocht am ${date} vermerkt.`,
     cookedCleared: 'Datum entfernt.',
+    verdictHeading: 'Wie war es?',
+    verdictGood: 'Gut',
+    verdictOkay: 'Geht so',
+    verdictNo: 'Nichts für mich',
+    verdictNoteLabel: 'Eine Zeile dazu (optional)',
+    verdictSkip: 'Überspringen',
+    verdictSaved: 'Gespeichert.',
+    verdictLast: (label: string, note?: string): string =>
+      note === undefined ? `Letztes Mal: ${label}` : `Letztes Mal: ${label} – ${note}`,
+    verdictNoneYet: 'Noch kein Urteil.',
+    verdictChange: 'Ändern',
+    verdictGive: 'Urteil geben',
+    verdictRemove: 'Urteil entfernen',
+    verdictRemoved: 'Urteil entfernt.',
     favouriteLabel: 'Favorit',
     favouriteAdd: 'Zu den Favoriten',
     favouriteRemove: 'Aus den Favoriten entfernen',
@@ -794,11 +808,14 @@ export const appStringsDe: typeof appStrings = {
       skills: 'Lernmarkierungen',
       cooked: 'Kochdaten',
       favourites: 'Favoriten',
+      verdicts: 'Urteile',
     },
     skillsNotInFile:
       'Die Datei ist älter und enthält keine Lernmarkierungen; die hier als gelernt markierten Fertigkeiten bleiben.',
     cookedNotInFile:
       'Die Datei ist älter und enthält keine Kochdaten; die hier vermerkten bleiben.',
+    verdictsNotInFile:
+      'Die Datei ist älter und enthält keine Urteile; die hier gegebenen bleiben.',
     favouritesNotInFile:
       'Die Datei ist älter und enthält keine Favoriten; die hier markierten bleiben.',
     modeLegend: 'Wie übernehmen',
