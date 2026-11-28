@@ -128,8 +128,11 @@ leave the handwork out (no knife step has a time) and add up steps that
 run side by side (the broth kept hot while the onion is chopped). Below
 a third, and without an honest rule, the total was not built. What would
 make it possible is the second way below: a stored time per dish, or a
-time on every step that heats or waits, settled dish by dish. **Open**,
-for the owner as written in the recommendation.
+time on every step that heats or waits, settled dish by dish. **Decided
+by the owner on 2026-11-28** ([daily flow](decisions/daily-flow.md),
+answer 3): a band per dish (quick, medium, long), written by an AI model,
+read by another agent and marked as the app's judgement, and a filter
+"Quick"; issue [63](https://github.com/nexumia-de/domus/issues/63).
 
 - **Now**: a step may carry a `time` as its source gives it, one value or
   a range in seconds, minutes or hours ([data model](data-model.md#steps)).

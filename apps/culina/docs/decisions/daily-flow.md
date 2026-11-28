@@ -1,7 +1,7 @@
 ---
 type: Decision Record
 title: The daily flow, without an inventory
-description: Decided by the owner on 2026-11-28. Culina is the daily driver of a cook who wants to get better and more varied and has ingredients without knowing what goes together. One flow - today's ideas without input (proven, new but close, in season), "I have" and "Cooking now" with what fits and what it can become, one learning point per dish, a ten-second verdict after cooking. No inventory is kept except the staples, set up once; dated stock and "Use up first" leave the daily flow. Work items are issues 19 to 23, 25 and 38 to 43 under tracking issue 26.
+description: Decided by the owner on 2026-11-28. Culina is the daily driver of a cook who wants to get better and more varied and has ingredients without knowing what goes together. One flow - today's ideas without input (proven, new but close, in season), "I have" and "Cooking now" with what fits and what it can become, one learning point per dish, a ten-second verdict after cooking. No inventory is kept except the staples, set up once; dated stock and "Use up first" leave the daily flow. Work items are issues 19 to 23, 25 and 38 to 43 under tracking issue 26. Answered later the same day: web, one device, the core first and then a pause, a time band per dish, every common base after the core, "Without meat and fish" on every screen of the flow.
 tags: [decision, purpose, daily-flow, stock, staples, inspiration, learning, repertoire]
 generated: { by: openhands, at: 2026-11-28 }
 sources:
@@ -109,6 +109,50 @@ Each is the agent's reading, for the owner's review.
 - **The learning point is the first technique of a dish's steps that is
   not learned**, so it needs no new data; dishes whose steps name no
   technique get none.
+
+## Answered by the owner later on 2026-11-28
+
+Asked in German with a recommendation each, the owner answered[^answers]:
+
+1. **Where Culina is used**: the web app, on one device, cooking alone.
+   So the native Linux app stays last, and syncing the notebook
+   (favourites, cooked days, verdicts; [roadmap](../roadmap.md) goal 10)
+   waits; one verdict per dish for the household, not per person.
+2. **Build the core first, then try it.** First the daily loop: staples
+   (issue 39), the day and the verdict after cooking (43), the season
+   table (41), the time of a dish
+   ([63](https://github.com/nexumia-de/domus/issues/63)), today's ideas (23) and the
+   learning point (42). Then a pause in which the owner cooks with it,
+   before "Cooking now" and its tables (19 to 22, 38) and the staple that
+   is gone (40). The shared frame (49) comes right before "Cooking now",
+   so that its screen is built on the frame.
+3. **Time of a dish: yes**, as three bands (quick under 30 minutes,
+   medium, long) for every shipped dish and frame, written by an AI model,
+   read by another agent and marked as the app's judgement, like the
+   season table; a filter "Quick" in the one dish filter, which today's
+   ideas follow. This settles item 4 of the [plan](../feel-like-plan.md).
+4. **No shipped dish has been cooked by the owner yet.** The verdict
+   after cooking (43) is how the quality of the recipes becomes known.
+5. **The learning point** is chosen as issue 42 says (the first
+   technique of a dish's steps not yet learned); no chosen focus.
+6. **Variety needs no settings**: the fixed mix of the three ideas, and
+   "Not for me" keeps a dish out. **"Without meat and fish"**, the one
+   filter kept on the device, holds for every screen of the daily flow:
+   today's ideas, "Cooking now", what fits, the offers by role, what the
+   pan still needs and what it can become never offer meat or fish while
+   it is set.
+7. **Every common base, still**: the goal of the
+   [recipe app](scope-recipe-app.md) stands, built after the core and the
+   owner's first verdicts, in batches by family, each base with all its
+   data at once (time, techniques, season), so that none is touched
+   twice. First the 31 shipped dishes that are no base are taken apart
+   into components ([building kit](building-kit.md), answer 2).
+   Issue [64](https://github.com/nexumia-de/domus/issues/64) replaces 34.
+8. **Agents merge their own pull requests** when the checks pass; a pull
+   request that brings a new screen or a new table written by a model
+   waits for the owner, who looks at its screenshots.
+
+[^answers]: the owner in a later session of 2026-11-28, in German, translated here.
 
 ## Consequences
 
