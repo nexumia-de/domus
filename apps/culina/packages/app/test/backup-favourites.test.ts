@@ -56,7 +56,7 @@ describe('the favourites in the backup', () => {
     await setFavourite('shipped', SHIPPED, true);
     const text = await exportText();
     expect(JSON.parse(text)).toMatchObject({
-      formatVersion: 5,
+      formatVersion: 6,
       favourites: expect.arrayContaining([
         { id: `favourite-own-${DISH}`, origin: 'own', dish: DISH },
         { id: `favourite-shipped-${SHIPPED}`, origin: 'shipped', dish: SHIPPED },
@@ -124,7 +124,7 @@ describe('the favourites in the backup', () => {
   test('a mark that carries a date is refused', () => {
     const bad = JSON.stringify({
       format: 'culina-export',
-      formatVersion: 5,
+      formatVersion: 6,
       favourites: [{ ...mark('shipped', SHIPPED), date: '2026-11-27' }],
     });
     expect(parseExport(bad, recordValidators).ok).toBe(false);

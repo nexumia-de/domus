@@ -81,11 +81,11 @@ const createLayout2 = (factory: IDBFactory): Promise<void> =>
   });
 
 describe('a database created before the drafts store existed', () => {
-  test('opening adds the store, keeps the rows and the data schema version 1', async () => {
+  test('opening adds the store, keeps the rows and the data schema version of the build', async () => {
     const factory = freshFactory();
     await createLayout2(factory);
     const store = await open(factory);
-    expect(store.schemaVersion).toBe(1);
+    expect(store.schemaVersion).toBe(2);
     expect(await store.list('ingredients')).toEqual({ ok: true, records: [ONION] });
     expect((await store.drafts.put('dish:new', { x: 1 })).ok).toBe(true);
   });

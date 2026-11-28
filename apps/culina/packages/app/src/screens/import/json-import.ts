@@ -61,6 +61,9 @@ export async function renderJsonImport(
   // Nor, before format 5, the favourites: the favourites kept here stay.
   if (!held.includes('favourites'))
     sections.append(el('p', 'note favourites-not-in-file', text.favouritesNotInFile));
+  // Nor, before format 6, the verdicts: the verdicts kept here stay.
+  if (!held.includes('verdicts'))
+    sections.append(el('p', 'note verdicts-not-in-file', text.verdictsNotInFile));
   if (total(file) === 0) {
     sections.append(el('p', 'note', text.nothingInFile));
     return;

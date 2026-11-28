@@ -89,3 +89,26 @@
   margin: var(--sp-4) 0 var(--sp-2);
   font-size: var(--fs-md);
 }
+
+.verdict-prompt {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+
+.verdict-heading {
+  margin: 0;
+  font-weight: 700;
+}
+
+.verdict-note {
+  width: 100%;
+}
+
+.verdict-buttons {
+  margin: 0;
+}
+
+.verdict-buttons .verdict-button {
+  flex: 1 1 auto;
+}

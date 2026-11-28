@@ -2,13 +2,14 @@
 // Restore and Make a variation each add a new record, and the whole family goes away or comes
 // back together (a user's delete of the whole thing, not an edit of history). Tasting notes are
 // records of their own and may be added and changed.
-import type { CookedRecord, FavouriteRecord } from '@culina/engine';
+import type { CookedRecord, FavouriteRecord, VerdictRecord } from '@culina/engine';
 import { fail, type Result } from '../store/types';
 import type { ComponentRecord, DishRecord, TastingRecord } from '../records';
 import { removeRecord, saveRecord } from './actions';
 import { removeCookedOf, restoreCooked } from './cooked';
 import { removeFavouriteOf, restoreFavourite } from './favourites';
 import { newId } from './ids';
+import { removeVerdictOf, restoreVerdict } from './verdicts';
 import { state, today } from './state';
 import { headOfFamily, versionChain, versionRecord, type VersionKind } from './versions';
 
@@ -23,6 +24,8 @@ export interface RemovedFamily {
   cooked?: CookedRecord;
   /** The favourite mark of a dish, when it had one. */
   favourite?: FavouriteRecord;
+  /** The verdict on a dish, when it had one. */
+  verdict?: VerdictRecord;
 }
 
 /** Adds a tasting note, or changes one that is stored (same id). */
@@ -35,7 +38,7 @@ export const removeTasting = async (id: string): Promise<Result<{ removed: Tasti
 
 /**
  * Deletes a whole component or dish: every version record, every note on one and, for a dish, the
- * day it was last cooked and its favourite mark.
+ * day it was last cooked, its favourite mark and its verdict.
  */
 export const removeFamily = async (
   kind: VersionKind,
@@ -65,7 +68,7 @@ export const removeFamily = async (
   // The day the dish was cooked goes with the dish, and comes back with it on Undo.
   const family = versions[0]?.version.family;
   if (kind === 'dishes' && family !== undefined) {
-    const done = await removeCookedOf(family);
+    const done = await removeCookedOf('own', family);
     if (!done.ok) {
       await restoreFamily(removed);
       return done;
@@ -77,6 +80,12 @@ export const removeFamily = async (
       return marked;
     }
     if (marked.removed !== undefined) removed.favourite = marked.removed;
+    const judged = await removeVerdictOf('own', family);
+    if (!judged.ok) {
+      await restoreFamily(removed);
+      return judged;
+    }
+    if (judged.removed !== undefined) removed.verdict = judged.removed;
   }
   return { ok: true, removed };
 };
@@ -95,7 +104,11 @@ export const restoreFamily = async (removed: RemovedFamily): Promise<Result> => 
     const done = await restoreCooked(removed.cooked);
     if (!done.ok) return done;
   }
-  if (removed.favourite !== undefined) return restoreFavourite(removed.favourite);
+  if (removed.favourite !== undefined) {
+    const done = await restoreFavourite(removed.favourite);
+    if (!done.ok) return done;
+  }
+  if (removed.verdict !== undefined) return restoreVerdict(removed.verdict);
   return { ok: true };
 };
 

@@ -127,7 +127,7 @@ describe('a database from before skills existed', () => {
     const factory = freshFactory();
     await createLayout3(factory);
     const store = await open(factory);
-    expect(store.schemaVersion).toBe(1);
+    expect(store.schemaVersion).toBe(2);
     expect(await store.get('ingredients', ONION.id)).toEqual({ ok: true, record: ONION });
     expect((await store.put('skills', skillRecord('folding', true))).ok).toBe(true);
     store.close();

@@ -7,14 +7,17 @@ import type { DishRecord } from '../records';
 /**
  * @param heads - The head of every dish family (`listDishes()`).
  * @param byFamily - The kept day per family (`cookedByFamily()`).
+ * @param shipped - The kept day per shipped dish (`cookedDishes().shipped`).
  */
 export const cookedDaysByKey = (
   heads: readonly DishRecord[],
   byFamily: ReadonlyMap<string, string>,
+  shipped: ReadonlyMap<string, string> = new Map(),
 ): Map<string, string> =>
-  new Map(
-    heads.flatMap((dish) => {
+  new Map([
+    ...heads.flatMap((dish) => {
       const day = byFamily.get(dish.version.family);
       return day === undefined ? [] : [[entryKey('own', dish.id), day] as const];
     }),
-  );
+    ...[...shipped].map(([id, day]) => [entryKey('shipped', id), day] as const),
+  ]);

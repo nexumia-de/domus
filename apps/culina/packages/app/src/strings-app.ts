@@ -202,6 +202,21 @@ export const appStrings = {
     cookedClear: 'Clear the date',
     cookedKept: (date: string): string => `Marked as cooked on ${date}.`,
     cookedCleared: 'Date removed.',
+    // The verdict after cooking (docs/behaviour.md#verdict-after-cooking).
+    verdictHeading: 'How was it?',
+    verdictGood: 'Good',
+    verdictOkay: 'Okay',
+    verdictNo: 'Not for me',
+    verdictNoteLabel: 'A line about it (optional)',
+    verdictSkip: 'Skip',
+    verdictSaved: 'Kept.',
+    verdictLast: (label: string, note?: string): string =>
+      note === undefined ? `Last time: ${label}` : `Last time: ${label} – ${note}`,
+    verdictNoneYet: 'No verdict yet.',
+    verdictChange: 'Change',
+    verdictGive: 'Give a verdict',
+    verdictRemove: 'Remove the verdict',
+    verdictRemoved: 'Verdict removed.',
     // Favourites (docs/behaviour.md#favourites): the toggle on a dish page. The label is the same
     // in both states and the pressed state says which; the tooltip names the action.
     favouriteLabel: 'Favourite',
@@ -776,11 +791,14 @@ export const appStrings = {
       skills: 'skill marks',
       cooked: 'cooking dates',
       favourites: 'favourites',
+      verdicts: 'verdicts',
     },
     skillsNotInFile:
       'The file is from an older version and holds no skill marks; the skills marked as learned here stay.',
     cookedNotInFile:
       'The file is from an older version and holds no cooking dates; the dates kept here stay.',
+    verdictsNotInFile:
+      'The file is from an older version and holds no verdicts; the verdicts kept here stay.',
     favouritesNotInFile:
       'The file is from an older version and holds no favourites; the favourites kept here stay.',
     modeLegend: 'How to bring it in',

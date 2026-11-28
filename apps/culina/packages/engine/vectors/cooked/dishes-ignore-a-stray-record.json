@@ -1,0 +1,52 @@
+{
+  "id": "dishes-ignore-a-stray-record",
+  "description": "Each dish gets its day per origin, an own and a shipped dish of the same id apart; a record whose id is not cooked-, its origin and its dish dates nothing",
+  "inputs": {
+    "kind": "cooked_dishes",
+    "records": [
+      {
+        "id": "cooked-own-u-00000000-0000-4000-8000-000000000014",
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "date": "2026-11-02"
+      },
+      {
+        "id": "cooked-shipped-u-00000000-0000-4000-8000-000000000014",
+        "origin": "shipped",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "date": "2026-11-04"
+      },
+      {
+        "id": "cooked-shipped-bratkartoffeln",
+        "origin": "shipped",
+        "dish": "bratkartoffeln",
+        "date": "2026-11-05"
+      },
+      {
+        "id": "cooked-own-u-00000000-0000-4000-8000-000000000015",
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000016",
+        "date": "2026-11-03"
+      },
+      {
+        "id": "cooked-bratkartoffeln",
+        "origin": "shipped",
+        "dish": "bratkartoffeln",
+        "date": "2026-11-06"
+      }
+    ]
+  },
+  "expected": {
+    "dishes": {
+      "own": {
+        "u-00000000-0000-4000-8000-000000000014": "2026-11-02"
+      },
+      "shipped": {
+        "u-00000000-0000-4000-8000-000000000014": "2026-11-04",
+        "bratkartoffeln": "2026-11-05"
+      }
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and dates, no real recipe; the rule is written in the description."
+}

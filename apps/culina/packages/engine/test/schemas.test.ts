@@ -41,6 +41,7 @@ const entities = [
   'skill',
   'cooked',
   'favourite',
+  'verdict',
   'recipe-import',
 ];
 
@@ -218,6 +219,7 @@ describe('data-model.md and the schemas agree', () => {
     skill: 'Skill state',
     cooked: 'Date a dish was cooked',
     favourite: 'Favourite',
+    verdict: 'Verdict',
     'recipe-import': 'Recipe import file',
   };
   const table = (title: string): Map<string, boolean> => {

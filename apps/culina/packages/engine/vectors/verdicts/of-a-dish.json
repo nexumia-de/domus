@@ -1,0 +1,66 @@
+{
+  "id": "of-a-dish",
+  "description": "verdictOf finds the verdict of the dish by origin; an own and a shipped dish of the same id are apart; a stray record (id of another dish) says nothing; none given is undefined",
+  "inputs": {
+    "kind": "verdict_of",
+    "records": [
+      {
+        "id": "verdict-own-u-00000000-0000-4000-8000-000000000014",
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "okay",
+        "note": "dry"
+      },
+      {
+        "id": "verdict-shipped-u-00000000-0000-4000-8000-000000000014",
+        "origin": "shipped",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "good"
+      },
+      {
+        "id": "verdict-shipped-gulasch",
+        "origin": "shipped",
+        "dish": "bratkartoffeln",
+        "verdict": "not-for-me"
+      }
+    ],
+    "asks": [
+      {
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014"
+      },
+      {
+        "origin": "shipped",
+        "dish": "u-00000000-0000-4000-8000-000000000014"
+      },
+      {
+        "origin": "shipped",
+        "dish": "bratkartoffeln"
+      },
+      {
+        "origin": "shipped",
+        "dish": "gulasch"
+      },
+      {
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000015"
+      }
+    ]
+  },
+  "expected": {
+    "verdicts": [
+      {
+        "verdict": "okay",
+        "note": "dry"
+      },
+      {
+        "verdict": "good"
+      },
+      null,
+      null,
+      null
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids, no real recipe; the rule is written in the description."
+}

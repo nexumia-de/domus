@@ -243,7 +243,8 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     shown: (portions) => shownOfClassic(asChosen(classic), portions, context()),
     head: (portions) => {
       // A classic with an ingredient the catalogue lacks cannot be kept; the end of cooking says why.
-      if (wantedLines(classic).length > 0) return [];
+      const cooked = cookedSection('shipped', classic.id);
+      if (wantedLines(classic).length > 0) return [cooked];
       const box = el('div', 'actions classic-copy');
       const status = el('p', 'note-quiet');
       status.setAttribute('role', 'status');
@@ -254,7 +255,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
         );
       fill();
       refillKeep = fill;
-      return [box];
+      return [cooked, box];
     },
     offer: (portions, redraw) => handOverOffer(classic, portions, lang, redraw),
     afterIngredients: (_dish, redraw) => {
@@ -357,7 +358,7 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
     head: () => [
       ...(dish.note === undefined ? [] : [el('p', 'muted', dish.note)]),
       versionLines('dishes', dish),
-      cookedSection(dish.id),
+      cookedSection('own', dish.id),
       ...(isHead ? [detailActions('dishes', dish.id, dish.name)] : []),
       dishCooklangAction(dish),
       versionSection('dishes', dish),

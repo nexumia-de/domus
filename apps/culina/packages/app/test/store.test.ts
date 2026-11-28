@@ -26,8 +26,8 @@ describe('create, reopen, read back', () => {
     const got = await second.get('ingredients', ONION.id);
     expect(got).toEqual({ ok: true, record: ONION });
     expect(await second.list('ingredients')).toEqual({ ok: true, records: [ONION] });
-    expect(second.schemaVersion).toBe(1);
-    expect(await dumpRaw(factory)).toMatchObject({ meta: [{ key: 'schemaVersion', value: 1 }] });
+    expect(second.schemaVersion).toBe(2);
+    expect(await dumpRaw(factory)).toMatchObject({ meta: [{ key: 'schemaVersion', value: 2 }] });
   });
 
   test('every kind has its own store and starts empty', async () => {
@@ -176,7 +176,7 @@ describe('versions and availability', () => {
     const factory = freshFactory();
     await seedRaw(factory, 7, {});
     const result = await openStore({ now: () => T1, indexedDB: factory });
-    expect(result).toEqual({ ok: false, error: { code: 'newer-schema', found: 7, supported: 1 } });
+    expect(result).toEqual({ ok: false, error: { code: 'newer-schema', found: 7, supported: 2 } });
     expect(await dumpRaw(factory)).toMatchObject({ meta: [{ key: 'schemaVersion', value: 7 }] });
   });
 

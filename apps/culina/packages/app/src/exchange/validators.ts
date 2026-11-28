@@ -12,4 +12,5 @@ export const recordValidators: RecordValidators = {
   skills: compiled.skills,
   cooked: compiled.cooked,
   favourites: compiled.favourites,
+  verdicts: compiled.verdicts,
 };

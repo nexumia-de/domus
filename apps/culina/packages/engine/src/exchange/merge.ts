@@ -53,6 +53,7 @@ const empty = (): FullRecordSets => ({
   skills: [],
   cooked: [],
   favourites: [],
+  verdicts: [],
 });
 
 /**
