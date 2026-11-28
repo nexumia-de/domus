@@ -1346,8 +1346,8 @@ dish, own or shipped, frames included: the latest verdict and note only
   the notebook (pure functions of the engine underneath), so that today's
   ideas (issue 23) use them without knowing the store.
 - **Not here:** the verdict is not in the lists' rows (issue 23 uses it), the
-  native Linux app neither shows nor writes it (the export it reads is not
-  broken by the new kinds).
+  native Linux app neither shows nor writes it (it has no export reader, so format 6
+  does not touch it).
 
 ## Favourites
 

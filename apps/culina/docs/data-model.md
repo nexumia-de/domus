@@ -1269,8 +1269,8 @@ One JSON file with everything the user entered, validated by
   (it has none). Vectors: `parse-reads-version-6-cooked-and-verdicts`,
   `parse-reads-cooked-of-version-4` (migrated), `parse-refuses-verdicts-in-version-5`,
   `parse-an-older-reader-refuses-version-6`, `parse-refuses-a-verdict-that-is-none`,
-  `round-trip-everything`. The native Linux app reads only the file's own
-  collections and does not break on the new kinds.
+  `round-trip-everything`. The native Linux app has no export reader
+  (it reads no file of this format), so the new version does not touch it.
 - Identity: importing never overwrites a seed entity, and a user id that
   exists is merged or replaced by the user's choice. Built in issue 18 in
   the engine (`buildExport`, `parseExport`, `planMerge`; [exchange](exchange.md)),
