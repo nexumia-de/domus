@@ -1,5 +1,10 @@
 # Log
 
+## 2026-11-28 (staples, issue 39)
+
+- **Built**: "Your staples" (`#/stock/staples`): a preselection of 32 catalogue ingredients, all ticked, untick and add by the catalogue search, saved as items that are there and always there with Undo; a one-time offer on Cook; the stock screen leads with the staples by name and calls the rest "Other things". Replaces the two-entry staples section. Tests: `test/staples.test.ts`, `e2e/staples.mjs`; `e2e/stock.mjs` and `e2e/everyday-stock.mjs` follow the new list.
+- **Decided by the agent, for the owner's review**: the 32 entries (a judgement, written by an AI model, read by another agent: see root `docs/reviews.md`); an always-there item with an amount or date stays among "Other things"; the offer on Cook is remembered on the device, not in the notebook.
+
 ## 2026-11-28 (the owner's answers on the daily flow)
 
 - **Decision** ([daily flow](decisions/daily-flow.md), "Answered by the owner later on 2026-11-28"): the web app on one device, cooking alone (native app and the notebook's sync wait); the core first (staples, the verdict, season, the time of a dish, today's ideas, the learning point), then a pause in which the owner cooks with it, then "Cooking now"; a time band per dish written by an AI model and marked, with a filter "Quick"; no settings for variety; "Without meat and fish" holds for every screen of the flow; every common base stays the goal, after the core, each base with all its data at once; agents merge their own pull requests, a new screen or model-written table waits for the owner.

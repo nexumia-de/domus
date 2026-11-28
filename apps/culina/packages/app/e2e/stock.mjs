@@ -191,8 +191,8 @@ const detail = async (browser, origin) => {
 
   await openAt(page, origin, 'stock');
   check(
-    same(await rowNames(page), ['Carrot', 'Onion', 'Salt']) &&
-      (await rowText(page, 'Carrot')) === 'Carrot always there',
+    same(await rowNames(page), ['Onion', 'Salt']) &&
+      (await page.locator('.stock-staples').innerText()).includes('Carrot'),
     `${label}: the list is by name, an item shows only what was entered`,
   );
   await layout(page, `${label} (list)`);
@@ -276,17 +276,17 @@ const detail = async (browser, origin) => {
   await page.reload();
   await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
   check(
-    same(await stockRows(page), before) && (await rowNames(page)).length === 3,
+    same(await stockRows(page), before) && (await rowNames(page)).length === 2,
     `${label}: a reload keeps every item`,
   );
 
   // Remove from the list with Undo.
   await page.getByRole('button', { name: 'Remove Salt from stock' }).click();
   await page.getByText('Removed Salt from stock.').waitFor();
-  check((await rowNames(page)).length === 2, `${label}: Remove acts at once`);
+  check((await rowNames(page)).length === 1, `${label}: Remove acts at once`);
   await page.getByRole('button', { name: 'Undo' }).click();
   await page.getByRole('link', { name: /^Salt/ }).waitFor();
-  check((await rowNames(page)).length === 3, `${label}: Undo puts the removed item back`);
+  check((await rowNames(page)).length === 2, `${label}: Undo puts the removed item back`);
   await context.close();
   return problems;
 };
@@ -323,8 +323,7 @@ const remaining = async (browser, origin) => {
       Onion: '2 days left',
       Butter: '7 days left',
       Carrot: '',
-      Salt: '',
-    }) && same(await rowNames(page), ['Flour', 'Onion', 'Butter', 'Carrot', 'Salt']),
+    }) && same(await rowNames(page), ['Flour', 'Onion', 'Butter', 'Carrot']),
     `${label}: on 2026-11-18 ${JSON.stringify(at)}, nearest use-by first, then by name`,
   );
   at = await texts('2026-11-19T08:00:00Z');

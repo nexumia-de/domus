@@ -14,6 +14,7 @@ import { dishEditor } from './editor/dish-editor';
 import { ratiosScreen } from './ratios';
 import { settingsScreen } from './settings';
 import { stockAddScreen } from './stock/stock-add';
+import { staplesScreen } from './stock/staples-setup';
 import { stockEditScreen } from './stock/stock-edit';
 import { stockScreen } from './stock/stock-screen';
 
@@ -42,6 +43,7 @@ export const renderScreen = (route: Route, param?: string, action?: Action): HTM
   if (action === 'import' && route === 'settings') return importScreen();
   if (route === 'cook' && action === 'with') return cookScreen(param);
   if (route === 'stock' && action === 'add') return stockAddScreen();
+  if (route === 'stock' && action === 'staples') return staplesScreen();
   if (route === 'stock' && action === 'edit') return stockEditScreen(param);
   if (action === 'history' && (route === 'components' || route === 'dishes')) {
     return historyScreen(route, param);

@@ -5,6 +5,7 @@ import { listStock, removeStockItem, restoreStock, stockUnavailable, today } fro
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
+import { isBareStaple, stapleIds } from '../../stock/staples';
 import { stockRows, type StockRow } from '../../stock/rows';
 import { strings } from '../../strings';
 import { storeText } from '../editor/store-text';
@@ -67,18 +68,19 @@ export const stockScreen = (): HTMLElement => {
     add.href = hashFor('stock', undefined, 'add');
     section.append(add);
   }
-  if (!stockUnavailable()) {
-    const staples = staplesSection();
-    if (staples !== undefined) section.append(staples);
-  }
-  const rows = stockRows(listStock(), today(), stockLookup);
-  if (rows.length === 0) section.append(el('p', 'empty', t.empty));
-  else {
+  if (!stockUnavailable()) section.append(staplesSection());
+  // The staples are listed above, by name; the dated stock below is "Other things", folded when empty.
+  const rows = stockRows(
+    listStock().filter((i) => !isBareStaple(i)),
+    today(),
+    stockLookup,
+  );
+  if (rows.length > 0) {
     const list = el('ul', 'rows stock-rows');
     list.setAttribute('aria-label', t.listLabel);
     list.append(...rows.map(row));
-    section.append(list);
-  }
+    section.append(el('h2', 'stock-other-heading', t.otherHeading), list);
+  } else if (stapleIds(listStock()).length === 0) section.append(el('p', 'empty', t.empty));
   const space = stockSpaceSection();
   if (space !== undefined) section.append(space);
   const guidance = el('details', 'guidance');

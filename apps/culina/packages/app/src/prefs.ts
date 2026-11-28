@@ -209,3 +209,6 @@ export const writeSpaceChoice = (store: KeyValueStore | null, id: string): boole
     return false;
   }
 };
+
+/** Set once the cook has set up the staples or declined the offer on Cook; the offer is made once. */
+export const STAPLES_OFFER_KEY = 'culina.staples-offer';

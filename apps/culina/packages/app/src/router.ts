@@ -72,13 +72,15 @@ const WITH_PARAM: readonly Route[] = [
 ];
 
 /** The editors: a new record, or the record in `param` edited; `with`: the finder from one ingredient. */
-export type Action = 'new' | 'edit' | 'history' | 'import' | 'add' | 'with' | 'cook' | 'random';
+export type Action =
+  'new' | 'edit' | 'history' | 'import' | 'add' | 'with' | 'cook' | 'random' | 'staples';
 const WITH_ACTION: readonly Route[] = ['components', 'dishes'];
 
 export const hashFor = (route: Route, param?: string, action?: Action): string => {
   if (action === 'new') return `#/${route}/new`;
   if (action === 'import') return `#/${route}/import`;
   if (action === 'add') return `#/${route}/add`;
+  if (action === 'staples') return `#/${route}/staples`;
   if (action === 'random') return `#/${route}/random`;
   if (!param) return `#/${route}`;
   const base = `#/${route}/${encodeURIComponent(param)}`;
@@ -113,10 +115,13 @@ export const actionFromHash = (hash: string): Action | undefined => {
     return second && second !== USE_UP && third === 'with' ? 'with' : undefined;
   }
   if (routeFromHash(hash) === 'stock') {
-    // #/stock/add, #/stock/<id>/edit; the item has no history.
+    // #/stock/add, #/stock/staples, #/stock/<id>/edit; the item has no history.
     const [, second, third] = segments(hash);
     if (second === 'add' && third === undefined) return 'add';
-    return second && second !== 'add' && third === 'edit' ? 'edit' : undefined;
+    if (second === 'staples' && third === undefined) return 'staples';
+    return second && second !== 'add' && second !== 'staples' && third === 'edit'
+      ? 'edit'
+      : undefined;
   }
   if (!WITH_ACTION.includes(routeFromHash(hash))) return undefined;
   const [, second, third] = segments(hash);

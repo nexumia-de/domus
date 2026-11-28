@@ -60,7 +60,7 @@ every screen of the daily flow.
    ([decision](decisions/stock-in-spaces.md)). Since 2026-11-28 the daily
    flow keeps no inventory ([daily flow](decisions/daily-flow.md)): dated
    stock and "Use up first" stay as built and are not developed further;
-   the staples (set up once, issue 39; gone onto the shopping list and back
+   the staples (set up once, built in issue 39: "Your staples" with a preselection of 32; gone onto the shopping list and back
    when bought, issue 40) are the one stock the flow reads.
 5. **Skills.** Built on 2026-11-19 after the
    [helper build plan](helper-plan.md): technique notes, handling rules

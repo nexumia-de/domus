@@ -10,7 +10,6 @@
 // here: a real phone, amounts in stock, desktop width.
 import { check, watch } from './harness.mjs';
 import { FORBIDDEN, overflow, smallTargets } from './measure.mjs';
-import { rowNamed, shownName } from './catalogue-helpers.mjs';
 import { stockItems } from './stock-helpers.mjs';
 
 const label = 'everyday stock (German, 360px)';
@@ -50,18 +49,9 @@ export const everydayStock = async (browser, server) => {
   await page.goto(`${origin}/${query}#/stock`);
   await page.getByRole('heading', { level: 1, name: 'Vorrat' }).waitFor();
 
-  // The staples are offered on the empty stock, with their names.
-  const staples = page.locator('.stock-staples');
-  await staples.getByRole('button', { name: 'Grundzutaten anhaken' }).waitFor();
-  await page.waitForFunction(
-    () => !document.querySelector('.stock-staples-tick')?.hasAttribute('disabled'),
-  );
-  const hint = await staples.locator('p').innerText();
-  check(
-    hint.includes(shownName(rowNamed('Salt, table'), 'de')),
-    `${label}: the staples offer names the salt (${hint})`,
-  );
-  await measure(page, 'empty stock with the staples offer');
+  // The empty stock leads with the staples section and the way to set them up.
+  await page.locator('.stock-staples').getByRole('link', { name: 'Grundvorrat ändern' }).waitFor();
+  await measure(page, 'empty stock with the staples section');
 
   await page.getByRole('link', { name: 'Vorrat anhaken' }).first().click();
   await page.getByRole('heading', { level: 1, name: 'Vorrat anhaken' }).waitFor();
@@ -89,20 +79,18 @@ export const everydayStock = async (browser, server) => {
     `${label}: the potato is ticked, not potato flour`,
   );
 
-  // Back to the stock: tick the staples.
+  // Back to the stock: set up the staples with the preselection.
   await page.getByRole('link', { name: 'Zurück zum Vorrat' }).click();
   await page.getByRole('heading', { level: 1, name: 'Vorrat' }).waitFor();
+  await page.getByRole('link', { name: 'Grundvorrat ändern' }).click();
+  await page.getByRole('checkbox', { name: /^Salz/ }).waitFor();
+  await page.getByRole('button', { name: 'Grundvorrat speichern' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Vorrat' }).waitFor();
   await page.waitForFunction(
-    () => !document.querySelector('.stock-staples-tick')?.hasAttribute('disabled'),
+    async () => (await globalThis.__culinaStock.items()).filter((i) => i.always).length >= 2,
   );
-  await page.getByRole('button', { name: 'Grundzutaten anhaken' }).click();
-  await page.waitForFunction(
-    async () => (await globalThis.__culinaStock.items()).filter((i) => i.always).length === 2,
-  );
-  await page.locator('.stock-staples').waitFor({ state: 'detached' });
-  check(true, `${label}: the staples offer goes once salt and pepper are ticked`);
-  const rows = await page.locator('.stock-rows').innerText();
-  check(rows.includes('immer da'), `${label}: salt and pepper show as always there`);
+  const staples = await page.locator('.stock-staples').innerText();
+  check(staples.includes('Salz'), `${label}: salt shows among the staples`);
 
   // Cook, only with what is there: shipped dishes the stock covers, in German. (The reasons the
   // finder gave per entry, the egg group counting for the egg, are on "What uses <ingredient>" and
