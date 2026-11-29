@@ -678,3 +678,42 @@ jobs:
           done
           [ "$got" = "$want" ] || { echo "::error::https://$APP.nexumia.de/ redirects to '$got', not $want"; exit 1; }
           echo "https://$APP.nexumia.de/ redirects to $got"
+
+  # The one check the ruleset requires: the jobs above run only for the parts a change touches,
+  # so the ruleset cannot list them (a skipped matrix job never reports its expanded name).
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs:
+      - changes
+      - root-checks
+      - model-check
+      - host-check
+      - list-check
+      - gjs-check
+      - model-pack-install
+      - mixtura-check
+      - mixtura-e2e
+      - mixtura-e2e-slow
+      - culina-check
+      - culina-e2e
+      - emptio-check
+      - emptio-e2e
+      - emptio-linux-check
+      - emptio-flatpak
+      - mixtura-linux-check
+      - mixtura-flatpak
+      - culina-linux-check
+      - culina-flatpak
+      - domus-check
+      - domus-e2e
+      - site-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a needed job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::a CI job failed or was cancelled"
+          exit 1
+      - run: echo "every CI job passed or was not needed"
