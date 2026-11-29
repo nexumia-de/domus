@@ -150,5 +150,7 @@ favour of the root ones.
   its own repository (pinning by tag, the CI of that repository). The
   decision records were left as they were written; where they are
   replaced, [one repository](decisions/one-repository.md) says so.
-- Deploy secrets and the ruleset have to be set up in this repository
-  by the owner.
+- Deploy secrets have to be set up in this repository by the owner. The
+  ruleset is `.github/rulesets/main.json`: it requires `CI OK` (the CI job
+  that waits for every other CI job, which run only for the parts a change
+  touches) and the three apps' `Changelog` checks, with no bypass.

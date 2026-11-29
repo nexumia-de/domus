@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-29
+
+- **Creation**: the ruleset `.github/rulesets/main.json` (asked by the owner): pull requests only, no deletion or force push of `main`, no bypass, and the required checks `CI OK` and `culina / Changelog`, `mixtura / Changelog`, `emptio / Changelog`. `CI OK` is a new job at the end of `ci.yml` that needs every CI job except the release and deploy jobs and fails when one failed or was cancelled; a skipped job counts as passed. It exists because the jobs run only for the parts a change touches, and a skipped matrix job (`culina-flatpak (${{ matrix.arch }})`) never reports the name a ruleset would list.
+
 ## 2026-11-28
 
 - **Creation**: [design](design.md), the design of the household apps as one family (what was only in Mixtura's and Culina's own design documents, and nothing for Emptio and Household), from a review of the four web apps by an agent (Chromium, 390 × 844 and 1280 × 820, light and dark; no device, no screen reader, no person). Its findings are issue 48 with twelve sub-issues (49 to 60); five questions for the owner (D1 to D5) are in the document.
