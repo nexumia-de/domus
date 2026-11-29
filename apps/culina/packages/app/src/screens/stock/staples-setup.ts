@@ -19,7 +19,7 @@ import { appLang } from '../../shared/locale';
 import { displayName } from '../../shared/names';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
-import { initialStaples, listedStaples, stapleIds } from '../../stock/staples';
+import { initialStaples, isBareStaple, listedStaples, stapleIds } from '../../stock/staples';
 import type { IngredientRecord } from '../../records';
 import { strings } from '../../strings';
 import { catalogueSection } from '../editor/catalogue-section';
@@ -39,10 +39,23 @@ const apply = async (
   const before = new Set(stapleIds(listStock()));
   for (const id of before) {
     if (chosen.has(id)) continue;
-    const done = await untick({ kind: 'ingredient', id });
-    if (!done.ok) return { error: storeText(done.error.code) };
-    const removed = done.removed;
-    undo.push(() => restoreStock(removed));
+    const ref = { kind: 'ingredient' as const, id };
+    const items = stockOf(ref);
+    if (items.every(isBareStaple)) {
+      const done = await untick(ref);
+      if (!done.ok) return { error: storeText(done.error.code) };
+      const removed = done.removed;
+      undo.push(() => restoreStock(removed));
+      continue;
+    }
+    // Something was entered for it (an amount, a date): it stays, only "always there" goes.
+    for (const item of items.filter((i) => i.always === true)) {
+      const plain = { ...item };
+      delete plain.always;
+      const done = await saveStockItem(plain);
+      if (!done.ok) return { error: storeText(done.error.code) };
+      undo.push(() => saveStockItem(item));
+    }
   }
   for (const id of chosen) {
     if (before.has(id)) continue;
@@ -90,27 +103,30 @@ export const staplesScreen = (): HTMLElement => {
       : (stockName({ ref: { kind: 'ingredient', id } }) ?? id);
   };
   const draw = (): void => {
+    // Until the catalogue is read, only what the notebook can name: never an id.
     list.replaceChildren(
-      ...offered.map((id) => {
-        const item = el('li', 'stock-pick');
-        const ticked = chosen.has(id);
-        const box = el('button', 'entry-row row-link picker-choice stock-tick');
-        box.type = 'button';
-        box.setAttribute('role', 'checkbox');
-        box.setAttribute('aria-checked', String(ticked));
-        const mark = el('span', 'stock-mark', ticked ? '✓' : '');
-        mark.setAttribute('aria-hidden', 'true');
-        box.append(mark, el('span', 'entry-name', nameOf(id)));
-        box.addEventListener('click', () => {
-          if (chosen.has(id)) chosen.delete(id);
-          else chosen.add(id);
-          draw();
-          list.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.focus();
-        });
-        box.dataset.id = id;
-        item.append(box);
-        return item;
-      }),
+      ...offered
+        .filter((id) => nameOf(id) !== id)
+        .map((id) => {
+          const item = el('li', 'stock-pick');
+          const ticked = chosen.has(id);
+          const box = el('button', 'entry-row row-link picker-choice stock-tick');
+          box.type = 'button';
+          box.setAttribute('role', 'checkbox');
+          box.setAttribute('aria-checked', String(ticked));
+          const mark = el('span', 'stock-mark', ticked ? '✓' : '');
+          mark.setAttribute('aria-hidden', 'true');
+          box.append(mark, el('span', 'entry-name', nameOf(id)));
+          box.addEventListener('click', () => {
+            if (chosen.has(id)) chosen.delete(id);
+            else chosen.add(id);
+            draw();
+            list.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.focus();
+          });
+          box.dataset.id = id;
+          item.append(box);
+          return item;
+        }),
     );
   };
 
@@ -161,8 +177,13 @@ export const staplesScreen = (): HTMLElement => {
   draw();
   void loadCatalogue().then((loaded) => {
     byId = new Map((loaded ?? []).map((e) => [e.id, e]));
-    for (const id of [...offered])
-      if (!byId.has(id) && nameOf(id) === id) offered.splice(offered.indexOf(id), 1);
+    // An entry neither the catalogue nor the notebook knows is not offered, nor written: the stock
+    // could not show it (the catalogue did not load).
+    for (const id of [...offered]) {
+      if (byId.has(id) || nameOf(id) !== id) continue;
+      offered.splice(offered.indexOf(id), 1);
+      chosen.delete(id);
+    }
     draw();
     save.disabled = false;
   });

@@ -1727,8 +1727,11 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   from the catalogue search. "Save staples" writes each ticked entry as a
   stock item that is there and always there (`present: true`, `always: true`,
   no amount, no date; the catalogue entry is copied into the notebook first,
-  as the picker does) and takes away the ones unticked since; the toast has
-  Undo for the whole save. On a later visit the ticked ones are those set up,
+  as the picker does) and takes away the ones unticked since (one with an
+  amount, state or date keeps it and loses only "always there"); the toast
+  has Undo for the whole save. The list names only what the catalogue or the
+  notebook can name: nothing while the catalogue loads, and an entry it
+  cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
   the rest of the list stays offered. Nothing is assumed silently: an
   ingredient that is not on the cook's staples is not there. Staples count
   as there wherever the stock is read (the finder, "Only with what I have",
@@ -1742,7 +1745,9 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   and later visit, a staple counts as there in the finder and an unticked one
   does not), `e2e/staples.mjs` (360 px, English and German: the offer, set
   up, untick two, written fields, Undo, the hand-over offer asks for salt
-  until it is a staple), `e2e/everyday-stock.mjs`. Not in the native Linux
+  until it is a staple and not for the eggs the staple "Egg" covers; an
+  amount kept on untick; no id while the catalogue loads; nothing written
+  without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
   app.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered

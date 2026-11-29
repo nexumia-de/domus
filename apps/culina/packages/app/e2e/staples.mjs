@@ -6,7 +6,7 @@
 // keeps it away. Not proved here: a real phone, a synced storage, the wording by a native reader.
 import { check, watch } from './harness.mjs';
 import { overflow, smallTargets } from './measure.mjs';
-import { stockItems, stockRecords } from './stock-helpers.mjs';
+import { putStock, stockItems, stockRecords } from './stock-helpers.mjs';
 
 const TEXT = {
   en: {
@@ -167,6 +167,66 @@ const run = async (browser, origin, lang) => {
   await context.close();
 };
 
+// Unticking an always-there item with an amount takes only "always there" away, the amount stays;
+// and with a catalogue that does not load, the preselection is not written as records the stock
+// cannot show. In English only: neither depends on the language.
+const edges = async (browser, origin) => {
+  const t = TEXT.en;
+  const label = '360px en staples';
+  const newContext = () =>
+    browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
+  const saved = async (page) => {
+    await page.getByRole('button', { name: t.save }).click();
+    await page.getByText(t.saved).waitFor();
+  };
+
+  const context = await newContext();
+  const page = await context.newPage();
+  await load(page, origin, 'stock/staples');
+  await box(page, 'Butter').waitFor();
+  const all = await page.getByRole('checkbox').count();
+  await saved(page);
+  await waitItems(page, all);
+  const butter = { present: true, always: true, amount: { value: 250, unit: 'g' } };
+  await putStock(page, { 'fdc-group-butter': butter });
+  await load(page, origin, 'stock/staples');
+  await box(page, 'Butter').click();
+  await saved(page);
+  const kept = (await stockRecords(page))['fdc-group-butter'];
+  check(
+    kept?.present === true && kept.always === undefined && kept.amount?.value === 250,
+    `${label}: unticking butter with an amount keeps the amount (${JSON.stringify(kept)})`,
+  );
+  await context.close();
+
+  const slow = await newContext();
+  await slow.route('**/catalogue.json', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  const third = await slow.newPage();
+  await load(third, origin, 'stock/staples');
+  const early = await third.getByRole('checkbox').allInnerTexts();
+  check(
+    early.every((name) => !name.includes('fdc-')),
+    `${label}: no id is shown while the catalogue loads (${early.slice(0, 3).join(', ')})`,
+  );
+  await slow.close();
+
+  const offline = await newContext();
+  await offline.route('**/catalogue.json', (route) => route.abort());
+  const second = await offline.newPage();
+  await load(second, origin, 'stock/staples');
+  await saved(second);
+  const written = Object.keys(await stockRecords(second));
+  check(
+    written.length === 0,
+    `${label}: without the catalogue nothing is written (${written.join(', ')})`,
+  );
+  await offline.close();
+};
+
 export const staples = async (browser, server) => {
   for (const lang of ['en', 'de']) await run(browser, server.origin, lang);
+  await edges(browser, server.origin);
 };
