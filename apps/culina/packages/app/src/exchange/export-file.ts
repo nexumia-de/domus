@@ -24,6 +24,7 @@ export const liveRecords = async (): Promise<Result<{ records: RecordSets }>> =>
   records.cooked = daysOfLiveDishes(records.cooked ?? [], families);
   // The same for the favourite of an own dish that is gone.
   records.favourites = favouritesOfLiveDishes(records.favourites ?? [], families);
+  records.verdicts = daysOfLiveDishes(records.verdicts ?? [], families);
   return { ok: true, records };
 };
 

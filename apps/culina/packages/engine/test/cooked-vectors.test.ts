@@ -1,7 +1,7 @@
 // Runs every vector in vectors/cooked against the engine (docs/vectors.md): the date a dish was
 // cooked, its record, the dates per family and the order "Not cooked for long".
 import { describe, expect, test } from 'vitest';
-import { byNotCookedForLong, cookedDates, cookedRecord, isCalendarDay } from '../src/index';
+import { byNotCookedForLong, cookedDishes, cookedRecord, isCalendarDay } from '../src/index';
 import type { CookedRecord } from '../src/index';
 import { loadVectors } from './vector-files';
 
@@ -11,13 +11,16 @@ describe('cooked vectors', () => {
       const i = vector.inputs;
       switch (i.kind) {
         case 'cooked_record':
-          return expect(cookedRecord(i.family as string, i.date as string)).toEqual(
-            vector.expected,
-          );
-        case 'cooked_dates':
-          return expect(Object.fromEntries(cookedDates(i.records as CookedRecord[]))).toEqual(
-            (vector.expected as { dates: Record<string, string> }).dates,
-          );
+          return expect(
+            cookedRecord(i.origin as 'own' | 'shipped', i.dish as string, i.date as string),
+          ).toEqual(vector.expected);
+        case 'cooked_dishes': {
+          const days = cookedDishes(i.records as CookedRecord[]);
+          return expect({
+            own: Object.fromEntries(days.own),
+            shipped: Object.fromEntries(days.shipped),
+          }).toEqual((vector.expected as { dishes: unknown }).dishes);
+        }
         case 'cooked_order': {
           const dishes = i.dishes as { name: string; date?: string }[];
           const names = [...dishes]

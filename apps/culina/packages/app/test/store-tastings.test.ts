@@ -118,7 +118,7 @@ const createLayout1 = (factory: IDBFactory): Promise<void> =>
     request.onsuccess = () => {
       const db = request.result;
       const tx = db.transaction(['ingredients', 'components', 'meta'], 'readwrite');
-      tx.objectStore('meta').put({ key: 'schemaVersion', value: 1 });
+      tx.objectStore('meta').put({ key: 'schemaVersion', value: 2 });
       tx.objectStore('ingredients').put({ key: ONION.id, updatedAt: T1, value: ONION });
       // Written when the schema still allowed a tastings list inside a component.
       tx.objectStore('components').put({
@@ -139,7 +139,7 @@ describe('a database created before the tastings store existed', () => {
     const factory = freshFactory();
     await createLayout1(factory);
     const store = await open(factory);
-    expect(store.schemaVersion).toBe(1);
+    expect(store.schemaVersion).toBe(2);
     expect(await store.list('ingredients')).toEqual({ ok: true, records: [ONION] });
     const component = await store.get('components', BREAD);
     expect(component.ok && component.record.tastings).toEqual([
@@ -149,7 +149,7 @@ describe('a database created before the tastings store existed', () => {
     expect((await store.put('tastings', NOTE)).ok).toBe(true);
     store.close();
     const raw = await dumpRaw(factory);
-    expect(raw.meta).toEqual([{ key: 'schemaVersion', value: 1 }]);
+    expect(raw.meta).toEqual([{ key: 'schemaVersion', value: 2 }]);
     expect(raw.tastings).toHaveLength(1);
     expect(raw.ingredients).toHaveLength(1);
   });

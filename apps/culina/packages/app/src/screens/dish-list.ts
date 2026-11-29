@@ -29,7 +29,7 @@ import { notebookSource } from '../cook/source';
 import { readyNowKeys } from '../dishes/ready-now';
 import { useUpNote, useUpNow, type UseUpNow } from '../dishes/use-up-order';
 import { cookedDaysByKey } from '../dishes/cooked-days';
-import { cookedByFamily, listDishes } from '../notebook';
+import { cookedByFamily, cookedDishes, listDishes } from '../notebook';
 import { browserStore, parseCookList, readCookList, writeCookList, type CookList } from '../prefs';
 import { formatDate } from '../shared/locale';
 import { el } from '../shell/el';
@@ -171,7 +171,7 @@ export const dishList = (options: DishListOptions): HTMLElement => {
       ...(list.have ? { ready: readyNowKeys() } : {}),
       ...(useUp === undefined ? {} : { useUp: useUp.marks }),
       // The day each own dish was last cooked: said on its row in every order.
-      cooked: cookedDaysByKey(listDishes(), cookedByFamily()),
+      cooked: cookedDaysByKey(listDishes(), cookedByFamily(), cookedDishes().shipped),
       ...(list.order === 'not-cooked' ? { notCookedFirst: true } : {}),
       ...(list.order === 'favourites' ? { favouritesFirst: true } : {}),
     };

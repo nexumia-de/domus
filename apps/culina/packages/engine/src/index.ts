@@ -368,14 +368,23 @@ export { learnedTechniques, skillId, skillRecord } from './skills/skill';
 export type { SkillRecord } from './skills/skill';
 export {
   byNotCookedForLong,
-  cookedDates,
+  cookedDishes,
   cookedId,
   cookedRecord,
+  cookedRecordOfVersion6,
   isCalendarDay,
 } from './cooked/cooked';
 export type { CookedRecord } from './cooked/cooked';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
+export {
+  VERDICTS,
+  VERDICT_NOTE_MAX,
+  verdictId,
+  verdictOf,
+  verdictRecord,
+} from './verdicts/verdicts';
+export type { Verdict, VerdictRecord } from './verdicts/verdicts';
 
 export { validateClassic } from './classics/validate';
 export type { ClassicContext } from './classics/validate';

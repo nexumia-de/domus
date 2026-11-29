@@ -30,6 +30,7 @@ export const validators: RecordValidators = {
   skills: compile('skill'),
   cooked: compile('cooked'),
   favourites: compile('favourite'),
+  verdicts: compile('verdict'),
 };
 
 /** The stock item schema: no kind of the export file since version 2, still Culina's item shape. */

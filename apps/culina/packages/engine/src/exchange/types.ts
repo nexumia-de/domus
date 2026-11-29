@@ -6,7 +6,7 @@
  * them since version 2: it is the shared collection `stock` of a space, not Culina's data
  * (docs/decisions/stock-in-spaces.md). `skills` (the techniques marked as learned) since version 3,
  * `cooked` (the date a dish was last cooked) since version 4, `favourites` (the dishes marked) since
- * version 5.
+ * version 5, `verdicts` (how a dish was after cooking) since version 6.
  */
 export const EXPORT_KINDS = [
   'ingredients',
@@ -18,6 +18,7 @@ export const EXPORT_KINDS = [
   'skills',
   'cooked',
   'favourites',
+  'verdicts',
 ] as const;
 export type ExportKind = (typeof EXPORT_KINDS)[number];
 
@@ -26,6 +27,7 @@ export const KIND_SINCE: Partial<Record<ExportKind, number>> = {
   skills: 3,
   cooked: 4,
   favourites: 5,
+  verdicts: 6,
 };
 
 /** A record as the schemas describe it; every kind has a string `id`. */

@@ -1,0 +1,51 @@
+{
+  "id": "record",
+  "description": "The record of a verdict has the id verdict-, the origin and the dish id; the note is trimmed and left out when empty",
+  "inputs": {
+    "kind": "verdict_record",
+    "cases": [
+      {
+        "origin": "shipped",
+        "dish": "bratkartoffeln",
+        "verdict": "good",
+        "note": "  less salt "
+      },
+      {
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "not-for-me",
+        "note": "   "
+      },
+      {
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "okay"
+      }
+    ]
+  },
+  "expected": {
+    "records": [
+      {
+        "id": "verdict-shipped-bratkartoffeln",
+        "origin": "shipped",
+        "dish": "bratkartoffeln",
+        "verdict": "good",
+        "note": "less salt"
+      },
+      {
+        "id": "verdict-own-u-00000000-0000-4000-8000-000000000014",
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "not-for-me"
+      },
+      {
+        "id": "verdict-own-u-00000000-0000-4000-8000-000000000014",
+        "origin": "own",
+        "dish": "u-00000000-0000-4000-8000-000000000014",
+        "verdict": "okay"
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids, no real recipe; the rule is written in the description."
+}

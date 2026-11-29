@@ -907,16 +907,19 @@ the store kind `skills`. Schema: `skill.schema.json`.
 
 ## Date a dish was cooked
 
-The calendar day an own dish was last cooked (owner, 2026-11-23:
-[building kit](decisions/building-kit.md), answer 3): a stored personal
-record in the store kind `cooked`. Schema: `cooked.schema.json`. Built on
-2026-11-24.
+The calendar day a dish, own or shipped, was last cooked (owner, 2026-11-23:
+[building kit](decisions/building-kit.md), answer 3; for shipped dishes
+2026-11-28: [daily flow](decisions/daily-flow.md), "New for me" needs it):
+a stored personal record in the store kind `cooked`. Schema:
+`cooked.schema.json`. Built for own dishes on 2026-11-24, for shipped dishes
+and with an origin on 2026-11-28 (issue 43).
 
-| Field  | Type | Required | Meaning                                                  |
-| ------ | ---- | -------- | -------------------------------------------------------- |
-| `id`   | id   | yes      | `cooked-` plus the family id of the dish                 |
-| `dish` | id   | yes      | The family of the dish: the id of its first version      |
-| `date` | date | yes      | The day it was last cooked, `YYYY-MM-DD`; no time of day |
+| Field    | Type               | Required | Meaning                                                                            |
+| -------- | ------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `id`     | id                 | yes      | `cooked-`, the origin and the id of the dish                                       |
+| `origin` | `own` or `shipped` | yes      | Where the dish lives: the user's notebook, or the collection the app ships         |
+| `dish`   | id                 | yes      | A shipped dish's id, or the family id of an own dish (the id of its first version) |
+| `date`   | date               | yes      | The day it was last cooked, `YYYY-MM-DD`; no time of day                           |
 
 - **Per dish, not per version.** A version record is append-only and never
   written again ([version](#version)), so a date on it would mean either
@@ -929,19 +932,19 @@ record in the store kind `cooked`. Schema: `cooked.schema.json`. Built on
   with the new day; the earlier day is gone. Clearing the date removes the
   record (a tombstone, like every removal). Nothing else is stored: no food
   diary ([AGENTS.md](../AGENTS.md)).
-- **Own dishes only.** A shipped dish is not in the notebook and has no
-  record; cooking it records nothing (the choice that stores less; the
-  owner's question, [behaviour](behaviour.md#the-date-a-dish-was-cooked)).
-  Own components, cooked step by step as well, have no date either.
-- **Who writes it**: the end of cooking an own dish step by step, and
-  "Cooked today" and "Clear" on the dish screen
+- **Own and shipped dishes, frames included.** The id carries the origin,
+  as the [favourite](#favourite)'s does, because the ids of the two origins
+  are not disjoint (the example dishes of the notebook have slugs, as the
+  shipped dishes do). Own components, cooked step by step as well, have no
+  date.
+- **Who writes it**: the end of cooking a dish step by step (an own dish and
+  a shipped dish), and "Cooked today" and "Clear" on the dish screen
   ([behaviour](behaviour.md#the-date-a-dish-was-cooked)). The day is the
-  device's calendar day at the app clock's instant, in the device's time
-  zone (`localToday`): the cook's day, not the UTC day. **Open point:** the
-  other dates of the notebook (a version's `date`, a tasting note's, the
-  stock's "today") are still the UTC day (`today()`, the first ten
-  characters of the instant); they are not changed by this record. A day
-  already kept is not written again; a dish whose first version is no
+  device's calendar day at the app clock's instant, in the device's time zone
+  (`localToday`): the cook's day, not the UTC day. **Open point:** the other
+  dates of the notebook (a version's `date`, a tasting note's, the stock's
+  "today") are still the UTC day; they are not changed by this record. A day
+  already kept is not written again; an own dish whose first version is no
   longer live in the store (deleted in another tab) gets none.
 - **The store row keeps the instant of the last write.** Like every row,
   the row of a day carries `updatedAt`, the app clock's instant to the
@@ -950,29 +953,72 @@ record in the store kind `cooked`. Schema: `cooked.schema.json`. Built on
   it: every write must be strictly newer than the row it replaces (the
   clock rule below), the planned sync of the notebook merges rows by it, the
   backup reminder counts changes by it, and the Undo of an import restores
-  by it. It is not in the export file and not shown anywhere; a coarser
-  stamp would break the clock rule. For the owner to decide whether the
-  instant of cooking may stay on the device this way.
-- **No day without its dish.** A day whose family has no live dish is
-  dropped: not exported, not kept by "replace everything" (a file of any
-  format keeps only the days of the dishes the notebook then has), not taken
-  by a merge, shown nowhere. It is not swept at start, because a start
-  writes nothing to the notebook and such a day is already invisible.
+  by it. It is not in the export file and not shown anywhere. For the owner
+  to decide whether the instant of cooking may stay on the device this way.
+- **No day without its own dish.** A day of an own dish whose family has no
+  live dish is dropped: not exported, not kept by "replace everything" (a
+  file of any format keeps only the days of the dishes the notebook then
+  has), not taken by a merge, shown nowhere. The day of a shipped dish is
+  kept as it is: this app does not know, when it reads a file, which dishes a
+  later build ships.
 - **A calendar day.** The schema's date pattern lets `2026-02-30` through;
   an import with such a day refuses the file (`invalid-record`, path
   `/date`, keyword `calendar`, `isCalendarDay`). A future day is accepted
   as it is and stands last among the dated dishes.
-- **Delete and Undo.** Deleting a dish tombstones its date with its
-  versions and notes; Undo brings it back with them.
-- **One record per family**, id derived from the family, so two devices
-  that cook the same dish write the same row and sync merges by
-  `updatedAt` (the later write wins). A record whose id is not `cooked-`
-  plus its `dish` is ignored (`cookedDates`), and one whose family has no
-  live dish is shown nowhere.
-- **In the export file since format version 4** ([export file](#export-file)):
-  merged by id like every kind (a date that differs is a conflict the user
-  decides), replaced by "replace everything" with a version 4 file, left as
-  it is by an older file, and counted by the backup reminder.
+- **Delete and Undo.** Deleting an own dish tombstones its date with its
+  versions, notes, verdict and favourite; Undo brings them back.
+- **One record per dish**, so two devices that cook the same dish write the
+  same row and sync merges by `updatedAt` (the later write wins). A record
+  whose id is not `cooked-<origin>-<dish>` is ignored (`cookedDishes`, the
+  pure function that says which dishes have a day).
+- **Before 2026-11-28 the record had no origin**: its id was `cooked-` plus
+  the family id and only own dishes had one. The local store migrates such
+  rows (schema version 1 to 2, [storage](#storage-and-migrations)); the
+  export migration 5 to 6 does the same for a file's records.
+- **In the export file since format version 4**, with the origin since
+  version 6 ([export file](#export-file)): merged by id like every kind (a
+  date that differs is a conflict the user decides), replaced by "replace
+  everything" with a version 6 file (a file older than 6 leaves the days as
+  they are), and counted by the backup reminder.
+
+## Verdict
+
+How a dish was after cooking, own or shipped, frames included (issue 43,
+[daily flow](decisions/daily-flow.md)): a stored personal record in the store
+kind `verdicts`. Schema: `verdict.schema.json`. Built on 2026-11-28.
+
+| Field     | Type                         | Required | Meaning                                                                            |
+| --------- | ---------------------------- | -------- | ---------------------------------------------------------------------------------- |
+| `id`      | id                           | yes      | `verdict-`, the origin and the id of the dish                                      |
+| `origin`  | `own` or `shipped`           | yes      | Where the dish lives                                                               |
+| `dish`    | id                           | yes      | A shipped dish's id, or the family id of an own dish (the id of its first version) |
+| `verdict` | `good`, `okay`, `not-for-me` | yes      | "Good" / "Okay" / "Not for me" ("Gut" / "Geht so" / "Nichts für mich")             |
+| `note`    | string, 1 to 120 characters  | no       | An optional line, trimmed; left out when empty                                     |
+
+- **The latest only.** One record per dish; a new verdict replaces the old
+  one, note included (the old note does not carry over). No date, no count,
+  no history ([AGENTS.md](../AGENTS.md), no food diary). Skipping the prompt
+  writes nothing; the dish page can remove the verdict (a tombstone).
+- **Per dish, not per version**, for the reason the
+  [date a dish was cooked](#date-a-dish-was-cooked) is, with the origin in the
+  id for the same reason.
+- **Who writes it**: the prompt at the end of cooking step by step and after
+  "Cooked today", and the dish page ([behaviour](behaviour.md#verdict-after-cooking)).
+- **Read through two pure functions** of the engine: `cookedDishes(records)`
+  (which dishes have a day) and `verdictOf(records, origin, dish)`; the
+  notebook offers them without the store (`cookedDishes()`, `verdictOf(origin,
+id)`), so today's ideas (issue 23) need not know how they are kept. A
+  record whose id is not `verdict-<origin>-<dish>` is ignored.
+- **No verdict without its own dish**, as for the day: a verdict of an own
+  dish whose family has no live dish is dropped on export, replace and merge;
+  a verdict of a shipped dish is kept. Deleting an own dish takes its verdict;
+  Undo brings it back.
+- **The store row keeps `updatedAt`**, as the day's row does; it is not in
+  the export file.
+- **In the export file since format version 6** ([export file](#export-file)):
+  merged by id (a verdict that differs is a conflict the user decides),
+  replaced by "replace everything" with a version 6 file, left as it is by
+  an older file, counted by the backup reminder.
 
 ## Favourite
 
@@ -1126,26 +1172,27 @@ export. One JSON file, generated by `tools/catalogue/build.mjs`
 One JSON file with everything the user entered, validated by
 `export.schema.json`.
 
-| Field           | Type     | Required | Meaning                     |
-| --------------- | -------- | -------- | --------------------------- |
-| `format`        | constant | yes      | `culina-export`             |
-| `formatVersion` | integer  | yes      | `5`                         |
-| `seedVersion`   | string   | no       | Seed data the ids refer to  |
-| `exportedAt`    | instant  | no       | Supplied by the host        |
-| `ingredients`   | array    | no       | Ingredient records          |
-| `templates`     | array    | no       | Template records            |
-| `components`    | array    | no       | Component records           |
-| `dishes`        | array    | no       | Dish records                |
-| `affinities`    | array    | no       | Affinity records            |
-| `tastings`      | array    | no       | Tasting note records        |
-| `skills`        | array    | no       | Skill state records         |
-| `cooked`        | array    | no       | Dates a dish was cooked     |
-| `favourites`    | array    | no       | Dishes marked as favourites |
+| Field           | Type     | Required | Meaning                      |
+| --------------- | -------- | -------- | ---------------------------- |
+| `format`        | constant | yes      | `culina-export`              |
+| `formatVersion` | integer  | yes      | `6`                          |
+| `seedVersion`   | string   | no       | Seed data the ids refer to   |
+| `exportedAt`    | instant  | no       | Supplied by the host         |
+| `ingredients`   | array    | no       | Ingredient records           |
+| `templates`     | array    | no       | Template records             |
+| `components`    | array    | no       | Component records            |
+| `dishes`        | array    | no       | Dish records                 |
+| `affinities`    | array    | no       | Affinity records             |
+| `tastings`      | array    | no       | Tasting note records         |
+| `skills`        | array    | no       | Skill state records          |
+| `cooked`        | array    | no       | Dates a dish was cooked      |
+| `favourites`    | array    | no       | Dishes marked as favourites  |
+| `verdicts`      | array    | no       | How a dish was after cooking |
 
 ```json
 {
   "format": "culina-export",
-  "formatVersion": 5,
+  "formatVersion": 6,
   "seedVersion": "0",
   "exportedAt": "2026-11-17T12:00:00Z",
   "components": [],
@@ -1157,7 +1204,7 @@ One JSON file with everything the user entered, validated by
   integer (the same name Mixtura uses; the issue called it
   `schemaVersion`). `seedVersion` names the seed data that ids refer to.
 - Arrays `ingredients`, `templates`, `components`, `dishes`,
-  `affinities`, `tastings`, `skills`, `cooked`, `favourites` are optional; the export holds user entities, seed entities
+  `affinities`, `tastings`, `skills`, `cooked`, `favourites`, `verdicts` are optional; the export holds user entities, seed entities
   stay in the seed.
 - **Forward compatibility.** A reader checks `format` and
   `formatVersion` **first** and refuses a higher version with a message
@@ -1209,6 +1256,21 @@ One JSON file with everything the user entered, validated by
   `parse-refuses-favourites-in-version-4`,
   `parse-an-older-reader-refuses-version-5`,
   `parse-refuses-a-favourite-with-a-date`, `round-trip-everything`.
+- **Version 6 (2026-11-28): `verdicts`, and `cooked` for shipped dishes.** The
+  [verdicts](#verdict) are the user's own and are in the file, and a
+  [day](#date-a-dish-was-cooked) now has an `origin` and an id with it. The
+  migration 5 to 6 gives every day of an older file `origin: own` and the id
+  `cooked-own-<dish>` (before, only own dishes had one); a version 5 file that
+  holds `verdicts` is refused (`unknown-field`), and an app that reads up to
+  version 5 refuses a version 6 file as newer (`newer-version`). "Replace
+  everything" with a file older than 6 leaves the verdicts as they are, and
+  the days as they are for a file older than 4 only; a file of version 4 or 5
+  replaces the days of own dishes and leaves the days of shipped dishes
+  (it has none). Vectors: `parse-reads-version-6-cooked-and-verdicts`,
+  `parse-reads-cooked-of-version-4` (migrated), `parse-refuses-verdicts-in-version-5`,
+  `parse-an-older-reader-refuses-version-6`, `parse-refuses-a-verdict-that-is-none`,
+  `round-trip-everything`. The native Linux app has no export reader
+  (it reads no file of this format), so the new version does not touch it.
 - Identity: importing never overwrites a seed entity, and a user id that
   exists is merged or replaced by the user's choice. Built in issue 18 in
   the engine (`buildExport`, `parseExport`, `planMerge`; [exchange](exchange.md)),
@@ -1333,7 +1395,7 @@ in [Stored versus derived](#stored-versus-derived) is computed.
 **Database.** One IndexedDB database `culina`. One object store per entity
 kind, named like the collections of the [export file](#export-file):
 `ingredients`, `templates`, `components`, `dishes`, `stock`, `affinities`,
-`tastings`, `skills` (technique state, see [Skill state](#skill-state)) `cooked` (see [Date a dish was cooked](#date-a-dish-was-cooked)) and `favourites` (see [Favourite](#favourite)), each with the key path `key`. The
+`tastings`, `skills` (technique state, see [Skill state](#skill-state)) `cooked` (see [Date a dish was cooked](#date-a-dish-was-cooked)), `favourites` (see [Favourite](#favourite)) and `verdicts` (see [Verdict](#verdict)), each with the key path `key`. The
 object store `stock` holds nothing since 2026-11-20: stock is the shared
 collection of a space in the database `domus`, and `stock` only held the
 items of the version before until their one move
@@ -1404,13 +1466,12 @@ rolled back when a data migration fails, so it only serves to create the
 object stores (`onupgradeneeded`), which creates every store that is
 missing and touches no row. IndexedDB's version is 1 for the first six
 kinds plus `meta` and `backup` and **2** since `tastings` was added
-(issue 50), **3** since `drafts` was added (issue 16, see [drafts](#drafts)) **4** since `skills` was added (issue 87) and **5** since `cooked` was added (2026-11-24, [date a dish was cooked](#date-a-dish-was-cooked)) and **6** since `favourites` was added (2026-11-27, [favourite](#favourite)): a browser that already holds version 1 of the database gets the
+(issue 50), **3** since `drafts` was added (issue 16, see [drafts](#drafts)) **4** since `skills` was added (issue 87) and **5** since `cooked` was added (2026-11-24, [date a dish was cooked](#date-a-dish-was-cooked)) and **6** since `favourites` was added (2026-11-27, [favourite](#favourite)) and **7** since `verdicts` was added (2026-11-28, [verdict](#verdict)): a browser that already holds version 1 of the database gets the
 new store on the next open and keeps its rows (`test/store-tastings.test.ts`
 builds the old layout and opens it). Migrations are an ordered list
 `{ from: n, to: n + 1, migrate(rows) }` of pure functions over plain data
 (`src/store/migrations/`); the schema version is 1 plus the number of
-migrations. There is none yet, and none was written for tasting notes, for skills, for the dates a dish was cooked or for the favourites (a new store changes no row):
-the data schema version stays 1 because nothing is released. A record stored by the commit before issue 50 could still hold
+migrations. There is one since 2026-11-28 (issue 43), the first: **1 to 2** gives every day a dish was cooked an origin, `own`, and moves its row from `cooked-<family>` to `cooked-own-<family>` (tombstones too); it is `migrations/index.ts`, tested in `test/store-migrate-cooked.test.ts` (the move, a second open, a store that fails half way). None was written for tasting notes, for skills, for the favourites or for the verdicts (a new store changes no row), so the data schema version is 2. A migration validates every row of the store against the current schemas: a development record that breaks them (the tastings test's fixture does) stops it with `migration-failed` and the old data stay readable. A record stored by the commit before issue 50 could still hold
 a `tastings` list inside a component or dish, since the old schema allowed
 it; such a record is neither migrated nor validated on read (only `put`
 validates), it is rejected when it is written again, and the list is

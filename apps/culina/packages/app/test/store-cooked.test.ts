@@ -29,10 +29,10 @@ const open = async (factory: IDBFactory = freshFactory(), ...clock: string[]): P
 describe('the cooked kind', () => {
   test('put, get, list and remove a record; the row is the sync record', async () => {
     const store = await open();
-    const record = cookedRecord(FAMILY, '2026-11-24');
+    const record = cookedRecord('own', FAMILY, '2026-11-24');
     expect(await store.put('cooked', record)).toMatchObject({
       ok: true,
-      row: { key: `cooked-${FAMILY}`, updatedAt: T1, value: record },
+      row: { key: `cooked-own-${FAMILY}`, updatedAt: T1, value: record },
     });
     expect(await store.list('cooked')).toEqual({ ok: true, records: [record] });
     expect((await store.remove('cooked', record.id)).ok).toBe(true);
@@ -43,10 +43,10 @@ describe('the cooked kind', () => {
     const store = await open();
     for (const bad of [
       { id: FAMILY, dish: FAMILY, date: '2026-11-24' },
-      { ...cookedRecord(FAMILY, '2026-11-24'), date: '2026-11-24T18:00:00Z' },
-      { id: `cooked-${FAMILY}`, dish: FAMILY },
-      { ...cookedRecord(FAMILY, '2026-11-24'), count: 3 },
-      { ...cookedRecord(FAMILY, '2026-11-24'), dates: ['2026-11-01'] },
+      { ...cookedRecord('own', FAMILY, '2026-11-24'), date: '2026-11-24T18:00:00Z' },
+      { id: `cooked-own-${FAMILY}`, dish: FAMILY },
+      { ...cookedRecord('own', FAMILY, '2026-11-24'), count: 3 },
+      { ...cookedRecord('own', FAMILY, '2026-11-24'), dates: ['2026-11-01'] },
     ]) {
       const done = await store.put('cooked', bad);
       expect(done.ok === false && done.error.code).toBe('invalid-record');
@@ -56,7 +56,7 @@ describe('the cooked kind', () => {
 
   test('replacing with records that name no cooked kind (a file before format 4) leaves the days', async () => {
     const store = await open();
-    const record = cookedRecord(FAMILY, '2026-11-24');
+    const record = cookedRecord('own', FAMILY, '2026-11-24');
     await store.put('cooked', record);
     expect((await store.bulk.replaceAll({ ingredients: [ONION], skills: [] })).ok).toBe(true);
     expect(await store.list('cooked')).toEqual({ ok: true, records: [record] });
@@ -67,7 +67,7 @@ describe('the cooked kind', () => {
 
   test('a new day is an unexported change for the backup reminder', async () => {
     const store = await open();
-    await store.put('cooked', cookedRecord(FAMILY, '2026-11-24'));
+    await store.put('cooked', cookedRecord('own', FAMILY, '2026-11-24'));
     expect(await changeSpan(store)).toEqual({ first: T1, last: T1 });
   });
 
@@ -75,14 +75,14 @@ describe('the cooked kind', () => {
     const factory = freshFactory();
     const a = await open(factory, T1);
     const b = await open(factory, T2);
-    await a.put('cooked', cookedRecord(FAMILY, '2026-11-24'));
+    await a.put('cooked', cookedRecord('own', FAMILY, '2026-11-24'));
     // Tab B still shows no day (its cache is older); it writes a day of its own, then clears.
-    await b.put('cooked', cookedRecord(FAMILY, '2026-11-23'));
-    expect(await a.get('cooked', `cooked-${FAMILY}`)).toEqual({
+    await b.put('cooked', cookedRecord('own', FAMILY, '2026-11-23'));
+    expect(await a.get('cooked', `cooked-own-${FAMILY}`)).toEqual({
       ok: true,
-      record: cookedRecord(FAMILY, '2026-11-23'),
+      record: cookedRecord('own', FAMILY, '2026-11-23'),
     });
-    await b.remove('cooked', `cooked-${FAMILY}`);
+    await b.remove('cooked', `cooked-own-${FAMILY}`);
     expect(await a.list('cooked')).toEqual({ ok: true, records: [] });
   });
 });
@@ -141,13 +141,13 @@ describe('a database from before the cooked kind existed', () => {
     await createLayout4(factory);
     const before = await dumpRaw(factory);
     const store = await open(factory);
-    expect(store.schemaVersion).toBe(1);
-    expect((await store.put('cooked', cookedRecord(FAMILY, '2026-11-24'))).ok).toBe(true);
+    expect(store.schemaVersion).toBe(2);
+    expect((await store.put('cooked', cookedRecord('own', FAMILY, '2026-11-24'))).ok).toBe(true);
     store.close();
     const raw = await dumpRaw(factory);
     expect(raw.ingredients).toEqual(before.ingredients);
     expect(raw.skills).toEqual(before.skills);
-    expect(raw.meta).toEqual(before.meta);
+    expect(raw.meta).toEqual([{ key: 'schemaVersion', value: 2 }]);
     expect(raw.cooked).toHaveLength(1);
   });
 
@@ -155,7 +155,7 @@ describe('a database from before the cooked kind existed', () => {
     const factory = freshFactory();
     const store = await open(factory);
     await store.put('ingredients', ONION);
-    await store.put('cooked', cookedRecord(FAMILY, '2026-11-24'));
+    await store.put('cooked', cookedRecord('own', FAMILY, '2026-11-24'));
     store.close();
     const before = await dumpRaw(factory);
     // The layout number of the older build is lower than the database's: a VersionError, which
@@ -165,7 +165,7 @@ describe('a database from before the cooked kind existed', () => {
     const again = await open(factory);
     expect(await again.list('cooked')).toEqual({
       ok: true,
-      records: [cookedRecord(FAMILY, '2026-11-24')],
+      records: [cookedRecord('own', FAMILY, '2026-11-24')],
     });
   });
 

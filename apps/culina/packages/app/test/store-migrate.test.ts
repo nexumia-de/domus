@@ -38,8 +38,8 @@ const seeded = async () => {
 };
 
 describe('the shipped migrations', () => {
-  test('there are none yet and the schema is version 1', () => {
-    expect(MIGRATIONS).toEqual([]);
+  test('the one shipped migration is 1 to 2 (the tests of it: store-migrate-cooked.test.ts)', () => {
+    expect(MIGRATIONS.map((m) => [m.from, m.to])).toEqual([[1, 2]]);
   });
 });
 

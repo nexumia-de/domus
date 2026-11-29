@@ -1,6 +1,6 @@
 {
   "id": "round-trip-everything",
-  "description": "Three versions of a component, a variation, a dish, ingredients and two tasting notes survive build, text and parse unchanged, and the date a dish was cooked, and the favourites",
+  "description": "Three versions of a component, a variation, a dish, ingredients and two tasting notes survive build, text and parse unchanged, and the day a dish was cooked (own and shipped), the favourites and the verdicts",
   "inputs": {
     "kind": "export_round_trip",
     "records": {
@@ -204,9 +204,16 @@
       ],
       "cooked": [
         {
-          "id": "cooked-u-00000000-0000-4000-8000-000000000014",
+          "id": "cooked-own-u-00000000-0000-4000-8000-000000000014",
+          "origin": "own",
           "dish": "u-00000000-0000-4000-8000-000000000014",
           "date": "2026-11-17"
+        },
+        {
+          "id": "cooked-shipped-bratkartoffeln",
+          "origin": "shipped",
+          "dish": "bratkartoffeln",
+          "date": "2026-11-18"
         }
       ],
       "favourites": [
@@ -220,20 +227,39 @@
           "origin": "shipped",
           "dish": "bratkartoffeln"
         }
+      ],
+      "verdicts": [
+        {
+          "id": "verdict-shipped-bratkartoffeln",
+          "origin": "shipped",
+          "dish": "bratkartoffeln",
+          "verdict": "good",
+          "note": "less salt"
+        }
       ]
     },
     "exportedAt": "2026-11-18T08:00:00Z"
   },
   "expected": {
-    "kinds": ["ingredients", "components", "dishes", "tastings", "skills", "cooked", "favourites"],
+    "kinds": [
+      "ingredients",
+      "components",
+      "dishes",
+      "tastings",
+      "skills",
+      "cooked",
+      "favourites",
+      "verdicts"
+    ],
     "counts": {
       "ingredients": 2,
       "components": 4,
       "dishes": 1,
       "tastings": 2,
       "skills": 2,
-      "cooked": 1,
-      "favourites": 2
+      "cooked": 2,
+      "favourites": 2,
+      "verdicts": 1
     },
     "fileName": "cooks-notebook-2026-11-18.json"
   },

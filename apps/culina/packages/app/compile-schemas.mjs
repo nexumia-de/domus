@@ -21,6 +21,7 @@ export const KINDS = {
   skills: 'skill',
   cooked: 'cooked',
   favourites: 'favourite',
+  verdicts: 'verdict',
 };
 
 /** Validators that check no stored record: the recipe import format (decision ai-prompt-import). */

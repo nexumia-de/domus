@@ -36,9 +36,9 @@ date) into the document named at its end.
 - [ ] A space on the real GitHub storage, and WebDAV against a real
       server: nothing was run against either ([roadmap](roadmap.md), goals
       4 to 8).
-- [ ] The deploy with the real Cloudflare token, and the ruleset of
-      this repository ([deployment](deployment.md),
-      [development](development.md#open-points)).
+- [ ] The deploy with the real Cloudflare token ([deployment](deployment.md),
+      [development](development.md#open-points)). The ruleset was
+      imported from `.github/rulesets/main.json` on 2026-11-29.
 - [ ] Tags: `materia-v0.2.0` and `materia-v0.3.0` are not on the
       remote; the release tags `<app>-v<version>` of the native apps.
 
