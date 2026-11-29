@@ -22,7 +22,7 @@ export const staplesSection = (): HTMLElement => {
   const staples = listStock().filter(isBareStaple);
   if (staples.length === 0) section.append(el('p', 'note-quiet', t.staplesNone));
   else {
-    const list = el('ul', 'rows stock-staples-rows');
+    const list = el('ul', 'stock-staples-rows');
     list.setAttribute('aria-label', t.staplesListLabel);
     const named = staples
       .map((i) => ({ id: i.id, name: stockLookup.name(i.ref) ?? t.gone }))

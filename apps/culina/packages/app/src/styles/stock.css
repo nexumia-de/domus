@@ -158,8 +158,9 @@
   min-height: 44px;
   padding: var(--sp-1) var(--sp-2);
   color: var(--text);
+  background: var(--surface);
   border: 1px solid var(--divider);
-  border-radius: var(--radius-s, 6px);
+  border-radius: var(--radius-sm);
   overflow-wrap: anywhere;
 }
 
