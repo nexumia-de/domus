@@ -19,6 +19,7 @@ const TEXT = {
     undo: 'Undo',
     salt: 'Salt',
     honey: 'Honey',
+    eggs: 'Eggs',
     dish: 'Pan-fried meat loaf',
     open: 'Put on the shopping list',
     go: 'Set up your staples',
@@ -35,6 +36,7 @@ const TEXT = {
     undo: 'Rückgängig',
     salt: 'Salz',
     honey: 'Honig',
+    eggs: 'Eier',
     dish: 'Frikandelle',
     open: 'Auf die Einkaufsliste',
     go: 'Grundvorrat einrichten',
@@ -49,8 +51,15 @@ const load = async (page, origin, hash) => {
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
 const box = (page, name) => page.getByRole('checkbox', { name: new RegExp(`^${name}`) });
-const waitItems = (page, count) =>
-  page.waitForFunction(async (n) => (await globalThis.__culinaStock.items()).length === n, count);
+// Polled here: page.waitForFunction does not await an async predicate (a promise is truthy), so
+// it returned at once and the next page load cut the save short.
+const waitItems = async (page, count) => {
+  for (let i = 0; i < 200; i++) {
+    if ((await stockItems(page)).length === count) return;
+    await page.waitForTimeout(25);
+  }
+  throw new Error(`the stock did not reach ${count} items`);
+};
 const fits = async (page, label) => {
   const o = await overflow(page);
   check(o.scroll <= 0 && o.wide.length === 0, `${label}: no horizontal scroll (${o.wide})`);
@@ -135,6 +144,10 @@ const run = async (browser, origin, lang) => {
   check(
     asked.some((l) => l.startsWith(t.salt)),
     `${label}: unticked salt is asked for (${asked.join(' | ')})`,
+  );
+  check(
+    !asked.some((l) => l.startsWith(t.eggs)),
+    `${label}: the staple "Egg" covers the dish's whole eggs (${asked.join(' | ')})`,
   );
 
   await load(page, origin, 'stock/staples');

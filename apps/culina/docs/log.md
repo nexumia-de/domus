@@ -4,6 +4,7 @@
 
 - **Built**: "Your staples" (`#/stock/staples`): a preselection of 31 catalogue ingredients, all ticked, untick and add by the catalogue search, saved as items that are there and always there with Undo; a one-time offer on Cook; the stock screen leads with the staples by name and calls the rest "Other things". Replaces the two-entry staples section. Tests: `test/staples.test.ts`, `e2e/staples.mjs`; `e2e/stock.mjs` and `e2e/everyday-stock.mjs` follow the new list.
 - **Decided by the agent, for the owner's review**: the 31 entries (a judgement, written by an AI model, read by another agent: see root `docs/reviews.md`); an always-there item with an amount or date stays among "Other things"; the offer on Cook is remembered on the device, not in the notebook.
+- **Fixed in review** (`e2e/staples.mjs`): `waitItems` used `page.waitForFunction` with an async predicate, which Playwright does not await (a promise is truthy), so it returned at once and the next page load cut the save short: the flaky CI failure of 2026-11-28 and the eggs and butter the dish page asked for although they were staples. It now polls the stored items. A new check says the staple "Egg" covers the dish's whole eggs.
 
 ## 2026-11-28 (frameworks, after Cook Well)
 
