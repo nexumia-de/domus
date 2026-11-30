@@ -6,6 +6,7 @@
 - **Not wired**: today's ideas (issue 23) are not merged; `seasonalDishes` is built and tested and waits for them.
 - **Decided by the agent** (best practice, owner delegated on 2026-11-30; [decision](decisions/season-table.md), listed in [season table](season-table.md#decided-while-building)): only harvest months count as "in season now"; onions, garlic and shallots, imported produce and what grows the year round have no entry; an optional line is not counted on the dish page; forms that keep below an entry (split peas, dried chiles) get an entry without months.
 - **Tests**: seven engine vectors (`vectors/season/`), `test/season-table.test.ts`, `e2e/dish-season.mjs`. Not proved: that a month is right; a real device's clock.
+- **Second reading** of the table by an agent that wrote none of it: every row read, no month changed; from general knowledge, from no calendar. Recorded in the root [reviews](../../../docs/reviews.md).
 
 ## 2026-11-30 (without shopping, issue 69)
 

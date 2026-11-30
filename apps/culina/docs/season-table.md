@@ -123,6 +123,9 @@ first, then here.
 ## Who read it, and what nobody verified
 
 The writer and the second reader are recorded in the root
-[reviews](../../../docs/reviews.md). Not verified by anyone: every month
-against a seasonal calendar or a grower; the choice of what has an entry;
-the German wording by a native speaker.
+[reviews](../../../docs/reviews.md). The second reader, an agent that
+wrote none of the table, read every row on 2026-11-30 against its own
+general knowledge and changed no month; that is a second judgement, not
+a source. Not verified by anyone: every month against a seasonal
+calendar or a grower; the choice of what has an entry; the German
+wording by a native speaker.
