@@ -47,8 +47,14 @@ own Back button for each step.
 
 ## Home
 
-The apps first (`.apps`: Drink Builder at `mixtura/`, Cook's Workbench at
-`culina/`, as before), then **Sync**: one sentence on what it is for, then the
+The header says **Household**; the page's own heading of the same word is
+there for the outline and assistive technology only (`.visually-hidden`), so
+the name is on the screen once. The apps first (`.apps`: Drink Builder at
+`mixtura/`, Cook's Workbench at `culina/`, Shopping List at `emptio/`): each
+card shows the app's own icon, which carries its accent (`<app>/icons/icon.svg`
+from the app's folder at the address, decorative, 40 px), the name, one line on
+what it is for, and a chevron that says it opens. Then **Sync**: one sentence
+on what it is for, then the
 spaces on this device. Each is a card that links to the space: its name, its
 storage in words (`GitHub: owner/name`, `WebDAV: host/path`, never a user name
 or token), and the state of its last cycle:
@@ -67,11 +73,15 @@ state: it has no cycle, so no state and no failure.
 Without a space the empty state says in two sentences what a space is (a group
 of people and what they share; every device that knows the secret keeps the same
 data in step, through a storage chosen by the person, encrypted, and nothing
-leaves the device until a space is created or joined) and offers **Create a
-space** and **Join with a link**. The second button moves to the field of the
-same name that is always below: a text field for the pasted invite link (the
-whole link, the `#/join/…` end of it, or what the address bar showed). A text
-that is no invite is refused on the spot with the sentence of its error.
+leaves the device until a space is created or joined).
+
+Below the spaces or the empty state: **Create a space** and **Join with a
+link**, with or without a space, also when the spaces could not be read. The
+second button opens and closes the form for the pasted invite link
+(`aria-expanded`; the form is closed at first, so the words are on the screen
+once) and puts the focus into its field: the whole link, the `#/join/…` end of
+it, or what the address bar showed. A text that is no invite is refused on the
+spot with the sentence of its error.
 
 ## Create a space
 
@@ -295,6 +305,16 @@ Where the brief was open, wrong or silent:
   `StorageDeps` of the host package got an optional `apiBase` (tested), the app
   passes its build constant to `adapterFor`, `findRepositories` and `testGithub`.
   It is never read from a stored space or an invite.
+- **Home shows each thing once** (issue 59, decided by best practice for the
+  owner on 2026-11-30). The page keeps its `h1` for the outline, the document
+  title and the focus after a route change, but hidden from the screen, because
+  the header already says the name. Of the two ways to join, the button stays
+  and opens the form: a first visit is shorter, and with spaces on the device
+  joining another is still one tap away. The app cards read the icon from the
+  app's folder instead of a copy in Household, so an icon cannot drift from
+  its app; the card takes no colour of its own, the icon is the accent. To go
+  back: drop `visually-hidden` in `screens/home.ts`, or remove `hidden` from
+  the form in `screens/home-join.ts`.
 - **QR code**: drawn with a few lines of our own on `qrcode-generator`'s matrix.
   Mixtura has an equivalent; by the repository's rule ("what two apps need moves
   to a shared package, never as a copy") the two should become one function in

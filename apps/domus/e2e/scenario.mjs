@@ -134,6 +134,36 @@ export async function scenario(browser, run) {
     (await a.getByRole('button', { name: t.home.join }).count()) === 1,
     'home: offers "Join with a link"',
   );
+  // Each thing once on the screen (issue #59): the name is in the header, so the page's own
+  // heading is there for the outline but takes no room; the join form is closed until asked for.
+  const visible = async (page, text) =>
+    page.getByText(text, { exact: true }).filter({ visible: true }).count();
+  const box = await a.locator('h1').boundingBox();
+  ok(
+    box !== null && box.width <= 1 && box.height <= 1,
+    `home: the heading is not shown below the header that already says "${t.appName}"`,
+  );
+  ok((await visible(a, t.home.join)) === 1, 'home: "Join with a link" is on the screen once');
+  ok(
+    !(await a.locator('[data-testid=join-form]').isVisible()),
+    'home: the join form is closed at first',
+  );
+  await a.waitForFunction(() =>
+    [...document.querySelectorAll('.apps img')].every((img) => img.complete),
+  );
+  const cards = await a.$$eval('.apps a', (list) =>
+    list.map((x) => ({
+      icon: x.querySelector('img.app-icon')?.getAttribute('src'),
+      shown: (x.querySelector('img.app-icon')?.naturalWidth ?? 0) > 0,
+      chevron: getComputedStyle(x, '::after').content !== 'none',
+    })),
+  );
+  ok(
+    cards.map((card) => card.icon).join() ===
+      'mixtura/icons/icon.svg,culina/icons/icon.svg,emptio/icons/icon.svg' &&
+      cards.every((card) => card.shown && card.chevron),
+    "home: every app card has the app's icon and a chevron",
+  );
   ok(
     (await a.evaluate(() => document.querySelector('link[rel=manifest]'))) === null,
     'home: no manifest',
@@ -143,6 +173,21 @@ export async function scenario(browser, run) {
     'home: no service worker',
   );
   await looked(a, 'home-empty');
+
+  // The button opens the form and says so; the field has the focus.
+  await a.click('[data-testid=join-open]');
+  ok(
+    (await a.locator('[data-testid=join-form]').isVisible()) &&
+      (await a.locator('[data-testid=join-open]').getAttribute('aria-expanded')) === 'true' &&
+      (await a.evaluate(() => document.activeElement?.getAttribute('data-testid'))) ===
+        'join-input',
+    'home: "Join with a link" opens the form with the focus in its field',
+  );
+  ok(
+    (await visible(a, t.home.join)) === 1,
+    'home: with the form open "Join with a link" is still there once',
+  );
+  await looked(a, 'home-join-open');
 
   // The paste field: a bad link is told in words, on the spot.
   await a.fill('[data-testid=join-input]', 'https://example.org/nothing');
@@ -423,6 +468,8 @@ export async function scenario(browser, run) {
   await b.getByText(t.join.errors.empty, { exact: true }).waitFor();
   ok(true, 'join: no data at all has its own message');
   await b.goto(`${origin}/`);
+  // With a space on the device the button is there too.
+  await b.click('[data-testid=join-open]');
   await b.fill('[data-testid=join-input]', withAccess);
   await b.click('[data-testid=join-form] button[type=submit]');
   await b.waitForSelector('[data-testid=open-existing]');
