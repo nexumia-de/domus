@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-30: Mixtura's drinks list (issue 60, pull request 86)
+
+- **Written by**: two runs of one agent (Claude Code, Fable 5.2), one after the other. The first wrote the code (`screens/browse/drink-line.ts` with its unit test, the strings, the `outlined` option of the menu button, the new checks in `e2e/browse.mjs`) and was interrupted; the second kept that diff, fixed its format and lint failures, wrote the docs and opened the pull request. Nobody but the reviewer read the first run's code as a whole.
+- **Reviewed by**: a third run (Fable 5.2) that wrote none of it: the diff against the issue and the rules; `npm run check:mixtura`; `npm run e2e -w mixtura`; the list at 360 x 720 and 1200 x 800 (light) looked at.
+- **Findings, fixed on the branch**: the recorded screenshots `app-drinks-list-*` (also the install dialog's) and `app-drinks-filtered-*` still showed "No template" and the bare Sort icon; both pairs are taken again with `e2e/browse.mjs --docs`. This entry was missing.
+- **Counts**: Mixtura app unit tests pass with the three new ones of `drink-line.test.ts`; the browser chain passed in two pieces, never in one run: `editor.mjs` timed out once at 360 or 1200 px waiting for the import preview and once more at 1200 x 800, then passed three times in a row alone; the rest of the chain from `versions.mjs` passed (475 checks). The same wait is issue [85](https://github.com/nexumia-de/domus/issues/85); no file of the import changed here.
+- **Not verified by anyone**: that each of the four later new checks fails on the old source (the run there stops at the first, the hint that does not fit); dark mode by eye; a device; a screen reader reading the field's name; the pinned Chromium build (1243 was used, also for the four screenshots, the other recorded screenshots that show the list - sort menu, makeable, alcohol filters - are older and still show the old row line).
+
 ## 2026-11-28: Culina staples list (issue 39)
 
 - **Written by**: the lead agent (Sonnet 5.5), from its own knowledge: `apps/culina/packages/app/src/stock/staples.ts`, 32 catalogue ids for what a central European home kitchen usually has. A judgement, no source; the screen says so.

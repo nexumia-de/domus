@@ -3,6 +3,7 @@
 ## 2026-11-30 (drinks list)
 
 - **Update**, issue 60 of nexumia-de/domus ([browse screens](screens-browse.md), [UI strings](ui-strings.md)): a row of the drinks list and of the family list leaves the template out when the drink has none, instead of "No template" (`screens/browse/drink-line.ts`, `test/drink-line.test.ts`); the search hint is "Search drinks", which fits the field at 360 px, and the full sentence "Search drinks by name, ingredient or tag" is the field's accessible name; Sort is outlined like Filters. `e2e/browse.mjs` checks all three at 360 × 720 and 1200 × 800. Not done: makeable or rating on the second line (makeable is already a tag on the row). Not verified: a device, a screen reader.
+- **Update** (review of pull request 86): the recorded screenshots `app-drinks-list-*` and `app-drinks-filtered-*` are taken again with `node e2e/browse.mjs <size> --docs` (Chromium build 1243, not the pinned one); the other screenshots that show the list are not ([screenshots](screenshots.md)). Record of who did and checked what: [reviews](../../../docs/reviews.md).
 
 ## 2026-11-28 (design of the family)
 
