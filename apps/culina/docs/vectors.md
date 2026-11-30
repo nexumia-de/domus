@@ -277,6 +277,19 @@ dates and names.
 | `cooked_dates`  | `records`                         | `dates`: family id to day; a record with a stray id is left out |
 | `cooked_order`  | `dishes`: `name`, optional `date` | `names` sorted by `byNotCookedForLong`, then by name            |
 
+## Kinds of the season (2026-11-30)
+
+Folder: `packages/engine/vectors/season/`, run by `test/season-vectors.test.ts`.
+Rules: [season table](season-table.md#rules). Invented ids and months; no
+vector uses the shipped table. Every vector carries `table` (id to
+`months` and optional `stored`) and `parents` (id to the id above it).
+
+| `kind`          | Inputs                                   | Expected                                                                     |
+| --------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `season_of`     | `ids`, `months`                          | `states`: per id one of `fresh`, `stored`, `out` or `null` per month         |
+| `season_in`     | `ids`, `month`                           | `in_season`: the entries harvested in the month, in the order met, each once |
+| `season_dishes` | `dishes`: `id`, `produce` (ids); `month` | `dishes`: `id` and `inSeason`, most entries first; a dish with none left out |
+
 ## Kinds of favourites (2026-11-27)
 
 Folder: `packages/engine/vectors/favourites/`, run by `test/favourites-vectors.test.ts`.

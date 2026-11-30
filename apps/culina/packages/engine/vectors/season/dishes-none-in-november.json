@@ -1,0 +1,14 @@
+{
+  "id": "dishes-none-in-november",
+  "description": "The same asparagus dish in November is not offered: nothing of it is in season, so the list is empty.",
+  "inputs": {
+    "kind": "season_dishes",
+    "table": { "asparagus": { "months": [4, 5, 6] } },
+    "parents": {},
+    "dishes": [{ "id": "asparagus-soup", "produce": ["asparagus"] }],
+    "month": 11
+  },
+  "expected": { "dishes": [] },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

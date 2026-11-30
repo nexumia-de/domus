@@ -1400,6 +1400,38 @@ a mark without its dish), `e2e/dish-favourite.mjs` (360 px, English and
 German). Not verified: a screen reader on the star and the status line, a real
 device, desktop width.
 
+## In season
+
+Since 2026-11-30 (issue 41). The table and its rules:
+[season table](season-table.md).
+
+- **One quiet line on the dish page** of either origin, under the
+  characters and above the portions: "In season now: Asparagus, Peas"
+  ("Hat jetzt Saison: Spargel, Erbsen"), followed in muted text by "The
+  app's judgement, for Germany." ("Einschätzung der App, für
+  Deutschland."). `src/screens/season-line.ts`, `src/season/dish.ts`.
+- **What is named**: the entries of the season table that the dish's
+  ingredient lines stand for and that are harvested in the cook's
+  calendar month, in the order of the lines, each once, by the entry's
+  name ("Tomatoes" for two tomato lines; the cook's own green asparagus
+  as "Asparagus"). An optional line is not counted.
+- **Nothing is drawn** when nothing of the dish is harvested this month:
+  there is no "out of season", and produce sold from store (potatoes in
+  November) is not named.
+- **The month** is that of `localToday()`, the device's calendar day on
+  the app's clock; the line is drawn again with the page.
+- The line is text, no control, and is the same at 360 px and at desktop
+  width.
+
+Tests: `packages/engine/test/season-vectors.test.ts` (the rules, on
+invented tables), `test/season-table.test.ts` (the shipped file against
+the catalogue, asparagus in May and in November, what a page names),
+`e2e/dish-season.mjs` (360 px, English and German, injected clock: an own
+asparagus dish in May and November, the shipped gratin in August and
+November). Not verified: that a month of the table is right (a judgement,
+from no source), a real device's clock, a screen reader, the native
+Linux app (it has no such line).
+
 ## Dishes like this
 
 Since 2026-11-24, on the page of every dish (a shipped dish, a frame as
