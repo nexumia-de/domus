@@ -128,8 +128,13 @@ button.danger {
 
 .filter-chip[aria-pressed='true']::after,
 .chip:has(input:checked)::after {
-  /* A tick (as text, never an emoji) on a badge at the corner: it takes no room in the row. */
+  /*
+   * A tick (as text, never an emoji) on a badge at the corner: it takes no room in the row. The
+   * second line gives it an empty spoken text where the browser knows how: pressed or checked
+   * already says it. A browser that does not know the form keeps the first line.
+   */
   content: '\2713\fe0e';
+  content: '\2713\fe0e' / '';
   position: absolute;
   top: calc(-1 * var(--sp-1));
   right: calc(-1 * var(--sp-1));

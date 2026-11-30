@@ -177,6 +177,10 @@ export async function viewStage(run, { page }) {
     );
   }
   await page.emulateMedia({ colorScheme: null });
+  await ok(run, 'filter: the tick is drawn only, it is not in the names of the chips', async () => {
+    const names = await page.locator('.list-tools').ariaSnapshot();
+    return names.includes('[pressed]') && !names.includes('\u2713');
+  });
   await ok(run, 'filter: with one urgency shown its heading is not drawn again', async () => {
     const drawn = () =>
       page.evaluate(() =>

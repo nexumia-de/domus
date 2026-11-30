@@ -98,7 +98,9 @@ entry, the shared order or any other device.
   on one row at 360 px). The urgency chips of the add field and the
   entry screen look the same. "Now" carries its meaning as a dot
   beside the word, shown or not, never as the chip's fill
-  ([design](../../../docs/design.md#controls)).
+  ([design](../../../docs/design.md#controls)). The tick is drawn only:
+  it is not part of the chip's name (CSS `content` with an empty spoken
+  text), since pressed or checked already says it.
 - **A heading that only repeats the chip is not drawn**: with one
   urgency shown, its section heading stays in the outline for a screen
   reader but is not drawn.
@@ -235,7 +237,8 @@ has a storage no request leaves the address.
   filter and sort and their survival of a reload, and in both colour
   schemes that the shown chips share one look with a tick and that the
   others have neither (computed styles; a greyscale screenshot was
-  looked at once by an agent, 2026-11-30).
+  looked at once by an agent, 2026-11-30), and that the tick is not in
+  the chips' names (Chromium's accessibility tree, no screen reader).
   Not proven: the real GitHub, a phone with its keyboard up, an
   installed app, two real devices, another browser than
   Chromium, contrast, a screen reader, real touch.
