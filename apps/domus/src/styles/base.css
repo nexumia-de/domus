@@ -62,6 +62,18 @@ main:focus {
   outline-offset: var(--focus-offset);
 }
 
+/* For assistive technology and the outline only: on the page, not on the screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
   left: var(--sp-2);

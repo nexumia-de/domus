@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30 (start page)
+
+- **Update**: Home shows each thing once (issue 59). The heading "Household" under the header of the same word is kept for the outline but not shown; **Join with a link** is one button that opens the form (closed at first, also offered when spaces exist or could not be read); the app cards show the app's icon from its folder (`<app>/icons/icon.svg`), and a chevron. New files `screens/app-list.ts` and `screens/home-join.ts`. Browser checks: the heading takes no room, the join words are visible once before and after opening, the button opens the form with the focus in the field, every card has a loaded icon and a chevron. Household is served alone in its own checks, so a plain square stands in for each icon there; `npm run e2e:site` checks that the real icons load. Looked at in Chromium at 360 × 720 (English, German, light, dark) and 1200 × 800 on the built site; no device, no screen reader. [Screens](screens.md#home).
+
 ## 2026-11-27 (ratings)
 
 - **Update**: a space's screen has the card **Who uses this device**: pick a person of the space or add yourself ([persons](../../../packages/host/docs/persons.md)); adding one syncs the space. Flow test: a person added on one device is offered on a joining one.

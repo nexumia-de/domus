@@ -74,6 +74,9 @@ Local data belongs to the address, not to an app. Checked by
 `npm run e2e:site` (`scripts/site-e2e.mjs`, Chromium, 360 x 720), which
 serves `./dist` the way Cloudflare does:
 
+- the Household page at the root shows every app's icon, read from the
+  app's folder (`<app>/icons/icon.svg`), so an app's build must keep that
+  file there;
 - every app is controlled by the service worker of its own folder, and
   there is one scope per app and none above them;
 - every app's cache is still there after the others activated, in both
