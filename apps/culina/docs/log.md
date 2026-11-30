@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30 (browser check waits, issue 76)
+
+- **Fix of a browser check** (`e2e/editor.mjs`, the app was not changed): after "Discard changes" in the cycle check, the wait for an empty drafts store was a `page.waitForFunction` with an async predicate, which Playwright does not await (a promise is truthy), so it returned at once. It now polls the number of drafts from Node (`waitNoDrafts`, as `waitItems` in `e2e/staples.mjs`) and fails with a sentence after 5 s. Seen: with the wanted count changed to one that never comes, the editor checks fail with that sentence; unchanged, all 46 pass. Not proved: that the old wait ever let a check fail. The same pattern in `e2e/everyday-stock.mjs` and `e2e/stock.mjs` is issue 89 of nexumia-de/domus.
+
 ## 2026-11-30 (season table, issue 41)
 
 - **Built** ([season table](season-table.md), [behaviour](behaviour.md#in-season)): `packages/app/data/seasons.json`, 65 entries of fresh produce with the months of harvest and, for eleven, the months from store, for Germany and central Europe; written by an AI model, from no source, and marked in the app as its judgement. The engine reads it with the month passed in (`seasonOf`, `inSeason`, `seasonKey`, `seasonalDishes`, new exports of `@culina/engine`). The dish page of either origin shows one quiet line "In season now: …" with "The app's judgement, for Germany."

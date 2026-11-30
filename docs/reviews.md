@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-30: review of pull request 94 (browser check waits, issue 76)
+
+- **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): `waitNoDrafts` in `apps/culina/packages/app/e2e/editor.mjs`, `waitSettings` and the new `spacesSetting` in `apps/mixtura/packages/app/e2e/store.mjs`, the log entries of both apps. A later run of the sprint merged `main` into the branch and stopped ("WIP" commit); nothing beyond the merge was in it.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against the issue and the rules, checked that the keys and values waited for (`theme` `dark`, `units` `us`, `spaces`) are the ones the app writes, and that the settings are read only once the database `mixtura` exists, so the check never creates it before the app does. It changed the wanted units to a value that never comes: `store.mjs` stopped after about 10 s with "the settings did not reach: the theme dark and the units us are stored".
+- **Findings**: none in the code. The branch conflicted with `main` in Culina's `docs/log.md` (both entries kept) and this entry was missing; both are added by the reviewer.
+- **Counts**: `check:culina` passes (engine 1320 tests, app 1367, native 26); `check:mixtura` passes (1677, 505 and 13 tests); `npm run e2e -w culina` passes (2371 lines "ok", none failing); Mixtura `e2e/store.mjs` passes at 360 x 720 and 1200 x 800 (36 checks each). The whole Mixtura e2e was not run by the reviewer.
+- **Not verified by anyone**: that the old waits ever let a check fail (no run failed on `main` either); Culina's new wait failing when the drafts stay (seen by the writer only); a real device (run with the pinned Chromium 1255, headless); the same pattern in five more waits is issue [89](https://github.com/nexumia-de/domus/issues/89).
+
 ## 2026-11-30: Culina's season table and "In season now" (issue 41, pull request 93)
 
 - **Written by**: one agent of the cloud sprint (Claude Code), from its own general knowledge, from no seasonal calendar: `apps/culina/packages/app/data/seasons.json`, 65 entries of fresh produce with the months of harvest (11 with months from store) and 3 entries without months, for Germany and central Europe; the engine's rules (`apps/culina/packages/engine/src/season/`) and their seven vectors, the line on the dish page, the tests and the docs. A second agent of the sprint (Claude Code) took the work over uncommitted, brought it up to `main`, wrote the [decision](../apps/culina/docs/decisions/season-table.md) and opened the pull request; it read the table for plausibility only.

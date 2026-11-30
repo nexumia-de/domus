@@ -68,22 +68,27 @@ const dump = (page, stores) =>
 
 /** Mixtura's stores of before version 6; stock is a collection of a space now. */
 const STOCK_STORES = ['places', 'stock', 'storages', 'bindings'];
+/** The settings by key, read without the app; none while the database is not there yet. */
+const settings = async (page) => {
+  const there = await page.evaluate(async () =>
+    (await indexedDB.databases()).some((d) => d.name === 'mixtura'),
+  );
+  if (!there) return {};
+  const data = await dump(page, ['settings']);
+  return Object.fromEntries(data.settings.map((r) => [r.key, r.value]));
+};
+// Polled from Node: page.waitForFunction does not await a predicate that returns a promise (a
+// promise is truthy), so such a wait returns at once.
+const waitSettings = async (page, done, what) => {
+  for (let i = 0; i < 400; i++) {
+    if (done(await settings(page))) return;
+    await page.waitForTimeout(25);
+  }
+  throw new Error(`the settings did not reach: ${what}`);
+};
 /** Waits for the device setting `spaces`: it is written behind the first read of the stock. */
 const spacesSetting = (page) =>
-  page.waitForFunction(
-    () =>
-      new Promise((done) => {
-        const open = indexedDB.open('mixtura');
-        open.onsuccess = () => {
-          const get = open.result.transaction('settings').objectStore('settings').get('spaces');
-          get.onsuccess = () => {
-            open.result.close();
-            done(get.result !== undefined);
-          };
-        };
-        open.onerror = () => done(false);
-      }),
-  );
+  waitSettings(page, (kept) => kept.spaces !== undefined, 'the setting spaces is written');
 
 // 1. An empty database: the app starts, a setting survives a reload.
 {
@@ -102,10 +107,11 @@ const spacesSetting = (page) =>
   );
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await page.getByRole('button', { name: 'US', exact: true }).click();
-  await page.waitForFunction(async () =>
-    (await window.indexedDB.databases()).some((d) => d.name === 'mixtura'),
+  await waitSettings(
+    page,
+    (kept) => kept.theme === 'dark' && kept.units === 'us',
+    'the theme dark and the units us are stored',
   );
-  await page.waitForTimeout(300);
   await page.reload();
   await ready(page);
   await page.getByRole('button', { name: 'US', exact: true }).waitFor();
