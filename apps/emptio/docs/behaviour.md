@@ -92,6 +92,16 @@ entry, the shared order or any other device.
   counted (chip count, and "Show 3 more for Sometime" below the list,
   one tap shows them). Each chip toggles. Nothing selected says so.
   Bought entries are always listed.
+- **A shown chip has one look**, whatever it means: the accent's border
+  and ground, bold, and a tick badge at its corner, so it is told apart
+  without colour (the badge takes no room: the three German words stay
+  on one row at 360 px). The urgency chips of the add field and the
+  entry screen look the same. "Now" carries its meaning as a dot
+  beside the word, shown or not, never as the chip's fill
+  ([design](../../../docs/design.md#controls)).
+- **A heading that only repeats the chip is not drawn**: with one
+  urgency shown, its section heading stays in the outline for a screen
+  reader but is not drawn.
 - **Sort**: _Store order_ (default, rule 1: urgency, then category with
   its heading, then name); _Urgency_ (sections by urgency, by name, no
   category headings); _Name_ (one flat list A to Z, the urgency on each
@@ -222,7 +232,10 @@ has a storage no request leaves the address.
   per page with back arrow, the sync icon and its error banner with
   Retry (against the fake storage forced to fail), the toast in both
   colour schemes, above the add field, with Undo and its timing, each
-  filter and sort and their survival of a reload.
+  filter and sort and their survival of a reload, and in both colour
+  schemes that the shown chips share one look with a tick and that the
+  others have neither (computed styles; a greyscale screenshot was
+  looked at once by an agent, 2026-11-30).
   Not proven: the real GitHub, a phone with its keyboard up, an
   installed app, two real devices, another browser than
   Chromium, contrast, a screen reader, real touch.

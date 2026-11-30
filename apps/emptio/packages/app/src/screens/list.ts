@@ -288,7 +288,12 @@ export function listScreen(ctx: Ctx): Screen {
       const section = h(
         'section',
         { class: `step step-${step}` },
-        h('h2', { class: 'step-title' }, t.priority[step]),
+        // With one urgency shown the heading would only repeat its chip: kept for the outline.
+        h(
+          'h2',
+          { class: view.shown.length === 1 ? 'step-title visually-hidden' : 'step-title' },
+          t.priority[step],
+        ),
       );
       // An entry whose category is gone or hidden is listed where rule 1 puts it: with the last.
       let at = -1;

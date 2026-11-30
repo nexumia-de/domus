@@ -137,6 +137,59 @@ export async function viewStage(run, { page }) {
       );
     },
   );
+  // Issue 57: "Now" had a fill of its own, so two different chips looked selected.
+  const looks = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.filter-chip')].map((el) => {
+        const style = getComputedStyle(el);
+        return {
+          pressed: el.getAttribute('aria-pressed') === 'true',
+          now: el.classList.contains('chip-now'),
+          look: `${style.backgroundColor} ${style.borderTopColor} ${style.fontWeight}`,
+          tick: getComputedStyle(el, '::after').content !== 'none',
+          dot: getComputedStyle(el, '::before').content !== 'none',
+        };
+      }),
+    );
+  const oneLook = (chips) => {
+    const on = chips.filter((c) => c.pressed);
+    const off = chips.filter((c) => !c.pressed);
+    return (
+      on.length > 0 &&
+      off.length > 0 &&
+      on.every((c) => c.look === on[0].look && c.tick) &&
+      off.every((c) => c.look !== on[0].look && !c.tick) &&
+      chips.every((c) => c.dot === c.now)
+    );
+  };
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await ok(
+      run,
+      `filter (${scheme}): shown chips share one look with a tick, the others have neither; the dot of Now stays`,
+      async () => {
+        const both = await looks();
+        await chip('now').click();
+        const withoutNow = await looks();
+        await chip('now').click();
+        return oneLook(both) && oneLook(withoutNow);
+      },
+    );
+  }
+  await page.emulateMedia({ colorScheme: null });
+  await ok(run, 'filter: with one urgency shown its heading is not drawn again', async () => {
+    const drawn = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.step:not(.step-bought) .step-title')].map(
+          (el) => el.getBoundingClientRect().height > 1,
+        ),
+      );
+    const two = await drawn();
+    await chip('soon').click();
+    const one = await drawn();
+    await chip('soon').click();
+    return two.length === 2 && two.every(Boolean) && one.length === 1 && !one[0];
+  });
   await ok(
     run,
     'filter: "Show 1 more for Sometime" shows them and the choice survives a reload',
