@@ -4,6 +4,7 @@
 import { listStock, removeStockItem, restoreStock, stockUnavailable, today } from '../../notebook';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { isBareStaple, stapleIds } from '../../stock/staples';
 import { stockRows, type StockRow } from '../../stock/rows';
@@ -57,9 +58,10 @@ const row = (r: StockRow): HTMLElement => {
 export const stockScreen = (): HTMLElement => {
   const section = el('section', 'screen stock-screen');
   // Its own screen, reached from Cook (docs/decisions/cook-screen.md); the way back is plain.
-  const back = el('a', 'back-link', strings.cook.backToCook);
-  back.href = hashFor('cook');
-  section.append(back, el('h1', undefined, t.title));
+  pageHead(section, {
+    title: t.title,
+    back: { label: strings.cook.backToCook, href: hashFor('cook'), narrow: true },
+  });
   // Stock lives in the database all apps share, not in the notebook's own store.
   if (stockUnavailable()) {
     section.append(el('p', 'note-quiet', t.unavailable));

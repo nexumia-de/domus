@@ -31,6 +31,7 @@ import {
 import { hashFor } from '../../router';
 import { parseEntry } from '../../shared/parse';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { strings } from '../../strings';
 import { linesEditor } from './component-lines-editor';
@@ -85,9 +86,10 @@ export const componentEditor = (id?: string): HTMLElement => {
   // An older version is never edited: the editor opens the current one of its family.
   const stored = id === undefined ? undefined : headOfFamily('components', id);
   const screen = el('section', 'screen editor component-editor');
-  const back = el('a', 'back-link', strings.components.back);
-  back.href = hashFor('components');
-  screen.append(back, el('h1', undefined, stored ? t.editComponent : t.newComponent));
+  pageHead(screen, {
+    title: stored ? t.editComponent : t.newComponent,
+    back: { label: strings.components.back, href: hashFor('components'), narrow: true },
+  });
   if (id !== undefined && stored === undefined) {
     screen.append(el('p', 'note-quiet', strings.components.unknown));
     return screen;
@@ -107,7 +109,7 @@ export const componentEditor = (id?: string): HTMLElement => {
       build(screen, form, key, fromRatio || isForm(draft), restart);
     })();
   const restart = (): void => {
-    screen.replaceChildren(back, el('h1', undefined, stored ? t.editComponent : t.newComponent));
+    screen.replaceChildren();
     start();
   };
   start();

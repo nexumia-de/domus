@@ -34,6 +34,7 @@ import {
 import { formatDate } from '../shared/locale';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { keepAwake } from '../shell/wake-lock';
 import { strings } from '../strings';
 import { stockOptions } from './dish-detail';
@@ -73,9 +74,8 @@ interface Cookable {
 
 const unknown = (backHash: string, backLabel: string, title: string, text: string): HTMLElement => {
   const section = el('section', 'screen cook-steps');
-  const back = el('a', 'family-link', backLabel);
-  back.href = backHash;
-  section.append(back, el('h1', undefined, title), el('p', 'note-quiet', text));
+  pageHead(section, { title, back: { label: backLabel, href: backHash } });
+  section.append(el('p', 'note-quiet', text));
   return section;
 };
 
@@ -92,12 +92,11 @@ const context = (learned: ReadonlySet<string>) => {
 
 const cookScreen = (cooked: Cookable): HTMLElement => {
   const section = el('section', 'screen cook-steps');
-  const back = el('a', 'family-link', cooked.backLabel);
-  back.href = cooked.backHash;
+  const head = (title: string): void =>
+    pageHead(section, { title, back: { label: cooked.backLabel, href: cooked.backHash } });
   const lang = currentLang();
   const instead = insteadFor(lang, (id) => ingredientLabel(id, lang));
-  const title = el('h1', undefined, cooked.name);
-  section.append(back, title);
+  head(cooked.name);
 
   const progress = el('progress', 'cook-progress');
   progress.setAttribute('aria-hidden', 'true');
@@ -134,7 +133,7 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     const view = cooked.view(learned);
     const { steps } = view;
     name = view.name;
-    title.textContent = name;
+    head(name);
     rules = handlingNotes(steps, handlingRulesList(), catalogueTree(), learned);
     const total = steps.length;
     const at = Math.min(stepOf(cooked.id), total);

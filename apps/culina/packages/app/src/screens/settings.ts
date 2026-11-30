@@ -5,6 +5,7 @@ import { engineLine } from '../engine-info';
 import { applyTheme, browserStore, readTheme, THEMES, writeTheme, type Theme } from '../prefs';
 import { addExamples, storeProblem } from '../notebook';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { persistenceState, type PersistenceState } from '../store/persistence';
 import { strings } from '../strings';
 import { storeText } from './editor/store-text';
@@ -82,8 +83,8 @@ export const settingsScreen = (): HTMLElement => {
     }),
   );
 
+  pageHead(section, { title: strings.settings.title });
   section.append(
-    el('h1', undefined, strings.settings.title),
     group,
     note,
     ...classicsSettings(),

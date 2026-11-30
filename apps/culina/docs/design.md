@@ -137,7 +137,7 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   (every screen at 320, 360 and 1000 px).
 - **One breakpoint at 720 px** (`@media (min-width: 720px)` in
   `shell.css`; media queries cannot read custom properties). Below it:
-  sticky header, one pane, **bottom navigation** (icon above label, sticky, 64 px
+  sticky header (the shared frame's, see [the frame](#the-frame) below), one pane, **bottom navigation** (icon above label, sticky, 64 px
   high). **Three destinations** (four with Start until 2026-11-22,
   [decision](decisions/cook-screen.md)), the usual three to five for a
   bottom bar: Cook, Notebook, Ratios (German Kochen, Notizbuch,
@@ -146,15 +146,36 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   wide system font (DejaVu Sans on many Linux devices and on the CI runner), and is never cut
   off, hidden, set smaller or wrapped; there are no soft hyphens (they were needed with six entries
   and are gone since there were four). **Settings is a gear** at the right end of the
-  **header** (`--header-h` 56 px, the gear a `--target` square, named
+  **header** (`--header-h` 56 px, the gear the frame's round `--target` button, named
   "Settings" for assistive technology, marked `aria-current` on its screen), on
   every screen. **Test:** `e2e/navigation.mjs` (also with the wide font,
   [development](development.md#browser-checks-with-a-wide-font)), `e2e/german.mjs`.
   From 720 px: **side navigation** (`--side-w` wide, icon beside
-  label) below the app name, with the same three destinations and Settings as its last
-  entry at the bottom of the rail (the header and the rail stay in view; the gear is
-  hidden there), content on the right at most `--content-w` wide. **Test:**
+  label, the whole height of the window) with the same three destinations and Settings as its last
+  entry at the bottom of the rail; the header stands above the content, to the right of the rail
+  (both stay in view; the gear is hidden there), content at most `--content-w` wide. The app name
+  is not shown on a screen: it is the name of the installed app and the end of the document title. **Test:**
   `e2e/smoke.mjs` (bottom bar at 360 px, side column at 1000 px), `e2e/navigation.mjs`.
+- <a id="the-frame"></a>**The frame** (since 2026-11-30, step 3 of the
+  [shared shell](../../../docs/decisions/shared-shell.md), issue 49). The header is
+  `@nexumia-de/hospes/frame`'s ([frame](../../../packages/host/docs/frame.md)): the **page title**
+  is the one `h1` and stands in the header (up to four lines, then an ellipsis), a **subpage has
+  a back arrow** on its left, named for where it leads ("Back to the list", "Back to Cook"), the
+  **actions** of the page are on the right: a dish's favourite star, then the gear. The body is
+  content only: no heading of the page, no "Back to ..." link. The arrow to a list hides from
+  720 px on the pages whose list stands beside them or is an entry of the rail (as the body's link
+  did); the arrows of the stock's add and edit pages, of a shipped dish and of cooking step by
+  step stay. What ends cooking step by step ("Back to the dish", the primary button under "Done")
+  is the action of that step and stays in the body. `src/shell/frame.ts` wires the header,
+  `src/shell/page-head.ts` is how a screen names its title, back and actions; the frame's rules
+  come first in `app.css`, Culina adds the place of the header in its grid, the safe area and what
+  hides from 720 px (`shell.css`). **Not on the frame yet:** the sync status of the stock is still
+  a line of words on the stock screen (issue 49's remainder: the frame's sync icon and error
+  banner need `--error-bg` and `--error-text`, and Culina has no alarm colour, question D5 of the
+  [household design](../../../docs/design.md#questions-for-the-owner)). **Test:**
+  `e2e/navigation.mjs` (gear), `e2e/dish-browse.mjs` (the arrow, none in the body),
+  `e2e/smoke.mjs` (one `h1`, targets, names), `e2e/german.mjs` (no ring on the title),
+  `test/shell-page-head.test.ts`. Not proved: a screen reader, a real phone, Safari and Firefox.
 - **Parts of a destination.** The Notebook has two parts (components,
   dishes), a row of equal links at the top of its screens (`.section-tabs`, bordered, 44 px high); the current one is
   tinted, bold and has a bar, not colour alone, and the row is a group, not a
@@ -219,8 +240,8 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top: the h1 and a quiet 44 px button "What is there" (the
-stock) on one line, wrapping under it when the line is too narrow; the search;
+and no views at the top: a quiet 44 px button "What is there" (the
+stock) at the end of the first line under the header with the title; the search;
 the tick "Only with what I have" (the 44 px tick of the filter); the select
 "Order" (by name, Use up first; 44 px, in the `.cook-filters` grid); the
 folded dish filter; the count and the rows of the one list, whose quiet line
@@ -276,8 +297,8 @@ lines show their unit as a fixed muted "%", with the grams they come to in
 of the number fields and a quiet sentence **at that field** (`.hint.field-error`, the left
 bar of the hint style, announced as an alert), never an alarm colour. Save and
 Discard are a bar that sticks above the bottom navigation (`.editor-bar`, `--surface`, a `--border`
-line on top, side by side at 360 px). The toast is a bordered `--surface` box with the accent bar, above the
-bottom navigation on a phone and in the corner from 720 px; it ends by itself after 10 s and when
+line on top, side by side at 360 px). The toast is the shared frame's (a bordered `--surface-2` box with a shadow, Undo in the accent), above the
+bottom navigation on a phone and in the corner from 720 px; it ends by itself after 5 s (8 s with Undo) and when
 the user goes to another screen, and the page keeps room under its last row while it shows
 ([behaviour](behaviour.md#toast-and-undo)). No new token.
 Rules of use: [behaviour](behaviour.md#editor).
@@ -311,7 +332,7 @@ round caps and joins, `currentColor` (so they follow the theme), no fill,
 `aria-hidden="true"` and `focusable="false"` because the label is visible
 beside them. An icon-only button, when one is added, gets an `aria-label`
 (`e2e/smoke.mjs` fails on any link, button, input or summary without a
-name; the gear in the header is such a button-like link and has one).
+name; the gear, the back arrow and a dish's favourite star in the header are such controls and have one).
 Navigation icons are in `src/icons/icons.ts`: Start (a bowl), Cook (a pot), Notebook (an open
 book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header on a phone
 and at the bottom of the side rail). App icons are in `src/assets/`: `icon.svg` (rounded square,

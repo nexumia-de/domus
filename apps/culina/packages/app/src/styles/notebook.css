@@ -19,10 +19,6 @@
   font-size: var(--fs-sm);
 }
 
-.card h1 {
-  overflow-wrap: anywhere;
-}
-
 .card section + section {
   margin-top: var(--sp-5);
 }

@@ -6,6 +6,7 @@ import { ratioRole, templateName, templateNote, templateSource } from '../ratios
 import { formatNumber } from '../shared/mass';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import { calculatorSection } from './ratio-calculator';
 import { compareSection } from './ratio-compare';
@@ -87,9 +88,11 @@ export const ratioCard = (
   resolved: EffectiveTemplate,
 ): HTMLElement => {
   const card = el('article', 'card');
-  const back = el('a', 'back-link', strings.ratios.back);
-  back.href = hashFor('ratios');
-  card.append(back, el('h1', undefined, templateName(template)), partsTable(resolved));
+  pageHead(card, {
+    title: templateName(template),
+    back: { label: strings.ratios.back, href: hashFor('ratios'), narrow: true },
+  });
+  card.append(partsTable(resolved));
   const note = templateNote(template);
   if (note !== undefined) card.append(el('p', 'muted', note));
   const source = templateSource(template);

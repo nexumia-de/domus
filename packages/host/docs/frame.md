@@ -67,8 +67,12 @@ Not proven: a screen reader, real touch, another browser.
 
 ## Used by
 
-Emptio (step 1) and Mixtura (step 2 of the
-[shared shell](../../../docs/decisions/shared-shell.md)). Mixtura redraws
+Emptio (step 1), Mixtura (step 2) and Culina (step 3 of the
+[shared shell](../../../docs/decisions/shared-shell.md)). Culina uses the
+header and the toast, not yet the sync icon and its banner (its stock
+screen still says the status in words); its screens name their head and
+the shell shows it, leaving the header as it is when a screen names the
+same head again (the focus stays on an action). Mixtura redraws
 the whole page from its store, so it makes the frame once and puts the
 same nodes into every redraw (a toast keeps its timer); a modal sheet
 makes the header `inert` for the time it is open.

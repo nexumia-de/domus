@@ -3,13 +3,15 @@ import type { Action, Route } from '../router';
 import { strings } from '../strings';
 import { el } from './el';
 import { backupBanner, refreshBackupBanner } from './backup-banner';
+import { createFrame } from './frame';
 import { createNav } from './nav';
+import { onPageHead, sameHead, type PageHead } from './page-head';
 import { bandOf, entryOf, restoreTarget, withEntry, type LinkSpot, type Place } from './place';
 import { dismissToast, mountToast } from './toast';
 
 export interface Shell {
   /**
-   * Shows a screen. With `focusHeading` the screen heading takes focus
+   * Shows a screen. With `focusHeading` the page title in the header takes focus
    * (after navigation); on first load nothing is focused. A screen reached again through the
    * history stands where it was left instead, the focus on the link it was left by (place.ts).
    */
@@ -19,9 +21,10 @@ export interface Shell {
 }
 
 /**
- * How the person last reached for the page: a key, or a pointer (mouse, touch, pen). The heading
- * takes focus by script after every change of screen, for screen readers; `:focus-visible` cannot
- * tell for a focus by script whether a key or a tap led to it, so the ring is drawn by this.
+ * How the person last reached for the page: a key, or a pointer (mouse, touch, pen). A status line
+ * that takes focus by script (the hand-over's) shows no ring after a tap; `:focus-visible` cannot
+ * tell for a focus by script whether a key or a tap led to it. The page title in the header, which
+ * takes focus after every change of screen for screen readers, never shows one (the frame's rule).
  */
 let lastInput: 'key' | 'pointer' = 'key';
 /** Whether the last input was a pointer: a focus set by script then shows no ring (`focus-quiet`). */
@@ -88,7 +91,10 @@ const appLinkOf = (event: MouseEvent, main: HTMLElement): HTMLAnchorElement | un
   return link.getAttribute('href')?.startsWith('#/') === true ? link : undefined;
 };
 
-/** Landmarks: header (banner), nav, main. The screen replaces the content of main. */
+/**
+ * Landmarks: header (banner, the shared frame's: frame.ts), nav, main. The screen replaces the
+ * content of main and names the head of its page (page-head.ts).
+ */
 export const mountShell = (root: HTMLElement): Shell => {
   trackInput();
   const skip = el('a', 'skip-link', strings.skipToContent);
@@ -98,9 +104,9 @@ export const mountShell = (root: HTMLElement): Shell => {
     event.preventDefault();
     main.focus();
   });
-  const header = el('header', 'app-header');
+  const top = createFrame();
+  const header = top.node;
   const nav = createNav();
-  header.append(el('p', 'app-title', strings.appName), nav.settingsLink);
   const main = el('main', 'app-main');
   main.id = 'main';
   main.tabIndex = -1;
@@ -126,6 +132,45 @@ export const mountShell = (root: HTMLElement): Shell => {
   measureNav();
   if (typeof ResizeObserver === 'function') new ResizeObserver(measureNav).observe(nav.element);
   let shown: { route: Route; param: string | undefined; action: Action | undefined } | undefined;
+  /**
+   * The head the screen names: kept while the screen is drawn and shown once it stands (one change
+   * of the header per screen); one named later (a name read from the catalogue) is shown at once,
+   * unless the screen that names it was left.
+   */
+  let drawing = false;
+  let named: PageHead | undefined;
+  let headShown: PageHead | undefined;
+  const showHead = (head: PageHead): void => {
+    // A screen names its head on every redraw of its own: the header is left as it is (and the
+    // focus on its star or arrow) unless something of it changed.
+    if (headShown !== undefined && sameHead(headShown, head)) return;
+    headShown = head;
+    top.show(head);
+    document.title = `${head.title} - ${strings.appName}`;
+  };
+  onPageHead((from, head) => {
+    if (drawing) named = head;
+    else if (from instanceof Node && main.contains(from)) showHead(head);
+  });
+  /** Draws the screen into main and shows the head it named. */
+  const draw = (
+    route: Route,
+    param: string | undefined,
+    action: Action | undefined,
+  ): HTMLElement => {
+    drawing = true;
+    named = undefined;
+    let screen: HTMLElement;
+    try {
+      screen = renderScreen(route, param, action);
+    } finally {
+      drawing = false;
+    }
+    main.replaceChildren(backupBanner(), screen);
+    showHead(named ?? { title: strings.appName });
+    void refreshBackupBanner();
+    return screen;
+  };
   /** The history entry shown, and the link of main followed last on it. */
   let entry: string | undefined;
   let followed: Place['link'];
@@ -183,7 +228,8 @@ export const mountShell = (root: HTMLElement): Shell => {
   };
 
   /** Shows the screen where it was left: its scroll, and the focus (place.ts, restoreTarget). */
-  const restore = (place: Place, heading: HTMLElement | null): void => {
+  const restore = (place: Place, screen: HTMLElement): void => {
+    const heading = top.heading;
     // Links, and buttons and summaries for a screen with no link in view; never a form field,
     // which would open the keyboard of a phone.
     const links = [...main.querySelectorAll(FOCUSABLE)].filter(
@@ -200,10 +246,9 @@ export const mountShell = (root: HTMLElement): Shell => {
       nav.element.getBoundingClientRect(),
       window.innerHeight,
     );
-    const head =
-      heading === null
-        ? undefined
-        : { top: pageTop(heading), height: heading.getBoundingClientRect().height };
+    // The title stands in the header, which stays in view: it counts as in view while the top of
+    // the screen is, where the next Tab from it goes on with what the user looks at.
+    const head = { top: pageTop(screen), height: 0 };
     const maxY = document.documentElement.scrollHeight - window.innerHeight;
     const { y, focus } = restoreTarget(place, spots, head, band, maxY);
     window.scrollTo(0, y);
@@ -211,18 +256,14 @@ export const mountShell = (root: HTMLElement): Shell => {
     if (link instanceof HTMLElement) {
       link.focus({ preventScroll: true });
       keepFocus(link);
-    } else if (heading) {
-      heading.classList.toggle('focus-quiet', lastInput === 'pointer');
-      heading.focus({ preventScroll: true });
-    }
+    } else heading.focus({ preventScroll: true });
   };
 
   return {
     refresh() {
       // An editor owns its form: the notebook changing under it must not redraw it.
       if (shown === undefined || (shown.action !== undefined && shown.action !== 'with')) return;
-      main.replaceChildren(backupBanner(), renderScreen(shown.route, shown.param, shown.action));
-      void refreshBackupBanner();
+      draw(shown.route, shown.param, shown.action);
     },
     show(route, param, focusHeading, action) {
       shownScreens += 1;
@@ -249,24 +290,17 @@ export const mountShell = (root: HTMLElement): Shell => {
       const place = focusHeading && known !== undefined ? places.get(known) : undefined;
       shown = { route, param, action };
       dismissToast();
-      const screen = renderScreen(route, param, action);
-      main.replaceChildren(backupBanner(), screen);
-      void refreshBackupBanner();
+      const screen = draw(route, param, action);
       nav.setCurrent(route);
+      top.setCurrent(route);
       // After the screen is drawn: a dish screen marks its entry first (list-return.ts).
       entry = markEntry();
-      const heading = screen.querySelector('h1');
-      document.title = `${heading?.textContent ?? ''} - ${strings.appName}`;
-      if (heading) heading.tabIndex = -1;
       if (place !== undefined) {
-        restore(place, heading);
+        restore(place, screen);
         return;
       }
-      if (heading && focusHeading) {
-        // After a tap or a click the focus is there for a screen reader, without a ring.
-        heading.classList.toggle('focus-quiet', lastInput === 'pointer');
-        heading.focus();
-      }
+      // The focus is there for a screen reader; the title shows no ring (frame.css).
+      if (focusHeading) top.heading.focus();
       window.scrollTo(0, 0);
     },
   };

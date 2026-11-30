@@ -33,6 +33,7 @@ import { notebook, stockOf } from '../notebook';
 import { CLASSIC_COUNTRIES } from '../prefs';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import {
   COURSE_ORDER,
@@ -137,8 +138,10 @@ const metaOf = (entry: DishEntry): string =>
 
 export const randomDishScreen = (): HTMLElement => {
   const screen = el('section', 'screen dish-random');
-  const back = el('a', 'back-link', t.back);
-  back.href = hashFor('dishes');
+  pageHead(screen, {
+    title: t.pickTitle,
+    back: { label: t.back, href: hashFor('dishes'), narrow: true },
+  });
   let filter: DishFilter = currentDishFilter();
   // The list and the finder write the same filter: what was judged or found under another choice
   // no longer holds when the screen is opened again.
@@ -482,6 +485,6 @@ export const randomDishScreen = (): HTMLElement => {
       rolesFold.element,
     );
   }
-  screen.append(back, el('h1', undefined, t.pickTitle), dishSection, roleSection);
+  screen.append(dishSection, roleSection);
   return screen;
 };

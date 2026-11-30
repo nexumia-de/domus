@@ -259,10 +259,13 @@ export const backToList = async (browser, origin) => {
   const shownBefore = await names(page);
   await page.locator('.dish-row', { hasText: PAN.name.en }).click();
   await page.getByRole('heading', { level: 1, name: PAN.name.en }).waitFor();
-  const back = page.locator('.dish-card a.back-to-list, .dish-card a.family-link').first();
+  // The way back is the arrow of the header, named for where it leads; none stands in the body.
+  const back = page.locator('header a[data-back]');
+  const backName = await back.getAttribute('aria-label');
   check(
-    (await back.innerText()) === 'Back to the list',
-    `${where}: a shipped dish names its way back as one to the list (${await back.innerText()})`,
+    backName === 'Back to the list' &&
+      (await page.locator('main').getByText('Back to the list').count()) === 0,
+    `${where}: a shipped dish names its way back as one to the list, in the header only (${backName})`,
   );
   await back.click();
   await page
@@ -283,11 +286,8 @@ export const backToList = async (browser, origin) => {
   await openFilter(page);
   await page.getByLabel('Without meat and fish').uncheck();
   await page.locator('.dish-row-own').first().click();
-  await page.locator('.dish-card h1').waitFor();
-  await page
-    .locator('.dish-card a.back-to-list:visible, .dish-card a.back-link:visible')
-    .first()
-    .click();
+  await page.locator('.dish-card').waitFor();
+  await page.locator('header a[data-back]:visible').click();
   await page.waitForFunction(() => location.hash !== '' && !location.hash.startsWith('#/dishes/'));
   check(
     hashOf(page) === '#/cook',
@@ -295,10 +295,7 @@ export const backToList = async (browser, origin) => {
   );
   // Opened from its own address (no list before it): the way back is the one list, Cook.
   await openWith(page, origin, `classic/${PAN.id}`);
-  const href = await page
-    .locator('.dish-card a.back-to-list, .dish-card a.family-link')
-    .first()
-    .getAttribute('href');
+  const href = await page.locator('header a[data-back]').getAttribute('href');
   check(
     href === '#/cook',
     `${where}: without a list before it, the way back of a shipped dish is Cook (${href})`,

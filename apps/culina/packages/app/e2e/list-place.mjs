@@ -24,7 +24,7 @@ const installBand = (context) =>
     window.e2eBand = () => {
       const main = document.querySelector('main').getBoundingClientRect();
       const over = (r) => r.right > main.left + 1 && r.left < main.right - 1;
-      const header = document.querySelector('.app-header').getBoundingClientRect();
+      const header = document.querySelector('.fr-header').getBoundingClientRect();
       const nav = document.querySelector('.app-nav').getBoundingClientRect();
       return {
         top: over(header) ? header.bottom : 0,

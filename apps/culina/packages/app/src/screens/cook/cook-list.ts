@@ -7,6 +7,7 @@
 import { listIngredients, storeProblem } from '../../notebook';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { strings } from '../../strings';
 import { notebookSource } from '../../cook/source';
 import { dishList } from '../dish-list';
@@ -18,12 +19,12 @@ const t = strings.cook;
 
 export const cookListScreen = (): HTMLElement => {
   const section = el('section', 'screen cook-screen cook-list-screen');
-  // The title and the way to the stock on one line, so that the first rows stay on a phone's first
-  // screen.
+  // The way to the stock, at the end of its own line under the header with the title.
   const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
   stock.href = hashFor('stock');
   const head = el('div', 'cook-title-row');
-  head.append(el('h1', undefined, t.title), stock);
+  pageHead(section, { title: t.title });
+  head.append(stock);
   section.append(head);
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));

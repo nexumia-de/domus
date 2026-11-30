@@ -62,7 +62,8 @@ const walk = async (page, origin, label) => {
     check(
       navName === undefined
         ? current.length === 0 &&
-            (await page.locator('header .settings-link').getAttribute('aria-current')) === 'page'
+            (await page.locator('header [data-header="settings"]').getAttribute('aria-current')) ===
+              'page'
         : current.length === 1 && current[0].trim() === navName,
       `${label} #/${route}: aria-current on ${navName ?? 'the settings gear'}`,
     );
@@ -281,25 +282,23 @@ const readerFixes = async (browser, origin) => {
   );
   await layout(page, `${label} technique note`);
 
-  // A heading focused after a tap has no ring; after a key it has one.
+  // The page title in the header takes the focus after a change of screen and never shows a ring
+  // (the shared frame's rule, docs/design.md in the root): not after a tap, not after a key.
   await page.goto(`${origin}/?no-sw#/ratios`);
   await heading(page, 'Verhältnisse').waitFor();
   await page.locator('nav .nav-link:visible', { hasText: 'Kochen' }).click();
   await heading(page, 'Kochen').waitFor();
   const ring = () =>
     page.evaluate(() => {
-      const h = document.querySelector('main h1');
+      const h = document.querySelector('header h1');
       return document.activeElement === h ? getComputedStyle(h).outlineStyle : 'not focused';
     });
-  check((await ring()) === 'none', `${label}: after a tap the focused heading shows no ring`);
+  check((await ring()) === 'none', `${label}: after a tap the focused title shows no ring`);
   await page.locator('nav .nav-link:visible', { hasText: 'Verhältnisse' }).focus();
   await page.keyboard.press('Enter');
   await heading(page, 'Verhältnisse').waitFor();
   const keyRing = await ring();
-  check(
-    keyRing !== 'none' && keyRing !== 'not focused',
-    `${label}: after a key the focused heading shows its ring (${keyRing})`,
-  );
+  check(keyRing === 'none', `${label}: after a key the focused title shows no ring (${keyRing})`);
 
   // Dates in the German form.
   await page.goto(`${origin}/?no-sw#/settings`);

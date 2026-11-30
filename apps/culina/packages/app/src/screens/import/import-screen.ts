@@ -6,6 +6,7 @@ import { storeProblem } from '../../notebook';
 import { state } from '../../notebook/state';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { strings } from '../../strings';
 import { storeText } from '../editor/store-text';
 import {
@@ -36,12 +37,13 @@ const recipeAnswerOf = (content: string): unknown => {
 
 export const importScreen = (): HTMLElement => {
   const section = el('section', 'screen import');
-  const back = el('a', 'back-link', text.back);
-  back.href = hashFor('settings');
   const status = el('p', 'note');
   status.setAttribute('role', 'status');
   const host = el('div', 'import-host');
-  section.append(back, el('h1', undefined, text.title));
+  pageHead(section, {
+    title: text.title,
+    back: { label: text.back, href: hashFor('settings'), narrow: true },
+  });
 
   const problem = storeProblem();
   if (problem !== undefined || state.store === undefined) {

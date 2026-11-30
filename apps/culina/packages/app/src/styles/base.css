@@ -20,13 +20,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-h1 {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
 p {
   margin: 0 0 var(--sp-3);
 }

@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- **Update**: step 3 of the [shared shell](decisions/shared-shell.md), Culina's web app on the frame's header and toast (issue 49); what was decided for it by the agent is in that record, and the row in [design](design.md#where-the-apps-differ) now names what is left (the sync icon). [Culina's log](../apps/culina/docs/log.md).
 - **Update**: [reviews](reviews.md) has the entry for Mixtura's drinks list (issue 60, pull request 86): two runs wrote it, a third reviewed it.
 - **Update**: `npm run e2e:site` also checks that the Household page at the root shows every app's icon from the app's folder (`<app>/icons/icon.svg`, issue 59). [Deployment](deployment.md#what-sharing-an-address-means), [Household's screens](../apps/domus/docs/screens.md#home).
 - **Update**: dev dependencies (pull request 79): `@types/node` 22.20.7, `typescript-eslint` 8.74.0, `vitest` 5.1.2. TypeScript stays at 6.0.3: typescript-eslint 8.74 allows TypeScript `>=4.8.4 <6.1.0`, so 7.0.2 made `npm ci` fail (ERESOLVE) in every CI job. Dependabot now skips TypeScript majors until typescript-eslint supports TypeScript 7.

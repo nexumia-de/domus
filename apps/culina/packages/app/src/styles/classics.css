@@ -22,19 +22,8 @@
   text-decoration: none;
 }
 
-/* The name of a dish and its favourite toggle (src/screens/favourite-toggle.ts): a star of 44 px at
-   the end of the line, accent while the dish is a favourite. */
-.dish-title-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-
-.dish-title-row h1 {
-  min-width: 0;
-}
-
+/* The favourite toggle of a dish (src/screens/favourite-toggle.ts): a star of 44 px beside the
+   dish's name in the header, accent while the dish is a favourite. */
 .favourite-toggle {
   display: inline-flex;
   flex: none;

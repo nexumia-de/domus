@@ -18,6 +18,7 @@ import { browserStore, readCookFilters, writeCookFilters } from '../../prefs';
 import type { CookFilters } from '../../prefs';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { strings } from '../../strings';
 import { storeText } from '../editor/store-text';
 import { emptyState, noNotebook, nothingTicked } from './empty';
@@ -66,12 +67,9 @@ export const cookScreen = (ingredientId?: string): HTMLElement => {
   const today = cookToday();
   const chosen =
     ingredientId === undefined ? undefined : source.ingredients.find((i) => i.id === ingredientId);
-  const heading = el(
-    'h1',
-    undefined,
-    chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)),
-  );
-  section.append(heading);
+  pageHead(section, {
+    title: chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)),
+  });
   const problem = storeProblem();
   if (problem !== undefined) {
     section.append(el('p', 'note-quiet', storeText(problem)));

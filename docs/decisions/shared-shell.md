@@ -52,7 +52,14 @@ navigation, toasts and sync display. Three reasons:
    store-driven toast calls `createToaster`), then its navigation and
    settings; its browser checks adapted (the app is fixed, not the
    checks).
-3. Culina's web app, the same way.
+3. Culina's web app, the same way: **header, back and toast done**
+   (2026-11-30, issue 49, branch `sprint/49-culina-shared-frame`): the
+   page title is the header's `h1`, subpages have the back arrow, the
+   toast is `createToaster`; its browser checks adapted. **Left:** the
+   sync icon and its error banner for the stock (Culina says the status
+   in words on the stock screen): the banner reads `--error-bg` and
+   `--error-text`, and Culina has no alarm colour
+   ([design](../design.md#questions-for-the-owner), D5).
 4. Shared navigation and settings page in `packages/host` once steps 2
    and 3 show what the two have in common; Emptio adopts it.
 5. Native apps: the texts each app still copies (join, status, style)
@@ -84,8 +91,34 @@ Mixtura's native apps. What is left, as steps:
     `Adw.Toast` (the same copy in each `main.ts`: 4 s, 10 s with Undo,
     which differs from the web frame's 5 s / 8 s) and banners; one helper
     in `packages/gjs`, with the web timing, replaces the three copies.
-11. **Culina** is not covered here: its web app is step 3, done in
-    another session.
+11. **Culina**: its web app is step 3 above. Its navigation
+    (`shell/nav.ts`) and settings screen are per app like Mixtura's and
+    Emptio's (step 7); the place on the way back (`shell/place.ts`) is
+    Culina's own and no shell piece of another app.
+
+## Decided for step 3 (2026-11-30, by the agent, the owner having delegated it)
+
+The owner lifted the gate "after the owner says so" of Culina's phase 2
+on 2026-11-30 (the sprint's brief records it; tracking issue 26), so
+step 3 was started before the pause after phase 1.
+
+- **The app name is not on a screen.** The header shows the page, as in
+  Mixtura and Emptio; "Cook's Workbench" stays the name of the installed
+  app and the end of the document title. From 720 px the rail takes the
+  whole height and the header stands above the content.
+- **A dish's favourite star is an action of the header**, beside the
+  name it marks (it stood beside the heading in the body).
+- **The back arrow hides from 720 px where the body's link did** (the
+  list stands beside the page or is an entry of the rail).
+- **The primary button that ends cooking step by step** ("Back to the
+  dish") stays in the body: it is that step's action, not the page's
+  way back, which is the arrow.
+- **The title never shows a focus ring** (the frame's rule); Culina's
+  ring after a key is gone.
+- **Toast times are the frame's** (5 s, 8 s with Undo; Culina had 10 s).
+
+How to reverse: revert the pull request of issue 49; nothing is stored
+differently and no address changed.
 
 ## Not decided
 

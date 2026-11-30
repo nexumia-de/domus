@@ -126,7 +126,7 @@ const ticking = async (browser, origin) => {
   // The page has room under its last row while the toast shows, so the toast never covers it.
   const room = await page.evaluate(() => ({
     padding: parseFloat(getComputedStyle(document.querySelector('.app-main')).paddingBottom),
-    toast: document.querySelector('.toast').getBoundingClientRect().height,
+    toast: document.querySelector('.fr-toast').getBoundingClientRect().height,
   }));
   check(
     room.padding >= room.toast + 12,
@@ -137,7 +137,7 @@ const ticking = async (browser, origin) => {
   await page.getByRole('link', { name: 'Ratios' }).click();
   await page.getByRole('heading', { level: 1, name: 'Ratios', exact: true }).waitFor();
   check(
-    (await page.locator('.toast').count()) === 0 &&
+    (await page.locator('.fr-toast-text').count()) === 0 &&
       (await page.evaluate(() =>
         document.documentElement.style.getPropertyValue('--toast-space'),
       )) === '',

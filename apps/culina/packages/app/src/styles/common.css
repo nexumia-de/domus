@@ -25,7 +25,6 @@
   display: none;
 }
 
-.back-link,
 .family-link {
   display: inline-flex;
   align-items: center;
@@ -45,10 +44,6 @@
   .split.has-detail .split-list,
   .split .pane-empty {
     display: block;
-  }
-
-  .back-link {
-    display: none;
   }
 }
 
@@ -151,10 +146,6 @@
 }
 
 /* Card */
-.card h1 {
-  margin-bottom: var(--sp-3);
-}
-
 .card h2 {
   margin: var(--sp-5) 0 var(--sp-2);
   font-size: var(--fs-md);

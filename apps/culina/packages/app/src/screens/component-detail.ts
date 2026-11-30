@@ -8,6 +8,7 @@ import { roleLabel } from '../components/names';
 import { hashFor } from '../router';
 import type { ComponentRecord, Notebook } from '../records';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import { addStockItem, headOfFamily, today } from '../notebook';
 import { showToast } from '../shell/toast';
@@ -21,9 +22,10 @@ import { yieldSection } from './component-yield';
 
 export const componentDetail = (nb: Notebook, component: ComponentRecord): HTMLElement => {
   const card = el('article', 'card component-card');
-  const back = el('a', 'back-link', strings.components.back);
-  back.href = hashFor('components');
-  card.append(back, el('h1', undefined, component.name));
+  pageHead(card, {
+    title: component.name,
+    back: { label: strings.components.back, href: hashFor('components'), narrow: true },
+  });
   if (component.role !== undefined) card.append(el('p', 'muted', roleLabel(component.role)));
   card.append(versionLines('components', component));
   if (headOfFamily('components', component.id)?.id === component.id) {

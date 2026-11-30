@@ -84,7 +84,7 @@ const shellAt = async (browser, origin, width, height) => {
     // The one visible entry marked: Settings is the gear on a phone and the rail's last entry beside it.
     const current = await page
       .locator(
-        '.nav-link[aria-current="page"]:visible, .settings-link[aria-current="page"]:visible',
+        '.nav-link[aria-current="page"]:visible, [data-header="settings"][aria-current="page"]:visible',
       )
       .evaluateAll((nodes) =>
         nodes.map((n) => (n.getAttribute('aria-label') ?? n.textContent).trim()),

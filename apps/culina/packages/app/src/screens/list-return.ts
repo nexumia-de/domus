@@ -8,7 +8,7 @@
 // one to Cook. A history entry marked by an older version with the start screen (#/start, gone
 // since docs/decisions/cook-screen.md) counts as Cook, which took its place.
 import { hashFor, type Route } from '../router';
-import { el } from '../shell/el';
+import type { PageBack } from '../shell/page-head';
 import { strings } from '../strings';
 
 /** Cook's one list, or the Notebook's Dishes (own and shipped, a plain list). */
@@ -50,17 +50,16 @@ const openedFrom = (): ListScreen | undefined => {
 };
 
 /**
- * "Back to the list": back in the history to the list it came from, else `fallback` (the list the
- * dish belongs to).
+ * "Back to the list", the arrow of the header: back in the history to the list it came from, else
+ * to `fallback` (the list the dish belongs to).
+ * @param narrow - Hidden from 720 px, where the list stands beside the dish (the Notebook's).
  */
-export const backToList = (className: string, fallback: Route): HTMLAnchorElement => {
+export const backToList = (fallback: Route, narrow: boolean): PageBack => {
   const from = openedFrom();
-  const link = el('a', `${className} back-to-list`, strings.browse.backToList);
-  link.href = hashFor(from ?? fallback);
-  if (from !== undefined)
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      window.history.back();
-    });
-  return link;
+  return {
+    label: strings.browse.backToList,
+    href: hashFor(from ?? fallback),
+    ...(from === undefined ? {} : { history: true }),
+    ...(narrow ? { narrow } : {}),
+  };
 };

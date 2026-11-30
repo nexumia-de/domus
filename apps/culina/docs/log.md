@@ -1,5 +1,14 @@
 # Log
 
+## 2026-11-30 (the shared frame, issue 49)
+
+- **Built** ([design](design.md#the-frame), [behaviour](behaviour.md#navigation)): Culina's web app has the header and the toast of the shared frame (`@nexumia-de/hospes/frame`, step 3 of the [shared shell](../../../docs/decisions/shared-shell.md)). The page title is the header's one `h1`, a subpage has a back arrow there, a dish's favourite star is an action of the header; no screen has a heading of the page or a "Back to ..." link in its body. `src/shell/frame.ts` (new) wires the header, `src/shell/page-head.ts` (new) is how the 21 screen files name their head; `src/shell/toast.ts` calls `createToaster`. From 720 px the rail takes the whole height and the header stands above the content; the app name is no longer on a screen.
+- **Changed for the cook**: toasts go after 5 s (8 s with Undo; 10 s before); the title shows no focus ring after a key either; "Back to the list" and its like are an arrow at the top left.
+- **Decided by the agent**, the owner having delegated it on 2026-11-30 ([shared shell](../../../docs/decisions/shared-shell.md#decided-for-step-3-2026-11-30-by-the-agent-the-owner-having-delegated-it)): phase 2 started before the pause; the star in the header; the button that ends cooking stays in the body.
+- **Not done** (issue 49 stays open for it): the frame's sync icon and error banner for the stock, which need error tokens Culina does not have (question D5 of the household design).
+- **Checks adapted, the app fixed** : `e2e/navigation.mjs`, `smoke.mjs`, `german.mjs` (gear by `data-header`, no ring on the title), `dish-browse.mjs` (the arrow in the header, none in the body), `list-place.mjs` (the frame's header), `stock.mjs` and the import checks (the frame's toast), `components.mjs` (no alarm token has a value: the frame's stylesheet names `--error-bg` for a banner Culina does not build, and no such banner is on the page). New: `test/shell-page-head.test.ts`.
+- **Not proved**: a screen reader, a real phone, Safari and Firefox; the header at 720 to 1000 px beyond the screenshots looked at; the documentation screenshots in `docs/screenshots/` were not drawn again and still show the old header.
+
 ## 2026-11-30 (without shopping, issue 69)
 
 - **Built** ([behaviour](behaviour.md#one-filter-over-every-dish)): the tick "Without shopping" ("Ohne Einkauf") in the one dish filter keeps the dishes the staples alone allow, judged by the finder with a stock made in memory of the items marked as always there (`src/dishes/without-shopping.ts`); Cook's list and "Surprise me" ask it. With no staples a quiet line under the ticks says that the choice needs them and leads to "Your staples". Nothing is stored beyond the filter's choice, nothing is written to the stock.

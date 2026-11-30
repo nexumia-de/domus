@@ -14,6 +14,7 @@ import { parseShippedKey, shippedView, type ShippedView } from '../components/sh
 import { learnedSkills } from '../notebook';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { showToast } from '../shell/toast';
 import { strings } from '../strings';
 import { lineItem, methodBlock } from './classics/recipe';
@@ -112,9 +113,10 @@ export const shippedComponentDetail = (key: string): HTMLElement | undefined => 
   if (!first.ok) return undefined;
 
   const card = el('article', 'card component-card shipped-component-card');
-  const back = el('a', 'back-link', t.back);
-  back.href = hashFor('components');
-  const title = el('h1', undefined, first.view.name);
+  pageHead(card, {
+    title: first.view.name,
+    back: { label: t.back, href: hashFor('components'), narrow: true },
+  });
   const quiet = [
     first.view.role === undefined ? undefined : roleLabel(first.view.role),
     strings.dishes.originShipped,
@@ -123,7 +125,7 @@ export const shippedComponentDetail = (key: string): HTMLElement | undefined => 
   dish.href = hashFor('classic', classic.id);
   const dishLine = el('p');
   dishLine.append(dish);
-  card.append(back, title, el('p', 'muted', quiet.join(' · ')), dishLine);
+  card.append(el('p', 'muted', quiet.join(' · ')), dishLine);
   card.append(keepBox(classic, componentId, first.view, () => portions));
 
   const results = el('div', 'classic-results');

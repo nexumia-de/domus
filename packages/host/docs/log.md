@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30 (Culina on the frame)
+
+- **Update**: [frame](frame.md), "Used by": Culina's web app uses `createHeader`, `headerLink` and `createToaster` (issue 49). No export changed.
+
 ## 2026-11-27 (ratings)
 
 - **Creation**: [persons of a space](persons.md): `src/persons.ts` (`personsOf`, `readPersons`, `devicePerson`, `setDevicePerson`, `addPerson`, `renamePerson`, `ensureDevicePerson`, `cleanPersonName`), `StoredSpace.personId`. New exports only. 6 tests in `test/persons.test.ts`.

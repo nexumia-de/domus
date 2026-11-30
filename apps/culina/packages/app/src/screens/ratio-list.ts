@@ -7,6 +7,7 @@ import { templateName } from '../ratios/names';
 import { filterTemplates } from '../ratios/search';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import { nextId } from './fields';
 
@@ -30,7 +31,7 @@ const row = (templates: readonly RatioTemplate[], template: RatioTemplate, curre
 };
 
 /**
- * The list pane. With `asHeading` it carries the screen's h1 (list screen);
+ * The list pane. With `asHeading` it names the page's title (list screen);
  * beside a card it is a labelled region instead.
  */
 export const ratioList = (
@@ -39,7 +40,7 @@ export const ratioList = (
   options: { asHeading: boolean; current?: string; note?: string },
 ): HTMLElement => {
   const pane = el('section', 'ratio-list split-list');
-  if (options.asHeading) pane.append(el('h1', undefined, strings.screens.ratios.title));
+  if (options.asHeading) pageHead(pane, { title: strings.screens.ratios.title });
   else pane.setAttribute('aria-label', strings.ratios.listLabel);
   if (options.note !== undefined) pane.append(el('p', 'note-quiet', options.note));
 

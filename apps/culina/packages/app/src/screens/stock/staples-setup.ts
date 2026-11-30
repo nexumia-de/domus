@@ -18,6 +18,7 @@ import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { displayName } from '../../shared/names';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { initialStaples, isBareStaple, listedStaples, stapleIds } from '../../stock/staples';
 import type { IngredientRecord } from '../../records';
@@ -81,14 +82,11 @@ const apply = async (
 
 export const staplesScreen = (): HTMLElement => {
   const section = el('section', 'screen staples-screen');
-  const back = el('a', 'back-link', t.staplesBack);
-  back.href = hashFor('stock');
-  section.append(
-    back,
-    el('h1', undefined, t.staplesTitle),
-    el('p', 'note-quiet', t.staplesIntro),
-    el('p', 'note-quiet', t.staplesJudgement),
-  );
+  pageHead(section, {
+    title: t.staplesTitle,
+    back: { label: t.staplesBack, href: hashFor('stock'), narrow: true },
+  });
+  section.append(el('p', 'note-quiet', t.staplesIntro), el('p', 'note-quiet', t.staplesJudgement));
 
   const chosen = new Set(initialStaples(listStock()));
   const offered = listedStaples(listStock());

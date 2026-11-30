@@ -35,6 +35,7 @@ import { appLang } from '../../shared/locale';
 import { displayName } from '../../shared/names';
 import { parseEntry } from '../../shared/parse';
 import { el } from '../../shell/el';
+import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { strings } from '../../strings';
 import { removeWithUndo } from './delete';
@@ -90,10 +91,10 @@ const needsText = (p: DishProblem): string => {
 export const dishEditor = (id?: string): HTMLElement => {
   const stored = id === undefined ? undefined : headOfFamily('dishes', id);
   const screen = el('section', 'screen editor dish-editor');
-  const back = el('a', 'back-link', strings.dishes.back);
-  back.href = hashFor('dishes');
-  const heading = (): HTMLElement => el('h1', undefined, stored ? t.editDish : t.newDish);
-  screen.append(back, heading());
+  pageHead(screen, {
+    title: stored ? t.editDish : t.newDish,
+    back: { label: strings.dishes.back, href: hashFor('dishes'), narrow: true },
+  });
   if (id !== undefined && stored === undefined) {
     screen.append(el('p', 'note-quiet', strings.dishes.unknown));
     return screen;
@@ -113,7 +114,7 @@ export const dishEditor = (id?: string): HTMLElement => {
               ? dishFormFromRecord(stored)
               : newDishForm(newId());
       build(screen, form, key, prefill !== undefined || isForm(draft), () => {
-        screen.replaceChildren(back, heading());
+        screen.replaceChildren();
         start();
       });
     })();

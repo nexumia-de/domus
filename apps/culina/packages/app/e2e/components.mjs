@@ -344,8 +344,12 @@ const phone = async (browser, origin) => {
     `${label}: the open slot has no alert role, no icon and the quiet text colour (${JSON.stringify(alarms)})`,
   );
   const css = await (await page.request.get(`${origin}/app.css`)).text();
+  // A token exists where it is given a value. The shared frame's stylesheet (hospes frame.css) is
+  // part of app.css and names --error-bg and --error-text for its sync banner, which Culina does
+  // not build: no such token has a value here, and no banner of the frame is on the page.
   check(
-    !/--(danger|error|alert|warning|invalid)\b/i.test(css),
+    !/--(danger|error|alert|warning|invalid)[\w-]*\s*:/i.test(css) &&
+      (await page.locator('.fr-banner').count()) === 0,
     `${label}: no error, danger or warning colour token exists`,
   );
   const plateRaw = fx.dishRawTable(PLATE, 2);

@@ -196,7 +196,7 @@ is closed.
 
 | Difference                                                                                                                                 | Apps                      | Issue                                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- | ---------------------------------------------------- |
-| Culina is not on the frame: the header shows the app name, the body has its own "Back to the list"                                         | Culina                    | [#49](https://github.com/nexumia-de/domus/issues/49) |
+| Culina's stock says its sync status in words on its screen, not with the frame's sync icon and banner (header, back and toast are on the frame) | Culina                    | [#49](https://github.com/nexumia-de/domus/issues/49) |
 | Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                       | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio   | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                       | [#51](https://github.com/nexumia-de/domus/issues/51) |
