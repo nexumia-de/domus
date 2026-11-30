@@ -3,6 +3,7 @@
 ## 2026-11-30 (the pull to sync shows itself)
 
 - **Update**: pulling the web list down to sync has an indicator that follows the finger ([issue 35](https://github.com/nexumia-de/domus/issues/35), [asking for a run](behaviour.md#sync)): a round arrow beside the words turns as it comes out, takes the accent once letting go would sync, spins while the run lasts and eases away after it. Before, a bar with the words alone grew and vanished in one step, which the owner reported as "not animating as other apps do". The words stay, so the state is never told by colour or motion alone, and with reduced motion nothing eases or spins. Decided by best practice (the owner delegated it on 2026-11-30): the indicator stays a bar above the list that the list does not move under, as before; the native app keeps its toast. Tests: `pullStateOf` and `pullTurn` in `test/small.test.ts`, and two browser checks in the sync stage ("the pull indicator follows the finger and turns", "let go, the indicator spins while the run lasts and then goes"). Not proven: the touch events are dispatched by the script, not by a finger; how it feels on a real phone nobody tried.
+- **Update**: from the review of pull request 88: let go, the arrow spins on from where the finger left it (270°); before, its turn was set again from the height the indicator eases to and the arrow jumped back. The browser check of the spin asks for it.
 
 ## 2026-11-30 (one look for a shown chip)
 
