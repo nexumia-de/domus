@@ -11,6 +11,7 @@ import { strings } from '../../strings';
 import { notebookSource } from '../../cook/source';
 import { dishList } from '../dish-list';
 import { storeText } from '../editor/store-text';
+import { staplesOffer } from '../stock/staples';
 import { startSection } from './start';
 
 const t = strings.cook;
@@ -26,6 +27,10 @@ export const cookListScreen = (): HTMLElement => {
   section.append(head);
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
+  else {
+    const offer = staplesOffer();
+    if (offer !== undefined) section.append(offer);
+  }
   section.append(
     dishList({
       screen: 'cook',

@@ -132,11 +132,50 @@
   white-space: nowrap;
 }
 
-/* Staples: a short section above the list while salt or pepper is not ticked. */
-.stock-staples {
+/* Staples: the list by name above the dated stock, the setup screen and the offer on Cook. */
+.stock-staples,
+.staples-offer {
   margin-block: var(--sp-3);
 }
 
-.stock-staples h2 {
+.stock-staples h2,
+.stock-other-heading {
   margin-block-end: var(--sp-2);
+}
+
+.stock-staples-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  margin: 0 0 var(--sp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.stock-staple {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.staples-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.staples-offer p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.staples-save {
+  margin-block: var(--sp-3);
 }

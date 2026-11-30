@@ -1716,18 +1716,39 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   entry and had potato flour in stock). **Test:** `e2e/stock.mjs`,
   `e2e/everyday-stock.mjs`, `test/stock-staples-parts.test.ts`,
   `test/stock-notebook.test.ts`.
-- **Staples** (on the list, 2026-11-21). While table salt or black pepper has
-  no stock item, a short section "Staples" names the ones not ticked ("Salt,
-  table, Spices, pepper, black count as there only once ticked. Tick them as
-  always there and the finder stops asking for them.") with one button, "Tick
-  the staples", which copies the catalogue entries into the notebook and ticks
-  them as always there, with the toast and Undo; the section goes once both
-  are ticked. Nothing is assumed silently: until the tap they are not there,
-  and the finder names salt as lacking (33 lines of the shipped dishes ask for
-  salt, 13 for black pepper). The list is `src/stock/staples.ts`, two entries;
-  water is no staple, the finder treats it as the kitchen's
-  ([engine rules](engine-rules.md#what-the-stock-allows)). **Test:**
-  `e2e/everyday-stock.mjs`, `test/stock-staples-parts.test.ts`.
+- **Staples** (issue 39, 2026-11-28; before: salt and pepper to tick on the
+  list). Set up once on "Your staples" (`#/stock/staples`), reached from the
+  stock list ("Change staples") and from a quiet one-time offer on Cook's
+  first visit ("Set up your staples" or "Not now"; either is remembered on
+  the device under `culina.staples-offer`). The screen lists the app's
+  preselection, 31 catalogue ingredients of a central European home kitchen
+  (`src/stock/staples.ts`; the list is the app's judgement and says so on the
+  screen), all ticked; the cook unticks what is not there and adds others
+  from the catalogue search. "Save staples" writes each ticked entry as a
+  stock item that is there and always there (`present: true`, `always: true`,
+  no amount, no date; the catalogue entry is copied into the notebook first,
+  as the picker does) and takes away the ones unticked since (one with an
+  amount, state or date keeps it and loses only "always there"); the toast
+  has Undo for the whole save. The list names only what the catalogue or the
+  notebook can name: nothing while the catalogue loads, and an entry it
+  cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
+  the rest of the list stays offered. Nothing is assumed silently: an
+  ingredient that is not on the cook's staples is not there. Staples count
+  as there wherever the stock is read (the finder, "Only with what I have",
+  the hand-over offer on a dish page), as every `always` item does; no
+  "out" state here (issue 40). Water is no staple, the finder treats it as the
+  kitchen's ([engine rules](engine-rules.md#what-the-stock-allows)). The
+  stock screen leads with the staples by name (an item that is always there
+  and has an amount, state or date stays among the other things, with its
+  detail), then "Other things", the stock as before, shown only when it has
+  rows. **Test:** `test/staples.test.ts` (ids exist, none twice, first visit
+  and later visit, a staple counts as there in the finder and an unticked one
+  does not), `e2e/staples.mjs` (360 px, English and German: the offer, set
+  up, untick two, written fields, Undo, the hand-over offer asks for salt
+  until it is a staple and not for the eggs the staple "Egg" covers; an
+  amount kept on untick; no id while the catalogue loads; nothing written
+  without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
+  app.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered
   (amount, state, "always there") and the remaining days in plain words:

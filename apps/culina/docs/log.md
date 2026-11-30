@@ -1,5 +1,13 @@
 # Log
 
+## 2026-11-28 (staples, issue 39)
+
+- **Built**: "Your staples" (`#/stock/staples`): a preselection of 31 catalogue ingredients, all ticked, untick and add by the catalogue search, saved as items that are there and always there with Undo; a one-time offer on Cook; the stock screen leads with the staples by name and calls the rest "Other things". Replaces the two-entry staples section. Tests: `test/staples.test.ts`, `e2e/staples.mjs`; `e2e/stock.mjs` and `e2e/everyday-stock.mjs` follow the new list.
+- **Decided by the agent, for the owner's review**: the 31 entries (a judgement, written by an AI model, read by another agent: see root `docs/reviews.md`); an always-there item with an amount or date stays among "Other things"; the offer on Cook is remembered on the device, not in the notebook.
+- **Fixed in review** (`e2e/staples.mjs`): `waitItems` used `page.waitForFunction` with an async predicate, which Playwright does not await (a promise is truthy), so it returned at once and the next page load cut the save short: the flaky CI failure of 2026-11-28 and the eggs and butter the dish page asked for although they were staples. It now polls the stored items. A new check says the staple "Egg" covers the dish's whole eggs.
+- **Fixed in review** (`src/screens/stock/staples-setup.ts`): unticking on "Your staples" an always-there item with an amount or date unticked the whole item and its detail; now only "always there" goes. With a catalogue that did not load, Save wrote the whole preselection as records the stock cannot show; entries nobody can name are now neither offered nor written. While the catalogue loaded, the list showed catalogue ids; it now shows only named entries. Tests: three new checks in `e2e/staples.mjs`.
+- **Fixed in review** (style): the staples on the stock screen were chips inside the bordered card of `.rows`, whose row dividers drew lines across them; they are a plain wrapping list now, and the chips use the token `--radius-sm` (they named `--radius-s`, which does not exist). Looked at in screenshots at 360 px (English and German, light and dark) and 1000 px; no test.
+
 ## 2026-11-28 (frameworks, after Cook Well)
 
 - **Research** ([Cook Well](cookwell.md)): Cook Well's home, team and help pages, its list of frameworks, the one open framework (a grain salad), the fundamentals and one technique page read without an account; what it is, how a framework is built (slots as roles with a share and a choice of single ingredients, each with a word for what it brings; a why and a technique per slot; "taste and adjust"; named combinations; questions), against Culina, what is taken and what not. Read by one agent; only one framework seen in full.

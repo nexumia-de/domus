@@ -21,6 +21,22 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-28: Culina staples list (issue 39)
+
+- **Written by**: the lead agent (Sonnet 5.5), from its own knowledge: `apps/culina/packages/app/src/stock/staples.ts`, 32 catalogue ids for what a central European home kitchen usually has. A judgement, no source; the screen says so.
+- **Read by**: a separate conversation started through the local agent API (the launch tool of the session reported its two conversations only minutes later, and both ended at once with "LLM API key invalid or expired" on the haiku profile, so neither read anything). It was meant to run on claude-haiku-5-5 and read only; it ran on the default profile (opus 5.5) because the API start could not switch the model, and it was **paused by the lead after about 30 steps to save budget**, before it wrote a final report.
+- **Findings** (read from its working steps, not from a report): `fdc-170459` (tomato paste) is a descendant of the listed `fdc-group-tomato-products-canned`, so the group already covers it. Fixed: the paste entry is dropped, 31 entries remain.
+- **Counts**: 32 entries before, 31 after; every id exists (unit test); no duplicates (unit test).
+- **Not verified by anyone**: whether each entry is plausible for a kitchen, whether common staples are missing, whether group picks ("Pasta", "Egg", "Stock (beef or chicken)", "Canned tomato products") surprise the cook; the German names. The owner reads the list on the screen.
+
+## 2026-11-29: review of pull request 66 (Culina staples, issue 39)
+
+- **Reviewed by**: a separate agent of the firm (Opus 5.5) that wrote none of the pull request: the diff, the issue, the rules; `npm run check:culina`, `npm run e2e -w culina`, the staples e2e three times in a row, screenshots at 360 px (English, German, light, dark) and 1000 px, looked at.
+- **Findings, fixed on the branch**: (1) `e2e/staples.mjs` waited for the stored items with an async `waitForFunction` predicate, which Playwright does not await, so the next page load cut the save short: the flaky CI failure and the eggs and butter the dish page still asked for; (2) unticking a staple with an amount or date on "Your staples" lost that detail; (3) without the catalogue, Save wrote the 31 ids as records the stock cannot show; (4) catalogue ids shown while the catalogue loaded; (5) the staple chips drawn inside the `.rows` card with its dividers, and a radius token that does not exist. Each with its test or screenshot, see `apps/culina/docs/log.md`.
+- **The list**: compared with the issue's suggestions: every one is there (tomato paste through the canned tomato group, chili flakes as cayenne); four added (nutmeg, ground ginger, curry powder, cornstarch). Plausibility for a kitchen and the German names remain the owner's reading.
+- **Not verified**: a real phone, a synced storage, the wording by a native speaker.
+- **Found on the way, not in this pull request**: the same `waitForFunction` pattern in two other e2e files, issue [76](https://github.com/nexumia-de/domus/issues/76).
+
 ## 2026-11-27: pairing fit in bands for Culina (issue 18)
 
 Two runs of one agent (OpenHands), one after the other, no reviewer.
