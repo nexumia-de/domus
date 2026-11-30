@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30
+
+- **Update**: dev dependencies (pull request 79): `@types/node` 22.20.7, `typescript-eslint` 8.74.0, `vitest` 5.1.2. TypeScript stays at 6.0.3: typescript-eslint 8.74 allows TypeScript `>=4.8.4 <6.1.0`, so 7.0.2 made `npm ci` fail (ERESOLVE) in every CI job. Dependabot now skips TypeScript majors until typescript-eslint supports TypeScript 7.
+
 ## 2026-11-29
 
 - **Creation**: the ruleset `.github/rulesets/main.json` (asked by the owner): pull requests only, no deletion or force push of `main`, no bypass, and the required checks `CI OK` and `culina / Changelog`, `mixtura / Changelog`, `emptio / Changelog`. `CI OK` is a new job at the end of `ci.yml` that needs every CI job except the release and deploy jobs and fails when one failed or was cancelled; a skipped job counts as passed. It exists because the jobs run only for the parts a change touches, and a skipped matrix job (`culina-flatpak (${{ matrix.arch }})`) never reports the name a ruleset would list.
