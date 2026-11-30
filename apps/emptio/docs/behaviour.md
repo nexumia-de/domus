@@ -177,13 +177,23 @@ Off: nothing is sent until the person asks; changes stay on the device.
 Asking for a run, whatever the switch says:
 
 - pull the list down from its top (web: a touch gesture on the list, with
-  a hint "Pull to sync"/"Release to sync"; Linux: the list's
+  an indicator that follows the finger, see below; Linux: the list's
   `edge-overshot` at the top, with a toast);
 - **Sync now**: in Settings and in the details of the header's sync icon
   (web), in the main menu with Ctrl+R (Linux), and in the KitchenOwl group.
 
+The web indicator (`pull.ts`) comes out from under the header half as
+far as the finger moves, up to 88 px: a round arrow that turns with the
+finger (270° at 64 px) beside the words "Pull to sync". From 64 px on
+letting go syncs: the words say "Release to sync" and the arrow takes
+the accent. Let go, it eases to one row, the arrow spins and the words
+say "Syncing …" until the run has ended, then it eases away; let go
+earlier, it eases away without a run. With reduced motion nothing eases
+or spins; the arrow still turns under the finger and the words say the
+state. The native app keeps its toast.
+
 The gesture is for touch only; the buttons serve a mouse, a keyboard and
-a screen reader. Reading uses the storage's cheap conditional read (GitHub:
+a screen reader, and the indicator is hidden from readers. Reading uses the storage's cheap conditional read (GitHub:
 `If-None-Match`). The status of the shown space is the header's sync
 icon; fixing a failure (a new token, another storage) is the Household
 app's. The decided freshness of 15 to 30 seconds[^decision] does not
@@ -227,7 +237,8 @@ has a storage no request leaves the address.
   worker, and two browser contexts sharing a space against a fake of
   GitHub's API (sealed files, no read without a request, a tick arriving
   without a reload after the list is pulled down by dispatched touch
-  events, the token going to that host only), and the switch _Sync
+  events, the pull indicator following them, turning, spinning while the
+  run lasts and going after it, the token going to that host only), and the switch _Sync
   automatically_ (44 px, kept on the device).
   The frame is checked in a low Chromium window only (header and
   add field stay, only the content scrolls). Also checked: the header
