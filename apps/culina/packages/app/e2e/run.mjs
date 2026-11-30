@@ -42,6 +42,7 @@ import { stepsKit } from './steps-kit.mjs';
 import { stock } from './stock.mjs';
 import { store } from './store.mjs';
 import { versions } from './versions.mjs';
+import { withoutShopping } from './without-shopping.mjs';
 
 buildApp();
 const server = await serve(distDir);
@@ -83,6 +84,7 @@ try {
   await cook(browser, server);
   await everydayStock(browser, server);
   await staples(browser, server);
+  await withoutShopping(browser, server);
   await classics(browser, server);
   await classicsFinder(browser, server);
   await importCatalogue(browser, server);

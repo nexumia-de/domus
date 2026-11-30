@@ -1,11 +1,14 @@
 // The controls of the one filter over every dish (browse/filter.ts): selects of 44 px for the
-// origin, the character, the course and the cuisine, and three ticks. A select is only drawn when
-// it has something to offer. The caller keeps the filter and draws its list again on a change.
+// origin, the character, the course and the cuisine, and four ticks. A select is only drawn when
+// it has something to offer. "Without shopping" says in one quiet line that it needs the staples
+// while none is set up, with the way there. The caller keeps the filter and draws its list again
+// on a change.
 import type { Origin } from '../browse/entry';
 import type { DishFilter, Offered } from '../browse/filter';
 import type { ActiveChoice } from '../browse/list-view';
 import { characterLabel } from '../characters/view';
 import { currentLang } from '../classics/lang';
+import { hashFor } from '../router';
 import { el } from '../shell/el';
 import { strings } from '../strings';
 import { nextId } from './fields';
@@ -43,6 +46,8 @@ export const filterChoiceLabel = (choice: ActiveChoice): string => {
       return t.completeOnly;
     case 'favouritesOnly':
       return t.favouritesOnly;
+    case 'noShopping':
+      return t.noShopping;
   }
 };
 
@@ -111,6 +116,8 @@ const without = (filter: DishFilter, key: keyof DishFilter): DishFilter =>
 export interface DishFilterOptions {
   /** Leave the origin select out (a list of one origin). */
   noOrigin?: boolean;
+  /** True while no staple is set up: "Without shopping" says that it needs them. */
+  noStaples?: boolean;
 }
 
 /**
@@ -193,8 +200,18 @@ export const dishFilterControls = (
     tick('dish-filter-favourites', t.favouritesOnly, filter.favouritesOnly === true, (on) =>
       set('favouritesOnly', on ? true : undefined),
     ),
+    tick('dish-filter-no-shopping', t.noShopping, filter.noShopping === true, (on) =>
+      set('noShopping', on ? true : undefined),
+    ),
   );
   group.append(grid, ticks);
+  if (options.noStaples === true) {
+    const needs = el('div', 'dish-filter-staples');
+    const go = el('a', 'btn quiet', strings.stock.staplesOfferGo);
+    go.href = hashFor('stock', undefined, 'staples');
+    needs.append(el('p', 'note-quiet', t.noShoppingNeeds), go);
+    group.append(needs);
+  }
   return group;
 };
 

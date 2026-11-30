@@ -21,6 +21,11 @@ export interface DishFilter {
   completeOnly?: true;
   /** True: only the dishes marked as favourites. */
   favouritesOnly?: true;
+  /**
+   * True: only dishes the staples alone allow ("Without shopping"). Not a fact of an entry: the
+   * finder says which (src/dishes/without-shopping.ts), and `matchesFilter` is given their keys.
+   */
+  noShopping?: true;
 }
 
 export const EMPTY_FILTER: DishFilter = {};
@@ -33,17 +38,28 @@ export const isEmptyFilter = (f: DishFilter): boolean =>
   f.cuisine === undefined &&
   f.meatFree !== true &&
   f.completeOnly !== true &&
-  f.favouritesOnly !== true;
+  f.favouritesOnly !== true &&
+  f.noShopping !== true;
 
-/** Whether an entry passes every choice of the filter. */
-export const matchesFilter = (entry: DishEntry, f: DishFilter): boolean =>
+/**
+ * Whether an entry passes every choice of the filter.
+ *
+ * @param staples - For "Without shopping": the keys of the entries the staples alone allow.
+ *   Without them that choice keeps no entry.
+ */
+export const matchesFilter = (
+  entry: DishEntry,
+  f: DishFilter,
+  staples?: ReadonlySet<string>,
+): boolean =>
   (f.origin === undefined || entry.origin === f.origin) &&
   (f.character === undefined || entry.characters.includes(f.character)) &&
   (f.course === undefined || entry.course === f.course) &&
   (f.cuisine === undefined || entry.cuisine === f.cuisine) &&
   (f.meatFree !== true || entry.meatFree === true) &&
   (f.completeOnly !== true || entry.complete) &&
-  (f.favouritesOnly !== true || entry.favourite === true);
+  (f.favouritesOnly !== true || entry.favourite === true) &&
+  (f.noShopping !== true || staples?.has(entry.key) === true);
 
 /** Trimmed, case-insensitive substring of the name; an empty query keeps everything. */
 export const matchesQuery = (entry: DishEntry, query: string): boolean => {
@@ -129,6 +145,7 @@ export const parseDishFilter = (value: unknown): DishFilter => {
     ...(r['meatFree'] === true ? { meatFree: true as const } : {}),
     ...(r['completeOnly'] === true ? { completeOnly: true as const } : {}),
     ...(r['favouritesOnly'] === true ? { favouritesOnly: true as const } : {}),
+    ...(r['noShopping'] === true ? { noShopping: true as const } : {}),
   };
 };
 
