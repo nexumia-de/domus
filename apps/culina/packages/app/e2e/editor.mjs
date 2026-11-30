@@ -19,6 +19,21 @@ const NAME = 'My bread dough';
 // The list holds the shipped components too (e2e/components-shipped.mjs); here only the notebook's rows.
 const names = (page) => page.locator('.notebook-row-own .entry-name').allTextContents();
 
+const draftCount = (page) =>
+  page.evaluate(async () => {
+    const opened = await globalThis.__culinaStore;
+    return (await opened.store.drafts.list()).drafts.length;
+  });
+// Polled here: page.waitForFunction does not await an async predicate (a promise is truthy), so
+// it returned at once.
+const waitNoDrafts = async (page) => {
+  for (let i = 0; i < 200; i++) {
+    if ((await draftCount(page)) === 0) return;
+    await page.waitForTimeout(25);
+  }
+  throw new Error('the drafts were not removed after Discard changes');
+};
+
 const create = async (page, origin) => {
   const label = '360px editor';
   await open(page, origin, 'components');
@@ -275,10 +290,7 @@ const cycles = async (page, origin) => {
     `${label}: a draft that would make a cycle through A is refused with a quiet sentence and not stored`,
   );
   await page.getByRole('button', { name: 'Discard changes' }).click();
-  await page.waitForFunction(async () => {
-    const opened = await globalThis.__culinaStore;
-    return (await opened.store.drafts.list()).drafts.length === 0;
-  });
+  await waitNoDrafts(page);
 };
 
 const drafts = async (page, origin) => {
@@ -355,10 +367,7 @@ const drafts = async (page, origin) => {
   );
   await page.getByRole('button', { name: 'Discard changes' }).click();
   await page.waitForFunction(() => document.querySelector('input.field')?.value === '');
-  const left = await page.evaluate(async () => {
-    const opened = await globalThis.__culinaStore;
-    return (await opened.store.drafts.list()).drafts.length;
-  });
+  const left = await draftCount(page);
   check(left === 0, `${label}: Discard changes removes the draft (${left})`);
 };
 
