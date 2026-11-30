@@ -12,7 +12,7 @@ import {
   prefsOn,
   themeOf,
 } from '../src/prefs';
-import { PULL_THRESHOLD_PX, pulledOut } from '../src/pull';
+import { PULL_THRESHOLD_PX, pullStateOf, pullTurn, pulledOut } from '../src/pull';
 import { hashFor, parseHash } from '../src/router';
 import { stringsEn } from '../src/strings';
 import { stringsDe } from '../src/strings-de';
@@ -150,5 +150,18 @@ describe('sync by itself and the pull', () => {
     expect(pulledOut(2 * PULL_THRESHOLD_PX)).toBe(PULL_THRESHOLD_PX);
     expect(pulledOut(1000)).toBeGreaterThanOrEqual(PULL_THRESHOLD_PX);
     expect(pulledOut(1000)).toBe(88);
+  });
+
+  test('the indicator says when letting go syncs, and its arrow turns with the finger until then', () => {
+    expect(pullStateOf(0)).toBe('idle');
+    expect(pullStateOf(1)).toBe('pulling');
+    expect(pullStateOf(PULL_THRESHOLD_PX - 1)).toBe('pulling');
+    expect(pullStateOf(PULL_THRESHOLD_PX)).toBe('armed');
+    expect(pullStateOf(88)).toBe('armed');
+    expect(pullTurn(0)).toBe(0);
+    expect(pullTurn(PULL_THRESHOLD_PX / 2)).toBe(135);
+    expect(pullTurn(PULL_THRESHOLD_PX)).toBe(270);
+    expect(pullTurn(88)).toBe(270);
+    expect(pullTurn(-5)).toBe(0);
   });
 });

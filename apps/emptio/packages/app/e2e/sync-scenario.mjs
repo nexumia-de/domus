@@ -10,9 +10,12 @@ import { add, ok, openApp, rowOf, rows } from './driver.mjs';
 const ADDRESS = 'me/household';
 const SYNC_WAIT_MS = 15_000;
 
-/** Pulls the list down from its top with touch events, as a finger would (src/pull.ts). */
+/**
+ * Pulls the list down from its top with touch events, as a finger would (src/pull.ts). Returns
+ * what the indicator showed on the way: a short pull, the pull that syncs, and after letting go.
+ */
 async function pullDown(page) {
-  await page.evaluate(async () => {
+  return page.evaluate(async () => {
     const main = document.querySelector('.app-main');
     const touch = (y) => new Touch({ identifier: 1, target: main, clientX: 180, clientY: y });
     const fire = (type, y) =>
@@ -23,10 +26,25 @@ async function pullDown(page) {
           changedTouches: [touch(y)],
         }),
       );
+    const hint = document.querySelector('.pull-hint');
+    const sign = hint.querySelector('.pull-sign');
+    const seen = () => ({
+      state: hint.dataset.pull,
+      height: hint.getBoundingClientRect().height,
+      text: hint.textContent,
+      turn: sign.style.getPropertyValue('--pull-turn'),
+      // The sign is inside the part of the hint that is out, so it is what the finger drags.
+      signShown: sign.getBoundingClientRect().top >= hint.getBoundingClientRect().top - 12,
+      spinning: getComputedStyle(sign).animationName,
+    });
     fire('touchstart', 120);
-    for (let y = 140; y <= 320; y += 30) fire('touchmove', y);
+    fire('touchmove', 180);
+    const short = seen();
+    for (let y = 200; y <= 320; y += 30) fire('touchmove', y);
+    const armed = seen();
     await new Promise((r) => setTimeout(r, 50));
     fire('touchend', 320);
+    return { short, armed, released: seen() };
   });
 }
 
@@ -146,10 +164,30 @@ export async function syncStage(run) {
     await a.page.waitForTimeout(3_000);
     return (await a.page.locator('.entry-bought').count()) === 0;
   });
+  let pulled;
   await ok(run, "sync: pulling A's list down shows B's tick without a reload", async () => {
-    await pullDown(a.page);
+    pulled = await pullDown(a.page);
     await a.page.waitForSelector('.entry-bought', { timeout: SYNC_WAIT_MS });
     return (await rows(a.page)).find((r) => r.name === 'Oat milk')?.bought === true;
+  });
+  await ok(run, 'sync: the pull indicator follows the finger and turns', async () => {
+    const { short, armed } = pulled;
+    const follows = short.state === 'pulling' && short.height === 30 && armed.height === 88;
+    const turns = short.turn === '127deg' && armed.turn === '270deg' && armed.state === 'armed';
+    const words = short.text === run.t.list.pull && armed.text === run.t.list.release;
+    return follows && turns && words && armed.signShown && short.spinning === 'none';
+  });
+  await ok(run, 'sync: let go, the indicator spins while the run lasts and then goes', async () => {
+    const { released } = pulled;
+    const spins = released.state === 'syncing' && released.spinning === 'pull-spin';
+    await a.page.waitForSelector('.pull-hint[data-pull="idle"]', {
+      state: 'attached',
+      timeout: SYNC_WAIT_MS,
+    });
+    await a.page.waitForFunction(
+      () => document.querySelector('.pull-hint').getBoundingClientRect().height === 0,
+    );
+    return spins && released.text === run.t.status.syncing;
   });
   await ok(run, 'sync: after that, A is in step again', async () => {
     await waitInStep(run, a.page);
