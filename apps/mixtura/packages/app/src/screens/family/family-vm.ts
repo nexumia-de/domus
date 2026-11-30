@@ -4,11 +4,11 @@
 // The tree is the engine's (`buildFamily`); this file words it.
 
 import type { DisplaySystem } from '@mixtura/engine';
+import { drinkLine } from '../browse/drink-line';
 import type { BrowseModel } from '../browse/model';
 import type { SpecData } from '../browse/types';
 import { riffSummary, type RiffSummary } from '../versions/diff-vm';
 import { versionStrings as vs } from '../versions/strings';
-import { strings } from '../../strings';
 
 export interface FamilyEntry {
   lineageId: string;
@@ -58,10 +58,7 @@ function entryOf(
     lineageId,
     name: head.name,
     href: `#/drinks/${encodeURIComponent(lineageId)}`,
-    sub: [
-      template?.name ?? strings.browse.noTemplate,
-      abv === undefined ? strings.browse.abvNone : strings.browse.abvRow(abv),
-    ].join(' · '),
+    sub: drinkLine(template?.name, abv),
     depth,
     role,
   };
