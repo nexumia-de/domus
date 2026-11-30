@@ -187,7 +187,8 @@ export async function syncStage(run) {
     await a.page.waitForFunction(
       () => document.querySelector('.pull-hint').getBoundingClientRect().height === 0,
     );
-    return spins && released.text === run.t.status.syncing;
+    // The arrow spins on from where the finger left it, it does not jump back.
+    return spins && released.turn === '270deg' && released.text === run.t.status.syncing;
   });
   await ok(run, 'sync: after that, A is in step again', async () => {
     await waitInStep(run, a.page);

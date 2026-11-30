@@ -63,6 +63,8 @@ export function pullToSync(scroller: HTMLElement, options: PullOptions): HTMLEle
     // Going back in, the row keeps its words and its turn until the hint has closed over it.
     if (state === 'idle') return;
     text.textContent = words[state];
+    // Let go, the arrow spins on from where the finger left it.
+    if (state === 'syncing') return;
     sign.style.setProperty('--pull-turn', `${pullTurn(px)}deg`);
   };
 
