@@ -1,0 +1,18 @@
+{
+  "id": "in-season-entries-once",
+  "description": "Which of a dish's ingredients are harvested in the month, as the entries they stand for, in the order met and each once: two apple varieties are 'apples' once; the stored potato and the rice are not named.",
+  "inputs": {
+    "kind": "season_in",
+    "table": {
+      "apples": { "months": [9, 10] },
+      "plums": { "months": [8, 9] },
+      "potato": { "months": [6, 7], "stored": [8, 9, 10] }
+    },
+    "parents": { "russet": "apples", "cox": "apples" },
+    "ids": ["rice", "russet", "potato", "plums", "cox"],
+    "month": 9
+  },
+  "expected": { "in_season": ["apples", "plums"] },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

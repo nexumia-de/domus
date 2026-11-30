@@ -375,6 +375,15 @@ export {
   isCalendarDay,
 } from './cooked/cooked';
 export type { CookedRecord } from './cooked/cooked';
+export { inSeason, seasonalDishes, seasonKey, seasonOf } from './season/season';
+export type {
+  ParentOf as SeasonParentOf,
+  SeasonDish,
+  SeasonEntry,
+  SeasonState,
+  SeasonTable,
+  SeasonalDish,
+} from './season/season';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {

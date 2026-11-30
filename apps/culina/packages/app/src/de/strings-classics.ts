@@ -42,6 +42,8 @@ export const classicsStringsDe: typeof classicsStrings = {
   // Dish
   unknownDish: 'Dieses Gericht steht nicht in der Liste.',
   originalName: (name: string): string => `Originalname: ${name}`,
+  seasonNow: (names: string): string => `Hat jetzt Saison: ${names}`,
+  seasonBasis: 'Einschätzung der App, für Deutschland.',
   sourceHeading: 'Quelle',
   // The year only once: some titles end with the imprint and its year already.
   sourceLine: (author: string, title: string, year: number): string =>

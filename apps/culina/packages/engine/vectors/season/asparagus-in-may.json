@@ -1,0 +1,14 @@
+{
+  "id": "asparagus-in-may",
+  "description": "A produce is in season in a month its entry names and out of season in every other: asparagus (April to June) in May yes, in November no. Rice is not in the table and has no season in either month.",
+  "inputs": {
+    "kind": "season_of",
+    "table": { "asparagus": { "months": [4, 5, 6] } },
+    "parents": {},
+    "ids": ["asparagus", "rice"],
+    "months": [5, 11]
+  },
+  "expected": { "states": { "asparagus": ["fresh", "out"], "rice": [null, null] } },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

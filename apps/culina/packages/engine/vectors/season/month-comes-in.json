@@ -1,0 +1,14 @@
+{
+  "id": "month-comes-in",
+  "description": "The month is an input, 1 to 12: anything else (0, 13, 5.5) gives no season instead of a guess.",
+  "inputs": {
+    "kind": "season_of",
+    "table": { "asparagus": { "months": [4, 5, 6] } },
+    "parents": {},
+    "ids": ["asparagus"],
+    "months": [0, 13, 5.5, 5]
+  },
+  "expected": { "states": { "asparagus": [null, null, null, "fresh"] } },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}
