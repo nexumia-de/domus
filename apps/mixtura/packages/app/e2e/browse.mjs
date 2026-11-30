@@ -105,6 +105,45 @@ const targets = async (where) => {
 // ---- Drinks list: first paint, numbers ----
 await page.goto(`${site.url}#/drinks`, { waitUntil: 'load' });
 await rows().first().waitFor();
+// The list's tool row and second lines (issue 60).
+const toolRow = await page.evaluate(() => {
+  const input = document.querySelector('.pane.list .search input');
+  const style = window.getComputedStyle(input);
+  const pen = document.createElement('canvas').getContext('2d');
+  pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const look = (selector) => {
+    const s = window.getComputedStyle(document.querySelector(`.pane.list .search ${selector}`));
+    return [s.borderTopColor, s.borderTopWidth, s.backgroundColor, s.borderRadius, s.width].join();
+  };
+  return {
+    hint: input.placeholder,
+    hintWidth: pen.measureText(input.placeholder).width,
+    room: input.clientWidth,
+    label: input.getAttribute('aria-label'),
+    sort: look('[data-focus="sort"]'),
+    filters: look('[data-focus="filters"]'),
+    subs: [...document.querySelectorAll('.pane.list .list-rows .row-sub')].map(
+      (e) => e.textContent,
+    ),
+  };
+});
+expect(
+  toolRow.hintWidth <= toolRow.room,
+  `the search hint "${toolRow.hint}" fits its field (${Math.round(toolRow.hintWidth)} of ${toolRow.room} px)`,
+);
+expect(
+  toolRow.label === 'Search drinks by name, ingredient or tag',
+  'the search field is named with the full sentence',
+);
+expect(toolRow.sort === toolRow.filters, `Sort and Filters look alike (${toolRow.sort})`);
+expect(
+  toolRow.subs.length > 0 && toolRow.subs.every((text) => !text.includes('No template')),
+  'no row says what a drink lacks',
+);
+expect(
+  toolRow.subs.some((text) => /^\d+ % ABV$/.test(text)),
+  'a drink without a template shows its ABV alone',
+);
 const firstRows = await page.evaluate(() => Math.round(window.__firstRows));
 console.log(`NUMBERS ${width}x${height}${phone ? ' (4x CPU throttle)' : ''}`);
 console.log(

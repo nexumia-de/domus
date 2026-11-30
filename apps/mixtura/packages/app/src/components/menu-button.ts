@@ -24,6 +24,8 @@ export function menuButton(options: {
   menuLabel: string;
   focusKey: string;
   icon: Node;
+  /** Drawn with an outline, like a button with text beside it; without, a bare icon. */
+  outlined?: boolean;
   items: readonly MenuItem[];
   onSelect: (id: string) => void;
 }): HTMLElement {
@@ -31,7 +33,7 @@ export function menuButton(options: {
   const button = h(
     'button',
     {
-      class: 'btn btn--icon',
+      class: options.outlined ? 'btn' : 'btn btn--icon',
       type: 'button',
       'aria-label': options.label,
       title: options.label,
