@@ -219,7 +219,8 @@ drink cannot be added.
 # Accessible names
 
 Icon-only buttons (visible tooltip on desktop, `aria-label` always):
-Back · More actions · New drink · Search drinks · Search stock · Filters,
+Back · More actions · New drink · Search drinks by name, ingredient or tag ·
+Search stock · Filters,
 {n} active · Close filters · Fewer drinks · More drinks · More for this
 line: move, optional, remove · Move line up · Move line down · How the
 balance is computed. Check boxes: "{name}, in stock". Balance track: "{figure}
@@ -229,9 +230,10 @@ banners have `role="status"`; sheets have `role="dialog"` and an
 
 # Browse and spec, as built (#18, #19)
 
-Search drinks · Name, ingredient or tag · Search templates · Filters, {n}
+Search drinks (the hint in the field) · Search drinks by name, ingredient or
+tag (the field's accessible name) · Search templates · Filters, {n}
 active · Remove filter {label} · Show {n} Drink(s) · {name} template · Base:
-{name} · No template · {n} % ABV · No ABV figure · {n} of {total} drinks ·
+{name} · {n} % ABV · No ABV figure (a row without a template shows no template) · {n} of {total} drinks ·
 Show more drinks · Select a drink to read its spec. · Select a template to
 read its slots and ranges. · Loading drinks · Strength ranges: Under 14 % ABV
 · 14 to 22 % ABV · 22 to 30 % ABV · 30 % ABV and over. Templates: Slots ·
