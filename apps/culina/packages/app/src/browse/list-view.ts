@@ -74,6 +74,8 @@ export interface CookNarrowing {
   notCookedFirst?: boolean;
   /** The order "Favourites first": the favourites, own and shipped, before the rest. */
   favouritesFirst?: boolean;
+  /** "Without shopping" of the filter: the keys of the dishes the staples alone allow. */
+  noShopping?: ReadonlySet<string>;
 }
 
 /**
@@ -92,12 +94,12 @@ export const dishListView = (
   cook: CookNarrowing = {},
 ): DishListView => {
   const collator = new Intl.Collator(lang, { sensitivity: 'base', numeric: true });
-  const { ready, useUp, cooked, notCookedFirst, favouritesFirst } = cook;
+  const { ready, useUp, cooked, notCookedFirst, favouritesFirst, noShopping } = cook;
   const dayOf = (e: DishEntry): string | undefined => cooked?.get(e.key);
   const rankOf = (e: DishEntry): number => useUp?.get(e.key)?.rank ?? Infinity;
   const kept = entries.filter(
     (e) =>
-      matchesFilter(e, filter) &&
+      matchesFilter(e, filter, noShopping) &&
       matchesQuery(e, query) &&
       (ready === undefined || ready.has(e.key)),
   );
@@ -139,7 +141,7 @@ export const classicsFilter = (country: string | undefined): DishFilter => ({
 export type ActiveChoice =
   | { kind: 'origin'; value: Origin }
   | { kind: 'character' | 'course' | 'cuisine'; value: string }
-  | { kind: 'meatFree' | 'completeOnly' | 'favouritesOnly' };
+  | { kind: 'meatFree' | 'completeOnly' | 'favouritesOnly' | 'noShopping' };
 
 /** The choices that narrow, in the order of the controls; none for the empty filter. */
 export const activeChoices = (filter: DishFilter): ActiveChoice[] => [
@@ -152,4 +154,5 @@ export const activeChoices = (filter: DishFilter): ActiveChoice[] => [
   ...(filter.meatFree === true ? [{ kind: 'meatFree' as const }] : []),
   ...(filter.completeOnly === true ? [{ kind: 'completeOnly' as const }] : []),
   ...(filter.favouritesOnly === true ? [{ kind: 'favouritesOnly' as const }] : []),
+  ...(filter.noShopping === true ? [{ kind: 'noShopping' as const }] : []),
 ];

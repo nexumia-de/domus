@@ -1016,6 +1016,8 @@ export const appStringsDe: typeof appStrings = {
     meatFree: 'Ohne Fleisch und Fisch',
     completeOnly: 'Nur mit allen Mengen',
     favouritesOnly: 'Nur Favoriten',
+    noShopping: 'Ohne Einkauf',
+    noShoppingNeeds: '„Ohne Einkauf“ braucht deinen Grundvorrat: was du immer da hast.',
     reset: 'Alle zeigen',
     none: 'Kein Gericht passt zu dieser Auswahl.',
     count: (n: number): string => (n === 1 ? '1 Gericht' : `${n} Gerichte`),

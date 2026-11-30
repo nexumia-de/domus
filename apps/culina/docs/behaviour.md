@@ -1552,8 +1552,48 @@ own; the origin is only a choice of the filter.
   nothing (private mode), the choice holds for every screen until the page
   is closed. **A link inside the app never changes the filter**; only an
   old address from outside does (below).
+- **Without shopping** ("Ohne Einkauf", since 2026-11-30, issue 69,
+  [decision](decisions/without-shopping.md)): a tick of the one filter,
+  the last, kept with it (`noShopping`) and named in the folded filter's
+  summary. It keeps the dishes whose every required line the staples
+  alone cover: the finder (`makeable`, as for "Only with what I have") is
+  asked with a stock made in memory of the items marked as always there
+  and nothing else (`withoutShoppingOf` in
+  `src/dishes/without-shopping.ts`). Nothing is stored and nothing is
+  written to the stock; what is ticked as there without "always there"
+  does not count; water is the kitchen's. It is not a fact of an entry:
+  `matchesFilter` is given the keys the finder found and keeps no entry
+  without them. Cook's list and "Surprise me" ask; the finder from one
+  ingredient and the native app do not offer it. **A frame** is asked as
+  the cook chose it and, if that needs more, with every other filling of
+  its slots (the fewest slots changed first); the filling the staples
+  allow becomes the cook's choice while the app is open
+  (`applyFillings`), so the row, the page, cooking and Keep show it.
+  **No staples set up:** under the ticks one quiet line says that the
+  choice needs them, with the button "Set up your staples" to
+  `#/stock/staples`; the choice then finds nothing. **What the shipped
+  data gives:** with salt, sunflower and olive oil, wheat flour, eggs,
+  rice and ten spices as staples, 6 of the 121 dishes: chapati, the four
+  plain rices (gohan, basmati chawal, khao suai, bai mi fan) and boiled
+  eggs; with the whole preselection of 31, 16 (those and latte brûlé,
+  buttermilk pancakes, crème caramel, crêpes, Eierstich, egg fried rice,
+  egg noodles, Eierkuchen, pizza dough, scrambled eggs); no shipped frame
+  either way. **Test:** `test/without-shopping.test.ts` (the real files
+  and catalogue: the six; controls with no staples, with the same foods
+  only ticked, and without the keys; a frozen source, so a write to the
+  stock would throw; the set meal found by its omelette when the staples
+  are what that filling asks for, not found without the frames'
+  alternatives, the filling chosen by `applyFillings`, and left alone
+  with the salmon a staple too), `e2e/without-shopping.mjs` (360 px,
+  English and German: the line and the empty list with no staples, the
+  16 with the preselection saved, the choice kept over a reload, the same
+  stock records before and after, 44 px targets, no horizontal scroll).
+  Not proved: a frame getting another filling in a browser (no shipped
+  frame is covered by the preselection), a stock read from a synced
+  storage, a real phone.
 - **One set of controls.** `src/screens/dish-filter.ts`: selects of 44 px,
-  drawn only where there is something to offer, and two ticks. The origin
+  drawn only where there is something to offer, and four ticks.
+  The origin
   select offers "All dishes", "Mine" and "Shipped" (German "Alle
   Gerichte", "Meine", "Mitgelieferte"), short enough that no option is cut
   off in half a phone's width, in either language. A stored

@@ -1,5 +1,12 @@
 # Log
 
+## 2026-11-30 (without shopping, issue 69)
+
+- **Built** ([behaviour](behaviour.md#one-filter-over-every-dish)): the tick "Without shopping" ("Ohne Einkauf") in the one dish filter keeps the dishes the staples alone allow, judged by the finder with a stock made in memory of the items marked as always there (`src/dishes/without-shopping.ts`); Cook's list and "Surprise me" ask it. With no staples a quiet line under the ticks says that the choice needs them and leads to "Your staples". Nothing is stored beyond the filter's choice, nothing is written to the stock.
+- **Decided by the agent**, the owner having delegated it ([decision](decisions/without-shopping.md)): a frame is asked with every filling of its slots and gets the one the staples allow as the cook's choice while the app is open; the line shows while no staple is set up, ticked or not.
+- **What the shipped data gives**: 6 of 121 dishes with salt, oil, flour, eggs, rice and spices; 16 with the whole preselection; no frame.
+- **Tests**: `test/without-shopping.test.ts`, `e2e/without-shopping.mjs` (360 px, English and German). Looked at in screenshots at 360 px (both languages) and 1000 px. Not proved: a frame getting another filling in a browser, a synced storage, a real phone. The native app does not offer the choice (issue 84).
+
 ## 2026-11-28 (staples, issue 39)
 
 - **Built**: "Your staples" (`#/stock/staples`): a preselection of 31 catalogue ingredients, all ticked, untick and add by the catalogue search, saved as items that are there and always there with Undo; a one-time offer on Cook; the stock screen leads with the staples by name and calls the rest "Other things". Replaces the two-entry staples section. Tests: `test/staples.test.ts`, `e2e/staples.mjs`; `e2e/stock.mjs` and `e2e/everyday-stock.mjs` follow the new list.

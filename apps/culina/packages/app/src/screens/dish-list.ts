@@ -27,6 +27,7 @@ import { loadNames } from '../classics/names';
 import { useUpWords } from '../cook/rows';
 import { notebookSource } from '../cook/source';
 import { readyNowKeys } from '../dishes/ready-now';
+import { staplesSetUp, withoutShoppingNow } from '../dishes/without-shopping';
 import { useUpNote, useUpNow, type UseUpNow } from '../dishes/use-up-order';
 import { cookedDaysByKey } from '../dishes/cooked-days';
 import { cookedByFamily, cookedDishes, listDishes } from '../notebook';
@@ -175,7 +176,15 @@ export const dishList = (options: DishListOptions): HTMLElement => {
       ...(list.order === 'not-cooked' ? { notCookedFirst: true } : {}),
       ...(list.order === 'favourites' ? { favouritesFirst: true } : {}),
     };
+    askStaples(currentDishFilter());
   };
+  // "Without shopping": asked of the finder with every `ask` and when the choice is made. A frame
+  // may get another filling by it, so the entries are read again.
+  function askStaples(filter: DishFilter): void {
+    if (filter.noShopping !== true || cook.noShopping !== undefined) return;
+    cook = { ...cook, noShopping: withoutShoppingNow() };
+    entries = everyEntry();
+  }
 
   const input = el('input', 'field dish-search');
   input.type = 'search';
@@ -325,11 +334,17 @@ export const dishList = (options: DishListOptions): HTMLElement => {
   // The controls are drawn anew on every change; the control that had focus keeps it.
   const drawControls = (filter: DishFilter): void => {
     summaryChoices.textContent = summaryText(filter);
-    replaceFilterControls(controls, dishFilterControls(filter, offeredBy(entries, ORDER), change));
+    replaceFilterControls(
+      controls,
+      dishFilterControls(filter, offeredBy(entries, ORDER), change, {
+        noStaples: !staplesSetUp(),
+      }),
+    );
   };
 
   function change(next: DishFilter): void {
     keepDishFilter(next);
+    askStaples(next);
     drawControls(next);
     drawRows(next);
   }

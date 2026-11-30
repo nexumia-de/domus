@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-30: review of pull request 87 (Culina "Without shopping", issue 69)
+
+- **Written by**: one agent (Claude Code, cloud sprint): `apps/culina/packages/app/src/dishes/without-shopping.ts`, the choice in the one filter, its line about missing staples, the tests, the docs and the [decision](../apps/culina/docs/decisions/without-shopping.md) on frames.
+- **Checked by**: a second agent (Claude Code, cloud sprint) that wrote none of it. It read the whole diff against the issue and its comments, traced every caller of `matchesFilter` (Cook's list and "Surprise me" pass the keys; the finder screen does not take the dish filter), and ran `npm run check:culina` and `npm run e2e -w culina` (Chromium by `PLAYWRIGHT_CHROMIUM_PATH`), and the new browser check once more with pictures at 360 px in English and German, which it looked at.
+- **Findings**: none that needed a change to the code. This entry was missing and is added by the reviewer.
+- **Counts**: `check:culina` passes; e2e 2519 lines "ok", none failing; the new browser check 2 languages, no failure.
+- **Not verified by anyone**: a frame getting another filling in a browser (unit test only, no shipped frame is covered by the preselection); "Surprise me" under the choice in a browser check; a stock read from a synced storage; a real phone; the German wording by a native reader; the native Linux app (it does not offer the choice, issue 84).
+
 ## 2026-11-30: one look for a shown chip in Emptio (issue 57, pull request 83)
 
 - **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): the styles of the urgency chips, the heading not drawn with one urgency shown, three browser checks, Emptio's docs.

@@ -26,6 +26,7 @@ import { dishPool, surpriseDish } from '../dishes/pick-dish';
 import { pickDishChoices, pickRoleChoices } from '../dishes/pick-summary';
 import { combinationJudge, judgesCombination } from '../dishes/pick-judge';
 import { readyNowKeys } from '../dishes/ready-now';
+import { staplesSetUp, withoutShoppingNow } from '../dishes/without-shopping';
 import { setDishPrefill } from '../editor/prefill';
 import { ROLE_IDS } from '../editor/units';
 import { notebook, stockOf } from '../notebook';
@@ -98,6 +99,7 @@ const dishKey = (filter: DishFilter): string =>
     filter.meatFree,
     filter.completeOnly,
     filter.favouritesOnly,
+    filter.noShopping,
     state.dishReady,
   ]);
 
@@ -182,14 +184,19 @@ export const randomDishScreen = (): HTMLElement => {
           drawDish();
           drawRoles();
         },
+        { noStaples: !staplesSetUp() },
       ),
     );
   };
 
   // "Surprise me with a dish".
   const dishResult = el('div', 'pick-dish-result');
-  const pool = (): DishEntry[] =>
-    dishPool(all, filter, state.dishReady ? readyNowKeys() : undefined);
+  const pool = (): DishEntry[] => {
+    // "Without shopping" may give a frame another filling: the entries are read again after it.
+    const staples = filter.noShopping === true ? withoutShoppingNow() : undefined;
+    if (staples !== undefined) all = everyEntry();
+    return dishPool(all, filter, state.dishReady ? readyNowKeys() : undefined, staples);
+  };
   const rollDish = (not?: string): void => {
     const found = surpriseDish(pool(), Math.random(), not);
     state.dish = found?.key;
