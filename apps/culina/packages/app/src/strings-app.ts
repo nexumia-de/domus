@@ -998,6 +998,8 @@ export const appStrings = {
     meatFree: 'Without meat and fish',
     completeOnly: 'Only with every amount given',
     favouritesOnly: 'Favourites only',
+    noShopping: 'Without shopping',
+    noShoppingNeeds: '“Without shopping” needs your staples: what you always have.',
     reset: 'Show all',
     none: 'No dish fits these choices.',
     count: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),
