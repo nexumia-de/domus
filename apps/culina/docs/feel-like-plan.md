@@ -198,6 +198,10 @@ read by another agent and marked as the app's judgement, and a filter
   table written by an AI model, read by a second agent and marked as the
   app's judgement, for one region (Germany, central Europe), no region
   setting; issue 41.
+- **Built on 2026-11-30** ([season table](season-table.md)): the table
+  (65 entries), the engine's rules with the month passed in, and one
+  quiet line on the dish page. Picking dishes by season is in the engine
+  (`seasonalDishes`) and waits for today's ideas (issue 23).
 
 ### 7. Favourites and "not cooked for long"
 

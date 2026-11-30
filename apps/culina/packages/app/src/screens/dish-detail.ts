@@ -21,7 +21,7 @@ import { characterChips } from '../characters/view';
 import { asChosen, chooseFilling, fillingChoices, withChoices } from '../classics/choices';
 import { classicOf, techniques } from '../classics/content';
 import { currentLang } from '../classics/lang';
-import { ingredientLabel, loadNames } from '../classics/names';
+import { catalogueEntries, ingredientLabel, loadNames } from '../classics/names';
 import { portionsOf, setPortions, setStep } from '../classics/session';
 import { roleLabel } from '../components/names';
 import { cookInput } from '../cook/input';
@@ -33,9 +33,20 @@ import { clearSwaps, setSwap, swapsOf } from '../dishes/session';
 import { shownOfClassic, shownOfDish, type ShownDish, type ShownResult } from '../dishes/shown';
 import { openRows } from '../dishes/slots';
 import { asNextVersion } from '../editor/version-save';
-import { headOfFamily, learnedSkills, newId, saveRecord, stockOf, today } from '../notebook';
+import {
+  getIngredient,
+  headOfFamily,
+  learnedSkills,
+  localToday,
+  newId,
+  saveRecord,
+  stockOf,
+  today,
+} from '../notebook';
 import type { DishRecord, Notebook } from '../records';
 import { hashFor } from '../router';
+import { monthOf, seasonNames } from '../season/dish';
+import { SEASONS } from '../season/table';
 import { formatNumber } from '../shared/mass';
 import { el } from '../shell/el';
 import { showToast } from '../shell/toast';
@@ -58,6 +69,7 @@ import { slotsSection } from './dish-slots';
 import { storeText } from './editor/store-text';
 import { handOverOffer } from './hand-over/offer';
 import { rawBlock } from './raw-table';
+import { seasonLine } from './season-line';
 import { stepper } from './stepper';
 import { versionLines, versionSection } from './version-info';
 
@@ -120,6 +132,7 @@ const dishPage = (page: DishPage): HTMLElement => {
   card.append(...page.head(() => portions));
 
   const characterHost = el('div', 'character-host');
+  const seasonHost = el('div', 'season-host');
   const results = el('div', 'dish-results classic-results');
   const nutrition = nutritionDetails();
   const pairing = pairingDetails();
@@ -148,6 +161,19 @@ const dishPage = (page: DishPage): HTMLElement => {
     quiet.textContent = quietLine(dish);
     const characters = characterRow(characterChips(dish.characters, lang));
     characterHost.replaceChildren(...(characters === undefined ? [] : [characters]));
+    // What of the dish is harvested this month, by the season table (the app's judgement).
+    const season = seasonLine(
+      seasonNames(
+        [...dish.components.flatMap((c) => c.lines), ...dish.slots],
+        monthOf(localToday()),
+        SEASONS,
+        {
+          parentOf: (id) => (getIngredient(id) ?? catalogueEntries().get(id))?.parentId,
+          nameOf: (id) => ingredientLabel(id, lang),
+        },
+      ),
+    );
+    seasonHost.replaceChildren(...(season === undefined ? [] : [season]));
     const method = methodBlock(dish.steps);
     results.replaceChildren(
       ingredientsBlock(dish.components, dish.slots, instead),
@@ -190,6 +216,7 @@ const dishPage = (page: DishPage): HTMLElement => {
   );
   card.append(
     characterHost,
+    seasonHost,
     control.wrap,
     results,
     likeHost,

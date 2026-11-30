@@ -4,6 +4,14 @@
 
 - **Fix of a browser check** (`e2e/editor.mjs`, the app was not changed): after "Discard changes" in the cycle check, the wait for an empty drafts store was a `page.waitForFunction` with an async predicate, which Playwright does not await (a promise is truthy), so it returned at once. It now polls the number of drafts from Node (`waitNoDrafts`, as `waitItems` in `e2e/staples.mjs`) and fails with a sentence after 5 s. Seen: with the wanted count changed to one that never comes, the editor checks fail with that sentence; unchanged, all 46 pass. Not proved: that the old wait ever let a check fail. The same pattern in `e2e/everyday-stock.mjs` and `e2e/stock.mjs` is issue 89 of nexumia-de/domus.
 
+## 2026-11-30 (season table, issue 41)
+
+- **Built** ([season table](season-table.md), [behaviour](behaviour.md#in-season)): `packages/app/data/seasons.json`, 65 entries of fresh produce with the months of harvest and, for eleven, the months from store, for Germany and central Europe; written by an AI model, from no source, and marked in the app as its judgement. The engine reads it with the month passed in (`seasonOf`, `inSeason`, `seasonKey`, `seasonalDishes`, new exports of `@culina/engine`). The dish page of either origin shows one quiet line "In season now: …" with "The app's judgement, for Germany."
+- **Not wired**: today's ideas (issue 23) are not merged; `seasonalDishes` is built and tested and waits for them.
+- **Decided by the agent** (best practice, owner delegated on 2026-11-30; [decision](decisions/season-table.md), listed in [season table](season-table.md#decided-while-building)): only harvest months count as "in season now"; onions, garlic and shallots, imported produce and what grows the year round have no entry; an optional line is not counted on the dish page; forms that keep below an entry (split peas, dried chiles) get an entry without months.
+- **Tests**: seven engine vectors (`vectors/season/`), `test/season-table.test.ts`, `e2e/dish-season.mjs`. Not proved: that a month is right; a real device's clock.
+- **Second reading** of the table by an agent that wrote none of it: every row read, no month changed; from general knowledge, from no calendar. Recorded in the root [reviews](../../../docs/reviews.md).
+
 ## 2026-11-30 (without shopping, issue 69)
 
 - **Built** ([behaviour](behaviour.md#one-filter-over-every-dish)): the tick "Without shopping" ("Ohne Einkauf") in the one dish filter keeps the dishes the staples alone allow, judged by the finder with a stock made in memory of the items marked as always there (`src/dishes/without-shopping.ts`); Cook's list and "Surprise me" ask it. With no staples a quiet line under the ticks says that the choice needs them and leads to "Your staples". Nothing is stored beyond the filter's choice, nothing is written to the stock.

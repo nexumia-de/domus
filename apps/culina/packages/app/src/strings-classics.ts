@@ -43,6 +43,9 @@ export const classicsStrings = {
   // Dish
   unknownDish: 'This dish is not in the list.',
   originalName: (name: string): string => `Original name: ${name}`,
+  // The season table (data/seasons.json): what of the dish is harvested this month.
+  seasonNow: (names: string): string => `In season now: ${names}`,
+  seasonBasis: 'The app’s judgement, for Germany.',
   sourceHeading: 'Source',
   // The year only once: some titles end with the imprint and its year already.
   sourceLine: (author: string, title: string, year: number): string =>

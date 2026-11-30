@@ -1,0 +1,35 @@
+{
+  "id": "nearest-entry-above",
+  "description": "An ingredient stands for the nearest of itself and its ancestors that the table names: the cook's own russet under a variety under 'apples' has the apples' season; red cabbage has its own entry and not the cabbage's above it; split peas sit under green peas with an entry without months, so they have no season and take none from above. A loop of parents ends.",
+  "inputs": {
+    "kind": "season_of",
+    "table": {
+      "apples": { "months": [9, 10] },
+      "cabbage": { "months": [6, 7, 8, 9, 10, 11] },
+      "red-cabbage": { "months": [9, 10, 11] },
+      "green-peas": { "months": [6, 7, 8] },
+      "split-peas": { "months": [] }
+    },
+    "parents": {
+      "my-russet": "russet",
+      "russet": "apples",
+      "red-cabbage": "cabbage",
+      "split-peas": "green-peas",
+      "loop-a": "loop-b",
+      "loop-b": "loop-a"
+    },
+    "ids": ["my-russet", "red-cabbage", "split-peas", "green-peas", "loop-a"],
+    "months": [7, 10]
+  },
+  "expected": {
+    "states": {
+      "my-russet": ["out", "fresh"],
+      "red-cabbage": ["out", "fresh"],
+      "split-peas": [null, null],
+      "green-peas": ["fresh", "out"],
+      "loop-a": [null, null]
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

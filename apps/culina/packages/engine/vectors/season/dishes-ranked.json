@@ -1,0 +1,31 @@
+{
+  "id": "dishes-ranked",
+  "description": "The dishes whose characteristic produce is in season, those with the most first, equal ones in the order given; a dish without produce and one whose produce is out of season are left out. In May: the asparagus dish with new peas (2) before the two with one each; the rice dish (no produce) and the kale dish (out) are not offered.",
+  "inputs": {
+    "kind": "season_dishes",
+    "table": {
+      "asparagus": { "months": [4, 5, 6] },
+      "peas": { "months": [5, 6, 7] },
+      "rhubarb": { "months": [4, 5, 6] },
+      "kale": { "months": [11, 12, 1, 2] }
+    },
+    "parents": {},
+    "dishes": [
+      { "id": "rhubarb-compote", "produce": ["rhubarb"] },
+      { "id": "plain-rice", "produce": [] },
+      { "id": "kale-stew", "produce": ["kale", "sausage"] },
+      { "id": "asparagus-with-peas", "produce": ["asparagus", "peas", "butter"] },
+      { "id": "asparagus-soup", "produce": ["asparagus"] }
+    ],
+    "month": 5
+  },
+  "expected": {
+    "dishes": [
+      { "id": "asparagus-with-peas", "inSeason": ["asparagus", "peas"] },
+      { "id": "rhubarb-compote", "inSeason": ["rhubarb"] },
+      { "id": "asparagus-soup", "inSeason": ["asparagus"] }
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

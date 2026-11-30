@@ -299,6 +299,12 @@
   font-size: var(--fs-sm);
 }
 
+/* What of a dish is in season: one quiet line under the characters. */
+.season-line {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
 /* The Notebook lists (Components, Dishes): the search and the origin choice side by side where
    there is room, and the two groups (the notebook's, the shipped ones) under a heading each. */
 .notebook-filters {

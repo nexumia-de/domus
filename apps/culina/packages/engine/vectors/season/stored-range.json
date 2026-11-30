@@ -1,0 +1,14 @@
+{
+  "id": "stored-range",
+  "description": "A month of the stored range is 'stored', not 'fresh': apples are harvested August to November and sold from store until May; June and July are out. A month both ranges name counts as harvest.",
+  "inputs": {
+    "kind": "season_of",
+    "table": { "apples": { "months": [8, 9, 10, 11], "stored": [11, 12, 1, 2, 3, 4, 5] } },
+    "parents": {},
+    "ids": ["apples"],
+    "months": [9, 11, 12, 5, 6, 7]
+  },
+  "expected": { "states": { "apples": ["fresh", "fresh", "stored", "stored", "out", "out"] } },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and months, no real season; the rule is written in the description."
+}

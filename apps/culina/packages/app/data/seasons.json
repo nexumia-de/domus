@@ -1,0 +1,362 @@
+{
+  "format": "culina-seasons",
+  "formatVersion": 1,
+  "written": "2026-11-30",
+  "region": "Germany and central Europe",
+  "basis": "The project's own judgement of when fresh produce is harvested in Germany and central Europe, in the field or under unheated cover, and until when it is sold from store: written by an AI model from general knowledge, from no seasonal calendar and no measured source, checked by no grower and no cook (docs/season-table.md, docs/decisions/daily-flow.md). Months are whole months, 1 to 12; the weather of a year and the place move a season by weeks.",
+  "licence": "AGPL-3.0-or-later, as the project",
+  "note": "One entry per catalogue ingredient or group; an ingredient below an entry has its season (the nearest entry above it counts). `months`: harvested; `stored`: sold from store after the harvest, never a month of `months`. An entry with empty `months` is a form that keeps (dried, split) below an entry: it has no season. An ingredient with no entry has no season: imported produce (citrus, bananas, avocado, ginger), what grows the year round under glass or indoors (white mushrooms, cress), what keeps (pulses, grains, nuts, tins) and the cured alliums bought the year round (onions, garlic, shallots). `name` is the catalogue's English name, a reading aid.",
+  "entries": [
+    {
+      "id": "fdc-168389",
+      "name": "Asparagus",
+      "months": [4, 5, 6]
+    },
+    {
+      "id": "fdc-167758",
+      "name": "Rhubarb",
+      "months": [4, 5, 6]
+    },
+    {
+      "id": "fdc-168462",
+      "name": "Spinach",
+      "months": [3, 4, 5, 9, 10, 11]
+    },
+    {
+      "id": "fdc-169276",
+      "name": "Radishes",
+      "months": [4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168424",
+      "name": "Kohlrabi",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-group-lettuce",
+      "name": "Lettuce",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169219",
+      "name": "Cornsalad",
+      "months": [10, 11, 12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-169387",
+      "name": "Arugula",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168412",
+      "name": "Endive",
+      "months": [8, 9, 10, 11]
+    },
+    {
+      "id": "fdc-168564",
+      "name": "Radicchio",
+      "months": [8, 9, 10, 11]
+    },
+    {
+      "id": "fdc-170404",
+      "name": "Chicory, witloof",
+      "months": [10, 11, 12, 1, 2, 3, 4]
+    },
+    {
+      "id": "fdc-169991",
+      "name": "Chard, swiss",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168421",
+      "name": "Kale",
+      "months": [11, 12, 1, 2]
+    },
+    {
+      "id": "fdc-170383",
+      "name": "Brussels sprouts",
+      "months": [10, 11, 12, 1, 2]
+    },
+    {
+      "id": "fdc-169975",
+      "name": "Cabbage",
+      "months": [6, 7, 8, 9, 10, 11],
+      "stored": [12, 1, 2, 3, 4]
+    },
+    {
+      "id": "fdc-169977",
+      "name": "Cabbage, red",
+      "months": [7, 8, 9, 10, 11],
+      "stored": [12, 1, 2, 3, 4]
+    },
+    {
+      "id": "fdc-170388",
+      "name": "Cabbage, savoy",
+      "months": [6, 7, 8, 9, 10, 11],
+      "stored": [12, 1, 2]
+    },
+    {
+      "id": "fdc-169979",
+      "name": "Cabbage, chinese (pe-tsai), raw",
+      "months": [8, 9, 10, 11],
+      "stored": [12, 1]
+    },
+    {
+      "id": "fdc-170390",
+      "name": "Cabbage, chinese (pak-choi), raw",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169986",
+      "name": "Cauliflower",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-170379",
+      "name": "Broccoli",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-170393",
+      "name": "Carrots",
+      "months": [6, 7, 8, 9, 10],
+      "stored": [11, 12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-170028",
+      "name": "Potatoes, white, flesh and skin",
+      "months": [6, 7, 8, 9, 10],
+      "stored": [11, 12, 1, 2, 3, 4, 5]
+    },
+    {
+      "id": "fdc-169145",
+      "name": "Beets",
+      "months": [7, 8, 9, 10, 11],
+      "stored": [12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-170400",
+      "name": "Celeriac",
+      "months": [8, 9, 10, 11],
+      "stored": [12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-169988",
+      "name": "Celery",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-170417",
+      "name": "Parsnips",
+      "months": [10, 11, 12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-170465",
+      "name": "Turnips",
+      "months": [5, 6, 9, 10, 11]
+    },
+    {
+      "id": "fdc-168454",
+      "name": "Rutabagas",
+      "months": [10, 11, 12],
+      "stored": [1, 2, 3]
+    },
+    {
+      "id": "fdc-169246",
+      "name": "Leeks",
+      "months": [7, 8, 9, 10, 11, 12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-170005",
+      "name": "Onions, spring or scallions",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169385",
+      "name": "Fennel, bulb",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-group-tomatoes",
+      "name": "Tomatoes",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169225",
+      "name": "Cucumber, peeled",
+      "months": [6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-group-peppers",
+      "name": "Peppers",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168570",
+      "name": "Peppers, hot chile, sun-dried",
+      "months": []
+    },
+    {
+      "id": "fdc-169396",
+      "name": "Peppers, ancho, dried",
+      "months": []
+    },
+    {
+      "id": "fdc-169228",
+      "name": "Eggplant",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-group-squash-summer",
+      "name": "Squash, summer",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168565",
+      "name": "Squash, zucchini, baby",
+      "months": [6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169998",
+      "name": "Corn, sweet, yellow",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169961",
+      "name": "Beans, snap, green",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-170377",
+      "name": "Broadbeans, immature seeds",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-168574",
+      "name": "Beans, fava, in pod",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-170419",
+      "name": "Peas, green",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-172428",
+      "name": "Peas, green, split, mature seeds",
+      "months": []
+    },
+    {
+      "id": "fdc-168422",
+      "name": "Mushrooms, Chanterelle",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-168423",
+      "name": "Mushrooms, morel",
+      "months": [4, 5]
+    },
+    {
+      "id": "fdc-169994",
+      "name": "Chives",
+      "months": [4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-170416",
+      "name": "Parsley, fresh",
+      "months": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-172232",
+      "name": "Basil, fresh",
+      "months": [6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-172233",
+      "name": "Dill weed, fresh",
+      "months": [5, 6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-169997",
+      "name": "Coriander leaves",
+      "months": [6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-173474",
+      "name": "Peppermint, fresh",
+      "months": [5, 6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-173475",
+      "name": "Spearmint, fresh",
+      "months": [5, 6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-167762",
+      "name": "Strawberries",
+      "months": [5, 6, 7]
+    },
+    {
+      "id": "fdc-167755",
+      "name": "Raspberries",
+      "months": [6, 7, 8, 9]
+    },
+    {
+      "id": "fdc-group-currants",
+      "name": "Currants",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-173030",
+      "name": "Gooseberries",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-171711",
+      "name": "Blueberries",
+      "months": [7, 8, 9]
+    },
+    {
+      "id": "fdc-173946",
+      "name": "Blackberries",
+      "months": [7, 8, 9]
+    },
+    {
+      "id": "fdc-171727",
+      "name": "Elderberries",
+      "months": [8, 9]
+    },
+    {
+      "id": "fdc-169949",
+      "name": "Plums",
+      "months": [7, 8, 9, 10]
+    },
+    {
+      "id": "fdc-169118",
+      "name": "Pears",
+      "months": [8, 9, 10],
+      "stored": [11, 12, 1]
+    },
+    {
+      "id": "fdc-group-apples",
+      "name": "Apples",
+      "months": [8, 9, 10, 11],
+      "stored": [12, 1, 2, 3, 4, 5]
+    },
+    {
+      "id": "fdc-group-grapes",
+      "name": "Grapes",
+      "months": [9, 10]
+    },
+    {
+      "id": "fdc-169928",
+      "name": "Peaches, yellow",
+      "months": [7, 8]
+    },
+    {
+      "id": "fdc-169914",
+      "name": "Nectarines",
+      "months": [7, 8]
+    }
+  ]
+}
