@@ -102,6 +102,7 @@ button.danger {
   justify-content: center;
   gap: var(--sp-1);
   min-width: 0;
+  position: relative;
   min-height: var(--target);
   padding: 0 var(--sp-2);
   border: 1px solid var(--border);
@@ -113,15 +114,48 @@ button.danger {
   cursor: pointer;
 }
 
-.filter-chip[aria-pressed='true'] {
+/*
+ * Selected is one look whatever the chip means: the accent's border and ground, bold, and a
+ * tick, so it is told apart without colour. "Now" carries its meaning as a dot beside the word,
+ * the same whether selected or not.
+ */
+.filter-chip[aria-pressed='true'],
+.chip:has(input:checked) {
   border-color: var(--accent);
   background: var(--accent-soft);
   font-weight: 600;
 }
 
-.filter-chip.chip-now[aria-pressed='true'] {
-  border-color: var(--now);
-  background: var(--now-soft);
+.filter-chip[aria-pressed='true']::after,
+.chip:has(input:checked)::after {
+  /*
+   * A tick (as text, never an emoji) on a badge at the corner: it takes no room in the row. The
+   * second line gives it an empty spoken text where the browser knows how: pressed or checked
+   * already says it. A browser that does not know the form keeps the first line.
+   */
+  content: '\2713\fe0e';
+  content: '\2713\fe0e' / '';
+  position: absolute;
+  top: calc(-1 * var(--sp-1));
+  right: calc(-1 * var(--sp-1));
+  width: var(--sp-4);
+  height: var(--sp-4);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: var(--sp-4);
+  text-align: center;
+}
+
+.chip-now::before {
+  content: '';
+  flex: none;
+  width: var(--sp-2);
+  height: var(--sp-2);
+  border-radius: 50%;
+  background: var(--now);
 }
 
 .filter-count {
@@ -247,22 +281,11 @@ button.danger {
   cursor: pointer;
 }
 
-/* The chip is the control: its ground, border and weight say which one is chosen. */
+/* The chip is the control: the selected look (with the filter chips, above) says which one. */
 .chip input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
-}
-
-.chip:has(input:checked) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  font-weight: 600;
-}
-
-.chip-now:has(input:checked) {
-  border-color: var(--now);
-  background: var(--now-soft);
 }
 
 .chip:has(input:focus-visible) {
