@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-30: one look for a shown chip in Emptio (issue 57, pull request 83)
+
+- **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): the styles of the urgency chips, the heading not drawn with one urgency shown, three browser checks, Emptio's docs.
+- **Reviewed by**: a second agent of the sprint (Claude Code, Fable 5.2) that wrote none of it: the diff, the issue, the rules; `npm run check:emptio`, `npm run e2e -w emptio` (330 checks pass), the three new checks run on `4c876dd` (all fail at each size, as the author said); the built app driven in Chromium at 360 x 720 (English, German) and 1200 x 800, light and dark, screenshots looked at: no horizontal scroll, chips 44 px high, the badge not cut off.
+- **Finding, fixed on the branch**: the tick was part of the chips' names in the accessibility tree (`button "Now 0 ✓" [pressed]`, `radio "Soon ✓" [checked]`); it now has an empty spoken text, with a browser check that fails without it. See `apps/emptio/docs/log.md`.
+- **Seen on the way**: the unit test "two devices share a list" of `@emptio/app` failed in 2 of 5 runs with the machine under load (load 10 on 4 CPUs) and passed otherwise; it does not touch this change. Noted on issue [82](https://github.com/nexumia-de/domus/issues/82).
+- **Not verified by anyone**: a phone, a screen reader, another browser than Chromium (one without the `content: … / ''` form keeps the tick in the name), the measured contrast of the badge, a font without U+2713, the look of the dot for a reader who does not tell red from green (the word "Now" stays).
+
 ## 2026-11-28: Culina staples list (issue 39)
 
 - **Written by**: the lead agent (Sonnet 5.5), from its own knowledge: `apps/culina/packages/app/src/stock/staples.ts`, 32 catalogue ids for what a central European home kitchen usually has. A judgement, no source; the screen says so.
