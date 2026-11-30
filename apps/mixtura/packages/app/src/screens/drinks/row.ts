@@ -1,11 +1,12 @@
-// One row of the drinks list: name, template and ABV after dilution on the
-// second line. The ABV is computed when the row is made, not before.
+// One row of the drinks list: name, then template (when it has one) and ABV
+// after dilution on the second line. The ABV is computed when the row is made, not before.
 
 import * as glyph from '../../components/glyphs';
 import { h } from '../../dom';
 import type { Availability } from '../../stock/derived';
 import { strings } from '../../strings';
 import type { DrinkAlcohol } from '../browse/alcohol';
+import { drinkLine } from '../browse/drink-line';
 import type { BrowseModel, Drink } from '../browse/model';
 
 export function drinkRow(
@@ -21,13 +22,11 @@ export function drinkRow(
   const { spec } = drink;
   const template = spec.templateId ? model.templateById.get(spec.templateId) : undefined;
   const abv = model.abvOf(spec);
-  const second = [
-    template?.name ?? strings.browse.noTemplate,
-    abv === undefined ? strings.browse.abvNone : strings.browse.abvRow(abv),
-    ...(alcohol ? [strings.browse.alcohol.classWords[alcohol.class] ?? ''] : []),
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const second = drinkLine(
+    template?.name,
+    abv,
+    alcohol && strings.browse.alcohol.classWords[alcohol.class],
+  );
   return h(
     'li',
     {},

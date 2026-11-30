@@ -243,7 +243,7 @@ template) forced some of it.
   one the engine's `matchSpec` is asked on the spec screen only (it
   suggests none for any seed drink; a suggestion would be tagged
   "(suggested)"). List rows and the template filter use the stored id only.
-- **Drinks list.** Rows show name, template (or "No template") and ABV after
+- **Drinks list.** Rows show name, template (left out when the drink has none, issue 60 of nexumia-de/domus) and ABV after
   dilution (whole percent, "No ABV figure" for 36 drinks), sorted by name; the
   newest version of each lineage; retired drinks are hidden. Makeable tag and filter: see [stock screens](screens-stock-settings.md#as-built-30-33); sort menu, status filter, arrow keys and `n`: [#75](#as-built-75). Rows are drawn 60 at a time (the next 60 when the "Show more drinks"
   button comes within 600 px of the view); the count shown is remembered per
@@ -381,7 +381,7 @@ variant suggestions per template stay open in #37.
   in force and counts the classes of all drinks ("12 without alcohol, 73 low
   ABV, 38 not classified" with the default lines on the 639 drinks).
 - **Rows.** While an alcohol filter is on, the second line of a row ends with
-  the class in words ("No template · 8 % ABV · Low ABV").
+  the class in words ("8 % ABV · Low ABV").
 - **What could not be classified.** A drink whose class is `unknown` is in
   neither filter and is not hidden silently: under the count line a button
   "N could not be classified" (N = drinks that match the search and the
@@ -442,7 +442,7 @@ stock: {prepared ingredient}`, `Substitute: Sugar for Simple Syrup` (a listed
 Browse follow-ups of [#18](https://github.com/nexumia-de/mixtura/issues/18),
 after the WAI-ARIA Authoring Practices.
 
-- **Sort menu.** A menu button (icon of two arrows) beside Filters opens a
+- **Sort menu.** A menu button (icon of two arrows, outlined like Filters) beside Filters opens a
   menu of three choices, one marked (`menuitemradio`, check mark and bold):
   **Name** (default), **Recently changed** (newest `updatedAt`, else
   `createdAt`; built-in drinks carry no date and come last, by name) and

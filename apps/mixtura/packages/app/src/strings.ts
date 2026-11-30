@@ -233,8 +233,9 @@ export const strings = {
     updates: 'Updates are checked when you are online.',
   },
   browse: {
-    searchLabel: 'Search drinks',
-    searchHint: 'Name, ingredient or tag',
+    // The hint must fit the field at 360 px; the label says what is searched.
+    searchLabel: 'Search drinks by name, ingredient or tag',
+    searchHint: 'Search drinks',
     clearSearch: 'Clear Search',
     filters: 'Filters',
     filtersActive: (n: number) => `Filters, ${n} active`,
@@ -304,7 +305,6 @@ export const strings = {
     },
     templateChip: (name: string) => `${name} template`,
     baseChip: (name: string) => `Base: ${name}`,
-    noTemplate: 'No template',
     abvRow: (pct: number) => `${Math.round(pct)} % ABV`,
     abvNone: 'No ABV figure',
     count: (shown: number, total: number) =>

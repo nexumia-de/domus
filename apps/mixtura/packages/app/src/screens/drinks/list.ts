@@ -71,6 +71,8 @@ function sortMenu(context: ScreenContext, sort: SortId): HTMLElement {
     menuLabel: words.menu,
     focusKey: 'sort',
     icon: glyph.sort(),
+    // One style with the Filters button beside it.
+    outlined: true,
     items: SORT_IDS.map((id) => ({ id, label: words.words[id], checked: id === sort })),
     onSelect: (id) => {
       const query = new URLSearchParams(context.route.query);
