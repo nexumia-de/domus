@@ -2,40 +2,31 @@ import { feedbackDe, feedbackEn, isDeviceOnly } from '@nexumia-de/hospes';
 import { openReportDialog } from '@nexumia-de/hospes/frame';
 import { h } from '../dom';
 import { problemOf } from '../logic/failures';
-import { fragmentOf, parseInviteText } from '../logic/invite';
 import { storageWords } from '../logic/storage';
 import { COLLECTION } from '../logic/actions';
 import { hashFor } from '../router';
 import { failureText } from '../logic/words';
 import type { Ctx } from './context';
-import { button, linkButton, notice, buttonRow, textField } from './parts';
+import { appList } from './app-list';
+import { homeJoin } from './home-join';
+import { button, linkButton, notice, buttonRow } from './parts';
 import { statusView } from './status-view';
 
 export function homeScreen(ctx: Ctx): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.home.title), h('p', { class: 'lead' }, t.home.intro));
+  // The header above already shows the app's name, so the page's heading is for assistive
+  // technology and the document outline only.
+  page.append(
+    h('h1', { class: 'visually-hidden' }, t.home.title),
+    h('p', { class: 'lead' }, t.home.intro),
+  );
   if (ctx.flash.text !== undefined) {
     page.append(notice('ok', ctx.flash.text));
     ctx.flash.text = undefined;
   }
 
-  const apps = h('ul', { class: 'apps', 'aria-label': t.home.appsLabel });
-  for (const app of t.home.apps) {
-    apps.append(
-      h(
-        'li',
-        {},
-        h(
-          'a',
-          { href: app.href },
-          h('span', { class: 'name' }, app.name),
-          h('span', { class: 'what' }, app.what),
-        ),
-      ),
-    );
-  }
-  page.append(apps);
+  page.append(appList(t));
 
   // Sync
   const sync = h('section', { class: 'sync', 'aria-labelledby': 'sync-title' });
@@ -43,28 +34,8 @@ export function homeScreen(ctx: Ctx): HTMLElement {
   const spaces = h('div', { class: 'spaces' }, h('p', { class: 'muted' }, t.common.loading));
   sync.append(spaces);
 
-  const join = h('form', { class: 'join-form', novalidate: true, 'data-testid': 'join-form' });
-  const field = textField(t.home.joinLabel, {
-    hint: t.home.joinHint,
-    inputmode: 'url',
-    testid: 'join-input',
-  });
-  const problem = h('p', { class: 'field-error', role: 'alert', 'data-testid': 'join-problem' });
-  const submit = h('button', { type: 'submit', class: 'button' }, t.home.joinButton);
-  join.append(h('h3', {}, t.home.joinTitle), field.element, problem, buttonRow(submit));
-  join.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const parsed = parseInviteText(field.input.value);
-    if (!parsed.ok) {
-      problem.textContent = t.join.errors[parsed.error];
-      field.input.focus();
-      return;
-    }
-    const fragment = fragmentOf(field.input.value);
-    field.input.value = '';
-    ctx.go(fragment);
-  });
-  sync.append(join);
+  const join = homeJoin(ctx);
+  sync.append(join.form);
   page.append(sync);
 
   // Report a problem or an idea as a GitHub issue (docs/feedback.md in the root).
@@ -89,10 +60,7 @@ export function homeScreen(ctx: Ctx): HTMLElement {
           h('p', { class: 'empty', 'data-testid': 'empty' }, t.home.empty),
           buttonRow(
             linkButton(t.home.create, hashFor.new, { primary: true, testid: 'create-space' }),
-            button(t.home.join, () => {
-              field.input.focus();
-              field.input.scrollIntoView({ block: 'center' });
-            }),
+            join.toggle,
           ),
         );
         return;
@@ -124,10 +92,14 @@ export function homeScreen(ctx: Ctx): HTMLElement {
         items,
         buttonRow(
           linkButton(t.home.create, hashFor.new, { primary: true, testid: 'create-space' }),
+          join.toggle,
         ),
       );
     } catch (error) {
-      spaces.replaceChildren(notice('error', failureText(t, problemOf(error))));
+      spaces.replaceChildren(
+        notice('error', failureText(t, problemOf(error))),
+        buttonRow(join.toggle),
+      );
     }
   })();
   return page;

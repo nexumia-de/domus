@@ -80,6 +80,17 @@ try {
     apps.every((app) => links.includes(`${app.name}/`)),
     `the root app links every app (${links.join(', ')})`,
   );
+  // The cards show each app's own icon, read from the app's folder (apps/domus app-list.ts).
+  await home.waitForFunction(() =>
+    [...document.querySelectorAll('.apps img')].every((img) => img.complete),
+  );
+  const icons = await home.$$eval('.apps img', (list) =>
+    list.map((img) => `${img.getAttribute('src')}: ${img.naturalWidth > 0 && !img.hidden}`),
+  );
+  check(
+    icons.length === apps.length && icons.every((icon) => icon.endsWith(': true')),
+    `the root app shows every app's icon (${icons.join(', ')})`,
+  );
   check(
     (await home.title()) === 'Household' &&
       (await home.locator('h1').innerText()) === 'Household' &&
