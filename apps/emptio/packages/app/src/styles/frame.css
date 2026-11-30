@@ -43,13 +43,14 @@ body {
   margin: 0 auto;
 }
 
-/* The hint above the list while it is pulled down to sync (pull.ts). */
+/* The indicator above the list while it is pulled down to sync (pull.ts): it comes out from
+   under the header with the finger, its row at the lower edge. */
 .pull-hint {
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   height: 0;
   overflow: hidden;
@@ -57,6 +58,45 @@ body {
   color: var(--text-muted);
   font-size: var(--fs-sm);
   pointer-events: none;
+}
+
+/* Under the finger the height is the finger's; let go, it eases to its place. */
+.pull-hint:not([data-pull='pulling'], [data-pull='armed']) {
+  transition: height 0.2s ease-out;
+}
+
+.pull-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 40px;
+}
+
+.pull-sign {
+  display: inline-flex;
+  flex: none;
+  transform: rotate(var(--pull-turn, 0deg));
+}
+
+/* Letting go would sync: the words say so, the accent supports them. */
+.pull-hint[data-pull='armed'] .pull-sign,
+.pull-hint[data-pull='syncing'] .pull-sign {
+  color: var(--accent);
+}
+
+.pull-hint[data-pull='syncing'] .pull-sign {
+  animation: pull-spin 0.9s linear infinite;
+}
+
+@keyframes pull-spin {
+  from {
+    transform: rotate(var(--pull-turn, 0deg));
+  }
+
+  to {
+    transform: rotate(calc(var(--pull-turn, 0deg) + 360deg));
+  }
 }
 
 /* What a screen keeps in reach of the thumb: the add field of the list. */

@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-11-30: review of pull request 88 (Emptio pull indicator, issue 35)
+
+- **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): the indicator in `apps/emptio/packages/app/src/pull.ts`, its styles, the unit test, two browser checks, Emptio's docs.
+- **Checked by**: two runs of a second agent (Claude Code, Fable 5.2) that wrote none of it; the first was cut off by a usage limit and left one change uncommitted, the second read that change and the whole diff against the issue and its comments, and ran the checks below.
+- **Findings**: one, fixed. Let go, the indicator eases to 40 px and the arrow's turn was set from that height (169°), so the arrow jumped back from 270° as its spin began. While the run lasts the turn is now left as the finger set it. The browser check "let go, the indicator spins while the run lasts and then goes" asks for 270° after letting go: without the change to `pull.ts` it fails in all three runs (360 × 720 English and German, 1200 × 800 English), with it it passes in all three. This entry was missing and is added by the reviewer.
+- **Counts**: after the merge of `main` every part of `npm run check` passed, but not in one run: the machine was shared (load 9 to 11) and tests that wait on timers failed now and then, each passing again alone three times (Mixtura `stock-state.test.ts` and `stock-pending.test.ts`, issue 80; once Emptio `test/app.test.ts` "two devices share a list", 1 of 5 runs). None is touched by the pull request. `npm run e2e -w emptio` after the merge: 336 lines "ok", none failing; in the run before it "offline: after a reload the list is still there" failed once (issue 82).
+- **Not verified by anyone**: the feel under a real finger and on a phone (the browser checks make touch events in the page, Chromium only); the indicator by eye, in dark mode and with reduced motion (the rule in `base.css` stops every animation and transition, no check asks for it); Safari and Firefox.
+
 ## 2026-11-30: Mixtura's drinks list (issue 60, pull request 86)
 
 - **Written by**: two runs of one agent (Claude Code, Fable 5.2), one after the other. The first wrote the code (`screens/browse/drink-line.ts` with its unit test, the strings, the `outlined` option of the menu button, the new checks in `e2e/browse.mjs`) and was interrupted; the second kept that diff, fixed its format and lint failures, wrote the docs and opened the pull request. Nobody but the reviewer read the first run's code as a whole.
