@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01 (the native app on the phone)
+
+- **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 2.2 s, 170 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.
+
 ## 2026-11-30 (browser check waits, issue 76)
 
 - **Fix of a browser check** (`e2e/editor.mjs`, the app was not changed): after "Discard changes" in the cycle check, the wait for an empty drafts store was a `page.waitForFunction` with an async predicate, which Playwright does not await (a promise is truthy), so it returned at once. It now polls the number of drafts from Node (`waitNoDrafts`, as `waitItems` in `e2e/staples.mjs`) and fails with a sentence after 5 s. Seen: with the wanted count changed to one that never comes, the editor checks fail with that sentence; unchanged, all 46 pass. Not proved: that the old wait ever let a check fail. The same pattern in `e2e/everyday-stock.mjs` and `e2e/stock.mjs` is issue 89 of nexumia-de/domus.

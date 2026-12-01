@@ -137,8 +137,15 @@ python3 ../../../../phosh-toolkit/scripts/release.py --root . screenshots --out 
 
 # What is not checked
 
+- **On the phone (2026-12-01, an agent)**: the bundle 0.3.0 from the shared
+  Flatpak repository, installed on the Fairphone 6, starts in a headless
+  cage at 360 x 720 and at 720 x 360 with empty data directories and
+  shows the empty list with the add bar at the bottom; first frame 3.2 s after `flatpak run`
+  (with a fresh D-Bus session), 139 MB resident memory, no warnings from
+  the app. Touch, swipe back, the on-screen keyboard and Phosh itself
+  were not tried, so the points below still stand for them.
 - **The Flatpak was built by CI only** (`emptio-flatpak`, x86_64 and
-  aarch64, first on 2026-11-20 in pull request 12); nobody installed or
+  aarch64, first on 2026-11-20 in pull request 12); until 2026-12-01 nobody installed or
   started a bundle, so the launcher and the sandbox's permissions are
   untried.
 - **No phone**: Broadway is not Phosh. Swipe back, the on-screen

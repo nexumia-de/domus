@@ -434,8 +434,15 @@ interact` were run; the bundle was built (`npm run build`) and the
   compare the rows below the headings); add a step that opens a frame,
   picks the second option of its combo row and checks that the
   ingredients change; and look at every screen at 360 x 720.
+- **On the phone (2026-12-01, an agent)**: the bundle 0.2.0 from the shared
+  Flatpak repository, installed on the Fairphone 6, starts in a headless
+  cage at 360 x 720 and at 720 x 360 with empty data directories and
+  shows the list of 121 dishes with the bottom button What is there; first frame 2.2 s after `flatpak run`
+  (with a fresh D-Bus session), 170 MB resident memory, no warnings from
+  the app. Touch, swipe back, the on-screen keyboard and Phosh itself
+  were not tried, so the points below still stand for them.
 - **The Flatpak was never built**: `culina-flatpak` runs first in CI on
-  the pull request. Nobody installed or started a bundle, so the launcher,
+  the pull request. Until 2026-12-01 nobody installed or started a bundle, so the launcher,
   the sandbox and the installed icon are untried.
 - **No phone**: Broadway is not Phosh. Swipe back, the on-screen keyboard,
   touch, the kept-awake screen and the real compositor were not tried; the

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01 (the native app on the phone)
+
+- **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.3.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 3.2 s, 139 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.
+
 ## 2026-11-30 (the pull to sync shows itself)
 
 - **Update**: pulling the web list down to sync has an indicator that follows the finger ([issue 35](https://github.com/nexumia-de/domus/issues/35), [asking for a run](behaviour.md#sync)): a round arrow beside the words turns as it comes out, takes the accent once letting go would sync, spins while the run lasts and eases away after it. Before, a bar with the words alone grew and vanished in one step, which the owner reported as "not animating as other apps do". The words stay, so the state is never told by colour or motion alone, and with reduced motion nothing eases or spins. Decided by best practice (the owner delegated it on 2026-11-30): the indicator stays a bar above the list that the list does not move under, as before; the native app keeps its toast. Tests: `pullStateOf` and `pullTurn` in `test/small.test.ts`, and two browser checks in the sync stage ("the pull indicator follows the finger and turns", "let go, the indicator spins while the run lasts and then goes"). Not proven: the touch events are dispatched by the script, not by a finger; how it feels on a real phone nobody tried.
