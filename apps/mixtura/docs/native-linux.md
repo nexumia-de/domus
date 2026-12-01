@@ -161,8 +161,15 @@ composite actions as Emptio's jobs
 
 # What is not checked
 
+- **On the phone (2026-12-01, an agent)**: the bundle 0.2.0 from the shared
+  Flatpak repository, installed on the Fairphone 6, starts in a headless
+  cage at 360 x 720 and at 720 x 360 with empty data directories and
+  shows All drinks (639) with the search bar at the bottom; first frame 4.6 s after `flatpak run`
+  (with a fresh D-Bus session), 225 MB resident memory, no warnings from
+  the app. Touch, swipe back, the on-screen keyboard and Phosh itself
+  were not tried, so the points below still stand for them.
 - **The Flatpak was never built**: `mixtura-flatpak` runs first in CI on
-  the pull request. Nobody installed or started a bundle, so the launcher,
+  the pull request. Until 2026-12-01 nobody installed or started a bundle, so the launcher,
   the sandbox and the installed icon are untried (the About dialog shows
   a missing-icon image outside Flatpak, because the icon is not installed
   where the checks run).

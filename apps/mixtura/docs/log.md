@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-01 (the native app on the phone)
+
+- **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 4.6 s, 225 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.
+
 ## 2026-11-30 (browser check waits, issue 76)
 
 - **Fix of a browser check** (`e2e/store.mjs`, the app was not changed): two waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once: the wait for the stored settings before the reload of "a setting survives a reload" (a `waitForTimeout(300)` behind it hid that) and `spacesSetting`. Both now read the store `settings` from Node until it holds what the check needs (theme `dark` and units `us`; the key `spaces`) and fail with a sentence after 10 s; the fixed pause is gone. Seen: with the wanted value changed to one that never comes, the check fails with that sentence; 15 of 15 runs pass with `--throttle=4 --slow-frames=100`, and both sizes without. Not proved: that the old wait ever failed in CI (on main 12 of 12 throttled runs pass; the pause covered it). Found on the way: the check "the migrated theme survives a reload" of the same file fails now and then under load, and rightly so: after the migration the theme is in no `localStorage` key, so the next start draws the system theme until the store has loaded (issue 90 of nexumia-de/domus; not changed here). The same pattern in `e2e/save-interrupt.mjs` and `e2e/stock.mjs` is issue 89 of nexumia-de/domus.

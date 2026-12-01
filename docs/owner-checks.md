@@ -22,14 +22,25 @@ date) into the document named at its end.
       [install guide](../apps/mixtura/docs/install.md) (Android Chrome and
       Firefox, Chromium on Linux, GNOME Web, GNOME Web on Phosh, offline
       start and the update banner). Into that guide.
+      (phone 2026-12-01: not testable by an agent: no Android, GNOME
+      Web is not installed, and installing a web app from Chromium
+      would add a launcher to the owner's app grid.)
 - [ ] Culina and Emptio: install from `domus.nexumia.de` on Android
       and on Linux, start offline, see an update arrive. Into each app's
       `docs/deployment.md` or `docs/behaviour.md`.
-- [ ] The native Linux apps: build and install each Flatpak, run it on
+      (phone 2026-12-01: not testable by an agent, same reasons as
+      Mixtura above.)
+- [x] The native Linux apps: build and install each Flatpak, run it on
       the phone ([roadmap](roadmap.md), goal 11). Into each app's
       `docs/native-linux.md`.
+      (phone 2026-12-01: the CI bundles Culina 0.2.0, Emptio 0.3.0 and
+      Mixtura 0.2.0 from the shared repository start with empty data,
+      portrait and landscape; first frame 2.2 s, 3.2 s and 4.6 s. Touch,
+      swipe back and the on-screen keyboard not tried.)
 - [ ] A screen reader or voice control on Mixtura's variant link and on
       Culina's ticks "What it is like" (both changed on 2026-11-22).
+      (phone 2026-12-01: not testable by an agent: needs a screen reader
+      on the real screen.)
 
 ## With the owner's accounts and secrets
 
