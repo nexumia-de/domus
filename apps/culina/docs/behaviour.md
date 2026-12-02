@@ -1349,6 +1349,50 @@ dish, own or shipped, frames included: the latest verdict and note only
   native Linux app neither shows nor writes it (it has no export reader, so format 6
   does not touch it).
 
+## Today's learning point
+
+Built on 2026-12-02 (issue 42, [daily flow](decisions/daily-flow.md): "one thing
+per dish, practised while cooking"). It stores nothing new: the choice is
+derived from the steps and the skill state ([data model](data-model.md#skill-state)).
+
+- **The choice** (`src/classics/learning-point.ts`, pure, no randomness): of the
+  techniques the dish's steps name, in step order, the first one that is not
+  marked as learned. The same dish shows the same point until it is learned. A
+  dish whose steps name no technique, or only learned ones, has none and shows
+  nothing: no section, no sentence. It is chosen from the steps as shown (a
+  swapped or chosen filling changes them), for own dishes, shipped dishes and
+  frames; an own component has none.
+- **On the dish page**, under the ingredients (and the slots of an own dish),
+  above "Cook step by step": one block "Today's learning point" ("Heute lernst
+  du") with the technique's note as the step note shows it: name, what to
+  watch, "Why, and where it comes from" behind a tap with the evidence level
+  and the sources.
+- **At the start of cooking** (first step of the step-by-step screen): one line
+  "Today's learning point: Knife cuts. Watch for it at step 1." ("Heute lernst
+  du: … Achte darauf in Schritt 1."). The point is chosen when the screen opens
+  and kept: marking another technique as learned on the way does not change it.
+- **On the step that uses it** the technique note carries the mark "Today's
+  learning point" above its heading. The other technique notes (first use of
+  each technique not learned) stay as they were, without the mark.
+- **At the end of cooking**, between the day line and "How was it?": "Got it?"
+  ("Sitzt?") with the technique's name and two buttons, **Yes, mark as learned**
+  ("Ja, als gelernt markieren"), which writes the skill state (the same record
+  as "I know this"), and **Not yet** ("Noch nicht"), which writes nothing and
+  says "Not marked. It stays the learning point of this dish." The question is
+  not asked when the point was marked as learned on the way. A refusal of the
+  store is said under the buttons and the question stays. The dish page then
+  shows the next point, or none.
+- **Shipped dishes with a point.** With nothing learned, 110 of the 134
+  shipped recipes and 13 of the 13 frames get one (the rest name no technique);
+  the count is pinned in `test/learning-point.test.ts`, so a new dish that
+  changes it makes the test fail until this line is updated.
+- **Not here:** no model, no choice by the day or by chance, no page of the
+  technique (issues 71 and 72 add it and the point will link to it
+  then), not in the native Linux app. Checked at 360 x 720 in English and
+  German in `e2e/learning-point.mjs`; not checked: a real phone, a screen
+  reader, or an own dish (the screen is the same code as the shipped dish's;
+  its steps carry the technique as in the existing own-dish checks).
+
 ## Favourites
 
 Built on 2026-11-27 (issue 24, [daily helper](decisions/daily-helper.md)).
@@ -2457,7 +2501,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
   app"); Keep in my notebook; the characters; a portions stepper, default 2; the ingredient lines per component and
-  for the dish; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
+  for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,

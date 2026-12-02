@@ -32,6 +32,7 @@ import { buildApp, check, distDir, failureCount, launch } from './harness.mjs';
 import { hostRedirect } from './host-redirect.mjs';
 import { importCatalogue } from './import-catalogue.mjs';
 import { install } from './install.mjs';
+import { learningPoint } from './learning-point.mjs';
 import { kitParts } from './kit-parts.mjs';
 import { listPlace } from './list-place.mjs';
 import { mealPrep } from './meal-prep.mjs';
@@ -64,6 +65,7 @@ try {
   await dishCooked(browser, server);
   await dishFavourite(browser, server);
   await dishVerdict(browser, server);
+  await learningPoint(browser, server);
   await amountsWritten(browser, server);
   await dishSwap(browser, server);
   await dishCharacters(browser, server);

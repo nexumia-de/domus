@@ -3,7 +3,8 @@
 // where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
 // version, the day it was last cooked, Edit and the rest; a shipped dish: Keep in my notebook); the characters; the portions
 // (kept in memory per dish, so the cook screen cooks them); the ingredient lines per component
-// and for the dish; for an own dish the role slots with Swap; "Cook step by step"; the method;
+// and for the dish; for an own dish the role slots with Swap; today's learning point (the first
+// technique of the steps not yet learned, if any); "Cook step by step"; the method;
 // for an own dish what goes in, all the way down; up to five dishes like this one; then, closed
 // behind a tap, what goes with the dish, the nutrition per portion and, for a shipped dish, the
 // source.
@@ -21,6 +22,7 @@ import { characterChips } from '../characters/view';
 import { asChosen, chooseFilling, fillingChoices, withChoices } from '../classics/choices';
 import { classicOf, techniques } from '../classics/content';
 import { currentLang } from '../classics/lang';
+import { learningPoint } from '../classics/learning-point';
 import { catalogueEntries, ingredientLabel, loadNames } from '../classics/names';
 import { portionsOf, setPortions, setStep } from '../classics/session';
 import { roleLabel } from '../components/names';
@@ -56,6 +58,7 @@ import { dishCooklangAction } from './cooklang-action';
 import { favouriteToggle } from './favourite-toggle';
 import { cookedSection } from './dish-cooked';
 import { keepButton } from './classics/finish';
+import { pointBlock } from './classics/learning-point';
 import { nutritionDetails } from './classics/nutrition-block';
 import { pairingDetails } from './classics/pairing-block';
 import { ingredientsBlock, methodBlock } from './classics/recipe';
@@ -175,10 +178,12 @@ const dishPage = (page: DishPage): HTMLElement => {
     );
     seasonHost.replaceChildren(...(season === undefined ? [] : [season]));
     const method = methodBlock(dish.steps);
+    const point = learningPoint(dish.steps, learnedSkills());
     results.replaceChildren(
       ingredientsBlock(dish.components, dish.slots, instead),
       ...(page.offer?.(portions, draw) ?? []),
       ...(page.afterIngredients?.(dish, draw) ?? []),
+      ...(point === undefined ? [] : [pointBlock(point, lang)]),
       ...(dish.steps.length > 0 ? [cook] : []),
       ...(method === undefined ? [] : [method]),
       ...(page.afterMethod?.(dish) ?? []),

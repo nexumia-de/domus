@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-02 (one learning point per dish, issue 42)
+
+- **Built**: [today's learning point](behaviour.md#todays-learning-point): of the techniques a dish's steps name, the first in step order not marked as learned (`src/classics/learning-point.ts`, pure). On the dish page under the ingredients, a line at the start of cooking, a mark on the note of its step, and "Got it?" / "Sitzt?" at the end with **Yes, mark as learned** (the existing skill record) and **Not yet** (writes nothing). No new stored data; English and German.
+- **Counted**: with nothing learned, 110 of the 134 shipped recipes and 13 of the 13 frames get a point (pinned in `test/learning-point.test.ts`).
+- **Checked**: unit tests for the choice and the mark; `e2e/learning-point.mjs` on the gratin dauphinois (knife cuts at step 1, baking at step 8) at 360 x 720 in both languages. The screenshots of the classics dish and step changed, `learning-end-360x720-light.png` is new. Not checked: a real phone, an own dish in the browser.
+
 ## 2026-12-02 (survey of free sources, issue 32)
 
 - **Research**: [source-books.md, section 8](source-books.md#8-survey-of-free-sources-reachability-and-licence-2026-12-02-issue-32): fourteen candidate sources tested from the session (host, then the licence read in the host's own files), with the skill areas of the matrix each can back and at which level. No note and no data file was changed.

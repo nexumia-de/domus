@@ -368,6 +368,11 @@ const secondStep = async (page) => {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('.handling-note summary').click();
 };
+const toEnd = async (page) => {
+  const next = page.locator('.cook-next');
+  for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
+  await page.locator('.learning-end').waitFor();
+};
 const cooking = `classic/${PAN.id}/cook`;
 const classicShots = [
   // Cook, the one list of every dish, on the fictional dishes (#/start went: cook-screen.md).
@@ -380,6 +385,7 @@ const classicShots = [
   ['classics-step-360x720-light.png', 360, 720, 'light', cooking, undefined, true],
   ['classics-step-360x720-dark.png', 360, 720, 'dark', cooking, noteOpen, true],
   ['classics-step-1000x700-light.png', 1000, 700, 'light', cooking, undefined, true],
+  ['learning-end-360x720-light.png', 360, 720, 'light', cooking, toEnd, true],
   ['classics-handling-360x720-light.png', 360, 720, 'light', cooking, secondStep, true],
   ['classics-instead-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, insteadOpen, true],
   ['classics-instead-1000x700-dark.png', 1000, 700, 'dark', `classic/${PAN.id}`, insteadOpen, true],
