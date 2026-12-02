@@ -1,0 +1,14 @@
+{
+  "format": "culina-taste-effects",
+  "formatVersion": 1,
+  "written": "2026-12-02",
+  "basis": "A made-up example of the table: written by an AI model from general cooking knowledge, read once more by another agent.",
+  "licence": "AGPL-3.0-or-later, as the project",
+  "note": "Three entries: one with effects, one kept out of the offers, one that brings none.",
+  "review": { "by": "second reader", "at": "2026-12-02", "changed": [] },
+  "entries": [
+    { "id": "lemons", "name": "Lemons", "effects": { "sour": "high", "fresh": "high" } },
+    { "id": "pork", "name": "Pork", "effects": { "umami": "high", "fat": "high" }, "offer": false },
+    { "id": "rice", "name": "Rice", "why": "Grain: mild, it carries the other tastes" }
+  ]
+}

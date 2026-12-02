@@ -50,7 +50,9 @@ on every option of a framework slot[^frameworks]. Built for issue 21[^issue].
 `packages/app/data/taste-effects.json`: `format` `culina-taste-effects`,
 `formatVersion` 1, `written`, `basis`, `licence` (AGPL-3.0-or-later, the
 project's own work), `note`, `review` (`by`, `at`, `changed`) and
-`entries`. It validates against `taste-effects.schema.json`[^schema]. One
+`entries`. It validates against `taste-effects.schema.json`[^schema],
+whose valid and invalid examples (`schemas/examples/taste-effects.*.json`)
+the engine's `test/schemas.test.ts` checks. One
 entry per catalogue ingredient or group:
 
 | Field     | Meaning                                                                                    |
