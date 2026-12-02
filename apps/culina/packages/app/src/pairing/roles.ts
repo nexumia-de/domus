@@ -36,18 +36,26 @@ const chain = (id: string, lookup: Lookup): IngredientRecord[] => {
   return out;
 };
 
+/** The USDA category an entry states itself, as a food or as a group. */
+const categoryOf = (at: IngredientRecord): string | undefined =>
+  at['x-fdc']?.category ?? at['x-group']?.category;
+
 /**
  * The role of an ingredient. Walking up from it, the first of: a row of the table for that
  * ingredient or group; a role of a ratio card or a dish that the table maps (crunch, garnish,
- * acid); the USDA category the entry states itself, if the table places it. Else `other`.
+ * acid); the USDA category the entry states itself, if the table places it and no group above
+ * with a row states the same category (that row was written against it: vinegar states Spices
+ * and Herbs). Else `other`.
  */
 export const offerRoleOf = (id: string, lookup: Lookup): OfferRole => {
-  for (const at of chain(id, lookup)) {
-    const own = at['x-fdc']?.category ?? at['x-group']?.category;
+  const walk = chain(id, lookup);
+  for (const [n, at] of walk.entries()) {
+    const own = categoryOf(at);
+    const overruled = walk.slice(n + 1).some((g) => byId.has(g.id) && categoryOf(g) === own);
     const role =
       byId.get(at.id) ??
       (at.roles ?? []).map((r) => fromRoles.get(r)).find((r) => r !== undefined) ??
-      (own === undefined ? undefined : byCategory.get(own));
+      (own === undefined || overruled ? undefined : byCategory.get(own));
     if (role !== undefined) return role as OfferRole;
   }
   return 'other';
@@ -71,15 +79,20 @@ export const groupByRole = <T>(
 
 /**
  * The role of a dish an offer belongs to: a role of a dish the table gives the ingredient or a
- * group above it (a nut is a crunch, vinegar an acid), else the one the table names for its
- * offer role (`slotRoles`).
+ * group above it where it stands for the offer's role (a nut is a crunch, vinegar an acid; tahini,
+ * below the seeds, is a sauce, not a crunch), else the one the table names for its offer role
+ * (`slotRoles`).
  */
 export const slotRoleOf = (id: string, lookup: Lookup): string => {
+  const offer = offerRoleOf(id, lookup);
+  const slot = slotRoles.get(offer) ?? 'garnish';
+  const fits = (r: string): boolean =>
+    DISH_ROLES.some((d) => d === r) && (r === slot || fromRoles.get(r) === offer);
   for (const at of chain(id, lookup)) {
-    const own = (at.roles ?? []).find((r) => DISH_ROLES.some((d) => d === r));
+    const own = (at.roles ?? []).find(fits);
     if (own !== undefined) return own;
   }
-  return slotRoles.get(offerRoleOf(id, lookup)) ?? 'garnish';
+  return slot;
 };
 
 /** Where a tapped offer goes: into a slot of its role that has no filling yet, else a new slot. */

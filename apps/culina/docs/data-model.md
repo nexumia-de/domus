@@ -711,14 +711,19 @@ entry and the finder does not list them. The section holds the order of the
 groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
 for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
 legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
-nuts and seeds), 25 rows for single groups or foods that the category gets
+nuts and seeds), 34 rows for single groups or foods that the category gets
 wrong (the dried beans below groups that also hold green ones, cheese, milk,
-vinegar, mustard, wine) and `slotRoles`, the role of a dish an offer of each
+vinegar, mustard, wine, nut butters and coconut milk) and `slotRoles`, the role of a dish an offer of each
 role goes to. Every row says why in `basis`; all are judgements written by an
 AI model and marked so on screen, none from the USDA data or FlavorDB. A role
 is read walking up from the ingredient through its groups: a row for the
 ingredient or group, else a role the table maps, else the category the entry
-states itself. A second agent is to read the rows (open: nobody has).
+states itself, unless a group above with a row states the same category (the
+row was written against it: the vinegars state Spices and Herbs). A role of a
+dish above an ingredient sends an offer to that slot only where it stands for
+the offer's role (tahini, below the seeds' crunch, goes to the sauce). A second
+agent read every row on 2026-12-02 (review of pull request 107,
+[reviews](../../../docs/reviews.md)); it is one model read by another, no source.
 
 **The parts table** (`packages/app/data/ingredient-parts.json`, format
 `culina-ingredient-parts` 1, read by `src/cook/parts.ts`, 2026-11-21) says

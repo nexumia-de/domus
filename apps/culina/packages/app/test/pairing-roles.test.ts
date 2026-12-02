@@ -92,6 +92,31 @@ test('a group sets the role for the foods below it; a food that states its own c
   expect(offerRoleOf(must(dried).id, lookup)).toBe('protein');
 });
 
+test('a row of a group reaches the foods below it that state the same category as the group', () => {
+  // Vinegar, peanuts and spearmint state the category their group's row was written against.
+  expect(roleOf(/^Vinegar, cider/)).toBe('sauce');
+  expect(roleOf(/^Vinegar, balsamic/)).toBe('sauce');
+  expect(roleOf(/^Peanuts, all types/)).toBe('finish');
+  expect(roleOf(/^Spearmint, fresh/)).toBe('finish');
+  expect(roleOf(/^Spearmint, dried/)).toBe('spice');
+  const rows = new Map(t.entries.map((e) => [e.id, e.role]));
+  const category = (id: string) => {
+    const e = byId.get(id);
+    return e?.['x-fdc']?.category ?? e?.['x-group']?.category;
+  };
+  let checked = 0;
+  for (const e of entries) {
+    // The nearest row above the food, if no row is on the food itself.
+    let at = e.parentId;
+    while (at !== undefined && !rows.has(at)) at = byId.get(at)?.parentId;
+    if (rows.has(e.id) || at === undefined) continue;
+    if (category(at) === undefined || category(e.id) !== category(at)) continue;
+    expect(offerRoleOf(e.id, lookup), e.name).toBe(rows.get(at));
+    checked += 1;
+  }
+  expect(checked).toBeGreaterThan(10);
+});
+
 test('an unknown id, and a loop in the groups, end as other', () => {
   expect(offerRoleOf('nobody', lookup)).toBe('other');
   const loop = new Map([
@@ -137,6 +162,21 @@ test('the role of a dish an offer belongs to', () => {
   expect(slotRoleOf('fdc-group-nuts', lookup)).toBe('crunch');
   expect(slotRoleOf(named(/^Vinegar, cider/), lookup)).toBe('acid');
   expect(slotRoleOf('fdc-group-cheese', lookup)).toBe('garnish');
+  // A role above that stands for another offer role does not: tahini is a sauce, not a crunch.
+  expect(slotRoleOf(named(/^Seeds, sesame butter, tahini, type/), lookup)).toBe('sauce');
+  expect(slotRoleOf(named(/^Nuts, coconut milk/), lookup)).toBe('sauce');
+});
+
+test('every ingredient goes to a slot that matches the group it is shown in', () => {
+  const allowed = (offer: string): string[] => [
+    (t.slotRoles as Record<string, string>)[offer] ?? 'garnish',
+    ...Object.entries(t.fromRoles)
+      .filter(([, o]) => o === offer)
+      .map(([r]) => r),
+  ];
+  for (const e of entries) {
+    expect(allowed(offerRoleOf(e.id, lookup)), e.name).toContain(slotRoleOf(e.id, lookup));
+  }
 });
 
 test('an offer goes to an empty slot of its role, else a new one, else a garnish', () => {

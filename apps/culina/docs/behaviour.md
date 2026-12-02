@@ -1095,13 +1095,16 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   model](data-model.md)): from the ingredient up through its groups,
   the first row of the table, else a role of a dish or ratio card the table
   maps (crunch and garnish to finish, acid to sauce), else the USDA
-  category the entry states itself; fruit counts as vegetable, cheese as
+  category the entry states itself, unless a group above with a row states
+  the same category (the vinegars state Spices and Herbs and are for the
+  sauce, peanuts are a finish); fruit counts as vegetable, cheese as
   finish, and what none places (grains, bread, sweets, drinks) as
   something else. A tap copies the ingredient from the catalogue into the
   notebook (as the picker does) and puts it, without an amount, in the
   slot of the role the offer belongs to (vegetable and protein: main
   element; spice and sauce: sauce; finish: garnish; a nut is a crunch,
-  vinegar and lemon juice an acid, as the table already says): in a slot of
+  vinegar and lemon juice an acid, as the table already says, where that
+  role stands for the offer's group: tahini goes to the sauce): in a slot of
   that role that has no filling yet, else in a new slot of that role; where
   the role is taken by a slot with a filling it becomes a garnish, as the
   next open role used to when none was open. The focus moves to that slot

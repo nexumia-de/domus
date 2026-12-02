@@ -241,7 +241,7 @@
       {
         "id": "fdc-group-peas",
         "role": "vegetable",
-        "basis": "Peas state no category of their own; every food below them is a vegetable."
+        "basis": "Peas state no category of their own; the green and sprouted ones below them are vegetables (split dried peas state the category Legumes and so are a protein)."
       },
       {
         "id": "fdc-group-peanuts",
@@ -252,6 +252,51 @@
         "id": "fdc-172470",
         "role": "sauce",
         "basis": "Peanut butter is stirred into a sauce; judgement."
+      },
+      {
+        "id": "fdc-group-seeds-sesame-butter",
+        "role": "sauce",
+        "basis": "Tahini and sesame paste are stirred into a sauce or a dressing, like peanut butter; judgement (USDA files them under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-168588",
+        "role": "sauce",
+        "basis": "Nut butter is stirred into a sauce, like peanut butter; judgement (USDA files it under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-170163",
+        "role": "sauce",
+        "basis": "Nut butter is stirred into a sauce, like peanut butter; judgement (USDA files it under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-170155",
+        "role": "sauce",
+        "basis": "Nut butter is stirred into a sauce, like peanut butter; judgement (USDA files it under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-170172",
+        "role": "sauce",
+        "basis": "Coconut milk makes a sauce or a curry; judgement (USDA files it under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-170580",
+        "role": "sauce",
+        "basis": "Coconut cream makes a sauce or a curry; judgement (USDA files it under Nut and Seed Products)."
+      },
+      {
+        "id": "fdc-170174",
+        "role": "other",
+        "basis": "Coconut water is a drink, not scattered over a dish; judgement."
+      },
+      {
+        "id": "fdc-170156",
+        "role": "other",
+        "basis": "Sunflower seed flour is a flour, like the flours of grains; judgement."
+      },
+      {
+        "id": "fdc-172239",
+        "role": "spice",
+        "basis": "Dried mint seasons a dish like the other dried herbs; fresh mint is a finish; judgement."
       },
       {
         "id": "fdc-172442",

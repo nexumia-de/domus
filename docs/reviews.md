@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 107 (Culina "Goes with" by role, issue 22, first part)
+
+- **Written by**: one agent (Claude Code) of the firm: the section `offerRoles` of `apps/culina/packages/app/data/ingredient-roles.json` (13 categories, 25 rows), `src/pairing/roles.ts`, the grouping and the slot by role in the dish editor's "Goes with", the tests and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against the issue and the rules, computed the role and the slot of every catalogue ingredient, read every row of the table and every food in each group, ran the checks below and looked at screenshots at 360 x 720 (English and German light, English dark).
+- **Findings**: two in the code, fixed. A group's row did not reach the foods below it that state the same USDA category as the group, which the row was written against: the four vinegars stood under "A spice or aromatic" (visible in the pull request's own screenshot), the four peanuts under "A protein", fresh spearmint under spice. A crunch above tahini and coconut milk would have sent them to the crunch slot once their rows say sauce. `test/pairing-roles.test.ts` ("a row of a group reaches the foods below it…", "the role of a dish an offer belongs to", "every ingredient goes to a slot that matches the group it is shown in") fails on the pull request's head (d2c04bd2) and passes with the fix; the other seven tests pass on both. In the table, nine rows added: tahini, sesame paste, almond, cashew and sunflower seed butter, coconut milk and cream for the sauce (as peanut butter already was), coconut water and sunflower seed flour something else, dried spearmint a spice; the basis of the peas row said every food below is a vegetable, which split peas are not.
+- **Left to the owner**: fruit among the vegetables, garlic and onions as "Another vegetable" rather than "A spice or aromatic", cheese as a finish, fats as something for the sauce: judgements of the writer, not errors.
+- **Counts**: 34 rows and 13 categories; 780 catalogue entries (foods and groups), each with a role and a slot that matches it; `check:culina` passes (engine 1320 tests, app 1377, native 26); `npm run e2e -w culina` passes (2393 lines "ok", none failing).
+- **Not verified by anyone**: any row against a cookbook or a cook (one model read by another); whether grouping helps a cook; a real phone; the German headings by a native speaker.
+
 ## 2026-11-30: review of pull request 94 (browser check waits, issue 76)
 
 - **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): `waitNoDrafts` in `apps/culina/packages/app/e2e/editor.mjs`, `waitSettings` and the new `spacesSetting` in `apps/mixtura/packages/app/e2e/store.mjs`, the log entries of both apps. A later run of the sprint merged `main` into the branch and stopped ("WIP" commit); nothing beyond the merge was in it.
