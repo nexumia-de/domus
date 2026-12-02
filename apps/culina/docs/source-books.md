@@ -1,7 +1,7 @@
 ---
 type: Research
 title: Books as cited authorities for the skills
-description: Research of 2026-11-19 on books that work as cited authorities for Culina's skills (not as recipe collections), with the owner's decisions of the same day at the top; the recommended core set, every assessed book with evidence level, languages, editions and availability, what was and was not verified, food-safety authorities and their differing numbers, and a proposal for the app's citation data.
+description: Research of 2026-11-19 on books that work as cited authorities for Culina's skills (not as recipe collections), with the owner's decisions of the same day at the top; the recommended core set, every assessed book with evidence level, languages, editions and availability, what was and was not verified, food-safety authorities and their differing numbers, and a proposal for the app's citation data; section 8 is the survey of free sources of 2026-12-02 (reachability, licence, skill areas, blocked hosts).
 tags: [research, sources, books, citations, evidence-levels, food-safety, licences]
 generated: { by: claude-code, at: 2026-11-19 }
 ---
@@ -322,6 +322,8 @@ Cite facts, write explanations in our own words, quote at most the 25 words the 
 
 ### Hosts blocked or unusable from this environment
 
+This is the list of 2026-11-19; the list of 2026-12-02 is in [section 8](#hosts-for-the-owner) and several hosts below are open now.
+
 `portal.dnb.de`, `d-nb.info`, `www.dnb.de` (DNB catalogue); `www.europa-lehrmittel.de`; `www.douglasbaldwin.com`; `open.umn.edu` (Open Textbook Library); `www.fsis.usda.gov` (403); `www.foodsafety.gov`; `www.cdc.gov`; `opentextbc.ca` (403); `www.gutenberg.org` (503 at the time); `openlibrary.org`; `de.wikipedia.org`, `de.wikisource.org`, `de.wikibooks.org`; `catalog.loc.gov`, `www.worldcat.org`; `www.bzfe.de`, `www.dge.de`, `www.verbraucherzentrale.de`; `www.sciencedirect.com` (403); `link.springer.com` (redirects to a login); `www.googleapis.com/books` (429 rate limit). Reachable and useful: Google Books catalogue feed (`www.google.com/books/feeds`), `archive.org` (search and texts), `api.crossref.org`, `workforce.libretexts.org`, `www.fda.gov`, `www.who.int`, `nchfp.uga.edu`, `pmc.ncbi.nlm.nih.gov`, `en.wikibooks.org`. If the DNB catalogue, the Europa-Lehrmittel pages and `open.umn.edu` were allowed, the German editions and the free chemistry textbook could be checked in a second pass.
 
 ### Open questions for the owner
@@ -333,3 +335,84 @@ Cite facts, write explanations in our own words, quote at most the 25 words the 
 5. **Which authority for food-safety numbers per locale?** Suggestion: BfR for German, FSA for English-UK, FSIS for English-US, with the user's choice in settings and a line showing that authorities differ.
 6. **Popular books as sources (Nosrat, Segnit, Flavor Bible):** accept only with the "judgement" mark, never as the only source for a caution?
 7. **Level of ambition for German science:** is a German chemistry textbook (Belitz) wanted as hidden backing, or do you prefer Vilgis (readable, popular) as the visible German "why"?
+
+---
+
+## 8. Survey of free sources, reachability and licence (2026-12-02, issue 32)
+
+Done by an agent on 2026-12-02 from the session that wrote this section, for [issue 32](https://github.com/nexumia-de/domus/issues/32). Every host was fetched with `curl`; the licence was read in the host's own files (footer, imprint, terms, dataset record) and is quoted by what it says, not by what is usual. **No note and no data file was changed.** Not a legal opinion: the licence column says what the host states, and the "use" column is the agent's judgement.
+
+Levels are the app's own ([data model](data-model.md#technique)): `authority` (an official body), `textbook`, `tradition`, `studied`, `tested`.
+
+### Result in one table
+
+| Source                                                      | Reachable (2026-12-02)                                                                                     | Licence as the host states it                                                                                                                   | Skill areas it can back (matrix, section 3)                                                                                 | Level                 | Use                                                                                                                        |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| BfR (German)                                                | Yes, `www.bfr.bund.de`, sitemap too                                                                        | Text of the site CC BY 4.0, pictures, sound and video © ([imprint](https://www.bfr.bund.de/impressum/))                                         | Food safety, German; kitchen hygiene                                                                                        | authority             | Cite with link. The pages read carry few figures (7 °C for Salmonella on the grilling page); see "BfR figures" below       |
+| USDA FSIS                                                   | **No**, `www.fsis.usda.gov` answers 403 (also `usda.gov`)                                                  | Not read (host blocked); US federal work, public domain (judgement)                                                                             | Food safety temperatures, English (US)                                                                                      | authority             | The chart was read in a Wayback copy of 2024-05-31 only (see below); the live page is the owner's to check                 |
+| FDA Food Code (2022 edition, 2026 edition listed)           | Yes, `www.fda.gov` (works without a browser User-Agent)                                                    | "not copyrighted ... in the public domain" ([website policies](https://www.fda.gov/about-fda/about-website/website-policies))                   | Food safety temperatures, doneness; written for food businesses, not homes                                                  | authority             | Cite section numbers (3-401.11 read); say "for food businesses"                                                            |
+| UK Food Standards Agency                                    | Yes, but `food.gov.uk` now redirects to `www.gov.uk`                                                       | Open Government Licence v3.0 (page footer)                                                                                                      | Food safety temperatures and times, English (UK); home preserving                                                           | authority             | Cite [Cooking your food](https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food); the old URLs 404 |
+| NCHFP (preserving, fermentation)                            | Yes, `nchfp.uga.edu`                                                                                       | "All rights reserved" (footer); no open licence found                                                                                           | Fermentation, salt percentages, home preserving                                                                             | authority             | Already cited; keep to facts and amounts with a link, no copied text (as `ratios.md` does)                                 |
+| Baldwin, _Sous vide cooking: A review_ (2012)               | Record yes; **full text no** (`sciencedirect.com` 403)                                                     | CC BY-NC-ND 3.0 (Crossref licence record and Unpaywall record agree)                                                                            | Sous vide, time and temperature, judging doneness                                                                           | studied               | Citing is fine; a page can only be read by a person with access. The paper is open access, so only the host blocks us      |
+| Baldwin, web guide _A Practical Guide to Sous Vide Cooking_ | Yes, `douglasbaldwin.com/sous-vide.html` (earlier: blocked)                                                | "©2008 by Douglas Baldwin. Any substantial or systematic reproduction ... expressly forbidden"                                                  | Sous vide safety and technique                                                                                              | tested                | Link and cite single facts; no copying                                                                                     |
+| German Wikibooks _Kochbuch_                                 | Yes, `de.wikibooks.org` incl. the API                                                                      | CC BY-SA 4.0 for the whole site (API `rightsinfo`)                                                                                              | German terms and home basics (glossary, roux, yeast dough, a few dishes)                                                    | tradition             | Thin (about 500 pages under `Kochbuch/`; "Techniken" has no text of its own). Attribution and share-alike if text is taken |
+| Escoffier, _Le Guide culinaire_ (1903, French)              | Yes, `archive.org/details/b21525912` (Leeds, full OCR text)                                                | Archive record: "copyright not evaluated"; the author died 1935 (public domain in the EU, judgement); Gilbert and Fétu not checked              | Classic technique: stocks, sauces, roux proportions, liaisons (roux blanc "500 g butter, 600 g flour" read in the OCR text) | tradition             | Usable as a source of facts and amounts; the OCR is searchable but has errors, so a figure is checked on the page image    |
+| Davidis 1849                                                | Yes, Deutsches Textarchiv                                                                                  | See [davidis-1849.md](davidis-1849.md)                                                                                                          | Historical tradition, German classics                                                                                       | tradition             | Already in use                                                                                                             |
+| Rumohr, _Geist der Kochkunst_ (1822)                        | Yes, scans on `archive.org` (`bub_gb_NvtUAAAAcAAJ` Cotta 1822, public domain mark; `10923058bsb` BSB 1822) | Public Domain Mark on the Google scan; **Projekt Gutenberg-DE: private use only** ([terms](https://projekt-gutenberg.org/nutzungsbedingungen/)) | Technique chapters in German: frying, boiling, meat stock, sauces, jelly, braising (chapter list read on Gutenberg-DE)      | tradition             | Use the archive.org scans; the BSB OCR is readable, the Google OCR of the Fraktur is not. Do not copy from Gutenberg-DE    |
+| BZfE (German consumer centre)                               | Yes, `www.bzfe.de`                                                                                         | Texts CC BY-NC-ND 4.0 "unless marked otherwise"; © pictures excluded ([licences](https://www.bzfe.de/service/lizenzen))                         | Home basics in German: shelf life, storage, how-to pages for produce. **Not** food science (no mechanisms)                  | authority / tradition | Citing is fine; ND means no adapted copies. The food-science gap in German stays open                                      |
+| Wageningen taste database                                   | Yes, **public** (the project page of the issue 404s)                                                       | **CC BY-SA 4.0**, five public files ([record](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-xst-ughm))      | The taste-effect table (issue 21): measured sweet, sour, bitter, salt, umami and fat values for 627 foods                   | studied               | See "Wageningen" below; a licence question for the owner                                                                   |
+
+### What was read, and what it says
+
+- **FDA Food Code 2022** (print version PDF, `fda.gov/media/184685/download`): section 3-401.11, raw animal foods: 63 °C (145 °F) for 15 s for eggs broken to order and for fish and intact meat; 68 °C (155 °F) for 17 s, or 63 °C for 3 min, 66 °C for 1 min, 70 °C for under 1 s, for comminuted fish and meat; 74 °C (165 °F) for poultry and stuffed foods. Written for food establishments.
+- **FSIS** (Wayback copy of 2024-05-31 of the "Safe Minimum Internal Temperature Chart"): 145 °F (62.8 °C) and rest at least 3 min for beef, pork, veal and lamb steaks, chops and roasts; 160 °F (71.1 °C) for ground meat; 165 °F (73.9 °C) for poultry, leftovers and casseroles; 160 °F for eggs; 145 °F for fish.
+- **FSA**, "Cooking your food", section 3: the middle of the food at 70 °C for 2 minutes, or 60 °C for 45 min, 65 °C for 10 min, 75 °C for 30 s, 80 °C for 6 s.
+- These three still differ, as finding 3 above says: the note shows whose number it is. The BfR figure was **not** found on the BfR pages read (kitchen hygiene, infections, cooling, grilling); its consumer leaflets (PDF) were not located, so the German authority row has no number yet.
+- **BfR** pages read: kitchen hygiene (cross-contamination), grilling ("Salmonellen können sich bei Temperaturen oberhalb von 7 °C ... vermehren"). Licence read in the imprint.
+- **Wageningen**: "Taste, Fat and Texture Database - taste values Dutch Foods" (Mars, de Graaf, Teo, van Langeveld; DANS Data Stations, DOI 10.17026/dans-xst-ughm, version 1.0, published 2020-12-21). The table has 627 products (25 reference and 8 control foods), the mean, standard deviation and standard error of the panel's rating for sweet, sour, bitter, umami, salt and fat, the number of panellists, the preparation and the serving temperature, and the NEVO code (the Dutch food table), so rows can be matched to foods. Product names are Dutch and English. The file `20170202 Sensory database v004.tab` was downloaded and read (627 rows); the codebook and the explanation PDF (not read) are public too. The foods are Dutch and the values are relative to the other foods rated (a 100-point scale in the panel paper, Teo et al. 2018, _Food Quality and Preference_, not read), not grams of anything.
+- **Escoffier 1903**: OCR text of 2.5 million characters, searchable; found "ROUX BLANC (Proportions pour 1 kilo). 500 grammes de beurre et 600 grammes de farine" and the chapter on stocks ("les fonds de cuisine ... la base fondamentale"). The 1907 English translation used for the classics is separate ([classic dishes](classic-dishes.md)).
+
+### What changes for the matrix (section 3)
+
+| Gap named in section 3 or the issue | After the survey                                                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Food safety, German                 | BfR is reachable and open (CC BY 4.0), but the pages read give no cooking temperature; a person must find the leaflet with it.                                                             |
+| Food safety, English                | FDA Food Code and FSA read in full (numbers above); FSIS only through a copy. Three authorities, three numbers.                                                                            |
+| Sous vide, temperatures             | Baldwin 2012 is open access (CC BY-NC-ND) but the full text is behind a blocked host; the web guide is reachable and © reserved.                                                           |
+| Preserving, fermentation            | NCHFP reachable, rights reserved: facts with a link only.                                                                                                                                  |
+| German terms, home basics           | German Wikibooks: open (CC BY-SA 4.0) but small; BZfE: reachable, CC BY-NC-ND, consumer level. Neither gives a second independent authority for the technique notes.                       |
+| Classic technique                   | Escoffier 1903 as a full OCR text, Rumohr 1822 as scans: both public domain, tradition level. They back roux, stocks, sauces, frying and boiling, not mechanisms.                          |
+| Historical tradition                | Davidis (done, issue 31), Rumohr (scans only; do not use Gutenberg-DE).                                                                                                                    |
+| Food science, German                | **Still open.** BZfE is consumer guidance. No free German source for the "why" was found; a book (Belitz, Vilgis) remains the only way ([open question 7](#open-questions-for-the-owner)). |
+| Measured taste values (issue 21)    | **Found**: the Wageningen database, public, CC BY-SA 4.0. Not used yet; see below.                                                                                                         |
+
+### Wageningen taste database and the share-alike term
+
+The note of 2026-11-27 in issue 32 said no public download was found. There is one. It could replace rows of the AI-written taste-effect table of issue 21 with measured values, for the foods it has (627, Dutch market).
+
+The licence is CC BY-SA 4.0, and Culina's data are otherwise CC BY-NC-SA 4.0 ([decision](decisions/sources-licence.md)). CC BY-SA 4.0 does not list CC BY-NC-SA as a compatible licence, so an adapted table (a derived file that contains its values) would have to carry CC BY-SA 4.0 for those rows, with attribution and a note of the changes. Whether that fits the repository's licence is for the owner (judgement, not legal advice); it is asked in issue 32. Nothing was taken into the data in this change.
+
+### Hosts, for the owner
+
+Blocked from the session on 2026-12-02 (HTTP 403 unless noted), tested with `curl`; the matrix above says what each would add:
+
+```
+www.fsis.usda.gov
+www.foodsafety.gov
+www.usda.gov
+www.sciencedirect.com
+opentextbc.ca
+catalog.loc.gov
+www.gutenberg.org
+www.zeno.org
+```
+
+`www.gutenberg.org` answers 503, `www.zeno.org` does not resolve (no answer). Unblocked since the survey of 2026-11-19: `www.bfr.bund.de`, `www.bzfe.de`, `de.wikibooks.org`, `de.wikipedia.org`, `de.wikisource.org`, `www.douglasbaldwin.com`, `portal.dnb.de`, `d-nb.info`, `www.europa-lehrmittel.de`, `open.umn.edu`, `openlibrary.org`, `www.worldcat.org`, `www.dge.de`, `www.verbraucherzentrale.de`, `link.springer.com`, `www.cdc.gov`. Still rate-limited: `www.googleapis.com/books` (429). Useful and reachable: `archive.org`, `web.archive.org` (copies of FSIS pages of 2022 to 2024 only), `api.crossref.org`, `api.unpaywall.org`, `lifesciences.datastations.nl`, `research.wur.nl`, `www.gov.uk` (content and search API), `www.fda.gov`, `nchfp.uga.edu`.
+
+### Not verified in this survey
+
+- The BfR figure for core temperatures, and its leaflets.
+- The live FSIS page and its terms of reuse (the copy of 2024 may be out of date).
+- The Baldwin paper's pages (full text unreachable); the Wageningen codebook and explanation PDF; the scale of the panel values.
+- Who else holds rights in Escoffier 1903 (Gilbert, Fétu), and the exact edition of the Rumohr scans (the Google scan is the first edition of 1822 by title page of the catalogue record only).
+- Whether the German Wikibooks pages carry older licences in their history (the site-wide licence is read, not each page).
