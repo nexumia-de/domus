@@ -148,8 +148,23 @@ Card **Who uses this device** (on both kinds of space): the persons of the
 space as buttons, the chosen one marked, and a field **New person** with
 **Add me**. Apps keep what is personal, like Mixtura's ratings, under this
 person ([persons](../../../packages/host/docs/persons.md)). Adding a person
-syncs a shared space at once. Renaming, removing and merging persons are
-not built.
+syncs a shared space at once.
+
+Below, **Manage persons**: one panel per person (the one this device is is
+marked). It opens to **Rename**, **Merge into** (a list of the other persons,
+then **Merge …**) and **Remove …**. Merge and Remove first show a question with
+what happens: how many personal entries (ratings) move or go with the name,
+that on a clash the kept person's own stays, and that it cannot be undone;
+**Cancel** changes nothing. All of it syncs a shared space at once; the apps'
+own records follow when the app next syncs. A **Sync now** draws the persons
+again.
+
+On a shared space a second card, **Ratings from before this space**, shows
+only while a space on this device only holds personal entries of this
+device's person there: it says how many, where they would go (under the person
+this device is here, a hint to choose one first until then) and has **Move
+them here**; after the move it says how many moved and how many stayed because
+the person already had one. Rules: [persons](../../../packages/host/docs/persons.md#rename-remove-merge).
 
 ## A space on this device only
 

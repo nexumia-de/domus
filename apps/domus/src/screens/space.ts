@@ -8,6 +8,7 @@ import { hashFor } from '../router';
 import type { Ctx } from './context';
 import { busy, button, buttonRow, linkButton, notice, textField } from './parts';
 import { personCard } from './person-card';
+import { personMoveCard } from './person-move';
 import { statusView } from './status-view';
 
 export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
@@ -76,6 +77,8 @@ export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
       }
     };
 
+    // Set below, once the cards exist: a sync may bring other persons.
+    let redrawPersons = async (): Promise<void> => {};
     const sync = button(
       t.space.syncNow,
       () => {
@@ -85,6 +88,7 @@ export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
           report(await syncSpace(current, ctx.deps));
           await refreshTitle();
           await drawStatus();
+          await redrawPersons();
         });
       },
       { primary: true, testid: 'sync-now' },
@@ -171,7 +175,19 @@ export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
       report(await syncSpace((await ctx.deps.store.getSpace(id)) ?? space, ctx.deps));
       await drawStatus();
     };
-    body.append(messages, storageCard, personCard(ctx, id, afterPerson), renameForm);
+    const moveCard = local ? undefined : personMoveCard(ctx, id);
+    const persons = personCard(ctx, id, afterPerson, async () => void (await moveCard?.redraw()));
+    redrawPersons = async () => {
+      await persons.redraw();
+      await moveCard?.redraw();
+    };
+    body.append(
+      messages,
+      storageCard,
+      persons.element,
+      ...(moveCard ? [moveCard.element] : []),
+      renameForm,
+    );
     if (!local) {
       body.append(
         buttonRow(

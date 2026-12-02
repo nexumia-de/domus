@@ -113,6 +113,7 @@ test('German texts are not left in English', () => {
       '.create.finish.nameLine',
       '.create.name.label',
       '.home.appsLabel',
+      '.person.renameLabel',
       '.space.nameLabel',
     ].sort(),
   );
