@@ -1,0 +1,19 @@
+{
+  "id": "hints-when-all-covered",
+  "description": "Control: a pan in which something is sour, something salty, something savoury and something fresh gives no hint, however many candidates there are. Covered at the low level counts as covered. An empty pan gives no hint either: there is nothing to judge.",
+  "inputs": {
+    "kind": "taste_hints",
+    "table": {
+      "tomato": { "effects": { "sour": "low", "umami": "high" } },
+      "soy-sauce": { "effects": { "salty": "high" } },
+      "parsley": { "effects": { "fresh": "low" } },
+      "lime": { "effects": { "sour": "high", "fresh": "high" } }
+    },
+    "parents": {},
+    "ids": ["tomato", "soy-sauce", "parsley"],
+    "candidates": [{ "key": "lime", "band": "strong" }]
+  },
+  "expected": { "hints": [] },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and effects, no real table; the rule is written in the description."
+}

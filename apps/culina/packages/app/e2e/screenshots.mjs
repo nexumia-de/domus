@@ -387,6 +387,53 @@ const classicShots = [
 
 shots.push(...classicShots);
 
+// "What it may still need" in the dish editor with the owner's pan in the draft: carrots, mushrooms,
+// onions and coconut oil.
+const whatItNeeds = async (page) => {
+  await editorReady(page);
+  for (const term of ['carrots', 'mushrooms', 'onions', 'oil, coconut']) {
+    await page.getByRole('button', { name: 'Add an ingredient or component' }).click();
+    await page.getByLabel('Search your notebook').fill(term);
+    await page.locator('.picker-choice').first().click();
+    await page.locator('.picker').waitFor({ state: 'detached' });
+  }
+  await page.locator('.taste-need').first().waitFor();
+  await page.locator('.taste-needs h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  [
+    'editor-what-it-needs-360x720-light.png',
+    360,
+    720,
+    'light',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+  [
+    'editor-what-it-needs-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+  [
+    'editor-what-it-needs-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+);
+
 buildApp();
 mkdirSync(out, { recursive: true });
 const server = await serve(distDir);

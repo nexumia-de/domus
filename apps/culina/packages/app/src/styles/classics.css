@@ -384,3 +384,12 @@
   font-size: var(--fs-md);
   font-weight: 600;
 }
+
+/* "What it may still need" in the dish editor: one sentence per missing effect. */
+.taste-needs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}

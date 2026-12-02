@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexumia-de.github.io/culina/schemas/taste-effects.schema.json",
+  "title": "Taste effects",
+  "description": "The file data/taste-effects.json of the app: which taste, texture and look effects an ingredient brings to a pan, one entry per catalogue ingredient or group, each effect at the level low or high. The project's own judgement, written by an AI model and read once more by another agent (docs/taste-effects.md). Not a stored record: it is shipped with the app and never exported.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "written",
+    "basis",
+    "licence",
+    "note",
+    "review",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "culina-taste-effects" },
+    "formatVersion": { "const": 1 },
+    "written": {
+      "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/date"
+    },
+    "basis": { "type": "string", "minLength": 40, "pattern": "written by an AI model" },
+    "licence": { "type": "string", "pattern": "AGPL-3.0-or-later" },
+    "note": { "type": "string", "minLength": 1 },
+    "review": {
+      "description": "The second reading: who read the table once more, when, and what was changed. `changed` is empty only when nothing was.",
+      "type": "object",
+      "required": ["by", "at", "changed"],
+      "additionalProperties": false,
+      "properties": {
+        "by": { "type": "string", "minLength": 1 },
+        "at": {
+          "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/date"
+        },
+        "changed": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [{ "$ref": "#/$defs/withEffects" }, { "$ref": "#/$defs/withoutEffects" }]
+      }
+    }
+  },
+  "$defs": {
+    "level": { "enum": ["low", "high"] },
+    "id": { "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "withEffects": {
+      "description": "An ingredient or group that brings at least one effect; `offer: false` keeps it out of what a hint suggests.",
+      "type": "object",
+      "required": ["id", "name", "effects"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "effects": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "sour": { "$ref": "#/$defs/level" },
+            "salty": { "$ref": "#/$defs/level" },
+            "sweet": { "$ref": "#/$defs/level" },
+            "bitter": { "$ref": "#/$defs/level" },
+            "umami": { "$ref": "#/$defs/level" },
+            "hot": { "$ref": "#/$defs/level" },
+            "fresh": { "$ref": "#/$defs/level" },
+            "fat": { "$ref": "#/$defs/level" },
+            "crunchy": { "$ref": "#/$defs/level" },
+            "creamy": { "$ref": "#/$defs/level" },
+            "colour": { "$ref": "#/$defs/level" }
+          }
+        },
+        "offer": { "const": false }
+      }
+    },
+    "withoutEffects": {
+      "description": "An ingredient or group that brings none of the effects; `why` says it, for the reader of the file, and the app shows nothing.",
+      "type": "object",
+      "required": ["id", "name", "why"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "why": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    }
+  }
+}
