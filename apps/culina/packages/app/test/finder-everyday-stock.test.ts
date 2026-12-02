@@ -18,12 +18,14 @@ test('the twelve and salt and pepper make shipped dishes complete', () => {
   if (!found.ok) throw new Error('finder');
   const dishes = found.dishes.map((c) => c.id);
   // On 2026-11-21: egg noodles, potato dumplings, gratin dauphinois, potato purée, Parmesan
-  // soufflé, risotto alla milanese, baked potatoes with cheese.
-  for (const id of ['egg-noodles', 'kartoffelkloesse', 'pure-de-patatas', 'risotto-alla-milanese'])
+  // soufflé, risotto alla milanese, baked potatoes with cheese. Since the German classics come
+  // from Davidis 1849 (issue 31) the egg noodles ask for rusk crumbs and the potato dumplings for
+  // crumbs and nutmeg, which nobody ticked, and the potatoes with cheese are gone.
+  for (const id of ['kartoffelnudeln', 'pure-de-patatas', 'risotto-alla-milanese'])
     expect(dishes, id).toContain(id);
-  expect(dishes.length).toBeGreaterThanOrEqual(7);
-  // The egg noodles want "Egg, whole"; the stock holds the group "Egg": named, not hidden.
-  const noodles = must(found.dishes.find((c) => c.id === 'egg-noodles'));
+  expect(dishes.length).toBeGreaterThanOrEqual(5);
+  // The Kartoffelnudeln want "Egg, whole"; the stock holds the group "Egg": named, not hidden.
+  const noodles = must(found.dishes.find((c) => c.id === 'kartoffelnudeln'));
   expect(noodles.lines.some((l) => l.through?.asked === 'fdc-group-egg-whole')).toBe(true);
   const row = cookRow({ ...noodles, kind: 'dish' }, found.classicLook, () => []);
   expect(row.substitutions.join(' ')).toContain('Hühnerei');
@@ -33,12 +35,12 @@ test('the twelve and salt and pepper make shipped dishes complete', () => {
     expect(parts, id).toContain(id);
 });
 
-test('without salt and pepper, salt is all the egg noodles lack', () => {
-  const found = find(sourceOf(TICKED_IDS, []), TODAY, { lacking: 1 }, { shipped });
+test('without salt and pepper, salt and the rusk crumbs are all the egg noodles lack', () => {
+  const found = find(sourceOf(TICKED_IDS, []), TODAY, { lacking: 2 }, { shipped });
   if (!found.ok) throw new Error('finder');
   const noodles = must(found.dishes.find((c) => c.id === 'egg-noodles'));
   const lacking = noodles.lines.filter((l) => l.status === 'missing' || l.status === 'short');
-  expect(lacking.map((l) => l.ref?.id)).toEqual(['fdc-173468']);
+  expect(lacking.map((l) => l.ref?.id).sort()).toEqual(['fdc-173468', 'fdc-174928']);
 });
 
 test('a fresh whole egg covers the yolk of a classic through the parts table', () => {

@@ -366,6 +366,11 @@ If the source's unit is not in `units.json`, define it in the file:
 }
 ```
 
+A word of the table `packages/engine/data/source-units.json` is not defined
+again either: `pr-pfund` (Prussian pound, 467.711 g), `pr-loth` (1/32 pound)
+and `pr-quart` (1.145 l; the book's "Maß" is one Quart), each with where its
+size was read ([Davidis 1849](davidis-1849.md#the-units)).
+
 `kind` is `mass` (`factor` = grams in one unit), `volume` (millilitres) or
 `count` (pieces). `read` names the page, table or standard that gives the
 size; **no size from memory**, and none that you cannot point at. A word the

@@ -57,8 +57,8 @@ const TEXT = {
     said: (n) => `Put ${n} on the shopping list.`,
     onlyThere: (name) => `${name}: on the shopping list already.`,
     withThere:
-      'Put 1 on the shopping list. 1 was on it already. For 1 of them the list has a different amount from what the dish needs now; the list was not changed.',
-    differs: (name) => `${name}: on the list 28 g, needed now 85 g`,
+      'Put 1 on the shopping list. 3 were on it already. For 3 of them the list has a different amount from what the dish needs now; the list was not changed.',
+    differs: (name) => `${name}: on the list 37 g, needed now 110 g`,
     took: 'Taken off the list: ',
     backAsBefore: 'Back as before',
     link: 'Open the shopping list',
@@ -88,8 +88,8 @@ const TEXT = {
     said: (n) => `${n} auf die Einkaufsliste gesetzt.`,
     onlyThere: (name) => `${name}: schon auf der Einkaufsliste.`,
     withThere:
-      '1 auf die Einkaufsliste gesetzt. 1 stand schon darauf. Bei 1 davon hat die Liste eine andere Menge, als das Gericht jetzt braucht; die Liste blieb unverändert.',
-    differs: (name) => `${name}: auf der Liste 28 g, jetzt gebraucht 85 g`,
+      '1 auf die Einkaufsliste gesetzt. 3 standen schon darauf. Bei 3 davon hat die Liste eine andere Menge, als das Gericht jetzt braucht; die Liste blieb unverändert.',
+    differs: (name) => `${name}: auf der Liste 37 g, jetzt gebraucht 110 g`,
     took: 'Von der Liste genommen: ',
     backAsBefore: 'Wieder wie vorher',
     link: 'Einkaufsliste öffnen',
@@ -361,8 +361,8 @@ const run = async (browser, server, lang, width) => {
   await section.locator('.handover-put').click();
   await waitSaid(page, t.said(n));
   await portionsBy(page, t, 4);
-  // The breadcrumbs were handed at 28 g: at 85 g they are not counted as on the list as needed.
-  await waitCount(page, t.offerSome(n + 1, n - 1));
+  // The breadcrumbs were handed at 37 g: at 110 g they are not counted as on the list as needed.
+  await waitCount(page, t.offerSome(n + 1, n - 3));
   await page.getByRole('button', { name: t.open }).click();
   await section.waitFor();
   check(
@@ -373,15 +373,15 @@ const run = async (browser, server, lang, width) => {
   await waitSaid(page, t.withThere);
   const differences = await page.locator('.handover-differences li').allInnerTexts();
   check(
-    differences.length === 1 &&
-      differences[0] === t.differs(t.crumbs) &&
+    differences.length === 3 &&
+      differences.includes(t.differs(t.crumbs)) &&
       (await page.locator('.handover-said .handover-differences').count()) === 0 &&
       (await listEntries(page)).some((e) => e.value.name === t.egg),
-    `${label}: at other portions the eggs are put on; one sentence says amounts differ, the line is listed apart from the status (${differences.join('; ')})`,
+    `${label}: at other portions the eggs are put on; one sentence says three amounts differ, the line is listed apart from the status (${differences.join('; ')})`,
   );
   await waitCount(page, t.offerDone(n + 1));
   await portionsBy(page, t, -4);
-  await waitCount(page, t.offerSome(n, n - 1));
+  await waitCount(page, t.offerSome(n, n - 3));
   check(
     (await page.getByRole('button', { name: t.open }).count()) === 1,
     `${label}: back at the portions handed first, the amount differs from the last hand-over and the offer keeps its button`,

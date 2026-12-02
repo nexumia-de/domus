@@ -2,37 +2,31 @@
   "id": "holl-sauce",
   "kind": "base",
   "name": {
-    "en": "Hollandaise sauce with wine",
-    "de": "Holländische Sauce mit Wein"
+    "en": "Hollandaise sauce",
+    "de": "Holländische Sauce"
   },
-  "originalName": "Hollandaise Sauce with Wine",
+  "originalName": "Holländische Sauce mit Wein, No. 30",
   "country": "de",
   "vegetarian": true,
   "course": "sauce",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division R, No. 20",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Saucen, No. 30 (Holländische Sauce mit Wein), p. 272",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=310",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 4,
     "basis": "settled"
   },
-  "units": {
-    "teaspoonful": {
-      "kind": "volume",
-      "factor": 4.92892159375,
-      "read": "The American edition named in the source; taken as the US customary teaspoon of units.json (4.92892159375 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "hollandaise",
       "name": {
-        "en": "Hollandaise sauce with wine",
-        "de": "Holländische Sauce mit Wein"
+        "en": "Hollandaise sauce",
+        "de": "Holländische Sauce"
       },
       "role": "sauce",
       "lines": [
@@ -43,9 +37,10 @@
             "id": "fdc-group-egg-yolk"
           },
           "amount": {
-            "value": 3,
+            "value": 4,
+            "max": 5,
             "unit": "count",
-            "original": "the yolks of 3 eggs"
+            "original": "4—5 Eidotter"
           }
         },
         {
@@ -54,25 +49,13 @@
             "kind": "ingredient",
             "id": "fdc-group-wheat-flour"
           },
-          "amount": {
-            "value": 1,
-            "unit": "teaspoonful",
-            "original": "1 teaspoonful of flour"
-          }
-        },
-        {
-          "key": "wine",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-174837"
-          },
           "note": {
-            "en": "White wine and water, half and half.",
-            "de": "Weißwein und Wasser zu gleichen Teilen."
+            "en": "Fine flour.",
+            "de": "Feines Mehl."
           },
           "sourceNote": {
-            "en": "The source gives no volume.",
-            "de": "Die Quelle nennt keine Menge."
+            "en": "The source gives \"einem Theelöffel voll feinem Mehl\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „einem Theelöffel voll feinem Mehl“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -82,12 +65,23 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "Half of the liquid with the wine.",
-            "de": "Die Hälfte der Flüssigkeit zusammen mit dem Wein."
+            "en": "Half water, half white wine.",
+            "de": "Halb Wasser, halb weißer Wein."
           },
           "sourceNote": {
-            "en": "The source gives no volume.",
-            "de": "Die Quelle nennt keine Menge."
+            "en": "The source says \"mit Wasser\" and \"halb Wasser, halb weißen Wein\"; no volume.",
+            "de": "Die Quelle nennt „mit Wasser“ und „halb Wasser, halb weißen Wein“; keine Menge."
+          }
+        },
+        {
+          "key": "wine",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-174837"
+          },
+          "sourceNote": {
+            "en": "No volume given; half of the liquid.",
+            "de": "Keine Menge genannt; die Hälfte der Flüssigkeit."
           }
         },
         {
@@ -95,6 +89,21 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-170927"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "sugar",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-sugars"
+          },
+          "sourceNote": {
+            "en": "The source says \"etwas Zucker\"; no amount.",
+            "de": "Die Quelle nennt „etwas Zucker“; keine Menge."
           }
         },
         {
@@ -103,9 +112,10 @@
             "kind": "ingredient",
             "id": "fdc-group-butter"
           },
-          "sourceNote": {
-            "en": "The English prints the fraction as a percent sign (%); the German edition reads 4 Pfd. (first scan) and 8 Pfd. (second scan). The amount is not confirmed, so none is given.",
-            "de": "Die englische Ausgabe druckt den Bruch als Prozentzeichen (%); die deutsche Ausgabe liest 4 Pfd. (erster Scan) und 8 Pfd. (zweiter Scan). Die Menge ist nicht bestätigt und steht deshalb nicht da."
+          "amount": {
+            "value": 0.25,
+            "unit": "pr-pfund",
+            "original": "¼ Pfund Butter"
           }
         },
         {
@@ -114,44 +124,41 @@
             "kind": "ingredient",
             "id": "fdc-167747"
           },
-          "note": {
-            "en": "A few drops.",
-            "de": "Einige Tropfen."
-          },
           "sourceNote": {
-            "en": "The source gives no amount.",
-            "de": "Die Quelle nennt keine Menge."
+            "en": "The source says \"einige Tropfen Zitronensaft\"; no amount.",
+            "de": "Die Quelle nennt „einige Tropfen Zitronensaft“; keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Mix the yolks and the flour smooth with the wine and the water.",
-            "de": "Eigelb und Mehl mit Wein und Wasser glatt rühren."
+            "en": "Stir the yolks and the flour smooth with water.",
+            "de": "Eigelb und Mehl mit Wasser glatt rühren."
           },
           "action": "mix",
-          "uses": ["yolk", "flour", "wine", "water"]
+          "uses": ["yolk", "flour", "water"]
         },
         {
           "text": {
-            "en": "Add the mace and stir until the sauce comes to a boil.",
-            "de": "Muskatblüte (Macis) zugeben und rühren, bis die Sauce aufkocht."
+            "en": "Add half water and half white wine, the mace and the sugar.",
+            "de": "Halb Wasser, halb weißen Wein, dazu Muskatblüte und Zucker geben."
+          },
+          "action": "add",
+          "uses": ["water", "wine", "mace", "sugar"]
+        },
+        {
+          "text": {
+            "en": "Stir the sauce until it comes to a boil.",
+            "de": "Die Sauce rühren, bis sie kocht."
           },
           "technique": "thicken-with-starch",
-          "uses": ["mace", "flour"]
+          "uses": ["flour"]
         },
         {
           "text": {
-            "en": "Take the pan off the heat.",
-            "de": "Die Pfanne vom Feuer nehmen."
-          },
-          "action": "remove-from-heat"
-        },
-        {
-          "text": {
-            "en": "Stir the butter into the sauce.",
-            "de": "Die Butter in die Sauce rühren."
+            "en": "Mix in the butter.",
+            "de": "Die Butter einmischen."
           },
           "technique": "warm-emulsion",
           "uses": ["butter"]
@@ -180,16 +187,16 @@
     {
       "what": "Number of persons",
       "value": "4",
-      "reason": "Our judgement: the source names no number of persons; the recipe is for the yolks of 3 eggs and an amount of butter the scan does not show (the fraction is printed as '%').",
+      "reason": "Our judgement: the source names no number of persons; 4 to 5 yolks and a quarter pound of butter are taken for 4 persons.",
       "target": "persons"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second edition: davidis.txt (German, No. 23, Holländische Sauce mit Wein) and a second scan of the same printing (henriettedavidis01davi.html). Agreed: 3 yolks, 1 teaspoonful of flour, half water and half white wine, mace, stir to the boil, off the heat, a few drops of lemon juice, artichokes, mushrooms, fish, tongue. Changed: butter amount removed (English %; German 4 Pfd. and 8 Pfd.: not clear); pound unit removed. Not legible: the butter amount."
+    "method": "second-reader",
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Saucen, No. 30 (Holländische Sauce mit Wein), p. 272: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
-    "en": "The source suggests serving with artichokes, mushrooms, fish or tongue; the recipe itself does not say more than the sauce. The wine and water have no volume in the source.",
-    "de": "Die Quelle schlägt Artischocken, Champignons, Fisch oder Zunge als Beilage vor; das Rezept selbst sagt zur Sauce nicht mehr. Wein und Wasser haben in der Quelle keine Menge."
+    "en": "The source serves the sauce with artichokes, fresh mushrooms and the like, and over ox tongue. The teaspoon has no size in the book, so the flour has no amount; the book's No. 31, a sauce for boiled chicken, is another sauce.",
+    "de": "Das Buch reicht die Sauce zu Artischocken, frischen Champignons und Ähnlichem sowie über Ochsenzunge. Der Theelöffel hat im Buch keine Größe, daher hat das Mehl keine Menge; Nr. 31 des Buches, eine Sauce zu gekochten Hühnern, ist eine andere Sauce."
   }
 }

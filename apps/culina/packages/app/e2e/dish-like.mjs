@@ -1,9 +1,9 @@
 // "Dishes like this" on a dish page in a browser, on the shipped dishes, at 360 px in English and
-// German: under the recipe and above the closed sections at the foot, the cheese gratins on the
-// gratin dauphinois with what they share, each a link to its page; nothing at all on pot-au-feu,
+// German: under the recipe and above the closed sections at the foot, the other cheese gratin on the
+// gratin dauphinois with what it shares, each a link to its page; nothing at all on pot-au-feu,
 // which shares only "with meat" (the control), nor on the tacos (seasoning alone, and a frame
 // built on one of the recipes it would match); a copy kept in the notebook is like the other
-// gratins and never like its own shipped dish. What the matches are worth to a cook is not
+// gratin and never like its own shipped dish. What the matches are worth to a cook is not
 // judged here: test/dish-like.test.ts holds the measure.
 import { check, watch } from './harness.mjs';
 import { layout, open } from './editor-helpers.mjs';
@@ -12,9 +12,9 @@ const hrefs = (page) =>
   page.locator('.like-section a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
 
 export const dishLike = async (browser, server) => {
-  for (const [lang, heading, shares, potatoes] of [
-    ['en', 'Dishes like this', 'Shares: ', 'Baked potatoes with cheese'],
-    ['de', 'Ähnliche Gerichte', 'Gemeinsam: ', 'Überbackene Kartoffeln mit Käse'],
+  for (const [lang, heading, shares, cauliflower] of [
+    ['en', 'Dishes like this', 'Shares: ', 'Cauliflower with béchamel'],
+    ['de', 'Ähnliche Gerichte', 'Gemeinsam: ', 'Blumenkohl mit Béchamelsauce'],
   ]) {
     const label = `360px dishes like this (${lang})`;
     const context = await browser.newContext({
@@ -31,13 +31,12 @@ export const dishLike = async (browser, server) => {
       `${label}: the section is named ${heading}`,
     );
     check(
-      (await hrefs(page)).join() ===
-        '#/classic/baked-potatoes-cheese,#/classic/cavolfiore-balsamella',
-      `${label}: the two other cheese gratins, potatoes first (${(await hrefs(page)).join()})`,
+      (await hrefs(page)).join() === '#/classic/cavolfiore-balsamella',
+      `${label}: the other cheese gratin (${(await hrefs(page)).join()})`,
     );
     const metas = await section.locator('.entry-meta').allInnerTexts();
     check(
-      metas.length === 2 && metas.every((m) => m.startsWith(shares) && m.split(',').length === 3),
+      metas.length === 1 && metas.every((m) => m.startsWith(shares) && m.split(',').length === 3),
       `${label}: each row says the three characters it shares (${metas.join(' | ')})`,
     );
     const order = await page.evaluate(() => {
@@ -55,10 +54,10 @@ export const dishLike = async (browser, server) => {
     );
     await layout(page, label);
     await section.locator('a').first().click();
-    await page.waitForURL(/#\/classic\/baked-potatoes-cheese$/);
+    await page.waitForURL(/#\/classic\/cavolfiore-balsamella$/);
     // The address changes before the app hears of it (hashchange is a task of its own): until
     // then the gratin's page, with its own section, is still shown. Read once the dish is there.
-    await page.getByRole('heading', { level: 1, name: potatoes }).waitFor();
+    await page.getByRole('heading', { level: 1, name: cauliflower }).waitFor();
     await page.locator('.like-section').waitFor();
     check(
       (await hrefs(page))[0] === '#/classic/gratin-dauphinois',
@@ -102,9 +101,8 @@ export const dishLike = async (browser, server) => {
   await page.locator('.dish-card .version-lines').waitFor();
   await page.locator('.like-section').waitFor();
   check(
-    (await hrefs(page)).join() ===
-      '#/classic/baked-potatoes-cheese,#/classic/cavolfiore-balsamella',
-    `${label}: the copy is like the other gratins, not its own shipped dish (${(await hrefs(page)).join()})`,
+    (await hrefs(page)).join() === '#/classic/cavolfiore-balsamella',
+    `${label}: the copy is like the other gratin, not its own shipped dish (${(await hrefs(page)).join()})`,
   );
   await layout(page, label);
   await open(page, server.origin, 'classic/gratin-dauphinois');

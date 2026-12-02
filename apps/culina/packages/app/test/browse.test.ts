@@ -160,7 +160,6 @@ describe('entries', () => {
       'ratatouille',
       'risotto-bianco',
       'roast-potatoes',
-      'rote-gruetze',
       'sake-no-shioyaki',
       'sauce-blanche',
       'soupe-aux-poireaux',

@@ -48,16 +48,23 @@ export const STAPLES: readonly Staple[] = [
 export const stapleIds = (stock: readonly StockRecord[]): string[] =>
   stock.flatMap((i) => (i.ref.kind === 'ingredient' && i.always === true ? [i.ref.id] : []));
 
-/** The staples the cook starts from: the ones already set up, or the whole list on a first visit. */
-export const initialStaples = (stock: readonly StockRecord[]): string[] => {
-  const set = stapleIds(stock);
+/**
+ * The staples the cook starts from: the ones already set up, those that are there and those that
+ * are out (`out`: their ids), or the whole list on a first visit.
+ */
+export const initialStaples = (
+  stock: readonly StockRecord[],
+  out: readonly string[] = [],
+): string[] => {
+  const set = [...stapleIds(stock), ...out];
   return set.length > 0 ? set : STAPLES.map((s) => s.id);
 };
 
 /** What the set-up screen lists: the whole list and anything else that is a staple now. */
-export const listedStaples = (stock: readonly StockRecord[]): string[] => [
-  ...new Set([...STAPLES.map((s) => s.id), ...stapleIds(stock)]),
-];
+export const listedStaples = (
+  stock: readonly StockRecord[],
+  out: readonly string[] = [],
+): string[] => [...new Set([...STAPLES.map((s) => s.id), ...stapleIds(stock), ...out])];
 
 const DETAIL = ['amount', 'state', 'storage', 'preparedOn', 'useBy', 'note'] as const;
 

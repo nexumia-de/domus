@@ -129,6 +129,14 @@ export const classicsStrings = {
   iKnowThis: 'I know this',
   learnedDone: (name: string): string =>
     `Marked as learned: ${name}. Its note is not shown again. Settings can bring it back.`,
+  // Today's learning point (docs/behaviour.md#todays-learning-point)
+  pointHeading: "Today's learning point",
+  /** The one line at the start of cooking: where the point comes up. */
+  pointAtStep: (step: number): string => `Watch for it at step ${step}.`,
+  pointAsk: 'Got it?',
+  pointYes: 'Yes, mark as learned',
+  pointNotYet: 'Not yet',
+  pointKept: 'Not marked. It stays the learning point of this dish.',
   // Handling note
   handlingHeading: (name: string): string => `Handling: ${name}`,
   // Substitutes

@@ -42,6 +42,8 @@ export const versionStrings = {
       ? `Version ${n} is the newest. It cannot be changed here; Edit saves a new version.`
       : `Version ${n} of ${newest}. Earlier versions are read-only.`,
   restore: 'Restore as New Version',
+  /** On the spec screen's bar, which has room for one word. */
+  restoreShort: 'Restore',
   restoreAria: (n: number) => `Restore version ${n} as a new version`,
   restoredNote: (n: number) => `Restored from v${n}`,
   restored: (name: string, n: number, version: number) =>

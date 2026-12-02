@@ -4,39 +4,28 @@
     "en": "Pan-fried meat loaf (Frikandelle)",
     "de": "Frikandelle"
   },
-  "originalName": "Fried Meat Loaf made from fresh Meat",
+  "originalName": "Gebratene Fricadelle, No. 29",
   "country": "de",
   "vegetarian": false,
   "course": "main",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Meats (Division D), beef, No. 33 (German Nr. 40, first form); pages 109-110",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Fleischspeisen aller Art, No. 29 (Gebratene Fricadelle), p. 182",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=220",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 4,
     "basis": "settled"
   },
-  "units": {
-    "ounce": {
-      "kind": "mass",
-      "factor": 28.349523125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary (avoirdupois) ounce of units.json (28.349523125 g). A judgement."
-    },
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "frikandelle-loaf",
       "name": {
-        "en": "Pan-fried meat loaf (Frikandelle)",
-        "de": "Frikandelle"
+        "en": "Meat loaf",
+        "de": "Hackbraten"
       },
       "role": "main",
       "lines": [
@@ -46,13 +35,18 @@
             "kind": "ingredient",
             "id": "fdc-group-beef"
           },
+          "amount": {
+            "value": 1.5,
+            "unit": "pr-pfund",
+            "original": "1 ½ Pfund gutes Bollenfleisch"
+          },
           "note": {
-            "en": "From the joint.",
-            "de": "Aus dem Stück."
+            "en": "Good beef, chopped very fine.",
+            "de": "Gutes Rindfleisch, ganz fein gehackt."
           },
           "sourceNote": {
-            "en": "The second form of No. 33, for when veal and pork are not to be had. The first form uses equal parts of beef, veal and medium fat pork and gives no total weight. The English gives 1½ pounds only as a garbled fraction (iy2); the German scans read 13 Pf. Not confirmed, so no amount is given.",
-            "de": "Die zweite Form der Nr. 33, wenn Kalb- und Schweinefleisch nicht zu haben sind. Die erste Form nimmt gleiche Teile Rind, Kalb und mittelfetten Schweinespeck und nennt kein Gesamtgewicht. Die englische Ausgabe nennt 1½ Pfund nur als verstümmelten Bruch (iy2); die deutschen Scans lesen 13 Pf. Nicht bestätigt, deshalb ohne Menge."
+            "en": "The book's first form takes equal parts of beef, veal and streaky pork and 6 Loth of butter to 1½ Pfund of meat. This is its second form, for when that mixture is not to be had. \"Bollenfleisch\" is read as beef.",
+            "de": "Die erste Form des Buches nimmt gleiche Teile Rind-, Kalb- und durchwachsenes Schweinefleisch und 6 Loth Butter auf 1½ Pfund Fleisch. Dies ist die zweite Form, für den Fall, dass diese Mischung nicht zu haben ist. „Bollenfleisch“ ist als Rindfleisch gelesen."
           }
         },
         {
@@ -61,14 +55,20 @@
             "en": "Kidney suet",
             "de": "Nierenfett"
           },
+          "amount": {
+            "value": 8,
+            "unit": "pr-loth",
+            "original": "8 Loth Nierenfett oder frischem Speck"
+          },
           "note": {
-            "en": "Kidney suet or fresh pork fat.",
-            "de": "Nierenfett oder frisches Schweinefett."
+            "en": "Kidney suet or fresh bacon, chopped with the meat.",
+            "de": "Nierenfett oder frischer Speck, mit dem Fleisch gehackt."
           },
           "sourceNote": {
-            "en": "The source allows either. The English gives a fraction of a pound (garbled as %). The German edition reads 3 Pfd. (first scan) and 4 Pfd. (second scan). Not confirmed, so no amount is given.",
-            "de": "Die Quelle lässt beides zu. Die englische Ausgabe nennt einen Bruch eines Pfundes (verstümmelt als %). Die deutsche Ausgabe liest 3 Pfd. (erster Scan) und 4 Pfd. (zweiter Scan). Nicht bestätigt, deshalb ohne Menge."
-          }
+            "en": "The source allows either kidney suet or fresh bacon. Kidney suet is our choice.",
+            "de": "Die Quelle lässt Nierenfett oder frischen Speck zu. Nierenfett ist unsere Wahl."
+          },
+          "settled": true
         },
         {
           "key": "egg",
@@ -79,7 +79,7 @@
           "amount": {
             "value": 4,
             "unit": "count",
-            "original": "4 whole eggs"
+            "original": "4 ganze Eier"
           }
         },
         {
@@ -87,13 +87,22 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-173468"
+          },
+          "amount": {
+            "value": 1.5,
+            "unit": "pr-loth",
+            "original": "1 ½ Loth Salz"
           }
         },
         {
-          "key": "nutmeg",
+          "key": "mace",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-171326"
+            "id": "fdc-170927"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -103,13 +112,9 @@
             "id": "fdc-174928"
           },
           "amount": {
-            "value": 2,
-            "unit": "ounce",
-            "original": "2 ounces of grated wheat-bread or cracker crumbs"
-          },
-          "note": {
-            "en": "The same crumbs are used to dredge the loaf before baking.",
-            "de": "Dieselben Brösel dienen zum Wenden vor dem Backen."
+            "value": 5,
+            "unit": "pr-loth",
+            "original": "5 Loth gestoßenen Zwieback oder geriebenes Weißbrod"
           }
         },
         {
@@ -118,14 +123,28 @@
             "kind": "ingredient",
             "id": "fdc-173647"
           },
-          "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "1 cupful of cold water"
+          "note": {
+            "en": "Cold water.",
+            "de": "Kaltes Wasser."
+          },
+          "sourceNote": {
+            "en": "The source gives \"1 Tasse kaltes Wasser\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „1 Tasse kaltes Wasser“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
+          }
+        },
+        {
+          "key": "coating",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-174928"
           },
           "note": {
-            "en": "Cold.",
-            "de": "Kalt."
+            "en": "Crushed rusk to coat the loaf.",
+            "de": "Gestoßener Zwieback zum Bestreuen."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -134,24 +153,28 @@
             "kind": "ingredient",
             "id": "fdc-group-butter"
           },
+          "note": {
+            "en": "Rising hot butter for frying.",
+            "de": "Steigende, heiße Butter zum Braten."
+          },
           "sourceNote": {
-            "en": "The second form names no amount of butter; the butter ratio belongs to the first form (English: 3 tablespoonfuls; German: 4). Not used here.",
-            "de": "Die zweite Form nennt keine Buttermenge; das Butterverhältnis gehört zur ersten Form (englisch: 3 Esslöffel; deutsch: 4). Hier nicht übernommen."
+            "en": "The source says \"steigende Butter\"; no amount.",
+            "de": "Die Quelle nennt „steigende Butter“; keine Menge."
           }
         },
         {
-          "key": "cream",
+          "key": "roast-water",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-group-cream"
+            "id": "fdc-173647"
           },
           "note": {
-            "en": "A few spoonfuls of thick cream, when possible.",
-            "de": "Einige Löffel dicke Sahne, wenn möglich."
+            "en": "Added after frying.",
+            "de": "Nach dem Anbraten zugegeben."
           },
           "sourceNote": {
-            "en": "No amount given.",
-            "de": "Keine Menge angegeben."
+            "en": "The source gives \"2 Tassen Wasser\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „2 Tassen Wasser“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -161,83 +184,77 @@
             "de": "Wacholderbeeren"
           },
           "note": {
-            "en": "Pulverised, sprinkled over the loaf before serving.",
-            "de": "Zerrieben, vor dem Servieren über das Fleisch gestreut."
+            "en": "Finely pounded, put into the butter before the loaf.",
+            "de": "Fein gestoßen, vor dem Fleisch in die Butter gegeben."
           },
           "sourceNote": {
-            "en": "The source says it can be done.",
-            "de": "Die Quelle sagt, es könne geschehen."
+            "en": "The source says one may do this.",
+            "de": "Die Quelle sagt, man könne dies tun."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Chop the beef and the suet very fine together.",
-            "de": "Das Rindfleisch und das Fett zusammen sehr fein hacken."
+            "en": "Chop the beef and the suet together very fine.",
+            "de": "Das Rindfleisch mit dem Nierenfett ganz fein hacken."
           },
           "technique": "knife-cuts",
           "uses": ["beef", "suet"]
         },
         {
           "text": {
-            "en": "Mix in the eggs, salt, nutmeg, the crumbs and the cold water.",
-            "de": "Eier, Salz, Muskat, die Brösel und das kalte Wasser gut untermischen."
+            "en": "Mix in the eggs, the salt, the mace, the crumbs and the cold water.",
+            "de": "Eier, Salz, Muskatblüte, Brösel und das kalte Wasser untermischen."
           },
           "action": "mix",
-          "uses": ["egg", "salt", "nutmeg", "crumbs", "water"]
+          "uses": ["egg", "salt", "mace", "crumbs", "water"]
         },
         {
           "text": {
-            "en": "Shape the mixture by hand into a smooth round or oblong loaf, dredge it with crumbs and crease the top with a knife.",
-            "de": "Die Masse mit den Händen zu einem glatten runden oder länglichen Laib formen, mit Bröseln bestreuen und die Oberfläche mit dem Messer einritzen."
+            "en": "Shape the mass into a round loaf, smooth it with a wet hand and sprinkle it with crushed rusk.",
+            "de": "Die Masse zu einem runden Laib formen, mit der nassen Hand glatt machen und mit gestoßenem Zwieback bestreuen."
           },
           "action": "shape",
-          "uses": ["crumbs"]
+          "uses": ["coating"]
         },
         {
           "text": {
-            "en": "Have hot butter ready and put the loaf into it.",
-            "de": "Heiße Butter bereitstellen und den Laib hineinlegen."
-          },
-          "action": "heat",
-          "uses": ["butter"]
-        },
-        {
-          "text": {
-            "en": "If the oven is not hot enough, first fry the loaf on the stove with the pan covered. Do not turn it.",
-            "de": "Ist der Ofen nicht heiß genug, den Braten zuerst auf dem Herd mit zugedecktem Topf braten. Nicht wenden."
-          },
-          "sourceNote": {
-            "en": "The time is not legible in the scans.",
-            "de": "Die Zeit ist in den Scans nicht lesbar."
+            "en": "Put the loaf into rising hot butter and fry it until yellow. Pounded juniper berries may go into the butter first.",
+            "de": "Den Laib in steigende Butter legen und gelb braten. Gestoßene Wacholderbeeren können vorher in die Butter gegeben werden."
           },
           "technique": "pan-fry",
-          "uses": ["butter"]
+          "uses": ["butter", "juniper"]
         },
         {
           "text": {
-            "en": "Bake in the oven until light brown, basting often, for up to 1 hour.",
-            "de": "Im Ofen goldgelb braten, oft begießen, bis zu 1 Stunde."
-          },
-          "technique": "bake",
-          "uses": ["butter"]
-        },
-        {
-          "text": {
-            "en": "While it bakes, pour a few spoonfuls of thick cream over the loaf from time to time, when possible.",
-            "de": "Während des Backens von Zeit zu Zeit einige Löffel dicke Sahne über den Laib gießen, wenn möglich."
+            "en": "Add the water.",
+            "de": "Das Wasser zugeben."
           },
           "action": "pour",
-          "uses": ["cream"]
+          "uses": ["roast-water"]
         },
         {
           "text": {
-            "en": "Before serving, sprinkle the crushed juniper berries over the meat.",
-            "de": "Vor dem Servieren die zerriebenen Wacholderbeeren über das Fleisch streuen."
+            "en": "If the oven has no heat from below, first let the loaf fry on the fire for half an hour, covered, and only then put it into the oven so that the top takes colour.",
+            "de": "Hat der Ofen unten nicht genug Hitze, den Laib zuerst eine halbe Stunde zugedeckt auf dem Feuer braten und erst dann in den Ofen stellen, damit er oben Farbe bekommt."
           },
-          "action": "sprinkle",
-          "uses": ["juniper"]
+          "action": "cover",
+          "time": {
+            "value": 0.5,
+            "unit": "h"
+          }
+        },
+        {
+          "text": {
+            "en": "Roast the loaf in the oven for one more hour, basting often. It should be dark yellow, not brown.",
+            "de": "Den Laib im Ofen noch eine Stunde unter fleißigem Begießen braten. Er muss dunkelgelb, nicht braun sein."
+          },
+          "technique": "bake",
+          "time": {
+            "value": 1,
+            "unit": "h"
+          }
         }
       ]
     }
@@ -255,16 +272,22 @@
     {
       "what": "Number of persons",
       "value": "4",
-      "reason": "Our judgement: the source names no number of persons; the variant with 1½ pounds of beef and 4 eggs is taken for 4 persons.",
+      "reason": "Our judgement: the source names no number of persons; the loaf of 1½ Pfund of meat and 4 eggs is taken for 4 persons.",
       "target": "persons"
+    },
+    {
+      "what": "Fat",
+      "value": "kidney suet",
+      "reason": "Our choice: the source allows kidney suet or fresh bacon for the 8 Loth.",
+      "target": "frikandelle-loaf/suet"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second edition: davidis.txt (German, No. 40, first form) and a second scan of the same printing (henriettedavidis01davi.html). Agreed: 4 eggs, 2 ounces of crumbs (German 23, read as 2), 1 cup of water, salt, nutmeg, shaping, hot butter, basting, cream, juniper. Changed: beef and suet amounts removed (fractions not clear; German readings differ); butter amount and settled entry removed (second form gives none); bake time cut to up to 1 hour; stove time removed. Not legible: beef, suet, times."
+    "method": "second-reader",
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Fleischspeisen aller Art, No. 29 (Gebratene Fricadelle), p. 182: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
-    "en": "The second form of No. 33 (Fried Meat Loaf made from fresh Meat, No. 1) only; the book's Heat Loaf No. 2 is a different recipe and is not used. The German edition's Nr. 40 is the same loaf; the English edition numbers the beef recipes differently.",
-    "de": "Nur die zweite Form der Nr. 33 (Gebratener Fleischball aus frischem Fleisch, Nr. 1); der Hackbraten Nr. 2 des Buches ist ein anderes Rezept und nicht verwendet. Die deutsche Ausgabe hat dasselbe Gericht als Nr. 40; die englische Ausgabe nummeriert die Rindfleischrezepte anders."
+    "en": "The second form of No. 29 (beef and suet), not the first form (beef, veal and pork with butter). The book's No. 30, \"auf andere Art\", is another recipe. The Tasse has no size in the book, so the water has no amount.",
+    "de": "Die zweite Form von Nr. 29 (Rindfleisch und Nierenfett), nicht die erste (Rind, Kalb und Schwein mit Butter). Nr. 30 des Buches, „auf andere Art“, ist ein anderes Rezept. Die Tasse hat im Buch keine Größe, daher hat das Wasser keine Menge."
   }
 }

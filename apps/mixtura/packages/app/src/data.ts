@@ -17,6 +17,8 @@ import {
 } from '@nexumia-de/hospes';
 import { RATINGS_COLLECTION } from './ratings/source';
 import { invalidateRatings } from './ratings/state';
+import { PREFERRED_COLLECTION, TASTING_COLLECTION } from './tasting/source';
+import { invalidateTasting } from './tasting/state';
 import { STOCK_COLLECTION } from './stock/source';
 import { invalidateStock } from './stock/state';
 import { GITHUB_API } from './env';
@@ -184,14 +186,21 @@ export function connect(app: Store<AppState>): Connection {
   const shared = createIdbStore();
   const sync = createCollectionSync({
     store: shared,
-    // `space` brings the persons the Household app adds (docs/ratings.md).
-    collections: [STOCK_COLLECTION, RATINGS_COLLECTION, SPACE_COLLECTION],
+    // `space` brings the persons the Household app adds (docs/ratings.md); `preferred` and
+    // `tasting` are the versions' marks and notes (docs/tasting.md).
+    collections: [
+      STOCK_COLLECTION,
+      RATINGS_COLLECTION,
+      PREFERRED_COLLECTION,
+      TASTING_COLLECTION,
+      SPACE_COLLECTION,
+    ],
     adapter: (storage) => adapterFor(storage, { apiBase: GITHUB_API }),
     now: nowInstant,
     // Records another device changed are read again; a status change only redraws.
     onChange: (what) =>
       what === 'records'
-        ? (invalidateStock(app), invalidateRatings(app))
+        ? (invalidateStock(app), invalidateRatings(app), invalidateTasting(app))
         : app.set({ stockRev: app.get().stockRev + 1 }),
     isVisible: () => globalThis.document?.visibilityState !== 'hidden',
     isOnline: () => globalThis.navigator?.onLine !== false,

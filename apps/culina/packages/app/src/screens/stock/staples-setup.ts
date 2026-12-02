@@ -5,6 +5,7 @@
 import { adoptEntry } from '../../catalogue/adopt';
 import { loadCatalogue } from '../../catalogue/load';
 import {
+  listGoneStaples,
   listStock,
   restoreStock,
   saveStockItem,
@@ -36,7 +37,7 @@ const apply = async (
   byId: ReadonlyMap<string, IngredientRecord>,
 ): Promise<{ undo: Undo[] } | { error: string }> => {
   const undo: Undo[] = [];
-  const before = new Set(stapleIds(listStock()));
+  const before = new Set([...stapleIds(listStock()), ...listGoneStaples().map((g) => g.id)]);
   for (const id of before) {
     if (chosen.has(id)) continue;
     const ref = { kind: 'ingredient' as const, id };
@@ -90,8 +91,9 @@ export const staplesScreen = (): HTMLElement => {
     el('p', 'note-quiet', t.staplesJudgement),
   );
 
-  const chosen = new Set(initialStaples(listStock()));
-  const offered = listedStaples(listStock());
+  const out = listGoneStaples().map((g) => g.id);
+  const chosen = new Set(initialStaples(listStock(), out));
+  const offered = listedStaples(listStock(), out);
   let byId = new Map<string, IngredientRecord>();
   const list = el('ul', 'rows stock-picks staples-list');
   list.setAttribute('aria-label', t.staplesListLabel);

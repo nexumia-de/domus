@@ -31,11 +31,11 @@ Cook screen and these documents.
 
 | Phase          | Issues, in order                                                                                                                                                                                      | Goal below |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas, 42 one learning point                                    | 4, 5, 9    |
+| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas, 42 one learning point (built)                            | 4, 5, 9    |
 | Pause          | the owner cooks with it and gives verdicts                                                                                                                                                            |            |
 | 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 68 frameworks, 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
 | 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages, 73 variety this year                                                    | 5, 7, 9    |
-| Later          | 31 Davidis 1849; the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                               | 8, 10      |
+| Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                       | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
@@ -77,9 +77,11 @@ pages (72) and a view of variety without streaks (73).
    and evidence level; a skill marked as learned is not taught again;
    135 shipped dishes cooked step by step. They are there so that the
    user can learn abilities ([helper](decisions/mentor.md)), no longer
-   the app's purpose. Next: one learning point per dish, the first
-   technique of its steps not yet learned (issue 42,
-   [daily flow](decisions/daily-flow.md)).
+   the app's purpose. Built on 2026-12-02: one learning point
+   per dish, the first technique of its steps not yet learned, on the dish
+   page, at the start and on its step of cooking, and "Got it?" at the end
+   (issue 42, [daily flow](decisions/daily-flow.md),
+   [behaviour](behaviour.md#todays-learning-point)).
 6. **One list, one Cook screen.** Own and shipped dishes in one list
    with one filter (origin, character, course, cuisine, without meat and
    fish, only with every amount)
