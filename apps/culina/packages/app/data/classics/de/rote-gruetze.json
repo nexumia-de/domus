@@ -176,7 +176,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Eier-, Milch- und Mehl-Speisen, No. 20 (Rothe Grütze), p. 140: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The 1849 Rothe Grütze is a pudding of ground rice and red currant juice, not of fresh berries. The sauce is not transcribed: a cold vanilla sauce, a cold cream sauce with jelly or red wine, or sweet milk with cream. Every measure of the recipe (Obertasse, Messerspitze, Flasche) is a household measure without a size in the book, so no line has an amount.",

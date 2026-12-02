@@ -134,13 +134,22 @@
           "key": "yeast",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-175043"
+            "id": "fdc-175042"
           },
           "amount": {
             "value": 3,
             "unit": "pr-loth",
             "original": "3 Loth Hefen"
-          }
+          },
+          "note": {
+            "en": "Fresh yeast, not dried.",
+            "de": "Frische Hefe, keine Trockenhefe."
+          },
+          "sourceNote": {
+            "en": "The source says \"3 Loth Hefen\" and does not say which; fresh yeast is our choice.",
+            "de": "Die Quelle nennt „3 Loth Hefen“, ohne zu sagen, welche; frische Hefe ist unsere Wahl."
+          },
+          "settled": true
         },
         {
           "key": "lemon",
@@ -231,11 +240,17 @@
       "value": "12",
       "reason": "Our judgement: the source names no number of persons; one Pfund of flour, ¾ Pfund of butter and 20 eggs make one large ring cake.",
       "target": "persons"
+    },
+    {
+      "what": "Kind of yeast",
+      "value": "fresh (compressed) yeast",
+      "reason": "Our judgement (general knowledge, not from the book): yeast in 1849 was brewer's or pressed yeast, never a dried granulate; the book says \"trockene\" (pressed) or \"dicke\" (liquid) Hefen elsewhere and here only \"Hefen\". The catalogue's compressed yeast is the nearest food; 3 Loth (44 g) to 1 Pfund (468 g) flour is a usual fresh-yeast dose, while active dry yeast of that weight would be about five times the usual dose.",
+      "target": "napfkuchen-dough/yeast"
     }
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Backwerk, No. 102 (Feiner Rodon- oder Schneckenkuchen, No. 1), p. 316: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "No. 1 of the Rodon- or Schneckenkuchen; the book does not use the word Napfkuchen, the project names this yeast cake baked in a ring mould so. The book's No. 2, \"auf andere Art\" (1 Pfund butter, 2 Pfund flour, raisins), is not used.",

@@ -284,7 +284,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Fleischspeisen aller Art, No. 29 (Gebratene Fricadelle), p. 182: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The second form of No. 29 (beef and suet), not the first form (beef, veal and pork with butter). The book's No. 30, \"auf andere Art\", is another recipe. The Tasse has no size in the book, so the water has no amount.",

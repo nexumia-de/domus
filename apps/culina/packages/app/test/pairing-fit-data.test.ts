@@ -146,7 +146,7 @@ test('the owner pan: bands, reasons and proven marks as the rule gave them', () 
   );
   const count: Record<string, number> = {};
   for (const row of view.rows) count[row.band] = (count[row.band] ?? 0) + 1;
-  expect(count).toEqual({ strong: 209, some: 120, little: 245, none: 195 });
+  expect(count).toEqual({ strong: 209, some: 120, little: 245, none: 197 });
   const row = (id: string) => {
     const found = view.rows.find((r) => r.ingredient === id);
     return found && [found.band, found.with, found.proven];

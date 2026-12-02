@@ -711,6 +711,7 @@
       "aliases": ["Backnatron", "Natriumhydrogencarbonat", "Speisenatron"]
     },
     "fdc-175041": { "name": "Weinstein", "aliases": ["Cremor tartari", "Kaliumhydrogentartrat"] },
+    "fdc-175042": { "name": "Frischhefe", "aliases": ["Backhefe, frisch", "Presshefe"] },
     "fdc-175043": { "name": "Trockenhefe", "aliases": ["Backhefe, trocken", "Trockenbackhefe"] },
     "fdc-175116": { "name": "Hering, Atlantik", "aliases": ["Atlantischer Hering"] },
     "fdc-175159": { "name": "Thunfisch, Gelbflossen", "aliases": ["Gelbflossenthunfisch"] },
@@ -800,6 +801,7 @@
     "fdc-group-leavening-agents-baking-powder-double-acting": {
       "name": "Backpulver, doppeltwirkend"
     },
+    "fdc-group-leavening-agents-yeast-baker-s": { "name": "Backhefe", "aliases": ["Hefe"] },
     "fdc-group-lettuce": { "name": "Salat", "aliases": ["Kopfsalat", "Blattsalat"] },
     "fdc-group-lima-beans": { "name": "Limabohnen", "aliases": ["Mondbohnen"] },
     "fdc-group-margarine-like": {

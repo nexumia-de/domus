@@ -195,7 +195,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Suppen, No. 24 (Kartoffelsuppe), p. 36-37: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The 1849 Kartoffelsuppe is a plain soup cooked on meat or bones; the book has no \"very fine\" potato soup, so the recipe of the Milwaukee edition is gone. The book's recipe gives no amount at all. The meat is not vegetarian.",

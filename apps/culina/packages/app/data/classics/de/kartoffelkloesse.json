@@ -209,7 +209,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Klöße, No. 19 (Kartoffelnklöße), p. 238: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "No. 19 only. The book's No. 20 (large potato dumplings with bread, butter and egg yolks) and its other potato dumplings are not used. The book gives no size of the Suppenteller, the Rührlöffel or the Obertasse, so those lines have no amount.",

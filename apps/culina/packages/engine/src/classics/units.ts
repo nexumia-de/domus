@@ -1,4 +1,5 @@
-// The size of a source unit word: the engine's unit table first, then the classic's own `units`.
+// The size of a source unit word: the engine's unit table first, then its source-unit table, then
+// the classic's own `units`.
 import { isUnitId, unitFactor, unitKind } from '../amounts/units';
 import sourceUnits from '../../data/source-units.json';
 import type { UnitKind } from '../amounts/types';

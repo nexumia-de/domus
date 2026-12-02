@@ -188,7 +188,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Eier-, Milch- und Mehl-Speisen, No. 55 (Omelette), p. 150; the batter by reference to No. 52 on the same page: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The plain version only; the variants with chives, sausage, smoked meat or smoked tongue (the sugar is then left out) are not transcribed. The batter is by reference to No. 52: 8 eggs, 1 Eßlöffel flour, salt and ¼ Maß milk, \"2 Eßlöffel voll\" of milk to each egg. The book gives no size of the Eßlöffel, so the flour has no amount.",

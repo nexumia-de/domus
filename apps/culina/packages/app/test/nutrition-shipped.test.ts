@@ -42,7 +42,7 @@ const EXPECTED: Record<string, [number | null, number, number]> = {
   kartoffelkloesse: [null, 1, 8],
   'marinierte-heringe': [null, 0, 9],
   milchsuppe: [null, 3, 9],
-  napfkuchen: [580, 8, 9],
+  napfkuchen: [570, 8, 9],
   'potato-soup-fine': [null, 0, 7],
   'rote-gruetze': [null, 0, 7],
   sauerbraten: [null, 3, 13],

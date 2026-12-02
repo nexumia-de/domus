@@ -193,7 +193,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Saucen, No. 30 (Holländische Sauce mit Wein), p. 272: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The source serves the sauce with artichokes, fresh mushrooms and the like, and over ox tongue. The teaspoon has no size in the book, so the flour has no amount; the book's No. 31, a sauce for boiled chicken, is another sauce.",

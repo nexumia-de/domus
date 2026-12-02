@@ -1441,7 +1441,7 @@ reason are shown, the number is not.
   (also at 0 and below 0); the thresholds are inclusive (`FIT_STRONG`,
   `FIT_SOME`).
 - **`none`, no data**: a candidate without a FlavorDB link (91 of the
-  780 catalogue ingredients, groups included, by their own link or that
+  782 catalogue ingredients, groups included, by their own link or that
   of a group above them), linked to an entity with fewer than 10
   molecules (105 more, cream among them), or without a spread, and
   every candidate when no ingredient of the pan has data. These come

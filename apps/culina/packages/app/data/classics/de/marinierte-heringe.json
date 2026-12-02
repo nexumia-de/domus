@@ -40,6 +40,10 @@
             "unit": "count",
             "original": "Die Häringe"
           },
+          "note": {
+            "en": "Salted herrings; the catalogue has only fresh herring.",
+            "de": "Salzheringe; der Katalog kennt nur frischen Hering."
+          },
           "sourceNote": {
             "en": "The source gives no number of herrings; 8 are our choice.",
             "de": "Die Quelle nennt keine Zahl der Heringe; 8 sind unsere Wahl."
@@ -232,7 +236,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Fische, No. 66 (Marinirter Häring), p. 75: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The first form only. Not transcribed: stirring the herring milt into the vinegar, which makes the sauce thick and white, and the second form, in which the herring are cut into long narrow strips and the sauce is mixed with salad oil at the table.",

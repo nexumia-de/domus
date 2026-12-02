@@ -269,7 +269,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Eier-, Milch- und Mehl-Speisen, No. 29 (Sehr gute Nudeln), p. 143: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "The plain noodles only. The source serves them with roast veal, stewed apples or dried fruit; these are not transcribed. The book gives no size of the Eßlöffel, so the milk has no amount.",

@@ -317,7 +317,7 @@
   ],
   "check": {
     "method": "second-reader",
-    "note": "PENDING"
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Fleischspeisen aller Art, No. 7 (Sauerbraten), p. 175, with the method of No. 6 (Beef à la Mode), p. 174-175: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
     "en": "No. 7 is made like No. 6 (Beef à la Mode), whose method is transcribed here. Not transcribed: the pickles of No. 6 (No. 7 takes onions, carrots and bay leaves instead), the truffles, mushrooms and chestnuts when it is served as a ragout, the sour apples (\"einige saure Aepfel sind gut daran\"), and No. 8, a Sauerbraten prepared like game with sour cream.",
