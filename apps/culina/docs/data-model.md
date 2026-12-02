@@ -562,17 +562,17 @@ be added to any item at any time. Days left are derived.
 
 **The item in memory** (what the screens and the engine read):
 
-| Field        | Type    | Required | Meaning                                                                      |
-| ------------ | ------- | -------- | ---------------------------------------------------------------------------- |
-| `id`         | id      | yes      | See [ids](#ids)                                                              |
-| `ref`        | ref     | yes      | An ingredient or a component (a prepared item the user made)                 |
-| `amount`     | amount  | no       | Mass, volume or count; not percent                                           |
-| `state`      | state   | no       | `raw`, `cooked` or `prepared`                                                |
-| `always`     | boolean | no       | The user marks it as always there; it counts as present until it is unticked |
-| `preparedOn` | date    | no       | When it was cooked or made                                                   |
-| `useBy`      | date    | no       | The date the user entered                                                    |
-| `storage`    | string  | no       | Where it lies: `pantry`, `fridge` or `freezer`                               |
-| `note`       | string  | no       | Free text                                                                    |
+| Field        | Type    | Required | Meaning                                                                                                             |
+| ------------ | ------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `id`         | id      | yes      | See [ids](#ids)                                                                                                     |
+| `ref`        | ref     | yes      | An ingredient or a component (a prepared item the user made)                                                        |
+| `amount`     | amount  | no       | Mass, volume or count; not percent                                                                                  |
+| `state`      | state   | no       | `raw`, `cooked` or `prepared`                                                                                       |
+| `always`     | boolean | no       | The user marks it as always there; it counts as present until it is unticked or gone ([out](#a-staple-that-is-out)) |
+| `preparedOn` | date    | no       | When it was cooked or made                                                                                          |
+| `useBy`      | date    | no       | The date the user entered                                                                                           |
+| `storage`    | string  | no       | Where it lies: `pantry`, `fridge` or `freezer`                                                                      |
+| `note`       | string  | no       | Free text                                                                                                           |
 
 `id` is not stored: it is the record's key for the first item and
 `key~n` for the n-th further batch.
@@ -641,6 +641,27 @@ derivable for a component that keeps 3 days in the fridge and 90 in the
 freezer. Without it, and with several places, the screen offers the
 dates as suggestions and the user chooses.
 
+### A staple that is out
+
+Since issue 40 (2026-12-02): "It's gone" on a staple
+writes `present: false` with `always: true` **kept** and a new field of
+Culina's, `goneAt` (a timestamp `YYYY-MM-DDThh:mm:ss.fffZ`, the device's time
+when it was tapped); nothing else of Culina's stays (amount and dates go as
+with an untick). So the record says three things: not there, still a staple,
+since when. Unticking a staple for good is the other action and stays as it
+was: `present: false` with neither `always` nor `goneAt`. A record with
+`present: false` and `always: true` is an out staple whether or not it has a
+valid `goneAt`; without one it comes back by hand only. The way back, by a
+purchase, by hand or by a tick on Stock → Add, writes `present: true`, `always: true` and drops `goneAt`
+(it is Culina's own field, so any write of the record that does not say it
+removes it; `OWN_FIELDS` in `src/shared-stock/value.ts`). A field of another
+app is kept (above). Mixtura's code has no use of the fields `always` or
+`goneAt` (searched, not run against such a record), so for it the record says
+"not there". An out staple is no stock item in memory
+(`itemsOf` gives none for `present: false`), so no screen and no engine counts
+it as there; `src/stock/gone-staples.ts` reads the out ones from the records
+for the staples list and for the rule that brings them back.
+
 ## Entry handed to the shopping list
 
 Culina stores no list of its own. What a dish lacks is written as
@@ -652,7 +673,11 @@ where one was chosen, the same in every language) and Culina's catalogue
 id as `ingredientId`
 ([behaviour](behaviour.md#handing-what-a-dish-lacks-to-the-shopping-list)).
 The amount is text as the dish's page writes it. The portions a dish was
-handed over at are not kept. The space is the one Culina uses, which
+handed over at are not kept. A staple that is gone ("It's gone",
+[stock item](#a-staple-that-is-out)) is written as an entry with the origin
+`{ kind: 'staple' }`, its name in the cook's language, its catalogue id as
+`ingredientId` and no amount; Culina finds it again by that id when it reads
+the list for a purchase. The space is the one Culina uses, which
 may not be the one Emptio shows.
 
 ## Affinity

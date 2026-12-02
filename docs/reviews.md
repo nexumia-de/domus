@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 114 (Culina staple that is gone, issue 40)
+
+- **Written by**: one agent (Claude Code): "It's gone" and back when bought, its tests, e2e, screenshots and docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 40 and the rules, ran a code review (one forked reviewer), ran `check:culina` and the Culina e2e, and looked at the new and regenerated stock screenshots.
+- **Findings, fixed**: a tick on Stock → Add of an out staple wrote `present: true` without `always`, so it silently stopped being a staple; a sync read that came in while another staple was written back was skipped until some later read; Undo of "It's gone" said the staple was restored when the entry could not be taken off the list; with every staple out, Cook offered to set the staples up and "Without shopping" asked for them. Each has a test in `test/staples-gone.test.ts` that fails on the pull request's head.
+- **Findings, left**: an entry typed by hand without an ingredient is not matched (documented as not known); Undo of "It's there again" can be followed at once by a bring-back when a purchase after the old `goneAt` is on the list (that purchase is real); the category expression of `shared-list/gone.ts` repeats the engine's hand-over line; `listGoneStaples` is not memoised.
+- **Counts**: `check:culina` passes; `staples-gone.test.ts` 34 tests (30 before).
+- **Not verified by anyone**: two devices, a real storage, Emptio's own tick, a real phone, the German wording by a native reader.
+
 ## 2026-12-02: review of pull request 113 (Culina survey of free sources, issue 32)
 
 - **Written by**: one agent (Claude Code, Sonnet 5.5): section 8 of [source-books.md](../apps/culina/docs/source-books.md#8-survey-of-free-sources-reachability-and-licence-2026-12-02-issue-32), its log entry and index line, and issue 112 for the owner.

@@ -18,9 +18,10 @@ import {
 } from '@nexumia-de/hospes';
 import type { ComponentRef } from '@culina/engine';
 import { LIST } from '@nexumia-de/list';
+import { returning } from '../stock/gone-staples';
 import { readSpaceChoice, writeSpaceChoice, type KeyValueStore } from '../prefs';
 import type { Store as OwnStore } from '../store';
-import type { Decision, SyncRecord } from './edits';
+import { returnEdit, type Decision, type SyncRecord } from './edits';
 import { moveLegacyStock, type MoveResult } from './legacy';
 import { STOCK } from './value';
 
@@ -31,6 +32,8 @@ export interface StockSpaceState {
   /** The space whose stock is shown and written. */
   space?: SpaceView;
   records: readonly SyncRecord[];
+  /** The records of the collection `list` of the used space: what a staple that is gone waits on. */
+  list: readonly SyncRecord[];
 }
 
 export interface StockSpaceOptions {
@@ -98,9 +101,11 @@ export interface StockSpace {
 export function createStockSpace(options: StockSpaceOptions): StockSpace {
   const { shared, now, prefs, names } = options;
   const statusListeners = new Set<() => void>();
-  let current: StockSpaceState = { phase: 'loading', spaces: [], records: [] };
+  let current: StockSpaceState = { phase: 'loading', spaces: [], records: [], list: [] };
   let stopped = false;
   let reads = 0;
+  let bringing = false;
+  let again = false;
   let move: MoveResult | undefined;
 
   const sync: CollectionSync = createCollectionSync({
@@ -130,7 +135,7 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
       [...bySpace].map(([id, records]) => [id, options.shownCount(records)] as const),
     );
     const space = pickSpace(spaces, readSpaceChoice(prefs), counts);
-    if (space === undefined) return { phase: 'ready', spaces, records: [] };
+    if (space === undefined) return { phase: 'ready', spaces, records: [], list: [] };
     // The old items move once, into the space that is used; a failure tries again next start.
     if (move === undefined && options.legacy) {
       move = await moveLegacyStock({ ...options.legacy, shared, spaceId: space.id, now });
@@ -138,7 +143,8 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
         bySpace.set(space.id, (await shared.readCollection(space.id, STOCK)).records);
       }
     }
-    return { phase: 'ready', spaces, space, records: bySpace.get(space.id) ?? [] };
+    const list = (await shared.readCollection(space.id, LIST)).records;
+    return { phase: 'ready', spaces, space, records: bySpace.get(space.id) ?? [], list };
   }
 
   async function load(): Promise<void> {
@@ -149,11 +155,52 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
       next = await read();
     } catch {
       // No IndexedDB for the shared database (a private window): the stock screen says so.
-      next = { phase: 'failed', spaces: [], records: [] };
+      next = { phase: 'failed', spaces: [], records: [], list: [] };
     }
     if (stopped || mine !== reads) return;
     current = next;
     options.onRecords();
+    await bringBack();
+  }
+
+  /**
+   * Back when bought: a staple that is out and was bought on the list since is there again. Read
+   * from the records as just loaded, written from the record as stored then (`returnEdit`), so
+   * a staple changed meanwhile is left; a failed write is not tried again until the next read. A
+   * read while staples are written is looked at once they are.
+   */
+  async function bringBack(): Promise<void> {
+    if (bringing) {
+      again = true;
+      return;
+    }
+    const space = current.space;
+    if (space === undefined) return;
+    const back = returning(current.records, current.list);
+    if (back.length === 0) return;
+    bringing = true;
+    again = false;
+    let wrote = false;
+    try {
+      for (const { key, boughtAt } of back) {
+        try {
+          await localChange(shared, space.id, STOCK, now, (records) => {
+            const decided = returnEdit(records, key, boughtAt);
+            if ('outcome' in decided && decided.outcome) wrote = true;
+            return decided.edit;
+          });
+        } catch {
+          // The staple stays out; the next read looks again.
+        }
+      }
+    } finally {
+      bringing = false;
+    }
+    if (wrote) {
+      // The read after the writes looks again, with what came in meanwhile.
+      await load();
+      sync.changed(space.id);
+    } else if (again) await bringBack();
   }
 
   return {

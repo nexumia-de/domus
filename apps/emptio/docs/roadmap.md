@@ -44,7 +44,11 @@ are sub-issues of it; there are no milestones
    not carry, "not here", moving categories, the route proposal from
    ticking.
 4. **Hand-over.** Culina puts what a recipe lacks on the list; bought
-   entries are offered to stock; then the same with Mixtura.
+   entries are offered to stock; then the same with Mixtura. Since
+   2026-12-02 Culina also reads the list: a staple it put there ("It's
+   gone") comes back as there when its entry is ticked as bought, with
+   nothing for Emptio to do or know (the entry carries the origin
+   `staple` and the ingredient id; Emptio's tick writes `bought`).
 5. **Domus.** The landing page for all apps, and the compose file with
    a sync storage the apps can use as it is.
 6. **Offers.** A connector the household hosts (Rewe first) brings the
