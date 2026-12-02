@@ -119,13 +119,12 @@ describe('classicListLines on shipped dishes', () => {
   test('frikandelle for 2: lines without an amount in the source go without one; the names the catalogue lacks come apart', () => {
     const de = lines(must(classicOf('frikandelle')), 2, 'de');
     expect(de.shown).toEqual([
-      'Rindfleisch: -',
+      'Rindfleisch: 351 g',
       'Eier: 2 Stück',
-      'Salz: -',
-      'Muskatnuss, gemahlen: -',
-      'Semmelbrösel: 28 g',
+      'Salz: 11 g',
+      'Macis, gemahlen: -',
+      'Semmelbrösel: 37 g',
       'Butter: -',
-      'Sahne: -',
     ]);
     expect(de.free).toEqual(['Nierenfett', 'Wacholderbeeren']);
     expect(lines(must(classicOf('frikandelle')), 2, 'en').shown[1]).toBe('Eggs: 2 pcs');
@@ -146,22 +145,23 @@ describe('classicListLines on shipped dishes', () => {
     ]);
   });
 
-  test('the fine potato soup in German: spoons as the source wrote them, the origin with the dish', () => {
+  test('the potato soup in German: a recipe without any amount, the origin with the dish', () => {
     const found = lines(must(classicOf('potato-soup-fine')), 4, 'de');
     expect(found.shown).toEqual([
-      'Kartoffeln: -',
-      'Zwiebeln: 1 Stück',
-      'Butter: 1¼ EL',
+      'Rindfleisch: -',
       'Salz: -',
-      'Mehl: ¾ EL',
-      'Rotwein: 1¼ EL',
+      'Kartoffeln: -',
+      'Zwiebeln: -',
+      'Lauch: -',
+      'Knollensellerie: -',
+      'Petersilie: -',
     ]);
-    expect(found.free).toEqual(['Suppengemüse', 'Fleischextrakt']);
+    expect(found.free).toEqual([]);
     expect(found.lines[0]?.origins).toEqual([
       {
         kind: 'recipe',
         app: 'culina',
-        title: 'Sehr feine Kartoffelsuppe',
+        title: 'Kartoffelsuppe',
         dish: 'shipped:potato-soup-fine',
       },
     ]);

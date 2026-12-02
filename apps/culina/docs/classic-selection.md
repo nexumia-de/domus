@@ -98,6 +98,37 @@ None tested.
 - **Weights and measures:** no table defining Pfund, Loth, Quart, Liter, Tasse or Eßlöffel was found in davidis.txt. The only related passage is the preface (line 318): "mit der Umrechnung der deutschen Maße und Gewichte in amerikanische" (the book announces a conversion to American units, but none is in the file). Searches for "Loth", "Gramm", "Pint", "= Pfund", "Tasse =" and similar found no definition. The recipes use Pfund, Pfd., Unze (Uze., Uzn.), Quart (Qt.), Pint, Tasse, Eßlöffel and Theelöffel without definition. Prato uses metric units (Deka, Deciliter, Liter).
 - The davidis.txt edition is the American-adapted version (German text with the American appendix from about line 50000).
 
+## Davidis 1849 (issue 31)
+
+On 2026-12-02 the German classics moved from the two Milwaukee editions
+to the German 4th edition of 1849 ([research](davidis-1849.md)). The
+dish files keep their ids, so a link or a copy that names one still
+works; where the 1849 dish is a different dish, the name changed.
+
+| Dish file             | Name now                        | 1849 place                                | Note                                                                                              |
+| --------------------- | ------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| eierkuchen            | Eierkuchen (Omelett)            | Eier-, Milch- und Mehl-Speisen 55, p. 150 | same dish                                                                                         |
+| rote-gruetze          | Rote Grütze                     | same chapter 20, p. 140                   | the book's is a ground-rice pudding with currant juice, not a berry pudding                       |
+| egg-noodles           | Eiernudeln                      | same chapter 29, p. 143                   | same dish                                                                                         |
+| milchsuppe            | Milchsuppe                      | Suppen IV 45, p. 44                       | "Feine Milchsuppe" of the 1904 text is the same soup                                              |
+| potato-soup-fine      | Kartoffelsuppe                  | Suppen 24, p. 36                          | **replaced**: 1849 has no "very fine" potato soup; the nearest is the plain soup on meat or bones |
+| kartoffelkloesse      | Kartoffelklöße                  | Klöße 19, p. 238                          | same dish                                                                                         |
+| holl-sauce            | Holländische Sauce              | Saucen 30, p. 272                         | same dish                                                                                         |
+| napfkuchen            | Napfkuchen                      | Backwerk 102, p. 316                      | the book calls it Rodon- or Schneckenkuchen                                                       |
+| frikandelle           | Frikandelle                     | Fleischspeisen aller Art 29, p. 182       | same dish, second form (beef and suet)                                                            |
+| sauerbraten           | Sauerbraten                     | same chapter 7, p. 175                    | method by reference to No. 6                                                                      |
+| marinierte-heringe    | Marinierte Heringe              | Fische 66, p. 75                          | same dish                                                                                         |
+| baked-potatoes-cheese | Überbackene Kartoffeln mit Käse | not in the edition                        | **dropped**, not replaced                                                                         |
+
+Why dropped: the book has no baked potatoes with cheese (the potato
+dishes are Nos. 73 to 95 of the chapter on vegetables; the Aufläufe have
+a Parmesan soufflé, No. 26, which the list already has from France, and a
+macaroni with Parmesan, No. 32). The dish was a replacement of 2026-11
+for a dish with too few amounts, not a dish the owner asked for. A
+dish that only keeps the number at 12 would be a dish chosen for the
+count. The tests that named it as the second cheese gratin next to the
+gratin dauphinois now name the Italian cauliflower gratin alone.
+
 # Italy
 
 Main source: Pellegrino Artusi, _La scienza in cucina e l'arte di mangiar bene_, first edition 1891, read from `/home/user/sources/artusi.txt`. Line ranges refer to that file. Artusi's printed numbers are read from OCR; where the heading and the cross-reference disagree, both are noted. Quotes are copied from the OCR text, so OCR errors in the quote are kept.

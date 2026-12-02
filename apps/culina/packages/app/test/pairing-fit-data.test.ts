@@ -80,8 +80,8 @@ test('the thresholds are the 95th and the 80th percentile over the shipped dishe
     .sort((a, b) => a - b);
   const at = (p: number): number => scores[Math.floor(p * scores.length)] as number;
   const quarter = (n: number): number => Math.round(n * 4) / 4;
-  expect([pans.length, scores.length]).toEqual([135, 28360]);
-  expect([at(0.95), at(0.8)]).toEqual([0.739, 0.198]);
+  expect([pans.length, scores.length]).toEqual([134, 28148]);
+  expect([at(0.95), at(0.8)]).toEqual([0.728, 0.205]);
   expect([quarter(at(0.95)), quarter(at(0.8))]).toEqual([FIT_STRONG, FIT_SOME]);
 });
 
@@ -146,7 +146,7 @@ test('the owner pan: bands, reasons and proven marks as the rule gave them', () 
   );
   const count: Record<string, number> = {};
   for (const row of view.rows) count[row.band] = (count[row.band] ?? 0) + 1;
-  expect(count).toEqual({ strong: 209, some: 120, little: 245, none: 195 });
+  expect(count).toEqual({ strong: 209, some: 120, little: 245, none: 197 });
   const row = (id: string) => {
     const found = view.rows.find((r) => r.ingredient === id);
     return found && [found.band, found.with, found.proven];
