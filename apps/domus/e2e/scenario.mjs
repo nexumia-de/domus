@@ -927,6 +927,8 @@ export async function deviceOnly(browser, run) {
   // Two devices add the same person; one is merged into the other.
   await d.goto(`${origin}/#/spaces/${id}`);
   await d.waitForSelector('[data-testid=person-card]');
+  await d.click('[data-testid=sync-now]');
+  await d.getByRole('button', { name: 'Eve' }).waitFor();
   await d.fill('[data-testid=person-name]', 'Anna');
   await d.click('[data-testid=person-add]');
   await d.getByText(t.person.current('Anna'), { exact: true }).waitFor();
@@ -945,6 +947,14 @@ export async function deviceOnly(browser, run) {
     'persons: merging says how many entries move and that it cannot be undone',
   );
   await looked(d, 'persons-merge-confirm');
+  const mergeTarget = at(d, 'Anna').locator('[data-testid=person-merge-target]');
+  await mergeTarget.selectOption({ label: 'Eve' });
+  ok(
+    await at(d, 'Anna').locator('[data-testid=person-confirm]').isHidden(),
+    'persons: choosing another person closes the question that named the first',
+  );
+  await mergeTarget.selectOption({ label: 'Anna B.' });
+  await at(d, 'Anna').locator('[data-testid=person-merge]').click();
   await at(d, 'Anna').locator('[data-testid=person-confirm-yes]').click();
   await d.getByText(t.person.current('Anna B.'), { exact: true }).waitFor();
   await at(d, 'Anna').waitFor({ state: 'detached' });

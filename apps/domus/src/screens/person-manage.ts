@@ -87,6 +87,8 @@ export async function personPanel(
   const [first] = others;
   if (first) {
     const into = (): Person => others.find((o) => o.id === target.value) ?? first;
+    // The question names one person; another choice closes it, so the answer never merges elsewhere.
+    target.addEventListener('change', () => (question.hidden = true));
     panel.append(
       h(
         'div',
@@ -97,16 +99,18 @@ export async function personPanel(
       buttonRow(
         button(
           t.person.merge,
-          () =>
+          () => {
+            const chosen = into();
             ask(
-              t.person.mergeTitle(person.name, into().name),
+              t.person.mergeTitle(person.name, chosen.name),
               t.person.mergeText(count),
               t.person.mergeConfirm,
               async () => {
-                await mergePersons(spaceId, person.id, into().id, ctx.deps);
+                await mergePersons(spaceId, person.id, chosen.id, ctx.deps);
                 await done();
               },
-            ),
+            );
+          },
           { testid: 'person-merge' },
         ),
       ),
