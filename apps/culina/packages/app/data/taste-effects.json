@@ -21,7 +21,12 @@
       "Spearmint, dried, fdc-172239: fresh low replaced by a why, a dried herb is not fresh (dried rosemary and oregano already brought none)",
       "Chocolate, dark, 70-85% cacao solids, fdc-170273: fat low to high, it is about 40 % fat, far more than avocado, which is high",
       "Seeds, group-seeds: fat low to high, sunflower, pumpkin, sesame and hemp seeds are about 50 % fat, as much as the Nuts group, which is high",
-      "Leavening agents, group-leavening-agents: why changed, 'no taste of its own' is false for baking soda, cream of tartar and yeast; they bring none of the effects only because they are used in pinches"
+      "Leavening agents, group-leavening-agents: why changed, 'no taste of its own' is false for baking soda, cream of tartar and yeast; they bring none of the effects only because they are used in pinches",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Pork, cured, group-pork-cured: new entry salty high, umami high, fat high, offer false; ham stood for fresh Pork and brought no salty",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cheese, ricotta, group-cheese-ricotta: new entry creamy high, sweet low, fat low; it stood for the Cheese group, salty high and umami high",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cheese, cream, fdc-173418: new entry creamy high, fat high, sour low, salty low; it stood for the Cheese group, salty high and umami high",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Milk, buttermilk, fluid, group-milk-buttermilk-fluid: new entry sour low, creamy low; cultured buttermilk is sour, the Milk group is not",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cabbage, red, fdc-169977: new entry colour high, crunchy low; it stood for Cabbage, which brings no colour"
     ]
   },
   "entries": [
@@ -321,6 +326,14 @@
       }
     },
     {
+      "id": "fdc-169977",
+      "name": "Cabbage, red",
+      "effects": {
+        "colour": "high",
+        "crunchy": "low"
+      }
+    },
+    {
       "id": "fdc-170390",
       "name": "Cabbage, chinese (pak-choi), raw",
       "effects": {
@@ -419,6 +432,25 @@
         "umami": "high",
         "fat": "high",
         "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-cheese-ricotta",
+      "name": "Cheese, ricotta",
+      "effects": {
+        "creamy": "high",
+        "sweet": "low",
+        "fat": "low"
+      }
+    },
+    {
+      "id": "fdc-173418",
+      "name": "Cheese, cream",
+      "effects": {
+        "creamy": "high",
+        "fat": "high",
+        "sour": "low",
+        "salty": "low"
       }
     },
     {
@@ -1013,6 +1045,14 @@
       }
     },
     {
+      "id": "fdc-group-milk-buttermilk-fluid",
+      "name": "Milk, buttermilk, fluid",
+      "effects": {
+        "sour": "low",
+        "creamy": "low"
+      }
+    },
+    {
       "id": "fdc-169702",
       "name": "Millet",
       "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
@@ -1548,6 +1588,16 @@
       "id": "fdc-group-pork",
       "name": "Pork",
       "effects": {
+        "umami": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-group-pork-cured",
+      "name": "Pork, cured",
+      "effects": {
+        "salty": "high",
         "umami": "high",
         "fat": "high"
       },

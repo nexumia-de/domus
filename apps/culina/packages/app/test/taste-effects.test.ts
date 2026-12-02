@@ -146,6 +146,21 @@ test('the shipped table: mushrooms bring umami, lemon juice sour, soy sauce salt
   expect(HINT_CANDIDATES.length).toBeGreaterThan(40);
 });
 
+test('the doubts of the second reading are settled: ham is salty, ricotta is not, buttermilk is sour', () => {
+  const effects = (id: string) => tasteOf(id, TASTE_EFFECTS_TABLE, parentOf)?.effects;
+  // Ham below "Pork, cured", not below the fresh pork.
+  expect(effects('fdc-167875')).toMatchObject({ salty: 'high' });
+  expect(effects('fdc-168277')).toMatchObject({ salty: 'high' });
+  // Ricotta and cream cheese are mild, not salty like the Cheese group.
+  expect(effects('fdc-170851')?.salty).toBeUndefined();
+  expect(effects('fdc-170851')).toMatchObject({ creamy: 'high' });
+  expect(effects('fdc-172207')?.salty).not.toBe('high');
+  expect(effects('fdc-172207')).toMatchObject({ creamy: 'high', sour: 'low' });
+  // Cultured buttermilk is sour, unlike the Milk group; red cabbage brings colour.
+  expect(effects('fdc-170874')).toMatchObject({ sour: 'low' });
+  expect(effects('fdc-169977')).toMatchObject({ colour: 'high' });
+});
+
 test("the owner's pan: nothing sour, nothing salty named, nothing fresh; umami, sweet and fat covered", () => {
   const found = panEffects(
     owners.map((l) => l.ingredient),

@@ -156,7 +156,7 @@ pages (72) and a view of variety without streaks (73).
    follow; issues 18 to 22 and 25 under the tracking issue 26. Fit in
    bands is built (issue 18). **What a dish still needs is built as the
    app's judgement on 2026-12-02** (issue 21, [taste effects](taste-effects.md)):
-   a table of 326 entries, written by an AI model and read once more by another
+   a table of 331 entries, written by an AI model and read once more by another
    agent, and the dish editor's "What it may still need"; "Cooking now" (issue 19) and the book's checklist follow. **Added on 2026-11-28**
    ([daily flow](decisions/daily-flow.md)): "Cooking now" is also the
    "I have" step, nothing ticked is written to the stock, and what the

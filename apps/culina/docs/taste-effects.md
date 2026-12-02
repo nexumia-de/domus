@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Taste effects
-description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 326 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
+description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 331 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
 tags: [taste, data, judgement, pairing, engine, daily-helper]
 generated: { by: claude-code/sonnet-5.5, at: 2026-12-02 }
 sources:
@@ -60,7 +60,7 @@ entry per catalogue ingredient or group:
 | `id`      | a catalogue id (`fdc-…` or `fdc-group-…`), each once                                       |
 | `name`    | the catalogue's English name, a reading aid; a test keeps it equal                         |
 | `effects` | what it brings: effect to `low` (a little) or `high` (clearly), nothing finer              |
-| `offer`   | `false` where the entry is too broad or a main item to be suggested by a hint (17 entries) |
+| `offer`   | `false` where the entry is too broad or a main item to be suggested by a hint (18 entries) |
 | `why`     | where there are no effects: the reason, for the reader of the file; the app never shows it |
 
 The effects, a fixed list (`EFFECTS` of the engine):
@@ -79,9 +79,12 @@ The effects, a fixed list (`EFFECTS` of the engine):
 | `creamy`  | texture | cream, yogurt, avocado, nut butters                              |
 | `colour`  | look    | tomatoes, carrots, greens, beetroot, saffron                     |
 
-326 entries on 2026-12-02: 251 with effects (levels: sweet 71, sour 46,
-fat 51, colour 50, fresh 45, creamy 40, crunchy 39, bitter 30, umami 30,
-salty 16, hot 10) and 75 without ([below](#no-effects)).
+331 entries on 2026-12-02: 256 with effects (levels: sweet 72, fat 54,
+colour 51, sour 48, fresh 45, creamy 43, crunchy 40, umami 31, bitter 30,
+salty 18, hot 10) and 75 without ([below](#no-effects)). Five of them
+were added in the review of pull request 106, for doubts the second
+reading had left open (cured pork, ricotta, cream cheese, buttermilk, red
+cabbage; listed in `review.changed`).
 
 ## Rules
 
@@ -192,7 +195,8 @@ By best practice, for the owner to overrule:
   the same kind of model.
 - That a group's effects suit every food below it: a group entry covers its
   children unless one has its own entry (the second reading doubted
-  cheese, ham below pork, buttermilk below milk, red cabbage below cabbage).
+  cheese, ham below pork, buttermilk below milk, red cabbage below cabbage;
+  the review gave these their own entries, other groups were not combed).
 - That the offers are good: they follow the data's fit and the table,
   nothing else. Whether a cook finds "try yogurt" useful is the owner's.
 - The German wording by a native speaker; "Cooking now" and the native
