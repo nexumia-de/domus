@@ -390,7 +390,7 @@ Levels are the app's own ([data model](data-model.md#technique)): `authority` (a
 
 The note of 2026-11-27 in issue 32 said no public download was found. There is one. It could replace rows of the AI-written taste-effect table of issue 21 with measured values, for the foods it has (627, Dutch market).
 
-The licence is CC BY-SA 4.0, and Culina's data are otherwise CC BY-NC-SA 4.0 ([decision](decisions/sources-licence.md)). CC BY-SA 4.0 does not list CC BY-NC-SA as a compatible licence, so an adapted table (a derived file that contains its values) would have to carry CC BY-SA 4.0 for those rows, with attribution and a note of the changes. Whether that fits the repository's licence is for the owner (judgement, not legal advice); it is asked in issue 32. Nothing was taken into the data in this change.
+The licence is CC BY-SA 4.0, and Culina's data are otherwise CC BY-NC-SA 4.0 ([decision](decisions/sources-licence.md)). CC BY-SA 4.0 does not list CC BY-NC-SA as a compatible licence, so an adapted table (a derived file that contains its values) would have to carry CC BY-SA 4.0 for those rows, with attribution and a note of the changes. Whether that fits the repository's licence is for the owner (judgement, not legal advice); it is asked in [issue 112](https://github.com/nexumia-de/domus/issues/112). Nothing was taken into the data in this change.
 
 ### Hosts, for the owner
 
