@@ -1,0 +1,220 @@
+// "Ideas for today" on Cook in a browser, at 360 x 720 in English and German, on an injected clock
+// (`?e2e-now=`, 15 May 2026) over the shipped dishes: the shipped gratin as a favourite cooked on 1 April and an
+// own asparagus dish give the section with a proven, a new-but-close and an in-season row; a tap
+// opens the dish and the way back finds the same ideas; a reload on the same day gives the same
+// ideas; "Other ideas" changes them; a "Not for me" verdict on the close dish keeps it out; the dish
+// filter narrows them and a line says so; with nothing known the section shows what it can (an
+// in-season idea) and with an empty notebook of days no proven or close row.
+// What it does not prove: a real device's clock (injected), which dish the likeness picks on the
+// real content (only that it is a never cooked dish like the favourite), a screen reader.
+import { check, watch } from './harness.mjs';
+import { layout, putStore } from './editor-helpers.mjs';
+
+const TEXT = {
+  en: {
+    heading: 'Ideas for today',
+    kinds: { proven: 'Proven', close: 'New, but close', season: 'In season' },
+    proven: 'A favourite, last cooked 6 weeks ago',
+    close: /^Like your .+: .+/,
+    season: /^In season: .+/,
+    basis: 'The app’s judgement, for Germany.',
+    other: 'Other ideas',
+    filter: 'Only dishes that fit what you feel like:',
+  },
+  de: {
+    heading: 'Ideen für heute',
+    kinds: { proven: 'Bewährt', close: 'Neu, aber nah dran', season: 'Hat Saison' },
+    proven: 'Ein Favorit, zuletzt gekocht vor 6 Wochen',
+    close: /^Ähnlich wie „.+“: .+/,
+    season: /^Hat Saison: .+/,
+    basis: 'Einschätzung der App, für Deutschland.',
+    other: 'Andere Ideen',
+    filter: 'Nur Gerichte, die zu deiner Lust passen:',
+  },
+};
+
+const MAY = '2026-05-15T10:00:00Z';
+const FAVOURITE = 'gratin-dauphinois';
+// The dishes the measure of "Dishes like this" finds like the gratin on the shipped content.
+const LIKE_THE_GRATIN = ['baked-potatoes-cheese', 'cavolfiore-balsamella', 'gnocchi-di-semolino'];
+const DISH = 'e2e-asparagus';
+
+const slot = (key, role, id, value) => ({
+  key,
+  role,
+  ref: { kind: 'ingredient', id },
+  amount: { value, unit: 'g' },
+});
+
+/** Opens Cook fresh on a clock and waits until the ideas are drawn. */
+const go = async (page, origin, hash = 'cook') => {
+  await page.goto('about:blank');
+  await page.goto(`${origin}/?no-sw&e2e-store&e2e-now=${MAY}#/${hash}`);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  // The ideas are drawn once the catalogue is there.
+  await page.locator('.cook-ideas[data-drawn="true"]').waitFor({ state: 'attached' });
+};
+
+/** The rows of the ideas: kind, name, reason and address. */
+const ideas = (page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('.cook-ideas-list li')].map((li) => ({
+      idea: li.dataset.idea,
+      kind: li.querySelector('.idea-kind')?.textContent?.trim(),
+      name: li.querySelector('.entry-name')?.textContent?.trim(),
+      reason: li.querySelector('.idea-reason')?.textContent?.replace(/\s+/g, ' ').trim(),
+      basis: li.querySelector('.season-basis')?.textContent?.trim(),
+      href: li.querySelector('a')?.getAttribute('href'),
+    })),
+  );
+
+const put = async (page, kind, record) => {
+  const done = await putStore(page, kind, record);
+  check(done === 'ok', `${kind} ${record.id} is stored (${done})`);
+};
+
+export const cookIdeas = async (browser, server) => {
+  for (const lang of ['en', 'de']) {
+    const t = TEXT[lang];
+    const label = `360px ideas (${lang})`;
+    const context = await browser.newContext({
+      viewport: { width: 360, height: 720 },
+      locale: lang === 'de' ? 'de-DE' : 'en-GB',
+      timezoneId: 'Europe/Berlin',
+      serviceWorkers: 'block',
+    });
+    const problems = watch(context, server.origin);
+    const page = await context.newPage();
+    const { origin } = server;
+
+    // Nothing cooked and no favourite: no proven and no close idea, the section is by season only.
+    await go(page, origin);
+    const bare = await ideas(page);
+    check(
+      bare.every((i) => i.idea === 'season'),
+      `${label}: with nothing cooked no proven or close row (${bare.map((i) => i.idea)})`,
+    );
+
+    await put(page, 'ingredients', {
+      id: 'e2e-green-asparagus',
+      name: 'Green asparagus',
+      names: { de: { name: 'Grüner Spargel', source: 'e2e' } },
+      parentId: 'fdc-168389',
+    });
+    await put(page, 'dishes', {
+      id: DISH,
+      name: 'Asparagus with butter',
+      portions: 2,
+      version: { family: DISH, date: '2026-05-01' },
+      slots: [slot('s1', 'main', 'e2e-green-asparagus', 500)],
+    });
+    await put(page, 'favourites', {
+      id: `favourite-shipped-${FAVOURITE}`,
+      origin: 'shipped',
+      dish: FAVOURITE,
+    });
+    await put(page, 'cooked', {
+      id: `cooked-shipped-${FAVOURITE}`,
+      origin: 'shipped',
+      dish: FAVOURITE,
+      date: '2026-04-01',
+    });
+
+    await go(page, origin);
+    await page.locator('.cook-ideas-list li').first().waitFor();
+    const first = await ideas(page);
+    check(
+      (await page.locator('.cook-ideas-heading').innerText()).trim() === t.heading,
+      `${label}: the section is headed "${t.heading}"`,
+    );
+    check(
+      first.map((i) => i.idea).join() === 'proven,close,season',
+      `${label}: proven, new but close and in season in that order (${first.map((i) => i.idea)})`,
+    );
+    const [proven, close, season] = first;
+    check(
+      proven?.kind === t.kinds.proven && proven.href === `#/classic/${FAVOURITE}`,
+      `${label}: the proven row is the favourite (${proven?.kind} ${proven?.href})`,
+    );
+    check(
+      proven?.reason === t.proven,
+      `${label}: the proven reason says "${t.proven}" (${proven?.reason})`,
+    );
+    check(
+      close?.kind === t.kinds.close && t.close.test(close.reason ?? ''),
+      `${label}: the close row says what it is like (${close?.kind}: ${close?.reason})`,
+    );
+    check(
+      LIKE_THE_GRATIN.some((id) => close?.href === `#/classic/${id}`),
+      `${label}: the close dish is one the measure finds like the gratin (${close?.href})`,
+    );
+    check(
+      season?.kind === t.kinds.season &&
+        t.season.test(season.reason ?? '') &&
+        season.basis === t.basis,
+      `${label}: the season row names the produce and whose judgement it is (${season?.reason})`,
+    );
+    check(
+      (await page.locator('.cook-ideas-filter').isHidden()) === true,
+      `${label}: with no filter no line about it`,
+    );
+    await layout(page, `${label}, Cook with the ideas`);
+
+    // A tap opens the dish; the same day, the same ideas on the way back and after a reload.
+    await page.locator(`.cook-ideas-list a[href="${proven?.href}"]`).click();
+    await page.waitForURL(/#\/classic\//);
+    await page.goBack();
+    await page.locator('.cook-ideas-list li').first().waitFor();
+    check(
+      JSON.stringify(await ideas(page)) === JSON.stringify(first),
+      `${label}: the way back shows the same ideas`,
+    );
+    await go(page, origin);
+    await page.locator('.cook-ideas-list li').first().waitFor();
+    check(
+      JSON.stringify(await ideas(page)) === JSON.stringify(first),
+      `${label}: a reload on the same day shows the same ideas`,
+    );
+
+    // "Other ideas" draws again, and leaves the dishes it can.
+    await page.getByRole('button', { name: t.other }).click();
+    const second = await ideas(page);
+    check(
+      second.some((i, n) => i.href !== first[n]?.href),
+      `${label}: "${t.other}" changes the ideas (${first.map((i) => i.name)} -> ${second.map((i) => i.name)})`,
+    );
+    check(
+      (await page
+        .getByRole('button', { name: t.other })
+        .evaluate((b) => b === document.activeElement)) === true,
+      `${label}: the focus stays on "${t.other}"`,
+    );
+
+    // "Not for me" on the close dish keeps it out.
+    const closeId = (close?.href ?? '').replace('#/classic/', '');
+    await put(page, 'verdicts', {
+      id: `verdict-shipped-${closeId}`,
+      origin: 'shipped',
+      dish: closeId,
+      verdict: 'not-for-me',
+    });
+    await go(page, origin);
+    await page.locator('.cook-ideas-list li').first().waitFor();
+    const judged = await ideas(page);
+    check(
+      judged.every((i) => i.href !== close?.href),
+      `${label}: a "Not for me" dish is no idea (${judged.map((i) => i.name)})`,
+    );
+
+    // The one filter narrows them, and a line says so.
+    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"meatFree":true}'));
+    await go(page, origin);
+    await page.locator('.cook-ideas-list li').first().waitFor();
+    const line = (await page.locator('.cook-ideas-filter').innerText()).trim();
+    check(line.startsWith(t.filter), `${label}: with a filter a line says "${t.filter}" (${line})`);
+    await layout(page, `${label}, Cook with the ideas under a filter`);
+
+    check(problems.length === 0, `${label}: no console or network problems ${problems.join('; ')}`);
+    await context.close();
+  }
+};

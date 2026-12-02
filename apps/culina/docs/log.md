@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-02 (today's ideas, issue 23)
+
+- **Built** ([behaviour](behaviour.md#todays-ideas)): a section "Ideas for today" at the top of Cook with up to three dishes and a reason each: proven (a favourite or a "Good" dish last cooked at least 28 days ago; else an own dish), new but close (never cooked, like a dish cooked or a favourite, by `likeness`), in season (by the season table). Seeded by the day, so the ideas are the same all day; "Other ideas" draws the next round. The one dish filter narrows them and a line says so; a "Not for me" verdict keeps a dish out. No new stored data. `src/dishes/ideas.ts` (pure), `src/season/produce.ts`, `src/screens/cook/ideas.ts`.
+- **Decided by the agent**, for the owner's review: "long ago" is 28 days; a dish with no kept day is never proven; in season replaces "something different" because issue 41 is built, and it is one seeded pick among every dish with produce in season (not `seasonalDishes`' ranking); the reason of "new, but close" lists the shared characters of `likeness` rather than a technique sentence.
+- **Not built**: "the same frame or base with another filling" for "new, but close": a frame's filling is not kept per cooking, so it is the same dish; the sources of issues 68 and 70 come later. Issue 63 (time of a dish) is not built, so "Quick" is not in the filter yet.
+- **Tests**: `test/cook-ideas.test.ts`, `test/season-produce.test.ts`, `e2e/cook-ideas.mjs`. Screenshots at 360 px (English light and dark, German) and 1000 px. Not proved: a real device's clock, a screen reader, that the reasons are enough for the cook.
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 2.2 s, 170 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.

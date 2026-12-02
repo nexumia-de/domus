@@ -9,6 +9,7 @@ import { components } from './components.mjs';
 import { componentsShipped } from './components-shipped.mjs';
 import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
+import { cookIdeas } from './cook-ideas.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
@@ -69,6 +70,7 @@ try {
   await dishCharacters(browser, server);
   await dishPairing(browser, server);
   await dishSeason(browser, server);
+  await cookIdeas(browser, server);
   await dishLike(browser, server);
   await editorPairing(browser, server);
   await kitParts(browser, server);

@@ -1,4 +1,5 @@
-// Cook (docs/decisions/cook-screen.md): the one screen for "what do I cook". The one list of every
+// Cook (docs/decisions/cook-screen.md): the one screen for "what do I cook". Today's ideas on top
+// (./ideas.ts), then the one list of every
 // dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up
 // first" (../dish-list.ts); the way to the stock; and "Start from one ingredient", which opens
 // #/cook/<id>/with (./cook-screen.ts). The old addresses #/start and #/cook/use-up lead here
@@ -12,6 +13,7 @@ import { notebookSource } from '../../cook/source';
 import { dishList } from '../dish-list';
 import { storeText } from '../editor/store-text';
 import { staplesOffer } from '../stock/staples';
+import { ideasSection } from './ideas';
 import { startSection } from './start';
 
 const t = strings.cook;
@@ -31,11 +33,15 @@ export const cookListScreen = (): HTMLElement => {
     const offer = staplesOffer();
     if (offer !== undefined) section.append(offer);
   }
+  // Today's ideas, with no input; the one dish filter narrows them, so a change of it draws them again.
+  const ideas = problem === undefined ? ideasSection() : undefined;
+  if (ideas !== undefined) section.append(ideas.element);
   section.append(
     dishList({
       screen: 'cook',
       listLabel: strings.browse.startListLabel,
       empty: [el('p', 'empty', strings.empty.dishes)],
+      ...(ideas === undefined ? {} : { onFilterChange: ideas.redraw }),
     }),
   );
   if (problem === undefined) {

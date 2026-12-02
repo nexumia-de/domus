@@ -233,7 +233,8 @@ style: name, a quiet origin or kind word and status as text, then the reason
 and the notes in muted text. No alarm colour; `styles/cook.css`. The three
 view links at the top (until 2026-11-22) are gone. Screenshots:
 `docs/screenshots/cook-*` (`cook-use-up-*` is Cook in the order Use up
-first, `cook-have-*` with the tick set).
+first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
+on top, [behaviour](behaviour.md#todays-ideas)).
 
 # Classics screens
 

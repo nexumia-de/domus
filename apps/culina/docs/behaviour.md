@@ -1344,8 +1344,8 @@ dish, own or shipped, frames included: the latest verdict and note only
 - **Store refuses:** the prompt says the store's sentence and stays open.
 - **Read by others** through `cookedDishes()` and `verdictOf(origin, id)` of
   the notebook (pure functions of the engine underneath), so that today's
-  ideas (issue 23) use them without knowing the store.
-- **Not here:** the verdict is not in the lists' rows (issue 23 uses it), the
+  ideas ([issue 23](#todays-ideas)) use them without knowing the store.
+- **Not here:** the verdict is not in the lists' rows (today's ideas use it), the
   native Linux app neither shows nor writes it (it has no export reader, so format 6
   does not touch it).
 
@@ -1387,8 +1387,7 @@ cooked ([data model](data-model.md#favourite), no food diary).
   this device; a build before 2026-11-27 reads it as by name.
 - **Export and import**: the marks are in the export file since format 5 and
   an older file still imports ([exchange](exchange.md)).
-- **Not built here**: a favourite not cooked for long as one of today's ideas
-  (issue 23 is not built); the native Linux app, which has no notebook and
+- **Not built here**: the native Linux app, which has no notebook and
   reads "Favourites only" as no choice and "Favourites first" as by name
   ([native app](native-linux.md)).
 
@@ -2430,6 +2429,79 @@ uses <ingredient>" only.
   least 44 px, nothing focused on open. **Offline:** the finder reads the
   local notebook. No "add to list": shopping lists are the planned sister
   app's.
+
+## Today's ideas
+
+Since 2026-12-02 (issue 23; [daily flow](decisions/daily-flow.md)). At the top
+of Cook, under the title, the staples offer and above the search, a section
+**"Ideas for today"** (German "Ideen für heute") shows up to three dishes,
+own or shipped, frames included, with no input and no stock. Each row has
+the kind of idea ("Proven" / "Bewährt", "New, but close" / "Neu, aber nah
+dran", "In season" / "Hat Saison"), the dish as a link to its page, and one
+line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
+`src/dishes/ideas.ts` (`todaysIdeas`).
+
+- **Proven**: a favourite, or a dish whose verdict is "Good" (the day it was
+  cooked is kept: [verdict](#verdict-after-cooking)), last cooked at least
+  28 days ago (`LONG_AGO_DAYS`); one of them by the seed. With none, an own
+  dish last cooked at least 28 days ago. A dish with no kept day is never
+  proven: nothing says how long ago it was cooked. Reason: "A favourite, last
+  cooked 6 weeks ago", "It went well, last cooked 6 weeks ago", "One of your
+  dishes, last cooked 3 months ago".
+- **New, but close**: a dish with **no kept day** (a shipped dish counts as
+  never cooked until it has one; a shipped dish and its copy in the notebook
+  are one dish: either's day counts for both) that is like a dish the cook
+  cooked or marked as a favourite, by the measure of
+  [Dishes like this](#dishes-like-this) (`likeness`); the model with the best
+  share names the reason: "Like your Risotto: Creamy, Starchy". The measure
+  is conservative: on the shipped content 29 of 121 dishes are like another
+  at all. **Not built**: "the same frame or base with another filling": a
+  frame cooked with another filling is the same dish here (no filling is
+  kept per cooking), and another option of a framework slot and a variation
+  that went well are the later sources of issues 68 and 70; the slot takes
+  further candidates without a change of its rule.
+- **In season** (replacing "something different" now that
+  [the season table](#in-season) exists): a dish with produce harvested in
+  the cook's calendar month, by the table, as the dish page asks it
+  (`src/season/produce.ts`: the lines of the dish and of its components, an
+  optional line not counted). Reason: "In season: Asparagus" and, on its own
+  line, "The app's judgement, for Germany." Left out in a month when no dish
+  has any. It does not need a day: a dish cooked yesterday may be in season.
+- **A "Not for me" verdict** ([verdict](#verdict-after-cooking)) keeps a dish
+  out of all three and out of the models of "like". No idea draws on the
+  dated stock or "Use up first".
+- **The one dish filter applies** to what is offered (origin, course,
+  "Without meat and fish", "Without shopping" and the rest), not to what the
+  cook knows: a favourite outside the filter still is a model for "like". A
+  quiet line says it when a filter narrows: "Only dishes that fit what you
+  feel like: Without meat and fish". The section follows a change of the
+  filter at once.
+- **Stable for the day**: the choice is seeded by the calendar day
+  (`localToday()`, the app's clock; the engine has none), the round and the
+  kind of idea (FNV-1a, `unit` in `ideas.ts`), so a reload, a visit to a dish
+  and the way back show the same ideas. **"Other ideas"** (German "Andere
+  Ideen") is the next round: it avoids the dishes of the round before where
+  there are others, and the round is kept until the page closes (a new day
+  starts again at the first). Nothing is stored.
+- **An idea with nothing to draw from is left out**; with none the section
+  is not shown. It is drawn once the catalogue is there (the characters of
+  the shipped dishes and the parents of the season table come from it), so
+  that the ideas do not change before the eyes; where the catalogue is there
+  already (the way back from a dish) it is drawn at once, so that the list
+  below keeps the place the list-place scroll restores.
+- **Layout**: three rows of the list style, the kind in muted text above the
+  name; at 360 px every target is at least 44 px and nothing scrolls
+  sideways.
+
+Tests: `test/cook-ideas.test.ts` (each rule with a control, the filter, the
+seed, the rounds), `test/season-produce.test.ts` (the lines the table is
+asked, against the dish page's answer), `e2e/cook-ideas.mjs` (360 px,
+English and German, injected clock: the three rows over the shipped content,
+a tap and the way back, a reload, "Other ideas", a "Not for me" verdict, the
+filter line). Screenshots: `docs/screenshots/cook-ideas-*`. Not verified: a
+real device's clock, a screen reader, whether 28 days is the right "long",
+whether the cook finds the reasons enough (a judgement of the agent, for
+the owner's review).
 
 # Classics
 

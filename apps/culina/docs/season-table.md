@@ -77,8 +77,10 @@ comes in, the engine has no clock), with vectors in
 - **`seasonalDishes(dishes, month)`** ranks dishes by how many entries of
   their characteristic produce are in season, equal ones in the order
   given; a dish with none is left out. The caller says what is
-  characteristic. Nothing calls it yet: today's ideas (issue 23) wire
-  it.
+  characteristic. Today's ideas (issue 23) do not call it: they ask
+  `inSeason` for every dish through `seasonNames`, as the dish page does,
+  and pick one by the seed, so a dish with one seasonal line is as likely as
+  one with four ([behaviour](behaviour.md#todays-ideas)).
 
 ## In the app
 
