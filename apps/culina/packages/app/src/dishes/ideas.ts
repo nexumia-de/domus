@@ -59,7 +59,8 @@ const dishOf = (e: DishEntry): string => (e.copyOf !== undefined ? `shipped:${e.
 /** The ideas of one round, none where there is nothing to draw from. */
 const draw = (input: IdeasInput, round: number, avoid: ReadonlySet<string>): Idea[] => {
   const { entries, filter, today, cooked, verdicts } = input;
-  // What is known of a dish is known of every key it has (a shipped dish and its copy).
+  // What is known of a dish is known of every key it has (a shipped dish and its copy); a "Not for
+  // me" on either key wins over another verdict on the other.
   const day = new Map<string, string>();
   const verdict = new Map<string, Verdict>();
   for (const e of entries) {
@@ -67,7 +68,7 @@ const draw = (input: IdeasInput, round: number, avoid: ReadonlySet<string>): Ide
     const group = dishOf(e);
     if (d !== undefined && (day.get(group) ?? '') < d) day.set(group, d);
     const v = verdicts.get(e.key);
-    if (v !== undefined) verdict.set(group, v);
+    if (v !== undefined && verdict.get(group) !== 'not-for-me') verdict.set(group, v);
   }
   const notForMe = (e: DishEntry): boolean => verdict.get(dishOf(e)) === 'not-for-me';
   const dayOf = (e: DishEntry): string | undefined => day.get(dishOf(e));

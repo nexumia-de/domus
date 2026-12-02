@@ -2468,8 +2468,9 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   line, "The app's judgement, for Germany." Left out in a month when no dish
   has any. It does not need a day: a dish cooked yesterday may be in season.
 - **A "Not for me" verdict** ([verdict](#verdict-after-cooking)) keeps a dish
-  out of all three and out of the models of "like". No idea draws on the
-  dated stock or "Use up first".
+  out of all three and out of the models of "like"; on a shipped dish or on
+  its copy in the notebook it wins over another verdict on the other. No idea
+  draws on the dated stock or "Use up first".
 - **The one dish filter applies** to what is offered (origin, course,
   "Without meat and fish", "Without shopping" and the rest), not to what the
   cook knows: a favourite outside the filter still is a model for "like". A

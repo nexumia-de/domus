@@ -62,7 +62,11 @@ const seasonOfEntry = (day: string): ((entry: DishEntry) => string[]) => {
     parentOf: (id: string) => (getIngredient(id) ?? catalogueEntries().get(id))?.parentId,
     nameOf: (id: string) => ingredientLabel(id, lang),
   };
+  // Each entry is asked once per draw, however many rounds the draw goes through.
+  const known = new Map<string, string[]>();
   return (entry) => {
+    const kept = known.get(entry.key);
+    if (kept !== undefined) return kept;
     const classic = entry.origin === 'shipped' ? classics.get(entry.id) : undefined;
     const dish = entry.origin === 'own' ? dishes.get(entry.id) : undefined;
     const lines =
@@ -71,7 +75,9 @@ const seasonOfEntry = (day: string): ((entry: DishEntry) => string[]) => {
         : dish !== undefined
           ? produceOfDish(nb, dish)
           : [];
-    return seasonNames(lines, month, SEASONS, names);
+    const found = seasonNames(lines, month, SEASONS, names);
+    known.set(entry.key, found);
+    return found;
   };
 };
 
@@ -79,6 +85,9 @@ const seasonOfEntry = (day: string): ((entry: DishEntry) => string[]) => {
 const ideasNow = (round: number): Idea[] => {
   const filter = currentDishFilter();
   const day = localToday();
+  // "Without shopping" may give a frame another filling, so the entries are read after it, as the
+  // list below does.
+  const noShopping = filter.noShopping === true ? withoutShoppingNow() : undefined;
   const entries = dishEntries();
   const verdicts = new Map(
     entries.flatMap((e) => {
@@ -90,7 +99,7 @@ const ideasNow = (round: number): Idea[] => {
     {
       entries,
       filter,
-      ...(filter.noShopping === true ? { noShopping: withoutShoppingNow() } : {}),
+      ...(noShopping === undefined ? {} : { noShopping }),
       today: day,
       cooked: cookedDaysByKey(listDishes(), cookedByFamily(), cookedDishes().shipped),
       verdicts,
@@ -120,7 +129,11 @@ export const ideasSection = (): IdeasSection => {
   other.setAttribute('aria-label', t.ideasOtherLabel);
   section.append(heading, filterLine, list, other);
 
+  // False until the catalogue is there (or could not be read): a change of the filter before
+  // then draws nothing, the first draw follows.
+  let ready = catalogueEntries().size > 0;
   const draw = (): void => {
+    if (!ready) return;
     const day = localToday();
     if (asked.day !== day) {
       asked.day = day;
@@ -161,13 +174,14 @@ export const ideasSection = (): IdeasSection => {
   // reads: the ideas are drawn once it is there (or could not be read), so that they do not change
   // before the cook's eyes. Where it is there already (the way back from a dish) they are drawn
   // at once, so that the list below does not move after the place it was left at is restored.
-  if (catalogueEntries().size > 0) draw();
+  if (ready) draw();
   else {
     section.hidden = true;
-    void loadNames().then(
-      () => draw(),
-      () => draw(),
-    );
+    const first = (): void => {
+      ready = true;
+      draw();
+    };
+    void loadNames().then(first, first);
   }
   return { element: section, redraw: draw };
 };

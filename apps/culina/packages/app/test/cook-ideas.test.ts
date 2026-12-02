@@ -137,6 +137,28 @@ describe('the three ideas', () => {
     expect(todaysIdeas(input({ verdicts }))).toEqual([]);
   });
 
+  test('"Not for me" on a shipped dish wins over "Good" on its copy, in either order', () => {
+    const copy = entry({ origin: 'own', id: 'u-paella', name: 'Paella (mine)', copyOf: 'paella' });
+    const verdicts = new Map<string, Verdict>([
+      [PAELLA.key, 'not-for-me'],
+      [copy.key, 'good'],
+    ]);
+    const cooked = new Map([[copy.key, WEEKS_5]]);
+    for (const entries of [
+      [PAELLA, copy],
+      [copy, PAELLA],
+    ]) {
+      expect(todaysIdeas(input({ entries, cooked, verdicts }))).toEqual([]);
+    }
+    // Control: with "Good" on both keys the copy is proven.
+    const good = new Map<string, Verdict>([
+      [PAELLA.key, 'good'],
+      [copy.key, 'good'],
+    ]);
+    const ideas = todaysIdeas(input({ entries: [PAELLA, copy], cooked, verdicts: good }));
+    expect(ideas[0]).toMatchObject({ kind: 'proven', why: 'good' });
+  });
+
   test('a dish that is not for me is no model for "like" either', () => {
     const verdicts = new Map<string, Verdict>([[RISOTTO.key, 'not-for-me']]);
     expect(todaysIdeas(input({ verdicts })).some((i) => i.kind === 'close')).toBe(false);

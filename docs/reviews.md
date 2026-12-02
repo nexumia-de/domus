@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 108 (Culina's ideas for today, issue 23)
+
+- **Written by**: one agent (Claude Code): `src/dishes/ideas.ts`, `src/season/produce.ts`, `src/screens/cook/ideas.ts`, the strings, the style, the tests (`test/cook-ideas.test.ts`, `test/season-produce.test.ts`, `e2e/cook-ideas.mjs`), the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 23, its comment and the rules, had a code-review pass (one subagent) look for faults and checked each of its findings in the code, ran `check:culina` and `npm run e2e -w culina`, and looked at the four screenshots.
+- **Findings, fixed by the reviewer**: a "Not for me" on a shipped dish was overwritten by a "Good" on its copy when the copy came later in the entries (a unit test, failing before the fix); under "Without shopping" the entries were read before the search gave frames their filling; a filter change before the catalogue was there drew ideas that changed again when it came; the season answer was asked once per round instead of once per draw.
+- **Findings, left**: a favourite that was never cooked can be offered as "new, but close" (the issue defines new as "no cooked day"); an own dish's optional component slot does not count for "in season", while the dish page counts it (the test pins this on purpose); "Other ideas" recomputes the rounds before it, which costs little at the 130 dishes shipped.
+- **Counts**: `check:culina` passes (engine 1320 tests, app 1387, native 26); e2e passes.
+- **Not verified by anyone**: the reading order and the early filter change by a test; a real device's clock; a screen reader; whether 28 days and the reasons suit the cook.
+
 ## 2026-11-30: review of pull request 94 (browser check waits, issue 76)
 
 - **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): `waitNoDrafts` in `apps/culina/packages/app/e2e/editor.mjs`, `waitSettings` and the new `spacesSetting` in `apps/mixtura/packages/app/e2e/store.mjs`, the log entries of both apps. A later run of the sprint merged `main` into the branch and stopped ("WIP" commit); nothing beyond the merge was in it.
