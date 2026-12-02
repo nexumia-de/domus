@@ -20,6 +20,7 @@ import { dishPairing } from './dish-pairing.mjs';
 import { dishSeason } from './dish-season.mjs';
 import { dishSwap } from './dish-swap.mjs';
 import { editorPairing } from './editor-pairing.mjs';
+import { editorPairingRoles } from './editor-pairing-roles.mjs';
 import { editorTaste } from './editor-taste.mjs';
 import { editor } from './editor.mjs';
 import { editorMore } from './editor-more.mjs';
@@ -75,6 +76,7 @@ try {
   await dishSeason(browser, server);
   await dishLike(browser, server);
   await editorPairing(browser, server);
+  await editorPairingRoles(browser, server);
   await editorTaste(browser, server);
   await kitParts(browser, server);
   await frameChoice(browser, server);
