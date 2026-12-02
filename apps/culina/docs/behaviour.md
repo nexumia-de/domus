@@ -1084,17 +1084,40 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   ingredients of the components that fill one, through the components
   they name. Each offer is a button of at least 44 px with the name and
   the fillings it goes with; its accessible name is "Add <name> to the
-  dish". A tap copies the ingredient from the catalogue into the notebook
-  (as the picker does), adds it as a slot of the next open role (garnish
-  when none is open) without an amount, and moves the focus to that slot;
-  the role is a guess, the data knows none, and the cook changes it on the
-  row. The offers are drawn again with every change of the fillings, never
-  with one already in the dish. Below them the hint that this is computed
+  dish". **By role (since 2026-12-02, issue 22):** inside each of the two
+  parts the offers stand in groups under quiet headings, "Another
+  vegetable", "A protein", "A spice or aromatic", "Something for the
+  sauce", "To finish" and "Something else", in that order, each group in
+  the order of the offers; a group without offers is not drawn, and a line
+  under the lists says that the grouping is a judgement of the app, written
+  by an AI model. The role of an offer is read from `offerRoles` in
+  `data/ingredient-roles.json` (`src/pairing/roles.ts`, [data
+  model](data-model.md)): from the ingredient up through its groups,
+  the first row of the table, else a role of a dish or ratio card the table
+  maps (crunch and garnish to finish, acid to sauce), else the USDA
+  category the entry states itself; fruit counts as vegetable, cheese as
+  finish, and what none places (grains, bread, sweets, drinks) as
+  something else. A tap copies the ingredient from the catalogue into the
+  notebook (as the picker does) and puts it, without an amount, in the
+  slot of the role the offer belongs to (vegetable and protein: main
+  element; spice and sauce: sauce; finish: garnish; a nut is a crunch,
+  vinegar and lemon juice an acid, as the table already says): in a slot of
+  that role that has no filling yet, else in a new slot of that role; where
+  the role is taken by a slot with a filling it becomes a garnish, as the
+  next open role used to when none was open. The focus moves to that slot
+  and the cook changes the role on the row; the role is still the app's
+  judgement. The offers are drawn again with every change of the fillings,
+  never with one already in the dish. Not grouped: "Goes with" on the dish
+  page and in the classics, and "Cooking now" (issue 19, not merged), which
+  will use the same `offerRoleOf` and `groupByRole`. Below them the hint that this is computed
   and the source with its licence. Only ingredients are offered, no
   components. Not in the native app. **Test:** `test/pairing-draft.test.ts`,
-  `e2e/editor-pairing.mjs` (Chromium at 360 px; English in full, in German
-  the heading and the empty state only; whether the offers help a cook is
-  tested nowhere).
+  `test/pairing-roles.test.ts` (the table's rows, a role for every
+  ingredient, the groups, the slot, with a control where the role is
+  taken), `e2e/editor-pairing.mjs` (Chromium at 360 px; English in full, in
+  German the heading and the empty state only), `e2e/editor-pairing-roles.mjs`
+  (the groups and the slot chosen by role, English and German at 360 px;
+  whether the offers help a cook is tested nowhere).
 - **Course and cuisine (since 2026-11-21)** are two labelled selects of
   44 px, "Course" and "Cuisine", each starting with "Not stated", which
   stores no field. The courses are a classic's (starter to snack); the

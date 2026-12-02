@@ -1,7 +1,7 @@
 {
   "format": "culina-ingredient-roles",
   "formatVersion": 1,
-  "note": "Which catalogue ingredients or groups fill a role of a ratio card (flour, water, egg, fat, sugar, oil, acid, liquid, salt: packages/engine/data/templates.json) or a role of a dish (crunch, garnish). A role on a group covers every food below it. Every entry is a judgement of the person who wrote it, stated in `basis`; none comes from the USDA data, which carries no roles. Tap water is a catalogue entry since 2026-11-24 and has the role water; the finder treats the role water as the kitchen's, so no stock is asked for it.",
+  "note": "Which catalogue ingredients or groups fill a role of a ratio card (flour, water, egg, fat, sugar, oil, acid, liquid, salt: packages/engine/data/templates.json) or a role of a dish (crunch, garnish). A role on a group covers every food below it. Every entry is a judgement of the person who wrote it, stated in `basis`; none comes from the USDA data, which carries no roles. Tap water is a catalogue entry since 2026-11-24 and has the role water; the finder treats the role water as the kitchen's, so no stock is asked for it. The section `offerRoles` is a second vocabulary on the same ingredients: the five roles a cook looks for while cooking (vegetable, protein, spice, sauce, finish; everything else is `other`) that group the offers of \"Goes with\" and \"Cooking now\"; it is not a role a ratio card or a dish asks for.",
   "entries": [
     {
       "id": "fdc-173647",
@@ -123,5 +123,216 @@
       "roles": ["garnish"],
       "basis": "Fresh thyme is a usual garnish; judgement."
     }
-  ]
+  ],
+  "offerRoles": {
+    "note": "Which of the roles a cook looks for an ingredient fills while cooking. The first of these decides for an ingredient, walking from the ingredient up to the groups above it: an entry of `entries` for the ingredient or group; else a role of the ratio and dish table above that `fromRoles` names; else the USDA food category stated by the entry itself, if `categories` has it. An ingredient none of them places is `other`. The offers of \"Goes with\" and \"Cooking now\" are grouped by it; the groups come in the order of `order`. `slotRoles` says which role of a dish an offer is added to (`src/pairing/roles.ts`). Every row is a judgement of the project, written by an AI model, which the screens say; none comes from the USDA data or from FlavorDB.",
+    "order": ["vegetable", "protein", "spice", "sauce", "finish", "other"],
+    "fromRoles": {
+      "crunch": "finish",
+      "garnish": "finish",
+      "acid": "sauce"
+    },
+    "slotRoles": {
+      "vegetable": "main",
+      "protein": "main",
+      "spice": "sauce",
+      "sauce": "sauce",
+      "finish": "garnish",
+      "other": "garnish"
+    },
+    "categories": [
+      {
+        "category": "Vegetables and Vegetable Products",
+        "role": "vegetable",
+        "basis": "Vegetables are what a cook means by \"another vegetable\"; judgement."
+      },
+      {
+        "category": "Fruits and Fruit Juices",
+        "role": "vegetable",
+        "basis": "Fruit is offered with the vegetables (the group reads \"Vegetables and fruit\"); fruit juices that are an acid are put to the sauce below; judgement."
+      },
+      {
+        "category": "Legumes and Legume Products",
+        "role": "protein",
+        "basis": "Dried beans, lentils, chickpeas and tofu are the protein of a meat-free dish; judgement."
+      },
+      {
+        "category": "Beef Products",
+        "role": "protein",
+        "basis": "Meat is the protein of a dish."
+      },
+      {
+        "category": "Pork Products",
+        "role": "protein",
+        "basis": "Meat is the protein of a dish."
+      },
+      {
+        "category": "Poultry Products",
+        "role": "protein",
+        "basis": "Poultry is the protein of a dish."
+      },
+      {
+        "category": "Lamb, Veal, and Game Products",
+        "role": "protein",
+        "basis": "Meat is the protein of a dish."
+      },
+      {
+        "category": "Sausages and Luncheon Meats",
+        "role": "protein",
+        "basis": "Sausage is the protein of a dish; judgement."
+      },
+      {
+        "category": "Finfish and Shellfish Products",
+        "role": "protein",
+        "basis": "Fish and shellfish are the protein of a dish."
+      },
+      {
+        "category": "Spices and Herbs",
+        "role": "spice",
+        "basis": "Spices, dried herbs and salt season a dish; judgement."
+      },
+      {
+        "category": "Fats and Oils",
+        "role": "sauce",
+        "basis": "Oil, butter and other fats carry the flavour of a pan sauce; judgement, there is no role for cooking fat."
+      },
+      {
+        "category": "Soups, Sauces, and Gravies",
+        "role": "sauce",
+        "basis": "A sauce or a stock is something for the sauce."
+      },
+      {
+        "category": "Nut and Seed Products",
+        "role": "finish",
+        "basis": "Nuts and seeds are scattered over a dish at the end (the role crunch); judgement."
+      }
+    ],
+    "entries": [
+      {
+        "id": "fdc-group-beans",
+        "role": "protein",
+        "basis": "Dried beans are the protein of a dish; the green varieties below the group state the category Vegetables and stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-broadbeans",
+        "role": "protein",
+        "basis": "Broad beans as dried seeds are a protein; the green ones below the group stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-cowpeas",
+        "role": "protein",
+        "basis": "Cowpeas as dried seeds are a protein; the green ones below the group stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-lima-beans",
+        "role": "protein",
+        "basis": "Lima beans as dried seeds are a protein; the green ones below the group stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-soybeans",
+        "role": "protein",
+        "basis": "Soybeans as dried seeds are a protein; the green ones below the group stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-winged-beans",
+        "role": "protein",
+        "basis": "Winged beans as dried seeds are a protein; the green ones below the group stay vegetables; judgement."
+      },
+      {
+        "id": "fdc-group-peas",
+        "role": "vegetable",
+        "basis": "Peas state no category of their own; every food below them is a vegetable."
+      },
+      {
+        "id": "fdc-group-peanuts",
+        "role": "finish",
+        "basis": "Peanuts are scattered over a dish like nuts, though USDA counts them as legumes; judgement."
+      },
+      {
+        "id": "fdc-172470",
+        "role": "sauce",
+        "basis": "Peanut butter is stirred into a sauce; judgement."
+      },
+      {
+        "id": "fdc-172442",
+        "role": "sauce",
+        "basis": "Miso flavours a sauce or a broth; judgement."
+      },
+      {
+        "id": "fdc-174277",
+        "role": "sauce",
+        "basis": "Soy sauce is something for the sauce."
+      },
+      {
+        "id": "fdc-group-egg",
+        "role": "protein",
+        "basis": "Eggs are the protein of a dish; judgement."
+      },
+      {
+        "id": "fdc-group-cheese",
+        "role": "finish",
+        "basis": "Cheese is grated or crumbled over a dish at the end; judgement, a cook may use it as the protein."
+      },
+      {
+        "id": "fdc-group-milk",
+        "role": "sauce",
+        "basis": "Milk makes a sauce; judgement."
+      },
+      {
+        "id": "fdc-group-cream",
+        "role": "sauce",
+        "basis": "Cream makes a sauce; judgement."
+      },
+      {
+        "id": "fdc-group-yogurt",
+        "role": "sauce",
+        "basis": "Yogurt makes a sauce or a dressing; judgement."
+      },
+      {
+        "id": "fdc-group-butter",
+        "role": "sauce",
+        "basis": "Butter makes a sauce; judgement (the group states no category of its own)."
+      },
+      {
+        "id": "fdc-173412",
+        "role": "sauce",
+        "basis": "Clarified butter is a cooking fat like butter; judgement."
+      },
+      {
+        "id": "fdc-group-vinegar",
+        "role": "sauce",
+        "basis": "Vinegar is the acid of a sauce (USDA files it under Spices and Herbs); judgement."
+      },
+      {
+        "id": "fdc-172234",
+        "role": "sauce",
+        "basis": "Prepared mustard goes into a sauce or a dressing (USDA files it under Spices and Herbs); judgement."
+      },
+      {
+        "id": "fdc-172238",
+        "role": "finish",
+        "basis": "Capers are added at the end (USDA files them under Spices and Herbs); judgement."
+      },
+      {
+        "id": "fdc-172233",
+        "role": "finish",
+        "basis": "Fresh dill is added at the end like the herbs of the role garnish; judgement."
+      },
+      {
+        "id": "fdc-group-spearmint",
+        "role": "finish",
+        "basis": "Fresh mint is added at the end like the herbs of the role garnish; judgement."
+      },
+      {
+        "id": "fdc-173474",
+        "role": "finish",
+        "basis": "Fresh peppermint is added at the end like the herbs of the role garnish; judgement."
+      },
+      {
+        "id": "fdc-group-alcoholic-beverage",
+        "role": "sauce",
+        "basis": "Wine, beer and spirits are what a sauce is deglazed with; judgement."
+      }
+    ]
+  }
 }

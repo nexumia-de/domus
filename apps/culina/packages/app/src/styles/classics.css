@@ -384,3 +384,11 @@
   font-size: var(--fs-md);
   font-weight: 600;
 }
+
+/* Inside each part the offers are grouped by role: a quiet heading above each group. */
+.pairing-role {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}

@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-02 (offers by role, issue 22, first part)
+
+- **Built** ([behaviour](behaviour.md#dishes), "Goes with" in the dish editor; [data model](data-model.md)): the offers are grouped as vegetable, protein, spice, sauce, finish and something else, and a tap puts an offer in an open slot of its role, else in a new slot of that role, else (role taken) in a garnish. The roles are the new section `offerRoles` of `data/ingredient-roles.json` (13 categories, 25 rows, all judgements, written by an AI model, marked so on screen), derived from the existing roles and the USDA category where they suffice; no new file. `src/pairing/roles.ts` is pure and also serves "Cooking now".
+- **Not built** (issue 19 is not merged): the grouping in "Cooking now" with collapsible groups, the switch "show all in one list" and the "Without meat and fish" rule of the owner's answer 6; issue 22 stays open for them.
+- **Decided by the agent** (judgement, change in the table): fruit goes with the vegetables, cheese is a finish, fats and oils, milk, cream, yogurt and wine are for the sauce, grains, bread and sweets are "something else"; a spice goes to the sauce slot, as a dish has no slot for it.
+- **Tests**: `test/pairing-roles.test.ts`, `e2e/editor-pairing-roles.mjs` (English and German at 360 px). Not proved: that the rows are right (nobody has read them), a real phone, whether grouping helps a cook.
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 2.2 s, 170 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.

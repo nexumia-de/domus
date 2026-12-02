@@ -701,6 +701,25 @@ every id is in the catalogue and every role is one a ratio card or a dish
 knows. The dish lines of the classics carry no role table of their own: a
 line's `role` is the slot's, as before.
 
+**The offer roles** (the section `offerRoles` of the same file, read by
+`src/pairing/roles.ts`, 2026-12-02, issue 22) are a second vocabulary on the
+same ingredients: the roles a cook looks for while cooking, `vegetable`,
+`protein`, `spice`, `sauce` and `finish`, and `other` for what none of them
+places. They group the offers of "Goes with" (and, later, of "Cooking now"); no
+ratio card and no dish asks for them, so they are not in the `roles` of an
+entry and the finder does not list them. The section holds the order of the
+groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
+for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
+legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
+nuts and seeds), 25 rows for single groups or foods that the category gets
+wrong (the dried beans below groups that also hold green ones, cheese, milk,
+vinegar, mustard, wine) and `slotRoles`, the role of a dish an offer of each
+role goes to. Every row says why in `basis`; all are judgements written by an
+AI model and marked so on screen, none from the USDA data or FlavorDB. A role
+is read walking up from the ingredient through its groups: a row for the
+ingredient or group, else a role the table maps, else the category the entry
+states itself. A second agent is to read the rows (open: nobody has).
+
 **The parts table** (`packages/app/data/ingredient-parts.json`, format
 `culina-ingredient-parts` 1, read by `src/cook/parts.ts`, 2026-11-21) says
 which catalogue foods are parts of a whole, for the finder's part rule

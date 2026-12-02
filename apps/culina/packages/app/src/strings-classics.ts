@@ -194,4 +194,15 @@ export const pairingStrings = {
   provenListLabel: 'Ingredients commonly combined with what is in this dish',
   tapToAdd: 'Tap one to add it.',
   computedHeading: 'From the flavour data',
+  // The offers are grouped by what a cook looks for (data/ingredient-roles.json, `offerRoles`).
+  roleHeading: {
+    vegetable: 'Another vegetable',
+    protein: 'A protein',
+    spice: 'A spice or aromatic',
+    sauce: 'Something for the sauce',
+    finish: 'To finish',
+    other: 'Something else',
+  },
+  roleBasis:
+    'Grouped by what a cook looks for, fruit with the vegetables: a judgement of this app, written by an AI model.',
 };

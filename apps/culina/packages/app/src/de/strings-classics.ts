@@ -191,4 +191,14 @@ export const pairingStringsDe: typeof pairingStrings = {
   provenListLabel: 'Zutaten, die oft mit dem kombiniert werden, was im Gericht ist',
   tapToAdd: 'Tippe eine an, um sie hinzuzufügen.',
   computedHeading: 'Aus den Aromadaten',
+  roleHeading: {
+    vegetable: 'Noch ein Gemüse',
+    protein: 'Ein Eiweißträger',
+    spice: 'Ein Gewürz oder Aroma',
+    sauce: 'Etwas für die Soße',
+    finish: 'Zum Abschluss',
+    other: 'Etwas anderes',
+  },
+  roleBasis:
+    'Gruppiert nach dem, was man beim Kochen sucht, Obst bei den Gemüsen: Einschätzung dieser App, von einem KI-Modell geschrieben.',
 };

@@ -57,6 +57,7 @@ import {
   type RowProblem,
 } from './form-bits';
 import { draftLines } from '../../pairing/draft';
+import { placeOffer } from '../../pairing/roles';
 import { pairingSuggest } from './pairing-suggest';
 import { picker } from './picker';
 import { storeText } from './store-text';
@@ -382,18 +383,21 @@ const build = (
     suggest.refresh();
   };
 
-  // "Goes with": what stands out with the ingredients the draft holds; a tap adds it as a slot
-  // of the next open role, which the cook can change on the row.
+  // "Goes with": what stands out with the ingredients the draft holds; a tap puts it in a slot
+  // of its role without a filling, else in a new slot of that role; with the role taken, a
+  // garnish. The cook can change the role on the row.
   const suggest = pairingSuggest({
     lines: () => {
       const nb = notebook();
       return draftLines(form.slots, nb.components, (id) => nb.ingredientName(id));
     },
-    onAdd(ref) {
-      const role = openRoles(form.slots.map((s) => s.role))[0] ?? 'garnish';
-      form.slots.push({ role, ref, amount: '', unit: 'g' });
+    onAdd(ref, wanted) {
+      const placing = placeOffer(form.slots, wanted);
+      const at = 'fill' in placing ? placing.fill : form.slots.length;
+      if ('fill' in placing) (form.slots[at] as SlotForm).ref = ref;
+      else form.slots.push({ role: placing.add, ref, amount: '', unit: 'g' });
       open = undefined;
-      focusAfter = [`[data-pick="${form.slots.length - 1}"]`];
+      focusAfter = [`[data-pick="${at}"]`];
       changed();
       draw();
     },

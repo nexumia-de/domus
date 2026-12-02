@@ -143,7 +143,11 @@ pages (72) and a view of variety without streaks (73).
    same day: the data (936 ingredients), its links to the catalogue
    (630 of 720), "Goes with" on the dish screen and, in the dish editor,
    while a dish is put together (a tap adds an offer as a slot). Not
-   built: in the native app; offers by role; components as offers. **What a dish still
+   built: in the native app; components as offers. **Offers by role** are
+   built in the dish editor (issue 22, 2026-12-02): "Goes with" groups its
+   offers as vegetable, protein, spice, sauce and finish, and a tap goes to
+   a slot of that role; the same grouping in "Cooking now" waits for that
+   screen (issue 19). **What a dish still
    needs waits for the owner**: where that data comes from
    ([building kit](decisions/building-kit.md), the open point);
    no data set with a usable licence was found

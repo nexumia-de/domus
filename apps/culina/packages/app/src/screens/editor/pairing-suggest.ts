@@ -1,6 +1,7 @@
 // "Goes with" while a dish is put together: under the slots, the ingredients of the catalogue
 // that stand out with what the draft already holds (docs/decisions/flavordb.md), each a button
-// that adds it as a slot. The data is loaded when the draft first has an ingredient, not before.
+// that adds it as a slot, grouped by the role a cook looks for (vegetable, protein, spice, sauce,
+// finish; src/pairing/roles.ts). The data is loaded when the draft first has an ingredient, not before.
 // The wording says what was computed and never that something is right or missing.
 import type { ComponentRef } from '@culina/engine';
 import { adoptEntry } from '../../catalogue/adopt';
@@ -9,6 +10,7 @@ import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/nam
 import { getIngredient } from '../../notebook';
 import { AFFINITIES, affinityRows } from '../../pairing/affinity';
 import { loadPairings, type LoadedPairings } from '../../pairing/load';
+import { groupByRole, offerRoleOf, slotRoleOf } from '../../pairing/roles';
 import { pairingView, type PairingLine, type PairingRow } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
@@ -25,8 +27,8 @@ export interface PairingSuggest {
 export const pairingSuggest = (options: {
   /** The ingredients the draft holds now. */
   lines: () => readonly PairingLine[];
-  /** Adds the ingredient to the draft as a slot. */
-  onAdd(ref: ComponentRef): void;
+  /** Adds the ingredient to the draft as a slot; `role` is the role of a dish it belongs to. */
+  onAdd(ref: ComponentRef, role: string): void;
   load?: () => Promise<LoadedPairings | undefined>;
 }): PairingSuggest => {
   const element = el('section', 'pairing-suggest');
@@ -37,17 +39,19 @@ export const pairingSuggest = (options: {
   let drawnFor: string | undefined;
   let problem = '';
 
+  const lookup = (id: string) => getIngredient(id) ?? catalogueEntries().get(id);
+
   const add = async (row: PairingRow): Promise<void> => {
     // An ingredient of the notebook is taken as it is; one of the catalogue is copied first.
     if (getIngredient(row.ingredient) !== undefined) {
-      options.onAdd({ kind: 'ingredient', id: row.ingredient });
+      options.onAdd({ kind: 'ingredient', id: row.ingredient }, slotRoleOf(row.ingredient, lookup));
       return;
     }
     const catalogue = await loadNames();
     const entry = catalogue.get(row.ingredient);
     if (entry === undefined) return;
     const done = await adoptEntry(entry, catalogue);
-    if (done.ok) options.onAdd(done.ref);
+    if (done.ok) options.onAdd(done.ref, slotRoleOf(row.ingredient, lookup));
     else {
       problem = storeText(done.error.code);
       drawnFor = undefined;
@@ -56,8 +60,22 @@ export const pairingSuggest = (options: {
   };
 
   const addList = (rows: readonly PairingRow[], label: string, className: string): HTMLElement => {
+    const wrap = el('div', 'pairing-groups');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', label);
+    for (const { role, rows: group } of groupByRole(rows, (r) =>
+      offerRoleOf(r.ingredient, lookup),
+    )) {
+      const section = el('div', 'pairing-group');
+      section.dataset['role'] = role;
+      section.append(el('h4', 'pairing-role', t.roleHeading[role]), addGroup(group, className));
+      wrap.append(section);
+    }
+    return wrap;
+  };
+
+  const addGroup = (rows: readonly PairingRow[], className: string): HTMLElement => {
     const list = el('ul', `pairing-list pairing-adds ${className}`);
-    list.setAttribute('aria-label', label);
     for (const row of rows) {
       const item = el('li', 'pairing-row');
       item.dataset['ingredient'] = row.ingredient;
@@ -114,6 +132,8 @@ export const pairingSuggest = (options: {
         );
       }
     }
+    if (parts.some((p) => p.querySelector('.pairing-group') !== null))
+      parts.push(el('p', 'muted pairing-role-basis', t.roleBasis));
     body.replaceChildren(...parts);
   };
 
