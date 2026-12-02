@@ -7,6 +7,10 @@
       "en": "Sake",
       "de": "Sake"
     },
+    "fdc-167746": {
+      "en": "Lemon",
+      "de": "Zitrone"
+    },
     "fdc-167747": {
       "en": "Lemon juice",
       "de": "Zitronensaft"
@@ -142,6 +146,10 @@
     "fdc-169698": {
       "en": "Cornstarch",
       "de": "Speisestärke"
+    },
+    "fdc-169714": {
+      "en": "Rice flour",
+      "de": "Reismehl"
     },
     "fdc-169961": {
       "en": "Green beans",
@@ -426,6 +434,10 @@
     "fdc-172237": {
       "en": "Distilled vinegar",
       "de": "Branntweinessig"
+    },
+    "fdc-172238": {
+      "en": "Capers",
+      "de": "Kapern"
     },
     "fdc-172239": {
       "en": "Dried mint",

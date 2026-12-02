@@ -1,0 +1,176 @@
+{
+  "id": "derive-source-units",
+  "description": "Source-unit table (data/source-units.json): 0.5 pr-pfund x 467.71131 g = 233.855655 g; 4 pr-loth x 14.6159784375 g = 58.46391375 g; 0.25 pr-quart x 1145.03744 ml = 286.25936 ml; source for 2 persons, 2 portions: factor 1",
+  "inputs": {
+    "kind": "classic_derive",
+    "classic": {
+      "id": "example-dish",
+      "name": {
+        "en": "Example dish",
+        "de": "Beispielgericht"
+      },
+      "originalName": "Example dish",
+      "country": "de",
+      "vegetarian": true,
+      "course": "main",
+      "source": {
+        "author": "Example Author",
+        "title": "Example Cookbook (fictional)",
+        "year": 1900,
+        "place": "page 1",
+        "url": "https://example.org/book"
+      },
+      "persons": {
+        "value": 2,
+        "basis": "stated"
+      },
+      "components": [
+        {
+          "id": "sauce",
+          "name": {
+            "en": "Example sauce",
+            "de": "Beispielsauce"
+          },
+          "role": "sauce",
+          "lines": [
+            {
+              "key": "fat",
+              "wanted": {
+                "en": "Example fat",
+                "de": "Beispielfett"
+              },
+              "amount": {
+                "value": 0.5,
+                "unit": "pr-pfund",
+                "original": "1/2 Pfund"
+              }
+            },
+            {
+              "key": "sugar",
+              "wanted": {
+                "en": "Example sugar",
+                "de": "Beispielzucker"
+              },
+              "amount": {
+                "value": 4,
+                "unit": "pr-loth",
+                "original": "4 Loth"
+              }
+            },
+            {
+              "key": "liquid",
+              "ref": {
+                "kind": "ingredient",
+                "id": "example-liquid"
+              },
+              "amount": {
+                "value": 0.25,
+                "unit": "pr-quart",
+                "original": "1/4 Maß"
+              }
+            }
+          ],
+          "steps": [
+            {
+              "text": {
+                "en": "Melt the fat.",
+                "de": "Das Fett schmelzen."
+              },
+              "action": "add",
+              "uses": ["fat"]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "role": "main",
+          "ref": {
+            "kind": "component",
+            "id": "sauce"
+          }
+        }
+      ],
+      "settled": [],
+      "check": {
+        "method": "second-reader",
+        "note": "Invented for this vector."
+      }
+    },
+    "lang": "en"
+  },
+  "expected": {
+    "factor": 1,
+    "dish": {
+      "id": "example-dish",
+      "name": "Example dish",
+      "portions": 2,
+      "slots": [
+        {
+          "role": "main",
+          "ref": {
+            "kind": "component",
+            "id": "sauce"
+          }
+        }
+      ]
+    },
+    "components": [
+      {
+        "id": "sauce",
+        "name": "Example sauce",
+        "role": "sauce",
+        "lines": [
+          {
+            "key": "fat",
+            "wanted": "Example fat",
+            "amount": {
+              "value": 233.855655,
+              "unit": "g"
+            },
+            "original": "1/2 Pfund"
+          },
+          {
+            "key": "sugar",
+            "wanted": "Example sugar",
+            "amount": {
+              "value": 58.46391375,
+              "unit": "g"
+            },
+            "original": "4 Loth"
+          },
+          {
+            "key": "liquid",
+            "ref": {
+              "kind": "ingredient",
+              "id": "example-liquid"
+            },
+            "amount": {
+              "value": 286.25936,
+              "unit": "ml"
+            },
+            "original": "1/4 Maß"
+          }
+        ],
+        "steps": [
+          {
+            "text": {
+              "en": "Melt the fat.",
+              "de": "Das Fett schmelzen."
+            },
+            "action": "add",
+            "uses": ["fat"]
+          }
+        ]
+      }
+    ],
+    "unmeasured": [
+      {
+        "index": 0
+      }
+    ],
+    "ranges": []
+  },
+  "tolerance": 1e-6,
+  "source": "Synthetic example: invented figures, no real recipe; the arithmetic is written in the description."
+}

@@ -80,8 +80,8 @@ test('the thresholds are the 95th and the 80th percentile over the shipped dishe
     .sort((a, b) => a - b);
   const at = (p: number): number => scores[Math.floor(p * scores.length)] as number;
   const quarter = (n: number): number => Math.round(n * 4) / 4;
-  expect([pans.length, scores.length]).toEqual([135, 28360]);
-  expect([at(0.95), at(0.8)]).toEqual([0.739, 0.198]);
+  expect([pans.length, scores.length]).toEqual([134, 28148]);
+  expect([at(0.95), at(0.8)]).toEqual([0.728, 0.205]);
   expect([quarter(at(0.95)), quarter(at(0.8))]).toEqual([FIT_STRONG, FIT_SOME]);
 });
 

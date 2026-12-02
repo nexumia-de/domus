@@ -1493,7 +1493,9 @@ it), section `src/screens/dish-like.ts`, texts `strings.characters`.
   compared, nothing more.
 
 Counted on 2026-11-24 (after the review below): **21 of the 121 dishes
-of Cook get a section.** What comes out: the cheese gratins together,
+of Cook get a section** (20 of 120 since 2026-12-02, when the potatoes
+with cheese left with the Milwaukee texts). What comes out: the cheese
+gratins together (two since then),
 the egg custards together, the two cakes, the two sweet baked desserts,
 the egg and cheese mains, the raw salads (çoban salatası with kachumber
 and horiatiki), ratatouille with pollo alla contadina (tomatoey, fried).
@@ -1605,11 +1607,13 @@ own; the origin is only a choice of the filter.
   choice needs them, with the button "Set up your staples" to
   `#/stock/staples`; the choice then finds nothing. **What the shipped
   data gives:** with salt, sunflower and olive oil, wheat flour, eggs,
-  rice and ten spices as staples, 6 of the 121 dishes: chapati, the four
+  rice and ten spices as staples, 6 of the 120 dishes: chapati, the four
   plain rices (gohan, basmati chawal, khao suai, bai mi fan) and boiled
-  eggs; with the whole preselection of 31, 16 (those and latte brûlé,
+  eggs; with the whole preselection of 31, 15 (those and latte brûlé,
   buttermilk pancakes, crème caramel, crêpes, Eierstich, egg fried rice,
-  egg noodles, Eierkuchen, pizza dough, scrambled eggs); no shipped frame
+  Eierkuchen, pizza dough, scrambled eggs; the egg noodles were the 16th
+  until the German classics moved to Davidis 1849 on 2026-12-02: they now
+  want rusk crumbs); no shipped frame
   either way. **Test:** `test/without-shopping.test.ts` (the real files
   and catalogue: the six; controls with no staples, with the same foods
   only ticked, and without the keys; a frozen source, so a write to the
@@ -1678,7 +1682,7 @@ own; the origin is only a choice of the filter.
 - **A sauce that is a base is no dish (since 2026-11-23).** The
   shipped bases of the course sauce (27 of them) are on no dish list, in
   the finder or the random pick; they are in the Components list. Cook
-  lists 108 of the 135 shipped files and the 13 frames, 121 rows. A slot of a frame that has alternatives offers a choice under the ingredients; the screen, the cook screen and Keep follow it. A choice starts cooking the dish again at its first step, since the method is another one (before 2026-11-24 the cook screen, reached by its address or the browser's way back rather than the Cook button, could resume at the same number of a different method); an id that is no recipe of the slot changes nothing, and the shipped filling clears the choice (`chooseFilling`, `test/frames.test.ts`: "a choice is kept against an id that is no recipe of the slot …"). **A frame is judged by the filling the cook chose, everywhere** (since 2026-11-24): Cook's list and everything computed for it read the frame as chosen on its page (`dishClassics` in `src/classics/content.ts` lists it through `asChosen`): its entry (the meat line of the native row, the characters, "complete"), the filter, "Only with what I have", "Use up first" and the random pick's pool; with no choice made nothing changes for any dish. Before, they judged a frame by its shipped filling: after choosing the omelette the set meal's page said "Without meat and fish" while "Without meat and fish" on Cook left it out and "Only with what I have" asked the stock for the salmon. A choice reaches the list on its next draw, coming back from the dish page: `dishClassics` compares each dish's choice (`choiceKey` in `src/classics/choices.ts`) and is a new array after a change, with every other dish the same object, and the cached entries (`src/browse/entries.ts`) keep the entry of every dish whose classic is the same object, so a choice makes one entry anew, not 121. Keep (`withChoices`, every alternative kept) and the Components list (`classics()`, every component of every shipped dish, alternatives too) are unchanged. The choice is not stored: after a reload the frame is shipped again, on its page and in the list alike. The web row names course and cuisine, not meat; the frame's name stays the shipped one ("… with rice, salmon and cucumber salad" with the omelette chosen; a name is data and was not changed here). **Test:** `test/frame-choice-list.test.ts` (on the real files and catalogue: the set meal with the omelette is without meat and fish, without "with fish", passes the filter and is in the random pick's pool; the shipped filling again brings it back; the stock with eggs and no salmon covers it as chosen and not as shipped; "Use up first" places it by the eggs as chosen and by the salmon as shipped; controls: the tacos' and the chickpea curry's entries are the same objects, one entry made anew; all four tests fail with the old `content.ts`), `linux/test/session.test.ts` "a choice of filling reaches Cook's list …", `e2e/frame-choice.mjs` (360 px, English: as shipped the filter leaves the set meal out; the omelette chosen on its page, back on Cook the filter lists it; controls: the tacos stay out, the rice bowl in, both rows' lines unchanged; on the code before, the check of the filter after the choice failed and the others passed). Not proved: a reload in a browser (the choice is in module memory only), the native list page on a screen. A frame is a dish of the app's own composition ([format](classic-format.md#a-frame)): its Source section says that the app put it together from its own recipes, names each part with where it comes from, and says that nobody read or cooked the combination; it can be kept in the notebook like a base (`test/frames.test.ts`, `e2e/kit-parts.mjs`). **Test:** `test/sauce-bases.test.ts`, `e2e/kit-parts.mjs`.
+  lists 107 of the 134 shipped files and the 13 frames, 120 rows (108, 135 and 121 before 2026-12-02). A slot of a frame that has alternatives offers a choice under the ingredients; the screen, the cook screen and Keep follow it. A choice starts cooking the dish again at its first step, since the method is another one (before 2026-11-24 the cook screen, reached by its address or the browser's way back rather than the Cook button, could resume at the same number of a different method); an id that is no recipe of the slot changes nothing, and the shipped filling clears the choice (`chooseFilling`, `test/frames.test.ts`: "a choice is kept against an id that is no recipe of the slot …"). **A frame is judged by the filling the cook chose, everywhere** (since 2026-11-24): Cook's list and everything computed for it read the frame as chosen on its page (`dishClassics` in `src/classics/content.ts` lists it through `asChosen`): its entry (the meat line of the native row, the characters, "complete"), the filter, "Only with what I have", "Use up first" and the random pick's pool; with no choice made nothing changes for any dish. Before, they judged a frame by its shipped filling: after choosing the omelette the set meal's page said "Without meat and fish" while "Without meat and fish" on Cook left it out and "Only with what I have" asked the stock for the salmon. A choice reaches the list on its next draw, coming back from the dish page: `dishClassics` compares each dish's choice (`choiceKey` in `src/classics/choices.ts`) and is a new array after a change, with every other dish the same object, and the cached entries (`src/browse/entries.ts`) keep the entry of every dish whose classic is the same object, so a choice makes one entry anew, not 120. Keep (`withChoices`, every alternative kept) and the Components list (`classics()`, every component of every shipped dish, alternatives too) are unchanged. The choice is not stored: after a reload the frame is shipped again, on its page and in the list alike. The web row names course and cuisine, not meat; the frame's name stays the shipped one ("… with rice, salmon and cucumber salad" with the omelette chosen; a name is data and was not changed here). **Test:** `test/frame-choice-list.test.ts` (on the real files and catalogue: the set meal with the omelette is without meat and fish, without "with fish", passes the filter and is in the random pick's pool; the shipped filling again brings it back; the stock with eggs and no salmon covers it as chosen and not as shipped; "Use up first" places it by the eggs as chosen and by the salmon as shipped; controls: the tacos' and the chickpea curry's entries are the same objects, one entry made anew; all four tests fail with the old `content.ts`), `linux/test/session.test.ts` "a choice of filling reaches Cook's list …", `e2e/frame-choice.mjs` (360 px, English: as shipped the filter leaves the set meal out; the omelette chosen on its page, back on Cook the filter lists it; controls: the tacos stay out, the rice bowl in, both rows' lines unchanged; on the code before, the check of the filter after the choice failed and the others passed). Not proved: a reload in a browser (the choice is in module memory only), the native list page on a screen. A frame is a dish of the app's own composition ([format](classic-format.md#a-frame)): its Source section says that the app put it together from its own recipes, names each part with where it comes from, and says that nobody read or cooked the combination; it can be kept in the notebook like a base (`test/frames.test.ts`, `e2e/kit-parts.mjs`). **Test:** `test/sauce-bases.test.ts`, `e2e/kit-parts.mjs`.
 - **The way back from a dish.** A dish, shipped or own, has one link back,
   "Back to the list" (`src/screens/list-return.ts`). Opened from a row of
   Cook, it is the browser's back to Cook, so the list is as the user left it
@@ -2191,8 +2195,8 @@ shipped, under the one filter, with:
   An empty group is not shown. In a course's group the row's
   quiet line drops the course, which the heading says; in the frames group
   it keeps it. On the shipped content: 13 frames (12 main courses and a
-  soup), 38 main courses, 13 soups, 2 starters, 42 side dishes, 1
-  breakfast, 9 desserts, 3 baking, 121 rows. **What was decided and why:** the filter, the search and "Only with
+  soup), 38 main courses, 13 soups, 2 starters, 41 side dishes, 1
+  breakfast, 9 desserts, 3 baking, 120 rows (42 and 121 before 2026-12-02). **What was decided and why:** the filter, the search and "Only with
   what I have" only drop rows, and the groups are drawn from what is left;
   when one group is left (a course chosen that no frame has, such as dessert)
   the list is one list without a heading, since the heading would only
@@ -2211,15 +2215,15 @@ shipped, under the one filter, with:
   group, the order by name within a group, one group left gives no groups,
   the course filter leaving two groups (and, the control, one), the quiet
   line in a group, every course of the engine placed once; and the shipped
-  content: 121 entries, 13 frames first, the main courses next, the
+  content: 120 entries, 13 frames first, the main courses next, the
   courses in order), `e2e/cook-groups.mjs` (the real content and an empty
   notebook at 360 x 720, English and German: the headings in order with
   their counts and as headings of level 2, each list labelled by its
-  heading, 121 rows; "Main course" leaves two headings with 12 and 38 and
+  heading, 120 rows; "Main course" leaves two headings with 12 and 38 and
   the count line 50; "Soup" leaves two headings, the soup frame among the
   frames ("1 dish") and 13 soups; "Dessert" leaves 9 rows and no heading
   (the control; it was "Soup" until the soup frame came on 2026-11-24);
-  "Use up first" is one flat list of 121; the way back; no horizontal
+  "Use up first" is one flat list of 120; the way back; no horizontal
   scroll, 44 px targets; a kept frame: the tacos kept in the notebook
   stand under "Put together · 14 dishes" beside the shipped tacos after a
   reload, and, the control, a kept gratin in "Side dish"; the kept tacos
@@ -2533,7 +2537,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   nothing is counted), the coverage, and everything else behind the second
   tap. Before, figures were shown from two counted ingredients and a quarter of
   all (`MIN_COUNTED`, `MIN_SHARE`, removed), which let the herb omelette show 5
-  kcal from its salt and pepper. On the 135 shipped dishes 79 show figures (73 of 129 before the bowl and the soup frame, 17 of 68 before the own recipes of 2026-11-24, 9 of 48 before the recipes of 2026-11-23)
+  kcal from its salt and pepper. On the 134 shipped dishes 80 show figures (79 of 135 before the German classics of 1849, 73 of 129 before the bowl and the soup frame, 17 of 68 before the own recipes of 2026-11-24, 9 of 48 before the recipes of 2026-11-23)
   ([evaluation](nutrition-evaluation.md#figures-only-where-they-mean-something-2026-11-21)). **It never judges**: no
   "healthy", "high" or "low", no colour, no traffic light, no comparison with a
   daily value, no portion reference (none was found in a source that could be

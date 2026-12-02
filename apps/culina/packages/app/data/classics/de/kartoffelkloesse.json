@@ -1,37 +1,31 @@
 {
   "id": "kartoffelkloesse",
   "name": {
-    "en": "Fine potato dumplings",
-    "de": "Feine Kartoffelklöße"
+    "en": "Potato dumplings",
+    "de": "Kartoffelklöße"
   },
-  "originalName": "Nice Potato Dumplings, No. 26",
+  "originalName": "Kartoffelnklöße, No. 19",
   "country": "de",
   "vegetarian": true,
   "course": "side",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division O (Dumplings), No. 26",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Klöße, No. 19 (Kartoffelnklöße), p. 238",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=276",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 4,
     "basis": "settled"
   },
-  "units": {
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "kartoffelkloesse-dough",
       "name": {
-        "en": "Potato dumplings",
-        "de": "Kartoffelklöße"
+        "en": "Potato dumpling dough",
+        "de": "Kartoffelkloßteig"
       },
       "role": "main",
       "lines": [
@@ -42,12 +36,12 @@
             "id": "fdc-170028"
           },
           "note": {
-            "en": "2 soupplatefuls of grated potatoes, boiled the day before in their jackets.",
-            "de": "2 Suppenteller geriebene Kartoffeln, am Vortag in der Schale gekocht."
+            "en": "Floury potatoes, boiled in their skins the day before and grated.",
+            "de": "Mehlige Kartoffeln, am Vortag mit der Schale gekocht und gerieben."
           },
           "sourceNote": {
-            "en": "The book does not size a soupplateful: no amount.",
-            "de": "Das Buch gibt die Größe eines Suppentellers nicht an: keine Menge."
+            "en": "The source gives \"Zwei Suppenteller geriebener Kartoffeln\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „Zwei Suppenteller geriebener Kartoffeln“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -56,13 +50,9 @@
             "kind": "ingredient",
             "id": "fdc-group-wheat-flour-white"
           },
-          "note": {
-            "en": "4 basting spoonfuls of flour.",
-            "de": "4 Bratlöffel Mehl."
-          },
           "sourceNote": {
-            "en": "The book does not size a basting spoonful: no amount.",
-            "de": "Das Buch gibt die Größe eines Bratlöffels nicht an: keine Menge."
+            "en": "The source gives \"4 hölzerne Rührlöffel voll Mehl\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „4 hölzerne Rührlöffel voll Mehl“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -70,6 +60,10 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-171326"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -77,6 +71,10 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -85,19 +83,13 @@
             "kind": "ingredient",
             "id": "fdc-group-butter"
           },
-          "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "1 cupful of melted butter or lard"
-          },
-          "settled": true,
           "note": {
-            "en": "Melted butter is used.",
-            "de": "Zerlassene Butter wird verwendet."
+            "en": "Melted butter.",
+            "de": "Geschmolzene Butter."
           },
           "sourceNote": {
-            "en": "The source allows lard as the alternative.",
-            "de": "Die Quelle erlaubt Schmalz als Alternative."
+            "en": "The source gives \"eine Obertasse geschmolzener Butter\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „eine Obertasse geschmolzener Butter“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -109,7 +101,37 @@
           "amount": {
             "value": 6,
             "unit": "count",
-            "original": "6 eggs, the whites beaten to a froth"
+            "original": "6 Eier, das Weiße zu Schnee geschlagen"
+          }
+        },
+        {
+          "key": "brown-butter",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-butter"
+          },
+          "note": {
+            "en": "Browned butter for serving.",
+            "de": "Braune Butter zum Anrichten."
+          },
+          "sourceNote": {
+            "en": "The source says \"braune Butter nach Belieben\"; no amount.",
+            "de": "Die Quelle nennt „braune Butter nach Belieben“; keine Menge."
+          }
+        },
+        {
+          "key": "crumbs",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-174928"
+          },
+          "note": {
+            "en": "Grated bread, as you like.",
+            "de": "Geriebenes Brot, nach Belieben."
+          },
+          "sourceNote": {
+            "en": "The source says \"nach Belieben mit geriebenem Brod\"; no amount.",
+            "de": "Die Quelle nennt „nach Belieben mit geriebenem Brod“; keine Menge."
           }
         }
       ],
@@ -117,14 +139,14 @@
         {
           "text": {
             "en": "The day before, boil the potatoes in their skins and grate them.",
-            "de": "Am Vortag die Kartoffeln in der Schale kochen und reiben."
+            "de": "Am Vortag die Kartoffeln mit der Schale kochen und reiben."
           },
           "technique": "boil",
           "uses": ["potatoes"]
         },
         {
           "text": {
-            "en": "Beat the egg whites to a froth.",
+            "en": "Beat the egg whites until stiff.",
             "de": "Das Eiweiß zu Schnee schlagen."
           },
           "technique": "whip-egg-whites",
@@ -132,46 +154,38 @@
         },
         {
           "text": {
-            "en": "Stir the potatoes with the flour, the nutmeg, the salt, the melted butter and the eggs until well mixed.",
-            "de": "Die Kartoffeln mit Mehl, Muskatnuss, Salz, der zerlassenen Butter und den Eiern gut verrühren."
+            "en": "Stir everything well together: the potatoes, the flour, the nutmeg, the salt, the melted butter, the egg yolks and the beaten egg whites.",
+            "de": "Alles gut miteinander verrühren: Kartoffeln, Mehl, Muskat, Salz, geschmolzene Butter, Eigelb und den Eischnee."
           },
           "action": "stir",
           "uses": ["potatoes", "flour", "nutmeg", "salt", "fat", "eggs"]
         },
         {
           "text": {
-            "en": "Stir in the beaten egg whites.",
-            "de": "Den steifen Eischnee unterrühren."
-          },
-          "action": "stir",
-          "uses": ["eggs"]
-        },
-        {
-          "text": {
-            "en": "Shape the mixture into dumplings with a spoon.",
-            "de": "Die Masse mit einem Löffel zu Klößen formen."
+            "en": "Cut off dumplings with a spoon and put them into boiling salted water.",
+            "de": "Mit dem Löffel Klöße abstechen und in kochendes Salzwasser geben."
           },
           "technique": "shape-dumplings",
           "uses": ["potatoes"]
         },
         {
           "text": {
-            "en": "Cook the dumplings in boiling salted water.",
-            "de": "Die Klöße in kochendem Salzwasser garen."
+            "en": "Cook the dumplings for a quarter of an hour.",
+            "de": "Die Klöße eine Viertelstunde kochen."
           },
           "action": "cook",
-          "sourceNote": {
-            "en": "The source gives a fraction of an hour that is not legible in the scans.",
-            "de": "Die Quelle nennt einen Bruch einer Stunde; er ist in den Scans nicht lesbar."
+          "time": {
+            "value": 15,
+            "unit": "min"
           }
         },
         {
           "text": {
-            "en": "Serve with browned butter.",
-            "de": "Mit gebräunter Butter servieren."
+            "en": "Serve with browned butter and grated bread.",
+            "de": "Mit brauner Butter und geriebenem Brot anrichten."
           },
           "action": "serve",
-          "uses": ["fat"]
+          "uses": ["brown-butter", "crumbs"]
         }
       ]
     }
@@ -189,22 +203,16 @@
     {
       "what": "Number of persons",
       "value": "4",
-      "reason": "Our judgement: the source names no number of persons; the recipe is for 6 eggs and 1 cupful of fat.",
+      "reason": "Our judgement: the source names no number of persons; the recipe is for 6 eggs and 2 soup plates of potatoes.",
       "target": "persons"
-    },
-    {
-      "what": "Fat",
-      "value": "butter",
-      "reason": "Our choice: the source gives melted butter or lard; butter is used, so the dish contains no lard.",
-      "target": "kartoffelkloesse-dough/fat"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second edition: davidis.txt (German, No. 29, Feine Kartoffelklöße) and a second scan of the same printing (henriettedavidis01davi.html). Agreed: 6 eggs, whites beaten, 4 spoonfuls of flour, 1 cup of melted butter or fat, nutmeg, salt, potatoes boiled the day before, shaped with a spoon, browned butter. Changed: cooking time removed (English garbled, German readings differ); 'fold in' is now 'stir in', as the source says stir all together. Not legible: the cooking time."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "Serve with currant juice instead of browned butter if liked; the source gives it as an alternative and it is not transcribed. The source sizes the potatoes and the flour only in soupplates and basting spoons, which are not given in units: they are written without amount. The book's version No. 20, with butter, egg yolks and bread, is not used.",
-    "de": "Statt gebräunter Butter kann man auch Johannisbeersaft dazu reichen; die Quelle nennt ihn als Alternative, er ist hier nicht übertragen. Kartoffeln und Mehl sind nur in Suppentellern und Bratlöffeln angegeben, die sich nicht in Mengen umrechnen lassen: Sie stehen ohne Menge."
+    "en": "No. 19 only. The book's No. 20 (large potato dumplings with bread, butter and egg yolks) and its other potato dumplings are not used. The book gives no size of the Suppenteller, the Rührlöffel or the Obertasse, so those lines have no amount.",
+    "de": "Nur Nr. 19. Nr. 20 des Buches (große Kartoffelklöße mit Brot, Butter und Eigelb) und andere Kloßrezepte sind nicht verwendet. Das Buch nennt keine Größe von Suppenteller, Rührlöffel oder Obertasse, daher haben diese Zeilen keine Menge."
   }
 }

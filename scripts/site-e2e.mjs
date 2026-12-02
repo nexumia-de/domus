@@ -251,7 +251,7 @@ try {
 
   // Culina hands what a dish lacks to the shopping list, and Emptio shows it (Culina's roadmap
   // goal 11). Four eggs in Culina's stock (its test hook `?e2e-store`, as Culina's own browser
-  // checks stock it); Frikandelle for 4 then lacks six ingredients. Not proved here: two spaces,
+  // checks stock it); Frikandelle for 4 then lacks several ingredients. Not proved here: two spaces,
   // a storage, another device; Emptio's native app.
   const cook = await context.newPage();
   await cook.goto(`${origin}/culina/?e2e-store#/classic/frikandelle`);

@@ -66,6 +66,16 @@ The table is data: `packages/engine/data/units.json`. Its ids are those
 of `amountUnit` in `common.schema.json`; a test fails if they differ.
 The base of mass is the gram, of volume the millilitre.
 
+Old measures of the sources are a second table,
+`packages/engine/data/source-units.json` (`pr-pfund`, `pr-loth` and
+`pr-quart`, the Prussian pound, Loth and Quart of the ordinance of 16 May
+1816, each with its source, [Davidis 1849](davidis-1849.md#the-units)). It
+is read only for the source amounts of a classic (`resolveSourceUnit`,
+after `units.json` and before the classic's own `units`); it is not part of
+`amountUnit`, so no stored amount, editor or exchange file can carry these
+ids. A classic that defines one of these words itself is refused
+(`unit-shadows`).
+
 | Unit        | Kind   | Factor to base | Definition                                          |
 | ----------- | ------ | -------------- | --------------------------------------------------- |
 | `g`         | mass   | 1              | canonical                                           |

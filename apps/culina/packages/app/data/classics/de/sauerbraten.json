@@ -1,46 +1,30 @@
 {
   "id": "sauerbraten",
   "name": {
-    "en": "Sour beef (Sauerbraten)",
+    "en": "Sauerbraten",
     "de": "Sauerbraten"
   },
-  "originalName": "Sour Beef (Sauerbraten)",
+  "originalName": "Sauerbraten, No. 7 (made like Beef à la Mode, No. 6)",
   "country": "de",
   "vegetarian": false,
   "course": "main",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Meats (Division D), beef, No. 9 (German Nr. 11); pages 99-100",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Fleischspeisen aller Art, No. 7 (Sauerbraten), p. 175, with the method of No. 6 (Beef à la Mode), p. 174-175",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=213",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
-    "value": 6,
+    "value": 10,
     "basis": "settled"
-  },
-  "units": {
-    "pound": {
-      "kind": "mass",
-      "factor": 453.59237,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary pound of units.json (453.59237 g). A judgement."
-    },
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    },
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    }
   },
   "components": [
     {
       "id": "sauerbraten-roast",
       "name": {
-        "en": "Sour beef (Sauerbraten)",
+        "en": "Sauerbraten",
         "de": "Sauerbraten"
       },
       "role": "main",
@@ -52,14 +36,14 @@
             "id": "fdc-168694"
           },
           "amount": {
-            "value": 5,
-            "max": 6,
-            "unit": "pound",
-            "original": "a piece weighing from 5 to 6 pounds"
+            "value": 8,
+            "max": 10,
+            "unit": "pr-pfund",
+            "original": "Ein Stück von 8—10 Pfund aus der Kluft, oder ... das Schwanzstück"
           },
           "note": {
-            "en": "A good, fat piece from the round; the weight is given in the method.",
-            "de": "Ein gutes, fettes Stück aus der Keule; das Gewicht steht im Verfahren."
+            "en": "A piece from the round or the rump of a young ox.",
+            "de": "Ein Stück aus der Kluft oder das Schwanzstück eines jungen Ochsen."
           }
         },
         {
@@ -68,56 +52,13 @@
             "kind": "ingredient",
             "id": "fdc-group-vinegar"
           },
-          "sourceNote": {
-            "en": "No volume given; the source says vinegar in the marinade and spiced vinegar for the gravy.",
-            "de": "Keine Menge angegeben; die Quelle nennt Essig für die Beize und gewürzten Essig für die Soße."
-          }
-        },
-        {
-          "key": "bay",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-170917"
-          }
-        },
-        {
-          "key": "clove",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-171321"
-          }
-        },
-        {
-          "key": "allspice",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-171315"
-          }
-        },
-        {
-          "key": "juniper",
-          "wanted": {
-            "en": "Juniper berries",
-            "de": "Wacholderbeeren"
-          },
           "note": {
-            "en": "Perhaps a few.",
-            "de": "Vielleicht einige."
+            "en": "Beer vinegar, in which the meat lies for about 8 days.",
+            "de": "Bieressig, in dem das Fleisch etwa 8 Tage liegt."
           },
           "sourceNote": {
-            "en": "The source says it is optional.",
-            "de": "Die Quelle sagt, es sei freigestellt."
-          }
-        },
-        {
-          "key": "fat-pork",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-167811"
-          },
-          "note": {
-            "en": "For the lardoons, cut into finger-long strips.",
-            "de": "Für die Spickstreifen, fingerlang geschnitten."
+            "en": "The source says \"etwa 8 Tage in Bieressig\"; no volume.",
+            "de": "Die Quelle nennt „etwa 8 Tage in Bieressig“; keine Menge."
           }
         },
         {
@@ -125,6 +66,10 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -132,33 +77,57 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-170931"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "allspice",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-171315"
+          },
+          "note": {
+            "en": "Nelkenpfeffer.",
+            "de": "Nelkenpfeffer."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
           "key": "fat",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-group-fat"
+            "id": "fdc-group-butter"
+          },
+          "amount": {
+            "value": 0.25,
+            "unit": "pr-pfund",
+            "original": "etwa ¼ Pfund gutes Nierenfett oder Butter"
           },
           "sourceNote": {
-            "en": "The source says good fat; no kind is named.",
-            "de": "Die Quelle sagt gutes Fett; welche Sorte, steht nicht da."
-          }
+            "en": "The source allows kidney suet or butter; butter is our choice.",
+            "de": "Die Quelle lässt Nierenfett oder Butter zu; Butter ist unsere Wahl."
+          },
+          "settled": true
         },
         {
           "key": "flour",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-168894"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "tablespoonful",
-            "original": "a heaping tablespoonful of flour"
+            "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "Heaping tablespoonful, browned in the fat.",
-            "de": "Gehäufter Esslöffel, in dem Fett gebräunt."
+            "en": "To turn the meat in before browning.",
+            "de": "Zum Wenden des Fleischs vor dem Anbraten."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -168,8 +137,42 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "Boiling water, enough to cover the meat; more if needed while braising.",
-            "de": "Kochendes Wasser, so viel, dass das Fleisch bedeckt ist; beim Schmoren bei Bedarf mehr."
+            "en": "Boiling, enough to cover the meat by a good half.",
+            "de": "Kochend, so viel, dass das Fleisch reichlich zur Hälfte bedeckt ist."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "thin-water",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-173647"
+          },
+          "note": {
+            "en": "A little, if the sauce is too thick.",
+            "de": "Ein wenig, wenn die Sauce zu dick ist."
+          },
+          "sourceNote": {
+            "en": "The source says \"etwas Wasser\"; no amount.",
+            "de": "Die Quelle nennt „etwas Wasser“; keine Menge."
+          }
+        },
+        {
+          "key": "onion",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-170000"
+          },
+          "note": {
+            "en": "A few, finely sliced.",
+            "de": "Einige, fein geschnitten."
+          },
+          "sourceNote": {
+            "en": "The source says \"einige fein geschnittene Zwiebeln\"; no number.",
+            "de": "Die Quelle nennt „einige fein geschnittene Zwiebeln“; keine Zahl."
           }
         },
         {
@@ -181,220 +184,107 @@
           "amount": {
             "value": 2,
             "unit": "count",
-            "original": "2 small carrots"
+            "original": "2 Möhren"
           }
         },
         {
-          "key": "onion",
+          "key": "bay",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-170000"
+            "id": "fdc-170917"
           },
           "amount": {
-            "value": 3,
-            "max": 4,
+            "value": 2,
+            "max": 3,
             "unit": "count",
-            "original": "3 to 4 large onions"
-          },
-          "note": {
-            "en": "Added only when cooking starts, as onions harden in vinegar.",
-            "de": "Erst beim Kochen zugeben, da Zwiebeln im Essig hart werden."
+            "original": "zwei bis 3 Lorberblätter"
           }
         },
         {
-          "key": "rye",
+          "key": "potato-flour",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-172684"
+            "id": "fdc-168446"
           },
           "note": {
-            "en": "A piece of rye bread crust.",
-            "de": "Ein Stück Roggenbrotkruste."
+            "en": "A little, if the sauce is too thin.",
+            "de": "Ein wenig, wenn die Sauce zu dünn ist."
           },
           "sourceNote": {
-            "en": "The source gives no size.",
-            "de": "Die Quelle nennt keine Größe."
-          }
-        },
-        {
-          "key": "cream",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-cream"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "a cupful of sweet cream"
-          },
-          "note": {
-            "en": "Put in during the last half hour.",
-            "de": "In der letzten halben Stunde zugeben."
-          },
-          "sourceNote": {
-            "en": "The source says it greatly improves the gravy.",
-            "de": "Die Quelle sagt, es verbessert die Soße sehr."
-          }
-        },
-        {
-          "key": "milk",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-milk"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "a cupful of milk"
-          },
-          "note": {
-            "en": "Only if the gravy is too sour and brown enough.",
-            "de": "Nur, wenn die Soße zu sauer und braun genug ist."
+            "en": "The source says \"ein wenig Kartoffelmehl\"; no amount.",
+            "de": "Die Quelle nennt „ein wenig Kartoffelmehl“; keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Freshen the meat first.",
-            "de": "Das Fleisch zuerst auffrischen."
-          },
-          "action": "prepare",
-          "uses": ["beef"]
-        },
-        {
-          "text": {
-            "en": "Bring the vinegar to the boil with the bay leaves, cloves, allspice and juniper berries; if the vinegar is very sharp, add a little water. Pour it hot over the meat so that the juices stay in.",
-            "de": "Den Essig mit Lorbeerblättern, Nelken, Piment und Wacholderbeeren aufkochen; ist der Essig sehr scharf, etwas Wasser zugeben. Heiß über das Fleisch gießen, damit der Saft im Fleisch bleibt."
+            "en": "Lay the meat in beer vinegar for about 8 days.",
+            "de": "Das Fleisch etwa 8 Tage in Bieressig legen."
           },
           "technique": "marinate",
-          "uses": ["vinegar", "bay", "clove", "allspice", "juniper", "beef"]
+          "uses": ["beef", "vinegar"]
         },
         {
           "text": {
-            "en": "Keep the meat uncovered in a cool place for 3 to 4 days in summer, or 8 to 10 days in winter.",
-            "de": "Das Fleisch unbedeckt an einem kühlen Ort lagern: 3 bis 4 Tage im Sommer, 8 bis 10 Tage im Winter."
-          },
-          "action": "stand",
-          "uses": ["beef"]
-        },
-        {
-          "text": {
-            "en": "Turn the meat often, but not with the hands.",
-            "de": "Das Fleisch oft wenden, aber nicht mit den Händen."
-          },
-          "action": "turn",
-          "uses": ["beef"]
-        },
-        {
-          "text": {
-            "en": "Cut the pork fat into strips as long as a finger and roll them in salt, pepper and ground cloves.",
-            "de": "Den Speck in fingerlange Streifen schneiden und in Salz, Pfeffer und gemahlenen Nelken wälzen."
-          },
-          "technique": "knife-cuts",
-          "uses": ["fat-pork", "salt", "pepper", "clove"]
-        },
-        {
-          "text": {
-            "en": "Prick the meat all over with a sharp knife and push the strips into it.",
-            "de": "Das Fleisch mit einem scharfen Messer überall einstechen und die Streifen hineinstecken."
-          },
-          "action": "prepare",
-          "uses": ["beef", "fat-pork"]
-        },
-        {
-          "text": {
-            "en": "Sprinkle a little more salt over the meat; salting heavily makes it tough.",
-            "de": "Noch etwas Salz über das Fleisch streuen; viel Salz macht es zäh."
+            "en": "Beat the meat well and rub it with salt, pepper and allspice.",
+            "de": "Das Fleisch gut klopfen und mit Salz, Pfeffer und Nelkenpfeffer einreiben."
           },
           "action": "season",
-          "uses": ["salt", "beef"]
+          "uses": ["beef", "salt", "pepper", "allspice"]
         },
         {
           "text": {
-            "en": "Heat plenty of fat in an iron pot and brown the meat on all sides, turning it often.",
-            "de": "Viel Fett in einem eisernen Topf heiß werden lassen und das Fleisch auf allen Seiten anbraten, oft wenden."
+            "en": "Heat the fat in a pot until it is yellow, turn the meat in flour and put it in. Turn it now and then without piercing it, until it is yellow on all sides.",
+            "de": "Das Fett im Topf gelb werden lassen, das Fleisch in Mehl wenden und hineinlegen. Es zuweilen drehen, ohne hineinzustechen, bis es von allen Seiten gelb ist."
           },
           "technique": "sear",
-          "uses": ["fat", "beef"]
+          "uses": ["fat", "flour", "beef"]
         },
         {
           "text": {
-            "en": "Brown the heaping tablespoonful of flour in the fat.",
-            "de": "Den gehäuften Esslöffel Mehl im Fett bräunen."
-          },
-          "technique": "roux",
-          "uses": ["flour", "fat"]
-        },
-        {
-          "text": {
-            "en": "Pour in enough boiling water to cover the meat and cover the pot at once.",
-            "de": "So viel kochendes Wasser zugießen, dass das Fleisch bedeckt ist, und den Topf sofort zudecken."
+            "en": "Pour in boiling water so that the meat is covered by a good half, add the onions, the carrots and the bay leaves, and cover the pot quickly and tightly.",
+            "de": "So viel kochendes Wasser zugießen, dass das Fleisch reichlich zur Hälfte bedeckt ist, Zwiebeln, Möhren und Lorbeerblätter dazugeben und den Topf schnell fest zudecken."
           },
           "action": "pour",
-          "uses": ["water", "beef"]
+          "uses": ["water", "onion", "carrot", "bay"],
+          "sourceNote": {
+            "en": "No. 6 adds pickled cucumbers after two hours; No. 7 says to add the onions, carrots and bay leaves \"gleich\" (at once) instead.",
+            "de": "Nr. 6 gibt nach zwei Stunden saure Gurken dazu; Nr. 7 sagt, statt ihrer „gleich“ (sofort) Zwiebeln, Möhren und Lorbeerblätter dazuzugeben."
+          }
         },
         {
           "text": {
-            "en": "After a few minutes add the carrots, the onions, the rye bread crust and, if needed, some of the spiced vinegar.",
-            "de": "Nach wenigen Minuten Möhren, Zwiebeln, die Roggenbrotkruste und bei Bedarf etwas von dem gewürzten Essig zugeben."
-          },
-          "action": "add",
-          "uses": ["carrot", "onion", "rye", "vinegar"]
-        },
-        {
-          "text": {
-            "en": "Close the pot tightly and cook slowly, turning the meat, for about 2 to 2.5 hours. Add a little boiling water if needed.",
-            "de": "Den Topf fest verschließen und langsam schmoren, dabei das Fleisch wenden, etwa 2 bis 2,5 Stunden. Bei Bedarf etwas kochendes Wasser zugeben."
+            "en": "Cook gently, not too fast. After 2 hours turn the meat.",
+            "de": "Nicht zu rasch kochen. Nach 2 Stunden das Fleisch umdrehen."
           },
           "technique": "braise",
+          "uses": ["beef"],
           "time": {
             "value": 2,
-            "to": 2.5,
             "unit": "h"
-          },
-          "uses": ["beef", "water"]
+          }
         },
         {
           "text": {
-            "en": "In the last half hour of cooking, add the sweet cream.",
-            "de": "In der letzten halben Stunde des Garens den süßen Rahm zugeben."
+            "en": "Cover again and cook on until the meat is soft; the book says this usually takes 3 hours in all.",
+            "de": "Wieder zudecken und weiterkochen, bis das Fleisch weich ist; das Buch sagt, das dauere gewöhnlich 3 Stunden."
           },
-          "action": "add",
-          "time": {
-            "value": 30,
-            "unit": "min"
-          },
-          "uses": ["cream"]
-        },
-        {
-          "text": {
-            "en": "Put the meat on a warm dish in the oven while you prepare the gravy.",
-            "de": "Das Fleisch auf eine warme Platte legen und im Ofen warmhalten, während die Soße zubereitet wird."
-          },
-          "action": "set-aside",
+          "technique": "braise",
           "uses": ["beef"]
         },
         {
           "text": {
-            "en": "If the gravy is too thick, thin it with water. If it is not thick enough, stir in a little flour.",
-            "de": "Ist die Soße zu dick, mit Wasser verdünnen. Ist sie nicht dick genug, etwas Mehl einrühren."
+            "en": "Take the meat out and skim most of the fat from the sauce. If the sauce is too thick, stir in a little water; otherwise thicken it with a little potato flour.",
+            "de": "Das Fleisch herausnehmen und das Fett größtenteils von der Sauce nehmen. Ist die Sauce zu dick, etwas Wasser einrühren, sonst ein wenig Kartoffelmehl."
           },
           "action": "stir",
-          "uses": ["water", "flour"]
+          "uses": ["thin-water", "potato-flour"]
         },
         {
           "text": {
-            "en": "If the gravy is too sour and brown enough, add a cupful of milk, pass it through a sieve and boil it quickly.",
-            "de": "Ist die Soße zu sauer und braun genug, eine Tasse Milch zugeben, durch ein Sieb streichen und schnell aufkochen."
-          },
-          "action": "strain",
-          "uses": ["milk"]
-        },
-        {
-          "text": {
-            "en": "Pour part of the gravy over the meat and serve the rest in a gravy boat.",
-            "de": "Einen Teil der Soße über das Fleisch gießen und den Rest in einer Soßenschüssel reichen."
+            "en": "Pour a few spoonfuls of the creamy sauce over the meat and serve the rest with it.",
+            "de": "Einige Löffel der sämigen Sauce über das Fleisch geben und die übrige dazu reichen."
           },
           "action": "serve",
           "uses": ["beef"]
@@ -414,17 +304,23 @@
   "settled": [
     {
       "what": "Number of persons",
-      "value": "6",
-      "reason": "Our judgement: the source names no number of persons; the roast of 5 to 6 pounds is taken for 6 persons.",
+      "value": "10",
+      "reason": "Our judgement: the source names no number of persons; a roast of 8 to 10 Pfund is taken for 10 persons.",
       "target": "persons"
+    },
+    {
+      "what": "Fat",
+      "value": "butter",
+      "reason": "Our choice: the source gives kidney suet or butter.",
+      "target": "sauerbraten-roast/fat"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check (second agent) against the German edition, Nr. 11, davidis.txt 14855-14946. Agreed: 5-6 Pfund, 3-4 and 8-10 days, 2 carrots, 3-4 onions, flour, cupful of sweet cream, milk, the steps. Time 2 to 2.5 h: the German '2-2!/s' (the book's half sign) confirms 2.5. Differs: lardoon spice is Nelkenpfeffer (German, usually allspice) against ground cloves; English kept. Added: water if the vinegar is very sharp. Nothing removed."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "The basic form of No. 9 only. The variants of the same recipe (honeycake instead of carrots and onions, the roast in pork fat with sour cream and juniper) are not transcribed. The book's German number is Nr. 11; the English edition numbers the beef recipes differently.",
-    "de": "Nur die Grundform der Nr. 9. Die Abwandlungen im selben Rezept (Honigkuchen statt Möhren und Zwiebeln, Braten in Schweinefett mit saurer Sahne und Wacholder) sind nicht übertragen. Die deutsche Nummer ist Nr. 11; die englische Ausgabe nummeriert die Rindfleischrezepte anders."
+    "en": "No. 7 is made like No. 6 (Beef à la Mode), whose method is transcribed here. Not transcribed: the pickles of No. 6 (No. 7 takes onions, carrots and bay leaves instead), the truffles, mushrooms and chestnuts when it is served as a ragout, the sour apples (\"einige saure Aepfel sind gut daran\"), and No. 8, a Sauerbraten prepared like game with sour cream.",
+    "de": "Nr. 7 wird wie Nr. 6 (Beef à la Mode) gemacht; deren Verfahren ist hier übertragen. Nicht übertragen: die sauren Gurken von Nr. 6 (Nr. 7 nimmt stattdessen Zwiebeln, Möhren und Lorbeerblätter), Trüffeln, Champignons und Kastanien bei der Verwendung als Voressen, die sauren Äpfel („einige saure Aepfel sind gut daran“) und Nr. 8, ein wie Wild zubereiteter Sauerbraten mit saurer Sahne."
   }
 }

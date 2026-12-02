@@ -1,43 +1,32 @@
 {
   "id": "eierkuchen",
+  "kind": "base",
   "name": {
     "en": "Egg pancake (omelette)",
     "de": "Eierkuchen (Omelett)"
   },
-  "originalName": "Omelette, No. 1",
-  "kind": "base",
+  "originalName": "Omelette (Eierkuchen), No. 55",
   "country": "de",
   "vegetarian": true,
   "course": "main",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division K, No. 6",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Eier-, Milch- und Mehl-Speisen, No. 55 (Omelette), p. 150; the batter by reference to No. 52 on the same page",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=188",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 4,
     "basis": "settled"
   },
-  "units": {
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    },
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "eierkuchen-batter",
       "name": {
-        "en": "Egg pancake (omelette)",
-        "de": "Eierkuchen (Omelett)"
+        "en": "Egg pancake batter",
+        "de": "Eierkuchenteig"
       },
       "role": "main",
       "lines": [
@@ -50,27 +39,22 @@
           "amount": {
             "value": 8,
             "unit": "count",
-            "original": "8 fresh eggs"
+            "original": "8 ganze Eier"
           }
         },
         {
-          "key": "starch",
+          "key": "flour",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-169698"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "tablespoonful",
-            "original": "1 heaping tablespoonful"
+            "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "Heaping tablespoonful.",
-            "de": "Ein gehäufter Esslöffel."
+            "en": "One spoonful of flour.",
+            "de": "Ein Esslöffel Mehl."
           },
           "sourceNote": {
-            "en": "The source allows fine flour or cornstarch.",
-            "de": "Die Quelle lässt feinstes Mehl oder Stärke zu."
+            "en": "The source gives \"1 Eßlöffel Mehl\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „1 Eßlöffel Mehl“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -80,27 +64,9 @@
             "id": "fdc-group-milk"
           },
           "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "1 large cupful of warm milk"
-          },
-          "note": {
-            "en": "Large cupful of warm milk, mixed with a little water.",
-            "de": "Eine große Tasse warme Milch, mit etwas Wasser verdünnt."
-          }
-        },
-        {
-          "key": "water",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-173647"
-          }
-        },
-        {
-          "key": "mace",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-170927"
+            "value": 0.25,
+            "unit": "pr-quart",
+            "original": "¼ Maß Milch (zu jedem Ei 2 Eßlöffel voll gerechnet)"
           }
         },
         {
@@ -108,6 +74,10 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source says \"etwas Salz\"; no amount.",
+            "de": "Die Quelle nennt „etwas Salz“; keine Menge."
           }
         },
         {
@@ -115,68 +85,78 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-group-butter"
-          }
+          },
+          "note": {
+            "en": "For the pan.",
+            "de": "Für die Pfanne."
+          },
+          "sourceNote": {
+            "en": "No. 55 names no fat; No. 52, to which it refers, bakes in butter. Butter is our choice.",
+            "de": "Nr. 55 nennt kein Fett; Nr. 52, auf die sie verweist, backt in Butter. Butter ist unsere Wahl."
+          },
+          "settled": true
         },
         {
           "key": "sugar",
           "ref": {
             "kind": "ingredient",
             "id": "fdc-group-sugars"
-          }
-        },
-        {
-          "key": "cinnamon",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-171320"
+          },
+          "note": {
+            "en": "To sprinkle over.",
+            "de": "Zum Bestreuen."
+          },
+          "sourceNote": {
+            "en": "The source says \"mit Zucker bestreut\"; no amount.",
+            "de": "Die Quelle nennt „mit Zucker bestreut“; keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Beat the eggs, the starch, the milk with a little water, the mace and the salt thoroughly.",
-            "de": "Eier, Stärke, Milch mit etwas Wasser, Muskatblüte (Macis) und Salz gründlich schlagen."
+            "en": "Beat the eggs, the flour, the milk and the salt together.",
+            "de": "Eier, Mehl, Milch und Salz zusammen verschlagen."
           },
           "action": "whisk",
-          "uses": ["egg", "starch", "milk", "water", "mace", "salt"]
+          "uses": ["egg", "flour", "milk", "salt"]
         },
         {
           "text": {
-            "en": "Melt the butter in the pan over low heat.",
-            "de": "Die Butter bei schwacher Hitze in der Pfanne schmelzen."
+            "en": "Melt the butter in the pan.",
+            "de": "Die Butter in der Pfanne zerlassen."
           },
           "action": "melt",
           "uses": ["butter"]
         },
         {
           "text": {
-            "en": "Pour in the batter and spread it with a spoon.",
-            "de": "Den Teig in die Pfanne gießen und mit dem Löffel verteilen."
+            "en": "Pour in the batter.",
+            "de": "Den Teig in die Pfanne gießen."
           },
           "action": "pour",
-          "uses": ["egg", "starch", "milk", "water", "mace", "salt"]
+          "uses": ["egg", "flour", "milk", "salt"]
         },
         {
           "text": {
-            "en": "Cook over low heat until the top is dry and the edge has come away from the pan. It stays very soft: do not turn it.",
-            "de": "Bei schwacher Hitze garen, bis die Oberseite trocken ist und sich der Eierkuchen am Rand von der Pfanne löst. Er bleibt ganz weich: nicht wenden."
+            "en": "Cook the omelette lightly on one side only.",
+            "de": "Den Eierkuchen nur auf einer Seite leicht backen."
           },
           "technique": "pan-fry",
           "uses": ["butter"]
         },
         {
           "text": {
-            "en": "Sprinkle sugar and cinnamon over it.",
-            "de": "Zucker und Zimt darüberstreuen."
+            "en": "Sprinkle sugar over it.",
+            "de": "Mit Zucker bestreuen."
           },
           "action": "sprinkle",
-          "uses": ["sugar", "cinnamon"]
+          "uses": ["sugar"]
         },
         {
           "text": {
-            "en": "Put it on a plate and fold it.",
-            "de": "Auf einen Teller legen und zusammenschlagen."
+            "en": "Serve.",
+            "de": "Anrichten."
           },
           "action": "serve"
         }
@@ -196,16 +176,22 @@
     {
       "what": "Number of persons",
       "value": "4",
-      "reason": "Our judgement: the source names no number of persons; the recipe is for 8 eggs.",
+      "reason": "Our judgement: the source names no number of persons; the batter is for 8 eggs (No. 52, to which No. 55 refers).",
       "target": "persons"
+    },
+    {
+      "what": "Fat",
+      "value": "butter",
+      "reason": "Our choice: No. 55 names no fat for the pan; butter, as in No. 52.",
+      "target": "eierkuchen-batter/butter"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check against the German 1897 Milwaukee edition (scan davidis.txt, lines 29090-29099, recipe 6, Nr. 1). Agreed: 8 eggs, 1 heaped spoon of starch or fine flour, mace, salt, butter, sugar, cinnamon, the steps. Differs: the German says oblong dish (längliche Schüssel), the English plate; the English is used. Milk amount not legible in the German scan (\",t Qt\"); it rests on the English edition alone."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "The plain version only; the variants with cranberries and smoked meat or tongue are not transcribed. The low heat is stated in the German edition of the book only.",
-    "de": "Nur die einfache Form; die Varianten mit Preiselbeeren sowie Rauchfleisch oder Zunge sind nicht übertragen. Die schwache Hitze steht nur in der deutschen Ausgabe des Buches."
+    "en": "The plain version only; the variants with chives, sausage, smoked meat or smoked tongue (the sugar is then left out) are not transcribed. The batter is by reference to No. 52: 8 eggs, 1 Eßlöffel flour, salt and ¼ Maß milk, \"2 Eßlöffel voll\" of milk to each egg. The book gives no size of the Eßlöffel, so the flour has no amount.",
+    "de": "Nur die einfache Fassung; die Abwandlungen mit Schnittlauch, Wurst, Rauchfleisch oder Rauchzunge (dann ohne Zucker) sind nicht übertragen. Der Teig verweist auf Nr. 52: 8 Eier, 1 Eßlöffel Mehl, Salz und ¼ Maß Milch, „zu jedem Ei 2 Eßlöffel voll“ Milch. Das Buch nennt keine Größe des Eßlöffels, daher hat das Mehl keine Menge."
   }
 }

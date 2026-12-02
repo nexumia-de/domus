@@ -5,37 +5,21 @@
     "en": "Yeast ring cake",
     "de": "Napfkuchen"
   },
-  "originalName": "Sweet Cake (\"Rodon Kuchen\"), No. 90; index: Napfkuchen (\"Rodon-Kuchen\")",
+  "originalName": "Feiner Rodon- oder Schneckenkuchen, No. 1",
   "country": "de",
   "vegetarian": true,
   "course": "baking",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division S (Pastry, Cakes, Etc.), No. 90; the rising as given under No. 1 (General Directions)",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Backwerk, No. 102 (Feiner Rodon- oder Schneckenkuchen, No. 1), p. 316",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=354",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
-    "value": 8,
+    "value": 12,
     "basis": "settled"
-  },
-  "units": {
-    "pound": {
-      "kind": "mass",
-      "factor": 453.59237,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"; preface: the German metrical measures \"have been changed to conform to those in vogue\" in the United States); taken as the US customary (avoirdupois) pound of units.json (453.59237 g). A judgement."
-    },
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    },
-    "teaspoonful": {
-      "kind": "volume",
-      "factor": 4.92892159375,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary teaspoon of units.json, one third of a tablespoon (4.92892159375 ml). A judgement."
-    }
   },
   "components": [
     {
@@ -47,26 +31,43 @@
       "role": "main",
       "lines": [
         {
-          "key": "flour",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-wheat-flour-white"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "pound",
-            "original": "1 pound of sifted flour"
-          }
-        },
-        {
           "key": "butter",
           "ref": {
             "kind": "ingredient",
             "id": "fdc-group-butter"
           },
+          "amount": {
+            "value": 0.75,
+            "unit": "pr-pfund",
+            "original": "Drei Viertel Pfund Butter"
+          }
+        },
+        {
+          "key": "yolks",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-egg-yolk"
+          },
+          "amount": {
+            "value": 20,
+            "unit": "count",
+            "original": "20 Eier ... 20 Eidotter"
+          },
           "sourceNote": {
-            "en": "The source reads \"% pound of freshened butter\". The fraction is not legible in either text, so no amount is given.",
-            "de": "Die Quelle nennt „% Pfund frisch gemachte Butter“. Der Bruch ist in beiden Texten nicht lesbar, daher keine Menge."
+            "en": "The list says \"20 Eier\"; the method stirs in 20 yolks and folds in the froth of 15 whites. 20 yolks and 15 whites are used.",
+            "de": "Die Zutatenliste nennt „20 Eier“; die Anweisung rührt 20 Eidotter ein und zieht den Schaum von 15 Eiweiß unter. Verwendet werden 20 Eigelb und 15 Eiweiß."
+          }
+        },
+        {
+          "key": "whites",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-egg-white"
+          },
+          "amount": {
+            "value": 15,
+            "unit": "count",
+            "original": "der steife Schaum von 15 Eier"
           }
         },
         {
@@ -75,13 +76,14 @@
             "kind": "ingredient",
             "id": "fdc-170568"
           },
+          "amount": {
+            "value": 0.25,
+            "unit": "pr-pfund",
+            "original": "¼ Pfund gröblich gestoßener Mandeln"
+          },
           "note": {
             "en": "Coarsely pounded.",
             "de": "Grob gestoßen."
-          },
-          "sourceNote": {
-            "en": "The source reads \"% pound\". The fraction is not legible in either text (the German edition's \"4 Pfd.\" is not one half), so no amount is given.",
-            "de": "Die Quelle nennt „% Pfund“. Der Bruch ist in keinem der beiden Texte lesbar (die deutsche Ausgabe nennt „4 Pfd.“), daher keine Menge."
           }
         },
         {
@@ -90,21 +92,26 @@
             "kind": "ingredient",
             "id": "fdc-group-sugars"
           },
-          "sourceNote": {
-            "en": "The source reads \"% pound of sugar\"; the fraction is not legible in either text, so no amount is given.",
-            "de": "Die Quelle nennt „% Pfund Zucker“; der Bruch ist in keinem der beiden Texte lesbar, daher keine Menge."
+          "amount": {
+            "value": 0.25,
+            "unit": "pr-pfund",
+            "original": "¼ Pfund Zucker"
           }
         },
         {
-          "key": "eggs",
+          "key": "flour",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-group-egg-whole"
+            "id": "fdc-group-wheat-flour"
           },
           "amount": {
-            "value": 9,
-            "unit": "count",
-            "original": "9 fresh eggs"
+            "value": 1,
+            "unit": "pr-pfund",
+            "original": "1 Pfund warmgestandenes Mehl"
+          },
+          "note": {
+            "en": "Flour that has stood in a warm place.",
+            "de": "Mehl, das warm gestanden hat."
           }
         },
         {
@@ -114,17 +121,25 @@
             "id": "fdc-group-milk"
           },
           "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "1 cupful of fresh warm milk"
+            "value": 0.125,
+            "unit": "pr-quart",
+            "original": "⅛ Maß lauwarmer Milch"
           },
           "note": {
-            "en": "Fresh warm milk.",
-            "de": "Frische, warme Milch."
+            "en": "Lukewarm; the yeast is dissolved in it.",
+            "de": "Lauwarm; die Hefe wird darin aufgelöst."
+          }
+        },
+        {
+          "key": "yeast",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-175043"
           },
-          "sourceNote": {
-            "en": "The German edition's quantity is not clearly legible (\"d Dt.\"). The source's 1 cupful stands.",
-            "de": "Die Menge der deutschen Ausgabe ist nicht eindeutig lesbar („d Dt.“). Es gilt die 1 Tasse der Quelle."
+          "amount": {
+            "value": 3,
+            "unit": "pr-loth",
+            "original": "3 Loth Hefen"
           }
         },
         {
@@ -135,53 +150,11 @@
           },
           "note": {
             "en": "Grated peel of a lemon.",
-            "de": "Geriebene Schale einer Zitrone."
-          }
-        },
-        {
-          "key": "salt",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-173468"
-          },
-          "amount": {
-            "value": 0.5,
-            "unit": "teaspoonful",
-            "original": "% teaspoonful of salt"
+            "de": "Abgeriebene Schale einer Zitrone."
           },
           "sourceNote": {
-            "en": "Read as one half: the English text shows a damaged fraction (\"%\"), the German edition shows one half (\"½ Theelöffel\").",
-            "de": "Als ein halber Teelöffel gelesen: der englische Text zeigt einen verstümmelten Bruch, die deutsche Ausgabe ½ Theelöffel."
-          }
-        },
-        {
-          "key": "yeast",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-175043"
-          },
-          "note": {
-            "en": "The yeast is dissolved before it goes into the dough.",
-            "de": "Die Hefe wird vor dem Einrühren aufgelöst."
-          },
-          "sourceNote": {
-            "en": "The source gives no quantity.",
-            "de": "Die Quelle nennt keine Menge."
-          }
-        },
-        {
-          "key": "roll",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-174928"
-          },
-          "note": {
-            "en": "To sprinkle into the buttered pan.",
-            "de": "Zum Ausstreuen der gefetteten Form."
-          },
-          "sourceNote": {
-            "en": "No quantity given.",
-            "de": "Keine Menge angegeben."
+            "en": "The source says \"die abgeriebene Schale einer Zitrone\".",
+            "de": "Die Quelle nennt „die abgeriebene Schale einer Zitrone“."
           }
         }
       ],
@@ -189,61 +162,56 @@
         {
           "text": {
             "en": "Stir the butter to a cream.",
-            "de": "Die Butter schaumig rühren."
+            "de": "Die Butter zu Sahne rühren."
           },
           "technique": "cream-butter",
           "uses": ["butter"]
         },
         {
           "text": {
-            "en": "Add the eggs little by little, stirring constantly.",
-            "de": "Die Eier nach und nach unter ständigem Rühren zugeben."
-          },
-          "action": "add",
-          "uses": ["eggs"]
-        },
-        {
-          "text": {
-            "en": "Stir in the almonds, the milk, the lemon peel, the salt, the sugar and the dissolved yeast.",
-            "de": "Mandeln, Milch, Zitronenschale, Salz, Zucker und die gelöste Hefe einrühren."
+            "en": "Stir in the yolks little by little, then the almonds, the sugar and the lemon peel.",
+            "de": "Nach und nach das Eigelb, dann Mandeln, Zucker und Zitronenschale einrühren."
           },
           "action": "stir",
-          "uses": ["almonds", "milk", "lemon", "salt", "sugar", "yeast"]
+          "uses": ["yolks", "almonds", "sugar", "lemon"]
         },
         {
           "text": {
-            "en": "Stir in the flour a spoonful at a time.",
-            "de": "Das Mehl esslöffelweise einrühren."
+            "en": "Stir in the flour alternately with the milk in which the yeast has dissolved.",
+            "de": "Abwechselnd das Mehl und die Milch, in der sich die Hefe aufgelöst hat, einrühren."
           },
           "action": "stir",
-          "uses": ["flour"]
+          "uses": ["flour", "milk", "yeast"]
         },
         {
           "text": {
-            "en": "Butter a pan and sprinkle it with the grated roll.",
-            "de": "Eine Form buttern und mit dem geriebenen Brötchen ausstreuen."
+            "en": "Fold in the stiff froth of the egg whites.",
+            "de": "Zuletzt den steifen Schaum des Eiweißes untermischen."
           },
-          "action": "grease",
-          "uses": ["roll"]
+          "technique": "fold-in",
+          "uses": ["whites"]
         },
         {
           "text": {
-            "en": "Put the dough into the pan, cover it and let it rise in a warm place without a draught.",
-            "de": "Den Teig in die Form geben, zudecken und an einem warmen, zugfreien Ort gehen lassen."
+            "en": "Put the dough into a well-prepared mould and let it rise in a warm place without a draught.",
+            "de": "Den Teig in eine gut zugerichtete Form geben und an einem warmen Ort ohne Zug aufgehen lassen."
           },
-          "technique": "proof-yeast",
+          "technique": "proof-yeast"
+        },
+        {
+          "text": {
+            "en": "Bake the cake at the heat the book calls \"between 1 and 2 degrees\" for about three quarters of an hour.",
+            "de": "Den Kuchen bei der Hitze „zwischen 1 und 2 Grad“, wie das Buch sagt, etwa drei Viertelstunden backen."
+          },
+          "technique": "bake",
           "time": {
-            "value": 1.5,
-            "to": 2,
-            "unit": "h"
-          }
-        },
-        {
-          "text": {
-            "en": "Bake the cake.",
-            "de": "Den Kuchen backen."
+            "value": 45,
+            "unit": "min"
           },
-          "technique": "bake"
+          "sourceNote": {
+            "en": "\"Grad\" is a degree of the old oven scale of the book, which does not define it.",
+            "de": "„Grad“ ist ein Grad der alten Ofenskala des Buches, das ihn nicht erklärt."
+          }
         }
       ]
     }
@@ -260,17 +228,17 @@
   "settled": [
     {
       "what": "Number of persons",
-      "value": "8",
-      "reason": "Our judgement: the source names no number of persons; the recipe is for 1 pound of flour and 9 eggs, one cake.",
+      "value": "12",
+      "reason": "Our judgement: the source names no number of persons; one Pfund of flour, ¾ Pfund of butter and 20 eggs make one large ring cake.",
       "target": "persons"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check (second agent) against the German edition, Nr. 103 (davidis.txt 41356-41367); rising as Nr. 1 (41345: 1 1/2 h), English General Directions 24714-24731. Agreed: 1 pound flour, 9 eggs, 1 cupful warm milk, lemon, steps. Salt one half (German 1/2 Teeloeffel). Rising 1 1/2 to 2 hours. Removed, not legible in either text: butter, almonds, sugar. Milk number not clearly legible in German; English kept. German 1 Unze yeast not taken over. 3 of 7 main ingredients keep an amount."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "The English edition's Sweet Cake, which its index names as the Napfkuchen. The text says to bake it in a buttered pan, not a mould. The source's remark that baking powder can replace the yeast is not transcribed. The German version with 15 eggs and citron is not in the English text and is not used.",
-    "de": "Der Süße Kuchen der englischen Ausgabe, den deren Register als Napfkuchen führt. Der Text sagt, in einer gefetteten Form zu backen, nicht in einer Napfform. Der Hinweis, Backpulver statt Hefe zu nehmen, ist nicht übertragen. Die deutsche Fassung mit 15 Eiern und Zitronat steht nicht im englischen Text und wird nicht verwendet."
+    "en": "No. 1 of the Rodon- or Schneckenkuchen; the book does not use the word Napfkuchen, the project names this yeast cake baked in a ring mould so. The book's No. 2, \"auf andere Art\" (1 Pfund butter, 2 Pfund flour, raisins), is not used.",
+    "de": "Nr. 1 des Rodon- oder Schneckenkuchens; das Buch kennt das Wort Napfkuchen nicht, das Projekt nennt diesen in einer Ringform gebackenen Hefekuchen so. Nr. 2 des Buches, „auf andere Art“ (1 Pfund Butter, 2 Pfund Mehl, Rosinen), ist nicht verwendet."
   }
 }

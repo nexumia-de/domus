@@ -5,34 +5,28 @@
     "en": "Egg noodles",
     "de": "Eiernudeln"
   },
-  "originalName": "Noodles",
+  "originalName": "Sehr gute Nudeln, No. 29",
   "country": "de",
   "vegetarian": true,
   "course": "side",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division L, No. 24",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Eier-, Milch- und Mehl-Speisen, No. 29 (Sehr gute Nudeln), p. 143",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=181",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 8,
     "basis": "settled"
   },
-  "units": {
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The American edition: its preface says the German weights and measures \"have been changed to conform to those in vogue and best understood in this country\"; taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "noodle-dough",
       "name": {
-        "en": "Egg noodles",
-        "de": "Eiernudeln"
+        "en": "Noodle dough",
+        "de": "Nudelteig"
       },
       "role": "main",
       "lines": [
@@ -43,12 +37,12 @@
             "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "As much flour as the eggs and milk take up.",
-            "de": "So viel Mehl, wie Eier und Milch aufnehmen."
+            "en": "Very fine flour, as much as the eggs and milk take up.",
+            "de": "Ganz feines Mehl, so viel wie Eier und Milch aufnehmen."
           },
           "sourceNote": {
-            "en": "The source gives no amount.",
-            "de": "Die Quelle nennt keine Menge."
+            "en": "The source says \"so viel ganz feines Mehl, als diese annehmen\"; no amount.",
+            "de": "Die Quelle nennt „so viel ganz feines Mehl, als diese annehmen“; keine Menge."
           }
         },
         {
@@ -60,7 +54,7 @@
           "amount": {
             "value": 4,
             "unit": "count",
-            "original": "4 whole eggs"
+            "original": "4 ganze Eier"
           }
         },
         {
@@ -69,10 +63,13 @@
             "kind": "ingredient",
             "id": "fdc-group-milk"
           },
-          "amount": {
-            "value": 4,
-            "unit": "tablespoonful",
-            "original": "4 tablespoonfuls of milk"
+          "note": {
+            "en": "Milk for the dough.",
+            "de": "Milch für den Teig."
+          },
+          "sourceNote": {
+            "en": "The source gives \"8 Eßlöffel voll Milch\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „8 Eßlöffel voll Milch“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
@@ -82,8 +79,8 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "Plenty of boiling water for cooking and for pouring over the noodles.",
-            "de": "Reichlich kochendes Wasser zum Kochen und zum Übergießen der Nudeln."
+            "en": "Boiling salted water for cooking.",
+            "de": "Kochendes Salzwasser zum Garen."
           }
         },
         {
@@ -91,6 +88,25 @@
           "ref": {
             "kind": "ingredient",
             "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source says \"etwas Salz\"; no amount.",
+            "de": "Die Quelle nennt „etwas Salz“; keine Menge."
+          }
+        },
+        {
+          "key": "milk-finish",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-milk"
+          },
+          "note": {
+            "en": "Milk for finishing the cooked noodles.",
+            "de": "Milch zum Fertigkochen der Nudeln."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -100,20 +116,50 @@
             "id": "fdc-group-butter"
           },
           "note": {
-            "en": "Browned butter for serving.",
-            "de": "Gebräunte Butter zum Servieren."
+            "en": "A good piece of fresh butter, boiled in the milk.",
+            "de": "Ein gutes Stück frische Butter, in der Milch gekocht."
           },
           "sourceNote": {
-            "en": "The source gives no amount.",
-            "de": "Die Quelle nennt keine Menge."
+            "en": "The source says \"ein gutes Stück frischer Butter\"; no amount.",
+            "de": "Die Quelle nennt „ein gutes Stück frischer Butter“; keine Menge."
+          }
+        },
+        {
+          "key": "crumb-butter",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-butter"
+          },
+          "note": {
+            "en": "For browning the crumbs.",
+            "de": "Zum Bräunen der Brösel."
+          },
+          "sourceNote": {
+            "en": "The source says the rusk is browned \"in Butter gelbbraun\"; no amount.",
+            "de": "Die Quelle nennt den Zwieback „in Butter gelbbraun gebraten“; keine Menge."
+          }
+        },
+        {
+          "key": "crumbs",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-174928"
+          },
+          "note": {
+            "en": "Crushed rusk, browned golden in butter; enough to cover the noodles.",
+            "de": "Gestoßener Zwieback, in Butter goldbraun gebraten; so viel, dass die Nudeln bedeckt sind."
+          },
+          "sourceNote": {
+            "en": "The source says \"so viel ..., daß die Nudeln ganz bedeckt sind\"; no amount.",
+            "de": "Die Quelle nennt „so viel ..., daß die Nudeln ganz bedeckt sind“; keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Put the flour into a dish and make a hollow in the middle.",
-            "de": "Das Mehl in eine Schüssel geben und in der Mitte eine Mulde formen."
+            "en": "Put the flour into a bowl and make a hollow in the middle.",
+            "de": "Das Mehl in eine Schüssel geben und in der Mitte eine Vertiefung machen."
           },
           "action": "prepare",
           "uses": ["flour"]
@@ -121,83 +167,85 @@
         {
           "text": {
             "en": "Add the eggs and the milk and stir with a knife to a light dough.",
-            "de": "Eier und Milch zugeben und mit einem Messer zu einem lockeren Teig rühren."
+            "de": "Eier und Milch hineingeben und mit einem Messer zu einem leichten Teig rühren."
           },
           "action": "mix",
           "uses": ["egg", "milk", "flour"]
         },
         {
           "text": {
-            "en": "Knead the dough with the hands until it is smooth. The longer it is kneaded, the better the noodles.",
-            "de": "Den Teig mit den Händen glatt kneten. Je länger er geknetet wird, desto besser werden die Nudeln."
+            "en": "Knead the dough on the table with the hands, working in flour, until it is smooth and quite firm. The longer and firmer it is worked, the better the noodles.",
+            "de": "Den Teig auf dem Tisch mit den Händen unter Einstreuen von Mehl glatt und ganz fest kneten. Je länger und fester er verarbeitet wird, desto besser die Nudeln."
           },
           "technique": "knead",
           "uses": ["flour"]
         },
         {
           "text": {
-            "en": "Cut the dough into four parts and roll each part as thin as paper.",
-            "de": "Den Teig in vier Stücke schneiden und jedes Stück so dünn wie Papier ausrollen."
+            "en": "Cut the dough into four pieces and roll each as thin as paper.",
+            "de": "Den Teig in vier Stücke schneiden und jedes papierdünn ausrollen."
           },
           "technique": "roll-dough",
           "uses": ["flour"]
         },
         {
           "text": {
-            "en": "Set the sheets aside to dry.",
-            "de": "Die Teigplatten zum Trocknen beiseitelegen."
+            "en": "Hang the sheets up to dry a little.",
+            "de": "Die Teigblätter zum Abtrocknen aufhängen."
           },
           "action": "dry"
         },
         {
           "text": {
-            "en": "Dust the first sheet with flour, cut it in two and roll each piece.",
-            "de": "Die erste Platte mit Mehl bestäuben, halbieren und jedes Stück ausrollen."
+            "en": "Dust the first sheet with flour, cut it once across, roll it up and cut it into strips as wide as a straw.",
+            "de": "Das erste Blatt mit Mehl bestäuben, einmal quer durchschneiden, aufrollen und in strohhalmbreite Streifen schneiden."
           },
-          "technique": "roll-dough",
+          "technique": "fresh-pasta",
           "uses": ["flour"]
         },
         {
           "text": {
-            "en": "Cut each piece into narrow strips.",
-            "de": "Jedes Stück in schmale Streifen schneiden."
+            "en": "Spread the strips apart with a little flour and let them dry, or use them at once.",
+            "de": "Die Streifen mit etwas Mehl auseinanderlegen und trocknen lassen oder gleich verwenden."
           },
-          "technique": "fresh-pasta"
+          "action": "dry",
+          "uses": ["flour"]
         },
         {
           "text": {
-            "en": "Let the strips dry, or use them at once.",
-            "de": "Die Streifen trocknen lassen oder sofort verwenden."
-          },
-          "action": "dry"
-        },
-        {
-          "text": {
-            "en": "Cook the noodles in plenty of boiling salted water for about half an hour.",
-            "de": "Die Nudeln etwa eine halbe Stunde in reichlich kochendem Salzwasser garen."
+            "en": "Cook the noodles in boiling salted water until done, about half an hour, and drain them in a colander.",
+            "de": "Die Nudeln in kochendem Salzwasser gar kochen, etwa eine halbe Stunde, und auf einem Durchschlag abtropfen lassen."
           },
           "technique": "cook-pasta",
+          "uses": ["water", "salt"],
           "time": {
             "value": 0.5,
             "unit": "h"
-          },
-          "uses": ["water", "salt"]
+          }
         },
         {
           "text": {
-            "en": "Drain the noodles in a colander and pour boiling water through them.",
-            "de": "Die Nudeln in einem Sieb abtropfen lassen und mit kochendem Wasser übergießen."
+            "en": "Boil the milk with the butter and the salt and let the noodles cook in it a few times.",
+            "de": "Die Milch mit der Butter und dem Salz aufkochen und die Nudeln einige Male darin durchkochen lassen."
           },
-          "action": "drain",
-          "uses": ["water"]
+          "action": "cook",
+          "uses": ["milk-finish", "butter", "salt"]
         },
         {
           "text": {
-            "en": "Serve with browned butter.",
-            "de": "Mit gebräunter Butter servieren."
+            "en": "Brown the crushed rusk golden in butter.",
+            "de": "Den gestoßenen Zwieback in Butter goldbraun braten."
+          },
+          "action": "heat",
+          "uses": ["crumbs", "crumb-butter"]
+        },
+        {
+          "text": {
+            "en": "Serve the noodles covered completely with the browned crumbs.",
+            "de": "Die Nudeln mit den gebräunten Bröseln ganz bedeckt anrichten."
           },
           "action": "serve",
-          "uses": ["butter"]
+          "uses": ["crumbs"]
         }
       ]
     }
@@ -215,16 +263,16 @@
     {
       "what": "Number of persons",
       "value": "8",
-      "reason": "Our choice: the source gives 8 to 10 persons; the lower number is entered.",
+      "reason": "Our choice: the source gives \"Portion für 8—10 Personen\"; the lower number is entered.",
       "target": "persons"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second edition: davidis.txt (German, No. 27, Gute Nudeln) and a second scan of the same printing (henriettedavidis01davi.html). Agreed: 4 eggs, 4 tablespoonfuls of milk, 8 to 10 persons, method, boiling salted water, browned butter. Time: English %, davidis.txt garbled, second scan 1.2 (one half): half an hour kept, confirmed by the second scan only. Changed: persons settled to 8 (the source gives 8 to 10). Not legible: none."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "The plain noodles only. The source names roast veal or dried prunes as companions and gives serving variants with crisp noodles or crumbs, which are not transcribed. The source gives 8 to 10 persons; 8 is entered.",
-    "de": "Nur die einfachen Nudeln. Die Quelle nennt Kalbsbraten oder gedörrte Pflaumen als Beilage und Varianten mit knusprigen Nudeln oder Bröseln; sie sind nicht übertragen. Die Quelle nennt 8 bis 10 Personen; 8 steht hier."
+    "en": "The plain noodles only. The source serves them with roast veal, stewed apples or dried fruit; these are not transcribed. The book gives no size of the Eßlöffel, so the milk has no amount.",
+    "de": "Nur die einfachen Nudeln. Das Buch reicht sie zu Kalbsbraten, gestovten Äpfeln oder getrocknetem Obst; das ist nicht übertragen. Das Buch nennt keine Größe des Eßlöffels, daher hat die Milch keine Menge."
   }
 }

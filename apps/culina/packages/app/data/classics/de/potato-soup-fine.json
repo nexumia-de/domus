@@ -1,63 +1,70 @@
 {
   "id": "potato-soup-fine",
   "name": {
-    "en": "Very fine potato soup",
-    "de": "Sehr feine Kartoffelsuppe"
+    "en": "Potato soup",
+    "de": "Kartoffelsuppe"
   },
-  "originalName": "A Very Fine Potato Soup",
+  "originalName": "Kartoffelsuppe, No. 24",
   "country": "de",
   "vegetarian": false,
   "course": "soup",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division B, No. 39",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Suppen, No. 24 (Kartoffelsuppe), p. 36-37",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=74",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 6,
     "basis": "settled"
   },
-  "units": {
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The American edition: its preface says the German weights and measures \"have been changed to conform to those in vogue and best understood in this country\"; taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    },
-    "quart": {
-      "kind": "volume",
-      "factor": 946.352946,
-      "read": "The American edition (see the tablespoonful above); taken as the US customary quart of units.json (4 cups = 946.352946 ml). A judgement."
-    },
-    "teaspoonful": {
-      "kind": "volume",
-      "factor": 4.92892159375,
-      "read": "The American edition (see the tablespoonful above); taken as the US customary teaspoon of units.json (4.92892159375 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "potato-soup",
       "name": {
-        "en": "Very fine potato soup",
-        "de": "Sehr feine Kartoffelsuppe"
+        "en": "Potato soup",
+        "de": "Kartoffelsuppe"
       },
       "role": "soup",
       "lines": [
+        {
+          "key": "meat",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-beef"
+          },
+          "note": {
+            "en": "A piece of meat with salt, or chopped, washed bones of good meat.",
+            "de": "Ein Stück Fleisch mit Salz oder klein gehauene, gewaschene Knochen von gutem Fleisch."
+          },
+          "sourceNote": {
+            "en": "The source says \"ein Stück Fleisch mit Salz oder auch Knochen von gutem Fleisch\" and names no kind of meat; no amount. Beef is our choice.",
+            "de": "Die Quelle nennt „ein Stück Fleisch mit Salz oder auch Knochen von gutem Fleisch“ und keine Fleischsorte; keine Menge. Rindfleisch ist unsere Wahl."
+          },
+          "settled": true
+        },
+        {
+          "key": "salt",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source cooks the meat \"mit Salz\"; no amount.",
+            "de": "Die Quelle kocht das Fleisch „mit Salz“; keine Menge."
+          }
+        },
         {
           "key": "potatoes",
           "ref": {
             "kind": "ingredient",
             "id": "fdc-170028"
           },
-          "note": {
-            "en": "2 platefuls of sliced raw potatoes.",
-            "de": "2 Teller voll rohe Kartoffelscheiben."
-          },
           "sourceNote": {
-            "en": "The size of a plate is not stated in the source, so no amount is given. The second edition says one plateful.",
-            "de": "Die Größe eines Tellers steht nicht in der Quelle, daher keine Menge. Die deutsche Ausgabe nennt einen Teller voll."
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
@@ -66,45 +73,35 @@
             "kind": "ingredient",
             "id": "fdc-170000"
           },
-          "amount": {
-            "value": 1,
-            "unit": "count",
-            "original": "a chopped onion"
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
-          "key": "butter",
+          "key": "leek",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-group-butter"
-          },
-          "amount": {
-            "value": 2,
-            "unit": "tablespoonful",
-            "original": "2 even tablespoonfuls of butter"
-          }
-        },
-        {
-          "key": "water",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-173647"
-          },
-          "amount": {
-            "value": 3,
-            "unit": "quart",
-            "original": "3 quarts of boiling water"
-          }
-        },
-        {
-          "key": "vegetables",
-          "wanted": {
-            "en": "Soup vegetables",
-            "de": "Suppengemüse"
+            "id": "fdc-169246"
           },
           "note": {
-            "en": "Some soup vegetables.",
-            "de": "Etwas Suppengemüse."
+            "en": "Plenty of leek.",
+            "de": "Recht viel Porree."
+          },
+          "sourceNote": {
+            "en": "The source says \"recht viel Purree\"; no amount.",
+            "de": "Die Quelle nennt „recht viel Purree“; keine Menge."
+          }
+        },
+        {
+          "key": "celeriac",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-170400"
+          },
+          "note": {
+            "en": "Taken out when soft and put back at the end.",
+            "de": "Wird herausgenommen, sobald es weich ist, und am Ende wieder hineingegeben."
           },
           "sourceNote": {
             "en": "The source gives no amount.",
@@ -112,130 +109,57 @@
           }
         },
         {
-          "key": "salt",
+          "key": "herbs",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-173468"
-          }
-        },
-        {
-          "key": "flour",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-wheat-flour"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "tablespoonful",
-            "original": "1 tablespoonful of flour"
-          }
-        },
-        {
-          "key": "beef",
-          "wanted": {
-            "en": "Beef extract",
-            "de": "Fleischextrakt"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "teaspoonful",
-            "original": "a small teaspoonful of extract of beef"
+            "id": "fdc-170416"
           },
           "note": {
-            "en": "Extract of beef is a meat product; this recipe is not vegetarian.",
-            "de": "Fleischextrakt ist ein Fleischprodukt; dieses Rezept ist nicht vegetarisch."
-          }
-        },
-        {
-          "key": "claret",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-173190"
+            "en": "Chopped parsley leaves.",
+            "de": "Gehackte Petersilienblätter."
           },
-          "amount": {
-            "value": 2,
-            "unit": "tablespoonful",
-            "original": "2 tablespoonfuls of claret"
-          }
+          "sourceNote": {
+            "en": "The source says \"gehackte Sellerie- oder Petersilienblätter\"; no amount. Parsley is our choice.",
+            "de": "Die Quelle nennt „gehackte Sellerie- oder Petersilienblätter“; keine Menge. Petersilie ist unsere Wahl."
+          },
+          "settled": true
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Fry the sliced raw potatoes with the chopped onion in the butter until light brown and nearly done.",
-            "de": "Die rohen Kartoffelscheiben mit der gehackten Zwiebel in der Butter hellbraun und fast gar braten."
-          },
-          "technique": "pan-fry",
-          "uses": ["potatoes", "onion", "butter"]
-        },
-        {
-          "text": {
-            "en": "Cook the soup vegetables in the boiling water for 15 minutes.",
-            "de": "Das Suppengemüse 15 Minuten im kochenden Wasser garen."
+            "en": "Put the meat with salt, or the chopped and washed bones, on the fire early and skim it.",
+            "de": "Das Fleisch mit Salz oder die kleingehauenen, gewaschenen Knochen früh aufs Feuer setzen und abschäumen."
           },
           "action": "cook",
-          "time": {
-            "value": 15,
-            "unit": "min"
-          },
-          "uses": ["vegetables", "water"]
+          "uses": ["meat", "salt"]
         },
         {
           "text": {
-            "en": "Add the fried potatoes, without the butter, and the salt.",
-            "de": "Die gebratenen Kartoffeln ohne die Butter zugeben, dazu das Salz."
-          },
-          "action": "add",
-          "uses": ["potatoes", "salt"]
-        },
-        {
-          "text": {
-            "en": "Cook the soup for half an hour.",
-            "de": "Die Suppe eine halbe Stunde kochen."
+            "en": "Add the potatoes, the onions, plenty of leek and the celeriac, cover everything tightly and cook it hard and well for 3 hours. Take the celeriac out as soon as it is soft.",
+            "de": "Kartoffeln, Zwiebeln, recht viel Porree und die Sellerieknollen hineingeben, alles fest zudecken und stark und gut 3 Stunden kochen. Die Sellerieknollen herausnehmen, sobald sie weich sind."
           },
           "action": "cook",
+          "uses": ["potatoes", "onion", "leek", "celeriac"],
           "time": {
-            "value": 0.5,
+            "value": 3,
             "unit": "h"
           }
         },
         {
           "text": {
-            "en": "Pass the soup through a sieve.",
-            "de": "Die Suppe durch ein Sieb streichen."
+            "en": "Rub the soup through a sieve and bring it to the boil again.",
+            "de": "Die Suppe durch ein Sieb rühren und wieder zum Kochen bringen."
           },
           "action": "strain"
         },
         {
           "text": {
-            "en": "Brown the flour in the fat left from frying the potatoes.",
-            "de": "Das Mehl im Bratfett der Kartoffeln bräunen."
+            "en": "Put the celeriac and the chopped parsley leaves into the soup and serve.",
+            "de": "Die Sellerieknollen und die gehackten Petersilienblätter in die Suppe geben und anrichten."
           },
-          "technique": "roux",
-          "uses": ["flour", "butter"]
-        },
-        {
-          "text": {
-            "en": "Add the browned flour to the soup.",
-            "de": "Das gebräunte Mehl in die Suppe geben."
-          },
-          "action": "add",
-          "uses": ["flour"]
-        },
-        {
-          "text": {
-            "en": "Stir in the beef extract and the claret and let the soup come to a boil.",
-            "de": "Fleischextrakt und Rotwein einrühren und die Suppe einmal aufkochen lassen."
-          },
-          "action": "stir",
-          "uses": ["beef", "claret"]
-        },
-        {
-          "text": {
-            "en": "Serve with toasted bits of bread.",
-            "de": "Mit gerösteten Brotwürfeln servieren."
-          },
-          "action": "serve"
+          "action": "serve",
+          "uses": ["celeriac", "herbs"]
         }
       ]
     }
@@ -253,16 +177,28 @@
     {
       "what": "Number of persons",
       "value": "6",
-      "reason": "Our judgement: the source names no number of persons; 3 quarts of soup serve about six at one pint each.",
+      "reason": "Our judgement: the source names no number of persons and no amount; a pot cooked for three hours is taken for 6 persons.",
       "target": "persons"
+    },
+    {
+      "what": "Meat",
+      "value": "beef",
+      "reason": "Our choice: the book names no kind of meat.",
+      "target": "potato-soup/meat"
+    },
+    {
+      "what": "Herbs",
+      "value": "parsley",
+      "reason": "Our choice: the book allows celery or parsley leaves.",
+      "target": "potato-soup/herbs"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check (second agent) against the German edition, Nr. 41 (davidis.txt 8325-8337). Agreed: one onion, 3 quarts water, vegetables 15 minutes, half an hour of cooking ('eine halbe Stunde' confirms the English fraction), 1 tablespoon flour, 2 tablespoons claret, toasted bread. Differs, English kept: German one plate of potatoes (English 2 platefuls); butter and beef extract in ounces with unclear numerals. Nothing removed."
+    "method": "second-reader",
+    "note": "PENDING"
   },
   "note": {
-    "en": "The source's plain potato soup (No. 38) gives no quantity at all and is not used. The soup contains extract of beef, so it is not vegetarian; the source also names a version with water only and more vegetables, which is not transcribed.",
-    "de": "Die einfache Kartoffelsuppe der Quelle (Nr. 38) gibt keine Menge an und wird nicht verwendet. Die Suppe enthält Fleischextrakt und ist daher nicht vegetarisch. Die Quelle nennt auch eine Form nur mit Wasser und mehr Gemüse; sie ist nicht übertragen."
+    "en": "The 1849 Kartoffelsuppe is a plain soup cooked on meat or bones; the book has no \"very fine\" potato soup, so the recipe of the Milwaukee edition is gone. The book's recipe gives no amount at all. The meat is not vegetarian.",
+    "de": "Die Kartoffelsuppe von 1849 ist eine einfache, auf Fleisch oder Knochen gekochte Suppe; das Buch hat keine „sehr feine“ Kartoffelsuppe, das Rezept der Milwaukee-Ausgabe entfällt. Das Rezept des Buches nennt gar keine Mengen. Mit dem Fleisch ist die Suppe nicht vegetarisch."
   }
 }

@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: the German classics from Davidis 1849 (issue 31)
+
+- **Written by**: the lead (Claude Code, Sonnet 5.5): the source-unit table and its vectors, the eleven dish files from the DTA text of 1849, the moved tests and browser checks, the docs.
+- **Checked by**: a second agent session (Claude Code, general-purpose) that transcribed none of it. It read each of the eleven files against the text line by line (amounts, units, ingredients, steps in both languages, printed pages, the persons and the notes) and ran `validate:content` on each. It read them twice: after the second round nine files were clean.
+- **Findings, fixed**: invented wording ("level spoonful", "thoroughly", "stiff") in four steps and notes; the beef of the potato soup and the parsley were choices without a `settled` entry; the soup's celeriac was taken out after the three hours, not during them; the rusk of the noodles was never browned in a step; two fold-in steps the book does not state; a "little water" in the hollandaise; the Napfkuchen note claimed the book says "Napfkuchen" and its page was 316-317, not 316; the juniper and the butter in two `uses` lists the step text did not name; the Sauerbraten's 3 hours counted twice; the German `wanted` text "Rote Johannisbeersaft". Left as reading choices and said in the files: "gleich" in Sauerbraten No. 7 read as "at once"; Zwieback as the catalogue's dry bread crumbs.
+- **Counts**: `check:culina` passes (1,322 engine, 1,365 app and 26 native-app tests); `e2e -w culina` passes. Tests moved to new figures: nutrition (the Napfkuchen now shows 580 kcal a portion), the wanted allow-list (five names out, "Currant juice" in), step counts, pairing percentiles, groups, finder, kept copies.
+- **Not verified by anyone**: the dishes against the page images (only the DTA text was read); the Prussian sizes against the ordinance itself (read through the Wikipedia article that quotes it); the German texts by a native reader; that anybody has cooked a dish.
+
 ## 2026-12-02: review of pull request 109 (Mixtura preferred version and tasting notes, issue 28)
 
 - **Written by**: one agent (Claude Code): the collections `preferred` and `tasting`, `src/tasting/`, the cards Our version and Tasting notes, the spec screen opening with the preferred version, Restore and Riff from it, the notes in the history and the comparison, the move of the mark on restore, `test/tasting.test.ts`, `e2e/tasting.mjs`, Mixtura's docs.

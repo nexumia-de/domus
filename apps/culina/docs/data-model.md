@@ -858,7 +858,9 @@ guide is [classic format](classic-format.md).
 - **A unit word of the source** that is not in `data/units.json` is defined
   in the classic's `units`: `kind` (`mass`, `volume`, `count`), `factor`
   (grams, millilitres or pieces in one unit) and `read`, where that equivalence was read.
-  Nothing historical is in the engine's table.
+  Nothing historical is in the engine's table; the old measures that several classics share
+  (the Prussian pound, Loth and Quart) are in `data/source-units.json`, a table only the
+  source amounts of a classic read ([engine rules](engine-rules.md#units-and-factors)).
 - **Lines** have `ref` (an ingredient of the catalogue, or a component of the
   same dish) **or** `wanted` (`{ en, de }`, while the catalogue lacks the
   ingredient; a later package brings these to zero), an optional `amount`
