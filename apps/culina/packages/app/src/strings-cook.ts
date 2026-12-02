@@ -37,6 +37,24 @@ export const cookStrings = {
   rowFavourite: 'Favourite',
   /** Above the list in the order "Favourites first" while no dish is a favourite. */
   favouritesNone: 'No dish is marked as a favourite yet, so the list is by name.',
+  // Today's ideas (docs/behaviour.md, Today's ideas)
+  ideasHeading: 'Ideas for today',
+  ideasListLabel: 'Ideas for today',
+  ideaProven: 'Proven',
+  ideaClose: 'New, but close',
+  ideaSeason: 'In season',
+  ideasOther: 'Other ideas',
+  ideasOtherLabel: 'Show other ideas for today',
+  /** A quiet line while the dish filter narrows the ideas: "Only dishes that fit what you feel like: Without meat and fish". */
+  ideasFilter: (choices: string): string => `Only dishes that fit what you feel like: ${choices}`,
+  /** How long ago a dish was cooked, from four weeks on. */
+  ago: (days: number): string =>
+    days < 60 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`,
+  ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
+  ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
+  ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
+  ideaCloseLike: (name: string, shared: string): string => `Like your ${name}: ${shared}`,
+  ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */
   tabStock: 'What is there',
   backToCook: 'Back to Cook',

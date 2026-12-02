@@ -371,6 +371,28 @@ notebook like any other. Not verified: nobody cooked these with the
 catalogue's food; that US salt pork is cut from the belly rests on general
 knowledge, not on a source.
 
+**Since the German classics of 1849 (2026-12-02, issue 31).** The eleven
+German classics were written again from Davidis 1849 (`davidis-1849.md`), and
+the wanted lines changed with them: herring milt, tarragon, soup vegetables,
+beef extract, the two kinds of fresh berries and the juniper of the
+sauerbraten are in no dish any more (the 1849 recipes do not name them; the
+frikandelle keeps its juniper), and "Currant juice" is new (rote Grütze, "½
+Flasche Johannisbeersaft"; SR Legacy has red and white currants, raw, but no
+currant juice, so it stays `wanted`). 15 of the 134 recipes cannot be kept (119
+can), 17 names in 19 lines stay `wanted`; the list above is that of
+2026-11-24, `test/classics-wanted-list.test.ts` holds the current one.
+
+**Fresh yeast (1 named food, 2026-12-02).** The Napfkuchen of 1849 asks for
+"3 Loth Hefen" (44 g) to 1 Pfund flour, a fresh-yeast dose; the catalogue had
+only active dry yeast, of which that weight is about five times the usual dose.
+"Leavening agents, yeast, baker's, compressed" (FDC 175042, Baked Products) is
+added; its only portion is a cake of 0.6 oz, so it is a row for mass amounts.
+With it the grouping rule makes the group "Leavening agents, yeast, baker's"
+(fresh and dry yeast). German names are the project's own (Wikidata has no
+item for NDB 18374, asked on 2026-12-02): "Frischhefe" and the group
+"Backhefe". The catalogue has 782 entries since (641 foods, 102 of them named,
+141 parents).
+
 **Savoy cabbage, tomato sauce and tomato paste (3 named foods,
 2026-11-21, second pass).** The dish lines still `wanted` were looked up
 again in SR Legacy 2018-04 (the downloaded JSON, SHA-256 as in the envelope;

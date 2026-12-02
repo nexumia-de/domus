@@ -124,6 +124,8 @@ export interface DishListOptions {
   listLabel: string;
   /** Shown instead of the rows when there is no dish at all. */
   empty?: Node[];
+  /** Called after the one filter was changed here, for what stands beside the list (today's ideas). */
+  onFilterChange?: () => void;
 }
 
 /** The order select of Cook's list: by name, "Use up first", "Not cooked for long" or "Favourites first". */
@@ -347,6 +349,7 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     askStaples(next);
     drawControls(next);
     drawRows(next);
+    options.onFilterChange?.();
   }
 
   const draw = (): void => {

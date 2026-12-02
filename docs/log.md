@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-02
+
+- **Update**: [reviews](reviews.md) has the entry for the review of pull request 113 (Culina survey of free sources, issue 32).
+
 ## 2026-12-01
 
 - **Update**: [owner checks](owner-checks.md#on-a-device): an agent ran on the phone what needs no account: the native Linux apps (Culina, Emptio, Mixtura from the shared Flatpak repository) start there with empty data directories; results in each app's native Linux page. The web-app installs, the screen reader and everything with accounts, books or names stay with the owner.

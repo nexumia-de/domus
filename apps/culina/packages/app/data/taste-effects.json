@@ -1,0 +1,2405 @@
+{
+  "format": "culina-taste-effects",
+  "formatVersion": 1,
+  "written": "2026-12-02",
+  "basis": "The project's own judgement of which taste effects an ingredient brings to a pan, and in which of two levels: written by an AI model from general cooking knowledge, from no cookbook and no measurement, and read once more by another agent (`review`). Nobody cooked it (docs/taste-effects.md, docs/decisions/own-recipes.md).",
+  "licence": "AGPL-3.0-or-later, as the project",
+  "note": "One entry per catalogue ingredient or group; an ingredient below an entry has its effects (the nearest entry above it counts). `effects` names what the ingredient brings, each `low` (a little) or `high` (clearly): the taste effects sour, salty, sweet, bitter, umami, hot (chili heat), fresh (herbs, citrus zest, raw allium) and fat, and the texture and look effects crunchy, creamy and colour. Presence only: there are no amounts. An entry with `why` and no effects says that the ingredient brings none of them: the app shows nothing for it or for what stands below it. `offer: false` keeps a too broad group or a main item out of the ingredients a hint suggests. An ingredient with no entry is not known to the table; never a guess.",
+  "review": {
+    "by": "Claude Code subagent (second reader)",
+    "at": "2026-12-02",
+    "changed": [
+      "Ginger root, fdc-169231: removed hot low (hot is chili heat only); fresh low kept",
+      "Spices, ginger, ground, fdc-170926: effects (hot low) replaced by a why, ginger's bite is not chili heat",
+      "Wasabi, root, fdc-168583: removed hot low (not chili heat); fresh low kept",
+      "Mustard, prepared, yellow, fdc-172234: removed hot low (not chili heat); sour high and salty low kept",
+      "Spices, mustard seed, ground, fdc-170929: effects (hot low) replaced by a why, not chili heat",
+      "Spices, pepper, group-spices-pepper: effects (hot low) replaced by a why, black and white pepper are not chili heat; cayenne keeps its own entry",
+      "Spices, coriander leaf, dried, fdc-170921: fresh low replaced by a why, a dried herb is not fresh and would wrongly cover and be offered for fresh",
+      "Spices, dill weed, dried, fdc-171322: fresh low replaced by a why, a dried herb is not fresh",
+      "Spices, parsley, dried, fdc-170930: fresh low replaced by a why, a dried herb is not fresh",
+      "Spearmint, dried, fdc-172239: fresh low replaced by a why, a dried herb is not fresh (dried rosemary and oregano already brought none)",
+      "Chocolate, dark, 70-85% cacao solids, fdc-170273: fat low to high, it is about 40 % fat, far more than avocado, which is high",
+      "Seeds, group-seeds: fat low to high, sunflower, pumpkin, sesame and hemp seeds are about 50 % fat, as much as the Nuts group, which is high",
+      "Leavening agents, group-leavening-agents: why changed, 'no taste of its own' is false for baking soda, cream of tartar and yeast; they bring none of the effects only because they are used in pinches",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Pork, cured, group-pork-cured: new entry salty high, umami high, fat high, offer false; ham stood for fresh Pork and brought no salty",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cheese, ricotta, group-cheese-ricotta: new entry creamy high, sweet low, fat low; it stood for the Cheese group, salty high and umami high",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cheese, cream, fdc-173418: new entry creamy high, fat high, sour low, salty low; it stood for the Cheese group, salty high and umami high",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Milk, buttermilk, fluid, group-milk-buttermilk-fluid: new entry sour low, creamy low; cultured buttermilk is sour, the Milk group is not",
+      "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cabbage, red, fdc-169977: new entry colour high, crunchy low; it stood for Cabbage, which brings no colour"
+    ]
+  },
+  "entries": [
+    {
+      "id": "fdc-167782",
+      "name": "Abiyuch",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-171686",
+      "name": "Acerola",
+      "effects": {
+        "sour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-alcoholic-beverage",
+      "name": "Alcoholic beverage",
+      "effects": {
+        "sour": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-168385",
+      "name": "Amaranth leaves",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-apples",
+      "name": "Apples",
+      "effects": {
+        "sweet": "low",
+        "sour": "low",
+        "crunchy": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169203",
+      "name": "Arrowhead",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-168490",
+      "name": "Arrowroot",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-170684",
+      "name": "Arrowroot flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169387",
+      "name": "Arugula",
+      "effects": {
+        "bitter": "high",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-168389",
+      "name": "Asparagus",
+      "effects": {
+        "bitter": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-171705",
+      "name": "Avocados, all commercial varieties",
+      "effects": {
+        "fat": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-168391",
+      "name": "Balsam-pear, leafy tips",
+      "effects": {
+        "bitter": "high"
+      }
+    },
+    {
+      "id": "fdc-173944",
+      "name": "Bananas",
+      "effects": {
+        "sweet": "high",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-barley",
+      "name": "Barley",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-169739",
+      "name": "Barley flour or meal",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-172232",
+      "name": "Basil, fresh",
+      "effects": {
+        "fresh": "high",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-beans",
+      "name": "Beans",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169139",
+      "name": "Beans, navy, mature seeds, sprouted",
+      "effects": {
+        "crunchy": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-168574",
+      "name": "Beans, fava, in pod",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-beans-kidney",
+      "name": "Beans, kidney",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169213",
+      "name": "Beans, kidney, mature seeds, sprouted",
+      "effects": {
+        "crunchy": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169961",
+      "name": "Beans, snap, green",
+      "effects": {
+        "crunchy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-beef",
+      "name": "Beef",
+      "effects": {
+        "umami": "high",
+        "fat": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-169145",
+      "name": "Beets",
+      "effects": {
+        "sweet": "high",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-173647",
+      "name": "Beverages, water, tap, drinking",
+      "why": "Water: no taste"
+    },
+    {
+      "id": "fdc-173946",
+      "name": "Blackberries",
+      "effects": {
+        "sweet": "low",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-171711",
+      "name": "Blueberries",
+      "effects": {
+        "sweet": "low",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-group-bread",
+      "name": "Bread",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-174928",
+      "name": "Bread, crumbs, dry, grated, plain",
+      "effects": {
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-171714",
+      "name": "Breadfruit",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-170379",
+      "name": "Broccoli",
+      "effects": {
+        "bitter": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-170381",
+      "name": "Broccoli raab",
+      "effects": {
+        "bitter": "high",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-169331",
+      "name": "Broccoli, stalks",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-170383",
+      "name": "Brussels sprouts",
+      "effects": {
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-170286",
+      "name": "Buckwheat",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-170687",
+      "name": "Buckwheat flour, whole-groat",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-170688",
+      "name": "Bulgur, dry",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-169974",
+      "name": "Burdock root",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-butter",
+      "name": "Butter",
+      "effects": {
+        "fat": "high",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-173412",
+      "name": "Butter oil, anhydrous",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-170385",
+      "name": "Butterbur",
+      "effects": {
+        "bitter": "high"
+      }
+    },
+    {
+      "id": "fdc-169975",
+      "name": "Cabbage",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-169977",
+      "name": "Cabbage, red",
+      "effects": {
+        "colour": "high",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-170390",
+      "name": "Cabbage, chinese (pak-choi), raw",
+      "effects": {
+        "colour": "low",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-169979",
+      "name": "Cabbage, chinese (pe-tsai), raw",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-170388",
+      "name": "Cabbage, savoy",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-172238",
+      "name": "Capers, canned",
+      "effects": {
+        "sour": "high",
+        "salty": "high"
+      }
+    },
+    {
+      "id": "fdc-170393",
+      "name": "Carrots",
+      "effects": {
+        "sweet": "low",
+        "colour": "high",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-169985",
+      "name": "Cassava",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-168556",
+      "name": "Catsup",
+      "effects": {
+        "sweet": "high",
+        "sour": "high",
+        "umami": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-169986",
+      "name": "Cauliflower",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-170400",
+      "name": "Celeriac",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169988",
+      "name": "Celery",
+      "effects": {
+        "fresh": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-169990",
+      "name": "Celtuce",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-169991",
+      "name": "Chard, swiss",
+      "effects": {
+        "bitter": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-group-cheese",
+      "name": "Cheese",
+      "effects": {
+        "salty": "high",
+        "umami": "high",
+        "fat": "high",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-cheese-ricotta",
+      "name": "Cheese, ricotta",
+      "effects": {
+        "creamy": "high",
+        "sweet": "low",
+        "fat": "low"
+      }
+    },
+    {
+      "id": "fdc-173418",
+      "name": "Cheese, cream",
+      "effects": {
+        "creamy": "high",
+        "fat": "high",
+        "sour": "low",
+        "salty": "low"
+      }
+    },
+    {
+      "id": "fdc-group-cheese-cottage",
+      "name": "Cheese, cottage",
+      "effects": {
+        "creamy": "low",
+        "salty": "low",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-chicken",
+      "name": "Chicken",
+      "effects": {
+        "umami": "low",
+        "fat": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-173756",
+      "name": "Chickpeas, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169993",
+      "name": "Chicory roots",
+      "effects": {
+        "bitter": "high"
+      }
+    },
+    {
+      "id": "fdc-170404",
+      "name": "Chicory, witloof",
+      "effects": {
+        "bitter": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-169994",
+      "name": "Chives",
+      "effects": {
+        "fresh": "high",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-170273",
+      "name": "Chocolate, dark, 70-85% cacao solids",
+      "effects": {
+        "bitter": "high",
+        "sweet": "low",
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-168491",
+      "name": "Chrysanthemum leaves",
+      "effects": {
+        "bitter": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-168195",
+      "name": "Clementines",
+      "effects": {
+        "sweet": "high",
+        "sour": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169593",
+      "name": "Cocoa, dry powder, unsweetened",
+      "effects": {
+        "bitter": "high"
+      }
+    },
+    {
+      "id": "fdc-169997",
+      "name": "Coriander leaves",
+      "effects": {
+        "fresh": "high",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-169998",
+      "name": "Corn, sweet, yellow",
+      "effects": {
+        "sweet": "high",
+        "colour": "high",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-170289",
+      "name": "Corn bran, crude",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-corn-flour",
+      "name": "Corn flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-corn-grain",
+      "name": "Corn grain",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-cornmeal",
+      "name": "Cornmeal",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169219",
+      "name": "Cornsalad",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169698",
+      "name": "Cornstarch",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169699",
+      "name": "Couscous, dry",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-cowpeas",
+      "name": "Cowpeas",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169220",
+      "name": "Cowpeas, immature seeds",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-169224",
+      "name": "Cowpeas, leafy tips",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-168405",
+      "name": "Cowpeas, young pods with seeds",
+      "effects": {
+        "crunchy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-cream",
+      "name": "Cream",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-cream-sour",
+      "name": "Cream, sour",
+      "effects": {
+        "sour": "high",
+        "creamy": "high",
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-168407",
+      "name": "Cress, garden",
+      "effects": {
+        "fresh": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-174210",
+      "name": "Crustaceans, shrimp, mixed species",
+      "effects": {
+        "umami": "high",
+        "salty": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-169225",
+      "name": "Cucumber, peeled",
+      "effects": {
+        "fresh": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-group-currants",
+      "name": "Currants",
+      "effects": {
+        "sour": "high",
+        "sweet": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-172233",
+      "name": "Dill weed, fresh",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-173461",
+      "name": "Dulce de Leche",
+      "effects": {
+        "sweet": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-group-egg",
+      "name": "Egg",
+      "effects": {
+        "umami": "low",
+        "fat": "low",
+        "creamy": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-171727",
+      "name": "Elderberries",
+      "effects": {
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-168412",
+      "name": "Endive",
+      "effects": {
+        "bitter": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-169398",
+      "name": "Epazote",
+      "effects": {
+        "fresh": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-170078",
+      "name": "Eppaw",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-169385",
+      "name": "Fennel, bulb",
+      "effects": {
+        "fresh": "high",
+        "crunchy": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-173021",
+      "name": "Figs",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-group-fish",
+      "name": "Fish",
+      "effects": {
+        "umami": "high",
+        "fat": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-group-fish-oil",
+      "name": "Fish oil",
+      "effects": {
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-174182",
+      "name": "Fish, anchovy, european",
+      "effects": {
+        "umami": "high",
+        "salty": "high",
+        "fat": "low"
+      }
+    },
+    {
+      "id": "fdc-169230",
+      "name": "Garlic",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-169231",
+      "name": "Ginger root",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-173030",
+      "name": "Gooseberries",
+      "effects": {
+        "sour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-grapes",
+      "name": "Grapes",
+      "effects": {
+        "sweet": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-173043",
+      "name": "Groundcherries",
+      "effects": {
+        "sweet": "low",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-guavas",
+      "name": "Guavas",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-169640",
+      "name": "Honey",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-175210",
+      "name": "Hyacinth beans, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169234",
+      "name": "Hyacinth-beans, immature seeds",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-ice-cream",
+      "name": "Ice cream",
+      "effects": {
+        "sweet": "high",
+        "creamy": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-169237",
+      "name": "Jew's ear",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-168419",
+      "name": "Jute, potherb",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-168421",
+      "name": "Kale",
+      "effects": {
+        "bitter": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-168153",
+      "name": "Kiwifruit, green",
+      "effects": {
+        "sour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-168424",
+      "name": "Kohlrabi",
+      "effects": {
+        "crunchy": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-group-lamb",
+      "name": "Lamb",
+      "effects": {
+        "umami": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-171401",
+      "name": "Lard",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-group-leavening-agents",
+      "name": "Leavening agents",
+      "why": "Used in pinches to raise a dough, not to season a pan: it brings none of the table's effects"
+    },
+    {
+      "id": "fdc-169246",
+      "name": "Leeks",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-168573",
+      "name": "Lemon grass",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-167747",
+      "name": "Lemon juice",
+      "effects": {
+        "sour": "high",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-167749",
+      "name": "Lemon peel",
+      "effects": {
+        "fresh": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-167746",
+      "name": "Lemons, without peel",
+      "effects": {
+        "sour": "high",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-172420",
+      "name": "Lentils",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-168427",
+      "name": "Lentils, sprouted",
+      "effects": {
+        "crunchy": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-group-lettuce",
+      "name": "Lettuce",
+      "effects": {
+        "fresh": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-group-lima-beans",
+      "name": "Lima beans",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-168396",
+      "name": "Lima beans, immature seeds",
+      "effects": {
+        "creamy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-168156",
+      "name": "Lime juice",
+      "effects": {
+        "sour": "high",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-168155",
+      "name": "Limes",
+      "effects": {
+        "sour": "high",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-169086",
+      "name": "Litchis",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-169908",
+      "name": "Loquats",
+      "effects": {
+        "sweet": "low",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-169250",
+      "name": "Lotus root",
+      "effects": {
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-172423",
+      "name": "Lupins, mature seeds",
+      "effects": {
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-group-margarine",
+      "name": "Margarine",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-group-mayonnaise",
+      "name": "Mayonnaise",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-milk",
+      "name": "Milk",
+      "effects": {
+        "creamy": "low",
+        "sweet": "low",
+        "fat": "low"
+      }
+    },
+    {
+      "id": "fdc-group-milk-buttermilk-fluid",
+      "name": "Milk, buttermilk, fluid",
+      "effects": {
+        "sour": "low",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169702",
+      "name": "Millet",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-172023",
+      "name": "Millet flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-172442",
+      "name": "Miso",
+      "effects": {
+        "umami": "high",
+        "salty": "high"
+      }
+    },
+    {
+      "id": "fdc-168820",
+      "name": "Molasses",
+      "effects": {
+        "sweet": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-169913",
+      "name": "Mulberries",
+      "effects": {
+        "sweet": "high",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-174256",
+      "name": "Mung beans, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169957",
+      "name": "Mung beans, mature seeds, sprouted",
+      "effects": {
+        "crunchy": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-174259",
+      "name": "Mungo beans, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169376",
+      "name": "Mushroom, white, exposed to ultraviolet light",
+      "effects": {
+        "umami": "high"
+      }
+    },
+    {
+      "id": "fdc-group-mushrooms",
+      "name": "Mushrooms",
+      "effects": {
+        "umami": "high"
+      }
+    },
+    {
+      "id": "fdc-169382",
+      "name": "Mushrooms, enoki",
+      "effects": {
+        "umami": "low",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-172234",
+      "name": "Mustard, prepared, yellow",
+      "effects": {
+        "sour": "high",
+        "salty": "low"
+      }
+    },
+    {
+      "id": "fdc-169914",
+      "name": "Nectarines",
+      "effects": {
+        "sweet": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-noodles-egg",
+      "name": "Noodles, egg",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-nuts",
+      "name": "Nuts",
+      "effects": {
+        "fat": "high",
+        "crunchy": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-168588",
+      "name": "Nuts, almond butter, plain, without salt added",
+      "effects": {
+        "fat": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-170163",
+      "name": "Nuts, cashew butter, plain, without salt added",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-nuts-chestnuts",
+      "name": "Nuts, chestnuts",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-170580",
+      "name": "Nuts, coconut cream",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-170172",
+      "name": "Nuts, coconut milk",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-170174",
+      "name": "Nuts, coconut water",
+      "effects": {
+        "sweet": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-168872",
+      "name": "Oat bran",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169741",
+      "name": "Oat flour, partially debranned",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169705",
+      "name": "Oats",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-oil",
+      "name": "Oil",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171031",
+      "name": "Oil, almond",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171032",
+      "name": "Oil, apricot kernel",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171428",
+      "name": "Oil, babassu",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171421",
+      "name": "Oil, cocoa butter",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-173563",
+      "name": "Oil, cupu assu",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-group-oil-flaxseed",
+      "name": "Oil, flaxseed",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171427",
+      "name": "Oil, hazelnut",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-172335",
+      "name": "Oil, nutmeg butter",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171423",
+      "name": "Oil, poppyseed",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171014",
+      "name": "Oil, wheat germ",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171016",
+      "name": "Oil, sesame, salad or cooking",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171429",
+      "name": "Oil, sheanut",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171426",
+      "name": "Oil, soybean lecithin",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-173570",
+      "name": "Oil, ucuhuba butter",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-171030",
+      "name": "Oil, walnut",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-169260",
+      "name": "Okra",
+      "effects": {
+        "creamy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-169094",
+      "name": "Olives, ripe, canned",
+      "effects": {
+        "salty": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-170000",
+      "name": "Onions",
+      "effects": {
+        "sweet": "low",
+        "umami": "low"
+      }
+    },
+    {
+      "id": "fdc-170005",
+      "name": "Onions, spring or scallions",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-169103",
+      "name": "Orange peel",
+      "effects": {
+        "fresh": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-group-oranges",
+      "name": "Oranges",
+      "effects": {
+        "sweet": "high",
+        "sour": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-170416",
+      "name": "Parsley, fresh",
+      "effects": {
+        "fresh": "high",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-170417",
+      "name": "Parsnips",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-169108",
+      "name": "Passion-fruit, purple",
+      "effects": {
+        "sour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-pasta",
+      "name": "Pasta",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-169928",
+      "name": "Peaches, yellow",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-172470",
+      "name": "Peanut butter, smooth style, without salt",
+      "effects": {
+        "fat": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-group-peanuts",
+      "name": "Peanuts",
+      "effects": {
+        "fat": "high",
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-169118",
+      "name": "Pears",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-group-peas",
+      "name": "Peas",
+      "effects": {
+        "sweet": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-172428",
+      "name": "Peas, green, split, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169394",
+      "name": "Pepper, banana",
+      "effects": {
+        "hot": "low"
+      }
+    },
+    {
+      "id": "fdc-173474",
+      "name": "Peppermint, fresh",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-group-peppers",
+      "name": "Peppers",
+      "effects": {
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-169396",
+      "name": "Peppers, ancho, dried",
+      "effects": {
+        "hot": "low",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-168570",
+      "name": "Peppers, hot chile, sun-dried",
+      "effects": {
+        "hot": "high"
+      }
+    },
+    {
+      "id": "fdc-group-peppers-hot-chili",
+      "name": "Peppers, hot chili",
+      "effects": {
+        "hot": "high"
+      }
+    },
+    {
+      "id": "fdc-168578",
+      "name": "Peppers, hungarian",
+      "effects": {
+        "hot": "low"
+      }
+    },
+    {
+      "id": "fdc-168576",
+      "name": "Peppers, jalapeno",
+      "effects": {
+        "hot": "high"
+      }
+    },
+    {
+      "id": "fdc-169395",
+      "name": "Peppers, serrano",
+      "effects": {
+        "hot": "high"
+      }
+    },
+    {
+      "id": "fdc-group-peppers-sweet",
+      "name": "Peppers, sweet",
+      "effects": {
+        "sweet": "low",
+        "colour": "high",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-169941",
+      "name": "Persimmons, japanese",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-172436",
+      "name": "Pigeon peas, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-170025",
+      "name": "Pigeonpeas, immature seeds",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-pineapple",
+      "name": "Pineapple",
+      "effects": {
+        "sweet": "high",
+        "sour": "high"
+      }
+    },
+    {
+      "id": "fdc-169129",
+      "name": "Pitanga",
+      "effects": {
+        "sour": "low",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-169949",
+      "name": "Plums",
+      "effects": {
+        "sweet": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-170432",
+      "name": "Pokeberry shoots",
+      "effects": {
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-group-pork",
+      "name": "Pork",
+      "effects": {
+        "umami": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-group-pork-cured",
+      "name": "Pork, cured",
+      "effects": {
+        "salty": "high",
+        "umami": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-168277",
+      "name": "Pork, cured, bacon, unprepared",
+      "effects": {
+        "salty": "high",
+        "umami": "high",
+        "fat": "high",
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-168287",
+      "name": "Pork, cured, salt pork",
+      "effects": {
+        "salty": "high",
+        "fat": "high",
+        "umami": "low"
+      }
+    },
+    {
+      "id": "fdc-168446",
+      "name": "Potato flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-170028",
+      "name": "Potatoes, white, flesh and skin",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-167750",
+      "name": "Prickly pears",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-169274",
+      "name": "Purslane",
+      "effects": {
+        "sour": "low",
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-168564",
+      "name": "Radicchio",
+      "effects": {
+        "bitter": "high",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-169276",
+      "name": "Radishes",
+      "effects": {
+        "crunchy": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-168165",
+      "name": "Raisins, dark, seedless",
+      "effects": {
+        "sweet": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-167755",
+      "name": "Raspberries",
+      "effects": {
+        "sour": "low",
+        "sweet": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-167758",
+      "name": "Rhubarb",
+      "effects": {
+        "sour": "high"
+      }
+    },
+    {
+      "id": "fdc-group-rice",
+      "name": "Rice",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-169713",
+      "name": "Rice bran, crude",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-rice-flour",
+      "name": "Rice flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-173473",
+      "name": "Rosemary, fresh",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-167783",
+      "name": "Rowal",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-168454",
+      "name": "Rutabagas",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-rye-flour",
+      "name": "Rye flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-168884",
+      "name": "Rye grain",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-173468",
+      "name": "Salt, table",
+      "effects": {
+        "salty": "high"
+      }
+    },
+    {
+      "id": "fdc-group-sauce",
+      "name": "Sauce",
+      "effects": {
+        "umami": "low",
+        "salty": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-171631",
+      "name": "Sausage, Italian, pork, mild",
+      "effects": {
+        "umami": "high",
+        "fat": "high",
+        "salty": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-168458",
+      "name": "Seaweed, laver",
+      "effects": {
+        "umami": "high",
+        "salty": "low"
+      }
+    },
+    {
+      "id": "fdc-group-seeds",
+      "name": "Seeds",
+      "effects": {
+        "crunchy": "high",
+        "fat": "high"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-170149",
+      "name": "Seeds, lotus seeds, dried",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-seeds-sesame-butter",
+      "name": "Seeds, sesame butter",
+      "effects": {
+        "fat": "high",
+        "creamy": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-170155",
+      "name": "Seeds, sunflower seed butter, without salt",
+      "effects": {
+        "fat": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-170156",
+      "name": "Seeds, sunflower seed flour, partially defatted",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-semolina",
+      "name": "Semolina",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-170499",
+      "name": "Shallots",
+      "effects": {
+        "sweet": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-group-shortening",
+      "name": "Shortening",
+      "effects": {
+        "fat": "high"
+      }
+    },
+    {
+      "id": "fdc-group-sorghum-flour",
+      "name": "Sorghum flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-169716",
+      "name": "Sorghum grain",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-soup",
+      "name": "Soup",
+      "effects": {
+        "umami": "low",
+        "salty": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-167761",
+      "name": "Soursop",
+      "effects": {
+        "sour": "low",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-174273",
+      "name": "Soy flour, full-fat",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-172445",
+      "name": "Soy meal, defatted",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-174277",
+      "name": "Soy sauce made from soy and wheat",
+      "effects": {
+        "salty": "high",
+        "umami": "high"
+      }
+    },
+    {
+      "id": "fdc-group-soybeans",
+      "name": "Soybeans",
+      "effects": {
+        "umami": "low"
+      }
+    },
+    {
+      "id": "fdc-169284",
+      "name": "Soybeans, mature seeds, sprouted",
+      "effects": {
+        "crunchy": "low",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169282",
+      "name": "Soybeans, green",
+      "effects": {
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-group-spearmint",
+      "name": "Spearmint",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-172239",
+      "name": "Spearmint, dried",
+      "why": "Dried: brings aroma, but the fresh herb's freshness is gone, and the table has no effect for aroma"
+    },
+    {
+      "id": "fdc-173475",
+      "name": "Spearmint, fresh",
+      "effects": {
+        "fresh": "high"
+      }
+    },
+    {
+      "id": "fdc-group-spices",
+      "name": "Spices",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171315",
+      "name": "Spices, allspice, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170917",
+      "name": "Spices, bay leaf",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170918",
+      "name": "Spices, caraway seed",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170919",
+      "name": "Spices, cardamom",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170920",
+      "name": "Spices, celery seed",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171318",
+      "name": "Spices, chervil, dried",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171319",
+      "name": "Spices, chili powder",
+      "effects": {
+        "hot": "high",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-171320",
+      "name": "Spices, cinnamon, ground",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-171321",
+      "name": "Spices, cloves, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170921",
+      "name": "Spices, coriander leaf, dried",
+      "why": "Dried: brings aroma, but the fresh herb's freshness is gone, and the table has no effect for aroma"
+    },
+    {
+      "id": "fdc-170922",
+      "name": "Spices, coriander seed",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170923",
+      "name": "Spices, cumin seed",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170924",
+      "name": "Spices, curry powder",
+      "effects": {
+        "hot": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-170925",
+      "name": "Spices, dill seed",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171322",
+      "name": "Spices, dill weed, dried",
+      "why": "Dried: brings aroma, but the fresh herb's freshness is gone, and the table has no effect for aroma"
+    },
+    {
+      "id": "fdc-171324",
+      "name": "Spices, fenugreek seed",
+      "effects": {
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-171325",
+      "name": "Spices, garlic powder",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170926",
+      "name": "Spices, ginger, ground",
+      "why": "Brings aroma and a warm bite that is not chili heat, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170927",
+      "name": "Spices, mace, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170928",
+      "name": "Spices, marjoram, dried",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170929",
+      "name": "Spices, mustard seed, ground",
+      "why": "Brings aroma and a pungent bite that is not chili heat, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171326",
+      "name": "Spices, nutmeg, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171327",
+      "name": "Spices, onion powder",
+      "effects": {
+        "umami": "low"
+      }
+    },
+    {
+      "id": "fdc-171328",
+      "name": "Spices, oregano, dried",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171329",
+      "name": "Spices, paprika",
+      "effects": {
+        "colour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-170930",
+      "name": "Spices, parsley, dried",
+      "why": "Dried: brings aroma, but the fresh herb's freshness is gone, and the table has no effect for aroma"
+    },
+    {
+      "id": "fdc-group-spices-pepper",
+      "name": "Spices, pepper",
+      "why": "Black and white pepper bring aroma and a pungent bite that is not chili heat, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170932",
+      "name": "Spices, pepper, red or cayenne",
+      "effects": {
+        "hot": "high"
+      }
+    },
+    {
+      "id": "fdc-171330",
+      "name": "Spices, poppy seed",
+      "effects": {
+        "crunchy": "low"
+      }
+    },
+    {
+      "id": "fdc-171331",
+      "name": "Spices, poultry seasoning",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-171332",
+      "name": "Spices, pumpkin pie spice",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-171333",
+      "name": "Spices, rosemary, dried",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170934",
+      "name": "Spices, saffron",
+      "effects": {
+        "colour": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-170935",
+      "name": "Spices, sage, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-170936",
+      "name": "Spices, savory, ground",
+      "why": "Brings aroma, for which the table has no effect"
+    },
+    {
+      "id": "fdc-172231",
+      "name": "Spices, turmeric, ground",
+      "effects": {
+        "colour": "high",
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-168462",
+      "name": "Spinach",
+      "effects": {
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-group-squash",
+      "name": "Squash",
+      "effects": {
+        "sweet": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-167762",
+      "name": "Strawberries",
+      "effects": {
+        "sweet": "high",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-168482",
+      "name": "Sweet potato, unprepared",
+      "effects": {
+        "sweet": "high",
+        "colour": "high",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-syrups",
+      "name": "Syrups",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-169661",
+      "name": "Syrups, maple",
+      "effects": {
+        "sweet": "high"
+      }
+    },
+    {
+      "id": "fdc-167763",
+      "name": "Tamarinds",
+      "effects": {
+        "sour": "high",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-169105",
+      "name": "Tangerines",
+      "effects": {
+        "sweet": "high",
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-173470",
+      "name": "Thyme, fresh",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-172475",
+      "name": "Tofu, firm, prepared with calcium sulfate",
+      "effects": {
+        "creamy": "low",
+        "umami": "low"
+      }
+    },
+    {
+      "id": "fdc-168566",
+      "name": "Tomatillos",
+      "effects": {
+        "sour": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-group-tomato-products-canned",
+      "name": "Tomato products, canned",
+      "effects": {
+        "umami": "high",
+        "sour": "low",
+        "sweet": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-170459",
+      "name": "Tomato products, canned, paste, without salt added",
+      "effects": {
+        "umami": "high",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
+      "id": "fdc-group-tomatoes",
+      "name": "Tomatoes",
+      "effects": {
+        "umami": "high",
+        "sour": "low",
+        "sweet": "low",
+        "colour": "high",
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-169718",
+      "name": "Triticale",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-168888",
+      "name": "Triticale flour, whole-grain",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-171081",
+      "name": "Turkey, whole, meat and skin",
+      "effects": {
+        "umami": "low",
+        "fat": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-170465",
+      "name": "Turnips",
+      "effects": {
+        "bitter": "low"
+      }
+    },
+    {
+      "id": "fdc-173471",
+      "name": "Vanilla extract",
+      "effects": {
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-group-veal",
+      "name": "Veal",
+      "effects": {
+        "umami": "low"
+      },
+      "offer": false
+    },
+    {
+      "id": "fdc-group-vinegar",
+      "name": "Vinegar",
+      "effects": {
+        "sour": "high"
+      }
+    },
+    {
+      "id": "fdc-168583",
+      "name": "Wasabi, root",
+      "effects": {
+        "fresh": "low"
+      }
+    },
+    {
+      "id": "fdc-group-wheat",
+      "name": "Wheat",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-169722",
+      "name": "Wheat bran, crude",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-wheat-flour",
+      "name": "Wheat flour",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-168892",
+      "name": "Wheat germ, crude",
+      "why": "Flour, starch, bran or leavening: no taste of its own"
+    },
+    {
+      "id": "fdc-group-whey",
+      "name": "Whey",
+      "effects": {
+        "sour": "low"
+      }
+    },
+    {
+      "id": "fdc-169726",
+      "name": "Wild rice",
+      "why": "Grain, pasta, rice or bread: mild, it carries the other tastes"
+    },
+    {
+      "id": "fdc-group-winged-beans",
+      "name": "Winged beans",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-170476",
+      "name": "Winged beans, immature seeds",
+      "effects": {
+        "crunchy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-170073",
+      "name": "Yambean",
+      "effects": {
+        "crunchy": "high"
+      }
+    },
+    {
+      "id": "fdc-169222",
+      "name": "Yardlong bean",
+      "effects": {
+        "crunchy": "low",
+        "colour": "low"
+      }
+    },
+    {
+      "id": "fdc-174281",
+      "name": "Yardlong beans, mature seeds",
+      "effects": {
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-169401",
+      "name": "Yautia",
+      "why": "Mild and starchy: it carries the other tastes and brings none of the table’s effects"
+    },
+    {
+      "id": "fdc-group-yogurt",
+      "name": "Yogurt",
+      "effects": {
+        "sour": "high",
+        "creamy": "high"
+      }
+    },
+    {
+      "id": "fdc-171715",
+      "name": "Carambola",
+      "effects": {
+        "sour": "low",
+        "sweet": "low"
+      }
+    },
+    {
+      "id": "fdc-169228",
+      "name": "Eggplant",
+      "effects": {
+        "bitter": "low",
+        "creamy": "low"
+      }
+    },
+    {
+      "id": "fdc-group-sugars",
+      "name": "Sugars",
+      "effects": {
+        "sweet": "high"
+      }
+    }
+  ]
+}

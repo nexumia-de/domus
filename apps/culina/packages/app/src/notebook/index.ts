@@ -22,8 +22,11 @@ export { reloadNotebook } from './load';
 export { startNotebook } from './start';
 export {
   addStockItem,
+  bringStapleBack,
   getStockItem,
+  listGoneStaples,
   listStock,
+  markGone,
   removeStockItem,
   restoreStock,
   saveStockItem,
@@ -32,7 +35,7 @@ export {
   tick,
   untick,
 } from './stock';
-export type { StockUndo } from './stock';
+export type { GoneStaple, StockUndo } from './stock';
 export { localToday, subscribe, today } from './state';
 export * from './versions';
 export {

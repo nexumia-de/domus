@@ -47,7 +47,12 @@ An origin is one of:
   was chosen). The title is in the cook's language and two dishes may
   share one, so rule 5 and Culina's hand-over know a dish by `dish`
   where both origins carry one, else by the title;
-- `{ kind: 'staple' }`: a staple that returned (later).
+- `{ kind: 'staple' }`: a staple that is gone, put on the list by
+  Culina's "It's gone" since 2026-12-02 (no amount; Culina finds the
+  entry again by its `ingredientId` and brings the staple back when it is
+  bought). Emptio says it as "A staple that returned."
+  (see [Emptio's strings](../../../apps/emptio/packages/app/src/strings.ts)); the
+  wording was not changed.
 
 The ingredient ids are those of Culina's catalogue (`fdc-<number>`,
 from USDA FoodData Central), so an entry Culina hands over and one a

@@ -1,42 +1,31 @@
 {
   "id": "milchsuppe",
   "name": {
-    "en": "Fine milk soup",
-    "de": "Feine Milchsuppe"
+    "en": "Milk soup",
+    "de": "Milchsuppe"
   },
-  "originalName": "Fine Milk Soups served either warm or cold, No. 68",
+  "originalName": "Milchsuppe, No. 45",
   "country": "de",
   "vegetarian": true,
   "course": "soup",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division B (Soups), No. 68",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Suppen, IV. Milch- und Wassersuppen, No. 45 (Milchsuppe), p. 44",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=82",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
-    "value": 3,
-    "basis": "stated"
-  },
-  "units": {
-    "quart": {
-      "kind": "volume",
-      "factor": 946.352946,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"; preface: the German metrical measures \"have been changed to conform to those in vogue\" in the United States); taken as the US customary quart, four cups of units.json (946.352946 ml). A judgement."
-    },
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    }
+    "value": 4,
+    "basis": "settled"
   },
   "components": [
     {
       "id": "milchsuppe-soup",
       "name": {
-        "en": "Fine milk soup",
-        "de": "Feine Milchsuppe"
+        "en": "Milk soup",
+        "de": "Milchsuppe"
       },
       "role": "main",
       "lines": [
@@ -48,49 +37,25 @@
           },
           "amount": {
             "value": 1,
-            "unit": "quart",
-            "original": "1 quart of fresh milk"
-          },
-          "sourceNote": {
-            "en": "The second edition gives the quart only as a unit (Qt) without a legible number; the source's 1 quart is used.",
-            "de": "Die deutsche Ausgabe nennt die Einheit Qt ohne lesbare Zahl; verwendet wird das 1 Quart der Quelle."
+            "unit": "pr-quart",
+            "original": "Ein Maß Milch"
           }
         },
         {
           "key": "starch",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-169698"
+            "id": "fdc-168446"
           },
-          "amount": {
-            "value": 1,
-            "unit": "tablespoonful",
-            "original": "1 tablespoonful of cornstarch"
-          }
-        },
-        {
-          "key": "yolk",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-egg-yolk"
-          },
-          "amount": {
-            "value": 2,
-            "unit": "count",
-            "original": "the yolks of 2 eggs"
-          }
-        },
-        {
-          "key": "sugar",
-          "ref": {
-            "kind": "ingredient",
-            "id": "fdc-group-sugars"
+          "note": {
+            "en": "Potato flour.",
+            "de": "Kartoffelmehl."
           },
           "sourceNote": {
-            "en": "No quantity given: to taste.",
-            "de": "Keine Menge angegeben: nach Geschmack."
+            "en": "The source says \"einen Eßlöffel voll Stärke oder Kartoffelmehl\"; the Eßlöffel has no size in the book, so no amount. Potato flour is our choice of the two.",
+            "de": "Die Quelle nennt „einen Eßlöffel voll Stärke oder Kartoffelmehl“; der Eßlöffel hat im Buch keine Größe, daher keine Menge. Kartoffelmehl ist unsere Wahl."
           },
-          "amountWord": "to-taste"
+          "settled": true
         },
         {
           "key": "lemon",
@@ -103,24 +68,59 @@
             "de": "Zitronenschale."
           },
           "sourceNote": {
-            "en": "The source also allows a little vanilla or a few pounded bitter almonds. Lemon peel is used here. No quantity given.",
-            "de": "Die Quelle erlaubt auch etwas Vanille oder einige gestoßene bittere Mandeln. Hier wird Zitronenschale verwendet. Keine Menge angegeben."
+            "en": "The source also allows a pair of fresh peach leaves. Lemon peel is our choice. No amount given.",
+            "de": "Die Quelle lässt auch ein paar frische Pfirsichblätter zu. Zitronenschale ist unsere Wahl. Keine Menge."
+          },
+          "settled": true
+        },
+        {
+          "key": "sugar",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-sugars"
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "yolk",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-group-egg-yolk"
+          },
+          "amount": {
+            "value": 2,
+            "unit": "count",
+            "original": "2 Eidotter"
+          }
+        },
+        {
+          "key": "salt",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source says \"etwas Salz\"; no amount.",
+            "de": "Die Quelle nennt „etwas Salz“; keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Put the milk, the cornstarch, the egg yolks, the sugar and the lemon peel into a pot.",
-            "de": "Milch, Stärke, Eigelb, Zucker und Zitronenschale in einen Topf geben."
+            "en": "Put the milk, the potato flour, the lemon peel, the sugar, the egg yolks and the salt into a pot.",
+            "de": "Milch, Kartoffelmehl, Zitronenschale, Zucker, Eigelb und Salz in einen Topf geben."
           },
           "action": "add",
-          "uses": ["milk", "starch", "yolk", "sugar", "lemon"]
+          "uses": ["milk", "starch", "lemon", "sugar", "yolk", "salt"]
         },
         {
           "text": {
-            "en": "Stir constantly over a hot fire until it is cooked.",
-            "de": "Bei starker Hitze ständig rühren, bis die Suppe gar ist."
+            "en": "Stir hard over a strong fire all the time until it boils.",
+            "de": "Über starkem Feuer fortwährend kräftig rühren, bis es kocht."
           },
           "technique": "thicken-with-starch",
           "uses": ["milk", "starch", "yolk"]
@@ -128,7 +128,7 @@
         {
           "text": {
             "en": "Pour the soup into the tureen.",
-            "de": "Die Suppe in die Suppenschüssel gießen."
+            "de": "Die Suppe in die Terrine gießen."
           },
           "action": "fill"
         }
@@ -137,8 +137,8 @@
     {
       "id": "milchsuppe-froth",
       "name": {
-        "en": "Egg-white froth balls",
-        "de": "Eischnee-Klößchen"
+        "en": "Egg-white dumplings",
+        "de": "Eiweißklößchen"
       },
       "role": "garnish",
       "lines": [
@@ -150,17 +150,16 @@
           },
           "amount": {
             "value": 2,
-            "unit": "count",
-            "original": "the whites of eggs"
+            "unit": "count"
           },
           "sourceNote": {
-            "en": "The source gives no number for the whites; they come from the 2 eggs of the yolks.",
-            "de": "Die Quelle nennt keine Anzahl für das Eiweiß; es stammt von den 2 Eiern, deren Eigelb in die Suppe kommt."
+            "en": "The source says \"von dem zu Schaum geschlagenen Eiweiß\" without a number; the whites of the 2 eggs whose yolks are used.",
+            "de": "Die Quelle nennt „von dem zu Schaum geschlagenen Eiweiß“ ohne Zahl; die Eiweiße der 2 Eier, deren Eigelb verwendet wird."
           },
           "settled": true
         },
         {
-          "key": "froth-sugar",
+          "key": "topping-sugar",
           "ref": {
             "kind": "ingredient",
             "id": "fdc-group-sugars"
@@ -170,32 +169,47 @@
             "de": "Zum Bestreuen."
           },
           "sourceNote": {
-            "en": "No quantity given.",
-            "de": "Keine Menge angegeben."
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "topping-cinnamon",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-171320"
+          },
+          "note": {
+            "en": "To sprinkle.",
+            "de": "Zum Bestreuen."
+          },
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Beat the egg whites to a stiff froth.",
-            "de": "Das Eiweiß zu steifem Schnee schlagen."
+            "en": "Beat the egg whites to a froth.",
+            "de": "Das Eiweiß zu Schaum schlagen."
           },
           "technique": "whip-egg-whites",
           "uses": ["whites"]
         },
         {
           "text": {
-            "en": "Shape the froth into little balls, lay them on the soup and sprinkle them with sugar.",
-            "de": "Den Schnee zu kleinen Klößchen formen, auf die Suppe legen und mit Zucker bestreuen."
+            "en": "Lay small dumplings of the froth on the soup and sprinkle them with sugar and cinnamon.",
+            "de": "Klößchen vom Schnee auf die Suppe legen und mit Zucker und Zimt bestreuen."
           },
           "action": "shape",
-          "uses": ["whites", "froth-sugar"]
+          "uses": ["whites", "topping-sugar", "topping-cinnamon"]
         },
         {
           "text": {
-            "en": "Cover the tureen; the balls are done in a few minutes.",
-            "de": "Die Suppenschüssel zudecken; die Klößchen sind in wenigen Minuten gar."
+            "en": "Cover the tureen quickly.",
+            "de": "Die Terrine schnell zudecken."
           },
           "action": "cover"
         }
@@ -220,18 +234,36 @@
   ],
   "settled": [
     {
+      "what": "Number of persons",
+      "value": "4",
+      "reason": "Our judgement: the source names no number of persons; one Maß (about 1.1 litres) of milk soup is taken for 4 persons.",
+      "target": "persons"
+    },
+    {
       "what": "Number of egg whites",
       "value": "2",
-      "reason": "Our judgement: the source says \"the whites of eggs\" without a number; they belong to the 2 eggs whose yolks are used.",
+      "reason": "Our judgement: the source gives no number; the whites of the 2 eggs whose yolks are used.",
       "target": "milchsuppe-froth/whites"
+    },
+    {
+      "what": "Starch",
+      "value": "potato flour",
+      "reason": "Our choice: the source allows starch or potato flour.",
+      "target": "milchsuppe-soup/starch"
+    },
+    {
+      "what": "Flavouring",
+      "value": "lemon peel",
+      "reason": "Our choice: the source allows lemon peel or a pair of fresh peach leaves.",
+      "target": "milchsuppe-soup/lemon"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check (second agent) against the German edition, Nr. 74 (davidis.txt 9238-9250), froth balls as Nr. 64 (8930-8940). Agreed: 3 persons, 1 tablespoon starch, 2 yolks, sugar, lemon or vanilla, cooking over a hot fire, froth balls with sugar, covered. Weak: the milk reads 'Ot' (Qt) without a numeral; English 1 quart kept. Changed: 'until cooked'; 'at once' and 'with a spoon' removed."
+    "method": "second-reader",
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Suppen, IV. Milch- und Wassersuppen, No. 45 (Milchsuppe), p. 44: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
-    "en": "The plain version: the cornstarch soup with yolks, sweetened and flavoured with lemon peel, with the egg-white balls. The source also allows mixing the froth with sugar and stirring it into the soup until it is frothy. The source's remark that the soup can be served cold in the hot season is not transcribed.",
-    "de": "Die einfache Form: die Stärkesuppe mit Eigelb, gesüßt und mit Zitronenschale gewürzt, dazu die Eischnee-Klößchen. Die Quelle erlaubt auch, den Schnee mit Zucker zu mischen und in die Suppe zu rühren, bis sie schaumig ist. Der Hinweis, die Suppe in der heißen Jahreszeit kalt zu geben, ist nicht übertragen."
+    "en": "The plain version: a milk soup thickened with potato flour and yolks, flavoured with lemon peel, with dumplings of beaten egg white. The Eßlöffel has no size in the book, so the flour has no amount.",
+    "de": "Die einfache Fassung: eine mit Kartoffelmehl und Eigelb gebundene Milchsuppe mit Zitronenschale und Klößchen aus Eischnee. Der Eßlöffel hat im Buch keine Größe, daher hat das Mehl keine Menge."
   }
 }

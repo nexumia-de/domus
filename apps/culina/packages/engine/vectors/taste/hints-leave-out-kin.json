@@ -1,0 +1,43 @@
+{
+  "id": "hints-leave-out-kin",
+  "description": "A candidate above or below one already offered is left out, so one hint does not name the lemons and then their juice as two; the next candidate takes the place. A hint with no ingredient that brings the effect is still given, with no offers, and the limit can be set.",
+  "inputs": {
+    "kind": "taste_hints",
+    "table": {
+      "rice": { "effects": {} },
+      "lemons": { "effects": { "sour": "high", "fresh": "high" } },
+      "lemon-juice": { "effects": { "sour": "high", "fresh": "high" } },
+      "vinegar": { "effects": { "sour": "high" } },
+      "tamarind": { "effects": { "sour": "high" } }
+    },
+    "parents": { "lemon-juice": "lemons", "malt-vinegar": "vinegar" },
+    "ids": ["rice"],
+    "limit": 2,
+    "candidates": [
+      { "key": "lemons", "band": "strong" },
+      { "key": "lemon-juice", "band": "strong" },
+      { "key": "malt-vinegar", "band": "strong" },
+      { "key": "vinegar", "band": "strong" },
+      { "key": "tamarind", "band": "some" }
+    ]
+  },
+  "expected": {
+    "hints": [
+      {
+        "effect": "sour",
+        "offers": [
+          { "key": "lemons", "level": "high", "band": "strong" },
+          { "key": "malt-vinegar", "level": "high", "band": "strong" }
+        ]
+      },
+      { "effect": "salty", "offers": [] },
+      { "effect": "umami", "offers": [] },
+      {
+        "effect": "fresh",
+        "offers": [{ "key": "lemons", "level": "high", "band": "strong" }]
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and effects, no real table; the rule is written in the description."
+}

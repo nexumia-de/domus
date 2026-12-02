@@ -64,7 +64,13 @@ for southern and Austrian dishes (unnumbered). Mary Hahn (died 1929):
 no full text found. A 1963 "Davidis" on archive.org is not public
 domain.
 
-**Since 2026-11-19 the dishes follow the English edition**: Henriette
+**Since 2026-12-02 the German classics follow Davidis' German edition of
+1849** (Bielefeld, 4th edition, transcription of the Deutsches
+Textarchiv): see [Davidis 1849](davidis-1849.md). The paragraph below is
+how the dishes were first written; none of its dish files is read from
+the Milwaukee texts any more, and the potatoes with cheese are dropped.
+
+**From 2026-11-19 to 2026-12-02 the dishes followed the English edition**: Henriette
 Davidis, A Practical Book of the Art of Cooking as Performed in Germany
 ("German national cookery for American kitchens"), Milwaukee: C. N.
 Caspar, 1904, at
@@ -408,5 +414,8 @@ Reached: `archive.org` (`/stream/`, metadata, search),
 and Wikibooks hosts in German, Italian, French and Spanish,
 `gallica.bnf.fr`, `www.cervantesvirtual.com`, `bdh.bne.es`,
 `www.accademiaitalianadellacucina.it`, `www.liberliber.it`,
-`deutschestextarchiv.de`, `www.projekt-gutenberg.org`.
+`www.projekt-gutenberg.org`. Reached later, on 2026-12-02:
+`deutschestextarchiv.de` and `www.deutschestextarchiv.de` (the text
+download wants the cookie `verified=1`, see [Davidis 1849](davidis-1849.md#the-source)),
+`de.wikipedia.org`.
 `www.gutenberg.org` answered 503.

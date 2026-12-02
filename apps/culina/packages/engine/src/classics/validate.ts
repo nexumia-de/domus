@@ -9,7 +9,7 @@ import { stepFindings } from '../steps/validate';
 import { isI18nText } from '../text/i18n';
 import type { Technique } from '../techniques/types';
 import type { Classic, SourceAmount } from './types';
-import { resolveSourceUnit } from './units';
+import { isSourceUnit, resolveSourceUnit } from './units';
 import { settledFindings } from './validate-settled';
 import { componentsUsed, isBase } from './base';
 
@@ -102,7 +102,8 @@ export function validateClassic(classic: Classic, context: ClassicContext): Cont
   classic.slots.forEach((slot, i) => item(`slots[${i}]`, slot));
 
   for (const [word] of Object.entries(classic.units ?? {})) {
-    if (isUnitId(word)) out.push(found('unit-shadows', `units.${word}`, word));
+    if (isUnitId(word) || isSourceUnit(word))
+      out.push(found('unit-shadows', `units.${word}`, word));
     else if (!used.has(word)) out.push(found('unused-unit', `units.${word}`, word));
   }
 

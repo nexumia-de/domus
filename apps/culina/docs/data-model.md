@@ -562,17 +562,17 @@ be added to any item at any time. Days left are derived.
 
 **The item in memory** (what the screens and the engine read):
 
-| Field        | Type    | Required | Meaning                                                                      |
-| ------------ | ------- | -------- | ---------------------------------------------------------------------------- |
-| `id`         | id      | yes      | See [ids](#ids)                                                              |
-| `ref`        | ref     | yes      | An ingredient or a component (a prepared item the user made)                 |
-| `amount`     | amount  | no       | Mass, volume or count; not percent                                           |
-| `state`      | state   | no       | `raw`, `cooked` or `prepared`                                                |
-| `always`     | boolean | no       | The user marks it as always there; it counts as present until it is unticked |
-| `preparedOn` | date    | no       | When it was cooked or made                                                   |
-| `useBy`      | date    | no       | The date the user entered                                                    |
-| `storage`    | string  | no       | Where it lies: `pantry`, `fridge` or `freezer`                               |
-| `note`       | string  | no       | Free text                                                                    |
+| Field        | Type    | Required | Meaning                                                                                                             |
+| ------------ | ------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `id`         | id      | yes      | See [ids](#ids)                                                                                                     |
+| `ref`        | ref     | yes      | An ingredient or a component (a prepared item the user made)                                                        |
+| `amount`     | amount  | no       | Mass, volume or count; not percent                                                                                  |
+| `state`      | state   | no       | `raw`, `cooked` or `prepared`                                                                                       |
+| `always`     | boolean | no       | The user marks it as always there; it counts as present until it is unticked or gone ([out](#a-staple-that-is-out)) |
+| `preparedOn` | date    | no       | When it was cooked or made                                                                                          |
+| `useBy`      | date    | no       | The date the user entered                                                                                           |
+| `storage`    | string  | no       | Where it lies: `pantry`, `fridge` or `freezer`                                                                      |
+| `note`       | string  | no       | Free text                                                                                                           |
 
 `id` is not stored: it is the record's key for the first item and
 `key~n` for the n-th further batch.
@@ -641,6 +641,27 @@ derivable for a component that keeps 3 days in the fridge and 90 in the
 freezer. Without it, and with several places, the screen offers the
 dates as suggestions and the user chooses.
 
+### A staple that is out
+
+Since issue 40 (2026-12-02): "It's gone" on a staple
+writes `present: false` with `always: true` **kept** and a new field of
+Culina's, `goneAt` (a timestamp `YYYY-MM-DDThh:mm:ss.fffZ`, the device's time
+when it was tapped); nothing else of Culina's stays (amount and dates go as
+with an untick). So the record says three things: not there, still a staple,
+since when. Unticking a staple for good is the other action and stays as it
+was: `present: false` with neither `always` nor `goneAt`. A record with
+`present: false` and `always: true` is an out staple whether or not it has a
+valid `goneAt`; without one it comes back by hand only. The way back, by a
+purchase, by hand or by a tick on Stock → Add, writes `present: true`, `always: true` and drops `goneAt`
+(it is Culina's own field, so any write of the record that does not say it
+removes it; `OWN_FIELDS` in `src/shared-stock/value.ts`). A field of another
+app is kept (above). Mixtura's code has no use of the fields `always` or
+`goneAt` (searched, not run against such a record), so for it the record says
+"not there". An out staple is no stock item in memory
+(`itemsOf` gives none for `present: false`), so no screen and no engine counts
+it as there; `src/stock/gone-staples.ts` reads the out ones from the records
+for the staples list and for the rule that brings them back.
+
 ## Entry handed to the shopping list
 
 Culina stores no list of its own. What a dish lacks is written as
@@ -652,7 +673,11 @@ where one was chosen, the same in every language) and Culina's catalogue
 id as `ingredientId`
 ([behaviour](behaviour.md#handing-what-a-dish-lacks-to-the-shopping-list)).
 The amount is text as the dish's page writes it. The portions a dish was
-handed over at are not kept. The space is the one Culina uses, which
+handed over at are not kept. A staple that is gone ("It's gone",
+[stock item](#a-staple-that-is-out)) is written as an entry with the origin
+`{ kind: 'staple' }`, its name in the cook's language, its catalogue id as
+`ingredientId` and no amount; Culina finds it again by that id when it reads
+the list for a purchase. The space is the one Culina uses, which
 may not be the one Emptio shows.
 
 ## Affinity
@@ -700,6 +725,31 @@ and no row; the finder treats the ratio role water as the kitchen's
 every id is in the catalogue and every role is one a ratio card or a dish
 knows. The dish lines of the classics carry no role table of their own: a
 line's `role` is the slot's, as before.
+
+**The offer roles** (the section `offerRoles` of the same file, read by
+`src/pairing/roles.ts`, 2026-12-02, issue 22) are a second vocabulary on the
+same ingredients: the roles a cook looks for while cooking, `vegetable`,
+`protein`, `spice`, `sauce` and `finish`, and `other` for what none of them
+places. They group the offers of "Goes with" (and, later, of "Cooking now"); no
+ratio card and no dish asks for them, so they are not in the `roles` of an
+entry and the finder does not list them. The section holds the order of the
+groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
+for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
+legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
+nuts and seeds), 38 rows for single groups or foods that the category gets
+wrong (the dried beans below groups that also hold green ones, cheese, milk,
+vinegar, mustard, wine, nut butters and coconut milk; garlic, onions, shallots
+and fresh ginger are aromatics, the owner's decision of 2026-12-02) and `slotRoles`, the role of a dish an offer of each
+role goes to. Every row says why in `basis`; all are judgements written by an
+AI model and marked so on screen, none from the USDA data or FlavorDB. A role
+is read walking up from the ingredient through its groups: a row for the
+ingredient or group, else a role the table maps, else the category the entry
+states itself, unless a group above with a row states the same category (the
+row was written against it: the vinegars state Spices and Herbs). A role of a
+dish above an ingredient sends an offer to that slot only where it stands for
+the offer's role (tahini, below the seeds' crunch, goes to the sauce). A second
+agent read every row on 2026-12-02 (review of pull request 107,
+[reviews](../../../docs/reviews.md)); it is one model read by another, no source.
 
 **The parts table** (`packages/app/data/ingredient-parts.json`, format
 `culina-ingredient-parts` 1, read by `src/cook/parts.ts`, 2026-11-21) says
@@ -858,7 +908,9 @@ guide is [classic format](classic-format.md).
 - **A unit word of the source** that is not in `data/units.json` is defined
   in the classic's `units`: `kind` (`mass`, `volume`, `count`), `factor`
   (grams, millilitres or pieces in one unit) and `read`, where that equivalence was read.
-  Nothing historical is in the engine's table.
+  Nothing historical is in the engine's table; the old measures that several classics share
+  (the Prussian pound, Loth and Quart) are in `data/source-units.json`, a table only the
+  source amounts of a classic read ([engine rules](engine-rules.md#units-and-factors)).
 - **Lines** have `ref` (an ingredient of the catalogue, or a component of the
   same dish) **or** `wanted` (`{ en, de }`, while the catalogue lacks the
   ingredient; a later package brings these to zero), an optional `amount`

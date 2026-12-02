@@ -19,6 +19,7 @@ import { shippedNow } from '../cook/entries';
 import type { Shipped } from '../cook/finder';
 import type { CookSource } from '../cook/input';
 import { cookToday, notebookSource } from '../cook/source';
+import { listGoneStaples } from '../notebook';
 import { readyKeysOf } from './ready-now';
 
 /** Slot index to the id of the component that fills it. */
@@ -133,5 +134,6 @@ export const withoutShoppingNow = (): Set<string> => {
   return found.keys;
 };
 
-/** True when the notebook has at least one staple. */
-export const staplesSetUp = (): boolean => hasStaples(notebookSource());
+/** True when the notebook has at least one staple, there or out (gone, on the list). */
+export const staplesSetUp = (): boolean =>
+  hasStaples(notebookSource()) || listGoneStaples().length > 0;
