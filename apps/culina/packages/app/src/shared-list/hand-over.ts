@@ -237,22 +237,52 @@ export const handOver = (
   inputs: readonly AddInput[],
   deps: { now: () => string; newId: () => string },
 ): Promise<ChangeResult<HandOver>> =>
-  space
-    .change((records) => handOverEdit(records, inputs, deps), { collection: LIST })
-    .then((result) => {
-      if (!result.ok) return result;
-      const { lines, writes } = result.outcome;
-      return {
-        ok: true,
-        spaceId: result.spaceId,
-        spaceName: result.spaceName,
-        outcome: {
-          lines,
-          space: { id: result.spaceId, name: result.spaceName },
-          undo: { spaceId: result.spaceId, writes },
-        },
-      };
-    });
+  handOverWith(space, (records) => handOverEdit(records, inputs, deps));
+
+/**
+ * What "it's gone" puts on the list for a staple: the one entry, as `handOverEdit` makes it, but
+ * an open entry of the same thing is left exactly as it is (`already`, nothing written), not
+ * raised or given another origin.
+ */
+export const goneOnListEdit = (
+  records: readonly SyncRecord[],
+  input: AddInput,
+  deps: { now: () => string; newId: () => string },
+): Decision<{ lines: HandOverLine[]; writes: ListWrite[] }> => {
+  const there = entriesOf(records).find((e) => e.bought === undefined && sameThing(e, input));
+  if (there === undefined) return handOverEdit(records, [input], deps);
+  return {
+    edit: {},
+    outcome: { lines: [{ name: input.name, outcome: 'already', id: there.id }], writes: [] },
+  };
+};
+
+/** Puts a staple that is gone on the list of the space Culina uses (`goneOnListEdit`). */
+export const handOverGone = (
+  space: StockSpace,
+  input: AddInput,
+  deps: { now: () => string; newId: () => string },
+): Promise<ChangeResult<HandOver>> =>
+  handOverWith(space, (records) => goneOnListEdit(records, input, deps));
+
+const handOverWith = (
+  space: StockSpace,
+  decide: (records: readonly SyncRecord[]) => ReturnType<typeof handOverEdit>,
+): Promise<ChangeResult<HandOver>> =>
+  space.change(decide, { collection: LIST }).then((result) => {
+    if (!result.ok) return result;
+    const { lines, writes } = result.outcome;
+    return {
+      ok: true,
+      spaceId: result.spaceId,
+      spaceName: result.spaceName,
+      outcome: {
+        lines,
+        space: { id: result.spaceId, name: result.spaceName },
+        undo: { spaceId: result.spaceId, writes },
+      },
+    };
+  });
 
 /** Takes a hand-over back as far as the list still holds what it wrote (`undoHandOverEdit`). */
 export const undoHandOver = (

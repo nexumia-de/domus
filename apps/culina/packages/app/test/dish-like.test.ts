@@ -209,10 +209,10 @@ describe('on the shipped dishes', () => {
   const alike = (a: string, b: string): boolean =>
     likeness(entry(a), entry(b)) !== undefined || likeness(entry(b), entry(a)) !== undefined;
 
-  test('gratin dauphinois: the other two cheese gratins, potatoes first', () => {
-    // All three are sides, cheesy, from the oven and creamy; the cauliflower is also crisp, so it
-    // shares three of four.
-    expect(like('gratin-dauphinois')).toEqual(['baked-potatoes-cheese', 'cavolfiore-balsamella']);
+  test('gratin dauphinois: the other cheese gratin', () => {
+    // Sides, cheesy, from the oven and creamy; the cauliflower is also crisp, so it shares three
+    // of four. The potatoes with cheese of the Milwaukee edition left on 2026-12-02 (issue 31).
+    expect(like('gratin-dauphinois')).toEqual(['cavolfiore-balsamella']);
   });
 
   test('crème caramel: latte brûlé first, the other egg custards after', () => {
@@ -250,7 +250,7 @@ describe('on the shipped dishes', () => {
     expect(alike('souvlaki-kotopoulo', 'tacos')).toBe(false);
     expect(alike('pollo-deshebrado-en-jitomate', 'masoor-dal-tadka')).toBe(false);
     // Controls: pairs that share more than seasoning.
-    expect(alike('gratin-dauphinois', 'baked-potatoes-cheese')).toBe(true);
+    expect(alike('gratin-dauphinois', 'cavolfiore-balsamella')).toBe(true);
     expect(alike('oeufs-a-la-neige', 'huevos-amerengados')).toBe(true);
     expect(alike('napfkuchen', 'torta-mantovana')).toBe(true);
   });

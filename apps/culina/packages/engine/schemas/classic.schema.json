@@ -70,7 +70,7 @@
       }
     },
     "units": {
-      "description": "Source unit words that are not in the engine's unit table, each with its size and where that equivalence was read.",
+      "description": "Source unit words that are neither in the engine's unit table nor in its source-unit table (data/source-units.json), each with its size and where that equivalence was read.",
       "type": "object",
       "propertyNames": {
         "minLength": 1,
@@ -252,7 +252,7 @@
   },
   "$defs": {
     "amount": {
-      "description": "An amount as the source gives it: a number or, with max, a range from value to max; the unit is an id of the engine's unit table or a word defined in units.",
+      "description": "An amount as the source gives it: a number or, with max, a range from value to max; the unit is an id of the engine's unit table, an id of its source-unit table (data/source-units.json, such as pr-pfund) or a word defined in units.",
       "type": "object",
       "required": ["value", "unit"],
       "additionalProperties": false,

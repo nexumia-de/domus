@@ -30,9 +30,11 @@ const list = (names: readonly string[]): string =>
     ? (names[0] ?? '')
     : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
-/** The address of the riff editor that starts from a variant. */
-export const variantAddress = (lineageId: string, variantId: string): string =>
-  `#/drinks/${encodeURIComponent(lineageId)}/riff?variant=${encodeURIComponent(variantId)}`;
+/** The address of the riff editor that starts from a variant; `version` when it is not the newest. */
+export const variantAddress = (lineageId: string, variantId: string, version?: number): string =>
+  `#/drinks/${encodeURIComponent(lineageId)}/riff?variant=${encodeURIComponent(variantId)}${
+    version === undefined ? '' : `&v=${version}`
+  }`;
 
 /** The suggestion for one variant id of a spec, as the editor needs it; undefined when it is not offered. */
 export function suggestionFor(
@@ -77,7 +79,11 @@ export function variantVMs(
         templateId: s.templateId,
         name,
         alcohol: s.alcohol,
-        href: variantAddress(spec.lineageId, s.templateId),
+        href: variantAddress(
+          spec.lineageId,
+          s.templateId,
+          model.versionsOf(spec.lineageId).at(-1) === spec ? undefined : spec.version,
+        ),
         button: t.start(name),
         buttonAria: t.startAria(name, spec.name),
         changes,

@@ -26,6 +26,7 @@ import {
   type UndoOutcome,
 } from '../../shared-list/hand-over';
 import type { StockSpace } from '../../shared-stock/space';
+export { goneListing } from '../../shared-list/gone';
 import { handOverSaid, undoSaid, writtenNames } from '../../shared-list/words';
 import { el } from '../../shell/el';
 import type { handOverStrings } from '../../strings-handover';

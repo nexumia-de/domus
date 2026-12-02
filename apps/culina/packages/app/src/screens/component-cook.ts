@@ -8,6 +8,9 @@
 // one step; a filling swapped on the dish screen (`src/dishes/session.ts`) is the one cooked. At the
 // end a shipped dish can be kept in the notebook (and records no day of cooking); an own one keeps
 // today as the day it was cooked (docs/behaviour.md#the-date-a-dish-was-cooked) and leads back.
+// A dish also has today's learning point (docs/behaviour.md#todays-learning-point): a line at the
+// first step, a mark on the note of the step that uses it, and "Got it?" at the end. It is chosen
+// when the screen opens, so marking another technique as learned on the way does not change it.
 import type { Classic, FavouriteOrigin } from '@culina/engine';
 import { characterLookup } from '../characters/lookup';
 import { asChosen, withChoices } from '../classics/choices';
@@ -16,6 +19,7 @@ import type { StepView } from '../classics/cook-view';
 import type { ComponentView, LineView } from '../classics/dish-view';
 import { handlingNotes, type HandlingNote } from '../classics/handling-view';
 import { currentLang } from '../classics/lang';
+import { learningPoint, type LearningPoint } from '../classics/learning-point';
 import { ingredientLabel, loadNames } from '../classics/names';
 import { portionsOf, setStep, stepOf } from '../classics/session';
 import { catalogueTree } from '../classics/tree';
@@ -39,6 +43,7 @@ import { strings } from '../strings';
 import { stockOptions } from './dish-detail';
 import { finishPanel } from './classics/finish';
 import { handlingNote } from './classics/handling-note';
+import { pointAnswer, pointQuestion, pointStart } from './classics/learning-point';
 import { ingredientsBlock, lineList, methodBlock } from './classics/recipe';
 import { insteadFor } from './classics/substitute-block';
 import { techniqueNote } from './classics/technique-note';
@@ -69,6 +74,8 @@ interface Cookable {
    * own dish keeps today as the day it was cooked. Gives the sentence for the status line.
    */
   onFinish?: () => Promise<string>;
+  /** True for a dish: it has a learning point. */
+  learning?: boolean;
 }
 
 const unknown = (backHash: string, backLabel: string, title: string, text: string): HTMLElement => {
@@ -127,6 +134,13 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   };
 
   let message: string | undefined;
+  // The learning point is chosen at the first draw with steps and kept; `today` is it while it is not learned.
+  let chosen: LearningPoint | undefined;
+  let chosenAlready = false;
+  let today: LearningPoint | undefined;
+  // What stands in place of "Got it?" once answered; true while "Yes" is being written.
+  let pointDone: string | undefined;
+  let pointBusy = false;
   let rules = new Map<number, HandlingNote[]>();
   let name = cooked.name;
   const draw = (moveFocus: boolean): void => {
@@ -136,6 +150,11 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     name = view.name;
     title.textContent = name;
     rules = handlingNotes(steps, handlingRulesList(), catalogueTree(), learned);
+    if (!chosenAlready && steps.length > 0) {
+      chosenAlready = true;
+      if (cooked.learning === true) chosen = learningPoint(steps, learned);
+    }
+    today = chosen !== undefined && !learned.has(chosen.technique.id) ? chosen : undefined;
     const total = steps.length;
     const at = Math.min(stepOf(cooked.id), total);
     progress.max = Math.max(total, 1);
@@ -156,12 +175,17 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     status.textContent = message ?? '';
     const announced = message !== undefined;
     message = undefined;
-    if (at >= total) body.replaceChildren(...cooked.finish(total, status));
-    else {
+    if (at >= total) {
+      const end = cooked.finish(total, status);
+      const question = learningEnd(total);
+      end.splice(end.indexOf(status) + 1, 0, ...question);
+      body.replaceChildren(...end);
+    } else {
       const step = steps[at] as StepView;
       body.replaceChildren(
         el('h2', 'cook-step-heading', t.stepHeading(step.number, total)),
         status,
+        ...(at === 0 && today !== undefined ? [pointStart(today, lang)] : []),
         stepBody(step),
       );
     }
@@ -175,6 +199,51 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
       message = done.ok ? t.learnedDone(label) : storeText(done.error.code);
       draw(true);
     });
+  };
+
+  /** "Got it?" for the learning point after the last step, or what it was answered with. */
+  const learningEnd = (total: number): HTMLElement[] => {
+    if (total === 0 || chosen === undefined) return [];
+    if (pointDone !== undefined) return [pointAnswer(pointDone)];
+    if (today === undefined) return [];
+    const { technique } = today;
+    // Answered in place, on the question shown now (a redraw may have replaced this one): a redraw
+    // would empty the status line and a verdict line being typed.
+    const answered = (text: string): void => {
+      pointDone = text;
+      const line = pointAnswer(text);
+      body.querySelector('.learning-failed')?.remove();
+      body.querySelector('.learning-end')?.replaceWith(line);
+      line.focus();
+    };
+    // While "Yes" is written, neither button answers again.
+    const busy = (on: boolean): void => {
+      pointBusy = on;
+      for (const button of body.querySelectorAll<HTMLButtonElement>('.learning-end button')) {
+        button.disabled = on;
+      }
+    };
+    const question = pointQuestion(today, lang, (yes) => {
+      if (!yes) {
+        answered(t.pointKept);
+        return;
+      }
+      busy(true);
+      void setLearned(technique.id, true).then((done) => {
+        busy(false);
+        if (done.ok) {
+          answered(t.learnedDone(technique.name[lang]));
+          return;
+        }
+        const line = pointAnswer(storeText(done.error.code));
+        line.classList.add('learning-failed');
+        body.querySelector('.learning-failed')?.remove();
+        body.querySelector('.learning-end')?.after(line);
+        line.focus();
+      });
+    });
+    for (const button of question.querySelectorAll('button')) button.disabled = pointBusy;
+    return [question];
   };
 
   const stepBody = (step: StepView): HTMLElement => {
@@ -194,7 +263,14 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     if (facts.length > 0) box.append(el('p', 'cook-facts', facts.join(' · ')));
     if (step.note && step.technique !== undefined) {
       const technique = step.technique;
-      box.append(techniqueNote(technique, lang, () => learn(technique.id, technique.name[lang])));
+      box.append(
+        techniqueNote(
+          technique,
+          lang,
+          () => learn(technique.id, technique.name[lang]),
+          technique.id === today?.technique.id,
+        ),
+      );
     }
     for (const note of rules.get(step.number - 1) ?? []) {
       const label = techniques().find((x) => x.id === note.rule.technique)?.name[lang];
@@ -242,6 +318,7 @@ export const cookClassicScreen = (id: string | undefined): HTMLElement => {
     name: classic.id,
     backHash: hashFor('classic', classic.id),
     backLabel: t.backToRecipe,
+    learning: true,
     view: (learned) => {
       const shown = shownOfClassic(asChosen(classic), portions, context(learned));
       return shown.ok ? shown.dish : { name: classic.id, steps: [], components: [], slots: [] };
@@ -300,6 +377,7 @@ export const cookDishScreen = (id: string | undefined): HTMLElement => {
     name: dish.name,
     backHash,
     backLabel: own.backToDish,
+    learning: true,
     // What was swapped on the dish screen is cooked: the stored dish with those fillings.
     view: (learned) =>
       shownOfDish(

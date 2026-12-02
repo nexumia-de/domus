@@ -396,6 +396,15 @@ Screenshots: [list](screenshots/versions-list-360x720.png),
 [save sheet](screenshots/versions-save-sheet-360x720.png),
 [status filter](screenshots/versions-status-filter-360x720.png) and the same at 1200 x 800.
 
+**Preferred version and tasting notes (issue 28)**: the spec screen opens
+the preferred version, a version's page, the history and the comparison
+show the mark and the notes; all in [tasting](tasting.md). Screenshots:
+[the drink](screenshots/tasting-spec-preferred-360x720.png),
+[its cards](screenshots/tasting-spec-cards-360x720.png),
+[one version](screenshots/tasting-version-360x720.png),
+[history](screenshots/tasting-versions-360x720.png),
+[comparison](screenshots/tasting-diff-360x720.png) and the same at 1200 x 800.
+
 What differs from the issue and the text above, and why:
 
 - **Versions are records in the specs store**, one per version with its own

@@ -7,6 +7,7 @@ import type { BrowseModel } from '../browse/model';
 import { balanceVM } from '../spec/balance-vm';
 import { templateOf, compactItems } from '../spec/view-model';
 import { strings } from '../../strings';
+import type { TastingLine } from '../../tasting/state';
 import { diffOf } from './diff-vm';
 import { versionStrings as vs } from './strings';
 
@@ -19,7 +20,16 @@ export interface VersionRow {
   summary: string;
   figures: { name: string; value: string; positionShort?: string }[];
   newest: boolean;
+  /** The version the household makes (docs/tasting.md). */
+  preferred: boolean;
+  tasting: readonly TastingLine[];
   href: string;
+}
+
+/** What the household marked and wrote about versions, as the screen reads it. */
+export interface VersionMarks {
+  preferredSpecId: string | undefined;
+  notes(specId: string): readonly TastingLine[];
 }
 
 export interface VersionsVM {
@@ -38,7 +48,11 @@ export function dateText(instant: string | undefined): string {
   return date.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function versionsVM(model: BrowseModel, lineageId: string): VersionsVM | undefined {
+export function versionsVM(
+  model: BrowseModel,
+  lineageId: string,
+  marks?: VersionMarks,
+): VersionsVM | undefined {
   const versions = model.versionsOf(lineageId);
   const newest = versions.at(-1);
   if (!newest) return undefined;
@@ -59,6 +73,8 @@ export function versionsVM(model: BrowseModel, lineageId: string): VersionsVM | 
       summary: before ? (count === 0 ? vs.noChangesCap : vs.summary(count)) : vs.summaryNone,
       figures,
       newest: spec === newest,
+      preferred: marks?.preferredSpecId === spec.id,
+      tasting: marks?.notes(spec.id) ?? [],
       href: `#/drinks/${encodeURIComponent(lineageId)}/v/${spec.version}`,
     };
   });

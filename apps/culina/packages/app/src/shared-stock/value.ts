@@ -5,7 +5,8 @@
 // first item is the record's top-level fields, further items are objects in `batches`.
 //
 // Names: in memory `preparedOn` and `useBy`, in the record `openedOn` and `bestBefore` (Mixtura's
-// fields, the same meaning); `amount`, `state`, `always`, `storage` and `note` keep their names.
+// fields, the same meaning); `amount`, `state`, `always`, `goneAt`, `storage` and `note` keep their
+// names.
 import type { Amount, ComponentRef, FoodState, StockItem, StoragePlace } from '@culina/engine';
 import { AMOUNT_UNITS } from '../editor/units';
 
@@ -18,6 +19,7 @@ export const OWN_FIELDS: ReadonlySet<string> = new Set([
   'amount',
   'state',
   'always',
+  'goneAt',
   'storage',
   'openedOn',
   'bestBefore',
@@ -93,6 +95,19 @@ export const detailOf = (fields: Value): Detail => {
   };
 };
 
+const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+
+/**
+ * A staple that is out: `present: false` with `always: true` kept, and when it went out (`goneAt`,
+ * a timestamp; absent when none valid is stored, which only a hand-back can end). Undefined for
+ * anything else.
+ */
+export const outStapleOf = (value: unknown): { goneAt?: string } | undefined => {
+  if (!isStockValue(value) || value.present || value.always !== true) return undefined;
+  const { goneAt } = value;
+  return typeof goneAt === 'string' && TIME.test(goneAt) ? { goneAt } : {};
+};
+
 /** The objects of the record's items in order: the value itself, then every batch object. */
 const storedItems = (value: Value): Value[] => [
   value,
@@ -131,6 +146,14 @@ export const ownOf = (value: unknown): Value =>
   isObject(value)
     ? Object.fromEntries(Object.entries(value).filter(([field]) => OWN_FIELDS.has(field)))
     : {};
+
+/** The value of a staple that went out at `goneAt`: not there, still a staple, nothing else of Culina's. */
+export const goneValue = (stored: unknown, goneAt: string): Value => ({
+  present: false,
+  ...foreignOf(stored),
+  always: true,
+  goneAt,
+});
 
 /** One item to write, and the place among the stored items whose foreign fields it keeps. */
 export interface Written {

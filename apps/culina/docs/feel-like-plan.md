@@ -165,6 +165,13 @@ read by another agent and marked as the app's judgement, and a filter
 
 ### 5. Taste effects: heat, sourness and others
 
+- **Built on 2026-12-02 (issue 21)**, as the project's own judgement: a
+  table of eight taste effects and three of texture and look, each `low` or
+  `high`, written by an AI model and marked as such
+  ([taste effects](taste-effects.md)); the dish editor says which of sour,
+  salty, savoury and fresh nothing brings and what could. What stays open
+  as written below: a source for the levels, and rules in the character
+  table that read the table ("spicy" and "lemony" do not yet).
 - **Now**: the character table has "spicy" (a hot chili present, or
   cayenne above a share) and "lemony" (lemon or lime from 2 percent of the
   mass). How hot or how sour is not known: the catalogue has no measure of

@@ -1,7 +1,7 @@
 // "Without shopping" in a browser, at 360 px in English and in German, on the real shipped files:
 // with no staples the choice is there, says in one quiet line that it needs them, leads to the
 // set-up and finds nothing (the control); with the app's preselection saved as staples it lists the
-// sixteen dishes whose lines are all among them (plain rice in, the tacos out), the summary names
+// fifteen dishes whose lines are all among them (plain rice in, the tacos out), the summary names
 // it, a reload keeps it, and the stock holds the same records before and after. `shots` (a
 // directory) keeps a picture of each state. Not proved here: a frame that gets another filling
 // (test/without-shopping.test.ts; no shipped frame is covered by the preselection), the random
@@ -21,7 +21,7 @@ const TEXT = {
     stock: 'What is there',
     later: 'Not now',
     none: 'No dish fits these choices.',
-    count: '16 dishes',
+    count: '15 dishes',
   },
   de: {
     locale: 'de-DE',
@@ -33,7 +33,7 @@ const TEXT = {
     stock: 'Vorrat',
     later: 'Jetzt nicht',
     none: 'Kein Gericht passt zu dieser Auswahl.',
-    count: '16 Gerichte',
+    count: '15 Gerichte',
   },
 };
 /** What the preselection allows of the shipped dishes (test/without-shopping.test.ts has the rule). */
@@ -45,7 +45,6 @@ const FOUND = [
   'creme-caramel',
   'crepes',
   'dan-chao-fan',
-  'egg-noodles',
   'eierkuchen',
   'eierstich',
   'gohan',

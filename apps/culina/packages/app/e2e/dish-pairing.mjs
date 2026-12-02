@@ -6,7 +6,7 @@
 import { check, watch } from './harness.mjs';
 import { layout, open } from './editor-helpers.mjs';
 
-const DISH = 'baked-potatoes-cheese';
+const DISH = 'gratin-dauphinois';
 
 export const dishPairing = async (browser, server) => {
   for (const [lang, heading, hint, source] of [

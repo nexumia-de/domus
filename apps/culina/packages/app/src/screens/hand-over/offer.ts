@@ -28,44 +28,10 @@ import { offerText } from '../../shared-list/words';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import type { HandOverEnv, HandOverLack } from './confirm';
+import { ChunkProblem, loadChunk, loadedChunk } from './chunk';
 import { focusAfterDraw, handOverSession } from './session';
 
 const w = strings.handOver;
-
-declare const __BUILD_ID__: string | undefined;
-/** The build of this main.js (build.mjs); 'dev' outside a build. */
-const BUILD: string = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
-
-type Chunk = typeof import('./confirm');
-/** Next to main.js; a variable, so that the bundler leaves the import to the browser. */
-const CHUNK_URL = './hand-over.js';
-let chunk: Chunk | undefined;
-let loading: Promise<Chunk> | undefined;
-
-/** Why the confirmation cannot be opened: it did not load, or it is of another build. */
-class ChunkProblem extends Error {
-  constructor(readonly text: string) {
-    super(text);
-  }
-}
-
-const loadChunk = (): Promise<Chunk> => {
-  loading ??= (import(CHUNK_URL) as Promise<Chunk>).then(
-    (m) => {
-      if (m.BUILD !== BUILD) throw new ChunkProblem(w.updated);
-      chunk = m;
-      return m;
-    },
-    () => {
-      throw new ChunkProblem(w.loadProblem);
-    },
-  );
-  // A failed load is tried again on the next tap (a module of another build is not).
-  loading.catch((e: unknown) => {
-    if (!(e instanceof ChunkProblem) || e.text !== w.updated) loading = undefined;
-  });
-  return loading;
-};
 
 const env: HandOverEnv = { w, writer: listWriter, spaces: stockSpaces, listStatus };
 
@@ -160,6 +126,7 @@ export const handOverOffer = (
     problem.setAttribute('role', 'status');
     box.append(problem);
   }
+  const chunk = loadedChunk();
   if (chunk !== undefined) {
     const lack = session.open && input !== undefined ? lackOf(input) : undefined;
     box.append(

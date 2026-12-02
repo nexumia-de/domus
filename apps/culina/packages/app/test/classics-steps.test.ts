@@ -61,12 +61,13 @@ describe('the steps of the shipped dishes', () => {
   // One technique became a plain action on 2026-11-24: guisantes al natural "stir hard", where the
   // note of thickening with starch says hard stirring thins it (docs/dish-characters.md); the steps
   // of Spargelsauce and sauce blanche that bring them to the boil changed from one plain action to
-  // another ("cook").
-  test('the counts of 2026-11-24 with the bowl and the soup frame: 996 steps, 255 with a technique, 739 with a plain action', () => {
-    expect(steps.length).toBe(996);
-    expect(steps.filter(({ step }) => step.technique !== undefined).length).toBe(255);
-    expect(steps.filter(({ step }) => step.action !== undefined).length).toBe(739);
-    expect(steps.filter(({ step }) => step.uses !== undefined).length).toBe(781);
+  // another ("cook"). On 2026-12-02 the German classics were re-transcribed from Davidis 1849
+  // (issue 31) and the potatoes with cheese left: 28 steps fewer, 6 fewer with a technique.
+  test('the counts of 2026-12-02: 968 steps, 249 with a technique, 717 with a plain action', () => {
+    expect(steps.length).toBe(968);
+    expect(steps.filter(({ step }) => step.technique !== undefined).length).toBe(249);
+    expect(steps.filter(({ step }) => step.action !== undefined).length).toBe(717);
+    expect(steps.filter(({ step }) => step.uses !== undefined).length).toBe(759);
   });
   test('every plain action the list gained on 2026-11-20 is used by a step', () => {
     const used = new Set(

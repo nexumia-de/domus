@@ -1,91 +1,64 @@
 {
   "id": "rote-gruetze",
   "name": {
-    "en": "Red berry pudding",
+    "en": "Red currant pudding",
     "de": "Rote Grütze"
   },
-  "originalName": "Red Rice Flour Pudding, fresh-berry variant, No. 9",
+  "originalName": "Rothe Grütze, No. 20",
   "country": "de",
   "vegetarian": true,
   "course": "dessert",
   "source": {
     "author": "Henriette Davidis",
-    "title": "A Practical Book of the Art of Cooking as Performed in Germany (Milwaukee, Wis.: C. N. Caspar Co., Book Emporium)",
-    "year": 1904,
-    "place": "Division N (Various Cold Sweet Dishes), No. 9, fresh-berry variant",
-    "url": "https://archive.org/stream/cu31924000722862/cu31924000722862_djvu.txt"
+    "title": "Praktisches Kochbuch für die gewöhnliche und feinere Küche, 4th, enlarged and improved edition (Bielefeld: Velhagen & Klasing; transcription of the Deutsches Textarchiv)",
+    "year": 1849,
+    "place": "Eier-, Milch- und Mehl-Speisen, No. 20 (Rothe Grütze), p. 140",
+    "url": "https://www.deutschestextarchiv.de/book/view/davidis_kochbuch_1849?p=178",
+    "licence": "Davidis died 1876, so the book is in the public domain; the Deutsches Textarchiv transcription is CC BY-SA 4.0. Amounts are taken as facts, the method is written in our own words."
   },
   "persons": {
     "value": 4,
     "basis": "settled"
   },
-  "units": {
-    "quart": {
-      "kind": "volume",
-      "factor": 946.352946,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"; preface: the German metrical measures \"have been changed to conform to those in vogue\" in the United States); taken as the US customary quart, four cups of units.json (946.352946 ml). A judgement."
-    },
-    "pint": {
-      "kind": "volume",
-      "factor": 473.176473,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"; preface: the German metrical measures \"have been changed to conform to those in vogue\" in the United States); taken as the US customary pint, two cups of units.json (473.176473 ml). A judgement."
-    },
-    "ounce": {
-      "kind": "mass",
-      "factor": 28.349523125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary (avoirdupois) ounce of units.json (28.349523125 g). A judgement."
-    },
-    "tablespoonful": {
-      "kind": "volume",
-      "factor": 14.78676478125,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary tablespoon of units.json (14.78676478125 ml). A judgement."
-    },
-    "cupful": {
-      "kind": "volume",
-      "factor": 236.5882365,
-      "read": "The source is an American edition (title page: \"Compiled and adapted for the United States, according to the Thirty-fifth German Original, with Weights and Measures in American equivalents\"); taken as the US customary cup of units.json (236.5882365 ml). A judgement."
-    }
-  },
   "components": [
     {
       "id": "rote-gruetze-pudding",
       "name": {
-        "en": "Red berry pudding",
+        "en": "Red rice pudding",
         "de": "Rote Grütze"
       },
       "role": "main",
       "lines": [
         {
-          "key": "berries",
-          "wanted": {
-            "en": "Fresh berries",
-            "de": "Frische Beeren"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "quart",
-            "original": "the juice of 1 quart of berries"
+          "key": "rice",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-169714"
           },
           "note": {
-            "en": "Fresh fruit: the amount is the juice of 1 quart of berries.",
-            "de": "Frisches Obst: die Menge ist der Saft von 1 Quart Beeren."
+            "en": "Ground rice.",
+            "de": "Gemahlener Reis."
           },
           "sourceNote": {
-            "en": "The source names blackberries, and currant or raspberry juice in the main version.",
-            "de": "Die Quelle nennt Brombeeren sowie Johannisbeer- oder Himbeersaft in der Hauptform."
+            "en": "The source gives \"3 kleine Obertassen\" of ground rice, a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „3 kleine Obertassen“ gemahlenen Reis, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         },
         {
-          "key": "claret",
+          "key": "water",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-173190"
+            "id": "fdc-173647"
           },
-          "amount": {
-            "value": 1,
-            "unit": "pint",
-            "original": "1 pint of claret"
-          }
+          "note": {
+            "en": "For cooking the rice.",
+            "de": "Zum Kochen des Reises."
+          },
+          "sourceNote": {
+            "en": "The recipe names no liquid for cooking the rice. Water is our choice; the neighbouring No. 19 cooks ground rice in milk.",
+            "de": "Das Rezept nennt keine Flüssigkeit zum Kochen des Reises. Wasser ist unsere Wahl; die benachbarte Nr. 19 kocht gemahlenen Reis in Milch."
+          },
+          "settled": true
         },
         {
           "key": "sugar",
@@ -93,101 +66,87 @@
             "kind": "ingredient",
             "id": "fdc-group-sugars"
           },
-          "amount": {
-            "value": 8,
-            "max": 9,
-            "unit": "ounce",
-            "original": "8 — 9 ounces of sugar"
+          "sourceNote": {
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
-          "key": "starch",
+          "key": "lemon",
           "ref": {
             "kind": "ingredient",
-            "id": "fdc-168446"
+            "id": "fdc-167749"
           },
-          "amount": {
-            "value": 4,
-            "unit": "tablespoonful",
-            "original": "4 tablespoonfuls of potato or rice flour or potato sago"
-          },
-          "settled": true,
           "note": {
-            "en": "Potato flour is used.",
-            "de": "Kartoffelmehl wird verwendet."
+            "en": "Lemon peel.",
+            "de": "Zitronenschale."
           },
           "sourceNote": {
-            "en": "The source also allows rice flour or potato sago.",
-            "de": "Die Quelle erlaubt auch Reismehl oder Kartoffelsago."
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
           }
         },
         {
-          "key": "sugared-berries",
-          "wanted": {
-            "en": "Fresh berries, sugared",
-            "de": "Frische Beeren, gezuckert"
-          },
-          "amount": {
-            "value": 1,
-            "unit": "cupful",
-            "original": "1 cupful of fresh berries"
-          },
-          "note": {
-            "en": "Sugared for a few hours before.",
-            "de": "Einige Stunden vorher gezuckert."
+          "key": "cinnamon",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-171320"
           },
           "sourceNote": {
-            "en": "The source gives no amount of sugar for them.",
-            "de": "Die Quelle nennt keine Zuckermenge dafür."
+            "en": "The source gives no amount.",
+            "de": "Die Quelle nennt keine Menge."
+          }
+        },
+        {
+          "key": "salt",
+          "ref": {
+            "kind": "ingredient",
+            "id": "fdc-173468"
+          },
+          "sourceNote": {
+            "en": "The source gives \"einer Messerspitze Salz\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „einer Messerspitze Salz“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
+          }
+        },
+        {
+          "key": "juice",
+          "wanted": {
+            "en": "Currant juice",
+            "de": "Johannisbeersaft"
+          },
+          "note": {
+            "en": "Added at the end and only just brought to the boil.",
+            "de": "Zuletzt zugeben und nur eben aufkochen."
+          },
+          "sourceNote": {
+            "en": "The source gives \"½ Flasche Johannisbeersaft\", a household measure with no size in the book, so no amount is given.",
+            "de": "Die Quelle nennt „½ Flasche Johannisbeersaft“, ein Haushaltsmaß ohne Größenangabe im Buch, daher keine Menge."
           }
         }
       ],
       "steps": [
         {
           "text": {
-            "en": "Leave the berries on a dish so that their juice runs out.",
-            "de": "Die Beeren auf einen Teller legen, damit der Saft austritt."
+            "en": "Cook the ground rice with the sugar, the lemon peel, the cinnamon and the salt, stirring all the time, until it is quite stiff and soft.",
+            "de": "Den gemahlenen Reis mit Zucker, Zitronenschale, Zimt und Salz unter ständigem Rühren ganz steif und weich kochen."
           },
-          "action": "stand",
-          "uses": ["berries"]
+          "action": "cook",
+          "uses": ["rice", "water", "sugar", "lemon", "cinnamon", "salt"]
         },
         {
           "text": {
-            "en": "Put the juice, the claret and the sugar into a pot and bring to the boil.",
-            "de": "Saft, Rotwein und Zucker in einen Topf geben und aufkochen."
-          },
-          "action": "heat",
-          "uses": ["berries", "claret", "sugar"]
-        },
-        {
-          "text": {
-            "en": "Stir in the starch and cook until the pudding is done.",
-            "de": "Die Stärke einrühren und garen, bis der Pudding fertig ist."
-          },
-          "technique": "thicken-with-starch",
-          "uses": ["starch"]
-        },
-        {
-          "text": {
-            "en": "Stir the sugared fresh berries into the pudding.",
-            "de": "Die gezuckerten frischen Beeren in den Pudding rühren."
+            "en": "Stir in the currant juice and let it only just come to the boil, or it loses its red colour.",
+            "de": "Den Johannisbeersaft einrühren und nur eben aufkochen lassen, sonst verliert er die rote Farbe."
           },
           "action": "stir",
-          "uses": ["sugared-berries"]
+          "uses": ["juice"]
         },
         {
           "text": {
-            "en": "Rinse a mould with cold water and fill it with the pudding.",
-            "de": "Eine Form mit kaltem Wasser ausspülen und mit dem Pudding füllen."
+            "en": "Fill a mould with the mass and let it cool.",
+            "de": "Die Masse in eine Form füllen und erkalten lassen."
           },
           "action": "fill"
-        },
-        {
-          "text": {
-            "en": "When it has cooled, turn the pudding out onto a dish.",
-            "de": "Wenn er abgekühlt ist, den Pudding auf eine Platte stürzen."
-          },
-          "action": "turn-out"
         }
       ]
     }
@@ -205,22 +164,22 @@
     {
       "what": "Number of persons",
       "value": "4",
-      "reason": "Our judgement: the source names no number of persons; the recipe is for about 1 quart of berries and 1 pint of claret.",
+      "reason": "Our judgement: the source names no number of persons; three small cups of ground rice and half a bottle of juice are taken for 4 persons.",
       "target": "persons"
     },
     {
-      "what": "Starch",
-      "value": "potato flour",
-      "reason": "Our choice: the source allows potato or rice flour or potato sago in the same amount; potato flour is named first.",
-      "target": "rote-gruetze-pudding/starch"
+      "what": "Liquid for the rice",
+      "value": "water",
+      "reason": "Our choice: No. 20 names no liquid for cooking the ground rice.",
+      "target": "rote-gruetze-pudding/water"
     }
   ],
   "check": {
-    "method": "second-edition",
-    "note": "Second check (second agent). The closest German recipe, Nr. 6 Roter Frucht-Pudding (davidis.txt 32706-32745), is related but different: egg whites, 1 Qt red wine, 5 Uzn. starch, sugar 1 Pfd. (garbled). Juice reads '13 Dt.', not clearly one quart. Not comparable, so the amounts stand on the English alone and are kept. Changed: the note says the amount is the juice. Nothing removed."
+    "method": "second-reader",
+    "note": "Second reader: a second agent session (Claude Code), which transcribed none of the German classics, read this file twice against the DTA text of 1849, Eier-, Milch- und Mehl-Speisen, No. 20 (Rothe Grütze), p. 140: amounts, units, ingredients, steps in both languages, the page, the persons and the notes, and ran validate:content; its findings are fixed (docs/reviews.md, 2026-12-02). Not compared: the page image."
   },
   "note": {
-    "en": "The fresh-berry variant of the Red Rice Flour Pudding: a berry pudding thickened with starch and wine, turned out of a mould. The source's sauce of whipped cream or vanilla sauce is not transcribed; the sugared berries are added to the pudding, the source says only \"proceed as above\".",
-    "de": "Die Variante mit frischen Beeren des Roten Reismehl-Puddings: ein mit Stärke und Wein gebundener Beerenpudding, aus der Form gestürzt. Die Sauce aus geschlagener Sahne oder Vanillesauce ist nicht übertragen; die gezuckerten Beeren kommen in den Pudding, die Quelle sagt dazu nur „wie oben verfahren“."
+    "en": "The 1849 Rothe Grütze is a pudding of ground rice and red currant juice, not of fresh berries. The sauce is not transcribed: a cold vanilla sauce, a cold cream sauce with jelly or red wine, or sweet milk with cream. Every measure of the recipe (Obertasse, Messerspitze, Flasche) is a household measure without a size in the book, so no line has an amount.",
+    "de": "Die Rothe Grütze von 1849 ist ein Pudding aus gemahlenem Reis und rotem Johannisbeersaft, nicht aus frischen Beeren. Die Sauce ist nicht übertragen: kalte Vanillesauce, kalte Sahnensauce mit Gelee oder Rotwein, oder süße Milch mit Sahne. Jedes Maß des Rezepts (Obertasse, Messerspitze, Flasche) ist ein Haushaltsmaß ohne Größe im Buch, daher hat keine Zeile eine Menge."
   }
 }

@@ -1,5 +1,6 @@
 import type { ComponentRef } from '@culina/engine';
 import { createIdbStore, localChange } from '@nexumia-de/hospes';
+import { LIST } from '@nexumia-de/list';
 import { resolveStockKey, stockKeyOf } from '../notebook/stock';
 import { state } from '../notebook/state';
 import { addEdit } from '../shared-stock/edits';
@@ -53,6 +54,18 @@ const live = async (): Promise<{ key: string; value: unknown }[]> => {
       const at = key ?? stockKeyOf(ref);
       await localChange(shared, id, STOCK, now, (records) => addEdit(records, at, detail).edit);
     }
+  },
+  /** The live entries of the shopping list of the used space: `{ key, value }`. */
+  list: async () => {
+    const { records } = await shared.readCollection(await usedSpace(), LIST);
+    return records.flatMap((r) => (r.deleted === true ? [] : [{ key: r.key, value: r.value }]));
+  },
+  /** Puts entries of the shopping list (key to value) as Emptio would write them. */
+  putList: async (records: Record<string, unknown>) => {
+    const id = await usedSpace();
+    await localChange(shared, id, LIST, now, () => ({
+      put: Object.entries(records).map(([key, value]) => ({ key, value })),
+    }));
   },
   /** Puts records as another app would write them. */
   put: async (records: Record<string, unknown>) => {

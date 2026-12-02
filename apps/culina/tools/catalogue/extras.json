@@ -297,6 +297,10 @@
       "id": 174815,
       "why": "distilled spirit, 80 proof, 1 dish line: Artusi's acquavite in the batter of the fried fennel",
       "volume": [{ "modifier": "fl oz", "unit": "tbsp", "per": 2 }]
+    },
+    {
+      "id": 175042,
+      "why": "compressed (fresh) baker's yeast, 1 dish line: the 3 Loth Hefen of Davidis 1849's Napfkuchen, a fresh yeast weighed as such; active dry yeast at that weight would be about five times the dose"
     }
   ]
 }
