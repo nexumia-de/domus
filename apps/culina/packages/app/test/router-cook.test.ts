@@ -24,6 +24,17 @@ test('the cook routes: Cook, the old use-up address and one ingredient', () => {
   expect(actionFromHash('#/cook/use-up/with')).toBeUndefined();
 });
 
+test('"Cooking now" is #/cook/now: an action of Cook, no ingredient', () => {
+  expect(hashFor('cook', undefined, 'now')).toBe('#/cook/now');
+  expect(routeFromHash('#/cook/now')).toBe('cook');
+  expect(actionFromHash('#/cook/now')).toBe('now');
+  expect(paramFromHash('#/cook/now')).toBeUndefined();
+  expect(navEntryFor('cook')).toBe('cook');
+  // An ingredient's own finder is still told from it.
+  expect(actionFromHash('#/cook/now/with')).toBe('with');
+  expect(paramFromHash('#/cook/now/with')).toBe('now');
+});
+
 test('an ingredient id with a space or slash survives the round trip', () => {
   const hash = hashFor('cook', 'a b/c', 'with');
   expect(paramFromHash(hash)).toBe('a b/c');

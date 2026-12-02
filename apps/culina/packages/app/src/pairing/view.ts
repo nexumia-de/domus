@@ -55,25 +55,29 @@ export function entityOf(
   return undefined;
 }
 
+/** The rank of an id as the name of an entity: a group before a single food, then the shortest id. */
+const nameRank = (id: string): [number, number, string] => [
+  id.startsWith('fdc-group-') ? 0 : 1,
+  id.length,
+  id,
+];
+
+/** Whether `a` names an entity better than `b`: a group before a single food, then the shortest id. */
+export function namesBetter(a: string, b: string): boolean {
+  const x = nameRank(a);
+  const y = nameRank(b);
+  return x[0] !== y[0] ? x[0] < y[0] : x[1] !== y[1] ? x[1] < y[1] : x[2] < y[2];
+}
+
 /**
  * The catalogue ingredient that names an entity: of those linked to it, a group before a single
  * food, then the shortest id, then the id; so "Apples" stands for the apple, not one variety.
  */
 export function namedBy(loaded: LoadedPairings): Map<number, string> {
-  const rank = (id: string): [number, number, string] => [
-    id.startsWith('fdc-group-') ? 0 : 1,
-    id.length,
-    id,
-  ];
-  const better = (a: string, b: string): boolean => {
-    const x = rank(a);
-    const y = rank(b);
-    return x[0] !== y[0] ? x[0] < y[0] : x[1] !== y[1] ? x[1] < y[1] : x[2] < y[2];
-  };
   const out = new Map<number, string>();
   for (const [id, entity] of loaded.links) {
     const known = out.get(entity);
-    if (known === undefined || better(id, known)) out.set(entity, id);
+    if (known === undefined || namesBetter(id, known)) out.set(entity, id);
   }
   return out;
 }

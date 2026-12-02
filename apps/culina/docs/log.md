@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-02 (Cooking now, issue 19)
+
+- **Built** ([behaviour](behaviour.md#cooking-now), [design](design.md)): the screen "Cooking now" ("Ich koche gerade"), `#/cook/now`, reached by one link under the title of Cook. The pan is chips ticked by a search over the catalogue and the notebook by every name; the list below ranks every other ingredient by `fitView` (issue 18) in bands in words, with what it goes with and "Proven together"; a tap adds a row; the same search field filters the list and keeps each band; the ingredients without data come last under their own heading; the list is paged by 40. The pan is a draft in the drafts store (key `cooking-now`), kept across a reload, "Start over" with Undo; nothing is written to the stock. "Save as dish" opens the dish editor with one slot per ingredient and no amounts (`DishPrefill` now carries a `ComponentRef` per slot). "Without meat and fish" holds here: meat and fish and what the catalogue cannot tell are not offered, and a line says so (owner's answer 6 of 2026-11-28). Two places under the pan are left for "When to add" (issue 20) and "What the pan still needs" (issue 21).
+- **Decided by the agent**: one row per flavour entity in the list without a search (twenty kinds of milk filled the first page of the owner's pan); a search shows every entry; the pan is not judged against the staples (they count as there in issues 21 and 38).
+- **Tests**: `test/cooking-now.test.ts`, `test/router-cook.test.ts`, `e2e/cooking-now.mjs` (360 px, English and German). Not proved: a real phone and its keyboard, that a pairing tastes right, the German wording read by a native speaker.
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 2.2 s, 170 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.

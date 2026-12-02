@@ -5,6 +5,7 @@ import type { appStrings } from '../strings-app';
 import { classicsStringsDe, pairingStringsDe } from './strings-classics';
 import { cookStringsDe } from './strings-cook';
 import { nutritionStringsDe } from './strings-nutrition';
+import { cookingStringsDe } from './strings-cooking';
 import { stockStringsDe } from './strings-stock';
 import { handOverStringsDe } from './strings-handover';
 
@@ -1040,6 +1041,7 @@ export const appStringsDe: typeof appStrings = {
   },
   nutrition: nutritionStringsDe,
   pairing: pairingStringsDe,
+  cooking: cookingStringsDe,
   // Texts for the store's error codes; the editing screens show them.
   store: {
     unavailable:

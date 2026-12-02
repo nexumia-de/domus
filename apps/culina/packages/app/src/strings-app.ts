@@ -2,6 +2,7 @@
 import { classicsStrings, pairingStrings } from './strings-classics';
 import { cookStrings } from './strings-cook';
 import { nutritionStrings } from './strings-nutrition';
+import { cookingStrings } from './strings-cooking';
 import { stockStrings } from './strings-stock';
 import { handOverStrings } from './strings-handover';
 
@@ -1022,6 +1023,7 @@ export const appStrings = {
   },
   nutrition: nutritionStrings,
   pairing: pairingStrings,
+  cooking: cookingStrings,
   // Texts for the store's error codes; the editing screens show them.
   store: {
     unavailable: 'This browser cannot keep data here. Private browsing can cause this.',

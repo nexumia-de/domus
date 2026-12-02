@@ -235,6 +235,16 @@ view links at the top (until 2026-11-22) are gone. Screenshots:
 `docs/screenshots/cook-*` (`cook-use-up-*` is Cook in the order Use up
 first, `cook-have-*` with the tick set).
 
+**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
+link of one button's height under the title of Cook (the name and a muted
+line), and on its screen a back link, the title, one muted line, then the pan
+(an h2 and chips: a pill with the name and a ×, 44 px high, wrapping), the
+buttons "Save as dish" (primary) and "Start over", the search field, the
+list under "What fits": `.rows` with one button per ingredient, the name
+and the band in words in one line, then muted lines for what it goes with and
+"✓ Proven together with …". The band is words, not colour. The pan's two
+empty places and the unranked list take no room. `styles/cook.css`.
+
 # Classics screens
 
 `#/classic/<id>`, `#/classic/<id>/cook` ([behaviour](behaviour.md#classics));

@@ -1539,7 +1539,9 @@ of an older database kept, `test/store-drafts.test.ts` builds the version 2
 layout). A row has the shape of every row, `{ key, updatedAt, value }`, but
 the value is the form state and is **not validated**: an unfinished form
 may break every schema. The key names the draft: `component:new`,
-`component:<id>`, `dish:new`, `dish:<id>`. Drafts are not records: they are
+`component:<id>`, `dish:new`, `dish:<id>`; and `cooking-now`, the pan of "Cooking now"
+(`{ format: 'culina-cooking-now', ids }`, the ingredient ids ticked so far:
+a draft of a screen, not of a form, and not a dish; [behaviour](behaviour.md#cooking-now)). Drafts are not records: they are
 not in `list`, `listRows`, the export file, the backup or any sync, and the
 log never carries their content. A removed draft is deleted outright, since
 nothing needs a tombstone. The data schema version stays 1. API: `store.drafts`

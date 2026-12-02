@@ -1,0 +1,48 @@
+// German texts of "Cooking now"; the keys and signatures of ../strings-cooking.ts. Wording never
+// judges: eine Zutat passt weniger, nie falsch, und keine Daten sind kein schlechtes Passen.
+import type { cookingStrings } from '../strings-cooking';
+
+export const cookingStringsDe: typeof cookingStrings = {
+  title: 'Ich koche gerade',
+  entry: 'Ich koche gerade',
+  entryHint: 'Hake an, was in der Pfanne ist, und sieh, was dazu passt.',
+  intro:
+    'Hake an, was in der Pfanne ist. Die Liste zeigt, wie gut jede Zutat dazu passt. Nichts davon wird in deinen Vorrat geschrieben.',
+  panHeading: 'In der Pfanne',
+  panEmpty: 'Noch nichts in der Pfanne. Tippe unten eine Zutat an oder suche eine.',
+  panListLabel: 'Zutaten in der Pfanne',
+  remove: (name: string): string => `${name} aus der Pfanne nehmen`,
+  removed: (name: string): string => `${name} ist nicht mehr in der Pfanne.`,
+  undo: 'Rückgängig',
+  startOver: 'Neu anfangen',
+  startedOver: 'Die Pfanne ist leer.',
+  saveAsDish: 'Als Gericht speichern',
+  saveProblem: 'Das Gericht konnte nicht angelegt werden: die Zutaten ließen sich nicht speichern.',
+  searchLabel: 'Zutat suchen',
+  listHeading: 'Was dazu passt',
+  listLabel: 'Zutaten danach, wie gut sie zur Pfanne passen',
+  listEmptyPan:
+    'Alle Zutaten stehen nach Name. Hake eine an, dann ordnet die Liste sie danach, wie gut sie passen.',
+  panUnknown: 'Die Aromadaten kennen nichts aus der Pfanne, darum lässt sich kein Passen zeigen.',
+  bands: {
+    strong: 'Passt gut',
+    some: 'Passt etwas',
+    little: 'Passt wenig',
+    none: 'Keine Daten',
+  },
+  noDataHeading: 'Keine Aromadaten',
+  noDataHint: 'Die Daten können nicht sagen, wie diese passen.',
+  rowWith: (names: string): string => `mit ${names}`,
+  rowProven: (names: string): string => `Bewährt mit ${names}`,
+  addLead: 'In die Pfanne geben:',
+  grouped:
+    'Lebensmittel, die die Aromadaten nicht unterscheiden, etwa die Sorten Milch, stehen nur einmal da. Die Suche findet jedes davon.',
+  noMatch: 'Keine Zutat hat diesen Namen.',
+  more: (n: number): string => `${n} weitere zeigen`,
+  filterOn: 'Ohne Fleisch und Fisch ist an: Fleisch und Fisch werden nicht angeboten.',
+  filterUnknown: (n: number): string =>
+    `${n} ${n === 1 ? 'Zutat, bei der' : 'Zutaten, bei denen'} der Katalog es nicht sagen kann, ${n === 1 ? 'wird' : 'werden'} ebenfalls nicht angeboten.`,
+  filterWhere: 'Du kannst es unter Kochen ändern.',
+  basis:
+    'Das Passen wird aus den Aromastoffen berechnet, die zwei Zutaten teilen. Es ist ein Hinweis, keine Regel.',
+};
