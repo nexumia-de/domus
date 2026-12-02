@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 113 (Culina survey of free sources, issue 32)
+
+- **Written by**: one agent (Claude Code, Sonnet 5.5): section 8 of [source-books.md](../apps/culina/docs/source-books.md#8-survey-of-free-sources-reachability-and-licence-2026-12-02-issue-32), its log entry and index line, and issue 112 for the owner.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against the issue and the rules, fetched the hosts again with `curl` (the eight blocked hosts answer 403, 503 or nothing as listed; BfR, BZfE, Wikibooks, Baldwin, NCHFP, FDA, DANS and archive.org answer) and read the licences again: the DANS dataset API (CC BY-SA 4.0, version 1, five unrestricted files), Crossref for Baldwin 2012 (CC BY-NC-ND 3.0 from 2013-07-22), the Wikibooks `rightsinfo`, the BfR imprint, the FDA website policies, the FSA page (OGL v3.0 and the five time-temperature pairs), the NCHFP footer, the Gutenberg-DE terms and the archive.org records of Escoffier and Rumohr. The anchors and the °F to °C figures were checked.
+- **Findings, fixed**: the column "skill areas" named the gaps of the issue (food safety German, classic technique ...), not the rows of the matrix the issue asks for; it now names the matrix rows and marks "(no row)" where the matrix has none. The BZfE licence was cited from its licences page, which does not state it; the page footer does (linked to the CC BY-NC-ND 4.0 deed). Baldwin 2012 was given the level `studied`, which the data model allows only where a paper was read; the row now says so.
+- **Counts**: `check:culina` passes. Docs only, no screen changed.
+- **Not verified by anyone**: the FSIS figures on the live page, the BfR core temperature, the Baldwin paper's pages, the Wageningen codebook and explanation PDF.
+
 ## 2026-12-02: the German classics from Davidis 1849 (issue 31)
 
 - **Written by**: the lead (Claude Code, Sonnet 5.5): the source-unit table and its vectors, the eleven dish files from the DTA text of 1849, the moved tests and browser checks, the docs.
