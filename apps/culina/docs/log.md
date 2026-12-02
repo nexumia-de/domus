@@ -6,6 +6,7 @@
 - **Found**: the Wageningen taste database is public (CC BY-SA 4.0, 627 foods, DOI 10.17026/dans-xst-ughm), unlike the note in the issue; BfR text is CC BY 4.0, the UK FSA is under the Open Government Licence v3.0, the FDA Food Code is public domain, German Wikibooks is CC BY-SA 4.0, BZfE texts are CC BY-NC-ND 4.0; NCHFP and the Baldwin web guide reserve their rights; Escoffier 1903 and Rumohr 1822 are readable as scans on archive.org (Projekt Gutenberg-DE allows private use only).
 - **Blocked**: `www.fsis.usda.gov`, `www.foodsafety.gov`, `www.usda.gov`, `www.sciencedirect.com`, `opentextbc.ca`, `catalog.loc.gov`, `www.gutenberg.org`, `www.zeno.org`; the FSIS chart was read in a Wayback copy of 2024. Many hosts blocked on 2026-11-19 are open now.
 - **Open**: a German source for food science ("why", not "how") was not found; the BfR figure for core temperatures was not found on the pages read; the share-alike term of the Wageningen data against Culina's CC BY-NC-SA data is asked of the owner in issue 112.
+- **Review** (pull request 113): the column of skill areas in section 8 names the rows of the matrix, the BZfE licence is cited from the page footer, Baldwin 2012 is `studied` only once read ([review](../../../docs/reviews.md)).
 
 ## 2026-12-02 (German classics from Davidis 1849, issue 31)
 
