@@ -1,0 +1,28 @@
+{
+  "id": "pan-of-the-owner",
+  "description": "The owner's pan: carrot, mushroom, onion, coconut oil. Presence only: umami is covered by the mushroom (high) and by the onion (low), sweet by the carrot and the onion, fat by the oil. Nothing sour, salty or fresh, nothing hot or bitter. Missing effects are listed in the order of the effects: the taste effects, then crunchy, creamy, colour. The baby carrot is not named by the table, it stands for the carrots above it.",
+  "inputs": {
+    "kind": "taste_pan",
+    "table": {
+      "carrot": { "effects": { "sweet": "low", "colour": "high", "crunchy": "low" } },
+      "mushroom": { "effects": { "umami": "high" } },
+      "onion": { "effects": { "sweet": "low", "umami": "low" } },
+      "oil": { "effects": { "fat": "high" } }
+    },
+    "parents": { "baby-carrot": "carrot", "coconut-oil": "oil" },
+    "ids": ["baby-carrot", "mushroom", "onion", "coconut-oil"]
+  },
+  "expected": {
+    "covered": {
+      "sweet": "low",
+      "umami": "high",
+      "fat": "high",
+      "crunchy": "low",
+      "colour": "high"
+    },
+    "missing": ["sour", "salty", "bitter", "hot", "fresh", "creamy"],
+    "unknown": []
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and effects, no real table; the rule is written in the description."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "hints-for-the-owner-pan",
+  "description": "The owner's pan has nothing sour, salty or fresh, and umami is covered, so three hints: sour, salty, fresh, in that order, none for umami. Offers are ranked by level (high before low: what brings the effect clearly comes first), within a level by band (strong, some, then none = no data), then in the order given; a band 'little' is never offered; an entry marked offer false is never offered; an ingredient of the pan is not offered, nor one above or below it; at most three; an effect no candidate brings has a hint with no offers.",
+  "inputs": {
+    "kind": "taste_hints",
+    "table": {
+      "carrot": { "effects": { "sweet": "low" } },
+      "mushroom": { "effects": { "umami": "high" } },
+      "onion": { "effects": { "sweet": "low", "umami": "low" } },
+      "oil": { "effects": { "fat": "high" } },
+      "lime": { "effects": { "sour": "high", "fresh": "high" } },
+      "lemon": { "effects": { "sour": "high", "fresh": "high" } },
+      "vinegar": { "effects": { "sour": "high" } },
+      "rice-vinegar": { "effects": { "sour": "low" } },
+      "tomato": { "effects": { "sour": "low", "umami": "high" } },
+      "yogurt": { "effects": { "sour": "high", "creamy": "high" } },
+      "wine": { "effects": { "sour": "low" }, "offer": false },
+      "salt": { "effects": { "salty": "high" } },
+      "soy-sauce": { "effects": { "salty": "high", "umami": "high" } },
+      "olives": { "effects": { "salty": "high" } },
+      "parsley": { "effects": { "fresh": "high" } }
+    },
+    "parents": { "baby-carrot": "carrot", "coconut-oil": "oil", "rice-vinegar": "vinegar" },
+    "ids": ["baby-carrot", "mushroom", "onion", "coconut-oil"],
+    "candidates": [
+      { "key": "tomato", "band": "strong" },
+      { "key": "onion", "band": "strong" },
+      { "key": "mushroom", "band": "strong" },
+      { "key": "wine", "band": "strong" },
+      { "key": "yogurt", "band": "little" },
+      { "key": "rice-vinegar", "band": "none" },
+      { "key": "vinegar", "band": "some" },
+      { "key": "lemon", "band": "some" },
+      { "key": "lime", "band": "strong" },
+      { "key": "salt", "band": "none" },
+      { "key": "olives", "band": "some" },
+      { "key": "soy-sauce", "band": "some" },
+      { "key": "parsley", "band": "none" }
+    ]
+  },
+  "expected": {
+    "hints": [
+      {
+        "effect": "sour",
+        "offers": [
+          { "key": "lime", "level": "high", "band": "strong" },
+          { "key": "vinegar", "level": "high", "band": "some" },
+          { "key": "lemon", "level": "high", "band": "some" }
+        ]
+      },
+      {
+        "effect": "salty",
+        "offers": [
+          { "key": "olives", "level": "high", "band": "some" },
+          { "key": "soy-sauce", "level": "high", "band": "some" },
+          { "key": "salt", "level": "high", "band": "none" }
+        ]
+      },
+      {
+        "effect": "fresh",
+        "offers": [
+          { "key": "lime", "level": "high", "band": "strong" },
+          { "key": "lemon", "level": "high", "band": "some" },
+          { "key": "parsley", "level": "high", "band": "none" }
+        ]
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and effects, no real table; the rule is written in the description."
+}
