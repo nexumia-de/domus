@@ -6,8 +6,10 @@ import type { CollectionState, LocalEdit } from '@nexumia-de/hospes';
 import {
   detailsOf,
   foreignOf,
+  goneValue,
   isStockValue,
   itemId,
+  outStapleOf,
   ownOf,
   placeOf,
   valueWith,
@@ -57,11 +59,50 @@ export const tickEdit = (
   };
 };
 
-/** Unticks: `present: false`, Culina's detail and batches gone, every other field kept. */
+/**
+ * Unticks: `present: false`, Culina's detail and batches gone, every other field kept. A staple
+ * that is out is unticked too: it stops being a staple (`always` and `goneAt` go).
+ */
 export const untickEdit = (records: readonly SyncRecord[], key: string): Decision<StockUndo> => {
   const before = liveValue(records, key);
-  if (!isStockValue(before) || !before.present) return { edit: NOTHING, missing: true };
+  const there = isStockValue(before) && before.present;
+  if (!there && outStapleOf(before) === undefined) return { edit: NOTHING, missing: true };
   return { edit: put(key, valueWith(before, [])), outcome: { key, before } };
+};
+
+/**
+ * "It's gone": a staple that is there goes out and stays a staple (`present: false`, `always:
+ * true`, `goneAt`); its amount and dates go, as with an untick. `missing` when the thing is no
+ * staple that is there now (another device was first, or it was unticked meanwhile).
+ */
+export const goneEdit = (
+  records: readonly SyncRecord[],
+  key: string,
+  goneAt: string,
+): Decision<StockUndo> => {
+  const before = liveValue(records, key);
+  if (!isStockValue(before) || !before.present || before.always !== true) {
+    return { edit: NOTHING, missing: true };
+  }
+  return { edit: put(key, goneValue(before, goneAt)), outcome: { key, before } };
+};
+
+/**
+ * Back when bought: a staple that is out since before `boughtAt` is there again, a staple and
+ * nothing else. Decided from the record as stored now: a staple that came back, went out again
+ * later, or was unticked since is left as it is (`outcome` false).
+ */
+export const returnEdit = (
+  records: readonly SyncRecord[],
+  key: string,
+  boughtAt: string,
+): Decision<boolean> => {
+  const before = liveValue(records, key);
+  const out = outStapleOf(before);
+  if (out?.goneAt === undefined || !(Date.parse(boughtAt) > Date.parse(out.goneAt))) {
+    return { edit: NOTHING, outcome: false };
+  }
+  return { edit: put(key, valueWith(before, [{ detail: { always: true } }])), outcome: true };
 };
 
 /** Replaces the detail of one item; the others and every foreign field stay. */

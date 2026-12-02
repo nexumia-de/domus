@@ -6,6 +6,7 @@
 import type { ComponentRef } from '@culina/engine';
 import {
   addEdit,
+  goneEdit,
   removeEdit,
   restoreEdit,
   saveEdit,
@@ -15,7 +16,9 @@ import {
   type StockUndo,
   type SyncRecord,
 } from '../shared-stock/edits';
+import type { GoneListing } from '../shared-list/gone';
 import { itemsFromRecords } from '../shared-stock/items';
+import { outStaples } from '../stock/gone-staples';
 import type { Detail } from '../shared-stock/value';
 import { fail, type Result } from '../store/types';
 import type { StockRecord } from '../records';
@@ -150,4 +153,71 @@ export const addStockItem = async (
 ): Promise<Result<{ id: string }>> => {
   const done = await change((records) => addEdit(records, stockKeyOf(ref), detail));
   return done.ok ? { ok: true, id: done.outcome } : done;
+};
+
+/** A staple that is out: the ingredient, and whether the shopping list holds an open entry for it. */
+export interface GoneStaple {
+  id: string;
+  ref: ComponentRef;
+  onList: boolean;
+}
+
+/** The staples that are out in the used space, the ones the notebook knows; not in `listStock`. */
+export const listGoneStaples = (): GoneStaple[] => {
+  const now = state.stockSpace?.state();
+  return outStaples(now?.records ?? [], now?.list ?? []).flatMap(({ key, onList }) => {
+    const ref = resolveStockKey(key);
+    return ref?.kind === 'ingredient' ? [{ id: key, ref, onList }] : [];
+  });
+};
+
+/**
+ * "It's gone": the staple goes on the shopping list (nothing is added where an open entry names
+ * it already) and then out of the stock, still a staple. The list is written first: a page that
+ * closes between the two writes leaves an entry the cook can tick off, never a staple that is out
+ * and on no list. When the stock write fails the list is taken back. `undo` takes both back.
+ * The list's rules come in as `listing`, from the module main.js loads on demand.
+ */
+export const markGone = async (
+  ref: ComponentRef,
+  listing: GoneListing,
+): Promise<Result<{ undo: () => Promise<Result> }>> => {
+  const space = state.stockSpace;
+  const name = stockName({ ref });
+  if (space === undefined || ref.kind !== 'ingredient' || name === undefined) {
+    return fail({ code: 'unavailable' });
+  }
+  if (!stockOf(ref).some((item) => item.always === true)) return fail({ code: 'not-found' });
+  const listed = await listing.put(
+    space,
+    { name, ingredientId: ref.id },
+    { now: () => state.now(), newId: () => state.newId() },
+  );
+  if (!listed.ok) return fail({ code: 'unavailable' });
+  const gone = await change((records) => goneEdit(records, ref.id, state.now()));
+  if (!gone.ok) {
+    await listing.undo(space, listed.outcome.undo);
+    return gone;
+  }
+  const { outcome } = gone;
+  return {
+    ok: true,
+    undo: async () => {
+      const back = await restoreStock(outcome);
+      if (!back.ok) return back;
+      await listing.undo(space, listed.outcome.undo);
+      return { ok: true };
+    },
+  };
+};
+
+/** "It's there again", by hand: a staple that is out is there; the result carries what Undo needs. */
+export const bringStapleBack = async (
+  ref: ComponentRef,
+): Promise<Result<{ removed: StockUndo }>> => {
+  const done = await change((records) => tickEdit(records, stockKeyOf(ref), true));
+  if (!done.ok) return done;
+  return done.outcome === undefined
+    ? fail({ code: 'not-found' })
+    : { ok: true, removed: done.outcome };
 };
