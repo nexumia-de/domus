@@ -128,6 +128,13 @@ export const classicsStringsDe: typeof classicsStrings = {
   iKnowThis: 'Das kenne ich',
   learnedDone: (name: string): string =>
     `Als gelernt markiert: ${name}. Der Hinweis erscheint nicht mehr. In den Einstellungen kommt er zurück.`,
+  // Today's learning point (docs/behaviour.md#todays-learning-point)
+  pointHeading: 'Heute lernst du',
+  pointAtStep: (step: number): string => `Achte darauf in Schritt ${step}.`,
+  pointAsk: 'Sitzt?',
+  pointYes: 'Ja, als gelernt markieren',
+  pointNotYet: 'Noch nicht',
+  pointKept: 'Nicht markiert. Es bleibt der Lernpunkt dieses Gerichts.',
   // Handling note
   handlingHeading: (name: string): string => `Tipp zu ${name}`,
   // Substitutes

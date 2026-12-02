@@ -127,6 +127,28 @@ const stocked = async (page) => {
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
+// The same, with salt gone: out of the stock as a staple, and an open entry for it on the list.
+const stockedGone = async (page) => {
+  await stocked(page);
+  await page.evaluate(async () => {
+    await globalThis.__culinaStock.put({
+      salt: { present: false, always: true, goneAt: '2026-11-17T09:00:00.000Z' },
+    });
+    await globalThis.__culinaStock.putList({
+      'u-l1': {
+        name: 'Salt',
+        ingredientId: 'salt',
+        categoryId: 'seasoning',
+        priority: 'soon',
+        addedAt: '2026-11-17T09:00:00.000Z',
+        origins: [{ kind: 'staple' }],
+      },
+    });
+  });
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.locator('.stock-staple-chip.is-gone').waitFor();
+};
 // Cook and the finder: the fixture notebook and stock of e2e/cook.mjs, written through the store's
 // test hook.
 const cooked = async (page) => {
@@ -286,6 +308,8 @@ const shots = [
   ['stock-360x720-light.png', 360, 720, 'light', 'stock', stocked, true, true, STOCK_NOW],
   ['stock-360x720-dark.png', 360, 720, 'dark', 'stock', stocked, true, true, STOCK_NOW],
   ['stock-1000x700-light.png', 1000, 700, 'light', 'stock', stocked, true, true, STOCK_NOW],
+  ['stock-gone-360x720-light.png', 360, 720, 'light', 'stock', stockedGone, true, true, STOCK_NOW],
+  ['stock-gone-360x720-dark.png', 360, 720, 'dark', 'stock', stockedGone, true, true, STOCK_NOW],
   ['stock-add-360x720-light.png', 360, 720, 'light', 'stock/add', stocked, false, true, STOCK_NOW],
   [
     'stock-add-1000x700-light.png',
@@ -368,6 +392,11 @@ const secondStep = async (page) => {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('.handling-note summary').click();
 };
+const toEnd = async (page) => {
+  const next = page.locator('.cook-next');
+  for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
+  await page.locator('.learning-end').waitFor();
+};
 const cooking = `classic/${PAN.id}/cook`;
 const classicShots = [
   // Cook, the one list of every dish, on the fictional dishes (#/start went: cook-screen.md).
@@ -380,12 +409,60 @@ const classicShots = [
   ['classics-step-360x720-light.png', 360, 720, 'light', cooking, undefined, true],
   ['classics-step-360x720-dark.png', 360, 720, 'dark', cooking, noteOpen, true],
   ['classics-step-1000x700-light.png', 1000, 700, 'light', cooking, undefined, true],
+  ['learning-end-360x720-light.png', 360, 720, 'light', cooking, toEnd, true],
   ['classics-handling-360x720-light.png', 360, 720, 'light', cooking, secondStep, true],
   ['classics-instead-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, insteadOpen, true],
   ['classics-instead-1000x700-dark.png', 1000, 700, 'dark', `classic/${PAN.id}`, insteadOpen, true],
 ].map((shot) => [...shot.slice(0, 5), shot[5], shot[6], false, CLASSICS_QUERY]);
 
 shots.push(...classicShots);
+
+// "What it may still need" in the dish editor with the owner's pan in the draft: carrots, mushrooms,
+// onions and coconut oil.
+const whatItNeeds = async (page) => {
+  await editorReady(page);
+  for (const term of ['carrots', 'mushrooms', 'onions', 'oil, coconut']) {
+    await page.getByRole('button', { name: 'Add an ingredient or component' }).click();
+    await page.getByLabel('Search your notebook').fill(term);
+    await page.locator('.picker-choice').first().click();
+    await page.locator('.picker').waitFor({ state: 'detached' });
+  }
+  await page.locator('.taste-need').first().waitFor();
+  await page.locator('.taste-needs h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  [
+    'editor-what-it-needs-360x720-light.png',
+    360,
+    720,
+    'light',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+  [
+    'editor-what-it-needs-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+  [
+    'editor-what-it-needs-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    'dishes/new',
+    whatItNeeds,
+    false,
+    false,
+  ],
+);
 
 buildApp();
 mkdirSync(out, { recursive: true });

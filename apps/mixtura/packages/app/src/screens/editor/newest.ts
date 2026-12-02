@@ -15,3 +15,15 @@ export function newestOfLineage(
   }
   return best && { spec: best, origin: isUserId(best.id) ? 'user' : 'seed' };
 }
+
+/** Version `n` of a drink, else its newest: a riff starts from the version the drink was opened with. */
+export function versionOfLineage(
+  model: BrowseModel,
+  lineageId: string,
+  n: number,
+): { spec: SpecData; origin: 'seed' | 'user' } | undefined {
+  const spec = model.versionsOf(lineageId).find((v) => v.version === n);
+  return spec
+    ? { spec, origin: isUserId(spec.id) ? 'user' : 'seed' }
+    : newestOfLineage(model, lineageId);
+}

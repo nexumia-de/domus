@@ -1,0 +1,41 @@
+{
+  "id": "hints-offer-kin-of-the-pan",
+  "description": "Only what is in the pan, above it or below it is left out of the offers; an ingredient that merely shares a group with one in the pan is offered. Pork loin is in the pan: bacon and ham, which stand below the same group, may be offered for salty; the group above the loin and a cut below it may not.",
+  "inputs": {
+    "kind": "taste_hints",
+    "table": {
+      "pork": { "effects": { "umami": "high", "fat": "high" } },
+      "pork-loin": { "effects": { "umami": "high", "fat": "low" } },
+      "pork-loin-chop": { "effects": { "salty": "low" } },
+      "bacon": { "effects": { "salty": "high", "fat": "high" } },
+      "ham": { "effects": { "salty": "high" } },
+      "lemon": { "effects": { "sour": "high", "fresh": "high" } }
+    },
+    "parents": {
+      "pork-loin": "pork",
+      "pork-loin-chop": "pork-loin",
+      "bacon": "pork",
+      "ham": "pork"
+    },
+    "ids": ["pork-loin", "lemon"],
+    "candidates": [
+      { "key": "pork", "band": "strong" },
+      { "key": "pork-loin-chop", "band": "strong" },
+      { "key": "bacon", "band": "some" },
+      { "key": "ham", "band": "none" }
+    ]
+  },
+  "expected": {
+    "hints": [
+      {
+        "effect": "salty",
+        "offers": [
+          { "key": "bacon", "level": "high", "band": "some" },
+          { "key": "ham", "level": "high", "band": "none" }
+        ]
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and effects, no real table; the rule is written in the description."
+}

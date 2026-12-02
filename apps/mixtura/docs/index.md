@@ -12,6 +12,7 @@ links. Change history is in [log.md](log.md).
 
 - [Roadmap](roadmap.md) - Goals and their order from the engine to the installed app; work items are GitHub issues.
 - [Ratings](ratings.md) - A rating per drink and person in the space, the rating card and the rating filter.
+- [Preferred version and tasting notes](tasting.md) - The version the household makes (shared mark) and the tasting notes of versions with their author, kept in the space; what opens with the mark, what moves it, where notes show, what is not done.
 
 # Research
 

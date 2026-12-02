@@ -59,6 +59,7 @@ import {
 import { draftLines } from '../../pairing/draft';
 import { placeOffer } from '../../pairing/roles';
 import { pairingSuggest } from './pairing-suggest';
+import { tasteNeeds } from './taste-needs';
 import { picker } from './picker';
 import { storeText } from './store-text';
 import { versionFields } from './version-fields';
@@ -142,6 +143,7 @@ const build = (
   const changed = (): void => {
     session.change();
     characters.refresh();
+    needs.refresh();
     suggest.refresh();
   };
   // The catalogue gives the groups above an ingredient: worked out again once it is there.
@@ -380,8 +382,17 @@ const build = (
     // The assembly steps list the fillings: keep them in step with the slots.
     assembly.syncLines();
     characters.refresh();
+    needs.refresh();
     suggest.refresh();
   };
+
+  // "What it may still need": the taste effects nothing in the draft brings.
+  const needs = tasteNeeds({
+    lines: () => {
+      const nb = notebook();
+      return draftLines(form.slots, nb.components, (id) => nb.ingredientName(id));
+    },
+  });
 
   // "Goes with": what stands out with the ingredients the draft holds; a tap puts it in a slot
   // of its role without a filling, else in a new slot of that role; with the role taken, a
@@ -485,6 +496,7 @@ const build = (
     list,
     addSlot,
     slotsError.node,
+    needs.element,
     suggest.element,
     course.wrap,
     cuisine.wrap,

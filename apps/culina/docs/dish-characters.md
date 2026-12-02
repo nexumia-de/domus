@@ -636,12 +636,13 @@ dish (it hid the figures of the set meal).
 
 **Also open:**
 
-- **17 copies show no nutrition where the shipped dish does**, for two
-  reasons. 14 (`patatas-bravas`, `tortilla-de-patatas`,
+- **18 copies show no nutrition where the shipped dish does**, for two
+  reasons. 15 (`patatas-bravas`, `tortilla-de-patatas`,
   `macaroni-a-l-italienne-maigre`, `mayonnaise`, `oeufs-a-la-neige`,
   `omelette-fines-herbes`, `pommes-de-terre-au-lait`, `sauce-hollandaise`,
   `souffle-parmesan`, `soupe-aux-poireaux`, `crema-cotta`,
-  `gnocchi-di-semolino`, `latte-brule`, `passato-di-patate`): the nutrition
+  `gnocchi-di-semolino`, `latte-brule`, `passato-di-patate`, `napfkuchen`, which
+  since 2026-12-02 counts 20 yolks and 15 whites): the nutrition
   of an own dish weighs a spoon or a piece of a group (flour, milk, eggs) by
   the notebook's own figures, which a group lacks, where the shipped dish's
   nutrition can weigh it; left so on purpose on 2026-11-21 ("the

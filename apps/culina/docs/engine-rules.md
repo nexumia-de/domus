@@ -66,6 +66,16 @@ The table is data: `packages/engine/data/units.json`. Its ids are those
 of `amountUnit` in `common.schema.json`; a test fails if they differ.
 The base of mass is the gram, of volume the millilitre.
 
+Old measures of the sources are a second table,
+`packages/engine/data/source-units.json` (`pr-pfund`, `pr-loth` and
+`pr-quart`, the Prussian pound, Loth and Quart of the ordinance of 16 May
+1816, each with its source, [Davidis 1849](davidis-1849.md#the-units)). It
+is read only for the source amounts of a classic (`resolveSourceUnit`,
+after `units.json` and before the classic's own `units`); it is not part of
+`amountUnit`, so no stored amount, editor or exchange file can carry these
+ids. A classic that defines one of these words itself is refused
+(`unit-shadows`).
+
 | Unit        | Kind   | Factor to base | Definition                                          |
 | ----------- | ------ | -------------- | --------------------------------------------------- |
 | `g`         | mass   | 1              | canonical                                           |
@@ -1431,7 +1441,7 @@ reason are shown, the number is not.
   (also at 0 and below 0); the thresholds are inclusive (`FIT_STRONG`,
   `FIT_SOME`).
 - **`none`, no data**: a candidate without a FlavorDB link (91 of the
-  780 catalogue ingredients, groups included, by their own link or that
+  782 catalogue ingredients, groups included, by their own link or that
   of a group above them), linked to an entity with fewer than 10
   molecules (105 more, cream among them), or without a spread, and
   every candidate when no ingredient of the pan has data. These come

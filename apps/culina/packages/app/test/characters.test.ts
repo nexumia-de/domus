@@ -187,11 +187,9 @@ describe('shipped dishes, the rules of 2026-11-21', () => {
 
   test('creamy: potatoes baked in milk (gratin dauphinois)', () => {
     expect(of('gratin-dauphinois')).toContain('creamy');
-    expect(of('baked-potatoes-cheese')).toContain('creamy');
   });
 
   test('cheesy: cheese baked into or onto a dish; not grated over a soup or a risotto', () => {
-    expect(of('baked-potatoes-cheese')).toContain('cheesy');
     expect(of('gratin-dauphinois')).toContain('cheesy');
     expect(of('souffle-parmesan')).toContain('cheesy');
     expect(of('minestrone')).not.toContain('cheesy');
@@ -519,6 +517,8 @@ describe('uncooked on the shipped dishes and frames', () => {
       guacamole: '"turns brown" when it stands',
       'salsa-vinagreta': 'its eggs are hard-boiled before; no step of the sauce heats',
       ladolemono: 'spooned over grilled fish, meat or boiled vegetables, cooked elsewhere',
+      'marinierte-heringe':
+        'the vinegar is boiled and cooled before it is poured on; no step heats the dish',
     };
     const found = [...CLASSICS, ...FRAMES, ...PACK]
       .map(withoutAlternatives)

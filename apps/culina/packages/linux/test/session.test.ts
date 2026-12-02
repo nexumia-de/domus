@@ -146,7 +146,7 @@ test('Only with what I have keeps the dishes the finder finds complete, as ready
     { classics: dishClassics(), catalogue: session.catalogue(), lang: 'en' },
   );
   expect(ready.rows.map((row) => row.entry.key).sort()).toEqual([...keys].sort());
-  expect(ready.rows.some((row) => row.entry.id === 'egg-noodles')).toBe(true);
+  expect(ready.rows.some((row) => row.entry.id === 'crepes')).toBe(true);
   // By name, in the content language, as the web app's list.
   const names = all.rows.map((row) => row.entry.name);
   expect(names).toEqual(

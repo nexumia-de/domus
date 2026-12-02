@@ -1375,6 +1375,52 @@ dish, own or shipped, frames included: the latest verdict and note only
   native Linux app neither shows nor writes it (it has no export reader, so format 6
   does not touch it).
 
+## Today's learning point
+
+Built on 2026-12-02 (issue 42, [daily flow](decisions/daily-flow.md): "one thing
+per dish, practised while cooking"). It stores nothing new: the choice is
+derived from the steps and the skill state ([data model](data-model.md#skill-state)).
+
+- **The choice** (`src/classics/learning-point.ts`, pure, no randomness): of the
+  techniques the dish's steps name, in step order, the first one that is not
+  marked as learned. The same dish shows the same point until it is learned. A
+  dish whose steps name no technique, or only learned ones, has none and shows
+  nothing: no section, no sentence. It is chosen from the steps as shown (a
+  swapped or chosen filling changes them), for own dishes, shipped dishes and
+  frames; an own component has none.
+- **On the dish page**, under the ingredients (and the slots of an own dish),
+  above "Cook step by step": one block "Today's learning point" ("Heute lernst
+  du") with the technique's note as the step note shows it: name, what to
+  watch, "Why, and where it comes from" behind a tap with the evidence level
+  and the sources.
+- **At the start of cooking** (first step of the step-by-step screen): one line
+  "Today's learning point: Knife cuts. Watch for it at step 1." ("Heute lernst
+  du: … Achte darauf in Schritt 1."). The point is chosen when the screen opens
+  and kept: marking another technique as learned on the way does not change it.
+- **On the step that uses it** the technique note carries the mark "Today's
+  learning point" above its heading. The other technique notes (first use of
+  each technique not learned) stay as they were, without the mark.
+- **At the end of cooking**, between the day line and "How was it?": "Got it?"
+  ("Sitzt?") with the technique's name and two buttons, **Yes, mark as learned**
+  ("Ja, als gelernt markieren"), which writes the skill state (the same record
+  as "I know this"), and **Not yet** ("Noch nicht"), which writes nothing and
+  says "Not marked. It stays the learning point of this dish." The question is
+  not asked when the point was marked as learned on the way. A refusal of the
+  store is said under the buttons and the question stays. While "Yes" is
+  written, both buttons wait. The answer takes the question's place and
+  leaves the rest of the end as it is (the day line, a verdict line being
+  typed). The dish page then shows the next point, or none.
+- **Shipped dishes with a point.** With nothing learned, 110 of the 134
+  shipped recipes and 13 of the 13 frames get one (the rest name no technique);
+  the count is pinned in `test/learning-point.test.ts`, so a new dish that
+  changes it makes the test fail until this line is updated.
+- **Not here:** no model, no choice by the day or by chance, no page of the
+  technique (issues 71 and 72 add it and the point will link to it
+  then), not in the native Linux app. Checked at 360 x 720 in English and
+  German in `e2e/learning-point.mjs`; not checked: a real phone, a screen
+  reader, or an own dish (the screen is the same code as the shipped dish's;
+  its steps carry the technique as in the existing own-dish checks).
+
 ## Favourites
 
 Built on 2026-11-27 (issue 24, [daily helper](decisions/daily-helper.md)).
@@ -1458,6 +1504,50 @@ November). Not verified: that a month of the table is right (a judgement,
 from no source), a real device's clock, a screen reader, the native
 Linux app (it has no such line).
 
+## What it may still need
+
+Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effects.md).
+
+- **A section "What it may still need"** ("Was noch guttun kann") in the dish
+  editor, under the slots and above "Goes with", for the ingredients the draft
+  holds (a component's lines count). `src/screens/editor/taste-needs.ts`,
+  `src/taste/view.ts`.
+- **One sentence per effect nothing brings**, of sour, salty, savoury (umami) and
+  fresh, in that order: "Nothing sour yet. If it tastes flat or heavy, try
+  Yogurt (goes with Mushrooms, Onions) or …" ("Noch nichts Saures. Wenn es flach
+  oder schwer schmeckt, probiere …"). At most three offers, each with up to
+  three of the draft's ingredients it goes with, the project's own pairs first.
+  Where no ingredient fits: "Nothing sour yet. Nothing in the table fits what is
+  in the pan."
+- **Presence only**: an ingredient brings an effect at the level `low` or `high`,
+  and either covers it; the line under the hints says that the table knows what
+  an ingredient brings, not how much of it is in the pan.
+- **Nothing is wrong and nothing must be added**: the wording is a condition and
+  a try. No hint adds a slot; text only.
+- **All four there**: "Something sour, salty, savoury and fresh is already in
+  it." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the flavour data and the catalogue are loaded: "Loading the flavour
+  data…"; when it cannot be: "… nothing can be suggested."
+- **An ingredient the table does not name** (an ingredient of one's own without a
+  parent in the catalogue) is said, "Not in the table, so not counted: …", and is
+  never taken for an ingredient that brings nothing.
+- **"Without meat and fish"** (the one filter kept on the device) holds here: with
+  it set, only ingredients known to be without meat and fish are suggested,
+  judged as the filter judges a line of a dish; one the catalogue cannot place is
+  left out, and a line says so.
+- **Under the hints**, once: "A judgement of this app, written by an AI model: …
+  Nobody has cooked it."
+- Not here: "Cooking now" (issue 19, not merged; it adds its own hints above "What
+  fits" with `tasteView`), the dish page, the native Linux app (issue 25).
+
+Tests: `test/taste-effects.test.ts` (the shipped file against its schema, the
+catalogue and the coverage rule; the owner's pan, a control with all four
+covered, the filter with its control, the words in both languages),
+`packages/engine/test/taste-vectors.test.ts`, `e2e/editor-taste.mjs` (360 px,
+English and German: empty dish, the owner's pan with sour, salty and fresh and no
+umami, the wording, the control, the filter). Screenshots:
+`screenshots/editor-what-it-needs-*`. Not verified: that a hint is useful to a
+cook, a screen reader, a real device, "Cooking now".
+
 ## Dishes like this
 
 Since 2026-11-24, on the page of every dish (a shipped dish, a frame as
@@ -1519,7 +1609,9 @@ it), section `src/screens/dish-like.ts`, texts `strings.characters`.
   compared, nothing more.
 
 Counted on 2026-11-24 (after the review below): **21 of the 121 dishes
-of Cook get a section.** What comes out: the cheese gratins together,
+of Cook get a section** (20 of 120 since 2026-12-02, when the potatoes
+with cheese left with the Milwaukee texts). What comes out: the cheese
+gratins together (two since then),
 the egg custards together, the two cakes, the two sweet baked desserts,
 the egg and cheese mains, the raw salads (çoban salatası with kachumber
 and horiatiki), ratatouille with pollo alla contadina (tomatoey, fried).
@@ -1631,11 +1723,13 @@ own; the origin is only a choice of the filter.
   choice needs them, with the button "Set up your staples" to
   `#/stock/staples`; the choice then finds nothing. **What the shipped
   data gives:** with salt, sunflower and olive oil, wheat flour, eggs,
-  rice and ten spices as staples, 6 of the 121 dishes: chapati, the four
+  rice and ten spices as staples, 6 of the 120 dishes: chapati, the four
   plain rices (gohan, basmati chawal, khao suai, bai mi fan) and boiled
-  eggs; with the whole preselection of 31, 16 (those and latte brûlé,
+  eggs; with the whole preselection of 31, 15 (those and latte brûlé,
   buttermilk pancakes, crème caramel, crêpes, Eierstich, egg fried rice,
-  egg noodles, Eierkuchen, pizza dough, scrambled eggs); no shipped frame
+  Eierkuchen, pizza dough, scrambled eggs; the egg noodles were the 16th
+  until the German classics moved to Davidis 1849 on 2026-12-02: they now
+  want rusk crumbs); no shipped frame
   either way. **Test:** `test/without-shopping.test.ts` (the real files
   and catalogue: the six; controls with no staples, with the same foods
   only ticked, and without the keys; a frozen source, so a write to the
@@ -1704,7 +1798,7 @@ own; the origin is only a choice of the filter.
 - **A sauce that is a base is no dish (since 2026-11-23).** The
   shipped bases of the course sauce (27 of them) are on no dish list, in
   the finder or the random pick; they are in the Components list. Cook
-  lists 108 of the 135 shipped files and the 13 frames, 121 rows. A slot of a frame that has alternatives offers a choice under the ingredients; the screen, the cook screen and Keep follow it. A choice starts cooking the dish again at its first step, since the method is another one (before 2026-11-24 the cook screen, reached by its address or the browser's way back rather than the Cook button, could resume at the same number of a different method); an id that is no recipe of the slot changes nothing, and the shipped filling clears the choice (`chooseFilling`, `test/frames.test.ts`: "a choice is kept against an id that is no recipe of the slot …"). **A frame is judged by the filling the cook chose, everywhere** (since 2026-11-24): Cook's list and everything computed for it read the frame as chosen on its page (`dishClassics` in `src/classics/content.ts` lists it through `asChosen`): its entry (the meat line of the native row, the characters, "complete"), the filter, "Only with what I have", "Use up first" and the random pick's pool; with no choice made nothing changes for any dish. Before, they judged a frame by its shipped filling: after choosing the omelette the set meal's page said "Without meat and fish" while "Without meat and fish" on Cook left it out and "Only with what I have" asked the stock for the salmon. A choice reaches the list on its next draw, coming back from the dish page: `dishClassics` compares each dish's choice (`choiceKey` in `src/classics/choices.ts`) and is a new array after a change, with every other dish the same object, and the cached entries (`src/browse/entries.ts`) keep the entry of every dish whose classic is the same object, so a choice makes one entry anew, not 121. Keep (`withChoices`, every alternative kept) and the Components list (`classics()`, every component of every shipped dish, alternatives too) are unchanged. The choice is not stored: after a reload the frame is shipped again, on its page and in the list alike. The web row names course and cuisine, not meat; the frame's name stays the shipped one ("… with rice, salmon and cucumber salad" with the omelette chosen; a name is data and was not changed here). **Test:** `test/frame-choice-list.test.ts` (on the real files and catalogue: the set meal with the omelette is without meat and fish, without "with fish", passes the filter and is in the random pick's pool; the shipped filling again brings it back; the stock with eggs and no salmon covers it as chosen and not as shipped; "Use up first" places it by the eggs as chosen and by the salmon as shipped; controls: the tacos' and the chickpea curry's entries are the same objects, one entry made anew; all four tests fail with the old `content.ts`), `linux/test/session.test.ts` "a choice of filling reaches Cook's list …", `e2e/frame-choice.mjs` (360 px, English: as shipped the filter leaves the set meal out; the omelette chosen on its page, back on Cook the filter lists it; controls: the tacos stay out, the rice bowl in, both rows' lines unchanged; on the code before, the check of the filter after the choice failed and the others passed). Not proved: a reload in a browser (the choice is in module memory only), the native list page on a screen. A frame is a dish of the app's own composition ([format](classic-format.md#a-frame)): its Source section says that the app put it together from its own recipes, names each part with where it comes from, and says that nobody read or cooked the combination; it can be kept in the notebook like a base (`test/frames.test.ts`, `e2e/kit-parts.mjs`). **Test:** `test/sauce-bases.test.ts`, `e2e/kit-parts.mjs`.
+  lists 107 of the 134 shipped files and the 13 frames, 120 rows (108, 135 and 121 before 2026-12-02). A slot of a frame that has alternatives offers a choice under the ingredients; the screen, the cook screen and Keep follow it. A choice starts cooking the dish again at its first step, since the method is another one (before 2026-11-24 the cook screen, reached by its address or the browser's way back rather than the Cook button, could resume at the same number of a different method); an id that is no recipe of the slot changes nothing, and the shipped filling clears the choice (`chooseFilling`, `test/frames.test.ts`: "a choice is kept against an id that is no recipe of the slot …"). **A frame is judged by the filling the cook chose, everywhere** (since 2026-11-24): Cook's list and everything computed for it read the frame as chosen on its page (`dishClassics` in `src/classics/content.ts` lists it through `asChosen`): its entry (the meat line of the native row, the characters, "complete"), the filter, "Only with what I have", "Use up first" and the random pick's pool; with no choice made nothing changes for any dish. Before, they judged a frame by its shipped filling: after choosing the omelette the set meal's page said "Without meat and fish" while "Without meat and fish" on Cook left it out and "Only with what I have" asked the stock for the salmon. A choice reaches the list on its next draw, coming back from the dish page: `dishClassics` compares each dish's choice (`choiceKey` in `src/classics/choices.ts`) and is a new array after a change, with every other dish the same object, and the cached entries (`src/browse/entries.ts`) keep the entry of every dish whose classic is the same object, so a choice makes one entry anew, not 120. Keep (`withChoices`, every alternative kept) and the Components list (`classics()`, every component of every shipped dish, alternatives too) are unchanged. The choice is not stored: after a reload the frame is shipped again, on its page and in the list alike. The web row names course and cuisine, not meat; the frame's name stays the shipped one ("… with rice, salmon and cucumber salad" with the omelette chosen; a name is data and was not changed here). **Test:** `test/frame-choice-list.test.ts` (on the real files and catalogue: the set meal with the omelette is without meat and fish, without "with fish", passes the filter and is in the random pick's pool; the shipped filling again brings it back; the stock with eggs and no salmon covers it as chosen and not as shipped; "Use up first" places it by the eggs as chosen and by the salmon as shipped; controls: the tacos' and the chickpea curry's entries are the same objects, one entry made anew; all four tests fail with the old `content.ts`), `linux/test/session.test.ts` "a choice of filling reaches Cook's list …", `e2e/frame-choice.mjs` (360 px, English: as shipped the filter leaves the set meal out; the omelette chosen on its page, back on Cook the filter lists it; controls: the tacos stay out, the rice bowl in, both rows' lines unchanged; on the code before, the check of the filter after the choice failed and the others passed). Not proved: a reload in a browser (the choice is in module memory only), the native list page on a screen. A frame is a dish of the app's own composition ([format](classic-format.md#a-frame)): its Source section says that the app put it together from its own recipes, names each part with where it comes from, and says that nobody read or cooked the combination; it can be kept in the notebook like a base (`test/frames.test.ts`, `e2e/kit-parts.mjs`). **Test:** `test/sauce-bases.test.ts`, `e2e/kit-parts.mjs`.
 - **The way back from a dish.** A dish, shipped or own, has one link back,
   "Back to the list" (`src/screens/list-return.ts`). Opened from a row of
   Cook, it is the browser's back to Cook, so the list is as the user left it
@@ -1833,8 +1927,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   the rest of the list stays offered. Nothing is assumed silently: an
   ingredient that is not on the cook's staples is not there. Staples count
   as there wherever the stock is read (the finder, "Only with what I have",
-  the hand-over offer on a dish page), as every `always` item does; no
-  "out" state here (issue 40). Water is no staple, the finder treats it as the
+  the hand-over offer on a dish page), as every `always` item does, until
+  one is gone (next item). Water is no staple, the finder treats it as the
   kitchen's ([engine rules](engine-rules.md#what-the-stock-allows)). The
   stock screen leads with the staples by name (an item that is always there
   and has an amount, state or date stays among the other things, with its
@@ -1847,6 +1941,58 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   amount kept on untick; no id while the catalogue loads; nothing written
   without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
   app.
+- **A staple that is gone** (issue 40, 2026-12-02). Each staple on the stock
+  screen is a chip with the name, which opens the item, and a button "It's
+  gone" ("Ist alle") at its end. One tap does two things and says it with one
+  toast, "Salt is on the shopping list." and Undo for both: the staple goes
+  on the shopping list of the space as one entry (its name in the cook's
+  language, its ingredient, no amount, the origin "staple"; the category is
+  the household's earlier choice or the usual item of the name, as for every
+  entry), and the staple goes out of the stock and stays a staple. Where the
+  list already has an open entry for that ingredient, nothing is written to
+  the list (rule 5 would only raise it; it is left as it is). The list is
+  written first, then the stock: a page that closes between the two leaves
+  an entry on the list and a staple that is still there, never a staple that
+  is out and on no list; a stock write that fails takes the entry off the list
+  again. An out staple is not there anywhere (the finder, "Only with what I
+  have", "Without shopping", the hand-over offer): it is not an item of the
+  stock list, it is a record `present: false` with `always: true` kept and the
+  time it went out, `goneAt`
+  ([data model](data-model.md#a-staple-that-is-out)). On the staples list it
+  stays as a chip that says "gone, on the list" ("alle, auf der Einkaufsliste")
+  while the list holds an open entry for it, "gone" ("alle") when it does not
+  (the entry was removed in the shopping list without buying), with the
+  button "It's there again" ("Wieder da") that brings it back by hand (with
+  Undo, which makes it gone again with its old time); the entry on the list
+  is left where it is. Ticking it on Stock → Add brings it back the same way,
+  still a staple. While every staple is out the staples still count as set
+  up: Cook does not offer to set them up and "Without shopping" does not ask
+  for them (it then finds what the staples that are there cover). **Back when bought:** whenever Culina reads (on start,
+  after each sync cycle that changed something, after its own writes) it looks
+  in the list of the used space for an entry of that ingredient that was
+  bought (`bought.at`) strictly after the staple went out; the staple is then
+  there again, `present: true` and `always: true` and nothing else
+  (`src/stock/gone-staples.ts`, `returning`; the write is `returnEdit`, worked
+  out from the record as stored then, so a staple that came back, went out
+  again later or was unticked for good meanwhile is left as it is). An entry
+  bought before it went out, or at that very time, does not count; a staple
+  out with no valid `goneAt` is brought back by hand only. Entries are matched
+  by ingredient id, as Culina's hand-over writes them. "Change staples" sees
+  the out ones as ticked staples; unticking one there drops it from the
+  staples for good (`always` and `goneAt` go, the record stays as `present:
+false`). The list's rules and usual items are in the hand-over module
+  (`hand-over.js`), which main.js loads when the first staple goes (the same
+  note as on the dish page when it does not load); main.js carries neither.
+  What the app does not know: whether the household really has none left
+  (nothing is asked), a purchase that was not ticked in Emptio, which entry a
+  hand-written entry without an ingredient stands for. **Test:**
+  `test/staples-gone.test.ts` (the pure rule and its edges, the decisions on
+  the record, the write with Undo, the unlucky orderings),
+  `e2e/staples-gone.mjs` (360 px, English and German: gone, entry in the
+  list, "gone, on the list", Undo, entry ticked as Emptio ticks it, back on the
+  next start, by hand and Undo). Orderings:
+  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). Not
+  in the native Linux app.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered
   (amount, state, "always there") and the remaining days in plain words:
@@ -2217,8 +2363,8 @@ shipped, under the one filter, with:
   An empty group is not shown. In a course's group the row's
   quiet line drops the course, which the heading says; in the frames group
   it keeps it. On the shipped content: 13 frames (12 main courses and a
-  soup), 38 main courses, 13 soups, 2 starters, 42 side dishes, 1
-  breakfast, 9 desserts, 3 baking, 121 rows. **What was decided and why:** the filter, the search and "Only with
+  soup), 38 main courses, 13 soups, 2 starters, 41 side dishes, 1
+  breakfast, 9 desserts, 3 baking, 120 rows (42 and 121 before 2026-12-02). **What was decided and why:** the filter, the search and "Only with
   what I have" only drop rows, and the groups are drawn from what is left;
   when one group is left (a course chosen that no frame has, such as dessert)
   the list is one list without a heading, since the heading would only
@@ -2237,15 +2383,15 @@ shipped, under the one filter, with:
   group, the order by name within a group, one group left gives no groups,
   the course filter leaving two groups (and, the control, one), the quiet
   line in a group, every course of the engine placed once; and the shipped
-  content: 121 entries, 13 frames first, the main courses next, the
+  content: 120 entries, 13 frames first, the main courses next, the
   courses in order), `e2e/cook-groups.mjs` (the real content and an empty
   notebook at 360 x 720, English and German: the headings in order with
   their counts and as headings of level 2, each list labelled by its
-  heading, 121 rows; "Main course" leaves two headings with 12 and 38 and
+  heading, 120 rows; "Main course" leaves two headings with 12 and 38 and
   the count line 50; "Soup" leaves two headings, the soup frame among the
   frames ("1 dish") and 13 soups; "Dessert" leaves 9 rows and no heading
   (the control; it was "Soup" until the soup frame came on 2026-11-24);
-  "Use up first" is one flat list of 121; the way back; no horizontal
+  "Use up first" is one flat list of 120; the way back; no horizontal
   scroll, 44 px targets; a kept frame: the tacos kept in the notebook
   stand under "Put together · 14 dishes" beside the shipped tacos after a
   reload, and, the control, a kept gratin in "Side dish"; the kept tacos
@@ -2479,7 +2625,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
   app"); Keep in my notebook; the characters; a portions stepper, default 2; the ingredient lines per component and
-  for the dish; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
+  for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,
@@ -2559,7 +2705,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   nothing is counted), the coverage, and everything else behind the second
   tap. Before, figures were shown from two counted ingredients and a quarter of
   all (`MIN_COUNTED`, `MIN_SHARE`, removed), which let the herb omelette show 5
-  kcal from its salt and pepper. On the 135 shipped dishes 79 show figures (73 of 129 before the bowl and the soup frame, 17 of 68 before the own recipes of 2026-11-24, 9 of 48 before the recipes of 2026-11-23)
+  kcal from its salt and pepper. On the 134 shipped dishes 80 show figures (79 of 135 before the German classics of 1849, 73 of 129 before the bowl and the soup frame, 17 of 68 before the own recipes of 2026-11-24, 9 of 48 before the recipes of 2026-11-23)
   ([evaluation](nutrition-evaluation.md#figures-only-where-they-mean-something-2026-11-21)). **It never judges**: no
   "healthy", "high" or "low", no colour, no traffic light, no comparison with a
   daily value, no portion reference (none was found in a source that could be
