@@ -327,3 +327,15 @@ filled."
 | Toasts | Added a batch of {name} made on {date} · {name}: the batch made on {date} is marked as used up |
 | States | The words of the batch card ([shelf life](non-alcoholic.md#shelf-life-with-entered-dates)): Within its shelf life, {n} days left · Use soon: {n} days left · Past the date you set by {n} days. Check it before you use it. |
 | Spec batch card | {n} more batch(es) at hand, see Stock. This card shows the newest. · A batch made on that day is already recorded. | |
+
+# Preferred version and tasting notes, as built (#28)
+
+| Where                    | Text                                                                                                                                                            |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tag, history             | Preferred                                                                                                                                                       |
+| Card Our version         | Our version · This is the version we make. · Mark the version the household makes. The drink opens with it. · Make this the preferred version · Remove the mark |
+| Spec screen, older shown | Version {n} is newer. · Open the newest version · bar button Restore (accessible name "Restore version {n} as a new version")                                   |
+| Card Tasting notes       | Tasting notes · No tasting notes yet. · Your note · e.g. too sour, less lime · Save note · Remove note · You (own notes in the list) · Someone (author gone)    |
+| Comparison               | Tasting notes · Version {n}                                                                                                                                     |
+| No person yet            | Tasting notes have an author. Choose who uses this device first. · Open Household                                                                               |
+| Errors                   | The mark could not be saved. · The note could not be saved.                                                                                                     |

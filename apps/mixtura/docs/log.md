@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-02 (preferred version and tasting notes)
+
+- **Creation**, issue 28 of nexumia-de/domus: [preferred version and tasting notes](tasting.md): collections `preferred` and `tasting` in the space (synced), the cards Our version and Tasting notes on the spec screen and a version's page, notes in the history and the comparison, a drink that opens with its preferred version, a restore that moves the mark. `e2e/versions.mjs` no longer says that nothing on a version's page can be edited (the note field can); it still checks the recipe. Not done: the drinks list still reads the newest version; the native app. [Decision](decisions/ratings.md) updated.
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 4.6 s, 225 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.
