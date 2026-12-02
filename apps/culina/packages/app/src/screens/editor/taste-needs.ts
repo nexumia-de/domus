@@ -5,7 +5,7 @@
 import { currentDishFilter } from '../../browse/filter';
 import { catalogueBelow } from '../../characters/below';
 import { currentLang } from '../../classics/lang';
-import { catalogueEntries, ingredientLabel } from '../../classics/names';
+import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
 import { getIngredient } from '../../notebook';
 import { AFFINITIES } from '../../pairing/affinity';
 import { loadPairings, type LoadedPairings } from '../../pairing/load';
@@ -72,7 +72,7 @@ export const tasteNeeds = (options: {
         const item = el(
           'li',
           'taste-need',
-          offers.length === 0 ? t.hintBare(none, when) : t.hint(none, when, joined),
+          offers.length === 0 ? t.hintBare(none) : t.hint(none, when, joined),
         );
         item.dataset['effect'] = need.effect;
         list.append(item);
@@ -90,7 +90,9 @@ export const tasteNeeds = (options: {
     const lines = options.lines();
     if (lines.length > 0 && state === 'idle') {
       state = 'loading';
-      void (options.load ?? loadPairings)().then((result) => {
+      // The catalogue as well: without its groups and names the hints would count the pan wrong
+      // and name raw ids, and nothing draws them again when it comes in later.
+      void Promise.all([(options.load ?? loadPairings)(), loadNames()]).then(([result]) => {
         loaded = result;
         state = result === undefined ? 'failed' : 'ready';
         drawnFor = undefined;

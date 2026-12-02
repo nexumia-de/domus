@@ -19,8 +19,7 @@ export const tasteStrings = {
   /** The sentence of a hint with ingredients to try; `list` is "a, b or c". */
   hint: (none: string, when: string, list: string): string => `${none} ${when}, try ${list}.`,
   /** The sentence of a hint when nothing that brings the effect fits what is in the pan. */
-  hintBare: (none: string, when: string): string =>
-    `${none} ${when}, nothing in the table fits what is in the pan.`,
+  hintBare: (none: string): string => `${none} Nothing in the table fits what is in the pan.`,
   /** An ingredient and what it goes with, "lime (goes with carrot, coconut oil)". */
   offer: (name: string, goesWith: string): string =>
     goesWith === '' ? name : `${name} (goes with ${goesWith})`,

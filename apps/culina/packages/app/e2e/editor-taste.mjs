@@ -116,6 +116,33 @@ export const editorTaste = async (browser, server) => {
     await section.evaluate((s) => s.scrollIntoView({ block: 'start' }));
     await layout(page, label);
 
+    // The draft opened again while the catalogue comes in after the flavour data: the hints wait
+    // for it and then read as before, never with raw ids or the groups missing.
+    if (lang === 'en') {
+      const drawn = (await section.innerText()).trim();
+      // The draft is kept after a pause of 300 ms in the editing.
+      await page.waitForTimeout(1000);
+      let release;
+      const held = new Promise((r) => (release = r));
+      await page.route('**/catalogue.json', async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.reload();
+      await formReady(page);
+      await page.waitForTimeout(500);
+      const waiting = (await section.innerText()).trim();
+      release();
+      await section.locator('.taste-need').first().waitFor();
+      await page.waitForTimeout(300);
+      const later = (await section.innerText()).trim();
+      await page.unroute('**/catalogue.json');
+      check(
+        !/fdc-\d/.test(waiting) && later === drawn,
+        `${label}: with the catalogue late, no raw id and the same hints once it is there (${waiting.slice(0, 120)} | ${later.slice(0, 120)})`,
+      );
+    }
+
     // The control: something sour, salty, savoury and fresh gives no hint.
     await open(page, server.origin, 'dishes/new');
     await section.waitFor();

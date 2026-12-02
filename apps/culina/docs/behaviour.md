@@ -1491,14 +1491,15 @@ Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effe
   Yogurt (goes with Mushrooms, Onions) or …" ("Noch nichts Saures. Wenn es flach
   oder schwer schmeckt, probiere …"). At most three offers, each with up to
   three of the draft's ingredients it goes with, the project's own pairs first.
-  Where no ingredient fits: "… nothing in the table fits what is in the pan."
+  Where no ingredient fits: "Nothing sour yet. Nothing in the table fits what is
+  in the pan."
 - **Presence only**: an ingredient brings an effect at the level `low` or `high`,
   and either covers it; the line under the hints says that the table knows what
   an ingredient brings, not how much of it is in the pan.
 - **Nothing is wrong and nothing must be added**: the wording is a condition and
   a try. No hint adds a slot; text only.
 - **All four there**: "Something sour, salty, savoury and fresh is already in
-  it." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the flavour data is loaded: "Loading the flavour
+  it." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the flavour data and the catalogue are loaded: "Loading the flavour
   data…"; when it cannot be: "… nothing can be suggested."
 - **An ingredient the table does not name** (an ingredient of one's own without a
   parent in the catalogue) is said, "Not in the table, so not counted: …", and is

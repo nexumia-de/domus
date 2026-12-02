@@ -14,8 +14,7 @@ export const tasteStringsDe: typeof tasteStrings = {
     fresh: { none: 'Noch nichts Frisches.', when: 'Wenn es schwer oder dumpf schmeckt' },
   },
   hint: (none, when, list) => `${none} ${when}, probiere ${list}.`,
-  hintBare: (none, when) =>
-    `${none} ${when}: nichts in der Tabelle passt zu dem, was in der Pfanne ist.`,
+  hintBare: (none) => `${none} Nichts in der Tabelle passt zu dem, was in der Pfanne ist.`,
   offer: (name, goesWith) => (goesWith === '' ? name : `${name} (passt zu ${goesWith})`),
   or: 'oder',
   unknown: (names) => `Nicht in der Tabelle, darum nicht mitgezählt: ${names}.`,
