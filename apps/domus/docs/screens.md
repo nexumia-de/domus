@@ -153,13 +153,13 @@ syncs a shared space at once.
 Below, **Manage persons**: one panel per person (the one this device is is
 marked). It opens to **Rename**, **Merge into** (a list of the other persons,
 then **Merge …**) and **Remove …**. Merge and Remove first show a question with
-what happens: how many personal entries (ratings) move or go with the name,
+what happens: how many personal entries (ratings, tasting notes) move or go with the name,
 that on a clash the kept person's own stays, and that it cannot be undone;
 **Cancel** changes nothing. All of it syncs a shared space at once; the apps'
 own records follow when the app next syncs. A **Sync now** draws the persons
 again.
 
-On a shared space a second card, **Ratings from before this space**, shows
+On a shared space a second card, **Ratings and notes from before this space**, shows
 only while a space on this device only holds personal entries of this
 device's person there: it says how many, where they would go (under the person
 this device is here, a hint to choose one first until then) and has **Move

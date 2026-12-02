@@ -1,6 +1,6 @@
 // The records an app keeps per person, and what happens to them when a person is removed, merged
 // into another or a device joins another space. Such a collection keys its records
-// `<person id>/<rest>` (Mixtura's `ratings`); person ids are base64url, so the first `/` ends them.
+// `<person id>/<rest>` (Mixtura's `ratings` and `tasting`); person ids are base64url, so the first `/` ends them.
 // See docs/persons.md.
 import type { SyncRecord } from '@nexumia-de/materia';
 import { localChange } from './cycle';
@@ -10,7 +10,7 @@ import type { Store } from './store';
  * The collections whose keys start with a person id. An app that keeps something personal adds its
  * collection here, so removing, merging and moving persons carry it along.
  */
-export const PERSONAL_COLLECTIONS: readonly string[] = ['ratings'];
+export const PERSONAL_COLLECTIONS: readonly string[] = ['ratings', 'tasting'];
 
 /** A person in a space. */
 export interface PersonRef {

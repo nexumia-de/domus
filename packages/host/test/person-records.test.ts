@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import { createMemoryStore } from '../src/memory-store';
 import { localChange } from '../src/cycle';
 import { movableRecords, moveDeviceRecords } from '../src/person-move';
+import { countPersonalRecords } from '../src/person-records';
 import {
   addPerson,
   devicePerson,
@@ -159,4 +160,25 @@ test('a record changed after the copy stays in the source for the next run', asy
   await rate(store, 'd', { [`${me.id}/a`]: 'favourite' });
   expect(await moveDeviceRecords(store, 'd', 's', now)).toEqual({ moved: 0, kept: 1 });
   expect(await live(store, 's')).toEqual({ [`${anna.id}/a`]: 'good' });
+});
+
+test('tasting notes follow a person like ratings', async () => {
+  const store = await setup();
+  const twice = await addPerson('s', 'Anna', { store, now, random });
+  const anna = await addPerson('s', 'Anna B.', { store, now, random }, false);
+  const ben = await addPerson('s', 'Ben', { store, now, random }, false);
+  if (!twice || !anna || !ben) throw new Error('persons expected');
+  await localChange(store, 's', 'tasting', now, () => ({
+    put: [
+      { key: `${twice.id}/v1`, value: { text: 'Too sweet' } },
+      { key: `${ben.id}/v1`, value: { text: 'Fine' } },
+    ],
+  }));
+  expect(await countPersonalRecords(store, { spaceId: 's', personId: twice.id })).toBe(1);
+  expect(await mergePersons('s', twice.id, anna.id, { store, now })).toEqual({ moved: 1, kept: 0 });
+  expect(await removePerson('s', ben.id, { store, now })).toBe(1);
+  const { records } = await store.readCollection('s', 'tasting');
+  expect(records.filter((r) => !r.deleted).map((r) => [r.key, r.value])).toEqual([
+    [`${anna.id}/v1`, { text: 'Too sweet' }],
+  ]);
 });

@@ -20,7 +20,7 @@ export interface FailureTexts {
 
 /** A count of personal records (ratings and the like) in words. */
 const entries = (n: number): string =>
-  `${n} personal ${n === 1 ? 'entry' : 'entries'} (ratings, for example)`;
+  `${n} personal ${n === 1 ? 'entry' : 'entries'} (ratings or tasting notes, for example)`;
 
 export const stringsEn = {
   appName: 'Household',
@@ -223,7 +223,7 @@ export const stringsEn = {
         ? 'The name goes from the space on every device. This cannot be undone.'
         : `${entries(count)} of this person are deleted with the name, on every device. This cannot be undone.`,
     removeConfirm: 'Remove',
-    moveTitle: 'Ratings from before this space',
+    moveTitle: 'Ratings and notes from before this space',
     moveText: (count: number, from: string, name: string | undefined) =>
       name === undefined
         ? `${entries(count)} kept on this device only, in “${from}”, can move into this space. Choose who you are above first.`

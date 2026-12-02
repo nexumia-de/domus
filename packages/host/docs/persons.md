@@ -42,7 +42,7 @@ ratings[^decision]) need to know who uses a device, so a space has
   a person that is not in the space is not renamed (it would bring back one
   that another device removed).
 - **Personal records** are the records of the collections in
-  `PERSONAL_COLLECTIONS` (now `ratings`) whose key starts with
+  `PERSONAL_COLLECTIONS` (now Mixtura's `ratings` and `tasting`) whose key starts with
   `<person id>/`[^records]. An app that keeps something personal adds its
   collection to the list, so the three actions below carry it.
 - **Remove** (`removePerson`) writes tombstones for the person and for
@@ -68,6 +68,9 @@ ratings[^decision]) need to know who uses a device, so a space has
   collection of the app that keeps them. Household syncs `space` only, so
   after a merge or removal the app's records follow when that app next
   syncs its collection.
+- **Moved records are written anew**: their stamp is the time of the
+  merge or move, so a tasting note shows that time, not when it was first
+  written.
 
 ## Limits
 

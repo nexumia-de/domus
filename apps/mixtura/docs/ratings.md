@@ -35,8 +35,9 @@ device is; until it is chosen, the rating card says so and links to the
 space in the Household app, and nothing is written.
 
 Removing or merging a person in the Household app removes or moves their
-ratings (`PERSONAL_COLLECTIONS` of the host package names `ratings`), and
-joining a household offers to move the ratings made in the space on this
+ratings and tasting notes (`PERSONAL_COLLECTIONS` of the host package
+names `ratings` and `tasting`), and joining a household offers to move
+the ratings and notes made in the space on this
 device only ([persons](../../../packages/host/docs/persons.md#rename-remove-merge)).
 Mixtura itself changed nothing for it.
 

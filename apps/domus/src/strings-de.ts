@@ -4,7 +4,7 @@ import type { Strings } from './strings';
 
 /** A count of personal records (ratings and the like) in words. */
 const entries = (n: number): string =>
-  `${n} ${n === 1 ? 'persönlicher Eintrag' : 'persönliche Einträge'} (zum Beispiel Bewertungen)`;
+  `${n} ${n === 1 ? 'persönlicher Eintrag' : 'persönliche Einträge'} (zum Beispiel Bewertungen oder Notizen)`;
 
 export const stringsDe: Strings = {
   appName: 'Haushalt',
@@ -208,7 +208,7 @@ export const stringsDe: Strings = {
         ? 'Der Name verschwindet auf allen Geräten aus dem Raum. Das lässt sich nicht rückgängig machen.'
         : `${entries(count)} dieser Person werden mit dem Namen auf allen Geräten gelöscht. Das lässt sich nicht rückgängig machen.`,
     removeConfirm: 'Entfernen',
-    moveTitle: 'Bewertungen von vor diesem Raum',
+    moveTitle: 'Bewertungen und Notizen von vor diesem Raum',
     moveText: (count, from, name) =>
       name === undefined
         ? `${entries(count)}, nur auf diesem Gerät in „${from}“ abgelegt, können in diesen Raum umziehen. Wähle oben zuerst, wer du bist.`

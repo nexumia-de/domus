@@ -73,7 +73,9 @@ deleting a drink leaves its records, so Undo brings them back with it.
   as with ratings: in a space on this device only the first note makes the
   person "Me"; in a shared space the Household app must have chosen who
   uses the device, until then the card says so. A person that is gone shows as
-  "Someone". The mark needs no person.
+  "Someone". The mark needs no person. Removing or merging a person in the
+  Household app removes or moves their notes like their ratings
+  ([ratings](ratings.md#person)).
 
 ## Not done
 

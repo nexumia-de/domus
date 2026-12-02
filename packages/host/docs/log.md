@@ -4,6 +4,8 @@
 
 - **Update**: [persons](persons.md): `removePerson`, `mergePersons`, `movableRecords`, `moveDeviceRecords`, `countPersonalRecords` and `PERSONAL_COLLECTIONS` (new files `src/person-records.ts`, `src/person-move.ts`), exported from the main entry. **Changed behaviour**: `renamePerson` returns false and writes nothing for a person that is not in the space (before it wrote a record for any id). Other exports unchanged. Tests: `test/person-records.test.ts` (9); the six of `test/persons.test.ts` pass unchanged. [Orderings](sync-orderings.md#persons).
 
+- **Update** (review): `PERSONAL_COLLECTIONS` also names Mixtura's `tasting` (tasting notes, keyed `<person id>/<spec id>` since #109), so removing, merging and moving a person carries the notes too. Pinned in `test/person-records.test.ts` ("tasting notes follow a person like ratings").
+
 ## 2026-11-27 (ratings)
 
 - **Creation**: [persons of a space](persons.md): `src/persons.ts` (`personsOf`, `readPersons`, `devicePerson`, `setDevicePerson`, `addPerson`, `renamePerson`, `ensureDevicePerson`, `cleanPersonName`), `StoredSpace.personId`. New exports only. 6 tests in `test/persons.test.ts`.
