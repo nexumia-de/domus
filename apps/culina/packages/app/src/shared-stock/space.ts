@@ -105,6 +105,7 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
   let stopped = false;
   let reads = 0;
   let bringing = false;
+  let again = false;
   let move: MoveResult | undefined;
 
   const sync: CollectionSync = createCollectionSync({
@@ -159,42 +160,47 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
     if (stopped || mine !== reads) return;
     current = next;
     options.onRecords();
-    if (!bringing) await bringBack();
+    await bringBack();
   }
 
   /**
    * Back when bought: a staple that is out and was bought on the list since is there again. Read
    * from the records as just loaded, written from the record as stored then (`returnEdit`), so
-   * a staple changed meanwhile is left; a failed write is not tried again until the next read.
+   * a staple changed meanwhile is left; a failed write is not tried again until the next read. A
+   * read while staples are written is looked at once they are.
    */
   async function bringBack(): Promise<void> {
+    if (bringing) {
+      again = true;
+      return;
+    }
     const space = current.space;
     if (space === undefined) return;
     const back = returning(current.records, current.list);
     if (back.length === 0) return;
     bringing = true;
+    again = false;
+    let wrote = false;
     try {
-      let wrote = false;
       for (const { key, boughtAt } of back) {
         try {
-          await localChange(
-            shared,
-            space.id,
-            STOCK,
-            now,
-            (records) => returnEdit(records, key, boughtAt).edit,
-          );
-          wrote = true;
+          await localChange(shared, space.id, STOCK, now, (records) => {
+            const decided = returnEdit(records, key, boughtAt);
+            if ('outcome' in decided && decided.outcome) wrote = true;
+            return decided.edit;
+          });
         } catch {
           // The staple stays out; the next read looks again.
         }
       }
-      if (!wrote) return;
-      await load();
-      sync.changed(space.id);
     } finally {
       bringing = false;
     }
+    if (wrote) {
+      // The read after the writes looks again, with what came in meanwhile.
+      await load();
+      sync.changed(space.id);
+    } else if (again) await bringBack();
   }
 
   return {

@@ -7,6 +7,7 @@
 - **Tests**: `test/staples-gone.test.ts` (30), `e2e/staples-gone.mjs` (360 px, English and German); the rows of [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). Not proved: two devices, a real storage, Emptio's own tick (written by hand), a real phone, the wording by a native reader.
 - **Open, for the owner**: Emptio says the origin `staple` as "A staple that returned." ([entry](../../../packages/list/docs/entry.md)), which reads oddly for a staple that ran out; not changed here.
 - **Not in the native Linux app.**
+- **Review of pull request 114** ([reviews](../../../docs/reviews.md)): ticking an out staple on Stock → Add dropped `always` (it now stays a staple, `tickEdit`); a purchase read while another staple was written back waited for a later read (now looked at once the writes are done); Undo said "restored" when the entry could not be taken off the list (now says it failed); with every staple out, Cook offered to set staples up and "Without shopping" asked for them (`staplesSetUp` counts out staples). Four tests in `test/staples-gone.test.ts` (34 now).
 
 ## 2026-12-02 (survey of free sources, issue 32)
 

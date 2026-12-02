@@ -205,8 +205,8 @@ export const markGone = async (
     undo: async () => {
       const back = await restoreStock(outcome);
       if (!back.ok) return back;
-      await listing.undo(space, listed.outcome.undo);
-      return { ok: true };
+      const unlisted = await listing.undo(space, listed.outcome.undo);
+      return unlisted.ok ? { ok: true } : fail({ code: 'unavailable' });
     },
   };
 };

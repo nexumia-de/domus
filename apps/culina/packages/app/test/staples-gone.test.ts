@@ -19,6 +19,7 @@ import {
   tick,
   untick,
 } from '../src/notebook';
+import { staplesSetUp } from '../src/dishes/without-shopping';
 import { state } from '../src/notebook/state';
 import { goneListing } from '../src/shared-list/gone';
 import { goneEdit, returnEdit, untickEdit, type SyncRecord } from '../src/shared-stock/edits';
@@ -27,6 +28,7 @@ import { must } from './must';
 import { liveStock, startWithStock } from './stock-helpers';
 
 const CARROT = { kind: 'ingredient', id: 'carrot' } as const;
+const ONION = { kind: 'ingredient', id: 'onion' } as const;
 /** The result of a write that must have worked. */
 const worked = <T extends { ok: boolean }>(result: T): Extract<T, { ok: true }> => {
   if (!result.ok) throw new Error('the write was refused');
@@ -263,6 +265,31 @@ describe('it is gone', () => {
     expect(await liveStock(shared, usedId())).toEqual({ carrot: { present: true, always: true } });
   });
 
+  test('Undo says so when the entry cannot be taken off the list', async () => {
+    const mem = createMemoryStore();
+    let failing = false;
+    const shared: Store = {
+      ...mem,
+      changeRecords: (id, name, fn) =>
+        failing && name === LIST
+          ? Promise.reject(new Error('closed database'))
+          : mem.changeRecords(id, name, fn),
+    };
+    await setUp({ shared });
+    const gone = worked(await markGone(CARROT, goneListing));
+    failing = true;
+    const undone = await gone.undo();
+    expect(!undone.ok && undone.error.code).toBe('unavailable');
+    expect(await listOf(mem)).toHaveLength(1);
+  });
+
+  test('every staple out: the staples are still set up (no offer to set them up)', async () => {
+    await setUp();
+    expect((await markGone(CARROT, goneListing)).ok).toBe(true);
+    expect(listStock()).toEqual([]);
+    expect(staplesSetUp()).toBe(true);
+  });
+
   test('a thing that is no staple, or that is not there, is refused and writes nothing', async () => {
     const { shared } = await setUp();
     await untick(CARROT);
@@ -432,6 +459,45 @@ describe('orderings', () => {
     expect(listGoneStaples()).toEqual([]);
   });
 
+  test('a purchase read while another staple is written back is brought back too', async () => {
+    const mem = createMemoryStore();
+    let gate: Promise<void> | undefined;
+    let arrived = (): void => undefined;
+    const atGate = new Promise<void>((resolve) => (arrived = resolve));
+    const shared: Store = {
+      ...mem,
+      changeRecords: async (id, name, fn) => {
+        if (name === 'stock' && gate !== undefined) {
+          arrived();
+          await gate;
+        }
+        return mem.changeRecords(id, name, fn);
+      },
+    };
+    const { time } = await setUp({ shared });
+    await tick(ONION, true);
+    await markGone(CARROT, goneListing);
+    await markGone(ONION, goneListing);
+    const entryOf = async (id: string) =>
+      must((await listOf(mem)).find((e) => e.ingredientId === id)).id;
+    time.later(60);
+    await buyInEmptio(mem, await entryOf('carrot'), time.now());
+    let open = (): void => undefined;
+    gate = new Promise<void>((resolve) => (open = resolve));
+    // The carrot's write back waits; meanwhile a sync cycle reads the onion's purchase.
+    const first = must(state.stockSpace).load();
+    await atGate;
+    await buyInEmptio(mem, await entryOf('onion'), time.now());
+    await must(state.stockSpace).load();
+    gate = undefined;
+    open();
+    await first;
+    expect(await liveStock(mem, usedId())).toEqual({
+      carrot: { present: true, always: true },
+      onion: { present: true, always: true },
+    });
+  });
+
   test('the staple was unticked for good on another device meanwhile: a purchase does not bring it back', async () => {
     const { shared, time } = await setUp();
     await markGone(CARROT, goneListing);
@@ -477,6 +543,14 @@ describe('by hand', () => {
     await setUp();
     const done = await bringStapleBack(CARROT);
     expect(!done.ok && done.error.code).toBe('not-found');
+  });
+
+  test('ticking a staple that is out, as Stock → Add does, keeps it a staple', async () => {
+    const { shared } = await setUp();
+    await markGone(CARROT, goneListing);
+    expect((await tick(CARROT)).ok).toBe(true);
+    expect(await liveStock(shared, usedId())).toEqual({ carrot: { present: true, always: true } });
+    expect(listStock()).toEqual([{ id: 'carrot', ref: CARROT, always: true }]);
   });
 
   test('unticking an out staple for good drops it from the staples', async () => {

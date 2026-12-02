@@ -8,6 +8,7 @@ import {
   restoreStock,
   type GoneStaple,
 } from '../../notebook';
+import { staplesSetUp } from '../../dishes/without-shopping';
 import { browserStore, STAPLES_OFFER_KEY } from '../../prefs';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
@@ -15,7 +16,7 @@ import { showToast } from '../../shell/toast';
 import { storeText } from '../editor/store-text';
 import { ChunkProblem, loadChunk } from '../hand-over/chunk';
 import { stockLookup } from './lookup';
-import { isBareStaple, stapleIds } from '../../stock/staples';
+import { isBareStaple } from '../../stock/staples';
 import { strings } from '../../strings';
 
 const t = strings.stock;
@@ -142,7 +143,7 @@ const offered = (): boolean => {
 
 /** The offer on Cook's first visit; undefined once set up, declined or the staples exist. */
 export const staplesOffer = (): HTMLElement | undefined => {
-  if (offered() || stapleIds(listStock()).length > 0) return undefined;
+  if (offered() || staplesSetUp()) return undefined;
   const box = el('section', 'staples-offer');
   const go = el('a', 'btn primary', t.staplesOfferGo);
   go.href = hashFor('stock', undefined, 'staples');

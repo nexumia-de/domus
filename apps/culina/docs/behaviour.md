@@ -1848,7 +1848,10 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   (the entry was removed in the shopping list without buying), with the
   button "It's there again" ("Wieder da") that brings it back by hand (with
   Undo, which makes it gone again with its old time); the entry on the list
-  is left where it is. **Back when bought:** whenever Culina reads (on start,
+  is left where it is. Ticking it on Stock → Add brings it back the same way,
+  still a staple. While every staple is out the staples still count as set
+  up: Cook does not offer to set them up and "Without shopping" does not ask
+  for them (it then finds what the staples that are there cover). **Back when bought:** whenever Culina reads (on start,
   after each sync cycle that changed something, after its own writes) it looks
   in the list of the used space for an entry of that ingredient that was
   bought (`bought.at`) strictly after the staple went out; the staple is then

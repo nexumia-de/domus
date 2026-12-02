@@ -652,7 +652,7 @@ since when. Unticking a staple for good is the other action and stays as it
 was: `present: false` with neither `always` nor `goneAt`. A record with
 `present: false` and `always: true` is an out staple whether or not it has a
 valid `goneAt`; without one it comes back by hand only. The way back, by a
-purchase or by hand, writes `present: true`, `always: true` and drops `goneAt`
+purchase, by hand or by a tick on Stock → Add, writes `present: true`, `always: true` and drops `goneAt`
 (it is Culina's own field, so any write of the record that does not say it
 removes it; `OWN_FIELDS` in `src/shared-stock/value.ts`). A field of another
 app is kept (above). Mixtura's code has no use of the fields `always` or

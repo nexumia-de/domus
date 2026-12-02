@@ -43,8 +43,9 @@ const writtenOf = (value: unknown): Written[] =>
   detailsOf(value).map((detail, from) => ({ detail, from }));
 
 /**
- * Ticks: the thing is there, with nothing else (`always` when asked). A record that already says
- * present is left as it is. Culina's detail of an earlier tick is not taken over.
+ * Ticks: the thing is there, with nothing else (`always` when asked, or when it is a staple that
+ * is out: it stays a staple). A record that already says present is left as it is. Culina's
+ * detail of an earlier tick is not taken over.
  */
 export const tickEdit = (
   records: readonly SyncRecord[],
@@ -53,8 +54,9 @@ export const tickEdit = (
 ): Decision<StockUndo | undefined> => {
   const before = liveValue(records, key);
   if (isStockValue(before) && before.present) return { edit: NOTHING, outcome: undefined };
+  const staple = always || outStapleOf(before) !== undefined;
   return {
-    edit: put(key, valueWith(before, [{ detail: always ? { always: true } : {} }])),
+    edit: put(key, valueWith(before, [{ detail: staple ? { always: true } : {} }])),
     outcome: { key, before },
   };
 };
