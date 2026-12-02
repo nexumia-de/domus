@@ -29,7 +29,7 @@ written below, are unchanged and are the owner's open point 1 there. The
 up items 6 and 7: a season table written by an AI model and marked as the
 app's judgement, for Germany (issue 41), and today's ideas from
 favourites, dishes that went well and dishes new but close (issues 23 and
-43). No idea draws on the stock any more.
+43; built on 2026-12-02). No idea draws on the stock any more.
 
 The owner's question is "what do I cook, what do I feel like?"
 ([decision](decisions/one-dish-list.md)). After the unification, one
@@ -208,7 +208,9 @@ read by another agent and marked as the app's judgement, and a filter
 - **Built on 2026-11-30** ([season table](season-table.md)): the table
   (65 entries), the engine's rules with the month passed in, and one
   quiet line on the dish page. Picking dishes by season is in the engine
-  (`seasonalDishes`) and waits for today's ideas (issue 23).
+  (`seasonalDishes`); today's ideas (issue 23, built on 2026-12-02) use the
+  same table through the lines of each dish
+  ([behaviour](behaviour.md#todays-ideas)).
 
 ### 7. Favourites and "not cooked for long"
 

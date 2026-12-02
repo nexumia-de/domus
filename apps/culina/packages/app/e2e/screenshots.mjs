@@ -161,6 +161,49 @@ const haveOn = async (page) => {
   await cooked(page);
   await page.getByLabel('Only with what I have').check();
 };
+// Cook with today's ideas (docs/behaviour.md, Today's ideas): the gratin a favourite cooked six weeks
+// before the clock (15 May 2026), an own asparagus dish, as e2e/cook-ideas.mjs sets them.
+const IDEAS_NOW = '&e2e-store&e2e-now=2026-05-15T10:00:00Z';
+const withIdeas = async (page) => {
+  const put = (kind, record) =>
+    page.evaluate(
+      async ([k, r]) => (await globalThis.__culinaStore).store.put(k, r),
+      [kind, record],
+    );
+  await put('ingredients', {
+    id: 'e2e-green-asparagus',
+    name: 'Green asparagus',
+    names: { de: { name: 'Grüner Spargel', source: 'e2e' } },
+    parentId: 'fdc-168389',
+  });
+  await put('dishes', {
+    id: 'e2e-asparagus',
+    name: 'Asparagus with butter',
+    portions: 2,
+    version: { family: 'e2e-asparagus', date: '2026-05-01' },
+    slots: [
+      {
+        key: 's1',
+        role: 'main',
+        ref: { kind: 'ingredient', id: 'e2e-green-asparagus' },
+        amount: { value: 500, unit: 'g' },
+      },
+    ],
+  });
+  await put('favourites', {
+    id: 'favourite-shipped-gratin-dauphinois',
+    origin: 'shipped',
+    dish: 'gratin-dauphinois',
+  });
+  await put('cooked', {
+    id: 'cooked-shipped-gratin-dauphinois',
+    origin: 'shipped',
+    dish: 'gratin-dauphinois',
+    date: '2026-04-01',
+  });
+  await page.reload();
+  await page.locator('.cook-ideas[data-drawn="true"]').waitFor({ state: 'attached' });
+};
 const LATER = `&e2e-now=${new Date(Date.now() + 40 * 86_400_000).toISOString()}`;
 // [file, width, height, colour scheme, route, steps after load, whole page, with example data, extra query]
 const shots = [
@@ -344,6 +387,21 @@ const shots = [
     true,
     STOCK_NOW,
   ],
+  ['cook-ideas-360x720-light.png', 360, 720, 'light', 'cook', withIdeas, false, false, IDEAS_NOW],
+  ['cook-ideas-360x720-dark.png', 360, 720, 'dark', 'cook', withIdeas, false, false, IDEAS_NOW],
+  [
+    'cook-ideas-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook',
+    withIdeas,
+    false,
+    false,
+    IDEAS_NOW,
+    'de-DE',
+  ],
+  ['cook-ideas-1000x700-light.png', 1000, 700, 'light', 'cook', withIdeas, false, false, IDEAS_NOW],
   ['cook-360x720-light.png', 360, 720, 'light', 'cook', cooked, true, false, STOCK_NOW],
   ['cook-360x720-dark.png', 360, 720, 'dark', 'cook', cooked, true, false, STOCK_NOW],
   ['cook-1000x700-light.png', 1000, 700, 'light', 'cook', cooked, true, false, STOCK_NOW],
@@ -478,11 +536,13 @@ for (const [
   fullPage,
   withExamples,
   query,
+  locale,
 ] of shots.filter(([file]) => file.includes(process.argv[2] ?? ''))) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
     colorScheme,
+    ...(locale === undefined ? {} : { locale }),
   });
   const page = await context.newPage();
   if (withExamples) await seed(page, server.url);
