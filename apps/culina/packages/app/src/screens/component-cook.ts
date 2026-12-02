@@ -134,13 +134,13 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   };
 
   let message: string | undefined;
-  // The learning point is chosen at the first draw and kept; `today` is it while it is not learned.
+  // The learning point is chosen at the first draw with steps and kept; `today` is it while it is not learned.
   let chosen: LearningPoint | undefined;
   let chosenAlready = false;
   let today: LearningPoint | undefined;
-  // What stands in place of "Got it?" once answered, and why "Yes" was not kept.
+  // What stands in place of "Got it?" once answered; true while "Yes" is being written.
   let pointDone: string | undefined;
-  let pointError: string | undefined;
+  let pointBusy = false;
   let rules = new Map<number, HandlingNote[]>();
   let name = cooked.name;
   const draw = (moveFocus: boolean): void => {
@@ -150,7 +150,7 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     name = view.name;
     title.textContent = name;
     rules = handlingNotes(steps, handlingRulesList(), catalogueTree(), learned);
-    if (!chosenAlready) {
+    if (!chosenAlready && steps.length > 0) {
       chosenAlready = true;
       if (cooked.learning === true) chosen = learningPoint(steps, learned);
     }
@@ -207,25 +207,43 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     if (pointDone !== undefined) return [pointAnswer(pointDone)];
     if (today === undefined) return [];
     const { technique } = today;
+    // Answered in place, on the question shown now (a redraw may have replaced this one): a redraw
+    // would empty the status line and a verdict line being typed.
     const answered = (text: string): void => {
       pointDone = text;
-      draw(false);
-      body.querySelector<HTMLElement>('.learning-answer')?.focus();
+      const line = pointAnswer(text);
+      body.querySelector('.learning-failed')?.remove();
+      body.querySelector('.learning-end')?.replaceWith(line);
+      line.focus();
+    };
+    // While "Yes" is written, neither button answers again.
+    const busy = (on: boolean): void => {
+      pointBusy = on;
+      for (const button of body.querySelectorAll<HTMLButtonElement>('.learning-end button')) {
+        button.disabled = on;
+      }
     };
     const question = pointQuestion(today, lang, (yes) => {
       if (!yes) {
         answered(t.pointKept);
         return;
       }
+      busy(true);
       void setLearned(technique.id, true).then((done) => {
-        if (done.ok) answered(t.learnedDone(technique.name[lang]));
-        else {
-          pointError = storeText(done.error.code);
-          draw(false);
+        busy(false);
+        if (done.ok) {
+          answered(t.learnedDone(technique.name[lang]));
+          return;
         }
+        const line = pointAnswer(storeText(done.error.code));
+        line.classList.add('learning-failed');
+        body.querySelector('.learning-failed')?.remove();
+        body.querySelector('.learning-end')?.after(line);
+        line.focus();
       });
     });
-    return pointError === undefined ? [question] : [question, pointAnswer(pointError)];
+    for (const button of question.querySelectorAll('button')) button.disabled = pointBusy;
+    return [question];
   };
 
   const stepBody = (step: StepView): HTMLElement => {

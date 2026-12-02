@@ -5,6 +5,7 @@
 - **Built**: [today's learning point](behaviour.md#todays-learning-point): of the techniques a dish's steps name, the first in step order not marked as learned (`src/classics/learning-point.ts`, pure). On the dish page under the ingredients, a line at the start of cooking, a mark on the note of its step, and "Got it?" / "Sitzt?" at the end with **Yes, mark as learned** (the existing skill record) and **Not yet** (writes nothing). No new stored data; English and German.
 - **Counted**: with nothing learned, 110 of the 134 shipped recipes and 13 of the 13 frames get a point (pinned in `test/learning-point.test.ts`).
 - **Checked**: unit tests for the choice and the mark; `e2e/learning-point.mjs` on the gratin dauphinois (knife cuts at step 1, baking at step 8) at 360 x 720 in both languages. The screenshots of the classics dish and step changed, `learning-end-360x720-light.png` is new. Not checked: a real phone, an own dish in the browser.
+- **Review of pull request 115** ([reviews](../../../docs/reviews.md)): answering "Got it?" redrew the whole end, which emptied the day line ("Marked as cooked on …") and a verdict line being typed (now answered in place); "Yes" could be tapped again, or "Not yet" after it, while the skill was written (the buttons now wait); an answer that came after a redraw went to a question no longer shown. Four checks in `e2e/learning-point.mjs`.
 
 ## 2026-12-02 (a staple that is gone, issue 40)
 

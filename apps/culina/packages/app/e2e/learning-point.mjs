@@ -152,8 +152,17 @@ export const learningPoint = async (browser, server) => {
       `${label}: the verdict prompt is there too`,
     );
     await layout(page, `${label}, the end`);
+    // Answering leaves the rest of the end as it was: the cooked line, a verdict line being typed.
+    const cooked = await page.locator('.cook-body > [role="status"]').first().innerText();
+    await page.locator('.verdict-note').fill('Crisp edges');
     await page.getByRole('button', { name: t.no, exact: true }).click();
     await page.locator('.learning-answer').waitFor();
+    check(
+      cooked !== '' &&
+        (await page.locator('.cook-body > [role="status"]').first().innerText()) === cooked &&
+        (await page.locator('.verdict-note').inputValue()) === 'Crisp edges',
+      `${label}: answering keeps "${cooked}" and the verdict line being typed`,
+    );
     check(
       (await page.locator('.learning-answer').innerText()) === t.kept &&
         (await page.locator('.learning-end').count()) === 0 &&
@@ -170,8 +179,14 @@ export const learningPoint = async (browser, server) => {
     // "Yes" writes the skill; the dish page shows the next point.
     await go(page, origin, `classic/${DISH}/cook`);
     await cookToEnd(page);
+    await page.locator('.verdict-note').fill('Crisp edges');
     await page.getByRole('button', { name: t.yes, exact: true }).click();
     await page.locator('.learning-answer').waitFor();
+    check(
+      (await page.locator('.cook-body > [role="status"]').first().innerText()) !== '' &&
+        (await page.locator('.verdict-note').inputValue()) === 'Crisp edges',
+      `${label}: "${t.yes}" keeps the cooked line and the verdict line being typed`,
+    );
     const written = await skills();
     check(
       written.length === 1 && written[0].technique === 'knife-cuts' && written[0].learned === true,

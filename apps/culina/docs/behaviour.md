@@ -1380,8 +1380,10 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   as "I know this"), and **Not yet** ("Noch nicht"), which writes nothing and
   says "Not marked. It stays the learning point of this dish." The question is
   not asked when the point was marked as learned on the way. A refusal of the
-  store is said under the buttons and the question stays. The dish page then
-  shows the next point, or none.
+  store is said under the buttons and the question stays. While "Yes" is
+  written, both buttons wait. The answer takes the question's place and
+  leaves the rest of the end as it is (the day line, a verdict line being
+  typed). The dish page then shows the next point, or none.
 - **Shipped dishes with a point.** With nothing learned, 110 of the 134
   shipped recipes and 13 of the 13 frames get one (the rest name no technique);
   the count is pinned in `test/learning-point.test.ts`, so a new dish that
