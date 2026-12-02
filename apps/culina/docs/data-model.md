@@ -736,9 +736,10 @@ entry and the finder does not list them. The section holds the order of the
 groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
 for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
 legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
-nuts and seeds), 34 rows for single groups or foods that the category gets
+nuts and seeds), 38 rows for single groups or foods that the category gets
 wrong (the dried beans below groups that also hold green ones, cheese, milk,
-vinegar, mustard, wine, nut butters and coconut milk) and `slotRoles`, the role of a dish an offer of each
+vinegar, mustard, wine, nut butters and coconut milk; garlic, onions, shallots
+and fresh ginger are aromatics, the owner's decision of 2026-12-02) and `slotRoles`, the role of a dish an offer of each
 role goes to. Every row says why in `basis`; all are judgements written by an
 AI model and marked so on screen, none from the USDA data or FlavorDB. A role
 is read walking up from the ingredient through its groups: a row for the

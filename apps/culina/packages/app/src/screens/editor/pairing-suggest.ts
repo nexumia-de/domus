@@ -148,7 +148,8 @@ export const pairingSuggest = (options: {
         refresh();
       });
     }
-    const key = `${state}|${currentLang()}|${lines.map((l) => `${l.ingredient}=${l.name}`).join('|')}`;
+    // The catalogue's size in the key: the groups above an offer and its role come from it.
+    const key = `${state}|${currentLang()}|${catalogueEntries().size}|${lines.map((l) => `${l.ingredient}=${l.name}`).join('|')}`;
     if (key === drawnFor) return;
     drawnFor = key;
     draw(lines);

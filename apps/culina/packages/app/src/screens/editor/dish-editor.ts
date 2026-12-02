@@ -146,8 +146,12 @@ const build = (
     needs.refresh();
     suggest.refresh();
   };
-  // The catalogue gives the groups above an ingredient: worked out again once it is there.
-  void loadNames().then(() => characters.refresh());
+  // The catalogue gives the groups above an ingredient (and the role of an offer): worked out
+  // again once it is there.
+  void loadNames().then(() => {
+    characters.refresh();
+    suggest.refresh();
+  });
 
   const name = textField(t.nameLabel, form.name);
   const nameError = fieldError(name.control);

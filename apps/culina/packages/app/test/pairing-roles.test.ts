@@ -53,6 +53,10 @@ test('every row names a catalogue ingredient or category, a known role and its b
     expect(c.basis.trim().length).toBeGreaterThan(10);
   }
   for (const role of Object.values(t.fromRoles)) expect(OFFER_ROLES).toContain(role);
+  // Every role the code knows is drawn: a role left out of `order` would drop its offers.
+  expect([...OFFER_ROLES].sort()).toEqual(
+    ['finish', 'other', 'protein', 'sauce', 'spice', 'vegetable'].sort(),
+  );
   for (const role of OFFER_ROLES) {
     expect(DISH_ROLES, `slot role of ${role}`).toContain(
       (t.slotRoles as Record<string, string>)[role],
@@ -77,6 +81,16 @@ test('the foods a cook looks for are in their groups', () => {
   expect(offerRoleOf('fdc-group-nuts', lookup)).toBe('finish');
   expect(offerRoleOf('fdc-group-peanuts', lookup)).toBe('finish');
   expect(roleOf(/^Rice, white/)).toBe('other');
+});
+
+test('garlic, onions, shallots and fresh ginger are aromatics, not vegetables (owner, PR 107)', () => {
+  for (const name of [/^Garlic$/, /^Onions$/, /^Onions, spring/, /^Shallots$/, /^Ginger root$/]) {
+    expect(roleOf(name), String(name)).toBe('spice');
+    expect(slotRoleOf(named(name), lookup), String(name)).toBe('sauce');
+  }
+  // Control: the other alliums and roots stay vegetables.
+  expect(roleOf(/^Leeks$/)).toBe('vegetable');
+  expect(roleOf(/^Carrots$/)).toBe('vegetable');
 });
 
 test('a group sets the role for the foods below it; a food that states its own category keeps it', () => {
@@ -189,4 +203,6 @@ test('an offer goes to an empty slot of its role, else a new one, else a garnish
   // Control: the role is taken and no slot of it is open, so the offer is a garnish, as before.
   expect(placeOffer([filled('main'), filled('sauce')], 'sauce')).toEqual({ add: 'garnish' });
   expect(placeOffer([filled('garnish')], 'garnish')).toEqual({ add: 'garnish' });
+  // With the role taken, an empty garnish slot is filled rather than a second one added.
+  expect(placeOffer([filled('sauce'), { role: 'garnish' }], 'sauce')).toEqual({ fill: 1 });
 });

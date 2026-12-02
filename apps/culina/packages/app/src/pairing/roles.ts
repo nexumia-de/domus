@@ -100,7 +100,8 @@ export type Placing = { fill: number } | { add: string };
 
 /**
  * The slot an offer of `wanted` role is put in: the first slot of that role without a filling;
- * else a new slot of that role if no slot has it; else, with the role taken, a garnish.
+ * else a new slot of that role if no slot has it; else, with the role taken, a garnish (an empty
+ * garnish slot first).
  */
 export const placeOffer = (
   slots: readonly { role: string; ref?: unknown }[],
@@ -108,5 +109,6 @@ export const placeOffer = (
 ): Placing => {
   const empty = slots.findIndex((s) => s.role === wanted && s.ref === undefined);
   if (empty >= 0) return { fill: empty };
-  return { add: slots.some((s) => s.role === wanted) ? 'garnish' : wanted };
+  if (!slots.some((s) => s.role === wanted)) return { add: wanted };
+  return wanted === 'garnish' ? { add: 'garnish' } : placeOffer(slots, 'garnish');
 };

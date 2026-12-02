@@ -1097,7 +1097,9 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   maps (crunch and garnish to finish, acid to sauce), else the USDA
   category the entry states itself, unless a group above with a row states
   the same category (the vinegars state Spices and Herbs and are for the
-  sauce, peanuts are a finish); fruit counts as vegetable, cheese as
+  sauce, peanuts are a finish); garlic, onions (spring onions too),
+  shallots and fresh ginger are "A spice or aromatic", not vegetables (the
+  owner's decision on pull request 107); fruit counts as vegetable, cheese as
   finish, and what none places (grains, bread, sweets, drinks) as
   something else. A tap copies the ingredient from the catalogue into the
   notebook (as the picker does) and puts it, without an amount, in the
@@ -1107,7 +1109,9 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   role stands for the offer's group: tahini goes to the sauce): in a slot of
   that role that has no filling yet, else in a new slot of that role; where
   the role is taken by a slot with a filling it becomes a garnish, as the
-  next open role used to when none was open. The focus moves to that slot
+  next open role used to when none was open (an empty garnish slot is
+  filled first). The groups wait for the catalogue: offers drawn before it
+  is in are grouped and named again once it is. The focus moves to that slot
   and the cook changes the role on the row; the role is still the app's
   judgement. The offers are drawn again with every change of the fillings,
   never with one already in the dish. Not grouped: "Goes with" on the dish

@@ -244,6 +244,26 @@
         "basis": "Peas state no category of their own; the green and sprouted ones below them are vegetables (split dried peas state the category Legumes and so are a protein)."
       },
       {
+        "id": "fdc-169230",
+        "role": "spice",
+        "basis": "Garlic is the aromatic of a dish rather than another vegetable (USDA files it under Vegetables); the owner's decision on pull request 107, 2026-12-02."
+      },
+      {
+        "id": "fdc-170000",
+        "role": "spice",
+        "basis": "Onions, and the spring onions below them, are the aromatic of a dish rather than another vegetable (USDA files them under Vegetables); the owner's decision on pull request 107, 2026-12-02."
+      },
+      {
+        "id": "fdc-170499",
+        "role": "spice",
+        "basis": "Shallots are the aromatic of a dish rather than another vegetable (USDA files them under Vegetables); the owner's decision on pull request 107, 2026-12-02."
+      },
+      {
+        "id": "fdc-169231",
+        "role": "spice",
+        "basis": "Fresh ginger root is the aromatic of a dish rather than another vegetable (USDA files it under Vegetables); the owner's decision on pull request 107, 2026-12-02."
+      },
+      {
         "id": "fdc-group-peanuts",
         "role": "finish",
         "basis": "Peanuts are scattered over a dish like nuts, though USDA counts them as legumes; judgement."

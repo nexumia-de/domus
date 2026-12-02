@@ -67,6 +67,38 @@ export const editorPairingRoles = async (browser, server) => {
     );
     await layout(page, label);
 
+    // The draft opened again while the catalogue comes in late: the offers are grouped again
+    // once it is there, not left under "Something else".
+    if (lang === 'en') {
+      const grouped = await section
+        .locator('.pairing-proven')
+        .first()
+        .evaluate((l) => l.closest('.pairing-groups').innerText);
+      // The draft is kept after a pause of 300 ms in the editing.
+      await page.waitForTimeout(1000);
+      let release;
+      const held = new Promise((r) => (release = r));
+      await page.route('**/catalogue.json', async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.reload();
+      await formReady(page);
+      await section.locator('.pairing-proven button.pairing-add').first().waitFor();
+      await page.waitForTimeout(500);
+      release();
+      await page.waitForTimeout(1000);
+      const later = await section
+        .locator('.pairing-proven')
+        .first()
+        .evaluate((l) => l.closest('.pairing-groups').innerText);
+      await page.unroute('**/catalogue.json');
+      check(
+        later === grouped,
+        `${label}: with the catalogue late, the offers are grouped as before once it is there (${later.replace(/\s+/g, ' ').slice(0, 160)})`,
+      );
+    }
+
     const slotRole = (n) =>
       page.locator('.slot-edit').nth(n).locator('select').first().inputValue();
     const names = async () =>
@@ -95,12 +127,22 @@ export const editorPairingRoles = async (browser, server) => {
     await offer(rowNamed('Basil, fresh').id).click();
     await page.waitForFunction(() => document.querySelectorAll('.slot-edit').length === 3);
     check((await slotRole(2)) === 'garnish', `${label}: basil is added as a garnish`);
-    // Control: garlic is a vegetable and the main element is taken, so it is a garnish, as before.
-    await offer(rowNamed('Garlic').id).click();
+    // Control: garlic is an aromatic and the sauce slot is filled by the olive oil, so it is a
+    // garnish, as before.
+    const garlic = rowNamed('Garlic').id;
+    check(
+      (await section
+        .locator(
+          `.pairing-group[data-role="spice"] .pairing-proven li[data-ingredient="${garlic}"]`,
+        )
+        .count()) === 1,
+      `${label}: garlic stands under the aromatics`,
+    );
+    await offer(garlic).click();
     await page.waitForFunction(() => document.querySelectorAll('.slot-edit').length === 4);
     check(
-      (await slotRole(3)) === 'garnish' && (await slotRole(0)) === 'main',
-      `${label}: garlic finds no open main slot and is added as a garnish`,
+      (await slotRole(3)) === 'garnish' && (await slotRole(1)) === 'sauce',
+      `${label}: garlic finds no open sauce slot and is added as a garnish`,
     );
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();
