@@ -9,6 +9,7 @@
 - **Fixed in review** (pull request 106): `tasteHints` left out every candidate that shares a group with an ingredient of the pan (fresh pork in the pan hid bacon for salty, one cheese every other), not only what is in the pan, above it or below it as [the rules](taste-effects.md#rules) say; now it follows the rules, as "What fits" does. Vector `hints-offer-kin-of-the-pan`.
 - **Added in review**: a valid and an invalid example of `taste-effects.schema.json` (`schemas/examples/`), as every other schema has, and cases the schema must refuse (an unknown effect, empty effects, effects with a reason, `offer: true`, a basis that does not say a model wrote it), in the engine's `test/schemas.test.ts`.
 - **Settled in review**: five entries for doubts the second reading had left open, now 331 entries (256 with effects): "Pork, cured" (ham brought no salt, as it stood for fresh pork), ricotta and cream cheese (they stood for the Cheese group, salty and umami high), buttermilk (sour, unlike the Milk group), red cabbage (colour); each listed in the file's `review.changed`. Test: "the doubts of the second reading are settled" in `test/taste-effects.test.ts`.
+- **Spacing** (review): the note under the hints sat flush against the last hint; the list now keeps the paragraph's bottom margin. Screenshots `editor-what-it-needs-*` taken again.
 
 ## 2026-12-01 (the native app on the phone)
 
