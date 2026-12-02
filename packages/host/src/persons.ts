@@ -9,6 +9,7 @@ import { bytesToBase64Url } from './base64url';
 import { SPACE_COLLECTION, cleanSpaceName } from './space-setup';
 import type { RandomBytes } from './space';
 import type { Store } from './store';
+import { movePersonalRecords, removePersonalRecords, type MoveResult } from './person-records';
 
 const PREFIX = 'person:';
 
@@ -88,7 +89,7 @@ export async function addPerson(
   return person;
 }
 
-/** Renames a person; false for a name that is empty or too long. */
+/** Renames a person; false for a name that is empty or too long, or a person that is not here. */
 export async function renamePerson(
   spaceId: string,
   personId: string,
@@ -97,10 +98,61 @@ export async function renamePerson(
 ): Promise<boolean> {
   const clean = cleanPersonName(name);
   if (clean === undefined) return false;
+  let found = false;
+  await localChange(deps.store, spaceId, SPACE_COLLECTION, deps.now, (records) => {
+    found = personsOf(records).some((p) => p.id === personId);
+    return found ? { put: [{ key: PREFIX + personId, value: { name: clean } }] } : {};
+  });
+  return found;
+}
+
+/**
+ * Removes a person and the personal records kept under their id, in this space. A device that was
+ * that person here forgets it. Other devices learn at their next sync of the space; records of a
+ * collection an app has not synced yet follow with that app's sync.
+ * @returns How many personal records were removed, or undefined for a person that is not here.
+ */
+export async function removePerson(
+  spaceId: string,
+  personId: string,
+  deps: Omit<PersonDeps, 'random'>,
+): Promise<number | undefined> {
+  if (!(await readPersons(deps.store, spaceId)).some((p) => p.id === personId)) return undefined;
+  const removed = await removePersonalRecords(deps.store, { spaceId, personId }, deps.now);
   await localChange(deps.store, spaceId, SPACE_COLLECTION, deps.now, () => ({
-    put: [{ key: PREFIX + personId, value: { name: clean } }],
+    remove: [PREFIX + personId],
   }));
-  return true;
+  if ((await deps.store.getSpace(spaceId))?.personId === personId) {
+    await setDevicePerson(deps.store, spaceId, undefined);
+  }
+  return removed;
+}
+
+/**
+ * Merges `fromId` into `intoId` (someone who was added twice): the records under `fromId` move to
+ * `intoId`, where `intoId` has one under the same key theirs is kept, then `fromId` is removed. A
+ * device that was `fromId` becomes `intoId`.
+ * @returns undefined when one of the persons is not in the space or both are the same person.
+ */
+export async function mergePersons(
+  spaceId: string,
+  fromId: string,
+  intoId: string,
+  deps: Omit<PersonDeps, 'random'>,
+): Promise<MoveResult | undefined> {
+  if (fromId === intoId) return undefined;
+  const ids = (await readPersons(deps.store, spaceId)).map((p) => p.id);
+  if (!ids.includes(fromId) || !ids.includes(intoId)) return undefined;
+  const result = await movePersonalRecords(
+    deps.store,
+    { spaceId, personId: fromId },
+    { spaceId, personId: intoId },
+    deps.now,
+  );
+  const wasDevice = (await deps.store.getSpace(spaceId))?.personId === fromId;
+  await removePerson(spaceId, fromId, deps);
+  if (wasDevice) await setDevicePerson(deps.store, spaceId, intoId);
+  return result;
 }
 
 /**

@@ -21,6 +21,16 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 110 (Household: rename, remove and merge persons, issue 29)
+
+- **Written by**: one agent (Claude Code): `person-records.ts` and `person-move.ts` in hospes, `removePerson`, `mergePersons`, the stricter `renamePerson`, `test/person-records.test.ts`; in Household the panel Manage persons, the card for moving records on joining, the redraw after Sync now, both string files, the browser checks and docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against the issue and the rules; followed the order of writes of a move (copy, then tombstones only for unchanged stamps), the device person after remove and merge, the prefix match of person ids, and which collections are personal after merging `main`; ran the checks below and looked at the German 360 x 720 screenshots.
+- **Findings**: two, fixed. (1) `main` had gained Mixtura's `tasting` collection (keyed `<person id>/<spec id>`, pull request 109) after the branch forked; it was not in `PERSONAL_COLLECTIONS`, so removing or merging a person left their notes as orphans and the move on joining left them behind. Added; the test "tasting notes follow a person like ratings" fails on the merge commit 91153788 and passes now. (2) The merge question read its target from the select again when answered, so a choice changed while it was open merged into a person the question did not name. The target is now fixed when the question opens and another choice closes it; the browser check for it fails on 91153788 in all four runs and passes now.
+- **Counts**: `npm run check` passes (host 275 tests, Household 73); `npm run e2e -w @domus/app` passes at 360 x 720 and 1200 x 800, English and German.
+- **Owner's decision** (comment on the pull request): (a), ship as is: Remove deletes the person's ratings and tasting notes; on a clash in a merge or move the kept person's entry wins.
+- **Before the merge** (identical7, Claude Opus 5.5, another session): merged `main` (a conflict in this file only, both sides kept); `main` added no collection keyed by person id, so `PERSONAL_COLLECTIONS` stays `ratings` and `tasting`.
+- **Not verified by anyone**: a real storage or device (memory store, fake GitHub), two devices removing and writing under one person at once (listed as not pinned), Mixtura reading moved ratings and notes in a browser, a screen reader.
+
 ## 2026-12-02: review of pull request 108 (Culina's ideas for today, issue 23)
 
 - **Written by**: one agent (Claude Code): `src/dishes/ideas.ts`, `src/season/produce.ts`, `src/screens/cook/ideas.ts`, the strings, the style, the tests (`test/cook-ideas.test.ts`, `test/season-produce.test.ts`, `e2e/cook-ideas.mjs`), the screenshots and the docs.

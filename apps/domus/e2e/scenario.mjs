@@ -863,6 +863,10 @@ export async function deviceOnly(browser, run) {
   const link = await d.locator('[data-testid=invite-link]').inputValue();
   const E = await make();
   const e = E.page;
+  // This device rated on its own before it joined: two ratings in a space on this device only.
+  await e.goto(`${origin}/`);
+  await e.waitForSelector('[data-testid=empty]');
+  const mine = await inPage(e, '__seed.deviceRatings("Mine")');
   await e.goto(link);
   await e.click('[data-testid=join]');
   await atSpace(e, id);
@@ -879,6 +883,124 @@ export async function deviceOnly(browser, run) {
   await d.click('[data-testid=sync-now]');
   await waitTitle(d, 'Larder');
   ok(true, 'sync: the first device reads the name the second gave');
+
+  // ---- Persons: move the ratings on joining, rename, merge, remove -----------------------------
+  const at = (page, name) =>
+    page
+      .locator('[data-testid=person-panel]')
+      .filter({ has: page.locator('summary', { hasText: new RegExp(`^${name}(\\s*·.*)?$`) }) });
+  const current = (page) => page.locator('[data-testid=person-current]');
+  await e.goto(`${origin}/#/spaces/${id}`);
+  await e.waitForSelector('[data-testid=person-move]:not([hidden])');
+  ok(
+    (await e.locator('[data-testid=person-move-button]').isDisabled()) &&
+      (await e.locator('[data-testid=person-move]').innerText()).includes(
+        t.person.moveText(2, 'Mine', undefined),
+      ),
+    'persons: ratings kept on this device only are offered, but not before the device says who it is',
+  );
+  await looked(e, 'persons-move-offer');
+  await e.fill('[data-testid=person-name]', 'Eve');
+  await e.click('[data-testid=person-add]');
+  await e.waitForFunction(
+    () => !document.querySelector('[data-testid=person-move-button]')?.disabled,
+  );
+  ok(
+    (await e.locator('[data-testid=person-move]').innerText()).includes(
+      t.person.moveText(2, 'Mine', 'Eve'),
+    ),
+    'persons: once the device is Eve, the offer says where the ratings go',
+  );
+  await e.click('[data-testid=person-move-button]');
+  await e.getByText(t.person.moved(2, 0), { exact: true }).waitFor();
+  const moved = await inPage(e, `__seed.ratings("${id}")`);
+  ok(
+    moved['Eve/negroni'] === 'favourite' && moved['Eve/daiquiri'] === 'good',
+    'persons: the ratings are now in the household space under Eve',
+  );
+  ok(
+    Object.keys(await inPage(e, `__seed.ratings("${mine}")`)).length === 0,
+    'persons: and gone from the space on this device only',
+  );
+  await looked(e, 'persons-moved');
+
+  // Two devices add the same person; one is merged into the other.
+  await d.goto(`${origin}/#/spaces/${id}`);
+  await d.waitForSelector('[data-testid=person-card]');
+  await d.click('[data-testid=sync-now]');
+  await d.getByRole('button', { name: 'Eve' }).waitFor();
+  await d.fill('[data-testid=person-name]', 'Anna');
+  await d.click('[data-testid=person-add]');
+  await d.getByText(t.person.current('Anna'), { exact: true }).waitFor();
+  await inPage(d, `__seed.rate("${id}", "Anna", "negroni", "not-for-me")`);
+  await inPage(d, `__seed.rate("${id}", "Anna", "manhattan", "good")`);
+  await d.fill('[data-testid=person-name]', 'Anna B.');
+  await d.click('[data-testid=person-add]');
+  await d.getByText(t.person.current('Anna B.'), { exact: true }).waitFor();
+  await inPage(d, `__seed.rate("${id}", "Anna B.", "manhattan", "favourite")`);
+  await at(d, 'Anna').locator('summary').click();
+  await at(d, 'Anna').locator('[data-testid=person-merge]').click();
+  ok(
+    (await at(d, 'Anna').locator('[data-testid=person-confirm]').innerText()).includes(
+      t.person.mergeText(2),
+    ),
+    'persons: merging says how many entries move and that it cannot be undone',
+  );
+  await looked(d, 'persons-merge-confirm');
+  const mergeTarget = at(d, 'Anna').locator('[data-testid=person-merge-target]');
+  await mergeTarget.selectOption({ label: 'Eve' });
+  ok(
+    await at(d, 'Anna').locator('[data-testid=person-confirm]').isHidden(),
+    'persons: choosing another person closes the question that named the first',
+  );
+  await mergeTarget.selectOption({ label: 'Anna B.' });
+  await at(d, 'Anna').locator('[data-testid=person-merge]').click();
+  await at(d, 'Anna').locator('[data-testid=person-confirm-yes]').click();
+  await d.getByText(t.person.current('Anna B.'), { exact: true }).waitFor();
+  await at(d, 'Anna').waitFor({ state: 'detached' });
+  const merged = await inPage(d, `__seed.ratings("${id}")`);
+  ok(
+    merged['Anna B./negroni'] === 'not-for-me' &&
+      merged['Anna B./manhattan'] === 'favourite' &&
+      !Object.keys(merged).some((key) => key.startsWith('Anna/')),
+    'persons: merging moves what was rated, and the kept person keeps their own where both rated',
+  );
+  ok(
+    (await current(d).innerText()) === t.person.current('Anna B.'),
+    'persons: the device follows the merge',
+  );
+
+  await at(d, 'Anna B.').locator('summary').click();
+  await d.fill('[data-testid=person-rename-input]', 'Anne');
+  await d.click('[data-testid=person-rename]');
+  await d.getByText(t.person.current('Anne'), { exact: true }).waitFor();
+  await looked(d, 'persons-renamed');
+  await e.goto(`${origin}/#/spaces/${id}`);
+  await e.click('[data-testid=sync-now]');
+  await e.getByRole('button', { name: 'Anne' }).waitFor();
+  ok(true, 'persons: the other device learns the new name');
+
+  await at(e, 'Eve').locator('summary').click();
+  await at(e, 'Eve').locator('[data-testid=person-remove]').click();
+  ok(
+    (await at(e, 'Eve').locator('[data-testid=person-confirm]').innerText()).includes(
+      t.person.removeText(2),
+    ),
+    'persons: removing says how many entries go with the person',
+  );
+  await at(e, 'Eve').locator('[data-testid=person-confirm-no]').click();
+  ok(
+    (await e.getByRole('button', { name: 'Eve' }).count()) === 1,
+    'persons: cancel keeps the person',
+  );
+  await at(e, 'Eve').locator('[data-testid=person-remove]').click();
+  await at(e, 'Eve').locator('[data-testid=person-confirm-yes]').click();
+  await e.getByText(t.person.none, { exact: true }).waitFor();
+  const left = await inPage(e, `__seed.ratings("${id}")`);
+  ok(
+    Object.keys(left).length === 0,
+    'persons: removing deletes the person and the ratings kept under them (this device holds no others)',
+  );
   await D.context.close();
   await E.context.close();
 }

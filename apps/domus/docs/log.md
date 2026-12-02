@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-02 (persons)
+
+- **Update**: issue 29. The person card has **Manage persons** (rename, merge into another person, remove, each merge and remove with a question first) and a shared space has the card **Ratings from before this space**, which moves the ratings a device kept in a space on this device only into the household under its person. New files `screens/person-manage.ts`, `screens/person-move.ts`; **Sync now** redraws the persons. Browser checks (`e2e/scenario.mjs`, device-only scenario, new seeds in `e2e/seed-entry.mjs`): the offer is disabled until the device is a person, the move, merge with a clash, rename seen by a second device, remove with Cancel and Confirm. Looked at in Chromium at 360 × 720 and 1200 × 800, English and German. Not checked: real devices, a screen reader, Mixtura reading the moved ratings in a real browser. [Screens](screens.md#a-space).
+- **Update** (review of issue 29): the texts of Manage persons and of the move card name tasting notes beside ratings (card title **Ratings and notes from before this space**), since Mixtura's `tasting` collection is personal too.
+
 ## 2026-11-30 (start page)
 
 - **Update**: Home shows each thing once (issue 59). The heading "Household" under the header of the same word is kept for the outline but not shown; **Join with a link** is one button that opens the form (closed at first, also offered when spaces exist or could not be read); the app cards show the app's icon from its folder (`<app>/icons/icon.svg`), and a chevron. New files `screens/app-list.ts` and `screens/home-join.ts`. Browser checks: the heading takes no room, the join words are visible once before and after opening, the button opens the form with the focus in the field, every card has a loaded icon and a chevron. Household is served alone in its own checks, so a plain square stands in for each icon there; `npm run e2e:site` checks that the real icons load. Looked at in Chromium at 360 × 720 (English, German, light, dark) and 1200 × 800 on the built site; no device, no screen reader. [Screens](screens.md#home).

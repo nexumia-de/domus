@@ -2,6 +2,10 @@
 // names stay as they are. Wording never blames the person.
 import type { Strings } from './strings';
 
+/** A count of personal records (ratings and the like) in words. */
+const entries = (n: number): string =>
+  `${n} ${n === 1 ? 'persönlicher Eintrag' : 'persönliche Einträge'} (zum Beispiel Bewertungen oder Notizen)`;
+
 export const stringsDe: Strings = {
   appName: 'Haushalt',
   skip: 'Zum Inhalt springen',
@@ -185,6 +189,35 @@ export const stringsDe: Strings = {
     none: 'Wähle, wer du bist, oder füge dich hinzu. Die Apps legen Persönliches wie Bewertungen unter diesem Namen ab.',
     newLabel: 'Neue Person',
     add: 'Mich hinzufügen',
+    thisDevice: 'dieses Gerät',
+    manageTitle: 'Personen verwalten',
+    renameLabel: 'Name',
+    rename: 'Umbenennen',
+    mergeInto: 'Zusammenführen mit',
+    merge: 'Zusammenführen …',
+    mergeTitle: (from, into) => `${from} mit ${into} zusammenführen?`,
+    mergeText: (count) =>
+      count === 0
+        ? 'Unter diesem Namen liegt nichts Persönliches. Der Name verschwindet auf allen Geräten aus dem Raum. Das lässt sich nicht rückgängig machen.'
+        : `${entries(count)} gehen an die andere Person über; hat sie schon einen für dasselbe, bleibt ihrer. Der Name verschwindet auf allen Geräten aus dem Raum. Das lässt sich nicht rückgängig machen.`,
+    mergeConfirm: 'Zusammenführen',
+    remove: 'Entfernen …',
+    removeTitle: (name) => `${name} entfernen?`,
+    removeText: (count) =>
+      count === 0
+        ? 'Der Name verschwindet auf allen Geräten aus dem Raum. Das lässt sich nicht rückgängig machen.'
+        : `${entries(count)} dieser Person werden mit dem Namen auf allen Geräten gelöscht. Das lässt sich nicht rückgängig machen.`,
+    removeConfirm: 'Entfernen',
+    moveTitle: 'Bewertungen und Notizen von vor diesem Raum',
+    moveText: (count, from, name) =>
+      name === undefined
+        ? `${entries(count)}, nur auf diesem Gerät in „${from}“ abgelegt, können in diesen Raum umziehen. Wähle oben zuerst, wer du bist.`
+        : `${entries(count)}, nur auf diesem Gerät in „${from}“ abgelegt, können in diesen Raum umziehen, unter ${name}. Hat ${name} schon einen für dasselbe, bleibt dieser.`,
+    moveButton: 'Hierher verschieben',
+    moved: (moved, kept) =>
+      kept === 0
+        ? `${entries(moved)} verschoben.`
+        : `${entries(moved)} verschoben; ${kept} blieben, wie sie waren, weil es schon einen gab.`,
   },
   connect: {
     title: 'Speicher verbinden',
