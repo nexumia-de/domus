@@ -15,7 +15,7 @@ sources:
 
 # Ratings
 
-What and why: [decision](decisions/ratings.md)[^decision].
+What and why: [decision](decisions/ratings.md)[^decision]. The preferred version and the tasting notes of versions are in [tasting](tasting.md).
 
 ## Storage
 

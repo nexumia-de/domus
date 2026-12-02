@@ -1,6 +1,7 @@
 // The spec screen (#19): one drink as a bartender reads it, lines first,
 // then the balance against the template's usual range. Route `#/drinks/<id>`
-// with the lineage id; it opens the newest version. The bottom bar (Try a
+// with the lineage id; it opens the household's preferred version when one is marked, else the
+// newest (docs/tasting.md). The bottom bar (Try a
 // Swap, Riff, Edit) and the overflow menu come with the issues that build
 // those actions (#20, #27, #25): until then only built actions are shown.
 // Try a Swap (#20) is the same screen with a swap in the address.
@@ -45,6 +46,10 @@ import { say } from '../../shell/frame';
 import { shareParts } from './share';
 import { ratingCard } from '../../components/rating-card';
 import { myRating, rate, ratingsState } from '../../ratings/state';
+import { shownVersion } from '../../tasting/source';
+import { preferredSpecId, tastingState } from '../../tasting/state';
+import { markCards } from '../versions/marks';
+import { restore } from '../versions/restore';
 
 function tag(vm: TagVM): HTMLElement {
   const classes = `tag${vm.strong ? ' tag--strong' : ''}${vm.href ? ' tag--link' : ''}`;
@@ -61,7 +66,8 @@ function body(
   stock: { vm: StockPanelVM | undefined; actions: StockPanelActions },
   shelf: { vm: ShelfVM | undefined; actions: ShelfActions },
   variants: ReturnType<typeof variantVMs> | undefined,
-  rating: HTMLElement | null = null,
+  cards: (HTMLElement | null)[] = [],
+  newer?: { text: string; href: string },
 ): HTMLElement {
   return h(
     'div',
@@ -69,6 +75,14 @@ function body(
     vm.swap &&
       h('div', { class: 'banner swap-banner', role: 'status' }, h('span', {}, vm.swap.banner)),
     h('div', { class: 'tags' }, ...vm.tags.map(tag), stockTag(stock.vm)),
+    newer &&
+      !vm.swap &&
+      h(
+        'p',
+        { class: 'note newer-note', 'data-newer': '' },
+        `${newer.text} `,
+        h('a', { class: 'line-link', href: newer.href }, strings.tasting.openNewest),
+      ),
     h(
       'div',
       { class: 'two-col' },
@@ -83,7 +97,7 @@ function body(
           specLines(vm.lines, actions),
           specMeta(vm.meta),
         ),
-        !vm.swap && rating,
+        ...(vm.swap ? [] : cards),
         !vm.swap && shelfCard(shelf.vm, shelf.actions),
         !vm.swap && variantCard(variants),
         !vm.swap && stockPanel(stock.vm, stock.actions),
@@ -149,9 +163,17 @@ function notFound(context: ScreenContext): ScreenView {
   };
 }
 
-/** The riff editor of a drink; a swap in the address makes the riff start from the swapped lines. */
-const riffAddress = (id: string, swap: string | null): string =>
-  `#/drinks/${encodeURIComponent(id)}/riff${swap ? `?swap=${encodeURIComponent(swap)}` : ''}`;
+/**
+ * The riff editor of a drink; a swap in the address makes the riff start from the swapped lines,
+ * `v` from that version instead of the newest (the preferred one is not always the newest).
+ */
+const riffAddress = (id: string, swap: string | null, v: number | null): string => {
+  const query = new URLSearchParams();
+  if (swap) query.set('swap', swap);
+  if (v !== null) query.set('v', String(v));
+  const text = query.toString();
+  return `#/drinks/${encodeURIComponent(id)}/riff${text ? `?${text}` : ''}`;
+};
 
 const wide = (): boolean => window.matchMedia('(min-width: 840px)').matches;
 let sheetWasOpen = false;
@@ -176,8 +198,22 @@ export const screens: Screen[] = [
           list: drinksPane(context, 'detail'),
         };
       }
-      const drink = state.model.byLineage.get(id);
-      if (!drink) return notFound(context);
+      const newestDrink = state.model.byLineage.get(id);
+      if (!newestDrink) return notFound(context);
+      // The drink opens with its preferred version, so wait for the mark rather than flash the newest.
+      const tasting = tastingState(context);
+      if (tasting.kind === 'loading') {
+        return {
+          title: strings.titles.drinks,
+          body: loadingStatus(),
+          list: drinksPane(context, 'detail', id),
+        };
+      }
+      const versions = state.model.versionsOf(id);
+      const preferredId = preferredSpecId(tasting, id);
+      const shown = shownVersion(versions, preferredId) ?? newestDrink.spec;
+      const drink = shown === newestDrink.spec ? newestDrink : { ...newestDrink, spec: shown };
+      const newest = versions.at(-1) ?? shown;
       const { store } = context;
       const view = viewFor(store.get().specView, id);
       const { route } = context;
@@ -212,6 +248,10 @@ export const screens: Screen[] = [
         swap: swapState,
         sheetLine,
       });
+      if (preferredId === shown.id && versions.length > 1) {
+        vm.tags.push({ text: strings.tasting.preferredTag, strong: true });
+      }
+      const fromV = shown === newest ? null : shown.version;
       const lineUnit = sheetLine === null ? 'ml' : (drink.spec.lines[sheetLine]?.unit ?? 'ml');
       const stockNow = stockState(context);
       const records = stockNow.kind === 'ready' ? stockNow.records : null;
@@ -263,6 +303,7 @@ export const screens: Screen[] = [
               spaceId: ratings.spaceId,
             }
           : undefined;
+      const marks = markCards(context, state.model, id, shown.id);
       const page = body(
         vm,
         actions,
@@ -284,9 +325,19 @@ export const screens: Screen[] = [
                 thresholdsFor(context.state.alcoholWithout, context.state.alcoholLow),
               ).class,
             ),
-        ratingCard(ratingVM, (next) => {
-          void rate(context, drink.spec.lineageId, next).catch(() => say(strings.ratings.failed));
-        }),
+        [
+          ratingCard(ratingVM, (next) => {
+            void rate(context, drink.spec.lineageId, next).catch(() => say(strings.ratings.failed));
+          }),
+          marks.preferred,
+          marks.tasting,
+        ],
+        shown === newest
+          ? undefined
+          : {
+              text: strings.tasting.newerExists(newest.version),
+              href: `#/drinks/${encodeURIComponent(id)}/v/${newest.version}`,
+            },
       );
       const sharing = shareParts(
         context,
@@ -331,7 +382,7 @@ export const screens: Screen[] = [
                 'a',
                 {
                   class: 'btn btn--primary',
-                  href: riffAddress(id, route.query.get('swap')),
+                  href: riffAddress(id, route.query.get('swap'), fromV),
                   'aria-label': vs.saveAsRiffAria,
                   'data-focus': 'riff-from-swap',
                 },
@@ -341,21 +392,35 @@ export const screens: Screen[] = [
           : h(
               'div',
               { class: 'bar-buttons' },
+              shown === newest
+                ? h(
+                    'a',
+                    {
+                      class: 'btn',
+                      href: `#/drinks/${encodeURIComponent(id)}/edit`,
+                      'data-focus': 'edit',
+                      'aria-label': strings.spec.editAria(vm.name),
+                    },
+                    strings.spec.edit,
+                  )
+                : h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'btn',
+                      'data-action': 'restore',
+                      'data-focus': 'edit',
+                      disabled: context.data.local() === null,
+                      'aria-label': vs.restoreAria(shown.version),
+                      onclick: () => void restore(context, id, shown.version),
+                    },
+                    vs.restoreShort,
+                  ),
               h(
                 'a',
                 {
                   class: 'btn',
-                  href: `#/drinks/${encodeURIComponent(id)}/edit`,
-                  'data-focus': 'edit',
-                  'aria-label': strings.spec.editAria(vm.name),
-                },
-                strings.spec.edit,
-              ),
-              h(
-                'a',
-                {
-                  class: 'btn',
-                  href: riffAddress(id, null),
+                  href: riffAddress(id, null, fromV),
                   'aria-label': vs.riffAria(vm.name),
                   'data-focus': 'riff',
                 },

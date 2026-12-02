@@ -243,8 +243,15 @@ expect(
 );
 expect((await page.locator('.balance .metric').count()) === 3, 'it has its own balance figures');
 expect(
-  !(await page.locator('.pane.detail input, .pane.detail textarea, .pane.detail select').count()),
-  'nothing on it can be edited',
+  !(await page.evaluate(
+    () =>
+      [
+        ...document.querySelectorAll(
+          '.pane.detail input, .pane.detail textarea, .pane.detail select',
+        ),
+      ].filter((field) => !field.closest('[data-tasting]')).length,
+  )),
+  'nothing of the recipe can be edited (the tasting note can: docs/tasting.md)',
 );
 await shot('version');
 await page.locator('[data-action="restore"]').click();

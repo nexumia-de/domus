@@ -9,6 +9,9 @@ import { formatHash, type Route } from '../../router';
 import { type ScreenContext, type ScreenView } from '../../screen';
 import { drinksPane } from '../drinks/pane';
 import type { BrowseModel } from '../browse/model';
+import { tastingList } from '../../components/tasting-card';
+import { notesOf, preferredSpecId, tastingState } from '../../tasting/state';
+import { strings } from '../../strings';
 import { noVersion } from './common';
 import { versionsVM, type VersionRow, type VersionsVM } from './list-vm';
 import { versionStrings as vs } from './strings';
@@ -83,6 +86,7 @@ function rowView(context: ScreenContext, row: VersionRow, picked: readonly numbe
           { class: 'row-title' },
           vs.versionLine(row.version),
           row.newest ? ` · ${vs.newest}` : '',
+          row.preferred ? ` · ${strings.tasting.preferredTag}` : '',
         ),
         h('span', { class: 'row-sub' }, [row.date, row.status].filter(Boolean).join(' · ')),
         h('span', { class: row.note ? 'row-note' : 'row-sub' }, row.note ?? vs.noNote),
@@ -90,6 +94,7 @@ function rowView(context: ScreenContext, row: VersionRow, picked: readonly numbe
         figureLine(row),
       ),
     ),
+    tastingList(row.tasting),
   );
 }
 
@@ -115,7 +120,11 @@ function body(context: ScreenContext, vm: VersionsVM, picked: readonly number[])
 }
 
 export function listView(context: ScreenContext, model: BrowseModel, id: string): ScreenView {
-  const vm = versionsVM(model, id);
+  const tasting = tastingState(context);
+  const vm = versionsVM(model, id, {
+    preferredSpecId: preferredSpecId(tasting, id),
+    notes: (specId) => notesOf(tasting, specId),
+  });
   if (!vm) return noVersion(context);
   const picked = pickedOf(context.route, vm.rows);
   const ready = picked.length === 2;
