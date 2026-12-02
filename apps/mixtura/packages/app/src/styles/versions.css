@@ -170,3 +170,61 @@
 .row-title .tag {
   margin-left: var(--sp-2);
 }
+
+/* Tasting notes and the household's mark (docs/tasting.md). */
+
+.version-row {
+  flex-wrap: wrap;
+}
+
+.tasting-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.version-row .tasting-list {
+  flex: 1 0 100%;
+  padding: 0 var(--sp-3) var(--sp-3) calc(var(--target) + var(--sp-3));
+}
+
+.tasting-note {
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+
+.tasting-author {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tasting-card .field,
+.preferred-card,
+.tasting-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.tasting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.preferred-card .btn {
+  align-self: flex-start;
+}
+
+.tasting-version {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-md);
+}
+
+.newer-note {
+  margin: 0;
+}

@@ -8,6 +8,9 @@ import { type ScreenContext, type ScreenView } from '../../screen';
 import { drinksPane } from '../drinks/pane';
 import type { BrowseModel } from '../browse/model';
 import { diffVM, type DiffVM } from './diff-vm';
+import { tastingList } from '../../components/tasting-card';
+import { strings } from '../../strings';
+import { notesOf, tastingState, type TastingLine } from '../../tasting/state';
 import { noVersion } from './common';
 import { versionStrings as vs } from './strings';
 
@@ -21,7 +24,26 @@ function lineItem(line: DiffVM['lines'][number]): HTMLElement {
   );
 }
 
-function body(vm: DiffVM, a: number, b: number): HTMLElement {
+/** The tasting notes of both versions, side by side in reading order; nothing when neither has one. */
+function tasting(a: [number, readonly TastingLine[]], b: [number, readonly TastingLine[]]) {
+  if (a[1].length === 0 && b[1].length === 0) return null;
+  return h(
+    'section',
+    { class: 'card', 'aria-label': strings.tasting.title, 'data-diff-tasting': '' },
+    h('h2', {}, strings.tasting.title),
+    ...[a, b].flatMap(([n, notes]) => [
+      h('h3', { class: 'tasting-version' }, strings.tasting.forVersion(n)),
+      tastingList(notes) ?? h('p', { class: 'note' }, strings.tasting.none),
+    ]),
+  );
+}
+
+function body(
+  vm: DiffVM,
+  a: number,
+  b: number,
+  notes: { a: readonly TastingLine[]; b: readonly TastingLine[] },
+): HTMLElement {
   return h(
     'div',
     { class: 'diff' },
@@ -39,6 +61,7 @@ function body(vm: DiffVM, a: number, b: number): HTMLElement {
               ...vm.fields.map((text) => h('li', { 'data-diff': 'field' }, text)),
             ),
         ),
+    tasting([a, notes.a], [b, notes.b]),
     h('h2', { class: 'section-title' }, vs.figures),
     h('div', { class: 'stack', 'data-diff-figures': '' }, balancePanel(vm.balance)),
   );
@@ -58,7 +81,10 @@ export function diffView(
   const vm = diffVM(model, older, newer, context.state.units);
   return {
     title: vs.titleOf(newer.name),
-    body: body(vm, older.version, newer.version),
+    body: body(vm, older.version, newer.version, {
+      a: notesOf(tastingState(context), older.id),
+      b: notesOf(tastingState(context), newer.id),
+    }),
     list: drinksPane(context, 'detail', id),
   };
 }
