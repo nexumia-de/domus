@@ -18,7 +18,7 @@ export interface AddStageRow {
 export const ADD_STAGE_ROWS: readonly AddStageRow[] = file.entries as readonly AddStageRow[];
 
 /** The shipped table as the engine reads it. */
-export const ADD_STAGES: AddStageTable = new Map(
+export const ADD_STAGE_TABLE: AddStageTable = new Map(
   ADD_STAGE_ROWS.map((row) => [
     row.id,
     {

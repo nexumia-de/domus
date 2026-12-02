@@ -4,6 +4,7 @@
 // carrots' stage. An ingredient the table does not name has no stage; one the table names without
 // a stage (the main item, a flour, a fruit) has none either and takes none from above. The table
 // is data of the app (docs/add-stages.md); nothing here knows a language.
+import { nearestKey, type ParentOf } from '../tree/nearest';
 
 /** The stages, in the order of a cook: the fat first, the finish off the heat. */
 export const ADD_STAGES = [
@@ -28,9 +29,6 @@ export interface AddStageEntry {
 /** The table by ingredient id. */
 export type AddStageTable = ReadonlyMap<string, AddStageEntry>;
 
-/** The id of the ingredient above an ingredient, undefined at the top. */
-export type ParentOf = (id: string) => string | undefined;
-
 /** What the table says about an ingredient: the entry it stands for and its stages. */
 export interface AddStageOf {
   /** The id of the table's entry: the ingredient or the nearest ancestor that the table names. */
@@ -45,12 +43,7 @@ export function addStageKey(
   table: AddStageTable,
   parentOf: ParentOf,
 ): string | undefined {
-  const seen = new Set<string>();
-  for (let at: string | undefined = id; at !== undefined && !seen.has(at); at = parentOf(at)) {
-    if (table.has(at)) return at;
-    seen.add(at);
-  }
-  return undefined;
+  return nearestKey(id, table, parentOf);
 }
 
 /**

@@ -385,13 +385,7 @@ export type {
   SeasonalDish,
 } from './season/season';
 export { ADD_STAGES, addStageKey, addStageOf, inStageOrder } from './stage/stage';
-export type {
-  AddStage,
-  AddStageEntry,
-  AddStageOf,
-  AddStageTable,
-  ParentOf as AddStageParentOf,
-} from './stage/stage';
+export type { AddStage, AddStageEntry, AddStageOf, AddStageTable } from './stage/stage';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {

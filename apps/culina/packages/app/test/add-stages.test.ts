@@ -5,11 +5,12 @@
 // another agent; nobody cooked it (docs/add-stages.md).
 import { readdirSync, readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { addStageKey, addStageOf, ADD_STAGES as STAGE_LIST } from '@culina/engine';
+import { addStageKey, addStageOf, ADD_STAGES } from '@culina/engine';
 import { expect, test } from 'vitest';
 import { stringsDe, stringsEn } from '../src/strings';
-import { ADD_STAGE_NOTES, ADD_STAGE_ROWS, ADD_STAGES } from '../src/stage/table';
+import { ADD_STAGE_NOTES, ADD_STAGE_ROWS, ADD_STAGE_TABLE } from '../src/stage/table';
 import { stageText } from '../src/stage/view';
+import { FORBIDDEN, FORBIDDEN_DE } from './wording';
 
 const read = (path: string): unknown =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -58,11 +59,18 @@ test('a stew stage is given only where it differs; an entry has a stage or a rea
       expect(row.stew ?? row.note, row.id).toBeUndefined();
     } else {
       expect(row.why, row.id).toBeUndefined();
-      expect(STAGE_LIST).toContain(row.stage);
+      expect(ADD_STAGES).toContain(row.stage);
       if (row.stew !== undefined) expect(row.stew, row.id).not.toBe(row.stage);
     }
   }
   expect(ADD_STAGE_NOTES.size).toBeGreaterThan(20);
+});
+
+test('the notes are shown text: no word of them judges a dish (test/wording.ts)', () => {
+  for (const [id, note] of ADD_STAGE_NOTES) {
+    expect(note.en.match(FORBIDDEN), id).toBeNull();
+    expect(note.de.match(FORBIDDEN_DE), id).toBeNull();
+  }
 });
 
 /** Every catalogue id an item of a classic or a frame names, by the shape of the files. */
@@ -101,7 +109,7 @@ test('every ingredient the flavour links reach and every one of the bases and fr
   expect(bases.size).toBeGreaterThan(100);
   expect(linked.length).toBeGreaterThan(600);
   const without = [...new Set([...linked, ...bases])].filter(
-    (id) => addStageKey(id, ADD_STAGES, parentOf) === undefined,
+    (id) => addStageKey(id, ADD_STAGE_TABLE, parentOf) === undefined,
   );
   expect(without.map((id) => `${id} ${byId.get(id)?.name ?? '?'}`)).toEqual([]);
 });
@@ -121,16 +129,16 @@ test('what has no stage is listed in the file with its reason, and the app shows
     'fdc-group-lettuce',
     'fdc-173468',
   ])
-    expect(addStageOf(id, ADD_STAGES, parentOf), id).toBeUndefined();
+    expect(addStageOf(id, ADD_STAGE_TABLE, parentOf), id).toBeUndefined();
   expect(reasons.size).toBeLessThan(15);
   // An entry without a stage stops the walk: a food below it takes nothing from above.
   const below = catalogue.find((e) => e.parentId === 'fdc-group-beef');
   expect(below).toBeDefined();
-  expect(addStageOf(below?.id ?? '', ADD_STAGES, parentOf)).toBeUndefined();
+  expect(addStageOf(below?.id ?? '', ADD_STAGE_TABLE, parentOf)).toBeUndefined();
 });
 
 test('the shipped table: ginger at the start, spinach late, sesame oil off the heat', () => {
-  const stage = (id: string) => addStageOf(id, ADD_STAGES, parentOf);
+  const stage = (id: string) => addStageOf(id, ADD_STAGE_TABLE, parentOf);
   expect(stage('fdc-169231')?.stage).toBe('aromatics');
   expect(stage('fdc-169230')?.stage).toBe('aromatics');
   expect(stage('fdc-168462')?.stage).toBe('soft');

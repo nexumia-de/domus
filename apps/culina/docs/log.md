@@ -6,6 +6,7 @@
 - **Not wired**: "Cooking now" (issue 19) is not merged, so its stage line and the pan in stage order are not built; `inStageOrder` is built and tested and waits for it. Not in the native Linux app (issue 25).
 - **Tests**: three engine vectors (`vectors/stage/`), `test/add-stages.test.ts` (schema, every id in the catalogue, coverage of the FlavorDB links and of every ingredient of the shipped bases and frames, the words), the checks of `e2e/editor-pairing.mjs`.
 - **Second reading** of the table by an agent that wrote none of it: 26 changes, listed in the file's `review.changed` and in the root [reviews](../../../docs/reviews.md).
+- **After the review of the pull request** (another agent): `addStageKey` and `seasonKey` share one walk (`packages/engine/src/tree/nearest.ts`, `nearestKey`) instead of two copies; the export `AddStageParentOf` is gone (the same type as `SeasonParentOf`); the app's table is `ADD_STAGE_TABLE` (it was `ADD_STAGES`, the name of the engine's list of stages); the offers of "Goes with" start at the left edge, so the stage line stands under the name (`.btn` centred the first line only); the table's notes are checked against the wording rule (`test/add-stages.test.ts`).
 
 ## 2026-12-01 (the native app on the phone)
 

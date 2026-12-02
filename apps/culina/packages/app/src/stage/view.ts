@@ -4,7 +4,7 @@
 import { addStageOf } from '@culina/engine';
 import type { AddStageTable, Lang } from '@culina/engine';
 import type { stagesStrings } from '../strings-classics';
-import { ADD_STAGES, ADD_STAGE_NOTES } from './table';
+import { ADD_STAGE_TABLE, ADD_STAGE_NOTES } from './table';
 
 export interface StageText {
   /** "At the start, with the onions", with "in a stew: …" after it where a stew differs. */
@@ -24,7 +24,7 @@ export const stageText = (
   parentOf: (id: string) => string | undefined,
   texts: typeof stagesStrings,
   lang: Lang,
-  table: AddStageTable = ADD_STAGES,
+  table: AddStageTable = ADD_STAGE_TABLE,
 ): StageText | undefined => {
   const found = addStageOf(id, table, parentOf);
   if (found === undefined) return undefined;

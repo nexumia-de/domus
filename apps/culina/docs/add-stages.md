@@ -78,7 +78,9 @@ in `packages/engine/vectors/stage/` ([vector format](vectors.md#kinds-of-the-add
 
 - **The nearest entry counts.** An ingredient stands for itself or its
   nearest ancestor the table names (`addStageKey`): baby carrots have the
-  carrots' stage; red cabbage has its own entry below the cabbage's.
+  carrots' stage; red cabbage has its own entry below the cabbage's. The
+  walk is the season table's, one function of the engine
+  (`src/tree/nearest.ts`).
 - **`addStageOf(id)`** gives the entry and its stages, or undefined for
   an ingredient the table does not name and for one whose entry has no
   stage. A `stew` equal to the stage is dropped.
