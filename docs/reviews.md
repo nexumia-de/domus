@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 115 (Culina one learning point per dish, issue 42)
+
+- **Written by**: one agent (Claude Code, Sonnet 5.5): the choice, the dish-page block, the cook-screen line, mark and "Got it?", its tests, e2e, screenshots and docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 42 and the rules, merged main (a conflict in Culina's `docs/log.md` only), ran a code review (one forked reviewer), ran `check:culina` and the Culina e2e, and looked at the new and changed screenshots at 360 px.
+- **Findings, fixed**: answering "Got it?" redrew the whole end, so the day line ("Marked as cooked on …") went blank and a verdict line being typed was lost; "Yes" and "Not yet" stayed active while the skill was written, so a second tap wrote again or left the screen saying "Not marked" for a skill that was then stored; an answer that came in after a redraw went to a question no longer shown; the point was fixed at the first draw even if that draw had no steps. Four checks in `e2e/learning-point.mjs` ("Not yet" and "Yes", English and German) fail on the pull request's head and pass after.
+- **Findings, left**: the dish-page block builds the note content itself instead of sharing it with the technique note; a redraw by the catalogue load at the end of cooking can still empty a verdict line being typed (older than this pull request); "Watch for it at step 1" is said on step 1 itself.
+- **Counts**: `check:culina` passes; the Culina e2e passes.
+- **Not pinned**: a store refusal of "Yes" and a redraw while it is written (no e2e can make the store refuse here). **Not verified by anyone**: a real phone, a screen reader, the German wording by a native reader.
+
 ## 2026-12-02: review of pull request 114 (Culina staple that is gone, issue 40)
 
 - **Written by**: one agent (Claude Code): "It's gone" and back when bought, its tests, e2e, screenshots and docs.
