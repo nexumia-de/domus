@@ -163,9 +163,14 @@ export function tasteHints(
 ): TasteHint[] {
   if (ids.length === 0) return [];
   const { covered } = panEffects(ids, table, parentOf);
-  const inPan = new Set(ids.flatMap((id) => chainOf(id, parentOf)));
+  // In the pan or above it, and below it; what only shares a group with the pan stays free.
+  const pan = new Set(ids);
+  const abovePan = new Set(ids.flatMap((id) => chainOf(id, parentOf)));
   const free = candidates.filter(
-    (c) => !chainOf(c.key, parentOf).some((at) => inPan.has(at)) && c.band !== 'little',
+    (c) =>
+      !abovePan.has(c.key) &&
+      !chainOf(c.key, parentOf).some((at) => pan.has(at)) &&
+      c.band !== 'little',
   );
   return HINT_EFFECTS.filter((effect) => covered[effect] === undefined).map((effect) => {
     const bringing: (HintOffer & { at: number })[] = [];
