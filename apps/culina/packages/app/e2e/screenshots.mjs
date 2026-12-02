@@ -127,6 +127,28 @@ const stocked = async (page) => {
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
+// The same, with salt gone: out of the stock as a staple, and an open entry for it on the list.
+const stockedGone = async (page) => {
+  await stocked(page);
+  await page.evaluate(async () => {
+    await globalThis.__culinaStock.put({
+      salt: { present: false, always: true, goneAt: '2026-11-17T09:00:00.000Z' },
+    });
+    await globalThis.__culinaStock.putList({
+      'u-l1': {
+        name: 'Salt',
+        ingredientId: 'salt',
+        categoryId: 'seasoning',
+        priority: 'soon',
+        addedAt: '2026-11-17T09:00:00.000Z',
+        origins: [{ kind: 'staple' }],
+      },
+    });
+  });
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.locator('.stock-staple-chip.is-gone').waitFor();
+};
 // Cook and the finder: the fixture notebook and stock of e2e/cook.mjs, written through the store's
 // test hook.
 const cooked = async (page) => {
@@ -286,6 +308,8 @@ const shots = [
   ['stock-360x720-light.png', 360, 720, 'light', 'stock', stocked, true, true, STOCK_NOW],
   ['stock-360x720-dark.png', 360, 720, 'dark', 'stock', stocked, true, true, STOCK_NOW],
   ['stock-1000x700-light.png', 1000, 700, 'light', 'stock', stocked, true, true, STOCK_NOW],
+  ['stock-gone-360x720-light.png', 360, 720, 'light', 'stock', stockedGone, true, true, STOCK_NOW],
+  ['stock-gone-360x720-dark.png', 360, 720, 'dark', 'stock', stockedGone, true, true, STOCK_NOW],
   ['stock-add-360x720-light.png', 360, 720, 'light', 'stock/add', stocked, false, true, STOCK_NOW],
   [
     'stock-add-1000x700-light.png',

@@ -1855,8 +1855,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   the rest of the list stays offered. Nothing is assumed silently: an
   ingredient that is not on the cook's staples is not there. Staples count
   as there wherever the stock is read (the finder, "Only with what I have",
-  the hand-over offer on a dish page), as every `always` item does; no
-  "out" state here (issue 40). Water is no staple, the finder treats it as the
+  the hand-over offer on a dish page), as every `always` item does, until
+  one is gone (next item). Water is no staple, the finder treats it as the
   kitchen's ([engine rules](engine-rules.md#what-the-stock-allows)). The
   stock screen leads with the staples by name (an item that is always there
   and has an amount, state or date stays among the other things, with its
@@ -1869,6 +1869,58 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   amount kept on untick; no id while the catalogue loads; nothing written
   without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
   app.
+- **A staple that is gone** (issue 40, 2026-12-02). Each staple on the stock
+  screen is a chip with the name, which opens the item, and a button "It's
+  gone" ("Ist alle") at its end. One tap does two things and says it with one
+  toast, "Salt is on the shopping list." and Undo for both: the staple goes
+  on the shopping list of the space as one entry (its name in the cook's
+  language, its ingredient, no amount, the origin "staple"; the category is
+  the household's earlier choice or the usual item of the name, as for every
+  entry), and the staple goes out of the stock and stays a staple. Where the
+  list already has an open entry for that ingredient, nothing is written to
+  the list (rule 5 would only raise it; it is left as it is). The list is
+  written first, then the stock: a page that closes between the two leaves
+  an entry on the list and a staple that is still there, never a staple that
+  is out and on no list; a stock write that fails takes the entry off the list
+  again. An out staple is not there anywhere (the finder, "Only with what I
+  have", "Without shopping", the hand-over offer): it is not an item of the
+  stock list, it is a record `present: false` with `always: true` kept and the
+  time it went out, `goneAt`
+  ([data model](data-model.md#a-staple-that-is-out)). On the staples list it
+  stays as a chip that says "gone, on the list" ("alle, auf der Einkaufsliste")
+  while the list holds an open entry for it, "gone" ("alle") when it does not
+  (the entry was removed in the shopping list without buying), with the
+  button "It's there again" ("Wieder da") that brings it back by hand (with
+  Undo, which makes it gone again with its old time); the entry on the list
+  is left where it is. Ticking it on Stock → Add brings it back the same way,
+  still a staple. While every staple is out the staples still count as set
+  up: Cook does not offer to set them up and "Without shopping" does not ask
+  for them (it then finds what the staples that are there cover). **Back when bought:** whenever Culina reads (on start,
+  after each sync cycle that changed something, after its own writes) it looks
+  in the list of the used space for an entry of that ingredient that was
+  bought (`bought.at`) strictly after the staple went out; the staple is then
+  there again, `present: true` and `always: true` and nothing else
+  (`src/stock/gone-staples.ts`, `returning`; the write is `returnEdit`, worked
+  out from the record as stored then, so a staple that came back, went out
+  again later or was unticked for good meanwhile is left as it is). An entry
+  bought before it went out, or at that very time, does not count; a staple
+  out with no valid `goneAt` is brought back by hand only. Entries are matched
+  by ingredient id, as Culina's hand-over writes them. "Change staples" sees
+  the out ones as ticked staples; unticking one there drops it from the
+  staples for good (`always` and `goneAt` go, the record stays as `present:
+false`). The list's rules and usual items are in the hand-over module
+  (`hand-over.js`), which main.js loads when the first staple goes (the same
+  note as on the dish page when it does not load); main.js carries neither.
+  What the app does not know: whether the household really has none left
+  (nothing is asked), a purchase that was not ticked in Emptio, which entry a
+  hand-written entry without an ingredient stands for. **Test:**
+  `test/staples-gone.test.ts` (the pure rule and its edges, the decisions on
+  the record, the write with Undo, the unlucky orderings),
+  `e2e/staples-gone.mjs` (360 px, English and German: gone, entry in the
+  list, "gone, on the list", Undo, entry ticked as Emptio ticks it, back on the
+  next start, by hand and Undo). Orderings:
+  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). Not
+  in the native Linux app.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered
   (amount, state, "always there") and the remaining days in plain words:

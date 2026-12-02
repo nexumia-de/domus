@@ -24,6 +24,7 @@ import { editor } from './editor.mjs';
 import { editorMore } from './editor-more.mjs';
 import { everydayStock } from './everyday-stock.mjs';
 import { staples } from './staples.mjs';
+import { staplesGone } from './staples-gone.mjs';
 import { exportImport } from './export-import.mjs';
 import { frameChoice } from './frame-choice.mjs';
 import { handOver } from './hand-over.mjs';
@@ -88,6 +89,7 @@ try {
   await cook(browser, server);
   await everydayStock(browser, server);
   await staples(browser, server);
+  await staplesGone(browser, server);
   await withoutShopping(browser, server);
   await classics(browser, server);
   await classicsFinder(browser, server);
