@@ -3,6 +3,7 @@
 ## 2026-12-02 (preferred version and tasting notes)
 
 - **Creation**, issue 28 of nexumia-de/domus: [preferred version and tasting notes](tasting.md): collections `preferred` and `tasting` in the space (synced), the cards Our version and Tasting notes on the spec screen and a version's page, notes in the history and the comparison, a drink that opens with its preferred version, a restore that moves the mark. `e2e/versions.mjs` no longer says that nothing on a version's page can be edited (the note field can); it still checks the recipe. Not done: the drinks list still reads the newest version; the native app. [Decision](decisions/ratings.md) updated.
+- **Review** (second agent): a note's author ends with a colon ("You: too sour, less lime"), so name and note no longer read as one sentence; the unused string `tasting.line` is gone; `e2e/tasting.mjs` asks for it; screenshots taken again.
 
 ## 2026-12-01 (the native app on the phone)
 

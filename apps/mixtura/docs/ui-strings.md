@@ -330,12 +330,12 @@ filled."
 
 # Preferred version and tasting notes, as built (#28)
 
-| Where                    | Text                                                                                                                                                            |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tag, history             | Preferred                                                                                                                                                       |
-| Card Our version         | Our version · This is the version we make. · Mark the version the household makes. The drink opens with it. · Make this the preferred version · Remove the mark |
-| Spec screen, older shown | Version {n} is newer. · Open the newest version · bar button Restore (accessible name "Restore version {n} as a new version")                                   |
-| Card Tasting notes       | Tasting notes · No tasting notes yet. · Your note · e.g. too sour, less lime · Save note · Remove note · You (own notes in the list) · Someone (author gone)    |
-| Comparison               | Tasting notes · Version {n}                                                                                                                                     |
-| No person yet            | Tasting notes have an author. Choose who uses this device first. · Open Household                                                                               |
-| Errors                   | The mark could not be saved. · The note could not be saved.                                                                                                     |
+| Where                    | Text                                                                                                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tag, history             | Preferred                                                                                                                                                                                |
+| Card Our version         | Our version · This is the version we make. · Mark the version the household makes. The drink opens with it. · Make this the preferred version · Remove the mark                          |
+| Spec screen, older shown | Version {n} is newer. · Open the newest version · bar button Restore (accessible name "Restore version {n} as a new version")                                                            |
+| Card Tasting notes       | Tasting notes · No tasting notes yet. · Your note · e.g. too sour, less lime · Save note · Remove note · {author}: before each note (You for own notes, Someone when the author is gone) |
+| Comparison               | Tasting notes · Version {n}                                                                                                                                                              |
+| No person yet            | Tasting notes have an author. Choose who uses this device first. · Open Household                                                                                                        |
+| Errors                   | The mark could not be saved. · The note could not be saved.                                                                                                                              |

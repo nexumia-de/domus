@@ -73,8 +73,8 @@ const writeNote = async (text) => {
   await page.locator('[data-action="tasting-save"]').click();
   await page.locator('[data-tasting-list]').waitFor();
   expect(
-    (await page.locator('[data-tasting-list]').innerText()).includes(text),
-    `the note "${text}" is listed`,
+    (await page.locator('[data-tasting-list]').innerText()).includes(`You: ${text}`),
+    `the note "${text}" is listed after its author`,
   );
 };
 

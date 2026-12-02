@@ -195,7 +195,8 @@ export const strings = {
     failed: 'The note could not be saved.',
     choosePerson: 'Tasting notes have an author. Choose who uses this device first.',
     openHousehold: 'Open Household',
-    line: (author: string, text: string) => `${author}: ${text}`,
+    /** Before the text of a note, so author and note do not read as one sentence. */
+    author: (name: string) => `${name}:`,
     forVersion: (n: number) => `Version ${n}`,
   },
   spaces: {

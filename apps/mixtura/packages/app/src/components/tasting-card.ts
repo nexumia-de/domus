@@ -27,7 +27,11 @@ export function tastingList(notes: readonly TastingLine[]): HTMLElement | null {
       h(
         'li',
         { class: 'tasting-note' },
-        h('span', { class: 'tasting-author' }, n.mine ? strings.tasting.you : n.author),
+        h(
+          'span',
+          { class: 'tasting-author' },
+          strings.tasting.author(n.mine ? strings.tasting.you : n.author),
+        ),
         ' ',
         h('span', { class: 'tasting-text' }, n.text),
       ),

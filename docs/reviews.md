@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-02: review of pull request 109 (Mixtura preferred version and tasting notes, issue 28)
+
+- **Written by**: one agent (Claude Code): the collections `preferred` and `tasting`, `src/tasting/`, the cards Our version and Tasting notes, the spec screen opening with the preferred version, Restore and Riff from it, the notes in the history and the comparison, the move of the mark on restore, `test/tasting.test.ts`, `e2e/tasting.mjs`, Mixtura's docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against the issue and the rules; followed which version the spec screen, the riff and variant addresses, the editor (`?v=`), Restore and the history use; checked that seed drinks keep one version (an edit copies them), so the shown version's origin is right; that the mark is moved inside one `localChange` only when the restored version still holds it; that the new collections are synced and read again after a sync. It ran the checks below and looked at the screenshots, and took the 360 x 720 ones once more in dark (not committed).
+- **Findings**: one, fixed. In the lists of notes the author and the note stood side by side without a separator ("You just right", "Anna too sour"), read as one sentence and so by a screen reader; the string `tasting.line` meant for it was unused. The author now ends with a colon. `e2e/tasting.mjs` asks for "You: <note>": it fails on the pull request's commit 0f3a5976 ("the note "too sour, less lime" is listed after its author") and passes with the change; the other checks of the file passed before and after.
+- **Counts**: `check:mixtura` passes (1677, 514 and 13 tests); `e2e/tasting.mjs` and `e2e/versions.mjs` pass at 360 x 720 and 1200 x 800. The whole Mixtura e2e was not run by the reviewer.
+- **Not verified by anyone**: two devices writing the mark or notes at once, a real storage (the tests use an in-memory shared database), a screen reader, a phone, German (the app has English strings only).
+
 ## 2026-11-30: review of pull request 94 (browser check waits, issue 76)
 
 - **Written by**: one agent of the cloud sprint (Claude Code, Fable 5.2): `waitNoDrafts` in `apps/culina/packages/app/e2e/editor.mjs`, `waitSettings` and the new `spacesSetting` in `apps/mixtura/packages/app/e2e/store.mjs`, the log entries of both apps. A later run of the sprint merged `main` into the branch and stopped ("WIP" commit); nothing beyond the merge was in it.
