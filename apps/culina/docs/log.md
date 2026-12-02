@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-02 (add stages, issue 20)
+
+- **Built** ([add stages](add-stages.md), [behaviour](behaviour.md#when-to-add)): `packages/app/data/add-stages.json`, 326 entries (218 with one of seven stages, 108 with a reason why they have none), written by an AI model from general cooking knowledge, validated by `packages/engine/schemas/add-stages.schema.json` and marked in the app as its judgement. The engine reads it (`addStageOf`, `addStageKey`, `inStageOrder`, `ADD_STAGES`, new exports of `@culina/engine`). The dish editor's "Goes with" shows the stage as a second line of each offer, in English and German, with one line under the lists that says it is the app's judgement.
+- **Not wired**: "Cooking now" (issue 19) is not merged, so its stage line and the pan in stage order are not built; `inStageOrder` is built and tested and waits for it. Not in the native Linux app (issue 25).
+- **Tests**: three engine vectors (`vectors/stage/`), `test/add-stages.test.ts` (schema, every id in the catalogue, coverage of the FlavorDB links and of every ingredient of the shipped bases and frames, the words), the checks of `e2e/editor-pairing.mjs`.
+- **Second reading** of the table by an agent that wrote none of it: 26 changes, listed in the file's `review.changed` and in the root [reviews](../../../docs/reviews.md).
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.2.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 2.2 s, 170 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.

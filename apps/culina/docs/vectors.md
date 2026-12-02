@@ -290,6 +290,19 @@ vector uses the shipped table. Every vector carries `table` (id to
 | `season_in`     | `ids`, `month`                           | `in_season`: the entries harvested in the month, in the order met, each once |
 | `season_dishes` | `dishes`: `id`, `produce` (ids); `month` | `dishes`: `id` and `inSeason`, most entries first; a dish with none left out |
 
+## Kinds of the add stages (2026-12-02)
+
+Folder: `packages/engine/vectors/stage/`, run by `test/add-stage-vectors.test.ts`.
+Rules: [add stages](add-stages.md#rules). Invented ids and stages; no
+vector uses the shipped table. Every vector carries `table` (id to `stage`
+and optional `stew`; an entry with neither has no stage) and `parents` (id
+to the id above it).
+
+| `kind`        | Inputs | Expected                                                                                         |
+| ------------- | ------ | ------------------------------------------------------------------------------------------------ |
+| `stage_of`    | `ids`  | `stages`: per id the entry it stands for with `stage` and `stew`, or `null` when it has no stage |
+| `stage_order` | `ids`  | `order`: the ids by stage from fat to finish, equal ones as given, those without a stage last    |
+
 ## Kinds of favourites (2026-11-27)
 
 Folder: `packages/engine/vectors/favourites/`, run by `test/favourites-vectors.test.ts`.

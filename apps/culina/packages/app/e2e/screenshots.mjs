@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { store as storeCookFixture } from './cook-fixture.mjs';
 import { content as classicsContent, PAN } from './classics-fixture.mjs';
 import { buildApp, distDir, launch } from './harness.mjs';
-import { rowNamed, shownName } from './catalogue-helpers.mjs';
+import { rowNamed, searchBox, shownName } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { serve } from './serve.mjs';
 import { ANSWER as AI_ANSWER, paste } from './ai-import-flow.mjs';
@@ -386,6 +386,22 @@ const classicShots = [
 ].map((shot) => [...shot.slice(0, 5), shot[5], shot[6], false, CLASSICS_QUERY]);
 
 shots.push(...classicShots);
+
+// "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them.
+const goesWith = async (page) => {
+  await editorReady(page);
+  await page.getByRole('button', { name: 'Add an ingredient or component' }).click();
+  await searchBox(page).fill('tomatoes');
+  await page.locator('.picker-catalogue .picker-choice').first().click();
+  await page.locator('.pairing-proven button.pairing-add').first().waitFor();
+  await page.locator('.pairing-suggest h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  ['editor-goes-with-360x720-light.png', 360, 720, 'light', 'dishes/new', goesWith, false, false],
+  ['editor-goes-with-360x720-dark.png', 360, 720, 'dark', 'dishes/new', goesWith, false, false],
+  ['editor-goes-with-1000x700-light.png', 1000, 700, 'light', 'dishes/new', goesWith, false, false],
+);
 
 buildApp();
 mkdirSync(out, { recursive: true });

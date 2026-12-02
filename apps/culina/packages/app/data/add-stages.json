@@ -1,0 +1,1998 @@
+{
+  "format": "culina-add-stages",
+  "formatVersion": 1,
+  "written": "2026-12-02",
+  "basis": "The project's own judgement of when an ingredient goes into a pan or pot, in a stir-fry and, where it differs, in a stew: written by an AI model from general cooking knowledge, from no cookbook and no measurement, and read once more by another agent (`review`). Nobody cooked it (docs/add-stages.md, docs/decisions/own-recipes.md).",
+  "licence": "AGPL-3.0-or-later, as the project",
+  "note": "One entry per catalogue ingredient or group; an ingredient below an entry has its stage (the nearest entry above it counts). `stage`: fat (the fat itself), aromatics (at the start), hard (a long time), medium, soft (a short time), liquid (with the liquid, for the sauce), finish (off the heat). `stew`: the stage in a stew, only where it differs from a stir-fry. `note`: one short hint in English and German. An entry with `why` and no stage says that the ingredient has no moment of its own (the main item, a flour, a fruit): the app shows nothing for it or for what stands below it. An ingredient with no entry has none either; never a guess.",
+  "review": {
+    "by": "Claude Code subagent (second reader)",
+    "at": "2026-12-02",
+    "changed": [
+      "Arrowroot (fdc-168490): finish -> hard, note removed; this is the raw root vegetable (category Vegetables), not the starch",
+      "Arrowroot flour (fdc-170684): note fixed: arrowroot starch should not be boiled for long",
+      "Celtuce (fdc-169990): why 'eaten raw' -> medium; the stem is commonly stir-fried or stewed",
+      "Beans, navy, mature seeds, sprouted (fdc-169139): added, stage soft; sprouts cook in minutes, they inherited dried-bean liquid",
+      "Beans, kidney, mature seeds, sprouted (fdc-169213): added, stage soft; sprouts cook in minutes, they inherited dried-bean liquid",
+      "Soybeans, mature seeds, sprouted (fdc-169284): added, stage soft; sprouts cook in minutes, they inherited dried-bean liquid",
+      "Seeds, lotus seeds, dried (fdc-170149): added, stage liquid; they are simmered, not toasted as a topping like the rest of Seeds",
+      "Oil, wheat germ (fdc-171014): added, finish; a cold-use oil, it inherited fat from Oil",
+      "Lentils (fdc-172420): note fixed: lentils are not soaked",
+      "Peppers, ancho, dried (fdc-169396): note fixed: dried chillies are soaked briefly, not simmered for long",
+      "Peppers, hot chile, sun-dried (fdc-168570): note fixed: dried chillies are soaked briefly, not simmered for long",
+      "Cream (fdc-group-cream): note fixed: cream does not split when boiled, and German 'es' had no noun",
+      "Milk (fdc-group-milk): note German wording ('es' without a noun)",
+      "Cream, sour (fdc-group-cream-sour): note German wording ('es' without a noun)",
+      "Yogurt (fdc-group-yogurt): note German wording ('es' without a noun)",
+      "Cheese (fdc-group-cheese): note German wording ('Vom Herd' alone)",
+      "Miso (fdc-172442): note German wording ('Vom Herd eingerührt')",
+      "Chard, swiss (fdc-169991): note German wording unclear ('früher wie die Mitte')",
+      "Broccoli, stalks (fdc-169331): note German wording ('Strunk-Stücke')",
+      "Rosemary, fresh (fdc-173473): note German wording (no object)",
+      "Thyme, fresh (fdc-173470): note German wording (no object)",
+      "Peppers, hot chili (fdc-group-peppers-hot-chili): note German wording ('Weniger für milder')",
+      "Peppers, jalapeno (fdc-168576): note German wording ('Weniger für milder')",
+      "Peppers, serrano (fdc-169395): note German wording ('Weniger für milder')",
+      "Tomatoes (fdc-group-tomatoes): note German wording",
+      "Bread crumbs, Nuts, Peanuts, Seeds notes (de): 'dann darüber' -> 'dann darüberstreuen', German wording"
+    ]
+  },
+  "entries": [
+    {
+      "id": "fdc-167782",
+      "name": "Abiyuch",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-171686",
+      "name": "Acerola",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-alcoholic-beverage",
+      "name": "Alcoholic beverage",
+      "stage": "liquid",
+      "note": {
+        "en": "Boil it down before the stock goes in",
+        "de": "Einkochen lassen, bevor die Brühe dazukommt"
+      }
+    },
+    {
+      "id": "fdc-168385",
+      "name": "Amaranth leaves",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-group-apples",
+      "name": "Apples",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169203",
+      "name": "Arrowhead",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-168490",
+      "name": "Arrowroot",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-170684",
+      "name": "Arrowroot flour",
+      "stage": "finish",
+      "note": {
+        "en": "Stirred in cold first, heated only until it thickens",
+        "de": "Erst kalt anrühren, nur bis zum Binden erhitzen"
+      }
+    },
+    {
+      "id": "fdc-169387",
+      "name": "Arugula",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-168389",
+      "name": "Asparagus",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-171705",
+      "name": "Avocados, all commercial varieties",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-168391",
+      "name": "Balsam-pear, leafy tips",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-173944",
+      "name": "Bananas",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-barley",
+      "name": "Barley",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-169739",
+      "name": "Barley flour or meal",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-172232",
+      "name": "Basil, fresh",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-beans",
+      "name": "Beans",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169139",
+      "name": "Beans, navy, mature seeds, sprouted",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-168574",
+      "name": "Beans, fava, in pod",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-group-beans-kidney",
+      "name": "Beans, kidney",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169213",
+      "name": "Beans, kidney, mature seeds, sprouted",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-169961",
+      "name": "Beans, snap, green",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-group-beef",
+      "name": "Beef",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-169145",
+      "name": "Beets",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-173647",
+      "name": "Beverages, water, tap, drinking",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-173946",
+      "name": "Blackberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-171711",
+      "name": "Blueberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-bread",
+      "name": "Bread",
+      "why": "bread: served with the dish, not cooked in the pan"
+    },
+    {
+      "id": "fdc-174928",
+      "name": "Bread, crumbs, dry, grated, plain",
+      "stage": "finish",
+      "note": {
+        "en": "Toast them dry first, then on top",
+        "de": "Erst trocken rösten, dann darüberstreuen"
+      }
+    },
+    {
+      "id": "fdc-171714",
+      "name": "Breadfruit",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-170379",
+      "name": "Broccoli",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-170381",
+      "name": "Broccoli raab",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-169331",
+      "name": "Broccoli, stalks",
+      "stage": "hard",
+      "note": {
+        "en": "Peeled stalks go in before the florets",
+        "de": "Geschälte Stiele kommen vor den Röschen hinein"
+      }
+    },
+    {
+      "id": "fdc-170383",
+      "name": "Brussels sprouts",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-170286",
+      "name": "Buckwheat",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-170687",
+      "name": "Buckwheat flour, whole-groat",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-170688",
+      "name": "Bulgur, dry",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-169974",
+      "name": "Burdock root",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-group-butter",
+      "name": "Butter",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-173412",
+      "name": "Butter oil, anhydrous",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-170385",
+      "name": "Butterbur",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-169975",
+      "name": "Cabbage",
+      "stage": "medium",
+      "stew": "hard"
+    },
+    {
+      "id": "fdc-170390",
+      "name": "Cabbage, chinese (pak-choi), raw",
+      "stage": "soft",
+      "note": {
+        "en": "Stems first, leaves at the end",
+        "de": "Erst die Stiele, die Blätter am Ende"
+      }
+    },
+    {
+      "id": "fdc-169979",
+      "name": "Cabbage, chinese (pe-tsai), raw",
+      "stage": "soft",
+      "note": {
+        "en": "Stems first, leaves at the end",
+        "de": "Erst die Stiele, die Blätter am Ende"
+      }
+    },
+    {
+      "id": "fdc-170388",
+      "name": "Cabbage, savoy",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-172238",
+      "name": "Capers, canned",
+      "stage": "finish",
+      "note": {
+        "en": "Rinsed, at the end for a salty note",
+        "de": "Abgespült, zum Schluss für die salzige Note"
+      }
+    },
+    {
+      "id": "fdc-171715",
+      "name": "Carambola",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-170393",
+      "name": "Carrots",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-169985",
+      "name": "Cassava",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-168556",
+      "name": "Catsup",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-169986",
+      "name": "Cauliflower",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-170400",
+      "name": "Celeriac",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-169988",
+      "name": "Celery",
+      "stage": "medium",
+      "stew": "aromatics"
+    },
+    {
+      "id": "fdc-169990",
+      "name": "Celtuce",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169991",
+      "name": "Chard, swiss",
+      "stage": "soft",
+      "note": {
+        "en": "Stalks go in earlier, leaves at the end",
+        "de": "Stiele früher, Blätter am Ende"
+      }
+    },
+    {
+      "id": "fdc-group-cheese",
+      "name": "Cheese",
+      "stage": "finish",
+      "note": {
+        "en": "Stirred in off the heat, or it turns stringy",
+        "de": "Erst vom Herd nehmen, sonst wird er zäh und fadenziehend"
+      }
+    },
+    {
+      "id": "fdc-group-cheese-cottage",
+      "name": "Cheese, cottage",
+      "why": "sweet or ready to eat: no moment in a pan"
+    },
+    {
+      "id": "fdc-group-chicken",
+      "name": "Chicken",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-173756",
+      "name": "Chickpeas, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169993",
+      "name": "Chicory roots",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-170404",
+      "name": "Chicory, witloof",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169994",
+      "name": "Chives",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-170273",
+      "name": "Chocolate, dark, 70-85% cacao solids",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-168491",
+      "name": "Chrysanthemum leaves",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-168195",
+      "name": "Clementines",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169593",
+      "name": "Cocoa, dry powder, unsweetened",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169997",
+      "name": "Coriander leaves",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-170289",
+      "name": "Corn bran, crude",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-corn-flour",
+      "name": "Corn flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-corn-grain",
+      "name": "Corn grain",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-169998",
+      "name": "Corn, sweet, yellow",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-group-cornmeal",
+      "name": "Cornmeal",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169219",
+      "name": "Cornsalad",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-169698",
+      "name": "Cornstarch",
+      "stage": "finish",
+      "note": {
+        "en": "Stirred in cold first, then brought to the boil once",
+        "de": "Erst kalt anrühren, dann einmal aufkochen"
+      }
+    },
+    {
+      "id": "fdc-169699",
+      "name": "Couscous, dry",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-group-cowpeas",
+      "name": "Cowpeas",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169220",
+      "name": "Cowpeas, immature seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169224",
+      "name": "Cowpeas, leafy tips",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-168405",
+      "name": "Cowpeas, young pods with seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-group-cream",
+      "name": "Cream",
+      "stage": "liquid",
+      "note": {
+        "en": "Heavy cream may simmer and reduce; lighter ones may split",
+        "de": "Fette Sahne darf einköcheln; leichtere kann gerinnen"
+      }
+    },
+    {
+      "id": "fdc-group-cream-sour",
+      "name": "Cream, sour",
+      "stage": "finish",
+      "note": {
+        "en": "Keep below the boil, or it may curdle",
+        "de": "Nicht mehr kochen, sonst gerinnt die saure Sahne"
+      }
+    },
+    {
+      "id": "fdc-168407",
+      "name": "Cress, garden",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-174210",
+      "name": "Crustaceans, shrimp, mixed species",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-169225",
+      "name": "Cucumber, peeled",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-group-currants",
+      "name": "Currants",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-172233",
+      "name": "Dill weed, fresh",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-173461",
+      "name": "Dulce de Leche",
+      "why": "sweet or ready to eat: no moment in a pan"
+    },
+    {
+      "id": "fdc-group-egg",
+      "name": "Egg",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-169228",
+      "name": "Eggplant",
+      "stage": "medium",
+      "note": {
+        "en": "It soaks up fat: brown it first",
+        "de": "Es saugt Fett auf: erst anbräunen"
+      }
+    },
+    {
+      "id": "fdc-171727",
+      "name": "Elderberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-168412",
+      "name": "Endive",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-169398",
+      "name": "Epazote",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170078",
+      "name": "Eppaw",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169385",
+      "name": "Fennel, bulb",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-173021",
+      "name": "Figs",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-fish",
+      "name": "Fish",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-group-fish-oil",
+      "name": "Fish oil",
+      "why": "a supplement, not cooked with"
+    },
+    {
+      "id": "fdc-174182",
+      "name": "Fish, anchovy, european",
+      "stage": "aromatics",
+      "note": {
+        "en": "Melts into the fat at the start",
+        "de": "Löst sich am Anfang im Fett auf"
+      }
+    },
+    {
+      "id": "fdc-169230",
+      "name": "Garlic",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly, it turns bitter when it burns",
+        "de": "Nur kurz, verbrannt wird er bitter"
+      }
+    },
+    {
+      "id": "fdc-169231",
+      "name": "Ginger root",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-173030",
+      "name": "Gooseberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-grapes",
+      "name": "Grapes",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-173043",
+      "name": "Groundcherries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-guavas",
+      "name": "Guavas",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169640",
+      "name": "Honey",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-175210",
+      "name": "Hyacinth beans, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169234",
+      "name": "Hyacinth-beans, immature seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-group-ice-cream",
+      "name": "Ice cream",
+      "why": "sweet or ready to eat: no moment in a pan"
+    },
+    {
+      "id": "fdc-169237",
+      "name": "Jew's ear",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-168419",
+      "name": "Jute, potherb",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-168421",
+      "name": "Kale",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-168153",
+      "name": "Kiwifruit, green",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-168424",
+      "name": "Kohlrabi",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-group-lamb",
+      "name": "Lamb",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-171401",
+      "name": "Lard",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-group-leavening-agents",
+      "name": "Leavening agents",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169246",
+      "name": "Leeks",
+      "stage": "medium",
+      "stew": "aromatics"
+    },
+    {
+      "id": "fdc-168573",
+      "name": "Lemon grass",
+      "stage": "aromatics",
+      "note": {
+        "en": "Bruised, in a piece; take it out before serving",
+        "de": "Angedrückt, im Stück; vor dem Servieren herausnehmen"
+      }
+    },
+    {
+      "id": "fdc-167747",
+      "name": "Lemon juice",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-167749",
+      "name": "Lemon peel",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-167746",
+      "name": "Lemons, without peel",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-172420",
+      "name": "Lentils",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: no soaking needed, simmered in the liquid until soft",
+        "de": "Getrocknet: ohne Einweichen in der Flüssigkeit weich kochen"
+      }
+    },
+    {
+      "id": "fdc-168427",
+      "name": "Lentils, sprouted",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-group-lettuce",
+      "name": "Lettuce",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-group-lima-beans",
+      "name": "Lima beans",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-168396",
+      "name": "Lima beans, immature seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-168156",
+      "name": "Lime juice",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-168155",
+      "name": "Limes",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-169086",
+      "name": "Litchis",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169908",
+      "name": "Loquats",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169250",
+      "name": "Lotus root",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-172423",
+      "name": "Lupins, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-group-margarine",
+      "name": "Margarine",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-group-mayonnaise",
+      "name": "Mayonnaise",
+      "why": "a cold sauce, not heated"
+    },
+    {
+      "id": "fdc-group-milk",
+      "name": "Milk",
+      "stage": "liquid",
+      "note": {
+        "en": "Keep below the boil, or it may curdle",
+        "de": "Nicht mehr kochen, sonst gerinnt die Milch"
+      }
+    },
+    {
+      "id": "fdc-169702",
+      "name": "Millet",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-172023",
+      "name": "Millet flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-172442",
+      "name": "Miso",
+      "stage": "finish",
+      "note": {
+        "en": "Stirred in off the heat; boiling dulls it",
+        "de": "Vom Herd genommen einrühren; Kochen mindert das Aroma"
+      }
+    },
+    {
+      "id": "fdc-168820",
+      "name": "Molasses",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-169913",
+      "name": "Mulberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-174256",
+      "name": "Mung beans, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169957",
+      "name": "Mung beans, mature seeds, sprouted",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-174259",
+      "name": "Mungo beans, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169376",
+      "name": "Mushroom, white, exposed to ultraviolet light",
+      "stage": "medium",
+      "note": {
+        "en": "Let them brown before anything else goes in",
+        "de": "Erst anbräunen lassen, bevor etwas dazukommt"
+      }
+    },
+    {
+      "id": "fdc-group-mushrooms",
+      "name": "Mushrooms",
+      "stage": "medium",
+      "note": {
+        "en": "Let them brown before anything else goes in",
+        "de": "Erst anbräunen lassen, bevor etwas dazukommt"
+      }
+    },
+    {
+      "id": "fdc-169382",
+      "name": "Mushrooms, enoki",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-172234",
+      "name": "Mustard, prepared, yellow",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-169914",
+      "name": "Nectarines",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-noodles-egg",
+      "name": "Noodles, egg",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-group-nuts",
+      "name": "Nuts",
+      "stage": "finish",
+      "note": {
+        "en": "Toast them dry first, then on top",
+        "de": "Erst trocken rösten, dann darüberstreuen"
+      }
+    },
+    {
+      "id": "fdc-168588",
+      "name": "Nuts, almond butter, plain, without salt added",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170163",
+      "name": "Nuts, cashew butter, plain, without salt added",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-group-nuts-chestnuts",
+      "name": "Nuts, chestnuts",
+      "stage": "hard",
+      "note": {
+        "en": "Peeled, a long time in the liquid",
+        "de": "Geschält, lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170580",
+      "name": "Nuts, coconut cream",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170172",
+      "name": "Nuts, coconut milk",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170174",
+      "name": "Nuts, coconut water",
+      "why": "a drink, not cooked with"
+    },
+    {
+      "id": "fdc-168872",
+      "name": "Oat bran",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169741",
+      "name": "Oat flour, partially debranned",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169705",
+      "name": "Oats",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-group-oil",
+      "name": "Oil",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-171031",
+      "name": "Oil, almond",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-171032",
+      "name": "Oil, apricot kernel",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-171428",
+      "name": "Oil, babassu",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171421",
+      "name": "Oil, cocoa butter",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-173563",
+      "name": "Oil, cupu assu",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-oil-flaxseed",
+      "name": "Oil, flaxseed",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-171427",
+      "name": "Oil, hazelnut",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-172335",
+      "name": "Oil, nutmeg butter",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171423",
+      "name": "Oil, poppyseed",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-171014",
+      "name": "Oil, wheat germ",
+      "stage": "finish",
+      "note": {
+        "en": "Cold oil: drizzled on, never heated",
+        "de": "Kaltes Öl: darüberträufeln, nicht erhitzen"
+      }
+    },
+    {
+      "id": "fdc-171016",
+      "name": "Oil, sesame, salad or cooking",
+      "stage": "finish",
+      "note": {
+        "en": "Toasted oil: drizzled, never heated for long",
+        "de": "Geröstetes Öl: darüberträufeln, nicht lange erhitzen"
+      }
+    },
+    {
+      "id": "fdc-171429",
+      "name": "Oil, sheanut",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171426",
+      "name": "Oil, soybean lecithin",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-173570",
+      "name": "Oil, ucuhuba butter",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171030",
+      "name": "Oil, walnut",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-169260",
+      "name": "Okra",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169094",
+      "name": "Olives, ripe, canned",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-170000",
+      "name": "Onions",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170005",
+      "name": "Onions, spring or scallions",
+      "stage": "aromatics",
+      "note": {
+        "en": "White part at the start, green part at the end",
+        "de": "Weißer Teil am Anfang, grüner Teil am Ende"
+      }
+    },
+    {
+      "id": "fdc-169103",
+      "name": "Orange peel",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-oranges",
+      "name": "Oranges",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-170416",
+      "name": "Parsley, fresh",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-170417",
+      "name": "Parsnips",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-169108",
+      "name": "Passion-fruit, purple",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-pasta",
+      "name": "Pasta",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-169928",
+      "name": "Peaches, yellow",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-172470",
+      "name": "Peanut butter, smooth style, without salt",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-group-peanuts",
+      "name": "Peanuts",
+      "stage": "finish",
+      "note": {
+        "en": "Toast them dry first, then on top",
+        "de": "Erst trocken rösten, dann darüberstreuen"
+      }
+    },
+    {
+      "id": "fdc-169118",
+      "name": "Pears",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-peas",
+      "name": "Peas",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-172428",
+      "name": "Peas, green, split, mature seeds",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-169394",
+      "name": "Pepper, banana",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-173474",
+      "name": "Peppermint, fresh",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-peppers",
+      "name": "Peppers",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169396",
+      "name": "Peppers, ancho, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked in hot water, then into the sauce",
+        "de": "Getrocknet: in heißem Wasser eingeweicht, dann in die Sauce"
+      }
+    },
+    {
+      "id": "fdc-168570",
+      "name": "Peppers, hot chile, sun-dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked in hot water, then into the sauce",
+        "de": "Getrocknet: in heißem Wasser eingeweicht, dann in die Sauce"
+      }
+    },
+    {
+      "id": "fdc-group-peppers-hot-chili",
+      "name": "Peppers, hot chili",
+      "stage": "aromatics",
+      "note": {
+        "en": "Less if you want it milder; whole it gives less heat",
+        "de": "Für mildere Schärfe weniger nehmen; ganz gibt sie weniger Schärfe ab"
+      }
+    },
+    {
+      "id": "fdc-168578",
+      "name": "Peppers, hungarian",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-168576",
+      "name": "Peppers, jalapeno",
+      "stage": "aromatics",
+      "note": {
+        "en": "Less if you want it milder; whole it gives less heat",
+        "de": "Für mildere Schärfe weniger nehmen; ganz gibt sie weniger Schärfe ab"
+      }
+    },
+    {
+      "id": "fdc-169395",
+      "name": "Peppers, serrano",
+      "stage": "aromatics",
+      "note": {
+        "en": "Less if you want it milder; whole it gives less heat",
+        "de": "Für mildere Schärfe weniger nehmen; ganz gibt sie weniger Schärfe ab"
+      }
+    },
+    {
+      "id": "fdc-group-peppers-sweet",
+      "name": "Peppers, sweet",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-169941",
+      "name": "Persimmons, japanese",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-172436",
+      "name": "Pigeon peas, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170025",
+      "name": "Pigeonpeas, immature seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-group-pineapple",
+      "name": "Pineapple",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-169129",
+      "name": "Pitanga",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169949",
+      "name": "Plums",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-170432",
+      "name": "Pokeberry shoots",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-group-pork",
+      "name": "Pork",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-168277",
+      "name": "Pork, cured, bacon, unprepared",
+      "stage": "aromatics",
+      "note": {
+        "en": "Render it first, the onions go into its fat",
+        "de": "Zuerst auslassen, die Zwiebeln kommen in sein Fett"
+      }
+    },
+    {
+      "id": "fdc-168287",
+      "name": "Pork, cured, salt pork",
+      "stage": "aromatics",
+      "note": {
+        "en": "Render it first, the onions go into its fat",
+        "de": "Zuerst auslassen, die Zwiebeln kommen in sein Fett"
+      }
+    },
+    {
+      "id": "fdc-168446",
+      "name": "Potato flour",
+      "stage": "finish",
+      "note": {
+        "en": "Stirred in cold first, then brought to the boil once",
+        "de": "Erst kalt anrühren, dann einmal aufkochen"
+      }
+    },
+    {
+      "id": "fdc-170028",
+      "name": "Potatoes, white, flesh and skin",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-167750",
+      "name": "Prickly pears",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-169274",
+      "name": "Purslane",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-168564",
+      "name": "Radicchio",
+      "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-169276",
+      "name": "Radishes",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-168165",
+      "name": "Raisins, dark, seedless",
+      "stage": "liquid",
+      "note": {
+        "en": "They plump up in the liquid",
+        "de": "Sie quellen in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-167755",
+      "name": "Raspberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-167758",
+      "name": "Rhubarb",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-rice",
+      "name": "Rice",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-169713",
+      "name": "Rice bran, crude",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-rice-flour",
+      "name": "Rice flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-173473",
+      "name": "Rosemary, fresh",
+      "stage": "aromatics",
+      "note": {
+        "en": "Woody herbs: early, they need time to give flavour",
+        "de": "Holzige Kräuter früh, sie brauchen Zeit für ihr Aroma"
+      }
+    },
+    {
+      "id": "fdc-167783",
+      "name": "Rowal",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-168454",
+      "name": "Rutabagas",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-group-rye-flour",
+      "name": "Rye flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-168884",
+      "name": "Rye grain",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-173468",
+      "name": "Salt, table",
+      "why": "salt goes in at every stage, to taste"
+    },
+    {
+      "id": "fdc-group-sauce",
+      "name": "Sauce",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-171631",
+      "name": "Sausage, Italian, pork, mild",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-168458",
+      "name": "Seaweed, laver",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-seeds",
+      "name": "Seeds",
+      "stage": "finish",
+      "note": {
+        "en": "Toast them dry first, then on top",
+        "de": "Erst trocken rösten, dann darüberstreuen"
+      }
+    },
+    {
+      "id": "fdc-170149",
+      "name": "Seeds, lotus seeds, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-group-seeds-sesame-butter",
+      "name": "Seeds, sesame butter",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170155",
+      "name": "Seeds, sunflower seed butter, without salt",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170156",
+      "name": "Seeds, sunflower seed flour, partially defatted",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-semolina",
+      "name": "Semolina",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-170499",
+      "name": "Shallots",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-group-shortening",
+      "name": "Shortening",
+      "stage": "fat"
+    },
+    {
+      "id": "fdc-group-sorghum-flour",
+      "name": "Sorghum flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-169716",
+      "name": "Sorghum grain",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-group-soup",
+      "name": "Soup",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-167761",
+      "name": "Soursop",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-174273",
+      "name": "Soy flour, full-fat",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-172445",
+      "name": "Soy meal, defatted",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-174277",
+      "name": "Soy sauce made from soy and wheat",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-group-soybeans",
+      "name": "Soybeans",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169284",
+      "name": "Soybeans, mature seeds, sprouted",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-169282",
+      "name": "Soybeans, green",
+      "stage": "soft"
+    },
+    {
+      "id": "fdc-group-spearmint",
+      "name": "Spearmint",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-172239",
+      "name": "Spearmint, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-173475",
+      "name": "Spearmint, fresh",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-spices",
+      "name": "Spices",
+      "stage": "aromatics",
+      "note": {
+        "en": "Ground spices: briefly in the fat, they burn easily",
+        "de": "Gemahlene Gewürze: kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-171315",
+      "name": "Spices, allspice, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170917",
+      "name": "Spices, bay leaf",
+      "stage": "liquid",
+      "note": {
+        "en": "Take it out before serving",
+        "de": "Vor dem Servieren herausnehmen"
+      }
+    },
+    {
+      "id": "fdc-170918",
+      "name": "Spices, caraway seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170919",
+      "name": "Spices, cardamom",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170920",
+      "name": "Spices, celery seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171318",
+      "name": "Spices, chervil, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-171319",
+      "name": "Spices, chili powder",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly in the fat, they burn easily",
+        "de": "Kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-171320",
+      "name": "Spices, cinnamon, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171321",
+      "name": "Spices, cloves, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170921",
+      "name": "Spices, coriander leaf, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170922",
+      "name": "Spices, coriander seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170923",
+      "name": "Spices, cumin seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170924",
+      "name": "Spices, curry powder",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly in the fat, they burn easily",
+        "de": "Kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-170925",
+      "name": "Spices, dill seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171322",
+      "name": "Spices, dill weed, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-171324",
+      "name": "Spices, fenugreek seed",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171325",
+      "name": "Spices, garlic powder",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170926",
+      "name": "Spices, ginger, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170927",
+      "name": "Spices, mace, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-170928",
+      "name": "Spices, marjoram, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170929",
+      "name": "Spices, mustard seed, ground",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171326",
+      "name": "Spices, nutmeg, ground",
+      "stage": "finish",
+      "note": {
+        "en": "Grated at the end, the scent fades with heat",
+        "de": "Zum Schluss gerieben, der Duft verfliegt bei Hitze"
+      }
+    },
+    {
+      "id": "fdc-171327",
+      "name": "Spices, onion powder",
+      "stage": "aromatics"
+    },
+    {
+      "id": "fdc-171328",
+      "name": "Spices, oregano, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-171329",
+      "name": "Spices, paprika",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly in the fat, they burn easily",
+        "de": "Kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-170930",
+      "name": "Spices, parsley, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-group-spices-pepper",
+      "name": "Spices, pepper",
+      "stage": "finish",
+      "note": {
+        "en": "Ground fresh at the end",
+        "de": "Frisch gemahlen zum Schluss"
+      }
+    },
+    {
+      "id": "fdc-170932",
+      "name": "Spices, pepper, red or cayenne",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly in the fat, they burn easily",
+        "de": "Kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-171330",
+      "name": "Spices, poppy seed",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-171331",
+      "name": "Spices, poultry seasoning",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-171332",
+      "name": "Spices, pumpkin pie spice",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171333",
+      "name": "Spices, rosemary, dried",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170934",
+      "name": "Spices, saffron",
+      "stage": "liquid",
+      "note": {
+        "en": "Steep it in a little warm liquid first",
+        "de": "Erst in etwas warmer Flüssigkeit ziehen lassen"
+      }
+    },
+    {
+      "id": "fdc-170935",
+      "name": "Spices, sage, ground",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170936",
+      "name": "Spices, savory, ground",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried herbs: they need time in the liquid",
+        "de": "Getrocknete Kräuter: sie brauchen Zeit in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-172231",
+      "name": "Spices, turmeric, ground",
+      "stage": "aromatics",
+      "note": {
+        "en": "Briefly in the fat, they burn easily",
+        "de": "Kurz im Fett, sie verbrennen leicht"
+      }
+    },
+    {
+      "id": "fdc-168462",
+      "name": "Spinach",
+      "stage": "soft",
+      "note": {
+        "en": "Wilts in a minute: the last thing in the pan",
+        "de": "Fällt in einer Minute zusammen: als Letztes in die Pfanne"
+      }
+    },
+    {
+      "id": "fdc-group-squash",
+      "name": "Squash",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-167762",
+      "name": "Strawberries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-group-sugars",
+      "name": "Sugars",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-168482",
+      "name": "Sweet potato, unprepared",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-group-syrups",
+      "name": "Syrups",
+      "why": "sweet or ready to eat: no moment in a pan"
+    },
+    {
+      "id": "fdc-169661",
+      "name": "Syrups, maple",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-167763",
+      "name": "Tamarinds",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-169105",
+      "name": "Tangerines",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-173470",
+      "name": "Thyme, fresh",
+      "stage": "aromatics",
+      "note": {
+        "en": "Woody herbs: early, they need time to give flavour",
+        "de": "Holzige Kräuter früh, sie brauchen Zeit für ihr Aroma"
+      }
+    },
+    {
+      "id": "fdc-172475",
+      "name": "Tofu, firm, prepared with calcium sulfate",
+      "stage": "medium",
+      "note": {
+        "en": "Fry it until firm before the sauce",
+        "de": "Erst fest anbraten, dann die Sauce"
+      }
+    },
+    {
+      "id": "fdc-168566",
+      "name": "Tomatillos",
+      "stage": "soft",
+      "stew": "liquid"
+    },
+    {
+      "id": "fdc-group-tomato-products-canned",
+      "name": "Tomato products, canned",
+      "stage": "liquid"
+    },
+    {
+      "id": "fdc-170459",
+      "name": "Tomato products, canned, paste, without salt added",
+      "stage": "aromatics",
+      "note": {
+        "en": "Fried briefly in the fat first",
+        "de": "Erst kurz im Fett anrösten"
+      }
+    },
+    {
+      "id": "fdc-group-tomatoes",
+      "name": "Tomatoes",
+      "stage": "soft",
+      "stew": "liquid",
+      "note": {
+        "en": "A short time in a stir-fry, cooked down in a sauce",
+        "de": "Kurz im Wok, in einer Sauce lange einkochen lassen"
+      }
+    },
+    {
+      "id": "fdc-169718",
+      "name": "Triticale",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-168888",
+      "name": "Triticale flour, whole-grain",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-171081",
+      "name": "Turkey, whole, meat and skin",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-170465",
+      "name": "Turnips",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-173471",
+      "name": "Vanilla extract",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-veal",
+      "name": "Veal",
+      "why": "the main item: its time depends on the cut and the dish"
+    },
+    {
+      "id": "fdc-group-vinegar",
+      "name": "Vinegar",
+      "stage": "liquid",
+      "stew": "finish",
+      "note": {
+        "en": "A splash at the end brightens a stew",
+        "de": "Ein Schuss zum Schluss belebt einen Eintopf"
+      }
+    },
+    {
+      "id": "fdc-168583",
+      "name": "Wasabi, root",
+      "stage": "finish"
+    },
+    {
+      "id": "fdc-group-wheat",
+      "name": "Wheat",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-169722",
+      "name": "Wheat bran, crude",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-wheat-flour",
+      "name": "Wheat flour",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-168892",
+      "name": "Wheat germ, crude",
+      "why": "goes into a dough, a batter or a thickening, not into a pan at a moment"
+    },
+    {
+      "id": "fdc-group-whey",
+      "name": "Whey",
+      "why": "not cooked with in the dishes of the app"
+    },
+    {
+      "id": "fdc-169726",
+      "name": "Wild rice",
+      "why": "cooked on its own, in its own pot or by the packet"
+    },
+    {
+      "id": "fdc-group-winged-beans",
+      "name": "Winged beans",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-170476",
+      "name": "Winged beans, immature seeds",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-170073",
+      "name": "Yambean",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-169222",
+      "name": "Yardlong bean",
+      "stage": "medium"
+    },
+    {
+      "id": "fdc-174281",
+      "name": "Yardlong beans, mature seeds",
+      "stage": "liquid",
+      "note": {
+        "en": "Dried: soaked, then a long time in the liquid",
+        "de": "Getrocknet: eingeweicht, dann lange in der Flüssigkeit"
+      }
+    },
+    {
+      "id": "fdc-169401",
+      "name": "Yautia",
+      "stage": "hard"
+    },
+    {
+      "id": "fdc-group-yogurt",
+      "name": "Yogurt",
+      "stage": "finish",
+      "note": {
+        "en": "Keep below the boil, or it may split",
+        "de": "Nicht mehr kochen, sonst flockt der Joghurt aus"
+      }
+    }
+  ]
+}

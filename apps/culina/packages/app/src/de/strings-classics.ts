@@ -1,6 +1,6 @@
 // German texts of the classics; the keys and signatures of ../strings-classics.ts. The content of a
 // dish or a technique is in the file of that dish, in two languages.
-import type { classicsStrings, pairingStrings } from '../strings-classics';
+import type { classicsStrings, pairingStrings, stagesStrings } from '../strings-classics';
 
 export const classicsStringsDe: typeof classicsStrings = {
   // The title of the native Linux app's start page
@@ -191,4 +191,20 @@ export const pairingStringsDe: typeof pairingStrings = {
   provenListLabel: 'Zutaten, die oft mit dem kombiniert werden, was im Gericht ist',
   tapToAdd: 'Tippe eine an, um sie hinzuzufügen.',
   computedHeading: 'Aus den Aromadaten',
+};
+
+// German texts of "when to add"; the keys and signatures of stagesStrings.
+export const stagesStringsDe: typeof stagesStrings = {
+  words: {
+    fat: 'Zuerst, das Fett für die Pfanne',
+    aromatics: 'Am Anfang, zu den Zwiebeln',
+    hard: 'Früh, es braucht lange',
+    medium: 'Mittendrin beim Garen',
+    soft: 'Spät, nur kurz',
+    liquid: 'Mit der Flüssigkeit, für die Sauce',
+    finish: 'Zum Schluss, vom Herd',
+  },
+  stew: (words: string): string => `im Eintopf: ${words}`,
+  basis:
+    'Wann es dazukommt: eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
 };

@@ -1,0 +1,46 @@
+{
+  "id": "nearest-entry-above",
+  "description": "An ingredient stands for the nearest of itself and its ancestors that the table names: a variety below 'carrots' has the carrots' stage, red cabbage has its own entry and not the cabbage's above it, and 'sesame-oil' has its own below 'oil'. An ingredient the table does not name has no stage. A loop of parents ends.",
+  "inputs": {
+    "kind": "stage_of",
+    "table": {
+      "carrots": { "stage": "hard" },
+      "cabbage": { "stage": "medium", "stew": "hard" },
+      "red-cabbage": { "stage": "soft" },
+      "oil": { "stage": "fat" },
+      "sesame-oil": { "stage": "finish" }
+    },
+    "parents": {
+      "my-carrot": "baby-carrots",
+      "baby-carrots": "carrots",
+      "red-cabbage": "cabbage",
+      "sesame-oil": "oil",
+      "loop-a": "loop-b",
+      "loop-b": "loop-a"
+    },
+    "ids": [
+      "my-carrot",
+      "carrots",
+      "red-cabbage",
+      "cabbage",
+      "sesame-oil",
+      "olive-oil",
+      "salt",
+      "loop-a"
+    ]
+  },
+  "expected": {
+    "stages": {
+      "my-carrot": { "entry": "carrots", "stage": "hard" },
+      "carrots": { "entry": "carrots", "stage": "hard" },
+      "red-cabbage": { "entry": "red-cabbage", "stage": "soft" },
+      "cabbage": { "entry": "cabbage", "stage": "medium", "stew": "hard" },
+      "sesame-oil": { "entry": "sesame-oil", "stage": "finish" },
+      "olive-oil": null,
+      "salt": null,
+      "loop-a": null
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and stages, no real table; the rule is written in the description."
+}

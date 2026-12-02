@@ -384,3 +384,14 @@
   font-size: var(--fs-md);
   font-weight: 600;
 }
+
+/* When to add, the second line of an offer in "Goes with"; its hint beside it. */
+.pairing-stage {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.pairing-stage-note::before {
+  content: ' · ';
+}
