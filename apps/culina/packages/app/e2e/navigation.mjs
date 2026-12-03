@@ -339,6 +339,7 @@ const opened = async (browser, origin, lang) => {
     await page.waitForFunction((hash) => location.hash === `${hash}/cook`, dishHash);
     await marks(prefix, want, `${name}, cooking mode`);
     await page.goBack();
+    await page.waitForFunction((hash) => location.hash === hash, dishHash);
     await marks(prefix, want, `${name}, back from the cooking mode`);
     // Another destination, then the browser's back to the dish: it still marks where it came from.
     await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${other}$`) }).click();
@@ -353,7 +354,7 @@ const opened = async (browser, origin, lang) => {
     await marks(prefix, want, `${name}, after the navigation and back`);
     check(hashOf(page) === dishHash, `${label} ${name}: back is the dish (${hashOf(page)})`);
   }
-  // By address: no note, the list the back link leads to.
+  // By address: no note, the list the back link leads to; also after a trip to Ratios and back.
   for (const [hash, prefix, want] of [
     ['classic/sauerbraten', '#/classic/', L.names[0]],
     ['dishes/e2e-own-dish', '#/dishes/', L.names[1]],
@@ -361,6 +362,15 @@ const opened = async (browser, origin, lang) => {
     await page.goto('about:blank');
     await page.goto(`${origin}/${query}#/${hash}`);
     await marks(prefix, want, `by address ${hash}`);
+    await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${L.names[2]}$`) }).click();
+    await page.waitForFunction(
+      (text) =>
+        document.querySelector('nav .nav-link[aria-current="page"]:not([hidden])')?.textContent ===
+        text,
+      L.names[2],
+    );
+    await page.goBack();
+    await marks(prefix, want, `by address ${hash}, after the navigation and back`);
   }
   await context.close();
 };

@@ -81,6 +81,7 @@ const navFromOf = (state: unknown): NavEntry | undefined => {
 const markNavFrom = (from: NavEntry): void => {
   try {
     const state: unknown = window.history.state;
+    if (navFromOf(state) === from) return;
     const kept = state !== null && typeof state === 'object' ? state : {};
     window.history.replaceState({ ...kept, [NAV_FROM_KEY]: from }, '');
   } catch {
@@ -272,17 +273,19 @@ export const mountShell = (root: HTMLElement): Shell => {
       // A dish screen stands under the destination it was opened from: noted in its history entry
       // (so that a reload and the way back keep it), else the one the screen left stood under; the
       // first screen of a page, opened by address, has none (navEntryFor's default).
-      let openedFrom: NavEntry | undefined;
-      if (isDishScreen(route, param)) {
-        openedFrom = navFromOf(readState()) ?? (shown === undefined ? undefined : marked);
-        if (openedFrom !== undefined) markNavFrom(openedFrom);
-      }
+      const dish = isDishScreen(route, param);
+      const openedFrom = dish
+        ? (navFromOf(readState()) ?? (shown === undefined ? undefined : marked))
+        : undefined;
       shown = { route, param, action };
       dismissToast();
       const screen = renderScreen(route, param, action);
       main.replaceChildren(backupBanner(), screen);
       void refreshBackupBanner();
       marked = navEntryFor(route, param, openedFrom);
+      // The default is noted too: back to a dish opened by address from another destination must
+      // not take that one.
+      if (dish && marked !== undefined) markNavFrom(marked);
       nav.setCurrent(route, marked);
       // After the screen is drawn: a dish screen marks its entry first (list-return.ts).
       entry = markEntry();

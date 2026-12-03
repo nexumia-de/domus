@@ -2941,8 +2941,10 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   Notebook's Dishes the Notebook, so the bar does not jump under the thumb. The
   shell notes it in the history entry's state (`navFrom`), so a reload and
   the browser's back keep it, and a link from one dish screen to another
-  passes it on. Opened by address, with no note, a shipped dish stands under
-  Cook and an own dish under the Notebook, where its "Back to the list" leads.
+  passes it on. Opened by address as the first screen of the page, with no
+  note, a shipped dish stands under Cook and an own dish under the Notebook,
+  where its "Back to the list" leads; that default is noted too, so back to
+  it from another destination does not take that one.
   The empty address and any
   unknown one open Cook (`DEFAULT_ROUTE`). The old routes keep working,
   links, bookmarks and tests included, each replaced without a new history

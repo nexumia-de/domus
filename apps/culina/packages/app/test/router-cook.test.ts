@@ -56,9 +56,9 @@ test('every entry opens a route, and the old routes still parse', () => {
 
 test('a dish screen stands under the destination it was opened from', () => {
   expect(isDishScreen('classic', 'tacos')).toBe(true);
-  expect(isDishScreen('classic', undefined)).toBe(true);
   expect(isDishScreen('dishes', 'mine')).toBe(true);
   for (const [route, param] of [
+    ['classic', undefined],
     ['dishes', undefined],
     ['components', 'sauce'],
     ['cook', 'leek'],
@@ -74,6 +74,7 @@ test('a dish screen stands under the destination it was opened from', () => {
   expect(navEntryFor('dishes', 'mine')).toBe('notebook');
   // What is no dish screen ignores where it was opened from.
   expect(navEntryFor('dishes', undefined, 'cook')).toBe('notebook');
+  expect(navEntryFor('classic', undefined, 'cook')).toBe('notebook');
   expect(navEntryFor('components', 'sauce', 'cook')).toBe('notebook');
   expect(navEntryFor('cook', undefined, 'notebook')).toBe('cook');
 });

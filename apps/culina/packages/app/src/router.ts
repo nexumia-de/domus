@@ -39,9 +39,9 @@ export const NAV_ROUTE: Record<NavEntry, Route> = {
   ratios: 'ratios',
 };
 
-/** A dish screen: a shipped dish (with its cooking mode) or an own dish with its id (edit, history, cook). */
+/** A dish screen: a shipped dish (with its cooking mode) or an own dish, by its id (edit, history, cook). */
 export const isDishScreen = (route: Route, param: string | undefined): boolean =>
-  route === 'classic' || (route === 'dishes' && param !== undefined);
+  (route === 'classic' || route === 'dishes') && param !== undefined;
 
 /**
  * The destination a route is shown under; Settings (the gear) is none of them. A dish screen is
