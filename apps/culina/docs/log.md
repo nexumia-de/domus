@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (app icon, issue 53)
+
+- **Update**: `icon.svg`, `icon-maskable.svg` and the PNGs show a white pot on Beet, the Cook icon, as the family has it ([design](design.md#icons)); the native symbolic icon is the same pot. Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
+
 ## 2026-12-02 (today's ideas, issue 23)
 
 - **Built** ([behaviour](behaviour.md#todays-ideas)): a section "Ideas for today" at the top of Cook with up to three dishes and a reason each: proven (a favourite or a "Good" dish last cooked at least 28 days ago; else an own dish), new but close (never cooked, like a dish cooked or a favourite, by `likeness`), in season (by the season table). Seeded by the day, so the ideas are the same all day; "Other ideas" draws the next round. The one dish filter narrows them and a line says so; a "Not for me" verdict keeps a dish out. No new stored data. `src/dishes/ideas.ts` (pure), `src/season/produce.ts`, `src/screens/cook/ideas.ts`.
