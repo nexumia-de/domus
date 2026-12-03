@@ -15,9 +15,9 @@ import {
   noTimers,
   now,
   putSpace,
-  settle,
   sharedSpace,
   type Adapter,
+  until,
 } from './helpers';
 
 const names = { home: 'Home', unnamed: 'Unnamed' };
@@ -56,7 +56,6 @@ test('the first start makes a space on this device only, and nothing is sent', a
   expect(state.spaces).toMatchObject([{ name: 'Home', deviceOnly: true }]);
   expect(state.space).toBe(state.spaces[0]);
   await app.act((deps, spaceId) => addToList(deps, spaceId, { name: 'Milk' }));
-  await settle();
   expect(app.state().entries).toMatchObject([{ name: 'Milk' }]);
   expect(app.status(state.space?.id ?? '')).toEqual({ kind: 'device-only' });
   expect(storage.state.reads + storage.state.writes).toBe(0);
@@ -146,7 +145,6 @@ async function twoDevices(): Promise<{
   const b = appOn(storeB, storage.adapter, memoryPrefs(), 'b');
   await a.load();
   await b.load();
-  await settle();
   return { space, storage, a, b };
 }
 
@@ -154,8 +152,7 @@ test('two devices share a list: an entry, a tick, a clearing and a category trav
   const { space, storage, a, b } = await twoDevices();
   await a.act((deps, id) => addToList(deps, id, { name: 'Milk', priority: 'now' }));
   await a.act((deps, id) => addCategory(deps, id, 'Garden'));
-  a.wake();
-  await settle();
+  await a.wake();
   // Three sealed files (the KitchenOwl one empty), and the storage sees neither a name nor a
   // category.
   expect([...storage.files.keys()].sort()).toEqual([
@@ -167,26 +164,21 @@ test('two devices share a list: an entry, a tick, a clearing and a category trav
     expect(file.body).not.toContain('Milk');
     expect(file.body).not.toContain('Garden');
   }
-  b.wake();
-  await settle();
+  await b.wake();
   expect(b.state().entries).toMatchObject([{ id: 'a1', name: 'Milk', priority: 'now' }]);
   expect(b.state().changes).toMatchObject([{ name: 'Garden' }]);
   expect(b.status(space.id)).toMatchObject({ kind: 'in-step' });
 
   // B buys it in the shop; A sees the tick.
   await b.act((deps, id) => setBought(deps, id, 'a1', true));
-  b.wake();
-  await settle();
-  a.wake();
-  await settle();
+  await b.wake();
+  await a.wake();
   expect(a.state().entries[0]?.bought).toBeDefined();
 
   // A clears; the entry is gone on B too.
   await a.act((deps, id) => clearBought(deps, id));
-  a.wake();
-  await settle();
-  b.wake();
-  await settle();
+  await a.wake();
+  await b.wake();
   expect(b.state().entries).toEqual([]);
   a.stop();
   b.stop();
@@ -198,18 +190,13 @@ test('two people adding offline both keep their entries; the same thing stands t
   await a.act((deps, id) => addToList(deps, id, { name: 'Butter' }));
   await b.act((deps, id) => addToList(deps, id, { name: 'butter' }));
   await b.act((deps, id) => addToList(deps, id, { name: 'Tea' }));
-  a.wake();
-  b.wake();
-  await settle();
+  await Promise.all([a.wake(), b.wake()]);
   expect(a.status(a.state().space?.id ?? '')).toMatchObject({ kind: 'failed' });
   expect(a.state().entries.map((e) => e.name)).toEqual(['Butter']);
   storage.state.down = false;
-  a.wake();
-  await settle();
-  b.wake();
-  await settle();
-  a.wake();
-  await settle();
+  await a.wake();
+  await b.wake();
+  await a.wake();
   const namesOf = (app: App): string[] =>
     app
       .state()
@@ -225,21 +212,16 @@ test('two people adding offline both keep their entries; the same thing stands t
 test('one ticks while the other edits the same entry offline: the later write wins whole', async () => {
   const { storage, a, b } = await twoDevices();
   await a.act((deps, id) => addToList(deps, id, { name: 'Bread' }));
-  a.wake();
-  await settle();
-  b.wake();
-  await settle();
+  await a.wake();
+  await b.wake();
   storage.state.down = true;
   await a.act((deps, id) => setBought(deps, id, 'a1', true));
   // B writes later (the injected clock only moves forward).
   await b.act((deps, id) => addToList(deps, id, { name: 'bread', amount: '2' }));
   storage.state.down = false;
-  a.wake();
-  await settle();
-  b.wake();
-  await settle();
-  a.wake();
-  await settle();
+  await a.wake();
+  await b.wake();
+  await a.wake();
   for (const app of [a, b]) {
     expect(app.state().entries).toHaveLength(1);
     expect(app.state().entries[0]).toMatchObject({ id: 'a1', amount: '2' });
@@ -261,7 +243,6 @@ test('the app syncs at the start and soon after a change, never on an interval',
     clearTimer: () => undefined,
   });
   await app.load();
-  await settle();
   expect(storage.state.reads).toBeGreaterThan(0);
   // No timer waits for an interval: only what a change asks for.
   expect(timers).toEqual([]);
@@ -270,9 +251,7 @@ test('the app syncs at the start and soon after a change, never on an interval',
   expect(timers.map((t) => t.ms)).toEqual([CHANGE_DELAY_MS]);
   expect(storage.state.reads).toBe(reads);
   timers[0]?.fn();
-  await settle();
-  expect(storage.state.writes).toBeGreaterThan(0);
-  expect(app.status(space.id)).toMatchObject({ kind: 'in-step' });
+  await until(() => storage.state.writes > 0 && app.status(space.id)?.kind === 'in-step');
   app.stop();
 });
 
@@ -290,8 +269,7 @@ test('with syncing by itself off, nothing is sent until the person asks', async 
   expect(app.autoSync()).toBe(false);
   await app.load();
   await app.act((deps, id) => addToList(deps, id, { name: 'Milk' }));
-  app.wake();
-  await settle();
+  await app.wake();
   expect(storage.state.reads + storage.state.writes).toBe(0);
   expect(timers).toEqual([]);
   await app.syncNow();
@@ -300,7 +278,7 @@ test('with syncing by itself off, nothing is sent until the person asks', async 
   const writes = storage.state.writes;
   await app.act((deps, id) => addToList(deps, id, { name: 'Tea' }));
   expect(app.setAutoSync(true)).toBe(true);
-  await settle();
+  await until(() => storage.state.writes > writes);
   expect(prefs.get(KEYS.autoSync)).toBe('on');
   expect(storage.state.writes).toBeGreaterThan(writes);
   app.stop();

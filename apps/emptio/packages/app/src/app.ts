@@ -97,8 +97,11 @@ export interface App {
   setAutoSync(on: boolean): boolean;
   /** A client for a KitchenOwl server, to check an address and a token; null without `fetch`. */
   kitchenowlClient(url: string, token: string): KitchenowlClient | null;
-  /** The page came to the front or the connection is back: a run, if the app syncs by itself. */
-  wake(): void;
+  /**
+   * The page came to the front or the connection is back: a run, if the app syncs by itself.
+   * Settles when the reload and that run are done; the page does not wait for it.
+   */
+  wake(): Promise<void>;
   stop(): void;
 }
 
@@ -304,7 +307,7 @@ export function createApp(options: AppOptions): App {
     wake() {
       // A space may have been made, joined or given a storage in the Household app, and
       // another tab may have changed the list.
-      void load()
+      return load()
         .then(() => sync.refresh())
         .then(() => (autoSync() ? run() : undefined));
     },
