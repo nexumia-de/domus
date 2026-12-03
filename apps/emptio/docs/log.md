@@ -4,6 +4,10 @@
 
 - **Update**: `icon.svg`, `icon-maskable.svg`, the PNGs and the native `data/de.nexumia.Emptio.svg` show a white checklist (three ticks, three lines) on Green, as the family has it ([root design](../../../docs/design.md#icons)); the symbolic icon was already that. Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
 
+## 2026-12-03 (frame, issue 52)
+
+- **Update**: `.app-main` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.
+
 ## 2026-12-01 (the native app on the phone)
 
 - **Update**: [native Linux app](native-linux.md#what-is-not-checked): the Flatpak 0.3.0 from the shared repository started on the phone in a headless cage with empty data directories, at 360 x 720 and 720 x 360: first frame 3.2 s, 139 MB resident memory, no warnings ([owner checks](../../../docs/owner-checks.md#on-a-device)). Touch, swipe back and the on-screen keyboard were not tried.
