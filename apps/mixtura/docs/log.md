@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (tests wait for the stock, issue 80)
+
+- **Fix of tests** (`test/stock-state`, `stock-pending`, `stock-spaces`, `stock-spaces-rules`; the app was not changed): each started the first read of the stock and then slept a fixed 20 ms before asking for the state, so on a busy machine the read was not done and `ready` threw "stock not loaded", in a different test each run. They now wait with `untilStockReady` (`test/helpers.ts`, `vi.waitFor`, 5 ms steps, fail after 4 s with that sentence, inside vitest's 5 s per test; with 20 s a read that never finished showed only the bare test timeout); the 40 ms pause after a re-read in "a read asked for while a mark is being written shows the mark" waits the same way. Seen: with 12 busy loops on 4 CPUs (load about 10), the four files failed in 4 of 4 runs before and passed in 10 of 10 runs after. Not changed: the pauses of 20 ms in `stock-pending` that wait for a write that never comes (a negative check, it cannot fail from slowness) and the 15 ms of the slow store, which is the thing under test. Not proved: slower machines than this one, or the CI runners under their own load.
+
 ## 2026-12-03 (frame, issue 52)
 
 - **Update**: `.pane-scroll` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.

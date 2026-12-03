@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { IDBFactory } from 'fake-indexeddb';
+import { vi } from 'vitest';
 import { openLocalStore, parseSeed, type LocalStore, type StoreOptions } from '../src/store';
 import type { Affinity, Ingredient, Spec, Template } from '../src/store';
 import { createMemoryStore, type Store as SharedStore } from '@nexumia-de/hospes';
@@ -42,6 +43,19 @@ export const stockData = (local: LocalStore | null, shared: SharedStore): AppDat
       stop: () => undefined,
     },
   }) as unknown as AppData;
+
+/**
+ * Waits until the first read of the stock has finished: the test code reads the state only after
+ * it is `ready`, never after a fixed time. Gives up after 4 s, inside vitest's 5 s per test, so a
+ * read that never finishes fails with "stock not loaded" instead of a bare test timeout.
+ */
+export const untilStockReady = (read: () => { kind: string }): Promise<void> =>
+  vi.waitFor(
+    () => {
+      if (read().kind !== 'ready') throw new Error('stock not loaded');
+    },
+    { timeout: 4_000, interval: 5 },
+  );
 
 /** Puts a space on the device; without a storage it is on this device only. */
 export async function putSpace(
