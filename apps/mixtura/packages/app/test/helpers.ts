@@ -45,15 +45,16 @@ export const stockData = (local: LocalStore | null, shared: SharedStore): AppDat
   }) as unknown as AppData;
 
 /**
- * Waits until the first read of the stock has finished, however long the machine takes: the
- * test code reads the state only after it is `ready`, never after a fixed time.
+ * Waits until the first read of the stock has finished: the test code reads the state only after
+ * it is `ready`, never after a fixed time. Gives up after 4 s, inside vitest's 5 s per test, so a
+ * read that never finishes fails with "stock not loaded" instead of a bare test timeout.
  */
 export const untilStockReady = (read: () => { kind: string }): Promise<void> =>
   vi.waitFor(
     () => {
       if (read().kind !== 'ready') throw new Error('stock not loaded');
     },
-    { timeout: 20_000, interval: 5 },
+    { timeout: 4_000, interval: 5 },
   );
 
 /** Puts a space on the device; without a storage it is on this device only. */
