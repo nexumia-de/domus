@@ -79,6 +79,15 @@ export function memoryPrefs(initial: Record<string, string> = {}): Prefs {
   });
 }
 
+/** A store whose reads take a turn of the event loop, as IndexedDB's do, not a microtask. */
+export function slowReads(store: Store): Store {
+  return {
+    ...store,
+    readCollection: (space, name) =>
+      new Promise((r) => setTimeout(r, 1)).then(() => store.readCollection(space, name)),
+  };
+}
+
 /** Timers that never fire by themselves: a test asks for cycles itself. */
 export const noTimers = { setTimer: () => 0, clearTimer: () => undefined };
 

@@ -118,6 +118,9 @@ export function createApp(options: AppOptions): App {
     for (const listener of [...listeners]) listener();
   };
 
+  /** The read that records another device wrote asked for; a run settles after it. */
+  let reread: Promise<void> = Promise.resolve();
+
   const sync: CollectionSync = createCollectionSync({
     store,
     collections: COLLECTIONS,
@@ -126,7 +129,7 @@ export function createApp(options: AppOptions): App {
     // The app decides when to sync: the run below, never on an interval.
     manual: true,
     // Records another device changed are read again; a status change only redraws.
-    onChange: (what) => (what === 'records' ? void load() : tell()),
+    onChange: (what) => (what === 'records' ? void (reread = load()) : tell()),
     ...(options.isOnline ? { isOnline: options.isOnline } : {}),
     ...(options.setTimer ? { setTimer: options.setTimer } : {}),
     ...(options.clearTimer ? { clearTimer: options.clearTimer } : {}),
@@ -197,7 +200,10 @@ export function createApp(options: AppOptions): App {
     }
   }
 
-  /** A run of every space; one at a time, and a request during one runs one more after it. */
+  /**
+   * A run of every space; one at a time, and a request during one runs one more after it. Settles
+   * when the list another device changed is read again.
+   */
   function run(): Promise<void> {
     if (running) {
       again = true;
@@ -207,6 +213,7 @@ export function createApp(options: AppOptions): App {
       do {
         again = false;
         await runAll();
+        await reread;
       } while (again && !stopped);
     })().finally(() => {
       running = undefined;

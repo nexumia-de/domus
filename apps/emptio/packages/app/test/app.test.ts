@@ -16,6 +16,7 @@ import {
   now,
   putSpace,
   sharedSpace,
+  slowReads,
   type Adapter,
   until,
 } from './helpers';
@@ -141,8 +142,9 @@ async function twoDevices(): Promise<{
   const storeB = createMemoryStore();
   await storeA.putSpace(space);
   await storeB.putSpace(space);
-  const a = appOn(storeA, storage.adapter, memoryPrefs(), 'a');
-  const b = appOn(storeB, storage.adapter, memoryPrefs(), 'b');
+  // Reads that wait for the event loop, so a test cannot pass by the order of microtasks.
+  const a = appOn(slowReads(storeA), storage.adapter, memoryPrefs(), 'a');
+  const b = appOn(slowReads(storeB), storage.adapter, memoryPrefs(), 'b');
   await a.load();
   await b.load();
   return { space, storage, a, b };
