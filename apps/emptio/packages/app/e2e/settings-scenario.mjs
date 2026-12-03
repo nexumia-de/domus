@@ -110,25 +110,41 @@ export async function settingsStage(run, { page }) {
   );
   await ok(
     run,
-    'categories: opened from Settings, the back arrow leads back to Settings',
+    'categories: opened from Settings, Settings stays current and the back arrow leads back to it',
     async () => {
       await page
         .locator('main')
         .getByRole('link', { name: t.settings.categoriesOpen, exact: true })
         .click();
       await page.waitForSelector('.category');
+      const gear = page
+        .locator('.fr-header')
+        .getByRole('link', { name: t.nav.settings, exact: true });
+      const onCategories = await gear.getAttribute('aria-current');
       await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
       await page.waitForSelector('.choice');
-      return true;
+      return (
+        onCategories === 'page' &&
+        (await gear.getAttribute('aria-current')) === 'page' &&
+        (await page.evaluate(() => location.hash)) === '#/settings'
+      );
     },
   );
-  await ok(run, 'settings: the back arrow leads to the list', async () => {
-    await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
-    await page.waitForSelector('.screen-list');
-    await page.goto(`${server.origin}/#/settings`);
-    await page.waitForSelector('.choice');
-    return true;
-  });
+  await ok(
+    run,
+    'settings: the back arrow leads to the list, where Settings is not current',
+    async () => {
+      await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
+      await page.waitForSelector('.screen-list');
+      const current = await page
+        .locator('.fr-header')
+        .getByRole('link', { name: t.nav.settings, exact: true })
+        .getAttribute('aria-current');
+      await page.goto(`${server.origin}/#/settings`);
+      await page.waitForSelector('.choice');
+      return current === null;
+    },
+  );
 
   const auto = page.getByRole('switch', { name: t.settings.autoSync });
   await ok(run, 'settings: Sync automatically is a switch, on at first, 44 px high', async () => {

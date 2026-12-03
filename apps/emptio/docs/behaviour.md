@@ -31,7 +31,7 @@ the list, bottom = the input.**
   [frame](../../../packages/host/docs/frame.md)): the title of the page
   (Shopping list, Categories, Settings, the name of an entry), a back
   arrow on the left of every subpage, and on the right the small sync
-  icon and the gear for Settings. Categories is no icon: it is a section of Settings with a link (its back arrow leads back to Settings). There is
+  icon and the gear for Settings. Categories is no icon: it is a section of Settings with a link (its back arrow leads back to Settings, and the gear stays marked as the current page there). There is
   no bottom navigation. The body starts with content and never repeats
   the title. With several spaces (or a shared one) the list's header says
   which space it shows, under the title; several can be switched there.

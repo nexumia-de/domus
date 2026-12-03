@@ -148,7 +148,12 @@ if (root) {
       ...(subtitle ? { subtitle } : {}),
       actions: [sync.button, settingsLink],
     });
-    settingsLink.toggleAttribute('aria-current', route.name === 'settings');
+    // Categories is reached from Settings, so Settings stays the current destination there.
+    if (route.name === 'settings' || route.name === 'categories') {
+      settingsLink.setAttribute('aria-current', 'page');
+    } else {
+      settingsLink.removeAttribute('aria-current');
+    }
   }
 
   function show(focusHeading: boolean): void {
