@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-03: review of pull request 117 (app icons as one family, issue 53)
+
+- **Written by**: one agent (Claude Code): the new `icon.svg` and `icon-maskable.svg` of Culina and Emptio and their PNGs, Household's `src/icon.svg`, Culina's symbolic icon, Emptio's native icon, the changelog fragments, the icon rule in this file and the screenshots.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 53 and the rules, compared each glyph with the app's interface icon (Culina's `cook`, Emptio's symbolic icon), made the PNGs again with both icon scripts (byte for byte the committed ones), ran `npm run format:check`, `boundaries`, `check:mixtura`, `check:culina`, `check:emptio`, `check:domus`, `npm run e2e -w @domus/app` and `npm run e2e:site`, and looked at the four icons at 160, 48 and 32 px and masked to a circle on light and dark, and at Household's start page at 360 x 720 light and dark (the app cards show the new icons at 40 px).
+- **Findings, fixed**: the screenshots cut off the 48 px row after Culina (Emptio and Household not shown); taken again with every size and the maskable icons. Emptio's Flatpak installed a hand-kept copy `data/de.nexumia.Emptio.svg` while the rule says the native apps install the web app's `icon.svg`; the manifest now takes `../app/src/assets/icon.svg` as Culina's and Mixtura's do, and the copy is gone. Mixtura's maskable glass had a thinner stroke (24 x 0.8) than the family's other maskable glyphs (28 x 0.8); now 28, monochrome too, PNGs made again. The branch was behind `main` (pull request 116); `main` merged, the difference row of issue 52 stays removed.
+- **Findings, left**: none.
+- **Counts**: the checks above pass (tests: Mixtura 1677 + 514 + 13, Culina 1336 + 1450 + 26, Emptio 23 + 67 + 4, Household 73); both browser runs pass.
+- **Not verified by anyone**: a real launcher or home screen, the Flatpak build with the new icon on a device (CI builds it), the look, which the owner decides (issue 53).
+
 ## 2026-12-03: review of pull request 116 (frame: toast leaves room, sync icon, issue 52)
 
 - **Written by**: one agent (Claude Code, Sonnet 5.5): `--toast-space` in the frame's toaster, the bottom padding in Emptio's `.app-main` and Mixtura's `.pane-scroll`, the icon `FRAME_ICONS.local` and the word beside it, the browser checks and the docs.

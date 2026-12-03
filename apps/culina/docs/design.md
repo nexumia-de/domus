@@ -316,8 +316,8 @@ name; the gear in the header is such a button-like link and has one).
 Navigation icons are in `src/icons/icons.ts`: Start (a bowl), Cook (a pot), Notebook (an open
 book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header on a phone
 and at the bottom of the side rail). App icons are in `src/assets/`: `icon.svg` (rounded square,
-Beet with a notebook and a bookmark), `icon-maskable.svg` (full bleed,
-content inside the central 80 % safe zone); the PNGs (192, 512 and
+Beet with a white pot, the Cook icon, as the [family](../../../docs/design.md#icons) has it),
+`icon-maskable.svg` (full bleed, content inside the central 80 % safe zone); the PNGs (192, 512 and
 maskable 512) are made by `scripts/make-icons.mjs` with Playwright's
 Chromium and committed.
 

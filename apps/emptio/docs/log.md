@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (app icon, issue 53)
+
+- **Update**: `icon.svg`, `icon-maskable.svg`, the PNGs and so the native app's icon show a white checklist (three ticks, three lines) on Green, as the family has it ([root design](../../../docs/design.md#icons)); the symbolic icon was already that. The Flatpak installs the web app's `icon.svg` under the app id, as Culina and Mixtura do, instead of the copy `data/de.nexumia.Emptio.svg` (gone). Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
+
 ## 2026-12-03 (frame, issue 52)
 
 - **Update**: `.app-main` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.

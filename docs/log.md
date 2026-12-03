@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- **Update**: the app icons are one family (issue 53, [design](design.md#icons)): the same rounded square, the app's accent, one white line glyph from the 24 px grid; Culina a pot (was a sheet with a bookmark), Emptio a checklist (was a sheet with ticks), Household a house on Blue (was an outline on cream). Mixtura's glass is unchanged. Looked at as SVG and PNG at 192, 48 and 32 px and as a circle mask in Chromium; no device, no launcher. The owner decides the look.
 - **Update**: [design](design.md): the frame's toast leaves room under the last row and the sync icon of "on this device only" is no phone (issue 52); the difference row is gone. [Frame](../packages/host/docs/frame.md).
 
 ## 2026-12-02
