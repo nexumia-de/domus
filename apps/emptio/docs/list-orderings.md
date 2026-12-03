@@ -20,7 +20,8 @@ writes the list at the same time is in the list package's table
 [list orderings across apps](../../../packages/list/docs/orderings.md).
 Tests are named as `file` › 'name'; they are in
 `packages/app/test/` unless said otherwise. All of them use the memory
-store, an injected clock and a storage in memory.
+store (in the two-device tests with reads that wait for the event loop),
+an injected clock and a storage in memory.
 
 | Ordering                                                                                       | Intended behaviour                                                                                                                 | Pinned by                                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -50,3 +51,4 @@ store, an injected clock and a storage in memory.
 | Two apps start at the same moment on a new device                                              | Each may make a `Home` space; the person sees two and removes one (host package)                                                   | **not handled**, see the host's table                                                                                                                           |
 | A change arrives by sync while the entry screen is open                                        | What is typed stays; Save writes the form over the newer entry (the later write wins whole)                                        | **not pinned**                                                                                                                                                  |
 | A cycle brings records while a tick box has the focus                                          | The list is redrawn and the focus returns to the same entry's box                                                                  | **not pinned** (the browser check clicks, it does not hold the focus across a cycle)                                                                            |
+| A run pulls records another device wrote; the list is read again after the pull                | The run (and so `wake()` and Sync now) settles only after that read, so what follows sees the pulled list                          | `app.test.ts` › 'two devices share a list: an entry, a tick, a clearing and a category travel' (reads wait for the event loop)                                  |

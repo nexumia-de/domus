@@ -97,8 +97,11 @@ export interface App {
   setAutoSync(on: boolean): boolean;
   /** A client for a KitchenOwl server, to check an address and a token; null without `fetch`. */
   kitchenowlClient(url: string, token: string): KitchenowlClient | null;
-  /** The page came to the front or the connection is back: a run, if the app syncs by itself. */
-  wake(): void;
+  /**
+   * The page came to the front or the connection is back: a run, if the app syncs by itself.
+   * Settles when the reload and that run are done; the page does not wait for it.
+   */
+  wake(): Promise<void>;
   stop(): void;
 }
 
@@ -115,6 +118,9 @@ export function createApp(options: AppOptions): App {
     for (const listener of [...listeners]) listener();
   };
 
+  /** The read that records another device wrote asked for; a run settles after it. */
+  let reread: Promise<void> = Promise.resolve();
+
   const sync: CollectionSync = createCollectionSync({
     store,
     collections: COLLECTIONS,
@@ -123,7 +129,7 @@ export function createApp(options: AppOptions): App {
     // The app decides when to sync: the run below, never on an interval.
     manual: true,
     // Records another device changed are read again; a status change only redraws.
-    onChange: (what) => (what === 'records' ? void load() : tell()),
+    onChange: (what) => (what === 'records' ? void (reread = load()) : tell()),
     ...(options.isOnline ? { isOnline: options.isOnline } : {}),
     ...(options.setTimer ? { setTimer: options.setTimer } : {}),
     ...(options.clearTimer ? { clearTimer: options.clearTimer } : {}),
@@ -194,7 +200,10 @@ export function createApp(options: AppOptions): App {
     }
   }
 
-  /** A run of every space; one at a time, and a request during one runs one more after it. */
+  /**
+   * A run of every space; one at a time, and a request during one runs one more after it. Settles
+   * when the list another device changed is read again.
+   */
   function run(): Promise<void> {
     if (running) {
       again = true;
@@ -204,6 +213,7 @@ export function createApp(options: AppOptions): App {
       do {
         again = false;
         await runAll();
+        await reread;
       } while (again && !stopped);
     })().finally(() => {
       running = undefined;
@@ -304,7 +314,7 @@ export function createApp(options: AppOptions): App {
     wake() {
       // A space may have been made, joined or given a storage in the Household app, and
       // another tab may have changed the list.
-      void load()
+      return load()
         .then(() => sync.refresh())
         .then(() => (autoSync() ? run() : undefined));
     },
