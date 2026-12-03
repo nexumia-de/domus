@@ -1,7 +1,7 @@
 /**
  * Hash router: Cook #/cook, the one list of every dish (docs/decisions/cook-screen.md), which is
  * also the default route; the old addresses #/start, #/cook/use-up and #/classics[/<country>]
- * (redirected by main.ts, without a new history entry), the classic #/classic/<id>[/cook], #/ratios[/<templateId>], #/components[/<id>], #/dishes[/<id>], #/settings, and the
+ * (redirected by main.ts, without a new history entry), the classic #/classic/<id>[/cook], #/ratios[/<templateId>], the technique pages #/techniques[/<id>], #/components[/<id>], #/dishes[/<id>], #/settings, and the
  * editors #/components/new, #/components/<id>/edit, #/dishes/new, #/dishes/<id>/edit, the random pick
  * #/dishes/random, and the
  * history screens #/components/<id>/history, #/dishes/<id>/history, the import screen
@@ -12,6 +12,7 @@ export const ROUTES = [
   'classics',
   'classic',
   'ratios',
+  'techniques',
   'components',
   'dishes',
   'cook',
@@ -66,6 +67,7 @@ export const navEntryFor = (
     case 'components':
       return 'notebook';
     case 'ratios':
+    case 'techniques':
       return 'ratios';
     case 'settings':
       return undefined;
@@ -78,6 +80,7 @@ export const USE_UP = 'use-up';
 /** Routes whose hash may carry one more segment (a template, component or dish id). */
 const WITH_PARAM: readonly Route[] = [
   'ratios',
+  'techniques',
   'components',
   'dishes',
   'stock',

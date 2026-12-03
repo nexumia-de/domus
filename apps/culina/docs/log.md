@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-03 (technique pages, issue 72)
+
+- **Built** ([behaviour](behaviour.md#technique-pages)): a page per technique at `#/techniques/<id>` and a list at `#/techniques`, both under Ratios: the note with its sources, whether it is learned (the step's own skill record), and "Dishes that practise it", derived from the steps of the shipped dishes and frames and the dishes of the notebook and narrowed by the one dish filter. The technique note and the learning point link to the page. Nothing new is stored.
+- **Not built**: the reaction a technique causes and its heat. The shipped technique data has neither, and the issue says to leave out what is missing; they are data work with sources.
+- **Decided by the agent**, for the owner's review: the list sits under Ratios, as the issue names it, until the shared navigation of issue 50 places learning; the pages count a dish by the techniques its steps name, with nothing read as ready in stock.
+- **Tests**: `test/technique-pages.test.ts` (the lists the shipped data gives, a control for the four techniques no dish uses, the filter, an own dish), `e2e/technique-pages.mjs` (English and German at 360 px). Screenshots at 360 px (light, dark, German) and 1000 px. Not proved: a real device, a screen reader.
+- **Review** ([reviews](../../../docs/reviews.md)): the filter line named "your dish filter", which the app calls nowhere; it now names the choices under "What you feel like", as the random pick does. The dishes of a page stand by name, as the list does. e2e also checks the "Learned" mark in the list and the link on a cooking step and back to that step.
+
 ## 2026-12-03 (a dish keeps its destination, issue 54)
 
 - **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.

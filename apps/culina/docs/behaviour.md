@@ -1418,12 +1418,58 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   shipped recipes and 13 of the 13 frames get one (the rest name no technique);
   the count is pinned in `test/learning-point.test.ts`, so a new dish that
   changes it makes the test fail until this line is updated.
-- **Not here:** no model, no choice by the day or by chance, no page of the
-  technique (issues 71 and 72 add it and the point will link to it
-  then), not in the native Linux app. Checked at 360 x 720 in English and
+- **Not here:** no model, no choice by the day or by chance, not in the
+  native Linux app. The block and the technique note link to the technique's
+  page (issue 72, [technique pages](#technique-pages)). Checked at 360 x 720 in English and
   German in `e2e/learning-point.mjs`; not checked: a real phone, a screen
   reader, or an own dish (the screen is the same code as the shipped dish's;
   its steps carry the technique as in the existing own-dish checks).
+
+## Technique pages
+
+Built on 2026-12-03 (issue 72, [frameworks](decisions/frameworks.md), point 5).
+Nothing new is stored: the page reads the technique as shipped, the skill state
+and the steps of the dishes ([data model](data-model.md#skill-state)).
+
+- **Where.** `#/techniques` is the list of every technique, one link each with
+  the number of dishes that practise it and the mark "Learned"; `#/techniques/<id>`
+  is one technique. Both stand under the Ratios destination of the navigation
+  (the bar and the rail mark it) and are reached from the "More about …" link
+  of a technique note (on a step, on the dish page) and of the learning point,
+  and from the link "Techniques" at the top of the Ratios list. An id the content
+  does not know shows the list with a note.
+- **The page** (`src/screens/technique-page.ts`): the name, "What it does" (the
+  note as the steps show it: what to watch, "Why, and where it comes from" with
+  the evidence level and the sources behind a tap), whether it is learned with
+  the one button that changes it ("I know this", "Teach again": the same skill
+  record as the step's button), and "Dishes that practise it".
+- **The dishes** (`src/techniques/practising.ts`, pure, and
+  `src/techniques/dishes.ts`): every dish whose steps name the technique,
+  derived anew each time: the shipped dishes and frames as the cook chose their
+  fillings, and the dishes of the notebook through the steps of their
+  components and their own, with nothing read as ready in stock. They pass the
+  one dish filter ("Without meat and fish", "Without shopping" and the rest),
+  and the page and the list name the choices that are on, as "What you feel
+  like" calls them. A technique no dish names says "No
+  dish practises this technique yet."; one whose dishes the filter hides says
+  so in other words.
+- **Reaction and heat are not shown.** The shipped technique data has neither a
+  reaction (browning, emulsion, setting) nor a heat (pan, oven, water) with a
+  source, and the issue says missing fields are left out, not invented. They are
+  data work with sources (issue 32 surveyed the sources); when a technique file
+  gets the fields, the page needs a line for each.
+- **What the data gives** (2026-12-03, pinned in `test/technique-pages.test.ts`):
+  41 techniques; shaping dumplings is practised by the three potato dumplings,
+  searing by five dishes (a frame among them), all with meat, baking by nine
+  (seven without meat and fish); brining, deep-frying, resting meat and the warm
+  emulsion sauce by none yet.
+- **Checked** at 360 x 720 in English and German in `e2e/technique-pages.mjs`:
+  the link from the learning point, the dishes of searing, the filter leaving
+  none, a technique no dish uses, "I know this" and "Teach again", the list
+  under Ratios with its "Learned" mark, the link on a step while cooking and
+  back to that step, an unknown address; targets of 44 px, no horizontal scroll. Not
+  checked: a real phone, a screen reader, an own dish on the page (the
+  derivation is tested).
 
 ## Favourites
 
