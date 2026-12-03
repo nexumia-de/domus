@@ -1,7 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { initialState } from '../src/app-state';
-import { connect } from '../src/data';
+import { connect, type Connection } from '../src/data';
 import { LEGACY_KEY, loadPrefs } from '../src/prefs';
 import { createStore } from '../src/state';
 
@@ -12,6 +12,7 @@ import { createStore } from '../src/state';
 
 const COPY = 'mixtura.prefs-copy';
 const items = new Map<string, string>();
+const connections: Connection[] = [];
 
 beforeEach(() => {
   items.clear();
@@ -23,11 +24,15 @@ beforeEach(() => {
   });
   vi.stubGlobal('fetch', async () => ({ ok: false, status: 404 }));
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  for (const connection of connections.splice(0)) connection.data.local()?.close();
+  vi.unstubAllGlobals();
+});
 
 async function start() {
   const app = createStore(initialState('#/drinks', loadPrefs()));
   const connection = connect(app);
+  connections.push(connection);
   await connection.ready;
   return { app, connection };
 }
@@ -42,6 +47,8 @@ test('the start that migrates the old preferences writes the copy and removes th
   expect(loadPrefs()).toEqual({ theme: 'dark', units: 'imperial' });
 });
 
+// Passes without the start's write too: the state changes from the defaults, so the
+// subscriber writes the copy. Kept as the neighbouring case.
 test('a start whose store holds a theme but whose copy is missing writes the copy again', async () => {
   items.set(LEGACY_KEY, JSON.stringify({ theme: 'light', units: 'us' }));
   await start();
@@ -53,4 +60,10 @@ test('a start whose store holds a theme but whose copy is missing writes the cop
 test('a start that finds nothing stored writes the defaults', async () => {
   await start();
   expect(JSON.parse(items.get(COPY) ?? 'null')).toEqual({ theme: 'system', units: 'metric' });
+});
+
+test('a change of the theme writes only theme and units to the copy', async () => {
+  const { app } = await start();
+  app.set({ theme: 'dark' });
+  expect(JSON.parse(items.get(COPY) ?? 'null')).toEqual({ theme: 'dark', units: 'metric' });
 });

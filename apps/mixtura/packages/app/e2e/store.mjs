@@ -231,7 +231,9 @@ const spacesSetting = (page) =>
     'the preferences were imported and no places setting is left',
   );
   expect(
-    await page.evaluate(() => localStorage.getItem('mixtura.prefs-copy')),
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('mixtura.prefs-copy') ?? 'null')?.theme === 'dark',
+    ),
     'the copy for the first paint holds the migrated theme before the reload',
   );
   await page.reload();
