@@ -375,6 +375,13 @@ export {
   isCalendarDay,
 } from './cooked/cooked';
 export type { CookedRecord } from './cooked/cooked';
+export {
+  monthsBefore,
+  VARIETY_LONG_MONTHS,
+  VARIETY_YEAR_MONTHS,
+  varietyOf,
+} from './variety/variety';
+export type { Variety, VarietyDish, VarietyKind } from './variety/variety';
 export { inSeason, seasonalDishes, seasonKey, seasonOf } from './season/season';
 export type {
   ParentOf as SeasonParentOf,

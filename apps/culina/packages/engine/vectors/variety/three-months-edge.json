@@ -1,0 +1,51 @@
+{
+  "id": "three-months-edge",
+  "description": "Exactly three months ago is not yet a long time; the day before is",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "day": "2026-09-03",
+        "cuisine": "it",
+        "techniques": []
+      },
+      {
+        "day": "2026-09-02",
+        "cuisine": "fr",
+        "techniques": []
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [
+        {
+          "id": "fr",
+          "count": 1
+        },
+        {
+          "id": "it",
+          "count": 1
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "fr",
+          "last": "2026-09-02"
+        }
+      ]
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [],
+      "notForLong": []
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

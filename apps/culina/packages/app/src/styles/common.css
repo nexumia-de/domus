@@ -202,8 +202,8 @@ td.num {
   white-space: nowrap;
 }
 
-/* The parts of a destination (Cook: with what I have, classics; Notebook: components, dishes): equal
-   links in one bordered row. The current one has a bar and bold text as well as a tint. */
+/* The parts of a destination (Cook: with what I have, classics; Notebook: components, dishes): links of
+   about equal width in one bordered row (a long word gets the room it needs). The current one has a bar and bold text as well as a tint. */
 .section-tab-list {
   display: flex;
   margin: 0 0 var(--sp-3);
@@ -215,7 +215,7 @@ td.num {
 }
 
 .section-tab-list li {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
 }
 

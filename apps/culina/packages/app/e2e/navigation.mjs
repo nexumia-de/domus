@@ -15,7 +15,7 @@ const LANGS = {
     names: ['Cook', 'Notebook', 'Ratios'],
     settings: 'Settings',
     stockLink: 'What is there',
-    notebookParts: ['Components', 'Dishes'],
+    notebookParts: ['Components', 'Dishes', 'Variety'],
     titles: {
       cook: 'Cook',
       stock: 'What is there',
@@ -29,7 +29,7 @@ const LANGS = {
     names: ['Kochen', 'Notizbuch', 'Verhältnisse'],
     settings: 'Einstellungen',
     stockLink: 'Vorrat',
-    notebookParts: ['Komponenten', 'Gerichte'],
+    notebookParts: ['Komponenten', 'Gerichte', 'Vielfalt'],
     titles: {
       cook: 'Kochen',
       stock: 'Vorrat',
