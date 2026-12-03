@@ -2,8 +2,9 @@
 // bottom bar, Settings as a gear in the header, in English and German, at 320 and 360 px (and, with
 // E2E_WIDE_FONT=1, in the wide font the CI runner has). Each label is on one line and nothing is cut
 // off. The Notebook carries its two parts at the top; Cook is one screen with no parts and no views,
-// with the way to the stock. Every address of Cook marks Cook, every dish (own or shipped) marks the
-// Notebook. The old addresses #/start, #/cook/use-up and #/classics land on Cook without a new
+// with the way to the stock. Every address of Cook marks Cook; a dish screen (own or shipped) keeps
+// the destination it was opened from, a reload and the way back included (see `opened`); by address
+// a shipped dish marks Cook. The old addresses #/start, #/cook/use-up and #/classics land on Cook without a new
 // history entry. Every former destination is reachable from Cook in at most two taps, the stock
 // from anywhere in two.
 import { check, watch } from './harness.mjs';
@@ -209,14 +210,14 @@ const parts = async (browser, origin, lang, width) => {
     (await current()).join() === L.names[0] && (await page.locator('.cook-tab').count()) === 0,
     `${label} #/stock: the stock is its own screen under ${L.names[0]} (${await current()})`,
   );
-  // The other addresses of Cook mark Cook; a shipped dish and its cooking mode mark the Notebook,
-  // as an own dish does.
+  // The other addresses of Cook mark Cook, a shipped dish and its cooking mode opened by address
+  // too (the list its back link leads to).
   for (const [route, name] of [
     ['cook/not-an-ingredient/with', L.names[0]],
     ['stock/add', L.names[0]],
     ['stock/not-an-item/edit', L.names[0]],
-    ['classic/sauerbraten', L.names[1]],
-    ['classic/sauerbraten/cook', L.names[1]],
+    ['classic/sauerbraten', L.names[0]],
+    ['classic/sauerbraten/cook', L.names[0]],
   ]) {
     await goAny(page, origin, route);
     check(
@@ -243,6 +244,133 @@ const parts = async (browser, origin, lang, width) => {
       .locator('.section-tab')
       .evaluateAll((n) => n.filter((x) => x.getBoundingClientRect().height < 44).length);
     check(small === 0, `${label} #/${route}: the tabs are at least 44 px high`);
+  }
+  await context.close();
+};
+
+/**
+ * A dish screen keeps the destination it was opened from: from Cook's list (a shipped or an own
+ * dish) Cook stays marked, from the Notebook's Dishes (own dishes) the Notebook, also through the
+ * cooking mode, a reload, the browser's back and a trip to another destination and back. Opened by
+ * address, a shipped dish is under Cook and an own dish under the Notebook.
+ */
+const opened = async (browser, origin, lang) => {
+  const L = LANGS[lang];
+  const label = `${lang} opened from`;
+  const { context, page } = await open(browser, origin, lang, 360);
+  const query = '?no-sw&e2e-store';
+  const current = async () =>
+    (
+      await page
+        .locator('nav .nav-link[aria-current="page"]:visible')
+        .evaluateAll((n) => n.map((x) => x.textContent))
+    ).join();
+  const marks = async (prefix, want, name) => {
+    // The shell marks the history entry (culinaScreen) and the bar once the screen is drawn.
+    await page.waitForFunction(
+      (p) =>
+        location.hash.startsWith(p) &&
+        history.state?.culinaScreen !== undefined &&
+        document.querySelector('nav .nav-link[aria-current="page"]') !== null,
+      prefix,
+    );
+    const got = await current();
+    check(got === want, `${label} ${name}: ${hashOf(page)} marks ${got}, expected ${want}`);
+  };
+  // An own dish, kept in the notebook of this page's store.
+  await page.goto(`${origin}/${query}#/ratios`);
+  await page.getByRole('heading', { level: 1 }).first().waitFor();
+  const put = await page.evaluate(async () => {
+    const opened = await globalThis.__culinaStore;
+    await opened.store.put('ingredients', {
+      id: 'e2e-butter',
+      name: 'Farm butter',
+      names: { de: { name: 'Bauernbutter', source: 'e2e' } },
+      parentId: 'fdc-173410',
+    });
+    const done = await opened.store.put('dishes', {
+      id: 'e2e-own-dish',
+      name: 'Own dish',
+      portions: 2,
+      version: { family: 'e2e-own-dish', date: '2026-05-01' },
+      slots: [
+        {
+          key: 's1',
+          role: 'main',
+          ref: { kind: 'ingredient', id: 'e2e-butter' },
+          amount: { value: 60, unit: 'g' },
+        },
+      ],
+    });
+    return done.ok ? 'ok' : JSON.stringify(done.error);
+  });
+  check(put === 'ok', `${label}: an own dish is stored (${put})`);
+  for (const [list, listName, row, prefix, want, other] of [
+    ['cook', L.titles.cook, 'a.dish-row[href^="#/classic/"]', '#/classic/', L.names[0], L.names[1]],
+    [
+      'cook',
+      L.titles.cook,
+      'a.dish-row[href="#/dishes/e2e-own-dish"]',
+      '#/dishes/',
+      L.names[0],
+      L.names[1],
+    ],
+    [
+      'dishes',
+      L.titles.dishes,
+      'a[href="#/dishes/e2e-own-dish"]',
+      '#/dishes/',
+      L.names[1],
+      L.names[0],
+    ],
+  ]) {
+    const name = `from ${list}, ${prefix}`;
+    await page.goto(`${origin}/${query}#/${list}`);
+    await page.getByRole('heading', { level: 1, name: listName, exact: true }).waitFor();
+    const link = page.locator(row).first();
+    await link.waitFor();
+    await link.click();
+    await marks(prefix, want, name);
+    const dishHash = hashOf(page);
+    await page.reload();
+    await marks(prefix, want, `${name}, after a reload`);
+    // The cooking mode, reached from the dish: the same destination.
+    await page.evaluate((hash) => (location.hash = `${hash}/cook`), dishHash);
+    await page.waitForFunction((hash) => location.hash === `${hash}/cook`, dishHash);
+    await marks(prefix, want, `${name}, cooking mode`);
+    await page.goBack();
+    await page.waitForFunction((hash) => location.hash === hash, dishHash);
+    await marks(prefix, want, `${name}, back from the cooking mode`);
+    // Another destination, then the browser's back to the dish: it still marks where it came from.
+    await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${other}$`) }).click();
+    await page.waitForFunction((hash) => location.hash !== hash, dishHash);
+    await page.waitForFunction(
+      (text) =>
+        document.querySelector('nav .nav-link[aria-current="page"]:not([hidden])')?.textContent ===
+        text,
+      other,
+    );
+    await page.goBack();
+    await marks(prefix, want, `${name}, after the navigation and back`);
+    check(hashOf(page) === dishHash, `${label} ${name}: back is the dish (${hashOf(page)})`);
+  }
+  // By address: no note, the list the back link leads to; also after a trip to Ratios and back.
+  for (const [hash, prefix, want] of [
+    ['classic/sauerbraten', '#/classic/', L.names[0]],
+    ['dishes/e2e-own-dish', '#/dishes/', L.names[1]],
+  ]) {
+    await page.goto('about:blank');
+    await page.goto(`${origin}/${query}#/${hash}`);
+    await marks(prefix, want, `by address ${hash}`);
+    await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${L.names[2]}$`) }).click();
+    await page.waitForFunction(
+      (text) =>
+        document.querySelector('nav .nav-link[aria-current="page"]:not([hidden])')?.textContent ===
+        text,
+      L.names[2],
+    );
+    await page.goBack();
+    await marks(prefix, want, `by address ${hash}, after the navigation and back`);
   }
   await context.close();
 };
@@ -328,6 +456,7 @@ export const navigation = async (browser, server) => {
       await gear(browser, origin, lang, width);
       await parts(browser, origin, lang, width);
     }
+    await opened(browser, origin, lang);
     await taps(browser, origin, lang);
     await rail(browser, origin, lang);
   }

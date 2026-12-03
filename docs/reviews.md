@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-03: review of pull request 118 (Culina: a dish keeps the destination it was opened from, issue 54)
+
+- **Written by**: one agent (Claude Code): `isDishScreen` and `navEntryFor(route, param, openedFrom)` in `src/router.ts`, the note `navFrom` in the history state in `src/shell/shell.ts`, `setCurrent` in `src/shell/nav.ts`, the unit tests, the check `opened` in `e2e/navigation.mjs` and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 54 and the rules, ran a code review (one forked reviewer) and checked each finding in the code or a browser, ran `check:culina`, the navigation e2e alone and `npm run e2e -w culina`.
+- **Findings, fixed**: a dish opened by address (the first screen of a page) noted nothing in its history entry, so after a tap on another destination and the browser's back it took that destination (a shipped dish under Ratios). The destination is now noted for every dish screen, the default included; the new check "by address …, after the navigation and back" fails on the pull request's head 96b9f987 (4 of 4, English and German) and passes now, the other checks of `opened` pass on both. `#/classic` without a dish counted as a dish screen; the back from the cooking mode was checked before the hash had gone back; the note was written again when the entry held it.
+- **Findings, left**: an address typed while the app is open (a hash change) takes the destination of the screen before it, not the default; `navFrom` sits beside list-return's `fromList`, so a dish reached from another dish may stand under Cook while its "Back to the list" leads to the Notebook; the checks in `parts` that open `#/classic/sauerbraten` follow a screen under Cook, so they do not prove the default (the checks in `opened` do).
+- **Counts**: `check:culina` passes (engine 1336 tests, app 1451, native 26); `npm run e2e -w culina` passes (2609 checks "ok", none failing).
+- **Not verified by anyone**: a real phone; a dish opened through a link inside another screen (a component, "goes with") in a browser; a screen reader.
+
 ## 2026-12-03: review of pull request 116 (frame: toast leaves room, sync icon, issue 52)
 
 - **Written by**: one agent (Claude Code, Sonnet 5.5): `--toast-space` in the frame's toaster, the bottom padding in Emptio's `.app-main` and Mixtura's `.pane-scroll`, the icon `FRAME_ICONS.local` and the word beside it, the browser checks and the docs.

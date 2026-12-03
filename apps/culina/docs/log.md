@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-03 (a dish keeps its destination, issue 54)
+
+- **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.
+- **Tests**: `test/router-cook.test.ts`, `test/classics-view.test.ts`, `e2e/navigation.mjs` (from Cook and from Dishes: after the tap, a reload, the cooking mode, back from it, and the navigation and back, in English and German). Not proved: a real phone; a dish opened through a link inside another screen (a component, "goes with") was not driven in the browser. No new screen: no screenshots.
+- **Fixed in review**: a dish opened by address noted nothing, so after a trip to another destination and the browser's back it stood under that destination; the default is now noted as well (`e2e/navigation.mjs`, "by address …, after the navigation and back"). `#/classic` without a dish is no dish screen.
+
 ## 2026-12-02 (today's ideas, issue 23)
 
 - **Built** ([behaviour](behaviour.md#todays-ideas)): a section "Ideas for today" at the top of Cook with up to three dishes and a reason each: proven (a favourite or a "Good" dish last cooked at least 28 days ago; else an own dish), new but close (never cooked, like a dish cooked or a favourite, by `likeness`), in season (by the season table). Seeded by the day, so the ideas are the same all day; "Other ideas" draws the next round. The one dish filter narrows them and a line says so; a "Not for me" verdict keeps a dish out. No new stored data. `src/dishes/ideas.ts` (pure), `src/season/produce.ts`, `src/screens/cook/ideas.ts`.
