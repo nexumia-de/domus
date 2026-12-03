@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-03 (variety, issue 73)
+
+- **Built** ([behaviour](behaviour.md#variety)): the part Variety of the Notebook at `#/variety`: this year's cooked dishes by cuisine, frame and technique, and "Not for a long time" with a link to the dishes of each value. Derived from the days kept, the steps and the one dish filter; nothing stored; `varietyOf` in the engine takes `today`.
+- **Decided by the agent**, for the owner's review: "this year" is the last 12 months, not the calendar year; "not for a long time" is more than 3 months (both constants in the engine); the one dish filter applies; the part sits in the Notebook as a third tab until issue 50 gives a profile place; a frame is counted as the shipped frame a dish is or was kept from.
+- **Built on** the technique pages of issue 72 (pull request 120, not merged when this was written): the dish-to-technique derivation is theirs, not copied.
+- **Changed on the way**: the links of the Notebook's part row take the room their words need (`flex: 1 1 auto`); with three parts, "Components" broke inside the word at 360 px.
+- **Tests**: `vectors/variety` (9 vectors, a year of days on a fixed `today`, controls with no day, no dish, only old days, only recent days), `test/variety.test.ts`, `e2e/variety.mjs` (English and German at 360 px). Screenshots at 360 px (light, dark, German, empty) and 1000 px.
+
 ## 2026-12-03 (technique pages, issue 72)
 
 - **Built** ([behaviour](behaviour.md#technique-pages)): a page per technique at `#/techniques/<id>` and a list at `#/techniques`, both under Ratios: the note with its sources, whether it is learned (the step's own skill record), and "Dishes that practise it", derived from the steps of the shipped dishes and frames and the dishes of the notebook and narrowed by the one dish filter. The technique note and the learning point link to the page. Nothing new is stored.

@@ -1,0 +1,121 @@
+{
+  "id": "a-year-of-days",
+  "description": "A year of days: the window is the twelve months before today (a dish cooked on the same day a year ago is outside, the day after inside); a dish without a day, or with a day the calendar lacks, is left out; counts by most first, then by id; what was last cooked more than three months ago, longest ago first",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "day": "2026-11-20",
+        "cuisine": "it",
+        "techniques": ["sear", "braise"]
+      },
+      {
+        "day": "2026-10-02",
+        "cuisine": "it",
+        "techniques": ["sear"]
+      },
+      {
+        "day": "2026-02-10",
+        "cuisine": "fr",
+        "techniques": ["bake"]
+      },
+      {
+        "day": "2025-12-03",
+        "cuisine": "de",
+        "frame": "taco-frame",
+        "techniques": ["fold"]
+      },
+      {
+        "day": "2025-12-04",
+        "cuisine": "es",
+        "frame": "taco-frame",
+        "techniques": ["sear"]
+      },
+      {
+        "cuisine": "it",
+        "techniques": ["fold"]
+      },
+      {
+        "day": "2026-02-30",
+        "cuisine": "de",
+        "techniques": ["bake"]
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [
+        {
+          "id": "it",
+          "count": 2
+        },
+        {
+          "id": "es",
+          "count": 1
+        },
+        {
+          "id": "fr",
+          "count": 1
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "de",
+          "last": "2025-12-03"
+        },
+        {
+          "id": "es",
+          "last": "2025-12-04"
+        },
+        {
+          "id": "fr",
+          "last": "2026-02-10"
+        }
+      ]
+    },
+    "frames": {
+      "thisYear": [
+        {
+          "id": "taco-frame",
+          "count": 1
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "taco-frame",
+          "last": "2025-12-04"
+        }
+      ]
+    },
+    "techniques": {
+      "thisYear": [
+        {
+          "id": "sear",
+          "count": 3
+        },
+        {
+          "id": "bake",
+          "count": 1
+        },
+        {
+          "id": "braise",
+          "count": 1
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "fold",
+          "last": "2025-12-03"
+        },
+        {
+          "id": "bake",
+          "last": "2026-02-10"
+        }
+      ]
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

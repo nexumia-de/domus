@@ -1,6 +1,7 @@
 /** Every visible text of the app, English: the canonical set. `strings.ts` chooses the language. */
 import { classicsStrings, pairingStrings } from './strings-classics';
 import { cookStrings } from './strings-cook';
+import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
@@ -951,6 +952,7 @@ export const appStrings = {
   stock: stockStrings,
   handOver: handOverStrings,
   cook: cookStrings,
+  variety: varietyStrings,
   classics: classicsStrings,
   // The one filter over every dish (browse/filter.ts): the list, the finder and the pick.
   browse: {

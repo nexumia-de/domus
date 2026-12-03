@@ -4,6 +4,7 @@
 import type { appStrings } from '../strings-app';
 import { classicsStringsDe, pairingStringsDe } from './strings-classics';
 import { cookStringsDe } from './strings-cook';
+import { varietyStringsDe } from './strings-variety';
 import { nutritionStringsDe } from './strings-nutrition';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
@@ -969,6 +970,7 @@ export const appStringsDe: typeof appStrings = {
   stock: stockStringsDe,
   handOver: handOverStringsDe,
   cook: cookStringsDe,
+  variety: varietyStringsDe,
   classics: classicsStringsDe,
   // The one filter over every dish (browse/filter.ts): the list, the finder and the pick.
   browse: {
