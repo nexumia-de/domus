@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03
+
+- **Update**: [design](design.md): the frame's toast leaves room under the last row and the sync icon of "on this device only" is no phone (issue 52); the difference row is gone. [Frame](../packages/host/docs/frame.md).
+
 ## 2026-12-02
 
 - **Update**: [reviews](reviews.md) has the entry for the review of pull request 113 (Culina survey of free sources, issue 32).

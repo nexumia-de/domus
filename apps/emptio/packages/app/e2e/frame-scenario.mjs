@@ -14,6 +14,22 @@ async function addFast(page, t, name, priority) {
   await said(page, name);
 }
 
+// Ticks every open entry with `text`, one at a time: a ticked entry moves to the bought ones below,
+// so locators taken before the first tick would point at other rows afterwards.
+async function tickAll(page, text) {
+  const open = page.locator('.entry:not(.entry-bought)', { hasText: text });
+  for (let left = await open.count(); left > 0; left -= 1) {
+    await open.first().locator('.tick').click();
+    await page.waitForFunction(
+      ([want, n]) =>
+        [...document.querySelectorAll('.entry:not(.entry-bought)')].filter((e) =>
+          e.textContent.includes(want),
+        ).length < n,
+      [text, left],
+    );
+  }
+}
+
 export async function toastStage(run, { page }) {
   const { t, server } = run;
   await page.goto(`${server.origin}/#/`);
@@ -98,17 +114,32 @@ export async function toastStage(run, { page }) {
     );
     return stayed;
   });
-  // Put the list back as it was.
-  for (const tea of await page.locator('.entry', { hasText: 'Tea' }).all()) {
-    await tea.locator('.tick').click();
-  }
-  await page.waitForFunction(
-    () => !document.querySelector('.entry:not(.entry-bought)')?.textContent.includes('Tea'),
+  // Issue 52: with a long list and a toast showing, the last row can be scrolled clear of it.
+  for (let i = 1; i <= 12; i += 1) await addFast(page, t, `Room ${i}`);
+  await ok(run, 'toast: the last row is not covered while the toast shows', async () => {
+    await page.locator('.app-main').evaluate((main) => main.scrollTo(0, main.scrollHeight));
+    return page.evaluate(() => {
+      const toast = document.querySelector('.fr-toast').getBoundingClientRect();
+      const rows = document.querySelectorAll('.entry');
+      const last = rows[rows.length - 1].getBoundingClientRect();
+      return toast.height > 0 && last.bottom <= toast.top + 0.5;
+    });
+  });
+  await page.waitForFunction(() => document.querySelector('.fr-toast')?.textContent === '', null, {
+    timeout: 12_000,
+  });
+  await ok(run, 'toast: the room under the last row is given back when it is gone', () =>
+    page.evaluate(() => !document.documentElement.style.getPropertyValue('--toast-space')),
   );
+  // Put the list back as it was.
+  await tickAll(page, 'Room');
+  await tickAll(page, 'Tea');
   await ok(
     run,
     'toast: the entries added for the checks are only ticked',
-    async () => (await rows(page)).length >= before,
+    async () =>
+      (await rows(page)).length >= before &&
+      !(await names(page)).some((name) => /^(Room|Tea) /.test(name)),
   );
 }
 
@@ -295,4 +326,24 @@ export async function viewStage(run, { page }) {
       name,
     );
   }
+}
+
+// Issue 52: the sync icon of "on this device only" is not a phone; from 720 px a word says it.
+export async function syncIconStage(run, { page }) {
+  await page.goto(`${run.server.origin}/#/`);
+  await page.waitForSelector('.fr-sync[data-sync="local"]');
+  await ok(run, 'sync icon: on this device only keeps its accessible name', async () => {
+    const name = await page.locator('.fr-sync').getAttribute('aria-label');
+    return name === run.t.status.deviceOnly;
+  });
+  await ok(run, 'sync icon: the word beside it shows from 720 px and not below', async () => {
+    const word = page.locator('.fr-sync-word');
+    const shown = await word.isVisible();
+    const text = await word.textContent();
+    return shown === run.width >= 720 && text === run.t.status.deviceOnly;
+  });
+  await ok(run, 'sync icon: the target stays 44 px high with the word', async () => {
+    const box = await page.locator('.fr-sync').boundingBox();
+    return box.height >= 44 && box.width >= 44;
+  });
 }

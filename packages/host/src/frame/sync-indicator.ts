@@ -30,6 +30,8 @@ export interface SyncIndicator {
 export function createSyncIndicator(options: SyncIndicatorOptions): SyncIndicator {
   const { words } = options;
   const button = el('button', { class: 'fr-icon-btn fr-sync', type: 'button' });
+  // Shown beside the icon from the breakpoint on, for the state that has no shared meaning yet.
+  const word = el('span', { class: 'fr-sync-word', 'aria-hidden': 'true' });
   const bannerText = el('span', { class: 'fr-banner-text' }, options.bannerText);
   const retry = el('button', { class: 'fr-banner-action', type: 'button' }, options.retryLabel);
   retry.addEventListener('click', options.retry);
@@ -61,8 +63,9 @@ export function createSyncIndicator(options: SyncIndicatorOptions): SyncIndicato
       button.dataset.sync = state;
       if (state !== current) {
         current = state;
-        button.replaceChildren(drawIcon(FRAME_ICONS[state]));
+        button.replaceChildren(drawIcon(FRAME_ICONS[state]), word);
       }
+      word.textContent = state === 'local' ? label : '';
       banner.hidden = state !== 'failed';
     },
   };

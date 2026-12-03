@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (frame, issue 52)
+
+- **Update**: `.pane-scroll` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.
+
 ## 2026-12-02 (preferred version and tasting notes)
 
 - **Creation**, issue 28 of nexumia-de/domus: [preferred version and tasting notes](tasting.md): collections `preferred` and `tasting` in the space (synced), the cards Our version and Tasting notes on the spec screen and a version's page, notes in the history and the comparison, a drink that opens with its preferred version, a restore that moves the mark. `e2e/versions.mjs` no longer says that nothing on a version's page can be edited (the note field can); it still checks the recipe. Not done: the drinks list still reads the newest version; the native app. [Decision](decisions/ratings.md) updated.

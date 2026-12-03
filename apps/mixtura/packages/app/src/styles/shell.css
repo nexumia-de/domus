@@ -36,7 +36,8 @@
   flex: 1;
   overflow-y: auto;
   scroll-padding-block: var(--sp-4);
-  padding: var(--sp-4);
+  /* While a toast shows (--toast-space, the frame), the last row can be scrolled above it. */
+  padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--toast-space, 0px));
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);

@@ -21,6 +21,16 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-03: review of pull request 116 (frame: toast leaves room, sync icon, issue 52)
+
+- **Written by**: one agent (Claude Code, Sonnet 5.5): `--toast-space` in the frame's toaster, the bottom padding in Emptio's `.app-main` and Mixtura's `.pane-scroll`, the icon `FRAME_ICONS.local` and the word beside it, the browser checks and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 52 and the rules, ran a code review (one forked reviewer) and checked each finding in the code or a browser, ran `npm run check`, `npm run e2e -w emptio` and `npm run e2e -w mixtura`, and looked at screenshots of Emptio (720 x 800 German, the narrowest width with the word; 360 x 720 German dark; 1200 x 800 dark) and of Mixtura's frame check at both sizes, and Mixtura's header at 720 px (phone layout with the word, it fits).
+- **Findings, fixed**: the check's clean-up ticked the 12 added entries through locators taken before the first tick; a ticked entry moves to the bought ones below, so the rows shifted and all 12 stayed open for the later stages (the Tea entries the same way). They are now ticked one at a time and "the entries added for the checks are only ticked" also asks that none is open; it fails with the old loop in all three runs. `docs/frame.md` says that `--toast-bottom` belongs on `:root` (the toaster's `var()` is resolved there).
+- **Findings, left**: on Mixtura's phone layout the space is about 58 px larger than needed while a toast shows (`--toast-bottom` counts from below the nav, `.pane-scroll` ends above it); the list does not move when the room appears, so a person at the end of the list scrolls to see the last row (as in Culina); the room is measured in `say()` and again by the `ResizeObserver`.
+- **Proved**: "the last row is not covered" (Emptio, three runs) and Mixtura's "the last row of the page is not covered by the toast" (360 x 720 and 1200 x 800) fail with `toaster.ts` and the two style sheets of `main` (c7c71d23) and pass on the pull request; "the room is given back" passes on both (nothing was set before).
+- **Counts**: `npm run check` passes (host 275 tests); both e2e runs pass, Emptio with the fixed clean-up again in full.
+- **Not verified by anyone**: another browser, a real phone or touch, a screen reader, the German word by a native reader, Mixtura's header in German at 720 to 839 px.
+
 ## 2026-12-02: review of pull request 110 (Household: rename, remove and merge persons, issue 29)
 
 - **Written by**: one agent (Claude Code): `person-records.ts` and `person-move.ts` in hospes, `removePerson`, `mergePersons`, the stricter `renamePerson`, `test/person-records.test.ts`; in Household the panel Manage persons, the card for moving records on joining, the redraw after Sync now, both string files, the browser checks and docs.
