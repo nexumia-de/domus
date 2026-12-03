@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04
+
+- **Fix of a browser check** (`scripts/site-e2e.mjs`, issue 89): the wait for each app's cache in a fresh profile handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await, so it returned at once; it now polls `caches.keys()` from Node and fails with a sentence after 15 s. [Reviews](reviews.md) has the entry for pull request 127.
+
 ## 2026-12-03
 
 - **Update**: [design](design.md): Emptio's radios and check boxes take the accent and Categories left the header for a link in Settings (issue 58); the row of the differences is gone.

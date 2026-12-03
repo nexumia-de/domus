@@ -2,7 +2,7 @@
 
 ## 2026-12-04 (browser check waits, issue 89)
 
-- **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`; the app was not changed): the wait for an empty `drafts` store after Save (`savedDrink`) and `settingStored` handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so both returned at once. Both now read the database `mixtura` from Node (`waitNoDrafts`, `settingStored`) and fail with a sentence after 5 s and 10 s. Not proved: that an old wait ever let a check fail.
+- **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`, `e2e/update.mjs`, `e2e/store.mjs`, new `e2e/until.mjs`; the app was not changed): three waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once: the wait for an empty `drafts` store after Save (`savedDrink` in `save-interrupt.mjs`), `settingStored` in `stock.mjs` and the wait for the one cache after an update in `update.mjs`. They now read the database or the caches with `page.evaluate` and poll through one loop, `until(what, read, wanted, tries)` in `e2e/until.mjs`, which fails with "… did not come" after 5 s (10 s for a setting, 15 s for the cache); `waitSettings` in `store.mjs` (issue 76) uses it too. Each new wait was made to wait for a state that never comes and stopped the script with its sentence. Not proved: that an old wait ever let a check fail.
 
 ## 2026-12-03 (theme copy written on every start, issue 90)
 

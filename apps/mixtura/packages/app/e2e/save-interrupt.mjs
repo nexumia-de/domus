@@ -12,6 +12,7 @@
 /* global window, document, location, indexedDB, IDBObjectStore -- in functions the page runs */
 import { launch, throttle } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
+import { until } from './until.mjs';
 
 const args = process.argv.slice(2);
 const [width = 1200, height = 800] = args.filter((a) => /^\d+$/.test(a)).map(Number);
@@ -136,15 +137,12 @@ const draftCount = (page) =>
         };
       }),
   );
-// Polled from Node: page.waitForFunction does not await a predicate that returns a promise (a
-// promise is truthy), so such a wait returns at once.
-const waitNoDrafts = async (page) => {
-  for (let i = 0; i < 200; i++) {
-    if ((await draftCount(page)) === 0) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error('the draft was not removed after Save');
-};
+const waitNoDrafts = (page) =>
+  until(
+    'no draft after Save',
+    () => draftCount(page),
+    (n) => n === 0,
+  );
 /** A saved first version of a plain drink, then the editor open on it. */
 const savedDrink = async (page, name) => {
   await open(page, '#/drinks/new');

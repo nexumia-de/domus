@@ -1,22 +1,14 @@
 // The stock in a browser check: the collection `stock` of the used space in the shared database
 // `domus`, read and written through the page's test hook (`?e2e-store`, src/store/e2e-hook.ts), or
 // read straight from IndexedDB without any app code.
+import { until } from './harness.mjs';
 
 /** The stored items as the app shows them: `{ id, ref, ...detail }`. */
 export const stockItems = (page) => page.evaluate(() => globalThis.__culinaStock.items());
 
-/**
- * Polls the stored items from Node until `done(items)` is true; fails with a sentence naming `what`.
- * page.waitForFunction does not await a predicate that returns a promise (a promise is truthy), so
- * a wait on the stock written that way returns at once.
- */
-export const waitStock = async (page, done, what) => {
-  for (let i = 0; i < 200; i++) {
-    if (done(await stockItems(page))) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error(`the stock did not reach: ${what}`);
-};
+/** Waits until the stored items pass `done(items)`; fails with a sentence naming `what`. */
+export const waitStock = (page, done, what) =>
+  until(`the stock with ${what}`, () => stockItems(page), done);
 
 /** The live records of the used space: key to value. */
 export const stockRecords = (page) => page.evaluate(() => globalThis.__culinaStock.records());

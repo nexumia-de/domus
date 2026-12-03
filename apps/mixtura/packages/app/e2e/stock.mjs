@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 import { launch, throttle } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
 import { readStock, seedStock } from './stock-db.mjs';
+import { until } from './until.mjs';
 
 const args = process.argv.slice(2);
 const docs = args.includes('--docs');
@@ -388,17 +389,14 @@ const storedSetting = (key) =>
       }),
     key,
   );
-/**
- * Waits until a setting is in the database: the write follows the tap. Polled from Node:
- * page.waitForFunction does not await a predicate that returns a promise, so it returned at once.
- */
-const settingStored = async (key, value) => {
-  for (let i = 0; i < 400; i++) {
-    if ((await storedSetting(key)) === value) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error(`the setting ${key} did not reach ${value}`);
-};
+/** Waits until a setting is in the database: the write follows the tap. */
+const settingStored = (key, value) =>
+  until(
+    `the setting ${key} = ${value}`,
+    () => storedSetting(key),
+    (stored) => stored === value,
+    400,
+  );
 const modeChecked = () => page.locator('.buy-mode').getAttribute('aria-checked');
 await openFresh('#/stock/buy-next');
 await page.locator('.buy-item').first().waitFor();
