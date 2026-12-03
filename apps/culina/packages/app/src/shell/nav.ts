@@ -1,5 +1,5 @@
 import { icon } from '../icons/icons';
-import { hashFor, NAV_ENTRIES, NAV_ROUTE, navEntryFor, type NavEntry, type Route } from '../router';
+import { hashFor, NAV_ENTRIES, NAV_ROUTE, type NavEntry, type Route } from '../router';
 import { strings } from '../strings';
 import { el } from './el';
 
@@ -8,11 +8,11 @@ export interface Nav {
   /** The gear in the header: Settings, reachable from every screen. */
   settingsLink: HTMLAnchorElement;
   /**
-   * Marks the active destination with aria-current="page" (the stock screens and the finder from one
-   * ingredient mark Cook; components and every dish screen mark the Notebook) and the Settings links
-   * on the settings screens.
+   * Marks `entry`, the destination the screen of `route` is shown under (`navEntryFor`; a dish
+   * screen keeps the one it was opened from), with aria-current="page", and the Settings links on
+   * the settings screens.
    */
-  setCurrent(route: Route): void;
+  setCurrent(route: Route, entry: NavEntry | undefined): void;
 }
 
 const link = (className: string, name: NavEntry | 'settings') => {
@@ -57,8 +57,7 @@ export const createNav = (): Nav => {
   return {
     element: nav,
     settingsLink: gear,
-    setCurrent(current) {
-      const entry = navEntryFor(current);
+    setCurrent(current, entry) {
       for (const [name, a] of links) {
         if (name === entry) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');

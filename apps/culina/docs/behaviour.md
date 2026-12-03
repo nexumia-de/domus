@@ -2934,9 +2934,16 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   (`#/cook…`, `#/stock…`), with no parts and no views at the top; the
   Notebook holds Components and Dishes (own and shipped components, the own
   dishes, for editing and building on), two parts shown as a row of two equal
-  links at the top of their lists (`src/screens/section-tabs.ts`), and every
-  dish screen with its cooking mode, own (`#/dishes/<id>`) or shipped
-  (`#/classic/<id>`, `#/classic/<id>/cook`). The empty address and any
+  links at the top of their lists (`src/screens/section-tabs.ts`). A dish
+  screen with its cooking mode, own (`#/dishes/<id>`) or shipped
+  (`#/classic/<id>`, `#/classic/<id>/cook`), stands under the destination it
+  was opened from (issue 54): from Cook's list Cook stays marked, from the
+  Notebook's Dishes the Notebook, so the bar does not jump under the thumb. The
+  shell notes it in the history entry's state (`navFrom`), so a reload and
+  the browser's back keep it, and a link from one dish screen to another
+  passes it on. Opened by address, with no note, a shipped dish stands under
+  Cook and an own dish under the Notebook, where its "Back to the list" leads.
+  The empty address and any
   unknown one open Cook (`DEFAULT_ROUTE`). The old routes keep working,
   links, bookmarks and tests included, each replaced without a new history
   entry: `#/start` opens Cook, `#/cook/use-up` opens Cook in the order "Use

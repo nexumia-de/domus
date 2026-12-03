@@ -1,5 +1,5 @@
 import { renderScreen } from '../screens/screens';
-import type { Action, Route } from '../router';
+import { isDishScreen, navEntryFor, type Action, type NavEntry, type Route } from '../router';
 import { strings } from '../strings';
 import { el } from './el';
 import { backupBanner, refreshBackupBanner } from './backup-banner';
@@ -68,6 +68,26 @@ const markEntry = (): string | undefined => {
   }
 };
 
+/** The key of the destination a dish screen was opened from, in its history entry's state. */
+const NAV_FROM_KEY = 'navFrom';
+
+const navFromOf = (state: unknown): NavEntry | undefined => {
+  if (state === null || typeof state !== 'object') return undefined;
+  const from: unknown = (state as Record<string, unknown>)[NAV_FROM_KEY];
+  return from === 'cook' || from === 'notebook' || from === 'ratios' ? from : undefined;
+};
+
+/** Notes the destination in the current history entry's state, keeping what the state holds. */
+const markNavFrom = (from: NavEntry): void => {
+  try {
+    const state: unknown = window.history.state;
+    const kept = state !== null && typeof state === 'object' ? state : {};
+    window.history.replaceState({ ...kept, [NAV_FROM_KEY]: from }, '');
+  } catch {
+    // No history state: the dish screen stands under its default.
+  }
+};
+
 /** What the focus may be given on the way back. */
 const FOCUSABLE = 'a[href], button:not([disabled]), summary';
 
@@ -126,6 +146,8 @@ export const mountShell = (root: HTMLElement): Shell => {
   measureNav();
   if (typeof ResizeObserver === 'function') new ResizeObserver(measureNav).observe(nav.element);
   let shown: { route: Route; param: string | undefined; action: Action | undefined } | undefined;
+  /** The destination the screen shown stands under (the bar's current entry). */
+  let marked: NavEntry | undefined;
   /** The history entry shown, and the link of main followed last on it. */
   let entry: string | undefined;
   let followed: Place['link'];
@@ -247,12 +269,21 @@ export const mountShell = (root: HTMLElement): Shell => {
       // The first screen of a page starts at the top, a reload too.
       const known = entryOf(readState());
       const place = focusHeading && known !== undefined ? places.get(known) : undefined;
+      // A dish screen stands under the destination it was opened from: noted in its history entry
+      // (so that a reload and the way back keep it), else the one the screen left stood under; the
+      // first screen of a page, opened by address, has none (navEntryFor's default).
+      let openedFrom: NavEntry | undefined;
+      if (isDishScreen(route, param)) {
+        openedFrom = navFromOf(readState()) ?? (shown === undefined ? undefined : marked);
+        if (openedFrom !== undefined) markNavFrom(openedFrom);
+      }
       shown = { route, param, action };
       dismissToast();
       const screen = renderScreen(route, param, action);
       main.replaceChildren(backupBanner(), screen);
       void refreshBackupBanner();
-      nav.setCurrent(route);
+      marked = navEntryFor(route, param, openedFrom);
+      nav.setCurrent(route, marked);
       // After the screen is drawn: a dish screen marks its entry first (list-return.ts).
       entry = markEntry();
       const heading = screen.querySelector('h1');
