@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (app icon, issue 53)
+
+- **Update**: `icon-maskable.svg` and `icon-monochrome.svg` draw the glass with `stroke-width` 28 before the 80 % scale (was 24), so the maskable glass has the same stroke as the family's other maskable icons ([root design](../../../docs/design.md#icons)); both PNGs made again with `e2e/make-icons.mjs`. `icon.svg` and its PNGs unchanged.
+
 ## 2026-12-03 (frame, issue 52)
 
 - **Update**: `.pane-scroll` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.

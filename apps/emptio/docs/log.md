@@ -2,7 +2,7 @@
 
 ## 2026-12-03 (app icon, issue 53)
 
-- **Update**: `icon.svg`, `icon-maskable.svg`, the PNGs and the native `data/de.nexumia.Emptio.svg` show a white checklist (three ticks, three lines) on Green, as the family has it ([root design](../../../docs/design.md#icons)); the symbolic icon was already that. Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
+- **Update**: `icon.svg`, `icon-maskable.svg`, the PNGs and so the native app's icon show a white checklist (three ticks, three lines) on Green, as the family has it ([root design](../../../docs/design.md#icons)); the symbolic icon was already that. The Flatpak installs the web app's `icon.svg` under the app id, as Culina and Mixtura do, instead of the copy `data/de.nexumia.Emptio.svg` (gone). Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
 
 ## 2026-12-03 (frame, issue 52)
 

@@ -195,7 +195,8 @@ display, toast or banner of its own.
   (its symbolic icon), Household a house. Two apps' glyphs must not share
   a silhouette. The native apps install the web app's `icon.svg`; their
   symbolic icons follow the glyph. Seen together on paper and on dark
-  (160 and 48 px): [light](screenshots/app-icons-light.png),
+  (160, 48 and 32 px, and the maskable ones under a circle at 48 px):
+  [light](screenshots/app-icons-light.png),
   [dark](screenshots/app-icons-dark.png).
 
 # Where the apps differ

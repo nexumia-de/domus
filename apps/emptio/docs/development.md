@@ -58,7 +58,9 @@ commands, each with `-w` and the package:
   helper, `src/core.ts` what a second shell imports
   (`@emptio/app/core`). `e2e/` holds the browser checks.
 - `packages/linux` (`@emptio/linux`): the native app; `src/ui/` the pages,
-  `data/` the desktop file, metainfo and icons. What GJS lacks, joining by
+  `data/` the desktop file, metainfo and the symbolic icon (the app icon
+  is the web app's `icon.svg`, installed by the manifest). What GJS
+  lacks, joining by
   link and the check tooling are in `packages/gjs`
   ([platform pieces](../../../packages/gjs/docs/platform.md)).
 - The shared packages come from this repository: hospes for everything
