@@ -2,7 +2,7 @@
 export const stringsEn = {
   appName: 'Shopping List',
   skip: 'Skip to the list',
-  nav: { categories: 'Categories', settings: 'Settings', back: 'Back' },
+  nav: { settings: 'Settings', back: 'Back' },
   priority: { now: 'Now', soon: 'Soon', sometime: 'Sometime' },
   priorityLabel: 'How pressing',
   list: {
@@ -74,6 +74,9 @@ export const stringsEn = {
     spaces: 'Spaces',
     spacesIntro:
       'A space is a household, or this device alone. Each space has its own list. Spaces, their storage and invitations are set up in the Household app.',
+    categories: 'Categories',
+    categoriesIntro: 'The list is ordered by these categories.',
+    categoriesOpen: 'Edit categories',
     shown: 'Shown list',
     household: 'Open Household',
     manage: (name: string) => `${name} in Household`,

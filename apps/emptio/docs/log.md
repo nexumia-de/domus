@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (accent radios, Categories in Settings, issue 58)
+
+- **Update**: Settings' radio ("Shown list") was drawn in the browser's blue; `base.css` now sets `accent-color: var(--accent)` on radio buttons and check boxes. The header had three icons, one of them a 2 x 2 grid for Categories that is no common sign and has no tooltip on touch; Categories moved into Settings (a section "Categories" with the link "Edit categories", where the household already sets the order of the list), the header keeps the sync state and the gear, and the back arrow of the categories page leads to Settings. The other option of the issue (a word beside the icon from a breakpoint on) was not taken: it needs the width the phone does not have. Browser checks in `e2e/settings-scenario.mjs` (radio in the accent in both themes, the section, the way there and back) and `e2e/scenario.mjs` (one header link). Not proved: a phone, a screen reader, another browser; the native app is not changed ([issue 98](https://github.com/nexumia-de/domus/issues/98)). Review: the gear set `aria-current` with `toggleAttribute`, which writes an empty value (not current for ARIA, unstyled by the frame); it is now `page` on Settings and on Categories (a page reached from a destination keeps it current, [design](../../../docs/design.md)), checked in `e2e/settings-scenario.mjs`.
+
 ## 2026-12-03 (frame, issue 52)
 
 - **Update**: `.app-main` adds the frame's `--toast-space` to its bottom padding, so a toast covers no row; the sync icon of "on this device only" is drawn by the frame as a screen with a slash ([frame](../../../packages/host/docs/frame.md)). Browser check: the last row is clear of the toast.

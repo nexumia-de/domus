@@ -3,13 +3,11 @@ import {
   createHeader,
   createSyncIndicator,
   createToaster,
-  drawIcon,
   headerLink,
 } from '@nexumia-de/hospes/frame';
 import { createApp } from './app';
 import { h } from './dom';
 import { GITHUB_API } from './env';
-import { CATEGORIES_ICON } from './icons';
 import { KEYS, browserPrefs, langChoiceOf, langFor } from './prefs';
 import { pullToSync } from './pull';
 import { hashFor, parseHash, type Route } from './router';
@@ -78,11 +76,6 @@ if (root) {
     retry: () => void app.syncNow(),
   });
   const settingsLink = headerLink(t.nav.settings, 'settings', hashFor.settings);
-  const categoriesLink = headerLink(
-    t.nav.categories,
-    drawIcon(CATEGORIES_ICON),
-    hashFor.categories,
-  );
   // Pulling the list down from its top syncs, whether the app syncs by itself or not.
   const pull = pullToSync(main, {
     enabled: () => route.name === 'list',
@@ -144,19 +137,23 @@ if (root) {
     const subtitle = spaceSwitch();
     header.show({
       title: screen?.title() ?? t.appName,
-      ...(route.name === 'list' ? {} : { back: { href: hashFor.list, label: t.nav.back } }),
+      ...(route.name === 'list'
+        ? {}
+        : {
+            back: {
+              href: route.name === 'categories' ? hashFor.settings : hashFor.list,
+              label: t.nav.back,
+            },
+          }),
       ...(subtitle ? { subtitle } : {}),
-      actions: [sync.button, ...(route.name === 'list' ? [categoriesLink] : []), settingsLink],
+      actions: [sync.button, settingsLink],
     });
-    categoriesLink.toggleAttribute('aria-current', false);
-    settingsLink.toggleAttribute('aria-current', false);
-    const here =
-      route.name === 'categories'
-        ? categoriesLink
-        : route.name === 'settings'
-          ? settingsLink
-          : null;
-    here?.setAttribute('aria-current', 'page');
+    // Categories is reached from Settings, so Settings stays the current destination there.
+    if (route.name === 'settings' || route.name === 'categories') {
+      settingsLink.setAttribute('aria-current', 'page');
+    } else {
+      settingsLink.removeAttribute('aria-current');
+    }
   }
 
   function show(focusHeading: boolean): void {

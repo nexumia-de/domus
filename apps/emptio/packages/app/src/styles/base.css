@@ -51,6 +51,12 @@ ul {
   list-style: none;
 }
 
+/* Native controls take the app's accent, not the browser's blue. */
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+
 fieldset {
   margin: 0;
   padding: 0;
