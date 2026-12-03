@@ -475,6 +475,26 @@ const classicShots = [
 
 shots.push(...classicShots);
 
+// The technique pages (issue 72) over the shipped content: searing is practised by five dishes.
+shots.push(
+  ['technique-page-360x720-light.png', 360, 720, 'light', 'techniques/sear', undefined, true],
+  ['technique-page-360x720-dark.png', 360, 720, 'dark', 'techniques/sear', undefined, true],
+  [
+    'technique-page-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'techniques/sear',
+    undefined,
+    true,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['technique-list-360x720-light.png', 360, 720, 'light', 'techniques', undefined, true],
+  ['technique-page-1000x700-light.png', 1000, 700, 'light', 'techniques/sear', undefined, true],
+);
+
 // "What it may still need" in the dish editor with the owner's pan in the draft: carrots, mushrooms,
 // onions and coconut oil.
 const whatItNeeds = async (page) => {

@@ -4,6 +4,7 @@
 import type { Lang, Technique, TechniqueLevel, TechniqueSource } from '@culina/engine';
 import { pickText } from '@culina/engine';
 import { el } from '../../shell/el';
+import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { strings } from '../../strings';
 import { citeText } from './cite';
@@ -11,7 +12,8 @@ import { citeText } from './cite';
 const t = strings.classics;
 
 export interface NoteContent {
-  heading: string;
+  /** The heading of the card; left out where the page already names the technique. */
+  heading?: string;
   /** The one or two sentences shown at once. */
   text: string;
   /** A line before the text, for example the amount of a substitute. */
@@ -22,12 +24,13 @@ export interface NoteContent {
   sources: readonly TechniqueSource[];
   /** "I know this"; the button is left out when there is none. */
   onKnown?: () => void;
+  /** A link to a page with more, for example the technique page; left out when there is none. */
+  page?: { href: string; label: string };
 }
 
 /** The card: `kind` names its classes (`<kind>-note`, `<kind>-more`, `<kind>-sources`). */
 export const noteCard = (kind: string, content: NoteContent): HTMLElement => {
   const note = el('aside', `${kind}-note note-card`);
-  const heading = el('h3', undefined, content.heading);
   const more = el('details', `${kind}-more note-more`);
   more.append(el('summary', undefined, t.noteMore));
   if (content.why !== undefined) more.append(el('p', undefined, content.why));
@@ -58,9 +61,14 @@ export const noteCard = (kind: string, content: NoteContent): HTMLElement => {
     sources.append(item);
   }
   more.append(sources);
-  note.append(heading);
+  if (content.heading !== undefined) note.append(el('h3', undefined, content.heading));
   if (content.lead !== undefined) note.append(el('p', 'note-lead', content.lead));
   note.append(el('p', undefined, content.text), more);
+  if (content.page !== undefined) {
+    const link = el('a', 'family-link note-page', content.page.label);
+    link.href = content.page.href;
+    note.append(link);
+  }
   if (content.onKnown !== undefined) {
     const known = el('button', 'btn quiet', t.iKnowThis);
     known.type = 'button';
@@ -69,6 +77,12 @@ export const noteCard = (kind: string, content: NoteContent): HTMLElement => {
   }
   return note;
 };
+
+/** The link of a note to the page of its technique. */
+export const techniquePage = (technique: Technique, lang: Lang): NoteContent['page'] => ({
+  href: hashFor('techniques', technique.id),
+  label: strings.classics.techniques.pageLink(pickText(technique.name, lang)),
+});
 
 /** @param today - True when this is today's learning point of the dish: the note says so. */
 export const techniqueNote = (
@@ -84,6 +98,7 @@ export const techniqueNote = (
     level: technique.level,
     sources: technique.sources,
     onKnown,
+    page: techniquePage(technique, lang),
   });
   note.dataset.technique = technique.id;
   if (today) note.prepend(el('span', 'note-today', t.pointHeading));

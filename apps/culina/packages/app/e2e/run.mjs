@@ -47,6 +47,7 @@ import { smoke } from './smoke.mjs';
 import { stepsKit } from './steps-kit.mjs';
 import { stock } from './stock.mjs';
 import { store } from './store.mjs';
+import { techniquePages } from './technique-pages.mjs';
 import { versions } from './versions.mjs';
 import { withoutShopping } from './without-shopping.mjs';
 
@@ -70,6 +71,7 @@ try {
   await dishFavourite(browser, server);
   await dishVerdict(browser, server);
   await learningPoint(browser, server);
+  await techniquePages(browser, server);
   await amountsWritten(browser, server);
   await dishSwap(browser, server);
   await dishCharacters(browser, server);

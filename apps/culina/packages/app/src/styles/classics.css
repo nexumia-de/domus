@@ -452,3 +452,26 @@
   font-weight: 600;
   color: var(--text-muted);
 }
+
+.note-page {
+  display: flex;
+  margin-top: var(--sp-1);
+}
+
+.technique-page h2,
+.technique-list h2 {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.technique-row .technique-name {
+  flex: 1 1 10rem;
+}
+
+.technique-learned {
+  margin-top: var(--sp-3);
+}
+
+.technique-link {
+  margin-bottom: var(--sp-2);
+}

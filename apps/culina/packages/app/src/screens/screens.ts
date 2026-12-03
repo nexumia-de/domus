@@ -13,6 +13,7 @@ import { componentEditor } from './editor/component-editor';
 import { dishEditor } from './editor/dish-editor';
 import { ratiosScreen } from './ratios';
 import { settingsScreen } from './settings';
+import { techniquesScreen } from './techniques';
 import { stockAddScreen } from './stock/stock-add';
 import { staplesScreen } from './stock/staples-setup';
 import { stockEditScreen } from './stock/stock-edit';
@@ -22,6 +23,7 @@ const SCREENS: Record<Route, (param?: string) => HTMLElement> = {
   classics: classicsScreen,
   classic: classicScreen,
   ratios: ratiosScreen,
+  techniques: techniquesScreen,
   components: componentsScreen,
   dishes: dishesScreen,
   // #/cook/use-up is replaced by #/cook before a screen is drawn (cookRedirect in main.ts).

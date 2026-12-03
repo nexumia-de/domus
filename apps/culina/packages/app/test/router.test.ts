@@ -18,6 +18,7 @@ test('every route round-trips through its hash', () => {
     'classics',
     'classic',
     'ratios',
+    'techniques',
     'components',
     'dishes',
     'cook',
