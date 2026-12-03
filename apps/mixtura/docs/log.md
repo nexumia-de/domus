@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 (browser check waits, issue 89)
+
+- **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`; the app was not changed): the wait for an empty `drafts` store after Save (`savedDrink`) and `settingStored` handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so both returned at once. Both now read the database `mixtura` from Node (`waitNoDrafts`, `settingStored`) and fail with a sentence after 5 s and 10 s. Not proved: that an old wait ever let a check fail.
+
 ## 2026-12-03 (theme copy written on every start, issue 90)
 
 - **Fix** (`src/data.ts`): `connect` writes `mixtura.prefs-copy` from the loaded settings after the store opens. Before, the copy was written only when the theme or the units changed; the start that migrates the old preferences changes nothing, and then removes `mixtura.prefs`, the only key `theme-init.ts` could read. Every later start drew the system theme and turned dark when the store had loaded (a flash), and `e2e/store.mjs` read the theme in that gap on a slow machine ("the migrated theme survives a reload", issue 90). The check was not changed; it gained a line that the copy holds the theme before the reload. Test: `test/prefs-copy.test.ts`: the start that migrates and the empty store fail on `main` (`c3aeaa60`) and pass now; a store with a theme and no copy passes without this write too (the state changes from the defaults, so the subscriber writes it) and is kept as the neighbouring case. Not proved: a real browser under load (the flash is a timing gap); a blocked `localStorage` (the write is guarded and silent, as before).

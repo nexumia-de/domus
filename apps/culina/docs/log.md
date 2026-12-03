@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 (browser check waits, issue 89)
+
+- **Fix of browser checks** (`e2e/stock.mjs`, `e2e/everyday-stock.mjs`, `e2e/staples.mjs`, `e2e/stock-helpers.mjs`; the app was not changed): three waits on `globalThis.__culinaStock.items()` handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once (`itemCount` in `stock.mjs`; after picking a catalogue entry and after "Grundvorrat speichern" in `everyday-stock.mjs`). One helper, `waitStock(page, done, what)` in `e2e/stock-helpers.mjs`, now polls the items from Node and fails with a sentence after 5 s; `waitItems` in `staples.mjs` (the fourth such loop) uses it too. Not proved: that an old wait ever let a check fail.
+
 ## 2026-12-03 (a dish keeps its destination, issue 54)
 
 - **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.

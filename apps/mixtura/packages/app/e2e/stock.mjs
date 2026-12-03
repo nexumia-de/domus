@@ -372,23 +372,33 @@ const openFresh = async (address) => {
   await page.goto(`${site.url}${address}`);
 };
 const hash = () => page.evaluate(() => location.hash);
-/** Waits until a setting is in the database: the write follows the tap. */
-const settingStored = (key, value) =>
-  page.waitForFunction(
-    ([k, v]) =>
+const storedSetting = (key) =>
+  page.evaluate(
+    (k) =>
       new Promise((done) => {
         const open = indexedDB.open('mixtura');
         open.onsuccess = () => {
           const get = open.result.transaction('settings').objectStore('settings').get(k);
           get.onsuccess = () => {
             open.result.close();
-            done(get.result?.value === v);
+            done(get.result?.value);
           };
         };
-        open.onerror = () => done(false);
+        open.onerror = () => done(undefined);
       }),
-    [key, value],
+    key,
   );
+/**
+ * Waits until a setting is in the database: the write follows the tap. Polled from Node:
+ * page.waitForFunction does not await a predicate that returns a promise, so it returned at once.
+ */
+const settingStored = async (key, value) => {
+  for (let i = 0; i < 400; i++) {
+    if ((await storedSetting(key)) === value) return;
+    await page.waitForTimeout(25);
+  }
+  throw new Error(`the setting ${key} did not reach ${value}`);
+};
 const modeChecked = () => page.locator('.buy-mode').getAttribute('aria-checked');
 await openFresh('#/stock/buy-next');
 await page.locator('.buy-item').first().waitFor();

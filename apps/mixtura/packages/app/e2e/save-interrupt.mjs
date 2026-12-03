@@ -122,14 +122,8 @@ const pressSave = async (page) => {
   await skip.or(done).first().waitFor({ timeout: 5000 });
   if (await skip.isVisible()) await skip.click();
 };
-/** A saved first version of a plain drink, then the editor open on it. */
-const savedDrink = async (page, name) => {
-  await open(page, '#/drinks/new');
-  await page.locator('input#name').fill(name);
-  await addLine(page, 'light rum', '60 ml');
-  await page.locator('[data-action="save"]').click();
-  await page.locator('.spec').waitFor({ timeout: 5000 });
-  await page.waitForFunction(
+const draftCount = (page) =>
+  page.evaluate(
     () =>
       new Promise((res) => {
         const r = indexedDB.open('mixtura');
@@ -137,11 +131,28 @@ const savedDrink = async (page, name) => {
           const g = r.result.transaction('drafts').objectStore('drafts').count();
           g.onsuccess = () => {
             r.result.close();
-            res(g.result === 0);
+            res(g.result);
           };
         };
       }),
   );
+// Polled from Node: page.waitForFunction does not await a predicate that returns a promise (a
+// promise is truthy), so such a wait returns at once.
+const waitNoDrafts = async (page) => {
+  for (let i = 0; i < 200; i++) {
+    if ((await draftCount(page)) === 0) return;
+    await page.waitForTimeout(25);
+  }
+  throw new Error('the draft was not removed after Save');
+};
+/** A saved first version of a plain drink, then the editor open on it. */
+const savedDrink = async (page, name) => {
+  await open(page, '#/drinks/new');
+  await page.locator('input#name').fill(name);
+  await addLine(page, 'light rum', '60 ml');
+  await page.locator('[data-action="save"]').click();
+  await page.locator('.spec').waitFor({ timeout: 5000 });
+  await waitNoDrafts(page);
 };
 const hold = async (page, store, op, extra = {}) => {
   await page.evaluate(
