@@ -103,6 +103,27 @@
   color: var(--error-text);
 }
 
+/* "On this device only" in words beside the icon, from the breakpoint on (720 px, the one of
+   Culina and Emptio; Mixtura's is 840 px until D3 of docs/design.md). */
+.fr-sync-word {
+  display: none;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .fr-sync[data-sync='local'] {
+    width: auto;
+    gap: var(--sp-2);
+    padding: 0 var(--sp-3);
+    border-radius: var(--radius);
+  }
+
+  .fr-sync[data-sync='local'] .fr-sync-word {
+    display: inline;
+  }
+}
+
 .fr-sync[data-sync='syncing'] .fr-icon {
   animation: fr-spin 1.2s linear infinite;
 }

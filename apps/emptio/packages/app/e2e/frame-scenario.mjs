@@ -98,6 +98,26 @@ export async function toastStage(run, { page }) {
     );
     return stayed;
   });
+  // Issue 52: with a long list and a toast showing, the last row can be scrolled clear of it.
+  for (let i = 1; i <= 12; i += 1) await addFast(page, t, `Room ${i}`);
+  await ok(run, 'toast: the last row is not covered while the toast shows', async () => {
+    await page.locator('.app-main').evaluate((main) => main.scrollTo(0, main.scrollHeight));
+    return page.evaluate(() => {
+      const toast = document.querySelector('.fr-toast').getBoundingClientRect();
+      const rows = document.querySelectorAll('.entry');
+      const last = rows[rows.length - 1].getBoundingClientRect();
+      return toast.height > 0 && last.bottom <= toast.top + 0.5;
+    });
+  });
+  await page.waitForFunction(() => document.querySelector('.fr-toast')?.textContent === '', null, {
+    timeout: 12_000,
+  });
+  await ok(run, 'toast: the room under the last row is given back when it is gone', () =>
+    page.evaluate(() => !document.documentElement.style.getPropertyValue('--toast-space')),
+  );
+  for (const room of await page.locator('.entry', { hasText: 'Room' }).all()) {
+    await room.locator('.tick').click();
+  }
   // Put the list back as it was.
   for (const tea of await page.locator('.entry', { hasText: 'Tea' }).all()) {
     await tea.locator('.tick').click();
@@ -295,4 +315,24 @@ export async function viewStage(run, { page }) {
       name,
     );
   }
+}
+
+// Issue 52: the sync icon of "on this device only" is not a phone; from 720 px a word says it.
+export async function syncIconStage(run, { page }) {
+  await page.goto(`${run.server.origin}/#/`);
+  await page.waitForSelector('.fr-sync[data-sync="local"]');
+  await ok(run, 'sync icon: on this device only keeps its accessible name', async () => {
+    const name = await page.locator('.fr-sync').getAttribute('aria-label');
+    return name === run.t.status.deviceOnly;
+  });
+  await ok(run, 'sync icon: the word beside it shows from 720 px and not below', async () => {
+    const word = page.locator('.fr-sync-word');
+    const shown = await word.isVisible();
+    const text = await word.textContent();
+    return shown === run.width >= 720 && text === run.t.status.deviceOnly;
+  });
+  await ok(run, 'sync icon: the target stays 44 px high with the word', async () => {
+    const box = await page.locator('.fr-sync').boundingBox();
+    return box.height >= 44 && box.width >= 44;
+  });
 }

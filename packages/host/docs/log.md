@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 (frame, issue 52)
+
+- **Update**: [frame](frame.md): the toaster sets `--toast-space` on the root element while a toast shows (apps add it to the bottom padding of what scrolls; Emptio and Mixtura do); `FRAME_ICONS.local` is a screen with a slash instead of a phone; the sync button shows the words beside the icon for "on this device only" from 720 px (`.fr-sync-word`). Exports unchanged, the accessible name too. Checked in Emptio's and Mixtura's browser checks (Chromium, 360 x 720 and desktop); not checked: another browser, a device.
+
 ## 2026-12-02 (persons, issue 29)
 
 - **Update**: [persons](persons.md): `removePerson`, `mergePersons`, `movableRecords`, `moveDeviceRecords`, `countPersonalRecords` and `PERSONAL_COLLECTIONS` (new files `src/person-records.ts`, `src/person-move.ts`), exported from the main entry. **Changed behaviour**: `renamePerson` returns false and writes nothing for a person that is not in the space (before it wrote a record for any id). Other exports unchanged. Tests: `test/person-records.test.ts` (9); the six of `test/persons.test.ts` pass unchanged. [Orderings](sync-orderings.md#persons).
