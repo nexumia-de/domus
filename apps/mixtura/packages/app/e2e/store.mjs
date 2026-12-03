@@ -230,6 +230,10 @@ const spacesSetting = (page) =>
     kept.theme === 'dark' && kept.units === 'imperial' && !('places' in kept),
     'the preferences were imported and no places setting is left',
   );
+  expect(
+    await page.evaluate(() => localStorage.getItem('mixtura.prefs-copy')),
+    'the copy for the first paint holds the migrated theme before the reload',
+  );
   await page.reload();
   await ready(page);
   expect((await theme(page)) === 'dark', 'the migrated theme survives a reload');

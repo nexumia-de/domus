@@ -76,7 +76,10 @@ edited after release.
 After opening, `data.ts` removes the old key. A copy of theme and units
 stays in `localStorage` (`mixtura.prefs-copy`, `prefs.ts`) only so the
 theme is set before first paint; the store is the source of truth and
-replaces it when open.
+replaces it when open. `data.ts` writes the copy from the store's values on
+every start, and again on every change: the start that migrates changes
+nothing, and without that write the old key's removal left the next start
+no theme to read (a flash of the system theme).
 
 Rules: a change of the layout raises `SCHEMA_VERSION`, adds a migration
 and a test that opens a database of the previous version with data in it
