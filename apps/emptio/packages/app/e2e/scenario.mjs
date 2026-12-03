@@ -35,13 +35,13 @@ export async function listStage(run, { page }) {
   });
   await ok(
     run,
-    'frame: the header has no back arrow on the list; categories and settings are icons',
+    'frame: the header has no back arrow on the list; settings is the one icon next to the sync state, Categories is not in the header',
     async () => {
       const header = page.locator('.fr-header');
       return (
         (await header.getByRole('link', { name: t.nav.back, exact: true }).count()) === 0 &&
         (await header.getByRole('link', { name: t.nav.settings, exact: true }).count()) === 1 &&
-        (await header.getByRole('link', { name: t.nav.categories, exact: true }).count()) === 1
+        (await header.getByRole('link').count()) === 1
       );
     },
   );

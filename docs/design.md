@@ -164,9 +164,9 @@ display, toast or banner of its own.
   else acts at once with Undo. Culina has no alarm colour by its own
   rule; see D5.
 - **Icon-only buttons** have an accessible name and a tooltip; icons
-  are `aria-hidden`. An icon whose meaning is not common (the sync state,
-  the categories) gets a word on a wide screen or is explained where it
-  is first met.
+  are `aria-hidden`. An icon whose meaning is not common (the sync state)
+  is explained where it is first met; an entry with no common sign (Emptio's
+  Categories) has no icon but a link with its word in Settings.
 
 # Copy
 
@@ -206,7 +206,6 @@ is closed.
 | Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                       | [#51](https://github.com/nexumia-de/domus/issues/51) |
 | Culina's and Emptio's app glyphs are both a white sheet; Household's icon is an outline on cream                                           | Culina, Emptio, Household | [#53](https://github.com/nexumia-de/domus/issues/53) |
 | Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                    | [#56](https://github.com/nexumia-de/domus/issues/56) |
-| Native radios in the accent, except in Emptio (the browser's blue)                                                                         | Emptio                    | [#58](https://github.com/nexumia-de/domus/issues/58) |
 | Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio   | D3 below                                             |
 
 # Questions for the owner

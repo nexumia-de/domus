@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- **Update**: [design](design.md): Emptio's radios and check boxes take the accent and Categories left the header for a link in Settings (issue 58); the row of the differences is gone.
 - **Update**: [design](design.md): the frame's toast leaves room under the last row and the sync icon of "on this device only" is no phone (issue 52); the difference row is gone. [Frame](../packages/host/docs/frame.md).
 
 ## 2026-12-02

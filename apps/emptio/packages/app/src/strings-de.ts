@@ -3,7 +3,7 @@ import type { Strings } from './strings';
 export const stringsDe: Strings = {
   appName: 'Einkaufsliste',
   skip: 'Zur Liste springen',
-  nav: { categories: 'Kategorien', settings: 'Einstellungen', back: 'Zurück' },
+  nav: { settings: 'Einstellungen', back: 'Zurück' },
   priority: { now: 'Jetzt', soon: 'Bald', sometime: 'Irgendwann' },
   priorityLabel: 'Wie dringend',
   list: {
@@ -80,6 +80,9 @@ export const stringsDe: Strings = {
     spaces: 'Spaces',
     spacesIntro:
       'Ein Space ist ein Haushalt oder dieses Gerät allein. Jeder Space hat seine eigene Liste. Spaces, ihr Speicher und Einladungen werden in der App Haushalt eingerichtet.',
+    categories: 'Kategorien',
+    categoriesIntro: 'Die Liste ist nach diesen Kategorien geordnet.',
+    categoriesOpen: 'Kategorien bearbeiten',
     shown: 'Gezeigte Liste',
     household: 'Haushalt öffnen',
     manage: (name) => `${name} in Haushalt`,
