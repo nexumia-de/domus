@@ -79,7 +79,7 @@ export const noteCard = (kind: string, content: NoteContent): HTMLElement => {
 };
 
 /** The link of a note to the page of its technique. */
-export const techniquePage = (technique: Technique, lang: Lang): NoteContent['page'] => ({
+export const techniquePageLink = (technique: Technique, lang: Lang): NoteContent['page'] => ({
   href: hashFor('techniques', technique.id),
   label: strings.classics.techniques.pageLink(pickText(technique.name, lang)),
 });
@@ -98,7 +98,7 @@ export const techniqueNote = (
     level: technique.level,
     sources: technique.sources,
     onKnown,
-    page: techniquePage(technique, lang),
+    page: techniquePageLink(technique, lang),
   });
   note.dataset.technique = technique.id;
   if (today) note.prepend(el('span', 'note-today', t.pointHeading));

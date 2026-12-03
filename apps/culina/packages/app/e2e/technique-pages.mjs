@@ -1,6 +1,7 @@
 // Technique pages in a browser, at 360 x 720 in English and German (docs/behaviour.md#technique-
 // pages): reached from the learning point of a dish, the dishes that practise a technique, the one
-// dish filter, a technique no dish uses, "I know this" and "Teach again", and the list under Ratios.
+// dish filter, a technique no dish uses, "I know this" and "Teach again", the list under Ratios with
+// its "Learned" mark, and the link from a step while cooking and back to that step.
 // The derived lists themselves are pinned in test/technique-pages.test.ts. What it does not prove:
 // a real device, a screen reader.
 import { readFileSync } from 'node:fs';
@@ -17,8 +18,8 @@ const TEXT = {
     list: 'Techniques',
     dishes: 'Dishes that practise it',
     none: 'No dish practises this technique yet.',
-    noneFiltered: 'No dish that your dish filter keeps practises this technique.',
-    filterOn: 'Your dish filter is on: dishes it hides are not listed.',
+    noneFiltered: 'None of the dishes your choice keeps practises this technique.',
+    filterOn: 'Only dishes like your choice under "What you feel like": Without meat and fish.',
     count: (n) => (n === 1 ? '1 dish' : `${n} dishes`),
     known: 'I know this',
     again: 'Teach again',
@@ -32,8 +33,8 @@ const TEXT = {
     list: 'Techniken',
     dishes: 'Gerichte, die sie üben',
     none: 'Noch kein Gericht übt diese Technik.',
-    noneFiltered: 'Kein Gericht, das dein Gerichtefilter zeigt, übt diese Technik.',
-    filterOn: 'Dein Gerichtefilter ist an: Gerichte, die er ausblendet, stehen nicht in der Liste.',
+    noneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
+    filterOn: 'Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: Ohne Fleisch und Fisch.',
     count: (n) => (n === 1 ? '1 Gericht' : `${n} Gerichte`),
     known: 'Das kenne ich',
     again: 'Wieder zeigen',
@@ -171,6 +172,15 @@ export const techniquePages = async (browser, server) => {
         written[0].learned === true,
       `${label}: "${t.known}" writes the skill and the button becomes "${t.again}" (${JSON.stringify(written)})`,
     );
+    await go(page, origin, 'techniques');
+    check(
+      (await page.locator('.technique-learned-mark').count()) === 1 &&
+        (await page
+          .locator('.technique-row[href$="/rest-meat"] .technique-learned-mark')
+          .innerText()) === t.learned,
+      `${label}: the list marks the learned technique "${t.learned}", and only that one`,
+    );
+    await go(page, origin, 'techniques/rest-meat');
     await toggle.click();
     await page.getByRole('button', { name: t.known, exact: false }).waitFor();
     check(
@@ -208,6 +218,21 @@ export const techniquePages = async (browser, server) => {
     check(
       (await page.getByRole('heading', { level: 1 }).innerText()) === sear.name[lang],
       `${label}: a row opens its page`,
+    );
+
+    // From cooking: the note's link opens the page, and back returns to the same step.
+    await go(page, origin, 'classic/gratin-dauphinois/cook');
+    await page.locator('.cook-step').waitFor();
+    for (let i = 0; i < 7; i += 1) await page.locator('.cook-next').click();
+    const bakeNote = page.locator('.technique-note[data-technique="bake"]');
+    await bakeNote.waitFor();
+    await bakeNote.locator('.note-page').click();
+    await page.locator('.technique-page[data-technique="bake"]').waitFor();
+    await page.goBack();
+    await page.locator('.cook-step').waitFor();
+    check(
+      page.url().endsWith('#/classic/gratin-dauphinois/cook') && (await bakeNote.count()) === 1,
+      `${label}: from a step's note to the page and back to the same step (${page.url()})`,
     );
 
     // An unknown address shows the list with a note.

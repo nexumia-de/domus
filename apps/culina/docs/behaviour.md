@@ -1449,7 +1449,8 @@ and the steps of the dishes ([data model](data-model.md#skill-state)).
   fillings, and the dishes of the notebook through the steps of their
   components and their own, with nothing read as ready in stock. They pass the
   one dish filter ("Without meat and fish", "Without shopping" and the rest),
-  and the page says when the filter is on. A technique no dish names says "No
+  and the page and the list name the choices that are on, as "What you feel
+  like" calls them. A technique no dish names says "No
   dish practises this technique yet."; one whose dishes the filter hides says
   so in other words.
 - **Reaction and heat are not shown.** The shipped technique data has neither a
@@ -1465,7 +1466,8 @@ and the steps of the dishes ([data model](data-model.md#skill-state)).
 - **Checked** at 360 x 720 in English and German in `e2e/technique-pages.mjs`:
   the link from the learning point, the dishes of searing, the filter leaving
   none, a technique no dish uses, "I know this" and "Teach again", the list
-  under Ratios, an unknown address; targets of 44 px, no horizontal scroll. Not
+  under Ratios with its "Learned" mark, the link on a step while cooking and
+  back to that step, an unknown address; targets of 44 px, no horizontal scroll. Not
   checked: a real phone, a screen reader, an own dish on the page (the
   derivation is tested).
 

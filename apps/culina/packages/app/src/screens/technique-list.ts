@@ -1,7 +1,7 @@
 // The list of techniques, #/techniques: one link per technique with the number of dishes that
 // practise it under the one dish filter and a mark when it is learned. It sits under Ratios.
 import { pickText } from '@culina/engine';
-import { currentDishFilter, isEmptyFilter } from '../browse/filter';
+import { currentDishFilter } from '../browse/filter';
 import { currentLang } from '../classics/lang';
 import { techniques } from '../classics/content';
 import { withoutShoppingNow } from '../dishes/without-shopping';
@@ -11,6 +11,7 @@ import { el } from '../shell/el';
 import { strings } from '../strings';
 import { practisingDishes } from '../techniques/dishes';
 import { practisingCounts } from '../techniques/practising';
+import { filterLine } from './technique-page';
 
 const t = strings.classics.techniques;
 
@@ -40,7 +41,7 @@ export const techniqueList = (note?: string): HTMLElement => {
   screen.append(el('h1', undefined, t.title));
   if (note !== undefined) screen.append(el('p', 'note-quiet', note));
   screen.append(el('p', 'note-quiet', t.listIntro));
-  if (!isEmptyFilter(filter)) screen.append(el('p', 'note-quiet technique-filter', t.filterOn));
+  screen.append(...filterLine(filter));
   screen.append(list);
   return screen;
 };

@@ -6,6 +6,7 @@
 - **Not built**: the reaction a technique causes and its heat. The shipped technique data has neither, and the issue says to leave out what is missing; they are data work with sources.
 - **Decided by the agent**, for the owner's review: the list sits under Ratios, as the issue names it, until the shared navigation of issue 50 places learning; the pages count a dish by the techniques its steps name, with nothing read as ready in stock.
 - **Tests**: `test/technique-pages.test.ts` (the lists the shipped data gives, a control for the four techniques no dish uses, the filter, an own dish), `e2e/technique-pages.mjs` (English and German at 360 px). Screenshots at 360 px (light, dark, German) and 1000 px. Not proved: a real device, a screen reader.
+- **Review** ([reviews](../../../docs/reviews.md)): the filter line named "your dish filter", which the app calls nowhere; it now names the choices under "What you feel like", as the random pick does. The dishes of a page stand by name, as the list does. e2e also checks the "Learned" mark in the list and the link on a cooking step and back to that step.
 
 ## 2026-12-03 (a dish keeps its destination, issue 54)
 

@@ -172,6 +172,7 @@ export const classicsStrings = {
   skillsListLabel: 'Learned skills',
   teachAgain: 'Teach again',
   teachAgainLabel: (name: string): string => `Teach again: ${name}`,
+  iKnowThisLabel: (name: string): string => `I know this: ${name}`,
   taughtAgain: (name: string): string => `The note for ${name} is shown again.`,
   // Technique pages (docs/behaviour.md#technique-pages): the list, one technique with its dishes.
   techniques: {
@@ -190,8 +191,10 @@ export const classicsStrings = {
     dishesHeading: 'Dishes that practise it',
     dishesLabel: 'Dishes that practise this technique',
     dishesNone: 'No dish practises this technique yet.',
-    dishesNoneFiltered: 'No dish that your dish filter keeps practises this technique.',
-    filterOn: 'Your dish filter is on: dishes it hides are not listed.',
+    dishesNoneFiltered: 'None of the dishes your choice keeps practises this technique.',
+    /** @param choices - The active choices of the one dish filter by name, joined. */
+    filterOn: (choices: string): string =>
+      `Only dishes like your choice under "What you feel like": ${choices}.`,
   },
 };
 

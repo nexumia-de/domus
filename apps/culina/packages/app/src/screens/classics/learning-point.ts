@@ -6,7 +6,7 @@ import { pickText } from '@culina/engine';
 import type { LearningPoint } from '../../classics/learning-point';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
-import { noteCard, techniquePage } from './technique-note';
+import { noteCard, techniquePageLink } from './technique-note';
 
 const t = strings.classics;
 
@@ -21,7 +21,7 @@ export const pointBlock = ({ technique }: LearningPoint, lang: Lang): HTMLElemen
       why: pickText(technique.why, lang),
       level: technique.level,
       sources: technique.sources,
-      page: techniquePage(technique, lang),
+      page: techniquePageLink(technique, lang),
     }),
   );
   return block;

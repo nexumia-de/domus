@@ -458,8 +458,7 @@
   margin-top: var(--sp-1);
 }
 
-.technique-page h2,
-.technique-list h2 {
+.technique-page h2 {
   margin: var(--sp-4) 0 var(--sp-2);
   font-size: var(--fs-md);
 }

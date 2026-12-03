@@ -171,6 +171,7 @@ export const classicsStringsDe: typeof classicsStrings = {
   skillsListLabel: 'Gelernte Techniken',
   teachAgain: 'Wieder zeigen',
   teachAgainLabel: (name: string): string => `Wieder zeigen: ${name}`,
+  iKnowThisLabel: (name: string): string => `Das kenne ich: ${name}`,
   taughtAgain: (name: string): string => `Der Hinweis zu ${name} wird wieder gezeigt.`,
   // Technique pages
   techniques: {
@@ -189,8 +190,9 @@ export const classicsStringsDe: typeof classicsStrings = {
     dishesHeading: 'Gerichte, die sie üben',
     dishesLabel: 'Gerichte, die diese Technik üben',
     dishesNone: 'Noch kein Gericht übt diese Technik.',
-    dishesNoneFiltered: 'Kein Gericht, das dein Gerichtefilter zeigt, übt diese Technik.',
-    filterOn: 'Dein Gerichtefilter ist an: Gerichte, die er ausblendet, stehen nicht in der Liste.',
+    dishesNoneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
+    filterOn: (choices: string): string =>
+      `Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: ${choices}.`,
   },
 };
 

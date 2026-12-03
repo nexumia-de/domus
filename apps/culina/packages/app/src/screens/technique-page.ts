@@ -4,7 +4,8 @@
 // "learned", which is the one the note's "I know this" writes.
 import { pickText } from '@culina/engine';
 import type { Technique } from '@culina/engine';
-import { currentDishFilter, isEmptyFilter } from '../browse/filter';
+import { currentDishFilter, isEmptyFilter, type DishFilter } from '../browse/filter';
+import { activeChoices } from '../browse/list-view';
 import { currentLang } from '../classics/lang';
 import { withoutShoppingNow } from '../dishes/without-shopping';
 import { learnedSkills, setLearned } from '../notebook';
@@ -14,10 +15,23 @@ import { strings } from '../strings';
 import { practisingDishes } from '../techniques/dishes';
 import { dishesPractising } from '../techniques/practising';
 import { noteCard } from './classics/technique-note';
+import { filterChoiceLabel } from './dish-filter';
 import { storeText } from './editor/store-text';
 
 const t = strings.classics.techniques;
 const c = strings.classics;
+
+/** The line that names the choices of the one dish filter while some are on; none without. */
+export const filterLine = (filter: DishFilter): HTMLElement[] =>
+  isEmptyFilter(filter)
+    ? []
+    : [
+        el(
+          'p',
+          'note-quiet technique-filter',
+          t.filterOn(activeChoices(filter).map(filterChoiceLabel).join(' · ')),
+        ),
+      ];
 
 /** The line on whether it is learned, with the one button that changes it. */
 const learnedBlock = (technique: Technique, name: string): HTMLElement => {
@@ -32,10 +46,7 @@ const learnedBlock = (technique: Technique, name: string): HTMLElement => {
     const learned = learnedSkills().has(technique.id);
     line.textContent = learned ? t.learnedLine : t.notLearnedLine;
     button.textContent = learned ? c.teachAgain : c.iKnowThis;
-    button.setAttribute(
-      'aria-label',
-      learned ? c.teachAgainLabel(name) : `${c.iKnowThis}: ${name}`,
-    );
+    button.setAttribute('aria-label', learned ? c.teachAgainLabel(name) : c.iKnowThisLabel(name));
   };
   button.addEventListener('click', () => {
     const learned = !learnedSkills().has(technique.id);
@@ -63,8 +74,12 @@ const dishesBlock = (technique: Technique): HTMLElement => {
   const filter = currentDishFilter();
   const staples = filter.noShopping === true ? withoutShoppingNow() : undefined;
   const all = practisingDishes();
-  const found = dishesPractising(technique.id, all, filter, staples);
-  if (!isEmptyFilter(filter)) section.append(el('p', 'note-quiet technique-filter', t.filterOn));
+  const lang = currentLang();
+  // By name, as the list of techniques is.
+  const found = dishesPractising(technique.id, all, filter, staples).sort((a, b) =>
+    a.name.localeCompare(b.name, lang),
+  );
+  section.append(...filterLine(filter));
   if (found.length === 0) {
     const anyDish = all.some((d) => d.techniques.has(technique.id));
     const none = anyDish && !isEmptyFilter(filter) ? t.dishesNoneFiltered : t.dishesNone;
