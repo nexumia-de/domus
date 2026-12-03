@@ -14,6 +14,22 @@ async function addFast(page, t, name, priority) {
   await said(page, name);
 }
 
+// Ticks every open entry with `text`, one at a time: a ticked entry moves to the bought ones below,
+// so locators taken before the first tick would point at other rows afterwards.
+async function tickAll(page, text) {
+  const open = page.locator('.entry:not(.entry-bought)', { hasText: text });
+  for (let left = await open.count(); left > 0; left -= 1) {
+    await open.first().locator('.tick').click();
+    await page.waitForFunction(
+      ([want, n]) =>
+        [...document.querySelectorAll('.entry:not(.entry-bought)')].filter((e) =>
+          e.textContent.includes(want),
+        ).length < n,
+      [text, left],
+    );
+  }
+}
+
 export async function toastStage(run, { page }) {
   const { t, server } = run;
   await page.goto(`${server.origin}/#/`);
@@ -115,20 +131,15 @@ export async function toastStage(run, { page }) {
   await ok(run, 'toast: the room under the last row is given back when it is gone', () =>
     page.evaluate(() => !document.documentElement.style.getPropertyValue('--toast-space')),
   );
-  for (const room of await page.locator('.entry', { hasText: 'Room' }).all()) {
-    await room.locator('.tick').click();
-  }
   // Put the list back as it was.
-  for (const tea of await page.locator('.entry', { hasText: 'Tea' }).all()) {
-    await tea.locator('.tick').click();
-  }
-  await page.waitForFunction(
-    () => !document.querySelector('.entry:not(.entry-bought)')?.textContent.includes('Tea'),
-  );
+  await tickAll(page, 'Room');
+  await tickAll(page, 'Tea');
   await ok(
     run,
     'toast: the entries added for the checks are only ticked',
-    async () => (await rows(page)).length >= before,
+    async () =>
+      (await rows(page)).length >= before &&
+      !(await names(page)).some((name) => /^(Room|Tea) /.test(name)),
   );
 }
 

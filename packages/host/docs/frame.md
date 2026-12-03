@@ -66,7 +66,8 @@ pieces that were the same in every app.
 `--border`, `--divider`, `--error-bg`, `--error-text`, `--target`,
 `--header-h`, `--radius`, `--radius-sm`, `--sp-1` to `--sp-4`, `--fs-xs`
 to `--fs-lg`; `--content-w`, `--toast-bottom` (the toast's distance from the lower
-edge, for an app with a bottom bar) and `--toast-z` are optional. An app puts the toast in a
+edge, for an app with a bottom bar; set it on `:root`, where the toaster's
+`--toast-space` reads it) and `--toast-z` are optional. An app puts the toast in a
 positioned container at the lower edge of its content.
 
 ## Tested
