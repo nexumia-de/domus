@@ -2,7 +2,7 @@
   "format": "culina-wikidata-de-snapshot",
   "formatVersion": 1,
   "source": "Wikidata, https://query.wikidata.org/sparql (CC0 1.0 Universal)",
-  "retrieved": "2026-11-24",
+  "retrieved": "2026-12-04",
   "property": "P1978 (USDA NDB number)",
   "query": "SELECT ?item ?ndb\n  (SAMPLE(?deL) AS ?de) (SAMPLE(?enL) AS ?en)\n  (GROUP_CONCAT(DISTINCT ?deA; separator=\"¦\") AS ?deAliases)\n  (GROUP_CONCAT(DISTINCT ?cls; separator=\"¦\") AS ?classes)\nWHERE {\n  ?item wdt:P1978 ?ndb .\n  OPTIONAL { ?item rdfs:label ?deL . FILTER(LANG(?deL) = \"de\") }\n  OPTIONAL { ?item rdfs:label ?enL . FILTER(LANG(?enL) = \"en\") }\n  OPTIONAL { ?item skos:altLabel ?deA . FILTER(LANG(?deA) = \"de\") }\n  OPTIONAL {\n    { ?item wdt:P31 ?c . BIND(CONCAT(\"i:\", STRAFTER(STR(?c), \"entity/\")) AS ?cls) }\n    UNION\n    { ?item wdt:P279 ?c . BIND(CONCAT(\"s:\", STRAFTER(STR(?c), \"entity/\")) AS ?cls) }\n  }\n}\nGROUP BY ?item ?ndb\nORDER BY ?item ?ndb",
   "classesQuery": "SELECT ?c ?l WHERE { VALUES ?c { <the class ids of the P31 values of the first response> } ?c rdfs:label ?l . FILTER(LANG(?l) = \"en\") }",
@@ -11,7 +11,7 @@
     "Q16521": "taxon"
   },
   "responseRows": 1470,
-  "keptRows": 335,
+  "keptRows": 339,
   "items": [
     {
       "item": "Q16701410",
@@ -1927,7 +1927,7 @@
       "de": "Leinöl",
       "deAliases": ["Leinsaat", "Leinsamenöl", "Rohleinöl"],
       "en": "linseed oil",
-      "instanceOf": ["Q7445643"]
+      "instanceOf": []
     },
     {
       "item": "Q167893",
@@ -2009,6 +2009,15 @@
       "instanceOf": ["Q140646522"]
     },
     {
+      "item": "Q3733836",
+      "ndb": "09021",
+      "ndbCount": 17,
+      "de": "Aprikose",
+      "deAliases": [],
+      "en": "apricot",
+      "instanceOf": []
+    },
+    {
       "item": "Q961769",
       "ndb": "09037",
       "ndbCount": 3,
@@ -2061,6 +2070,32 @@
       "deAliases": ["Carambola", "Karambole"],
       "en": "carambola",
       "instanceOf": []
+    },
+    {
+      "item": "Q131517",
+      "ndb": "09063",
+      "ndbCount": 8,
+      "de": "Sauerkirsche",
+      "deAliases": [
+        "Echte Sauerkirsche",
+        "Grintche",
+        "Kirsche",
+        "Prunus cerasus",
+        "Sauer-Kirsche",
+        "Weichsel",
+        "Weichsel-Kirsche",
+        "Weichselkirsche"
+      ],
+      "instanceOf": ["Q16521", "Q188840"]
+    },
+    {
+      "item": "Q196",
+      "ndb": "09070",
+      "ndbCount": 8,
+      "de": "Kirsche",
+      "deAliases": [],
+      "en": "cherry",
+      "instanceOf": ["Q140646522"]
     },
     {
       "item": "Q146604",
@@ -2448,6 +2483,15 @@
       "de": "Opuntia ficus-indica",
       "deAliases": ["Cactus ficus-indica"],
       "en": "Opuntia ficus-indica",
+      "instanceOf": ["Q16521"]
+    },
+    {
+      "item": "Q43300",
+      "ndb": "09296",
+      "ndbCount": 1,
+      "de": "Quitte",
+      "deAliases": ["Cydonia oblonga", "Echte Quitte", "Quitten"],
+      "en": "quince",
       "instanceOf": ["Q16521"]
     },
     {
