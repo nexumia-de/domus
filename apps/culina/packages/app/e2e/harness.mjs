@@ -1,4 +1,4 @@
-// Shared by the e2e scripts: build, chromium launch, page watchers, checks.
+// Shared by the e2e scripts: build, chromium launch, page watchers, checks, waits.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -72,3 +72,18 @@ export const check = (ok, what) => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`);
 };
 export const failureCount = () => failures;
+
+/**
+ * Reads `read()` from Node every 25 ms until `wanted(value)` is true and returns that value; fails
+ * with a sentence naming `what` after 200 tries (`tries` for a slower wait). page.waitForFunction
+ * does not await a predicate that returns a promise (a promise is truthy), so a wait on the
+ * database or the caches written that way returns at once.
+ */
+export const until = async (what, read, wanted, tries = 200) => {
+  for (let i = 0; i < tries; i++) {
+    const value = await read();
+    if (wanted(value)) return value;
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  throw new Error(`${what} did not come`);
+};

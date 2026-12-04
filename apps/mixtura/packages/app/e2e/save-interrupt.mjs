@@ -12,6 +12,7 @@
 /* global window, document, location, indexedDB, IDBObjectStore -- in functions the page runs */
 import { launch, throttle } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
+import { until } from './until.mjs';
 
 const args = process.argv.slice(2);
 const [width = 1200, height = 800] = args.filter((a) => /^\d+$/.test(a)).map(Number);
@@ -122,14 +123,8 @@ const pressSave = async (page) => {
   await skip.or(done).first().waitFor({ timeout: 5000 });
   if (await skip.isVisible()) await skip.click();
 };
-/** A saved first version of a plain drink, then the editor open on it. */
-const savedDrink = async (page, name) => {
-  await open(page, '#/drinks/new');
-  await page.locator('input#name').fill(name);
-  await addLine(page, 'light rum', '60 ml');
-  await page.locator('[data-action="save"]').click();
-  await page.locator('.spec').waitFor({ timeout: 5000 });
-  await page.waitForFunction(
+const draftCount = (page) =>
+  page.evaluate(
     () =>
       new Promise((res) => {
         const r = indexedDB.open('mixtura');
@@ -137,11 +132,25 @@ const savedDrink = async (page, name) => {
           const g = r.result.transaction('drafts').objectStore('drafts').count();
           g.onsuccess = () => {
             r.result.close();
-            res(g.result === 0);
+            res(g.result);
           };
         };
       }),
   );
+const waitNoDrafts = (page) =>
+  until(
+    'no draft after Save',
+    () => draftCount(page),
+    (n) => n === 0,
+  );
+/** A saved first version of a plain drink, then the editor open on it. */
+const savedDrink = async (page, name) => {
+  await open(page, '#/drinks/new');
+  await page.locator('input#name').fill(name);
+  await addLine(page, 'light rum', '60 ml');
+  await page.locator('[data-action="save"]').click();
+  await page.locator('.spec').waitFor({ timeout: 5000 });
+  await waitNoDrafts(page);
 };
 const hold = async (page, store, op, extra = {}) => {
   await page.evaluate(
