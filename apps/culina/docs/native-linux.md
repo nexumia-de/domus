@@ -90,7 +90,7 @@ dishes, ingredients and notes come in both languages from the data.
   ([the web app's rules](behaviour.md#in-season): the season table, the
   month of the app's clock, an optional line not counted, nothing when
   nothing is harvested); `CULINA_TODAY=YYYY-MM-DD` fixes the day for checks
-  and screenshots.
+  and screenshots (a day that cannot be, such as month 13, is ignored).
 - **Cooking**: the dish as the dish page shows it, with its choice of
   filling; one step at a time with "Step 3 of 8", where it comes from,
   the text, the lines it uses with their amounts, time and temperature as

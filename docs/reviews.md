@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-04: review of pull request 129 (Culina native: "In season now" on the dish page, issue 92)
+
+- **Written by**: one agent (Claude Code): `monthOf`, `seasonNames` and `SEASONS` exported from `@culina/app/core`, `session.inSeason`, the two labels in `src/ui/dish-page.ts`, `CULINA_TODAY`, the session test, the section of `scripts/interact.mjs` and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 92 and the rules, compared the native call with the web dish page (same lines, same `parentOf` and names for shipped dishes, the line follows a chosen filling), ran a code review (one forked reviewer) and checked each finding in the code, ran `check:culina`, the native tests, `smoke` and `interact`, and looked at the dish page at 360 x 720 (English and German, August and January) and at 1000 x 700 (August).
+- **Findings, fixed**: `CULINA_TODAY` took any `dddd-dd-dd`, so a mistyped day (month 13) gave month 13 and an empty line with no sign; it now takes a real month and day only, read once at start, and falls back to the device's day. The new interact section clicked a bare `(180, 365)`; it is the named `BURGERS` beside the other coordinates.
+- **Findings, left**: the interact check is a pixel difference between January and August, not a read of the label (the line is judged on the screenshots); the line is drawn with the page and not again at midnight, as on the web; four older checks of `interact.mjs` fail on stale coordinates, on `main` too (an issue).
+- **Counts**: `check:culina` passes (engine 1336 tests, app 1453, native 27); `smoke` passes; `interact` 43 "ok", 4 failing (the stale ones above).
+- **Not verified by anyone**: a real device's clock, a screen reader, dark style, the line in Flatpak.
+
 ## 2026-12-04: review of pull request 128 (Culina: cherries, apricots, quinces, pumpkin, winter squash and salsify, issue 91)
 
 - **Written by**: one agent (Claude Code, Sonnet 5.5): 11 named foods in `apps/culina/tools/catalogue/extras.json` and the rebuilt catalogue, the fresh Wikidata snapshot and 12 own German names, the rebuilt FlavorDB links, 7 season entries, 5 taste-effects entries, the moved test counts, the new season test and the docs.

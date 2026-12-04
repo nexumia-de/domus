@@ -36,6 +36,9 @@ const HAVE_SWITCH = [311, 140];
 const ORDER_ROW = [180, 194];
 const USE_UP = [259, 295];
 const FIRST_DISH = [180, 325];
+// The burgers, the first row of the "Put together" group with the switch off (as of 2026-12-04;
+// FIRST_DISH above is from the flat list and stale, docs/native-linux.md).
+const BURGERS = [180, 365];
 const TICK_WHAT = [180, 529];
 const PLUS = [312, 150];
 const COOK_BACK = [57, 675];
@@ -330,7 +333,7 @@ async function main() {
       const s = forAScreen(360, 720, seed(`season-${day}-${lang}`, lang), gjsFile, lang);
       try {
         await s.start();
-        await s.click(180, 365);
+        await s.click(...BURGERS);
         const shot = shotName(`50-season-${day}-${lang}`);
         await s.shot(shot);
         if (january === undefined) january = shot;
