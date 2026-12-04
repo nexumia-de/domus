@@ -1,7 +1,7 @@
 {
   "format": "culina-seasons",
   "formatVersion": 1,
-  "written": "2026-11-30",
+  "written": "2026-12-04",
   "region": "Germany and central Europe",
   "basis": "The project's own judgement of when fresh produce is harvested in Germany and central Europe, in the field or under unheated cover, and until when it is sold from store: written by an AI model from general knowledge, from no seasonal calendar and no measured source, checked by no grower and no cook (docs/season-table.md, docs/decisions/daily-flow.md). Months are whole months, 1 to 12; the weather of a year and the place move a season by weeks.",
   "licence": "AGPL-3.0-or-later, as the project",
@@ -357,6 +357,44 @@
       "id": "fdc-169914",
       "name": "Nectarines",
       "months": [7, 8]
+    },
+    {
+      "id": "fdc-group-cherries",
+      "name": "Cherries",
+      "months": [6, 7, 8]
+    },
+    {
+      "id": "fdc-173954",
+      "name": "Cherries, sour, red",
+      "months": [7, 8]
+    },
+    {
+      "id": "fdc-171697",
+      "name": "Apricots",
+      "months": [7, 8]
+    },
+    {
+      "id": "fdc-168163",
+      "name": "Quinces",
+      "months": [9, 10, 11],
+      "stored": [12]
+    },
+    {
+      "id": "fdc-168448",
+      "name": "Pumpkin",
+      "months": [8, 9, 10, 11],
+      "stored": [12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-group-squash-winter",
+      "name": "Squash, winter",
+      "months": [8, 9, 10, 11],
+      "stored": [12, 1, 2, 3]
+    },
+    {
+      "id": "fdc-169277",
+      "name": "Salsify",
+      "months": [10, 11, 12, 1, 2, 3]
     }
   ]
 }

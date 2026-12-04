@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-04 (produce the season table lacked, issue 91)
+
+- **Reviewed** (pull request 128, [reviews](../../../docs/reviews.md)): the seven season entries and five taste effects read by a second agent. Changed: the sweet cherries' season entry moved to the group "Cherries" (June to August), which the picker offers as "Kirschen" and which had none; the group has a taste-effects entry too; both cherries bring colour; quinces are sour low and sweet low, not bitter. Tests: `test/season-table.test.ts` and `test/taste-effects.test.ts` (each fails on the branch before the change).
+
+- **Built** ([ingredient catalogue](ingredient-catalogue.md#named-foods), [season table](season-table.md#added-from-the-catalogue-issue-91)): eleven named foods from SR Legacy (apricots, sweet and sour cherries, quinces, pumpkin, five winter squashes, salsify), each with an entry in the season table (seven entries, the winter squashes on their group), German names (three from Wikidata after a fresh snapshot, the rest own), FlavorDB links (11 new) and five taste-effects entries. The catalogue has 795 entries.
+- **Not built**: wild garlic. SR Legacy has no row for it and the catalogue takes no food without USDA data; the season table says so.
+- **Decided by the agent** (judgement): the months of the seven entries; "Squash, winter, all varieties" stands for Hokkaido; salsify is named "Haferwurzel" with the alias "Schwarzwurzel" (marked uncertain); a cup of cubes or slices is no density.
+- **Tests**: `test/season-table.test.ts` (the produce of issue 91, and that wild garlic is absent); the counts pinned in `test/flavordb-data.test.ts` and `test/pairing-fit-data.test.ts` moved with the catalogue (links 684 to 695; scores 28148 to 28952; the 95th and 80th percentile 0.728 and 0.205 to 0.729 and 0.204, still the quarters 0.75 and 0.25). Not proved: any month, the own German names, the taste effects and the links entity by entity.
+
 ## 2026-12-03 (a dish keeps its destination, issue 54)
 
 - **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.
