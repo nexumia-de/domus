@@ -316,6 +316,37 @@ async function main() {
     },
   });
 
+  // "In season now" on a dish page: the app's clock is fixed by CULINA_TODAY. The burgers (the
+  // first row of the "Put together" group, as of 2026-12-04) have cabbage and carrots, harvested in
+  // August and not in January: the page is drawn with the line in August and without it in January.
+  {
+    let january;
+    for (const [day, lang] of [
+      ['2026-01-15', 'en'],
+      ['2026-08-15', 'en'],
+      ['2026-08-15', 'de'],
+    ]) {
+      process.env.CULINA_TODAY = day;
+      const s = forAScreen(360, 720, seed(`season-${day}-${lang}`, lang), gjsFile, lang);
+      try {
+        await s.start();
+        await s.click(180, 365);
+        const shot = shotName(`50-season-${day}-${lang}`);
+        await s.shot(shot);
+        if (january === undefined) january = shot;
+        else if (lang === 'en')
+          check(
+            (await changedSince(s, january, `51-season-${day}-${lang}`)) > 0.02,
+            'a dish with produce in season shows the line, the same dish in January does not',
+          );
+        check(defects(s).length === 0, `no error in the app log (season, ${day}, ${lang})`);
+      } finally {
+        await s.stop();
+        delete process.env.CULINA_TODAY;
+      }
+    }
+  }
+
   // Desktop size: Cook with the switch off and on, and a dish. The switch and the first dish are
   // at the same height as on a phone; the column is centred (at most 600 px wide).
   {

@@ -84,7 +84,13 @@ dishes, ingredients and notes come in both languages from the data.
   [a choice of filling](#a-choice-of-filling)), the method, and **Source** (author, title,
   year, place, licence where there is one, the link, the persons the
   source states or the number we took, how it was checked, and the remarks
-  on the source). **Cook step by step** is in the bottom bar.
+  on the source). **Cook step by step** is in the bottom bar. Under the name,
+  since 2026-12-04, the quiet line **In season now: Asparagus, Peas**
+  with "The app's judgement, for Germany." under it
+  ([the web app's rules](behaviour.md#in-season): the season table, the
+  month of the app's clock, an optional line not counted, nothing when
+  nothing is harvested); `CULINA_TODAY=YYYY-MM-DD` fixes the day for checks
+  and screenshots.
 - **Cooking**: the dish as the dish page shows it, with its choice of
   filling; one step at a time with "Step 3 of 8", where it comes from,
   the text, the lines it uses with their amounts, time and temperature as

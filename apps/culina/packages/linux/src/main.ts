@@ -79,6 +79,9 @@ application.connect('activate', () => {
   applyStyle(choiceOf(STYLES, prefs.get(PREFS.style)));
   const now = (): string => new Date().toISOString();
   const today = (): string => {
+    // CULINA_TODAY (YYYY-MM-DD) is for checks and screenshots: the day of the app's clock.
+    const fixed = GLib.getenv('CULINA_TODAY');
+    if (fixed !== null && /^\d{4}-\d{2}-\d{2}$/.test(fixed)) return fixed;
     const d = new Date();
     const two = (n: number): string => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
