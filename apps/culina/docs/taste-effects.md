@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Taste effects
-description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 331 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
+description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 337 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
 tags: [taste, data, judgement, pairing, engine, daily-helper]
 generated: { by: claude-code/sonnet-5.5, at: 2026-12-02 }
 sources:
@@ -79,12 +79,23 @@ The effects, a fixed list (`EFFECTS` of the engine):
 | `creamy`  | texture | cream, yogurt, avocado, nut butters                              |
 | `colour`  | look    | tomatoes, carrots, greens, beetroot, saffron                     |
 
-331 entries on 2026-12-02: 256 with effects (levels: sweet 72, fat 54,
-colour 51, sour 48, fresh 45, creamy 43, crunchy 40, umami 31, bitter 30,
+337 entries on 2026-12-04: 262 with effects (levels: sweet 78, fat 54,
+colour 55, sour 52, fresh 45, creamy 43, crunchy 40, umami 31, bitter 30,
 salty 18, hot 10) and 75 without ([below](#no-effects)). Five of them
 were added in the review of pull request 106, for doubts the second
 reading had left open (cured pork, ricotta, cream cheese, buttermilk, red
-cabbage; listed in `review.changed`).
+cabbage; listed in `review.changed`). Five more came on 2026-12-04 with
+the produce of issue 91, because the catalogue gained foods the
+FlavorDB links reach: apricots and sweet cherries (sweet high, as the
+peaches; the apricot sour low as the plums), sour cherries (sour high,
+sweet low), pumpkin (as the squash group: sweet low, colour high) and
+quinces. The reviewer of pull request 128, an agent that wrote none of
+them, read the five: both cherries bring colour high, as the other red
+fruit; quinces are sour low and sweet low, not bitter low as written
+(raw quince is astringent, which is not chicory's bitterness, and it is
+eaten cooked); and the group "Cherries", which the picker offers as
+"Kirschen", got an entry of its own (sweet high, sour low, colour high).
+All are listed in `review.changed`.
 
 ## Rules
 
@@ -142,7 +153,7 @@ What the catalogue cannot tell is left out and the section says so.
 ## Coverage
 
 A test (`test/taste-effects.test.ts`) holds that every ingredient the
-FlavorDB links reach (682) and every ingredient of the shipped bases (137
+FlavorDB links reach (695) and every ingredient of the shipped bases (137
 ingredients in 94 bases) and frames (8 ingredients) stands for an entry,
 with effects or with a reason why it has none. The entries sit at the
 catalogue's top groups and single foods, with finer entries where the

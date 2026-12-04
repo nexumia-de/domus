@@ -161,6 +161,19 @@ test('the doubts of the second reading are settled: ham is salty, ricotta is not
   expect(effects('fdc-169977')).toMatchObject({ colour: 'high' });
 });
 
+test('the produce of issue 91 as the second reading left it: cherries colour, quince is not bitter', () => {
+  const effects = (id: string) => tasteOf(id, TASTE_EFFECTS_TABLE, parentOf)?.effects;
+  // The group the picker offers ("Kirschen") has its own entry.
+  expect(tasteOf('fdc-group-cherries', TASTE_EFFECTS_TABLE, parentOf)?.entry).toBe(
+    'fdc-group-cherries',
+  );
+  expect(effects('fdc-171719')).toMatchObject({ sweet: 'high', colour: 'high' });
+  expect(effects('fdc-173954')).toMatchObject({ sour: 'high', colour: 'high' });
+  // Raw quince is astringent, which is not the bitterness of chicory.
+  expect(effects('fdc-168163')?.bitter).toBeUndefined();
+  expect(effects('fdc-168163')).toMatchObject({ sour: 'low', sweet: 'low' });
+});
+
 test("the owner's pan: nothing sour, nothing salty named, nothing fresh; umami, sweet and fat covered", () => {
   const found = panEffects(
     owners.map((l) => l.ingredient),
