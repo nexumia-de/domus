@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-04: review of pull request 128 (Culina: cherries, apricots, quinces, pumpkin, winter squash and salsify, issue 91)
+
+- **Written by**: one agent (Claude Code, Sonnet 5.5): 11 named foods in `apps/culina/tools/catalogue/extras.json` and the rebuilt catalogue, the fresh Wikidata snapshot and 12 own German names, the rebuilt FlavorDB links, 7 season entries, 5 taste-effects entries, the moved test counts, the new season test and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 91 and the rules, rebuilt the catalogue from SR Legacy 2018-04 and SR28 `FOOD_DES.txt` (identical bytes), compared the old and new catalogue entry by entry with the snapshot date masked (only the 13 new entries and the "Squash" group's row count differ), read every USDA portion of the 11 rows against the piece chosen, and read the 7 season entries and 5 taste effects against its own general knowledge (a second judgement, not a source).
+- **Findings, fixed**: the new group "Cherries", which the picker offers ("Kirschen" beside the sweet cherry's "Kirsche"), had no season and no taste effects; the sweet cherries' season entry moved to the group (June to August, the sour ones keep July and August) and the group has a taste-effects entry (sweet high, sour low, colour high). Quinces had "bitter low" for astringency, which the table's bitter (chicory, arugula) is not; now sour low, sweet low. Both cherries got colour high, as currants, raspberries and strawberries have. The log named four Wikidata names, there are three (the fourth kept row, the sour cherry, is a taxon). The new checks in `test/season-table.test.ts` ("Cherries in 6") and `test/taste-effects.test.ts` (the produce of issue 91) fail on the pull request's head d3106b74 and pass now; the other tests of both files pass on both.
+- **Findings, left**: salsify is USDA's Tragopogon ("Haferwurzel") while the season is that of the Schwarzwurzel sold in Germany (an alias, marked uncertain by the writer); apricots, like peaches, hold for central Europe more than for Germany; no month was changed.
+- **Counts**: `check:culina` passes (engine 1336 tests, app 1453, native 26). The e2e was not run by the reviewer (no screen changed; CI runs it).
+- **Not verified by anyone**: any month against a seasonal calendar or a grower; the own German names by a native speaker; the 11 FlavorDB links entity by entity; any new row in a dish.
+
 ## 2026-12-03: review of pull request 118 (Culina: a dish keeps the destination it was opened from, issue 54)
 
 - **Written by**: one agent (Claude Code): `isDishScreen` and `navEntryFor(route, param, openedFrom)` in `src/router.ts`, the note `navFrom` in the history state in `src/shell/shell.ts`, `setCurrent` in `src/shell/nav.ts`, the unit tests, the check `opened` in `e2e/navigation.mjs` and the docs.

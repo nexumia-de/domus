@@ -27,7 +27,8 @@
       "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cheese, cream, fdc-173418: new entry creamy high, fat high, sour low, salty low; it stood for the Cheese group, salty high and umami high",
       "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Milk, buttermilk, fluid, group-milk-buttermilk-fluid: new entry sour low, creamy low; cultured buttermilk is sour, the Milk group is not",
       "Review of pull request 106 (identical7, Claude Opus 5.5, 2026-12-02), settling doubts the second reader left: Cabbage, red, fdc-169977: new entry colour high, crunchy low; it stood for Cabbage, which brings no colour",
-      "Issue 91 (identical7, Claude Sonnet 5.5, 2026-12-04), five entries for the produce added to the catalogue: Apricots, Cherries sweet, Cherries sour red, Pumpkin, Quinces; written like Nectarines, Plums and Squash; not read by a second agent"
+      "Issue 91 (identical7, Claude Sonnet 5.5, 2026-12-04), five entries for the produce added to the catalogue: Apricots, Cherries sweet, Cherries sour red, Pumpkin, Quinces; written like Nectarines, Plums and Squash",
+      "Review of pull request 128 (identical7, Claude Opus 5.5, 2026-12-04), second reading of the five: Cherries, sweet, fdc-171719 and Cherries, sour, red, fdc-173954: colour high added, as the other red fruit (currants, raspberries, strawberries); Quinces, fdc-168163: bitter low replaced by sweet low, raw quince is astringent, not bitter like chicory, and is eaten cooked; Cherries, fdc-group-cherries: new entry sweet high, sour low, colour high, so the group the picker offers (Kirschen) is not without effects"
     ]
   },
   "entries": [
@@ -472,18 +473,29 @@
       }
     },
     {
+      "id": "fdc-group-cherries",
+      "name": "Cherries",
+      "effects": {
+        "sweet": "high",
+        "sour": "low",
+        "colour": "high"
+      }
+    },
+    {
       "id": "fdc-173954",
       "name": "Cherries, sour, red",
       "effects": {
         "sour": "high",
-        "sweet": "low"
+        "sweet": "low",
+        "colour": "high"
       }
     },
     {
       "id": "fdc-171719",
       "name": "Cherries, sweet",
       "effects": {
-        "sweet": "high"
+        "sweet": "high",
+        "colour": "high"
       }
     },
     {
@@ -1686,7 +1698,7 @@
       "name": "Quinces",
       "effects": {
         "sour": "low",
-        "bitter": "low"
+        "sweet": "low"
       }
     },
     {

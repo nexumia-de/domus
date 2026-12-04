@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Taste effects
-description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 336 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
+description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 337 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
 tags: [taste, data, judgement, pairing, engine, daily-helper]
 generated: { by: claude-code/sonnet-5.5, at: 2026-12-02 }
 sources:
@@ -79,8 +79,8 @@ The effects, a fixed list (`EFFECTS` of the engine):
 | `creamy`  | texture | cream, yogurt, avocado, nut butters                              |
 | `colour`  | look    | tomatoes, carrots, greens, beetroot, saffron                     |
 
-336 entries on 2026-12-04: 261 with effects (levels: sweet 76, fat 54,
-colour 52, sour 51, fresh 45, creamy 43, crunchy 40, umami 31, bitter 31,
+337 entries on 2026-12-04: 262 with effects (levels: sweet 78, fat 54,
+colour 55, sour 52, fresh 45, creamy 43, crunchy 40, umami 31, bitter 30,
 salty 18, hot 10) and 75 without ([below](#no-effects)). Five of them
 were added in the review of pull request 106, for doubts the second
 reading had left open (cured pork, ricotta, cream cheese, buttermilk, red
@@ -89,8 +89,13 @@ the produce of issue 91, because the catalogue gained foods the
 FlavorDB links reach: apricots and sweet cherries (sweet high, as the
 peaches; the apricot sour low as the plums), sour cherries (sour high,
 sweet low), pumpkin (as the squash group: sweet low, colour high) and
-quinces (sour low, bitter low: raw quince is hard and astringent). Only
-the author read them; no second agent has.
+quinces. The reviewer of pull request 128, an agent that wrote none of
+them, read the five: both cherries bring colour high, as the other red
+fruit; quinces are sour low and sweet low, not bitter low as written
+(raw quince is astringent, which is not chicory's bitterness, and it is
+eaten cooked); and the group "Cherries", which the picker offers as
+"Kirschen", got an entry of its own (sweet high, sour low, colour high).
+All are listed in `review.changed`.
 
 ## Rules
 

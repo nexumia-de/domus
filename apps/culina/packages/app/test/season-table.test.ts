@@ -82,7 +82,9 @@ test('the shipped table: asparagus in May yes, in November no; pantry goods neve
 
 test("the produce of issue 91: from the USDA data, with a season; a variety has its group's", () => {
   const rows: [string, string, number, string][] = [
-    ['fdc-171719', 'Cherries, sweet', 7, 'fresh'],
+    // Cherries have one entry on their group, which the picker offers too; the sour ones their own.
+    ['fdc-group-cherries', 'Cherries', 6, 'fresh'],
+    ['fdc-171719', 'Cherries, sweet', 6, 'fresh'],
     ['fdc-173954', 'Cherries, sour, red', 7, 'fresh'],
     ['fdc-171697', 'Apricots', 8, 'fresh'],
     ['fdc-168163', 'Quinces', 10, 'fresh'],
@@ -100,6 +102,7 @@ test("the produce of issue 91: from the USDA data, with a season; a variety has 
     expect(seasonOf(id, month, SEASONS, parentOf), `${name} in ${month}`).toBe(state);
   }
   expect(seasonOf('fdc-171719', 12, SEASONS, parentOf)).toBe('out');
+  expect(seasonOf('fdc-173954', 6, SEASONS, parentOf)).toBe('out');
   expect(seasonOf('fdc-169277', 7, SEASONS, parentOf)).toBe('out');
   // Wild garlic has no USDA row, so no catalogue entry and no season: not claimed.
   expect(catalogue.some((e) => /wild garlic|ramson|ramps/i.test(e.name))).toBe(false);

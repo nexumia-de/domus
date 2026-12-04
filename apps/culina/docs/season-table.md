@@ -125,15 +125,18 @@ piece word it reads (an apricot, a cherry, a fruit without refuse, a cup
 of cubes), so they are now named foods
 ([named foods](ingredient-catalogue.md#named-foods))
 and have entries, written on 2026-12-04 by an AI model from general
-knowledge, like the rest: sweet cherries June to August, sour cherries
-and apricots July and August, quinces September to November (from store
+knowledge, like the rest: cherries June to August (on the group
+"Cherries", which the sweet ones take and the picker offers as
+"Kirschen"), sour cherries and apricots July and August, quinces September to November (from store
 in December), pumpkin and winter squash August to November (from store
 December to March), salsify October to March. A winter squash has one
 entry, on the group "Squash, winter", which butternut, acorn, hubbard,
 spaghetti and "all varieties" take; USDA has no Hokkaido row, "all
 varieties" stands for it. Not verified: nobody checked these months
-against a calendar or a grower; the second reader of the table has not
-read the seven.
+against a calendar or a grower. The reviewer of pull request 128, an
+agent that wrote none of them, read the seven against its own general
+knowledge and changed no month; it moved the sweet cherries' entry to
+their group, so that "Kirschen" from the picker has a season too.
 
 ## Not in the catalogue
 

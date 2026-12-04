@@ -434,8 +434,9 @@ reads): a regenerated file, no earlier name changed. The FlavorDB links were
 rebuilt: 11 new links (quince, pumpkin, apricot, sweet and sour cherry, and the
 winter squashes through their entity "Winter squash"), 695 in all; salsify and
 the group "Cherries" have none. The sweet cherry reaches the entity "Wild
-Cherry" (alias `cherry-sweet`), which is what the rule found. Five taste
-effects entries were added ([taste effects](taste-effects.md#coverage)).
+Cherry" (alias `cherry-sweet`), which is what the rule found. Six taste
+effects entries were added, the sixth on the group "Cherries" in the review
+([taste effects](taste-effects.md#coverage)).
 Not verified: nobody cooked with these rows; the own German names were read
 by nobody but the author; the 11 links were not read entity by entity.
 
