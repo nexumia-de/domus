@@ -1497,15 +1497,25 @@ Since 2026-11-30 (issue 41). The table and its rules:
   the app's clock; the line is drawn again with the page.
 - The line is text, no control, and is the same at 360 px and at desktop
   width.
+- **The native Linux app** shows the same line under the dish's name
+  since 2026-12-04 (issue 92), by the same code: `seasonNames` with the
+  table and the month of the session's `today` (the device's day;
+  `CULINA_TODAY` fixes it for checks), as two labels, the muted one
+  with the words of whose judgement it is. It has no characters row, so
+  the line stands under the name. `session.inSeason`, `src/ui/dish-page.ts`
+  of `packages/linux`.
 
 Tests: `packages/engine/test/season-vectors.test.ts` (the rules, on
 invented tables), `test/season-table.test.ts` (the shipped file against
 the catalogue, asparagus in May and in November, what a page names),
 `e2e/dish-season.mjs` (360 px, English and German, injected clock: an own
 asparagus dish in May and November, the shipped gratin in August and
-November). Not verified: that a month of the table is right (a judgement,
-from no source), a real device's clock, a screen reader, the native
-Linux app (it has no such line).
+November); for the native app `packages/linux/test/session.test.ts` (what
+`session.inSeason` names in three months, optional and repeated lines) and
+`scripts/interact.mjs` (the dish page on a fixed day, no error in the app
+log; the line itself is judged on the screenshots at 360 x 720). Not
+verified: that a month of the table is right (a judgement, from no source),
+a real device's clock, a screen reader.
 
 ## What it may still need
 

@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 (native "In season now", issue 92)
+
+- **Built** ([behaviour](behaviour.md#in-season), [native app](native-linux.md)): the native dish page shows the line "In season now: …" and "The app's judgement, for Germany." under the name, by the web app's code (`seasonNames`, the season table, `monthOf` of the session's `today`), exported from `@culina/app/core`. `session.inSeason`, `src/ui/dish-page.ts`; `CULINA_TODAY=YYYY-MM-DD` fixes the app's day for checks and screenshots.
+- **Tests**: `packages/linux/test/session.test.ts` (November, May, optional and repeated lines), `scripts/interact.mjs` (dish page on a fixed day in English and German). Not proved: a real device's clock, a screen reader, the line in Flatpak.
+
 ## 2026-12-04 (produce the season table lacked, issue 91)
 
 - **Reviewed** (pull request 128, [reviews](../../../docs/reviews.md)): the seven season entries and five taste effects read by a second agent. Changed: the sweet cherries' season entry moved to the group "Cherries" (June to August), which the picker offers as "Kirschen" and which had none; the group has a taste-effects entry too; both cherries bring colour; quinces are sour low and sweet low, not bitter. Tests: `test/season-table.test.ts` and `test/taste-effects.test.ts` (each fails on the branch before the change).

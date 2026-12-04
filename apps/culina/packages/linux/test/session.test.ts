@@ -584,3 +584,40 @@ test("Cook's list by name stands in the web app's groups, the frames first; Use 
   expect(session.cookView({}, { have: false, order: 'use-up' }).groups).toBeUndefined();
   session.stop();
 });
+
+test('"In season now" names what of a dish is harvested in the month of the app\'s clock, by the same rules as the web page', async () => {
+  const lines = (session: Awaited<ReturnType<typeof make>>['session'], id: string) => {
+    const shown = dishView(must(session.dish(id)), 4, 'en', (key) => key);
+    if (!shown.ok) throw new Error('no view');
+    return [...shown.view.components.flatMap((c) => c.lines), ...shown.view.slots];
+  };
+  const named = (session: Awaited<ReturnType<typeof make>>['session'], id: string) =>
+    session.inSeason(lines(session, id), (key) => must(session.catalogue().get(key)).name);
+  // The clock is the session's `today`: the same dish, three months.
+  const november = (await make({ today: () => '2026-11-15' })).session;
+  expect(named(november, 'pommes-au-beurre')).toEqual(['Apples']);
+  expect(named(november, 'gemuesebruehe')).toEqual(['Celeriac', 'Leeks']);
+  const may = (await make({ today: () => '2026-05-15' })).session;
+  expect(named(may, 'gemuesebruehe')).toEqual(['Parsley, fresh']);
+  // Control: no "out of season", the apples are named in no month they are not harvested in.
+  expect(named(may, 'pommes-au-beurre')).toEqual([]);
+  // An optional line is not counted, one with no catalogue ingredient is skipped, a name once.
+  expect(
+    may.inSeason(
+      [
+        { ingredient: 'fdc-168389', optional: true },
+        { optional: false },
+        { ingredient: 'fdc-168389', optional: false },
+        { ingredient: 'fdc-168389', optional: false },
+      ],
+      () => 'Asparagus',
+    ),
+  ).toEqual(['Asparagus']);
+  expect(may.inSeason([{ ingredient: 'fdc-168389', optional: true }], () => 'Asparagus')).toEqual(
+    [],
+  );
+  // The words are the web app's own.
+  expect(stringsEn.classics.seasonNow('Apples')).toBe('In season now: Apples');
+  november.stop();
+  may.stop();
+});

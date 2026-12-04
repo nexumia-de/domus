@@ -49,6 +49,11 @@ const feedback = lang === 'de' ? feedbackDe : feedbackEn;
 const folder =
   GLib.getenv('CULINA_DATA_DIR') ?? GLib.build_filenamev([GLib.get_user_data_dir(), 'culina']);
 const files = gioFiles(folder);
+// CULINA_TODAY (YYYY-MM-DD) is for checks and screenshots: the day of the app's clock. A day that
+// cannot be (month 13, day 0) is ignored, so a mistyped check sees the real day, not an empty line.
+const asked = GLib.getenv('CULINA_TODAY');
+const fixedToday =
+  asked !== null && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(asked) ? asked : undefined;
 const store = createFileStore(files);
 
 /** This app in the issue forms' `app` field (docs/feedback.md). */
@@ -79,6 +84,7 @@ application.connect('activate', () => {
   applyStyle(choiceOf(STYLES, prefs.get(PREFS.style)));
   const now = (): string => new Date().toISOString();
   const today = (): string => {
+    if (fixedToday !== undefined) return fixedToday;
     const d = new Date();
     const two = (n: number): string => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
