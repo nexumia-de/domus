@@ -1,7 +1,7 @@
 // Texts of the classics: the native Linux app's start page, the lists by country, the dish,
 // cooking step by step, keeping a dish in the notebook, and the settings for skills and content language. Wording never
 // judges a dish. The content of a dish or a technique is in the file of that dish, in two languages.
-import type { Country, Course, TechniqueLevel } from '@culina/engine';
+import type { AddStage, Country, Course, TechniqueLevel } from '@culina/engine';
 
 export const classicsStrings = {
   // The title of the native Linux app's start page
@@ -236,4 +236,22 @@ export const pairingStrings = {
   },
   roleBasis:
     'Grouped by what a cook looks for, fruit with the vegetables: a judgement of this app, written by an AI model.',
+};
+
+// "When to add" in the dish editor's "Goes with": the seven stages of the table (data/add-stages.json)
+// as a cook would say them, and whose judgement they are. Wording never says right or wrong.
+export const stagesStrings = {
+  words: {
+    fat: 'First, the fat for the pan',
+    aromatics: 'At the start, with the onions',
+    hard: 'Early, it needs a long time',
+    medium: 'In the middle of the cooking',
+    soft: 'Late, only for a short time',
+    liquid: 'With the liquid, for the sauce',
+    finish: 'At the end, off the heat',
+  } satisfies Record<AddStage, string>,
+  /** The second stage of an ingredient that goes in elsewhere in a stew; `words` starts lower case. */
+  stew: (words: string): string => `in a stew: ${words}`,
+  /** Said once under a list that shows stages. */
+  basis: 'When to add: a judgement of this app, written by an AI model. Nobody has cooked it.',
 };

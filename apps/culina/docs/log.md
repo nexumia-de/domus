@@ -1,5 +1,29 @@
 # Log
 
+## 2026-12-05 (add stages after merging main, pull request 104)
+
+- **Merged** `main` into the pull request of issue 20: the offers of "Goes with" are grouped by role (issue 22), and each row keeps its stage line; the role note and the stage note both stand under the lists.
+- **Added** ([add stages](add-stages.md#rules)): four entries for the produce of issue 91, which the coverage test in `test/add-stages.test.ts` found missing: apricots, cherries and quinces without a stage (fruit), pumpkin `medium` (like squash). 330 entries.
+- **One walk**: `tasteKey` of the taste effects (issue 21, from `main`) was a third copy of the walk to the nearest entry above; it now uses `nearestKey` (`packages/engine/src/tree/nearest.ts`) like `seasonKey` and `addStageKey`. Its vectors in `vectors/taste/` pass unchanged; no behaviour changed, so there is no fix test.
+
+## 2026-12-04 (browser check waits, issue 89)
+
+- **Fix of browser checks** (`e2e/stock.mjs`, `e2e/everyday-stock.mjs`, `e2e/staples.mjs`, `e2e/store.mjs`, `e2e/stock-helpers.mjs`, `e2e/harness.mjs`; the app was not changed): five waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy; the pinned Playwright returns after one try, also when the promise gives `false`), so they returned at once: on `globalThis.__culinaStock.items()` `itemCount` in `stock.mjs` and the two in `everyday-stock.mjs` (after picking a catalogue entry, after "Grundvorrat speichern"); in `store.mjs` the wait for the moved stock record after the reload and the wait for the new cache after a service worker update, whose check was `check(true, …)`. One loop, `until(what, read, wanted, tries)` in `e2e/harness.mjs`, now polls from Node every 25 ms and fails with "… did not come" after 5 s (15 s for the cache); `waitStock(page, done, what)` in `stock-helpers.mjs` reads the items through it, and the three loops already there (`waitItems` in `staples.mjs`, `waitNoDrafts` in `editor.mjs`, `until` in `staples-gone.mjs`) use it too. The two waits in `store.mjs` and `itemCount` were made to wait for a state that never comes and stopped the run with their sentence; the old cache wait, given the same impossible state, let "store: the service worker updated" pass (on `916eda0b`). Not proved: that an old wait ever let a check fail on `main`.
+
+## 2026-12-04 (native "In season now", issue 92)
+
+- **Built** ([behaviour](behaviour.md#in-season), [native app](native-linux.md)): the native dish page shows the line "In season now: …" and "The app's judgement, for Germany." under the name, by the web app's code (`seasonNames`, the season table, `monthOf` of the session's `today`), exported from `@culina/app/core`. `session.inSeason`, `src/ui/dish-page.ts`; `CULINA_TODAY=YYYY-MM-DD` fixes the app's day for checks and screenshots.
+- **Tests**: `packages/linux/test/session.test.ts` (November, May, optional and repeated lines), `scripts/interact.mjs` (dish page on a fixed day in English and German). Not proved: a real device's clock, a screen reader, the line in Flatpak.
+
+## 2026-12-04 (produce the season table lacked, issue 91)
+
+- **Reviewed** (pull request 128, [reviews](../../../docs/reviews.md)): the seven season entries and five taste effects read by a second agent. Changed: the sweet cherries' season entry moved to the group "Cherries" (June to August), which the picker offers as "Kirschen" and which had none; the group has a taste-effects entry too; both cherries bring colour; quinces are sour low and sweet low, not bitter. Tests: `test/season-table.test.ts` and `test/taste-effects.test.ts` (each fails on the branch before the change).
+
+- **Built** ([ingredient catalogue](ingredient-catalogue.md#named-foods), [season table](season-table.md#added-from-the-catalogue-issue-91)): eleven named foods from SR Legacy (apricots, sweet and sour cherries, quinces, pumpkin, five winter squashes, salsify), each with an entry in the season table (seven entries, the winter squashes on their group), German names (three from Wikidata after a fresh snapshot, the rest own), FlavorDB links (11 new) and five taste-effects entries. The catalogue has 795 entries.
+- **Not built**: wild garlic. SR Legacy has no row for it and the catalogue takes no food without USDA data; the season table says so.
+- **Decided by the agent** (judgement): the months of the seven entries; "Squash, winter, all varieties" stands for Hokkaido; salsify is named "Haferwurzel" with the alias "Schwarzwurzel" (marked uncertain); a cup of cubes or slices is no density.
+- **Tests**: `test/season-table.test.ts` (the produce of issue 91, and that wild garlic is absent); the counts pinned in `test/flavordb-data.test.ts` and `test/pairing-fit-data.test.ts` moved with the catalogue (links 684 to 695; scores 28148 to 28952; the 95th and 80th percentile 0.728 and 0.205 to 0.729 and 0.204, still the quarters 0.75 and 0.25). Not proved: any month, the own German names, the taste effects and the links entity by entity.
+
 ## 2026-12-03 (technique pages, issue 72)
 
 - **Built** ([behaviour](behaviour.md#technique-pages)): a page per technique at `#/techniques/<id>` and a list at `#/techniques`, both under Ratios: the note with its sources, whether it is learned (the step's own skill record), and "Dishes that practise it", derived from the steps of the shipped dishes and frames and the dishes of the notebook and narrowed by the one dish filter. The technique note and the learning point link to the page. Nothing new is stored.
@@ -13,6 +37,14 @@
 - **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.
 - **Tests**: `test/router-cook.test.ts`, `test/classics-view.test.ts`, `e2e/navigation.mjs` (from Cook and from Dishes: after the tap, a reload, the cooking mode, back from it, and the navigation and back, in English and German). Not proved: a real phone; a dish opened through a link inside another screen (a component, "goes with") was not driven in the browser. No new screen: no screenshots.
 - **Fixed in review**: a dish opened by address noted nothing, so after a trip to another destination and the browser's back it stood under that destination; the default is now noted as well (`e2e/navigation.mjs`, "by address …, after the navigation and back"). `#/classic` without a dish is no dish screen.
+
+## 2026-12-02 (add stages, issue 20)
+
+- **Built** ([add stages](add-stages.md), [behaviour](behaviour.md#when-to-add)): `packages/app/data/add-stages.json`, 326 entries (218 with one of seven stages, 108 with a reason why they have none), written by an AI model from general cooking knowledge, validated by `packages/engine/schemas/add-stages.schema.json` and marked in the app as its judgement. The engine reads it (`addStageOf`, `addStageKey`, `inStageOrder`, `ADD_STAGES`, new exports of `@culina/engine`). The dish editor's "Goes with" shows the stage as a second line of each offer, in English and German, with one line under the lists that says it is the app's judgement.
+- **Not wired**: "Cooking now" (issue 19) is not merged, so its stage line and the pan in stage order are not built; `inStageOrder` is built and tested and waits for it. Not in the native Linux app (issue 25).
+- **Tests**: three engine vectors (`vectors/stage/`), `test/add-stages.test.ts` (schema, every id in the catalogue, coverage of the FlavorDB links and of every ingredient of the shipped bases and frames, the words), the checks of `e2e/editor-pairing.mjs`.
+- **Second reading** of the table by an agent that wrote none of it: 26 changes, listed in the file's `review.changed` and in the root [reviews](../../../docs/reviews.md).
+- **After the review of the pull request** (another agent): `addStageKey` and `seasonKey` share one walk (`packages/engine/src/tree/nearest.ts`, `nearestKey`) instead of two copies; the export `AddStageParentOf` is gone (the same type as `SeasonParentOf`); the app's table is `ADD_STAGE_TABLE` (it was `ADD_STAGES`, the name of the engine's list of stages); the offers of "Goes with" start at the left edge, so the stage line stands under the name (`.btn` centred the first line only); the table's notes are checked against the wording rule (`test/add-stages.test.ts`).
 
 ## 2026-12-02 (today's ideas, issue 23)
 

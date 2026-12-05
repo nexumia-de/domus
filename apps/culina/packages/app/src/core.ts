@@ -29,6 +29,9 @@ export {
 } from './classics/choices';
 export type { FillingChoice } from './classics/choices';
 export { roleLabel } from './components/names';
+export { monthOf, seasonNames } from './season/dish';
+export type { SeasonLine, SeasonNames } from './season/dish';
+export { SEASONS } from './season/table';
 export { currentLang } from './classics/lang';
 export { findClassics } from './cook/classic-finder';
 export type { Shipped } from './cook/finder';

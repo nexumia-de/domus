@@ -5,7 +5,7 @@
 // The list is read through the page's test hook (the same database Emptio writes). Not proved
 // here: Emptio's own screens (the site e2e shows its entries), a second device, a synced storage,
 // a real phone, the wording by a native reader.
-import { check, watch } from './harness.mjs';
+import { check, until, watch } from './harness.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { stockRecords } from './stock-helpers.mjs';
 
@@ -56,15 +56,6 @@ const buy = (page, key, at) =>
     },
     [key, at],
   );
-// Polled here: page.waitForFunction does not await an async predicate (a promise is truthy).
-const until = async (what, read, wanted) => {
-  for (let i = 0; i < 200; i++) {
-    const value = await read();
-    if (wanted(value)) return value;
-    await new Promise((resolve) => setTimeout(resolve, 25));
-  }
-  throw new Error(`${what} did not come`);
-};
 const salt = (page) => stockRecords(page).then((records) => records[SALT]);
 const fits = async (page, label) => {
   const o = await overflow(page);

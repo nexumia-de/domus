@@ -1543,15 +1543,25 @@ Since 2026-11-30 (issue 41). The table and its rules:
   the app's clock; the line is drawn again with the page.
 - The line is text, no control, and is the same at 360 px and at desktop
   width.
+- **The native Linux app** shows the same line under the dish's name
+  since 2026-12-04 (issue 92), by the same code: `seasonNames` with the
+  table and the month of the session's `today` (the device's day;
+  `CULINA_TODAY` fixes it for checks), as two labels, the muted one
+  with the words of whose judgement it is. It has no characters row, so
+  the line stands under the name. `session.inSeason`, `src/ui/dish-page.ts`
+  of `packages/linux`.
 
 Tests: `packages/engine/test/season-vectors.test.ts` (the rules, on
 invented tables), `test/season-table.test.ts` (the shipped file against
 the catalogue, asparagus in May and in November, what a page names),
 `e2e/dish-season.mjs` (360 px, English and German, injected clock: an own
 asparagus dish in May and November, the shipped gratin in August and
-November). Not verified: that a month of the table is right (a judgement,
-from no source), a real device's clock, a screen reader, the native
-Linux app (it has no such line).
+November); for the native app `packages/linux/test/session.test.ts` (what
+`session.inSeason` names in three months, optional and repeated lines) and
+`scripts/interact.mjs` (the dish page on a fixed day, no error in the app
+log; the line itself is judged on the screenshots at 360 x 720). Not
+verified: that a month of the table is right (a judgement, from no source),
+a real device's clock, a screen reader.
 
 ## What it may still need
 
@@ -1596,6 +1606,37 @@ English and German: empty dish, the owner's pan with sour, salty and fresh and n
 umami, the wording, the control, the filter). Screenshots:
 `screenshots/editor-what-it-needs-*`. Not verified: that a hint is useful to a
 cook, a screen reader, a real device, "Cooking now".
+
+## When to add
+
+Since 2026-12-02 (issue 20). The table and its rules: [add stages](add-stages.md).
+
+- **A second line on each offer of the dish editor's "Goes with"**, in
+  "proven together" and "from the flavour data" alike: the stage in words,
+  "At the start, with the onions" ("Am Anfang, zu den Zwiebeln"), "At the
+  end, off the heat" ("Zum Schluss, vom Herd"); where a stew differs,
+  "; in a stew: …" ("; im Eintopf: …"); then the table's note in the same
+  line after " · " ("Briefly, it turns bitter when it burns").
+  `src/screens/editor/pairing-suggest.ts`, `src/stage/view.ts`.
+- **Nothing for an offer the table has no stage for** (meat, flour, fruit,
+  an ingredient it does not name): the offer is the same as before.
+- **Once under the lists**, when at least one offer shows a stage, a muted
+  line: "When to add: a judgement of this app, written by an AI model. Nobody
+  has cooked it." ("Wann es dazukommt: eine Einschätzung dieser App, von einem
+  KI-Modell geschrieben. Niemand hat es nachgekocht.").
+- The offer is still one button that adds the ingredient; the stage is part
+  of it, text only, and the offer stays above 44 px.
+- Not here: the dish page's closed "Goes with" (it offers nothing to add),
+  "Cooking now" (issue 19, not merged), the native Linux app (issue 25).
+
+Tests: `test/add-stages.test.ts` (the shipped file against its schema, the
+catalogue and the coverage rule; the words in both languages),
+`packages/engine/test/add-stage-vectors.test.ts`, `e2e/editor-pairing.mjs`
+(360 px, English: with tomatoes in the draft garlic says "At the start", basil
+"At the end", olive oil "First"; the line about the judgement once).
+Screenshots: `screenshots/editor-goes-with-*`. Not verified: the German line in
+the browser (the German run of that check ends before the offers; the words
+are tested as strings), a screen reader, a real device.
 
 ## Dishes like this
 

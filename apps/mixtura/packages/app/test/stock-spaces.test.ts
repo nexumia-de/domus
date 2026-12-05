@@ -7,7 +7,15 @@ import { combineSpaces } from '../src/stock/combine';
 import { resolveSelection } from '../src/stock/spaces-rules';
 import { changeStock, stockState, stockWrites, withPresent } from '../src/stock/state';
 import type { Space, StockRecord } from '../src/store';
-import { openFresh, putSpace, seedStock, sharedStore, stockData, storedStock } from './helpers';
+import {
+  openFresh,
+  putSpace,
+  seedStock,
+  sharedStore,
+  stockData,
+  storedStock,
+  untilStockReady,
+} from './helpers';
 
 const AT = '2026-11-18T09:00:00.000Z';
 const live = (
@@ -149,7 +157,7 @@ test('with two ticked spaces the screens see both, and a change goes to the entr
     now: () => AT,
   };
   stockState(ctx);
-  await new Promise((r) => setTimeout(r, 20));
+  await untilStockReady(() => stockState(ctx));
   const records = () => {
     const s = stockState(ctx);
     if (s.kind !== 'ready') throw new Error('not loaded');

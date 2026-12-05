@@ -1,7 +1,7 @@
 // A copy of the device preferences (theme, units) in localStorage, only so
 // the theme is known before first paint and the first draw is right. The
-// local store (store/) owns them; data.ts writes this copy whenever they
-// change and replaces the state with the store's values once it is open.
+// local store (store/) owns them; data.ts writes this copy from the store's
+// values on every start and again whenever they change.
 // Every access is guarded: storage can be blocked, then the defaults apply.
 
 import { type AppState, type Theme, type Units } from './app-state';
@@ -39,7 +39,8 @@ export function loadPrefs(): Prefs {
 
 export function savePrefs(prefs: Prefs): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(prefs));
+    // Only these two: callers pass the whole app state.
+    localStorage.setItem(KEY, JSON.stringify({ theme: prefs.theme, units: prefs.units }));
   } catch {
     // Blocked or full: the choice applies for this session only.
   }

@@ -30,11 +30,14 @@ import {
   loadCatalogue,
   loadContent,
   matchesFilter,
+  monthOf,
   offeredBy,
   parseCookList,
   parseDishFilter,
   readyKeysOf,
   restoreEdit,
+  SEASONS,
+  seasonNames,
   tickEdit,
   untickEdit,
   useUpFrom,
@@ -48,6 +51,7 @@ import {
   type KeyValueStore,
   type Offered,
   type RowGroup,
+  type SeasonLine,
   type StockRecord,
   type StockSpace,
   type StockSpaceOptions,
@@ -147,6 +151,12 @@ export interface Session {
    * for an id the content lacks.
    */
   dish(id: string): Classic | undefined;
+  /**
+   * What of a dish's lines is harvested in the month of the app's clock, by the season table: the
+   * names of the table's entries in the order of the lines, each once, an optional line not counted;
+   * empty when there is none (the web app's line "In season now").
+   */
+  inSeason(lines: readonly SeasonLine[], nameOf: (id: string) => string): string[];
   /** The slots of a dish that have a choice of filling, the one in the dish first (`fillingChoices`). */
   fillings(id: string): FillingChoice[];
   /**
@@ -371,6 +381,11 @@ export function createSession(options: SessionOptions): Session {
       tell();
       return true;
     },
+    inSeason: (lines, nameOf) =>
+      seasonNames(lines, monthOf(options.today()), SEASONS, {
+        parentOf: (id) => names.get(id)?.parentId,
+        nameOf,
+      }),
     async tick(ingredientId) {
       if (!names.has(ingredientId)) return false;
       return (await change((records) => tickEdit(records, ingredientId, false))).ok;

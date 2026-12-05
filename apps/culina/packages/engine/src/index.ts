@@ -384,6 +384,8 @@ export type {
   SeasonTable,
   SeasonalDish,
 } from './season/season';
+export { ADD_STAGES, addStageKey, addStageOf, inStageOrder } from './stage/stage';
+export type { AddStage, AddStageEntry, AddStageOf, AddStageTable } from './stage/stage';
 export {
   EFFECTS,
   HINT_EFFECTS,

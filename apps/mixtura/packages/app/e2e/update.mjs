@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { launch } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
+import { until } from './until.mjs';
 
 const site = await serve(undefined, '/', 'max-age=600');
 const browser = await launch();
@@ -45,8 +46,12 @@ await page.evaluate(() => {
 await page.getByRole('button', { name: 'Update', exact: true }).click();
 await page.waitForFunction(() => window.marker === undefined);
 await page.locator('nav.nav').waitFor();
-await page.waitForFunction(() => caches.keys().then((names) => names.length === 1));
-const names = await page.evaluate(() => caches.keys());
+const names = await until(
+  'one cache after the update',
+  () => page.evaluate(() => caches.keys()),
+  (keys) => keys.length === 1,
+  600,
+);
 expect(names[0] === 'mixtura-1111111111111111', `the new cache is the only one: ${names}`);
 const stored = await page.evaluate(
   async (n) => (await (await caches.open(n)).match('main.js'))?.text(),

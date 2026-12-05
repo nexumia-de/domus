@@ -1,6 +1,6 @@
 // The component editor in a browser: percent and weight against the engine, reload, delete and
 // undo, cycles, drafts. Expected numbers come from the engine bundled in notebook-fixture.mjs.
-import { check, watch } from './harness.mjs';
+import { check, until, watch } from './harness.mjs';
 import { engine } from './notebook-fixture.mjs';
 import {
   addNewIngredient,
@@ -24,15 +24,12 @@ const draftCount = (page) =>
     const opened = await globalThis.__culinaStore;
     return (await opened.store.drafts.list()).drafts.length;
   });
-// Polled here: page.waitForFunction does not await an async predicate (a promise is truthy), so
-// it returned at once.
-const waitNoDrafts = async (page) => {
-  for (let i = 0; i < 200; i++) {
-    if ((await draftCount(page)) === 0) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error('the drafts were not removed after Discard changes');
-};
+const waitNoDrafts = (page) =>
+  until(
+    'no drafts after Discard changes',
+    () => draftCount(page),
+    (n) => n === 0,
+  );
 
 const create = async (page, origin) => {
   const label = '360px editor';

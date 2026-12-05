@@ -13,6 +13,7 @@ import { loadPairings, type LoadedPairings } from '../../pairing/load';
 import { groupByRole, offerRoleOf, slotRoleOf } from '../../pairing/roles';
 import { pairingView, type PairingLine, type PairingRow } from '../../pairing/view';
 import { el } from '../../shell/el';
+import { stageText } from '../../stage/view';
 import { strings } from '../../strings';
 import { storeText } from './store-text';
 
@@ -59,7 +60,12 @@ export const pairingSuggest = (options: {
     }
   };
 
-  const addList = (rows: readonly PairingRow[], label: string, className: string): HTMLElement => {
+  const addList = (
+    rows: readonly PairingRow[],
+    label: string,
+    className: string,
+    parentOf: (id: string) => string | undefined,
+  ): HTMLElement => {
     const wrap = el('div', 'pairing-groups');
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', label);
@@ -68,13 +74,20 @@ export const pairingSuggest = (options: {
     )) {
       const section = el('div', 'pairing-group');
       section.dataset['role'] = role;
-      section.append(el('h4', 'pairing-role', t.roleHeading[role]), addGroup(group, className));
+      section.append(
+        el('h4', 'pairing-role', t.roleHeading[role]),
+        addGroup(group, className, parentOf),
+      );
       wrap.append(section);
     }
     return wrap;
   };
 
-  const addGroup = (rows: readonly PairingRow[], className: string): HTMLElement => {
+  const addGroup = (
+    rows: readonly PairingRow[],
+    className: string,
+    parentOf: (id: string) => string | undefined,
+  ): HTMLElement => {
     const list = el('ul', `pairing-list pairing-adds ${className}`);
     for (const row of rows) {
       const item = el('li', 'pairing-row');
@@ -85,6 +98,13 @@ export const pairingSuggest = (options: {
       button.append(el('span', 'pairing-name', row.name));
       if (row.with.length > 0)
         button.append(el('span', 'muted pairing-with', t.rowWith(row.with.join(', '))));
+      // When it goes into the pan: the app's judgement, nothing where the table has no stage.
+      const stage = stageText(row.ingredient, parentOf, strings.stages, currentLang());
+      if (stage !== undefined) {
+        const line = el('span', 'muted pairing-stage', stage.text);
+        if (stage.note !== undefined) line.append(el('span', 'pairing-stage-note', stage.note));
+        button.append(line);
+      }
       button.addEventListener('click', () => void add(row));
       item.append(button);
       list.append(item);
@@ -105,11 +125,12 @@ export const pairingSuggest = (options: {
     const parts: HTMLElement[] = problem === '' ? [] : [el('p', 'hint', problem)];
     // Proven together: the project's own table, there at once.
     const proven = affinityRows(lines, AFFINITIES, names);
+    const shown: PairingRow[] = [...proven];
     if (proven.length > 0) {
       parts.push(
         el('h3', 'pairing-sub', t.provenHeading),
         el('p', 'muted', `${t.provenBasis} ${t.tapToAdd}`),
-        addList(proven, t.provenListLabel, 'pairing-proven'),
+        addList(proven, t.provenListLabel, 'pairing-proven', names.parentOf),
       );
     }
     // From the flavour data: computed, loaded on demand, without what stands above.
@@ -121,17 +142,23 @@ export const pairingSuggest = (options: {
       const above = new Set(proven.map((row) => row.ingredient));
       const rows =
         view.kind === 'rows' ? view.rows.filter((row) => !above.has(row.ingredient)) : [];
+      shown.push(...rows);
       if (rows.length === 0) {
         parts.push(el('p', 'muted', view.kind === 'unknown' ? t.unknown : t.none));
       } else {
         parts.push(
           el('p', 'muted', t.editorIntro),
-          addList(rows, t.listLabel, 'pairing-computed'),
+          addList(rows, t.listLabel, 'pairing-computed', names.parentOf),
           el('p', 'muted', t.hint),
           el('p', 'muted', `${t.source} ${t.links}`),
         );
       }
     }
+    // Once, under the lists: whose judgement the stage lines are.
+    const staged = shown.some((row) =>
+      stageText(row.ingredient, names.parentOf, strings.stages, lang),
+    );
+    if (staged) parts.push(el('p', 'muted pairing-stage-basis', strings.stages.basis));
     if (parts.some((p) => p.querySelector('.pairing-group') !== null))
       parts.push(el('p', 'muted pairing-role-basis', t.roleBasis));
     body.replaceChildren(...parts);
