@@ -1,0 +1,24 @@
+{
+  "id": "no-stage-stops-the-walk",
+  "description": "An entry without a stage says that the ingredient has no moment (a flour, the main item): the app shows nothing for it and for what stands below it, and it takes nothing from the entry above. A stew stage equal to the stage is dropped.",
+  "inputs": {
+    "kind": "stage_of",
+    "table": {
+      "grain": { "stage": "liquid" },
+      "flour": {},
+      "chard": { "stage": "soft", "stew": "soft" }
+    },
+    "parents": { "rye-flour": "flour", "flour": "grain" },
+    "ids": ["grain", "flour", "rye-flour", "chard"]
+  },
+  "expected": {
+    "stages": {
+      "grain": { "entry": "grain", "stage": "liquid" },
+      "flour": null,
+      "rye-flour": null,
+      "chard": { "entry": "chard", "stage": "soft" }
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and stages, no real table; the rule is written in the description."
+}

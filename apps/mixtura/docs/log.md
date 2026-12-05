@@ -1,8 +1,21 @@
 # Log
 
+## 2026-12-04 (browser check waits, issue 89)
+
+- **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`, `e2e/update.mjs`, `e2e/store.mjs`, new `e2e/until.mjs`; the app was not changed): three waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once: the wait for an empty `drafts` store after Save (`savedDrink` in `save-interrupt.mjs`), `settingStored` in `stock.mjs` and the wait for the one cache after an update in `update.mjs`. They now read the database or the caches with `page.evaluate` and poll through one loop, `until(what, read, wanted, tries)` in `e2e/until.mjs`, which fails with "… did not come" after 5 s (10 s for a setting, 15 s for the cache); `waitSettings` in `store.mjs` (issue 76) uses it too. Each new wait was made to wait for a state that never comes and stopped the script with its sentence. Not proved: that an old wait ever let a check fail.
+
 ## 2026-12-03 (app icon, issue 53)
 
 - **Update**: `icon-maskable.svg` and `icon-monochrome.svg` draw the glass with `stroke-width` 28 before the 80 % scale (was 24), so the maskable glass has the same stroke as the family's other maskable icons ([root design](../../../docs/design.md#icons)); both PNGs made again with `e2e/make-icons.mjs`. `icon.svg` and its PNGs unchanged.
+
+## 2026-12-03 (theme copy written on every start, issue 90)
+
+- **Fix** (`src/data.ts`): `connect` writes `mixtura.prefs-copy` from the loaded settings after the store opens. Before, the copy was written only when the theme or the units changed; the start that migrates the old preferences changes nothing, and then removes `mixtura.prefs`, the only key `theme-init.ts` could read. Every later start drew the system theme and turned dark when the store had loaded (a flash), and `e2e/store.mjs` read the theme in that gap on a slow machine ("the migrated theme survives a reload", issue 90). The check was not changed; it gained a line that the copy holds the theme before the reload. Test: `test/prefs-copy.test.ts`: the start that migrates and the empty store fail on `main` (`c3aeaa60`) and pass now; a store with a theme and no copy passes without this write too (the state changes from the defaults, so the subscriber writes it) and is kept as the neighbouring case. Not proved: a real browser under load (the flash is a timing gap); a blocked `localStorage` (the write is guarded and silent, as before).
+- **Fix** (`src/prefs.ts`, found in review): `savePrefs` wrote what it was given, and the subscriber in `data.ts` gives it the whole app state, so after a change of theme or units the copy held all of it (route, flows, every setting). It writes only theme and units now. Test: "a change of the theme writes only theme and units to the copy" fails on `30080c44` and passes now. The e2e line before the reload checked only that the copy exists; it now checks that its theme is `dark` (fails with the `data.ts` of `main`, passes now).
+
+## 2026-12-03 (tests wait for the stock, issue 80)
+
+- **Fix of tests** (`test/stock-state`, `stock-pending`, `stock-spaces`, `stock-spaces-rules`; the app was not changed): each started the first read of the stock and then slept a fixed 20 ms before asking for the state, so on a busy machine the read was not done and `ready` threw "stock not loaded", in a different test each run. They now wait with `untilStockReady` (`test/helpers.ts`, `vi.waitFor`, 5 ms steps, fail after 4 s with that sentence, inside vitest's 5 s per test; with 20 s a read that never finished showed only the bare test timeout); the 40 ms pause after a re-read in "a read asked for while a mark is being written shows the mark" waits the same way. Seen: with 12 busy loops on 4 CPUs (load about 10), the four files failed in 4 of 4 runs before and passed in 10 of 10 runs after. Not changed: the pauses of 20 ms in `stock-pending` that wait for a write that never comes (a negative check, it cannot fail from slowness) and the 15 ms of the slow store, which is the thing under test. Not proved: slower machines than this one, or the CI runners under their own load.
 
 ## 2026-12-03 (frame, issue 52)
 

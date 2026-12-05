@@ -1,0 +1,46 @@
+{
+  "id": "pan-in-stage-order",
+  "description": "The pan in the order a cook adds it: by stage from the fat to the finish; ingredients with the same stage keep the order given, and those without a stage (not named, or named without one) come last in the order given.",
+  "inputs": {
+    "kind": "stage_order",
+    "table": {
+      "oil": { "stage": "fat" },
+      "onion": { "stage": "aromatics" },
+      "carrot": { "stage": "hard" },
+      "pepper": { "stage": "medium" },
+      "spinach": { "stage": "soft" },
+      "stock": { "stage": "liquid" },
+      "parsley": { "stage": "finish" },
+      "chicken": {}
+    },
+    "parents": { "red-onion": "onion" },
+    "ids": [
+      "parsley",
+      "chicken",
+      "carrot",
+      "salt",
+      "red-onion",
+      "spinach",
+      "onion",
+      "oil",
+      "stock",
+      "pepper"
+    ]
+  },
+  "expected": {
+    "order": [
+      "oil",
+      "red-onion",
+      "onion",
+      "carrot",
+      "pepper",
+      "spinach",
+      "stock",
+      "parsley",
+      "chicken",
+      "salt"
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids and stages, no real table; the rule is written in the description."
+}

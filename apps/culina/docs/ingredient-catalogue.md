@@ -393,6 +393,53 @@ item for NDB 18374, asked on 2026-12-02): "Frischhefe" and the group
 "Backhefe". The catalogue has 782 entries since (641 foods, 102 of them named,
 141 parents).
 
+**Produce for the season table (11 named foods, 2026-12-04, issue 91).** The
+season table ([season table](season-table.md)) could not name produce the
+catalogue lacked. Each food was looked up in SR Legacy 2018-04 (the downloaded
+JSON and FOOD_DES.txt, SHA-256 as in the envelope; every id, description and
+portion read there). They have a raw row but the selection rule drops them for
+want of a density or a unit weight it reads, so they are named foods, each
+with the portion that is a piece where USDA has one:
+apricots (FDC 171697; piece "apricot" = 35 g), sweet cherries (171719; piece
+"cherry" = 8.2 g), sour red cherries (173954; a cup without pits only, so a
+row for mass amounts), quinces (168163; piece "fruit without refuse" = 92 g),
+pumpkin (168448; a cup of 1-inch cubes, mass only), five winter squashes raw
+(all varieties 170489, butternut 169295, hubbard 168475, spaghetti 169298: a
+cup of cubes, mass only; acorn 168472: piece "squash (4 inch dia)" = 431 g)
+and salsify, "vegetable oyster" (169277; a cup of slices, mass only). A cup of
+cubes or slices is how the food is packed, not a density, and is not read as
+one. The grouping rule made two parents: "Cherries" (sweet and sour) and
+"Squash, winter" below "Squash". The catalogue has 795 entries since (652
+foods, 113 of them named, 143 parents). No dish line points at any of them.
+
+**Wild garlic is not in the catalogue.** SR Legacy has no row for ramsons or
+Bärlauch: a search of the vegetable and spice descriptions for wild, ramp,
+ramson, leek and chive found leeks, chives and spring onions only, and "garlic"
+found garlic and garlic powder. The
+catalogue takes no food without USDA data, and garlic or chives are other
+foods, so wild garlic stays out (the season table says so).
+
+German names: the Wikidata snapshot was fetched again on 2026-12-04
+(1,470 rows as before, 339 kept, 4 more than on 2026-11-24). It gives apricot
+"Aprikose", sweet cherry "Kirsche" and quince "Quitte"; the item for NDB 09063
+is a taxon and is not taken by the rules, so the sour cherry has an own
+name, as have the pumpkin, salsify, the winter squashes and the two new
+groups (no item for NDB 11422, 11437, 11482, 11485, 11489, 11492, 11643,
+asked on 2026-12-04). Salsify is "Haferwurzel" with the alias
+"Schwarzwurzel", marked `uncertain` (the root sold in Germany is usually the
+black salsify, another plant). Because the snapshot date is part of every
+Wikidata name's `source`, all of them now say "snapshot 2026-12-04", and one
+class list in the snapshot changed (linseed oil lost a class that no rule
+reads): a regenerated file, no earlier name changed. The FlavorDB links were
+rebuilt: 11 new links (quince, pumpkin, apricot, sweet and sour cherry, and the
+winter squashes through their entity "Winter squash"), 695 in all; salsify and
+the group "Cherries" have none. The sweet cherry reaches the entity "Wild
+Cherry" (alias `cherry-sweet`), which is what the rule found. Six taste
+effects entries were added, the sixth on the group "Cherries" in the review
+([taste effects](taste-effects.md#coverage)).
+Not verified: nobody cooked with these rows; the own German names were read
+by nobody but the author; the 11 links were not read entity by entity.
+
 **Savoy cabbage, tomato sauce and tomato paste (3 named foods,
 2026-11-21, second pass).** The dish lines still `wanted` were looked up
 again in SR Legacy 2018-04 (the downloaded JSON, SHA-256 as in the envelope;

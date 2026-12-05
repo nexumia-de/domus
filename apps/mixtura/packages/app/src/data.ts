@@ -158,6 +158,9 @@ export function connect(app: Store<AppState>): Connection {
         storage: { kind: 'ready' },
         persistence: await opened.persistence.status(),
       });
+      // The copy theme-init.ts reads is written from what the store holds on every start: the
+      // subscriber above writes it only on a change, and a start that migrates changes nothing.
+      savePrefs({ theme: settings.theme, units: settings.units });
       void exchange.refresh();
       // The migration has copied the old preferences; the old key is not needed again.
       try {

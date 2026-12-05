@@ -207,7 +207,7 @@ describe('the content language', () => {
 });
 
 describe('the routes of the classics', () => {
-  test('carry a country, a dish and the cook action; they belong to Start', () => {
+  test('carry a country, a dish and the cook action; a shipped dish belongs to Cook', () => {
     expect(routeFromHash('#/classics/it')).toBe('classics');
     expect(paramFromHash('#/classics/it')).toBe('it');
     expect(paramFromHash('#/classic/example-pan-dish')).toBe('example-pan-dish');
@@ -216,6 +216,6 @@ describe('the routes of the classics', () => {
     expect(hashFor('classic', 'example-pan-dish', 'cook')).toBe('#/classic/example-pan-dish/cook');
     expect(hashFor('classics', 'de')).toBe('#/classics/de');
     expect(navEntryFor('classics')).toBe('notebook');
-    expect(navEntryFor('classic')).toBe('notebook');
+    expect(navEntryFor('classic', 'example-pan-dish')).toBe('cook');
   });
 });

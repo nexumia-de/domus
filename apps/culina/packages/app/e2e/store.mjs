@@ -4,9 +4,9 @@
 // opened with `?e2e-store`, which exposes the open store as a promise on
 // `globalThis.__culinaStore` (src/store/e2e-hook.ts; inert without that query).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { check, distDir, watch } from './harness.mjs';
+import { check, distDir, until, watch } from './harness.mjs';
 import { controlled } from './smoke.mjs';
-import { domusStock } from './stock-helpers.mjs';
+import { domusStock, stockRecords } from './stock-helpers.mjs';
 
 const ONION = { id: 'u-aaaa', name: 'Onion', parentId: 'alliums' };
 const STOCK = {
@@ -70,7 +70,11 @@ export const store = async (browser, server) => {
 
     await page.reload();
     await page.getByRole('heading', { level: 1 }).waitFor();
-    await page.waitForFunction(() => globalThis.__culinaStock.records().then((r) => 'u-aaaa' in r));
+    await until(
+      'the stock record u-aaaa after the reload',
+      () => stockRecords(page),
+      (records) => 'u-aaaa' in records,
+    );
     check(
       await moved(page),
       'store: they survive a reload, and the old stock item moved into the shared database domus',
@@ -86,12 +90,16 @@ export const store = async (browser, server) => {
     const newVersion = 'e2e0update000000';
     writeFileSync(swPath, swOriginal.replaceAll(oldVersion, newVersion));
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
-    await page.waitForFunction(
-      (name) => caches.keys().then((keys) => keys.length === 1 && keys[0] === name),
-      `culina-${newVersion}`,
-      { timeout: 15000 },
+    const after = await until(
+      `the cache culina-${newVersion} alone`,
+      () => page.evaluate(() => caches.keys()),
+      (keys) => keys.length === 1 && keys[0] === `culina-${newVersion}`,
+      600,
     );
-    check(true, 'store: the service worker updated (new cache, old cache deleted)');
+    check(
+      after.length === 1,
+      `store: the service worker updated (new cache, old cache deleted: ${after})`,
+    );
     await page.reload();
     await page.getByRole('heading', { level: 1 }).waitFor();
     check(await moved(page), 'store: they survive a service worker update');

@@ -65,6 +65,34 @@ export async function settingsStage(run, { page }) {
       (await link.evaluate((a) => a.href)) === `${server.origin}/`
     );
   });
+  await ok(
+    run,
+    'settings: Categories is a section with a link to the categories page',
+    async () => {
+      const link = page
+        .locator('main')
+        .getByRole('link', { name: t.settings.categoriesOpen, exact: true });
+      return (
+        (await page.getByRole('heading', { name: t.settings.categories, level: 2 }).count()) ===
+          1 && (await link.getAttribute('href')) === '#/categories'
+      );
+    },
+  );
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await ok(
+      run,
+      `settings (${scheme}): the radio is drawn in the accent, not the browser's blue`,
+      async () => {
+        const [radio, accent] = await page.evaluate(() => [
+          getComputedStyle(document.querySelector('.choice input[type=radio]')).accentColor,
+          getComputedStyle(document.querySelector('.plain-link')).color,
+        ]);
+        return radio === accent && radio !== 'auto';
+      },
+    );
+  }
+  await page.emulateMedia({ colorScheme: null });
   await ok(run, 'settings: "Home in Household" links to that space in Household', async () =>
     /^\.\.\/#\/spaces\/.+/.test(await page.locator('.choice-link').getAttribute('href')),
   );
@@ -80,13 +108,43 @@ export async function settingsStage(run, { page }) {
         .count()) === 1 &&
       (await page.locator('main h1').count()) === 0,
   );
-  await ok(run, 'settings: the back arrow leads to the list', async () => {
-    await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
-    await page.waitForSelector('.screen-list');
-    await page.goto(`${server.origin}/#/settings`);
-    await page.waitForSelector('.choice');
-    return true;
-  });
+  await ok(
+    run,
+    'categories: opened from Settings, Settings stays current and the back arrow leads back to it',
+    async () => {
+      await page
+        .locator('main')
+        .getByRole('link', { name: t.settings.categoriesOpen, exact: true })
+        .click();
+      await page.waitForSelector('.category');
+      const gear = page
+        .locator('.fr-header')
+        .getByRole('link', { name: t.nav.settings, exact: true });
+      const onCategories = await gear.getAttribute('aria-current');
+      await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
+      await page.waitForSelector('.choice');
+      return (
+        onCategories === 'page' &&
+        (await gear.getAttribute('aria-current')) === 'page' &&
+        (await page.evaluate(() => location.hash)) === '#/settings'
+      );
+    },
+  );
+  await ok(
+    run,
+    'settings: the back arrow leads to the list, where Settings is not current',
+    async () => {
+      await page.locator('.fr-header').getByRole('link', { name: t.nav.back, exact: true }).click();
+      await page.waitForSelector('.screen-list');
+      const current = await page
+        .locator('.fr-header')
+        .getByRole('link', { name: t.nav.settings, exact: true })
+        .getAttribute('aria-current');
+      await page.goto(`${server.origin}/#/settings`);
+      await page.waitForSelector('.choice');
+      return current === null;
+    },
+  );
 
   const auto = page.getByRole('switch', { name: t.settings.autoSync });
   await ok(run, 'settings: Sync automatically is a switch, on at first, 44 px high', async () => {
@@ -157,6 +215,7 @@ export async function offlineStage(run, { page, context }) {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); // the worker controls the page from this load on
   await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await page.waitForSelector('.entry'); // the list is drawn after the page: count it then
   const before = (await rows(page)).length;
   await context.setOffline(true);
   try {

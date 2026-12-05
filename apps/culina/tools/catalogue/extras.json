@@ -301,6 +301,54 @@
     {
       "id": 175042,
       "why": "compressed (fresh) baker's yeast, 1 dish line: the 3 Loth Hefen of Davidis 1849's Napfkuchen, a fresh yeast weighed as such; active dry yeast at that weight would be about five times the dose"
+    },
+    {
+      "id": 171697,
+      "why": "issue 91, season table: apricots (the selection rule wants a plain cup or a piece word, USDA's portion is \"apricot\")",
+      "piece": "apricot"
+    },
+    {
+      "id": 171719,
+      "why": "issue 91, season table: sweet cherries (USDA's portions are \"cherry\" and a cup without pits)",
+      "piece": "cherry"
+    },
+    {
+      "id": 173954,
+      "why": "issue 91, season table: sour cherries, the Schattenmorelle of the German summer (USDA has cups without pits only, so a row for mass amounts)"
+    },
+    {
+      "id": 168163,
+      "why": "issue 91, season table: quinces (USDA's one portion is \"fruit without refuse\")",
+      "piece": "fruit without refuse"
+    },
+    {
+      "id": 168448,
+      "why": "issue 91, season table: pumpkin (USDA's one portion is a cup of 1-inch cubes, no density; a row for mass amounts)"
+    },
+    {
+      "id": 170489,
+      "why": "issue 91, season table: winter squash of no named kind, which stands for the Hokkaido and the other pumpkins USDA has no row for (a cup of cubes only, so a row for mass amounts)"
+    },
+    {
+      "id": 169295,
+      "why": "issue 91, season table: butternut squash (a cup of cubes only, so a row for mass amounts)"
+    },
+    {
+      "id": 168472,
+      "why": "issue 91, season table: acorn squash",
+      "piece": "squash (4 inch dia)"
+    },
+    {
+      "id": 168475,
+      "why": "issue 91, season table: hubbard squash (a cup of cubes only, so a row for mass amounts)"
+    },
+    {
+      "id": 169298,
+      "why": "issue 91, season table: spaghetti squash (a cup of cubes only, so a row for mass amounts)"
+    },
+    {
+      "id": 169277,
+      "why": "issue 91, season table: salsify, the vegetable oyster (a cup of slices only, so a row for mass amounts)"
     }
   ]
 }

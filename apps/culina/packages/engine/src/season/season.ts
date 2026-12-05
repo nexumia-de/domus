@@ -3,6 +3,7 @@
 // variety below "Apples" has the apples' season. An ingredient the table does not name has no
 // season: pantry goods are never "out of season". The table is data of the app
 // (docs/season-table.md); nothing here knows a region.
+import { nearestKey, type ParentOf } from '../tree/nearest';
 
 /** One produce of the table. Months are 1 (January) to 12. */
 export interface SeasonEntry {
@@ -15,20 +16,14 @@ export interface SeasonEntry {
 /** The table by ingredient id. */
 export type SeasonTable = ReadonlyMap<string, SeasonEntry>;
 
-/** The id of the ingredient above an ingredient, undefined at the top. */
-export type ParentOf = (id: string) => string | undefined;
+export type { ParentOf };
 
 /** `fresh`: harvested in the month; `stored`: sold from store; `out`: neither. */
 export type SeasonState = 'fresh' | 'stored' | 'out';
 
 /** The nearest of the id and its ancestors that the table names; a loop of parents ends. */
 export function seasonKey(id: string, table: SeasonTable, parentOf: ParentOf): string | undefined {
-  const seen = new Set<string>();
-  for (let at: string | undefined = id; at !== undefined && !seen.has(at); at = parentOf(at)) {
-    if (table.has(at)) return at;
-    seen.add(at);
-  }
-  return undefined;
+  return nearestKey(id, table, parentOf);
 }
 
 /**

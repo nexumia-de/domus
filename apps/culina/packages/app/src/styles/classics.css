@@ -425,6 +425,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--sp-2);
+  justify-content: flex-start;
   width: 100%;
   text-align: start;
 }
@@ -434,6 +435,17 @@
   margin: var(--sp-3) 0 var(--sp-1);
   font-size: var(--fs-md);
   font-weight: 600;
+}
+
+/* When to add, the second line of an offer in "Goes with"; its hint beside it. */
+.pairing-stage {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.pairing-stage-note::before {
+  content: ' · ';
 }
 
 /* "What it may still need" in the dish editor: one sentence per missing effect. */

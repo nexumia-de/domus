@@ -10,7 +10,15 @@ import { spaceBlocks, presentAt } from '../src/stock/spaces-view';
 import { changeStock, stockState, stockWrites, withPresent } from '../src/stock/state';
 import type { Space, StockRecord } from '../src/store';
 import type { Store as SharedStore } from '@nexumia-de/hospes';
-import { openFresh, putSpace, seedStock, sharedStore, stockData, storedStock } from './helpers';
+import {
+  openFresh,
+  putSpace,
+  seedStock,
+  sharedStore,
+  stockData,
+  storedStock,
+  untilStockReady,
+} from './helpers';
 
 const AT = '2026-11-18T09:00:00Z';
 const space = (id: string, name: string): Space => ({ id, name, deviceOnly: false });
@@ -127,7 +135,7 @@ async function loaded(local: Awaited<ReturnType<typeof openFresh>>, shared: Shar
     now: () => AT,
   };
   stockState(ctx);
-  await new Promise((r) => setTimeout(r, 20));
+  await untilStockReady(() => stockState(ctx));
   return ctx;
 }
 

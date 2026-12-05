@@ -17,6 +17,7 @@ import {
   type LangChoice,
   type Theme,
 } from '../prefs';
+import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
 import { kitchenowlSection } from './kitchenowl';
 
@@ -140,6 +141,13 @@ export function settingsScreen(ctx: Ctx): Screen {
     h('p', { class: 'muted' }, t.settings.spacesIntro),
     spaces,
     h('p', {}, h('a', { class: 'plain-link', href: householdHref() }, t.settings.household)),
+    h('h2', {}, t.settings.categories),
+    h('p', { class: 'muted' }, t.settings.categoriesIntro),
+    h(
+      'p',
+      {},
+      h('a', { class: 'plain-link', href: hashFor.categories }, t.settings.categoriesOpen),
+    ),
     ...syncSection,
     kitchenowl.node,
     h('h2', {}, t.settings.language),
