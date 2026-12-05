@@ -172,7 +172,30 @@ export const classicsStrings = {
   skillsListLabel: 'Learned skills',
   teachAgain: 'Teach again',
   teachAgainLabel: (name: string): string => `Teach again: ${name}`,
+  iKnowThisLabel: (name: string): string => `I know this: ${name}`,
   taughtAgain: (name: string): string => `The note for ${name} is shown again.`,
+  // Technique pages (docs/behaviour.md#technique-pages): the list, one technique with its dishes.
+  techniques: {
+    title: 'Techniques',
+    listIntro: 'What each technique does, and the dishes that practise it.',
+    listLabel: 'Techniques',
+    /** The link from a technique note. */
+    pageLink: (name: string): string => `More about ${name}`,
+    backToList: 'All techniques',
+    unknown: 'There is no technique with that address.',
+    learnedMark: 'Learned',
+    dishCount: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),
+    doesHeading: 'What it does',
+    learnedLine: 'You marked this as learned. Its note is not shown while you cook.',
+    notLearnedLine: 'Not marked as learned yet. Its note shows at the first step that uses it.',
+    dishesHeading: 'Dishes that practise it',
+    dishesLabel: 'Dishes that practise this technique',
+    dishesNone: 'No dish practises this technique yet.',
+    dishesNoneFiltered: 'None of the dishes your choice keeps practises this technique.',
+    /** @param choices - The active choices of the one dish filter by name, joined. */
+    filterOn: (choices: string): string =>
+      `Only dishes like your choice under "What you feel like": ${choices}.`,
+  },
 };
 
 // Texts of the "Goes with" section of a dish: ingredients that share flavour molecules with
