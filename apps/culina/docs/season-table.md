@@ -50,9 +50,10 @@ entry per catalogue ingredient or group:
 | `months` | the months of harvest, 1 to 12                                        |
 | `stored` | optional: the months it is sold from store, never a month of `months` |
 
-65 entries with a season on 2026-11-30: 43 vegetables (rhubarb among
-them), 2 mushrooms (chanterelle, morel), 7 herbs, 13 fruit; 11 of them
-with a stored range; and 3 entries without months (below).
+72 entries with a season on 2026-12-04: 46 vegetables (rhubarb among
+them), 2 mushrooms (chanterelle, morel), 7 herbs, 17 fruit; 14 of them
+with a stored range; and 3 entries without months (below). The first 65
+were written on 2026-11-30, the last 7 on 2026-12-04 (issue 91, below).
 
 ## Rules
 
@@ -77,8 +78,10 @@ comes in, the engine has no clock), with vectors in
 - **`seasonalDishes(dishes, month)`** ranks dishes by how many entries of
   their characteristic produce are in season, equal ones in the order
   given; a dish with none is left out. The caller says what is
-  characteristic. Nothing calls it yet: today's ideas (issue 23) wire
-  it.
+  characteristic. Today's ideas (issue 23) do not call it: they ask
+  `inSeason` for every dish through `seasonNames`, as the dish page does,
+  and pick one by the seed, so a dish with one seasonal line is as likely as
+  one with four ([behaviour](behaviour.md#todays-ideas)).
 
 ## In the app
 
@@ -113,12 +116,37 @@ By the agent, by best practice (the owner delegated such decisions on
   ingredient, so two tomato lines are named once.
 - **Fish has no entry** (the issue leaves it optional).
 
+## Added from the catalogue (issue 91)
+
+The first version could not name wild garlic, cherries, apricots, quinces,
+pumpkin and winter squash, and salsify: the catalogue lacked them. The
+selection rule had left most of them out because USDA gives no cup or
+piece word it reads (an apricot, a cherry, a fruit without refuse, a cup
+of cubes), so they are now named foods
+([named foods](ingredient-catalogue.md#named-foods))
+and have entries, written on 2026-12-04 by an AI model from general
+knowledge, like the rest: cherries June to August (on the group
+"Cherries", which the sweet ones take and the picker offers as
+"Kirschen"), sour cherries and apricots July and August, quinces September to November (from store
+in December), pumpkin and winter squash August to November (from store
+December to March), salsify October to March. A winter squash has one
+entry, on the group "Squash, winter", which butternut, acorn, hubbard,
+spaghetti and "all varieties" take; USDA has no Hokkaido row, "all
+varieties" stands for it. Not verified: nobody checked these months
+against a calendar or a grower. The reviewer of pull request 128, an
+agent that wrote none of them, read the seven against its own general
+knowledge and changed no month; it moved the sweet cherries' entry to
+their group, so that "Kirschen" from the picker has a season too.
+
 ## Not in the catalogue
 
-Produce with a clear season that the catalogue lacks and so the table
-cannot name: wild garlic, cherries, apricots, quinces, pumpkin and winter
-squash, salsify. They are added to the catalogue from the USDA data
-first, then here.
+**Wild garlic** (ramsons, Bärlauch, March to May) stays out. SR Legacy has
+no row for it (the dataset has garlic, chives and leeks only, searched
+on 2026-12-04), and the catalogue has no route for a food without USDA
+data ([ingredient catalogue](ingredient-catalogue.md#named-foods)), so
+the table cannot name it. Garlic is not a stand-in: it has no entry, and
+a cured bulb is not the leaf. It waits for a source the catalogue may
+take.
 
 ## Who read it, and what nobody verified
 

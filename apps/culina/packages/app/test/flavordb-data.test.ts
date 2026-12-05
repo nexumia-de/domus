@@ -52,7 +52,7 @@ test('the links file is what the rule and the corrections give, without problems
     expect(ids.has(id), id).toBe(true);
     expect(entities.has(entity), id).toBe(true);
   }
-  expect(links.size).toBe(682);
+  expect(links.size).toBe(695); // 684 before the produce of issue 91 (2026-12-04), 682 before fresh yeast
 });
 
 test('the corrections hold: a black turtle bean is a bean, a sweet pepper a capsicum', () => {

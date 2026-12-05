@@ -5,14 +5,27 @@ import { addPerson, devicePerson, readPersons, setDevicePerson } from '@nexumia-
 import { h } from '../dom';
 import type { Ctx } from './context';
 import { busy, button, buttonRow, textField } from './parts';
+import { personPanel } from './person-manage';
 
 /**
- * @param afterChange Runs after a person was added (the screen syncs the space so the other devices
- *   learn the new person).
+ * @param afterChange Runs after the persons changed (the screen syncs the space so the other devices
+ *   learn it).
+ * @param onDevice Runs after the person this device is was chosen or changed.
+ * @returns The card and `redraw`, for after a sync brought other persons.
  */
-export function personCard(ctx: Ctx, id: string, afterChange: () => Promise<void>): HTMLElement {
+export function personCard(
+  ctx: Ctx,
+  id: string,
+  afterChange: () => Promise<void>,
+  onDevice: () => Promise<void>,
+): { element: HTMLElement; redraw: () => Promise<void> } {
   const { t } = ctx;
   const card = h('section', { class: 'card', 'data-testid': 'person-card' });
+  const changed = async (): Promise<void> => {
+    await afterChange();
+    await draw();
+    await onDevice();
+  };
   const draw = async (): Promise<void> => {
     const [persons, me] = await Promise.all([
       readPersons(ctx.deps.store, id),
@@ -23,7 +36,7 @@ export function personCard(ctx: Ctx, id: string, afterChange: () => Promise<void
       const choice = button(
         person.name,
         () => {
-          void setDevicePerson(ctx.deps.store, id, person.id).then(draw);
+          void setDevicePerson(ctx.deps.store, id, person.id).then(draw).then(onDevice);
         },
         { primary: chosen, testid: 'person-choice' },
       );
@@ -47,17 +60,29 @@ export function personCard(ctx: Ctx, id: string, afterChange: () => Promise<void
           name.input.focus();
           return;
         }
-        await afterChange();
-        await draw();
+        await changed();
       });
     });
+    const panels = await Promise.all(
+      persons.map((person) =>
+        personPanel(
+          ctx,
+          id,
+          person,
+          persons.filter((other) => other.id !== person.id),
+          person.id === me?.id,
+          changed,
+        ),
+      ),
+    );
     card.replaceChildren(
       h('h2', {}, t.person.title),
       h('p', { 'data-testid': 'person-current' }, me ? t.person.current(me.name) : t.person.none),
       ...(choices.length > 0 ? [buttonRow(...choices)] : []),
       form,
+      ...(panels.length > 0 ? [h('h3', {}, t.person.manageTitle), ...panels] : []),
     );
   };
   void draw();
-  return card;
+  return { element: card, redraw: draw };
 }

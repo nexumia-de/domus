@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Add stages
-description: The table that says when an ingredient goes into a pan or pot (data/add-stages.json, 326 entries), written by an AI model, read once more by another agent and marked in the app as the app's judgement; its format, the engine's rules, the line in the dish editor's "Goes with", what was decided while building, the second reading and what nobody verified.
+description: The table that says when an ingredient goes into a pan or pot (data/add-stages.json, 330 entries), written by an AI model, read once more by another agent and marked in the app as the app's judgement; its format, the engine's rules, the line in the dish editor's "Goes with", what was decided while building, the second reading and what nobody verified.
 tags: [stages, data, judgement, pairing, engine, daily-helper]
 generated: { by: claude-code/sonnet-5.5, at: 2026-12-02 }
 sources:
@@ -68,8 +68,11 @@ The stages, a fixed list (`ADD_STAGES` of the engine), in the order of a cook:
 | `liquid`    | With the liquid, for the sauce | stock, wine, soy sauce, sugar, dried herbs and pulses |
 | `finish`    | At the end, off the heat       | fresh herbs, citrus juice, cheese, sesame oil, nuts   |
 
-326 entries on 2026-12-02: 218 with a stage (6 with a `stew` stage, 80
-with a note) and 108 without ([below](#no-stage)).
+330 entries on 2026-12-05: 219 with a stage (6 with a `stew` stage, 80
+with a note) and 111 without ([below](#no-stage)). Four of them came with
+the produce of issue 91 (apricots, cherries, quinces without a stage, like
+the other fruit; pumpkin `medium`, like squash), added in the review of
+pull request 104.
 
 ## Rules
 
@@ -113,9 +116,9 @@ chillies below "Peppers", sprouts below dried beans).
 
 ### No stage
 
-108 entries say that the ingredient has no moment of its own; the app
+111 entries say that the ingredient has no moment of its own; the app
 shows nothing for them or for what stands below them. The reasons
-(`why`): fruit that is eaten or baked, not cooked in a pan (36); flours,
+(`why`): fruit that is eaten or baked, not cooked in a pan (39); flours,
 starches, bran and leavening, which go into a dough or a batter (30);
 rice, pasta, noodles and grains, cooked on their own or by the packet
 (15); the main item, meat, fish and egg, whose time depends on the cut

@@ -388,3 +388,18 @@ textarea.link {
   min-height: 1.5em;
   color: var(--text-muted);
 }
+
+.person-panel {
+  margin: var(--sp-2) 0;
+  padding: 0 var(--sp-3) var(--sp-2);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+}
+
+.person-panel > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+  cursor: pointer;
+}

@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 import { launch, throttle } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
 import { readStock, seedStock } from './stock-db.mjs';
+import { until } from './until.mjs';
 
 const args = process.argv.slice(2);
 const docs = args.includes('--docs');
@@ -372,22 +373,29 @@ const openFresh = async (address) => {
   await page.goto(`${site.url}${address}`);
 };
 const hash = () => page.evaluate(() => location.hash);
-/** Waits until a setting is in the database: the write follows the tap. */
-const settingStored = (key, value) =>
-  page.waitForFunction(
-    ([k, v]) =>
+const storedSetting = (key) =>
+  page.evaluate(
+    (k) =>
       new Promise((done) => {
         const open = indexedDB.open('mixtura');
         open.onsuccess = () => {
           const get = open.result.transaction('settings').objectStore('settings').get(k);
           get.onsuccess = () => {
             open.result.close();
-            done(get.result?.value === v);
+            done(get.result?.value);
           };
         };
-        open.onerror = () => done(false);
+        open.onerror = () => done(undefined);
       }),
-    [key, value],
+    key,
+  );
+/** Waits until a setting is in the database: the write follows the tap. */
+const settingStored = (key, value) =>
+  until(
+    `the setting ${key} = ${value}`,
+    () => storedSetting(key),
+    (stored) => stored === value,
+    400,
   );
 const modeChecked = () => page.locator('.buy-mode').getAttribute('aria-checked');
 await openFresh('#/stock/buy-next');

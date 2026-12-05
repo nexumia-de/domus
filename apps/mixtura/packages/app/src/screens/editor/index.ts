@@ -14,7 +14,7 @@ import { drinksPane, failedStatus, loadingStatus } from '../drinks/pane';
 import { storedText } from './amount-entry';
 import { blankDraft, draftFromSpec, riffDraft, variantDraft, withTemplate } from './draft';
 import { suggestionFor } from '../spec/variant-vm';
-import { newestOfLineage } from './newest';
+import { newestOfLineage, versionOfLineage } from './newest';
 import { editorPage } from './page';
 import { bump, flushDraft, markKept, newDrinkKey, sessionFor, type Ctx } from './session';
 import { sheetAddress } from './sheet-actions';
@@ -93,7 +93,15 @@ function view(context: ScreenContext): ScreenView {
   const { route, store, data } = context;
   const riff = isRiff(route);
   const id = isNew(route) ? 'new' : (route.path[1] ?? '');
-  const found = id === 'new' ? undefined : newestOfLineage(model, id);
+  // A riff may start from an older version: the one the drink was opened with (`?v=`).
+  const fromText = riff ? route.query.get('v') : null;
+  const from = fromText === null ? NaN : Number(fromText);
+  const found =
+    id === 'new'
+      ? undefined
+      : Number.isInteger(from)
+        ? versionOfLineage(model, id, from)
+        : newestOfLineage(model, id);
   if (id !== 'new' && !found) return notFound(context);
   // A riff from a swap is its own session: the swap is part of its address.
   const swap = riff ? swapOf(route.query) : null;
@@ -102,7 +110,7 @@ function view(context: ScreenContext): ScreenView {
   const template =
     id === 'new' ? model.templateById.get(route.query.get('template') ?? '') : undefined;
   const key = riff
-    ? `riff/${id}${swap ? `?${route.query.get('swap')}` : ''}${variant ? `?variant=${variantId}` : ''}`
+    ? `riff/${id}${Number.isInteger(from) ? `@${from}` : ''}${swap ? `?${route.query.get('swap')}` : ''}${variant ? `?variant=${variantId}` : ''}`
     : id === 'new'
       ? newDrinkKey(template?.id)
       : id;

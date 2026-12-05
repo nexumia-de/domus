@@ -140,7 +140,11 @@ display, toast or banner of its own.
   alone. A page reached from a destination keeps that destination
   current.
 - **A toast leaves room**: the page keeps space under its last row while
-  a toast shows, so it covers nothing.
+  a toast shows, so it covers nothing. The frame's toaster sets
+  `--toast-space`; what scrolls adds it to its bottom padding.
+- **The sync icon "on this device only"** is a screen with a slash (not
+  shared), never a phone; from 720 px the words "On this device only"
+  stand beside it.
 - **A heading that gets focus on a change of page** (for screen
   readers) shows no focus ring; every control does.
 
@@ -160,9 +164,9 @@ display, toast or banner of its own.
   else acts at once with Undo. Culina has no alarm colour by its own
   rule; see D5.
 - **Icon-only buttons** have an accessible name and a tooltip; icons
-  are `aria-hidden`. An icon whose meaning is not common (the sync state,
-  the categories) gets a word on a wide screen or is explained where it
-  is first met.
+  are `aria-hidden`. An icon whose meaning is not common (the sync state)
+  is explained where it is first met; an entry with no common sign (Emptio's
+  Categories) has no icon but a link with its word in Settings.
 
 # Copy
 
@@ -200,10 +204,8 @@ is closed.
 | Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                       | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio   | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                       | [#51](https://github.com/nexumia-de/domus/issues/51) |
-| The toast covers the last rows; the sync icon "on this device only" reads as a phone                                                       | all (frame)               | [#52](https://github.com/nexumia-de/domus/issues/52) |
 | Culina's and Emptio's app glyphs are both a white sheet; Household's icon is an outline on cream                                           | Culina, Emptio, Household | [#53](https://github.com/nexumia-de/domus/issues/53) |
 | Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                    | [#56](https://github.com/nexumia-de/domus/issues/56) |
-| Native radios in the accent, except in Emptio (the browser's blue)                                                                         | Emptio                    | [#58](https://github.com/nexumia-de/domus/issues/58) |
 | Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio   | D3 below                                             |
 
 # Questions for the owner

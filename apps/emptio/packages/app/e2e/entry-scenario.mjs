@@ -119,7 +119,8 @@ export async function categoriesStage(run, { page }) {
     return (await row(name('fish')).locator('.tag').innerText()) === t.categories.hidden;
   });
 
-  await page.locator('a[href="#/"]').first().click();
+  await goTo(page, '#/settings', t.settings.title);
+  await goTo(page, '#/', t.list.title);
   await rowOf(page, 'Whole milk').locator('.entry-text').click();
   await page.waitForSelector('.entry-form');
   await ok(
@@ -151,6 +152,7 @@ export async function categoriesStage(run, { page }) {
     (await page.locator('.category-title').allTextContents()).includes('Corner shop'),
   );
 
+  await goTo(page, '#/settings', t.settings.title);
   await goTo(page, '#/categories', t.categories.title);
   await button(row('Corner shop'), t.categories.remove).click();
   await said(page, t.categories.removed('Corner shop'));
@@ -164,7 +166,8 @@ export async function categoriesStage(run, { page }) {
             n.textContent.includes('Corner shop'),
           ),
       );
-      await page.locator('a[href="#/"]').first().click();
+      await goTo(page, '#/settings', t.settings.title);
+      await goTo(page, '#/', t.list.title);
       await page.waitForSelector('.screen-list');
       return (
         only(await rows(page), 'Whole milk').length === 1 &&

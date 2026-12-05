@@ -9,7 +9,6 @@ import { listWanted } from './classics-wanted';
 const ALLOWED: readonly (readonly [string, number])[] = [
   ['Beef bone', 1],
   ['Beef bones', 1],
-  ['Beef extract', 1],
   ['Boiled meat (lesso)', 1],
   ['Bouquet garni', 1],
   ['Cheese (cacio)', 2],
@@ -18,16 +17,12 @@ const ALLOWED: readonly (readonly [string, number])[] = [
   ['Dashi (kombu and bonito stock)', 1],
   ['Fatty ham (prosciutto grasso)', 1],
   ['Fine herbs', 1],
-  ['Fresh berries', 1],
-  ['Fresh berries, sugared', 1],
-  ['Herring milt', 1],
-  ['Juniper berries', 2],
+  ['Juniper berries', 1],
   ['Kidney suet', 1],
   ['Orange-flower water', 2],
+  ['Currant juice', 1],
   ['Red curry paste', 1],
   ['Shelled fresh beans', 1],
-  ['Soup vegetables', 1],
-  ['Tarragon', 1],
   ['Water (the cooking water of the peas)', 1],
 ];
 
@@ -37,10 +32,7 @@ const ALLOWED: readonly (readonly [string, number])[] = [
  */
 const NOT_KEPT: Record<string, string[]> = {
   frikandelle: ['Kidney suet', 'Juniper berries'],
-  'marinierte-heringe': ['Herring milt', 'Tarragon'],
-  'potato-soup-fine': ['Soup vegetables', 'Beef extract'],
-  'rote-gruetze': ['Fresh berries', 'Fresh berries, sugared'],
-  sauerbraten: ['Juniper berries'],
+  'rote-gruetze': ['Currant juice'],
   'arlequin-de-judias': ['Fine herbs'],
   'cocido-ordinario': ['Beef bone'],
   'crema-de-chocolate': ['Chocolate'],
@@ -69,9 +61,9 @@ describe('which shipped recipes can be kept in the notebook', () => {
   for (const w of listWanted())
     blocking.set(w.classic, [...(blocking.get(w.classic) ?? []), w.wanted.en]);
 
-  test('117 of 135 can be kept (114 before 2026-11-24); the 18 that cannot are named with the lines that block them', () => {
-    expect(CLASSICS).toHaveLength(135);
-    expect(CLASSICS.length - blocking.size).toBe(117);
+  test('119 of 134 can be kept (117 of 135 before the German classics of 1849, 114 before 2026-11-24); the 15 that cannot are named with the lines that block them', () => {
+    expect(CLASSICS).toHaveLength(134);
+    expect(CLASSICS.length - blocking.size).toBe(119);
     expect(Object.fromEntries(blocking)).toEqual(NOT_KEPT);
   });
 

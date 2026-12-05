@@ -39,8 +39,19 @@ pieces that were the same in every app.
   cut off; 8 s is the time for a hand to reach Undo, where Emptio's
   former 3 s / 4.5 s were too short on a phone). A resting pointer does
   not hold it: a toast under it would cover the button below for good.
-  Timers are options.
-- Icons are own line drawings (`FRAME_ICONS`, `drawIcon`).
+  Timers are options. While it shows, it sets `--toast-space` (its height
+  plus `--toast-bottom`) on the root element and removes it when it is
+  gone; an app adds the variable to the bottom padding of what scrolls
+  (Emptio's `.app-main`, Mixtura's `.pane-scroll`), so the last row is
+  never under the toast (a `ResizeObserver` follows a line that wraps
+  differently).
+- Icons are own line drawings (`FRAME_ICONS`, `drawIcon`). The icon of
+  "on this device only" (`local`) is a screen with a slash: the phone it
+  was drawn as read as "mobile view". From 720 px (the breakpoint of
+  Culina and Emptio; Mixtura's 840 px is D3 of the
+  [design](../../../docs/design.md)) the sync button also shows the
+  words (`fr-sync-word`, hidden from readers: the accessible name is the
+  same as before).
 - `openReportDialog({ texts, appName, app, version })`: the Report a
   Problem dialog of the web apps, a modal `<dialog>` with its own
   stylesheet `@nexumia-de/hospes/report-dialog.css`; the token is kept by
@@ -55,7 +66,8 @@ pieces that were the same in every app.
 `--border`, `--divider`, `--error-bg`, `--error-text`, `--target`,
 `--header-h`, `--radius`, `--radius-sm`, `--sp-1` to `--sp-4`, `--fs-xs`
 to `--fs-lg`; `--content-w`, `--toast-bottom` (the toast's distance from the lower
-edge, for an app with a bottom bar) and `--toast-z` are optional. An app puts the toast in a
+edge, for an app with a bottom bar; set it on `:root`, where the toaster's
+`--toast-space` reads it) and `--toast-z` are optional. An app puts the toast in a
 positioned container at the lower edge of its content.
 
 ## Tested

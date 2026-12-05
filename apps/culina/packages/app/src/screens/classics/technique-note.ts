@@ -70,10 +70,12 @@ export const noteCard = (kind: string, content: NoteContent): HTMLElement => {
   return note;
 };
 
+/** @param today - True when this is today's learning point of the dish: the note says so. */
 export const techniqueNote = (
   technique: Technique,
   lang: Lang,
   onKnown: () => void,
+  today = false,
 ): HTMLElement => {
   const note = noteCard('technique', {
     heading: t.noteHeading(pickText(technique.name, lang)),
@@ -84,5 +86,6 @@ export const techniqueNote = (
     onKnown,
   });
   note.dataset.technique = technique.id;
+  if (today) note.prepend(el('span', 'note-today', t.pointHeading));
   return note;
 };

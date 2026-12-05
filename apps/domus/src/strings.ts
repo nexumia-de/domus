@@ -18,6 +18,10 @@ export interface FailureTexts {
   rateLimited: string;
 }
 
+/** A count of personal records (ratings and the like) in words. */
+const entries = (n: number): string =>
+  `${n} personal ${n === 1 ? 'entry' : 'entries'} (ratings or tasting notes, for example)`;
+
 export const stringsEn = {
   appName: 'Household',
   skip: 'Skip to content',
@@ -200,6 +204,35 @@ export const stringsEn = {
     none: 'Choose who you are, or add yourself. The apps keep what is personal, like ratings, under this name.',
     newLabel: 'New person',
     add: 'Add me',
+    thisDevice: 'this device',
+    manageTitle: 'Manage persons',
+    renameLabel: 'Name',
+    rename: 'Rename',
+    mergeInto: 'Merge into',
+    merge: 'Merge…',
+    mergeTitle: (from: string, into: string) => `Merge ${from} into ${into}?`,
+    mergeText: (count: number) =>
+      count === 0
+        ? 'Nothing personal is kept under this name. The name goes from the space on every device. This cannot be undone.'
+        : `${entries(count)} move to the other person; where that person already has one for the same item, theirs stays. The name goes from the space on every device. This cannot be undone.`,
+    mergeConfirm: 'Merge',
+    remove: 'Remove…',
+    removeTitle: (name: string) => `Remove ${name}?`,
+    removeText: (count: number) =>
+      count === 0
+        ? 'The name goes from the space on every device. This cannot be undone.'
+        : `${entries(count)} of this person are deleted with the name, on every device. This cannot be undone.`,
+    removeConfirm: 'Remove',
+    moveTitle: 'Ratings and notes from before this space',
+    moveText: (count: number, from: string, name: string | undefined) =>
+      name === undefined
+        ? `${entries(count)} kept on this device only, in “${from}”, can move into this space. Choose who you are above first.`
+        : `${entries(count)} kept on this device only, in “${from}”, can move into this space under ${name}. Where ${name} already has one for the same item, that one stays.`,
+    moveButton: 'Move them here',
+    moved: (moved: number, kept: number) =>
+      kept === 0
+        ? `Moved ${entries(moved)}.`
+        : `Moved ${entries(moved)}; ${kept} stayed as they were because there was one already.`,
   },
   connect: {
     title: 'Connect a storage',

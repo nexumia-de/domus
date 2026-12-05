@@ -92,6 +92,18 @@ expect(box.width >= 44 && box.height >= 44, 'the sync icon is at least 44 x 44')
 await sync.click();
 await page.getByTestId('toast').filter({ hasText: 'On this device only' }).waitFor();
 expect(true, 'a tap on the icon says the details in a toast');
+// The page keeps room under its last row while the toast shows (issue 52).
+expect(
+  await page.evaluate(() => {
+    const pane = document.querySelector('.pane-scroll');
+    pane.scrollTo(0, pane.scrollHeight);
+    const toast = document.querySelector('.fr-toast').getBoundingClientRect();
+    const last = pane.lastElementChild.getBoundingClientRect();
+    return toast.height > 0 && last.bottom <= toast.top + 0.5;
+  }),
+  'the last row of the page is not covered by the toast',
+);
+await page.screenshot({ path: join(OUT, `frame-toast-room-${width}x${height}.png`) });
 expect(
   (await page.getByTestId('toast').getByRole('button').count()) === 0,
   'a plain toast has no action',

@@ -1,4 +1,4 @@
-// The nutrition section of all 135 shipped dishes, as the screen gets it: per dish whether figures
+// The nutrition section of all 134 shipped dishes, as the screen gets it: per dish whether figures
 // are shown, the energy per portion when they are, and how many lines are counted. Pins the rule of
 // docs/engine-rules.md (Nutrition, When figures are shown; The figures of a line) on the real
 // content and the shipped catalogue. A change to a dish, the catalogue or the rule shows up here
@@ -35,18 +35,17 @@ const viewOf = (id: string) => {
 
 /** Per dish, for its own number of persons: kcal per portion (null: no figures), counted, lines. */
 const EXPECTED: Record<string, [number | null, number, number]> = {
-  'baked-potatoes-cheese': [null, 2, 5],
-  'egg-noodles': [null, 2, 6],
-  eierkuchen: [null, 3, 9],
-  frikandelle: [null, 3, 10],
-  'holl-sauce': [null, 2, 7],
-  kartoffelkloesse: [null, 2, 6],
-  'marinierte-heringe': [null, 1, 13],
-  milchsuppe: [null, 4, 7],
-  napfkuchen: [null, 4, 10],
-  'potato-soup-fine': [null, 5, 9],
-  'rote-gruetze': [null, 3, 5],
-  sauerbraten: [null, 6, 17],
+  'egg-noodles': [null, 1, 9],
+  eierkuchen: [null, 2, 6],
+  frikandelle: [null, 3, 11],
+  'holl-sauce': [null, 2, 8],
+  kartoffelkloesse: [null, 1, 8],
+  'marinierte-heringe': [null, 0, 9],
+  milchsuppe: [null, 3, 9],
+  napfkuchen: [570, 8, 9],
+  'potato-soup-fine': [null, 0, 7],
+  'rote-gruetze': [null, 0, 7],
+  sauerbraten: [null, 3, 13],
   alioli: [null, 2, 5],
   'arlequin-de-judias': [null, 1, 9],
   'cocido-ordinario': [null, 9, 11],
@@ -177,7 +176,7 @@ const EXPECTED: Record<string, [number | null, number, number]> = {
 describe('the nutrition of the shipped dishes', () => {
   test('every shipped dish is in the table and no other', () => {
     expect(dishes.map((c) => c.id).sort()).toEqual(Object.keys(EXPECTED).sort());
-    expect(dishes).toHaveLength(135);
+    expect(dishes).toHaveLength(134);
   });
 
   for (const [id, [kcal, counted, total]] of Object.entries(EXPECTED)) {
@@ -200,8 +199,8 @@ describe('the nutrition of the shipped dishes', () => {
     });
   }
 
-  test('79 of 135 dishes show figures (17 of 68 before the own recipes of 2026-11-24)', () => {
-    expect(dishes.filter((c) => !viewOf(c.id).tooFew)).toHaveLength(79);
+  test('80 of 134 dishes show figures (79 before the German classics of the 1849 Davidis; 17 of 68 before the own recipes of 2026-11-24)', () => {
+    expect(dishes.filter((c) => !viewOf(c.id).tooFew)).toHaveLength(80);
   });
 });
 
@@ -237,10 +236,10 @@ describe('checked by hand from the USDA figures', () => {
     expect(view.rows[0]?.value).toBe('310 kcal / 1290 kJ');
   });
 
-  test('Eierkuchen: milk and eggs now count, but the frying butter and sugar have no amount', () => {
+  test('Eierkuchen: milk and eggs count, but the flour (a spoonful of no size), the frying butter and the sugar have no amount', () => {
     const view = viewOf('eierkuchen');
     expect(view.why).toBe(
-      'No figures are shown: Butter, Sugars cannot be counted, and a total without them would mislead.',
+      'No figures are shown: Wheat flour, Butter, Sugars cannot be counted, and a total without them would mislead.',
     );
     expect(view.notCounted).not.toContain('Milk');
   });

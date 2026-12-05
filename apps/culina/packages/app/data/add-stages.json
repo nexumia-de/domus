@@ -34,7 +34,8 @@
       "Peppers, jalapeno (fdc-168576): note German wording ('Weniger für milder')",
       "Peppers, serrano (fdc-169395): note German wording ('Weniger für milder')",
       "Tomatoes (fdc-group-tomatoes): note German wording",
-      "Bread crumbs, Nuts, Peanuts, Seeds notes (de): 'dann darüber' -> 'dann darüberstreuen', German wording"
+      "Bread crumbs, Nuts, Peanuts, Seeds notes (de): 'dann darüber' -> 'dann darüberstreuen', German wording",
+      "Review of pull request 104 (identical7, Claude Opus 5.5, 2026-12-05), after merging main, four entries for the produce issue 91 added to the catalogue: Apricots, fdc-171697, Cherries, fdc-group-cherries (sweet and sour red below it) and Quinces, fdc-168163: no stage, fruit like the other fruit (quinces: 'stewed or baked on its own', they are not eaten fresh); Pumpkin, fdc-168448: medium like Squash"
     ]
   },
   "entries": [
@@ -65,6 +66,11 @@
     {
       "id": "fdc-group-apples",
       "name": "Apples",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
+    },
+    {
+      "id": "fdc-171697",
+      "name": "Apricots",
       "why": "fruit: eaten fresh or baked, no moment in a pan"
     },
     {
@@ -368,6 +374,11 @@
       "id": "fdc-group-cheese-cottage",
       "name": "Cheese, cottage",
       "why": "sweet or ready to eat: no moment in a pan"
+    },
+    {
+      "id": "fdc-group-cherries",
+      "name": "Cherries",
+      "why": "fruit: eaten fresh or baked, no moment in a pan"
     },
     {
       "id": "fdc-group-chicken",
@@ -1292,9 +1303,19 @@
       "why": "fruit: eaten fresh or baked, no moment in a pan"
     },
     {
+      "id": "fdc-168448",
+      "name": "Pumpkin",
+      "stage": "medium"
+    },
+    {
       "id": "fdc-169274",
       "name": "Purslane",
       "why": "eaten raw: no moment in a pan"
+    },
+    {
+      "id": "fdc-168163",
+      "name": "Quinces",
+      "why": "fruit: stewed or baked on its own, no moment in a pan"
     },
     {
       "id": "fdc-168564",

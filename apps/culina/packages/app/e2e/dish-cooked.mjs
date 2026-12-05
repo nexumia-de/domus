@@ -127,7 +127,7 @@ export const dishCooked = async (browser, server) => {
     );
 
     const gratin = await keep(page, origin, 'gratin-dauphinois', t);
-    const potatoes = await keep(page, origin, 'baked-potatoes-cheese', t);
+    const second = await keep(page, origin, 'cavolfiore-balsamella', t);
     check(
       (await page.locator('.dish-cooked-line').innerText()).trim() === t.none,
       `${label}: a kept dish says no day is kept (${await page.locator('.dish-cooked-line').innerText()})`,
@@ -208,8 +208,8 @@ export const dishCooked = async (browser, server) => {
       (want) => document.querySelector('.cook-body [role="status"]')?.textContent === want,
       t.kept,
     );
-    // The potatoes: Cooked today on the 24th.
-    await go(page, at(origin, NOV24, `dishes/${potatoes.own}`));
+    // The second dish: Cooked today on the 24th.
+    await go(page, at(origin, NOV24, `dishes/${second.own}`));
     await page.getByRole('button', { name: t.today }).click();
     await page.waitForFunction(
       (want) => document.querySelector('.dish-cooked-line')?.textContent === want,
@@ -238,8 +238,8 @@ export const dishCooked = async (browser, server) => {
     check(
       // The shipped Pot-au-feu cooked above has its day too (since issue 43), the same one as the gratin.
       names.slice(0, 3).filter((n) => /pot-au-feu/i.test(n)).length === 1 &&
-        names.indexOf(gratin.name) < names.indexOf(potatoes.name) &&
-        names.indexOf(potatoes.name) === 2,
+        names.indexOf(gratin.name) < names.indexOf(second.name) &&
+        names.indexOf(second.name) === 2,
       `${label}: "${t.notCooked}" puts the earliest day first (${names.slice(0, 3).join(' | ')})`,
     );
     const firstMeta = await page.locator('.dish-rows .entry-meta').first().innerText();
@@ -282,7 +282,7 @@ const beside = async (browser, server) => {
   const problems = watch(context, server.origin);
   const page = await context.newPage();
   const origin = server.origin;
-  await keep(page, origin, 'baked-potatoes-cheese', t);
+  await keep(page, origin, 'cavolfiore-balsamella', t);
   const gratin = await keep(page, origin, 'gratin-dauphinois', t);
   await go(page, at(origin, NOV24, `dishes/${gratin.own}`));
   const row = page.locator(`.dishes-pane a.notebook-row[href="#/dishes/${gratin.own}"]`);

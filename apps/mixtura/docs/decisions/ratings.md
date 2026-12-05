@@ -1,7 +1,7 @@
 ---
 type: Decision Record
 title: Ratings per person for the drink as a whole
-description: A drink gets one rating per person (Favourite, Good, Not for me), kept in the space; a version gets no rating but a preferred mark and a tasting note, not built yet.
+description: A drink gets one rating per person (Favourite, Good, Not for me), kept in the space; a version gets no rating but a preferred mark and a tasting note, built as described in the tasting specification.
 tags: [decision, ratings, persons, versions]
 generated: { by: claude-code/2.1, at: 2026-11-27 }
 ---
@@ -25,7 +25,7 @@ in a household do not like the same drinks.
 - **Versions**: instead of a rating or better/worse per version, one
   version is marked as the preferred one (shared by the household, the
   household's recipe) and each version can carry a tasting note with its
-  author. Not built yet; issues hold it.
+  author. Built (issue 28): [preferred version and tasting notes](../tasting.md).
 
 ## Alternatives
 

@@ -128,6 +128,13 @@ export const classicsStringsDe: typeof classicsStrings = {
   iKnowThis: 'Das kenne ich',
   learnedDone: (name: string): string =>
     `Als gelernt markiert: ${name}. Der Hinweis erscheint nicht mehr. In den Einstellungen kommt er zurück.`,
+  // Today's learning point (docs/behaviour.md#todays-learning-point)
+  pointHeading: 'Heute lernst du',
+  pointAtStep: (step: number): string => `Achte darauf in Schritt ${step}.`,
+  pointAsk: 'Sitzt?',
+  pointYes: 'Ja, als gelernt markieren',
+  pointNotYet: 'Noch nicht',
+  pointKept: 'Nicht markiert. Es bleibt der Lernpunkt dieses Gerichts.',
   // Handling note
   handlingHeading: (name: string): string => `Tipp zu ${name}`,
   // Substitutes
@@ -191,6 +198,16 @@ export const pairingStringsDe: typeof pairingStrings = {
   provenListLabel: 'Zutaten, die oft mit dem kombiniert werden, was im Gericht ist',
   tapToAdd: 'Tippe eine an, um sie hinzuzufügen.',
   computedHeading: 'Aus den Aromadaten',
+  roleHeading: {
+    vegetable: 'Noch ein Gemüse',
+    protein: 'Ein Eiweißträger',
+    spice: 'Ein Gewürz oder Aroma',
+    sauce: 'Etwas für die Soße',
+    finish: 'Zum Abschluss',
+    other: 'Etwas anderes',
+  },
+  roleBasis:
+    'Gruppiert nach dem, was man beim Kochen sucht, Obst bei den Gemüsen: Einschätzung dieser App, von einem KI-Modell geschrieben.',
 };
 
 // German texts of "when to add"; the keys and signatures of stagesStrings.

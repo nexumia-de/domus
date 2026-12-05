@@ -99,13 +99,17 @@ export {
   cleanPersonName,
   devicePerson,
   ensureDevicePerson,
+  mergePersons,
   personsOf,
   readPersons,
+  removePerson,
   renamePerson,
   setDevicePerson,
   type Person,
   type PersonDeps,
 } from './persons';
+export { PERSONAL_COLLECTIONS, countPersonalRecords, type MoveResult } from './person-records';
+export { movableRecords, moveDeviceRecords, type MoveOffer } from './person-move';
 export { pickSpace, viewOf, type SpaceView } from './space-choice';
 export {
   SPACE_COLLECTION,

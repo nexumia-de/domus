@@ -61,6 +61,27 @@ const mine = [
   }),
 ];
 
+test("the versions list marks the preferred version and carries each version's tasting notes", () => {
+  const note = {
+    author: 'Anna',
+    text: 'too sour, less lime',
+    at: '2026-11-04T10:00:00Z',
+    mine: false,
+  };
+  const vm = versionsVM(modelOf(mine), 'u1', {
+    preferredSpecId: 'u2',
+    notes: (id) => (id === 'u3' ? [note] : []),
+  })!;
+  expect(vm.rows.map((r) => [r.version, r.preferred, r.tasting.length])).toEqual([
+    [3, false, 1],
+    [2, true, 0],
+    [1, false, 0],
+  ]);
+  expect(vm.rows[0]!.tasting).toEqual([note]);
+  // Without marks (still loading, or no space read) nothing is marked.
+  expect(versionsVM(modelOf(mine), 'u1')!.rows.some((r) => r.preferred)).toBe(false);
+});
+
 test('the versions list is newest first with date, status, note, summary and the three figures', () => {
   const vm = versionsVM(modelOf(mine), 'u1')!;
   expect(vm.rows.map((r) => r.version)).toEqual([3, 2, 1]);

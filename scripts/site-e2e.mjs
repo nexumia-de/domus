@@ -207,10 +207,15 @@ try {
     const page = await second.newPage();
     await page.goto(`${origin}/${app.name}/`);
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-    await page.waitForFunction(
-      (prefix) => caches.keys().then((names) => names.some((name) => name.startsWith(prefix))),
-      app.cachePrefix,
-    );
+    // Polled from Node: page.waitForFunction does not await a predicate that
+    // returns a promise (a promise is truthy), so it returned at once.
+    let cached = false;
+    for (let i = 0; i < 600 && !cached; i++) {
+      const names = await page.evaluate(() => caches.keys());
+      cached = names.some((name) => name.startsWith(app.cachePrefix));
+      if (!cached) await new Promise((done) => setTimeout(done, 25));
+    }
+    if (!cached) throw new Error(`${app.name}: its cache did not come in a fresh profile`);
   }
   const page = await second.newPage();
   await page.goto(`${origin}/${apps[0].name}/`);
@@ -251,7 +256,7 @@ try {
 
   // Culina hands what a dish lacks to the shopping list, and Emptio shows it (Culina's roadmap
   // goal 11). Four eggs in Culina's stock (its test hook `?e2e-store`, as Culina's own browser
-  // checks stock it); Frikandelle for 4 then lacks six ingredients. Not proved here: two spaces,
+  // checks stock it); Frikandelle for 4 then lacks several ingredients. Not proved here: two spaces,
   // a storage, another device; Emptio's native app.
   const cook = await context.newPage();
   await cook.goto(`${origin}/culina/?e2e-store#/classic/frikandelle`);

@@ -108,9 +108,9 @@ describe('every copy kept unchanged is judged like its shipped dish', () => {
         }
       }
       expect(differ).toEqual([]);
-      // 130 files kept twice; 18 cannot be kept (a `wanted` line). A smaller count means files
+      // 132 files kept twice; 15 cannot be kept (a `wanted` line). A smaller count means files
       // were not read, and the test would prove less.
-      expect(kept).toBe(260);
+      expect(kept).toBe(264);
     },
   );
 
@@ -386,7 +386,7 @@ describe('a copy kept unchanged has the amounts, lines and steps of its shipped 
 });
 
 // The nutrition of every copy kept unchanged against its shipped dish at the same portions. The
-// copies that still differ are named, each for its reason in docs/dish-characters.md: 14 because
+// copies that still differ are named, each for its reason in docs/dish-characters.md: 15 because
 // the nutrition of an own dish weighs a spoon or a piece of a group by the notebook's own figures
 // (a decision of 2026-11-21), 3 (salsa-de-tomate, haricots-verts-beurre, sauce-maitre-d-hotel)
 // because their lines without an amount reach it by name only; these show no figures where the
@@ -409,10 +409,11 @@ const STILL_HIDDEN = [
   'gnocchi-di-semolino',
   'latte-brule',
   'passato-di-patate',
+  'napfkuchen',
 ];
 
 test(
-  'the nutrition of every copy kept unchanged is its shipped dish’s, but 17 named',
+  'the nutrition of every copy kept unchanged is its shipped dish’s, but 18 named',
   { timeout: 60_000 },
   async () => {
     const ctx = {

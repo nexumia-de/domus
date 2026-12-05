@@ -15,7 +15,14 @@ import {
 } from '../src/stock/pending';
 import type { LocalStore } from '../src/store';
 import type { Store as SharedStore } from '@nexumia-de/hospes';
-import { openFresh, putSpace, sharedStore, stockData, storedStock } from './helpers';
+import {
+  openFresh,
+  putSpace,
+  sharedStore,
+  stockData,
+  storedStock,
+  untilStockReady,
+} from './helpers';
 
 type State = typeof import('../src/stock/state');
 type Context = Parameters<State['stockState']>[0];
@@ -52,7 +59,7 @@ async function page(local: LocalStore, shared: SharedStore, pending: Context['pe
     pending,
   };
   state.stockState(ctx);
-  await new Promise((r) => setTimeout(r, 20));
+  await untilStockReady(() => state.stockState(ctx));
   const ready = () => {
     const s = state.stockState(ctx);
     if (s.kind !== 'ready') throw new Error('stock not loaded');

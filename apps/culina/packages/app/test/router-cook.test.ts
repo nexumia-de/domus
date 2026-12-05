@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import {
   actionFromHash,
   hashFor,
+  isDishScreen,
   NAV_ENTRIES,
   NAV_ROUTE,
   navEntryFor,
@@ -38,10 +39,9 @@ test('the navigation has three destinations; every route is shown under one, Set
     else expect(NAV_ENTRIES).toContain(entry);
   }
   // Cook holds the one list, the finder from one ingredient and the stock; the Notebook the
-  // components and every dish screen, own or shipped (with its cooking mode), and the old address
-  // of the classics.
+  // components, its lists and the old address of the classics.
   for (const route of ['cook', 'stock'] as const) expect(navEntryFor(route)).toBe('cook');
-  for (const route of ['components', 'dishes', 'classics', 'classic'] as const)
+  for (const route of ['components', 'dishes', 'classics'] as const)
     expect(navEntryFor(route)).toBe('notebook');
   expect(navEntryFor('ratios')).toBe('ratios');
 });
@@ -52,4 +52,29 @@ test('every entry opens a route, and the old routes still parse', () => {
   expect(hashFor(NAV_ROUTE.cook)).toBe('#/cook');
   for (const hash of ['#/components', '#/dishes', '#/classics', '#/cook', '#/stock', '#/settings'])
     expect(hashFor(routeFromHash(hash))).toBe(hash);
+});
+
+test('a dish screen stands under the destination it was opened from', () => {
+  expect(isDishScreen('classic', 'tacos')).toBe(true);
+  expect(isDishScreen('dishes', 'mine')).toBe(true);
+  for (const [route, param] of [
+    ['classic', undefined],
+    ['dishes', undefined],
+    ['components', 'sauce'],
+    ['cook', 'leek'],
+  ] as const)
+    expect(isDishScreen(route, param)).toBe(false);
+  for (const route of ['classic', 'dishes'] as const) {
+    expect(navEntryFor(route, 'x', 'cook')).toBe('cook');
+    expect(navEntryFor(route, 'x', 'notebook')).toBe('notebook');
+    expect(navEntryFor(route, 'x', 'ratios')).toBe('ratios');
+  }
+  // Opened by address: the destination whose list the back link leads to.
+  expect(navEntryFor('classic', 'tacos')).toBe('cook');
+  expect(navEntryFor('dishes', 'mine')).toBe('notebook');
+  // What is no dish screen ignores where it was opened from.
+  expect(navEntryFor('dishes', undefined, 'cook')).toBe('notebook');
+  expect(navEntryFor('classic', undefined, 'cook')).toBe('notebook');
+  expect(navEntryFor('components', 'sauce', 'cook')).toBe('notebook');
+  expect(navEntryFor('cook', undefined, 'notebook')).toBe('cook');
 });

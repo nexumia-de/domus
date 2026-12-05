@@ -1,4 +1,4 @@
-// The walk the ingredient tables share (season, add stages): an ingredient stands for itself or
+// The walk the ingredient tables share (season, add stages, taste effects): an ingredient stands for itself or
 // for its nearest ancestor a table names, so a variety below "Carrots" reads the carrots' entry.
 
 /** The id of the ingredient above an ingredient, undefined at the top. */

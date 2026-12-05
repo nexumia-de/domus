@@ -50,7 +50,8 @@ export function invalidateRatings(app: Store<AppState>): void {
   bump(app);
 }
 
-async function spaceFor(shared: SharedStore): Promise<{ id: string; deviceOnly: boolean }> {
+/** The space Mixtura rates in; the household's mark and the tasting notes are kept in it too. */
+export async function spaceFor(shared: SharedStore): Promise<{ id: string; deviceOnly: boolean }> {
   const spaces = await ensureSpace(shared, strings.spaces.home);
   const views = spaces.map((s) => viewOf(s, strings.spaces.unnamed));
   const counts = new Map<string, number>();

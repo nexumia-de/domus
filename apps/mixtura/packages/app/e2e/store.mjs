@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path';
 import { launch, throttle } from './browser.mjs';
 import { expect, serve } from './serve.mjs';
 import { readSpaces, readStock } from './stock-db.mjs';
+import { until } from './until.mjs';
 
 const [width = 1200, height = 800] = process.argv
   .slice(2)
@@ -77,18 +78,10 @@ const settings = async (page) => {
   const data = await dump(page, ['settings']);
   return Object.fromEntries(data.settings.map((r) => [r.key, r.value]));
 };
-// Polled from Node: page.waitForFunction does not await a predicate that returns a promise (a
-// promise is truthy), so such a wait returns at once.
-const waitSettings = async (page, done, what) => {
-  for (let i = 0; i < 400; i++) {
-    if (done(await settings(page))) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error(`the settings did not reach: ${what}`);
-};
+const waitSettings = (page, done, what) => until(what, () => settings(page), done, 400);
 /** Waits for the device setting `spaces`: it is written behind the first read of the stock. */
 const spacesSetting = (page) =>
-  waitSettings(page, (kept) => kept.spaces !== undefined, 'the setting spaces is written');
+  waitSettings(page, (kept) => kept.spaces !== undefined, 'the setting spaces');
 
 // 1. An empty database: the app starts, a setting survives a reload.
 {
@@ -110,7 +103,7 @@ const spacesSetting = (page) =>
   await waitSettings(
     page,
     (kept) => kept.theme === 'dark' && kept.units === 'us',
-    'the theme dark and the units us are stored',
+    'the theme dark and the units us in the settings',
   );
   await page.reload();
   await ready(page);
@@ -229,6 +222,12 @@ const spacesSetting = (page) =>
   expect(
     kept.theme === 'dark' && kept.units === 'imperial' && !('places' in kept),
     'the preferences were imported and no places setting is left',
+  );
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('mixtura.prefs-copy') ?? 'null')?.theme === 'dark',
+    ),
+    'the copy for the first paint holds the migrated theme before the reload',
   );
   await page.reload();
   await ready(page);

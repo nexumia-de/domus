@@ -6,7 +6,7 @@
 // keeps it away. Not proved here: a real phone, a synced storage, the wording by a native reader.
 import { check, watch } from './harness.mjs';
 import { overflow, smallTargets } from './measure.mjs';
-import { putStock, stockItems, stockRecords } from './stock-helpers.mjs';
+import { putStock, stockItems, stockRecords, waitStock } from './stock-helpers.mjs';
 
 const TEXT = {
   en: {
@@ -51,15 +51,8 @@ const load = async (page, origin, hash) => {
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
 const box = (page, name) => page.getByRole('checkbox', { name: new RegExp(`^${name}`) });
-// Polled here: page.waitForFunction does not await an async predicate (a promise is truthy), so
-// it returned at once and the next page load cut the save short.
-const waitItems = async (page, count) => {
-  for (let i = 0; i < 200; i++) {
-    if ((await stockItems(page)).length === count) return;
-    await page.waitForTimeout(25);
-  }
-  throw new Error(`the stock did not reach ${count} items`);
-};
+const waitItems = (page, count) =>
+  waitStock(page, (items) => items.length === count, `${count} items`);
 const fits = async (page, label) => {
   const o = await overflow(page);
   check(o.scroll <= 0 && o.wide.length === 0, `${label}: no horizontal scroll (${o.wide})`);

@@ -152,16 +152,42 @@
   list-style: none;
 }
 
-.stock-staple {
+.stock-staple-chip {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: var(--sp-1) var(--sp-2);
-  color: var(--text);
+  align-items: stretch;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--divider);
   border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.stock-staple {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sp-2);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  color: var(--text);
   overflow-wrap: anywhere;
+}
+
+/* "It's gone" and "It's there again": a quiet button at the end of the chip. */
+.stock-staple-action {
+  flex: none;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  border-inline-start: 1px solid var(--divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.stock-staple-action:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
 }
 
 .staples-offer {

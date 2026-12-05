@@ -5,7 +5,7 @@
 // is the collection `stock` of a space in the shared database `domus` (stock-helpers.mjs).
 import { check, watch } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
-import { domusStock, putStock, stockItems, stockRecords } from './stock-helpers.mjs';
+import { domusStock, putStock, stockItems, stockRecords, waitStock } from './stock-helpers.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { rowNamed } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
@@ -39,11 +39,7 @@ const rowText = async (page, name) =>
       .innerText()
   ).replace(/\s+/g, ' ');
 const stockRows = (page) => stockItems(page);
-const itemCount = (page, n) =>
-  page.waitForFunction(
-    async (count) => (await globalThis.__culinaStock.items()).length === count,
-    n,
-  );
+const itemCount = (page, n) => waitStock(page, (items) => items.length === n, `${n} items`);
 const byRef = (rows, id) => rows.filter((r) => r.ref.id === id);
 
 const ticking = async (browser, origin) => {

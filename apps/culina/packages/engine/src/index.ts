@@ -386,6 +386,33 @@ export type {
 } from './season/season';
 export { ADD_STAGES, addStageKey, addStageOf, inStageOrder } from './stage/stage';
 export type { AddStage, AddStageEntry, AddStageOf, AddStageTable } from './stage/stage';
+export {
+  EFFECTS,
+  HINT_EFFECTS,
+  HINT_OFFERS,
+  LOOK_EFFECTS,
+  TASTE_EFFECTS,
+  panEffects,
+  tasteHints,
+  tasteKey,
+  tasteOf,
+} from './taste/taste';
+export type {
+  Effect,
+  EffectLevel,
+  EffectLevels,
+  HintCandidate,
+  HintEffect,
+  HintOffer,
+  LookEffect,
+  PanEffects,
+  ParentOf as TasteParentOf,
+  TasteEffect,
+  TasteEntry,
+  TasteHint,
+  TasteOf,
+  TasteTable,
+} from './taste/taste';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {

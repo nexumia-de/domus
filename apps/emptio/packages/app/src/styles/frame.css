@@ -35,7 +35,7 @@ body {
   height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--sp-3) var(--sp-4) var(--sp-6);
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-6) + var(--toast-space, 0px));
 }
 
 .app-main > .screen {

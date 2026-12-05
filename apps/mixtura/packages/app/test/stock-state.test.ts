@@ -12,7 +12,14 @@ import {
 import { type LocalStore, type StockFields } from '../src/store';
 import type { Store as SharedStore } from '@nexumia-de/hospes';
 import { seedModel } from './browse-fixture';
-import { openFresh, seedStock, sharedStore, stockData, storedStock } from './helpers';
+import {
+  openFresh,
+  seedStock,
+  sharedStore,
+  stockData,
+  storedStock,
+  untilStockReady,
+} from './helpers';
 
 function ready(ctx: Parameters<typeof stockState>[0]) {
   const s = stockState(ctx);
@@ -36,7 +43,7 @@ async function context(local: LocalStore, shared: SharedStore) {
     data: stockData(local, shared),
   };
   stockState(ctx); // starts the read
-  await new Promise((r) => setTimeout(r, 20));
+  await untilStockReady(() => stockState(ctx));
   return ctx;
 }
 
@@ -181,7 +188,7 @@ test('a read asked for while a mark is being written shows the mark', async () =
   invalidateStock(ctx.store);
   stockState(ctx);
   await stockWrites();
-  await new Promise((r) => setTimeout(r, 40));
+  await untilStockReady(() => stockState(ctx));
   expect(recordsOf(ctx).get('gin')).toMatchObject({ present: true });
 });
 

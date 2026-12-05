@@ -90,9 +90,9 @@ const oneLanguage = async (browser, server, lang) => {
     );
   check(
     counts.every(([rows, said, labelled]) => rows === said && rows > 0 && labelled) &&
-      counts.reduce((n, [rows]) => n + rows, 0) === 121 &&
-      (await page.locator('.dish-row').count()) === 121,
-    `${label}: every group says how many it holds, none is empty, 121 rows in all (${JSON.stringify(counts)})`,
+      counts.reduce((n, [rows]) => n + rows, 0) === 120 &&
+      (await page.locator('.dish-row').count()) === 120,
+    `${label}: every group says how many it holds, none is empty, 120 rows in all (${JSON.stringify(counts)})`,
   );
   const firstGroup = await page
     .locator('.dish-group')
@@ -136,7 +136,7 @@ const oneLanguage = async (browser, server, lang) => {
   await page.getByLabel(t.order, { exact: true }).selectOption({ label: t.useUp });
   check(
     (await page.locator('.dish-group-heading').count()) === 0 &&
-      (await page.locator('.dish-row').count()) === 121,
+      (await page.locator('.dish-row').count()) === 120,
     `${label}: Use up first is one flat list of every dish`,
   );
   await page.getByLabel(t.order, { exact: true }).selectOption({ label: t.byName });

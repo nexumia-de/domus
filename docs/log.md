@@ -1,5 +1,18 @@
 # Log
 
+## 2026-12-04
+
+- **Fix of a browser check** (`scripts/site-e2e.mjs`, issue 89): the wait for each app's cache in a fresh profile handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await, so it returned at once; it now polls `caches.keys()` from Node and fails with a sentence after 15 s. [Reviews](reviews.md) has the entry for pull request 127.
+
+## 2026-12-03
+
+- **Update**: [design](design.md): Emptio's radios and check boxes take the accent and Categories left the header for a link in Settings (issue 58); the row of the differences is gone.
+- **Update**: [design](design.md): the frame's toast leaves room under the last row and the sync icon of "on this device only" is no phone (issue 52); the difference row is gone. [Frame](../packages/host/docs/frame.md).
+
+## 2026-12-02
+
+- **Update**: [reviews](reviews.md) has the entry for the review of pull request 113 (Culina survey of free sources, issue 32).
+
 ## 2026-12-01
 
 - **Update**: [owner checks](owner-checks.md#on-a-device): an agent ran on the phone what needs no account: the native Linux apps (Culina, Emptio, Mixtura from the shared Flatpak repository) start there with empty data directories; results in each app's native Linux page. The web-app installs, the screen reader and everything with accounts, books or names stay with the owner.

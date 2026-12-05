@@ -112,3 +112,30 @@
 .verdict-buttons .verdict-button {
   flex: 1 1 auto;
 }
+
+/* Today's ideas: three rows, each with what kind of idea it is, the dish and why. */
+.cook-ideas {
+  margin-bottom: var(--sp-4);
+}
+
+.cook-ideas-heading {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.cook-ideas-filter {
+  margin: 0 0 var(--sp-2);
+}
+
+.idea-kind {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.idea-row .entry-name {
+  overflow-wrap: anywhere;
+}
+
+.cook-ideas-other {
+  margin-top: var(--sp-2);
+}

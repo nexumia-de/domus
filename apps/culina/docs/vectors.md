@@ -303,6 +303,20 @@ to the id above it).
 | `stage_of`    | `ids`  | `stages`: per id the entry it stands for with `stage` and `stew`, or `null` when it has no stage |
 | `stage_order` | `ids`  | `order`: the ids by stage from fat to finish, equal ones as given, those without a stage last    |
 
+## Kinds of the taste effects (2026-12-02)
+
+Folder: `packages/engine/vectors/taste/`, run by `test/taste-vectors.test.ts`.
+Rules: [taste effects](taste-effects.md#rules). Invented ids and effects; no
+vector uses the shipped table. Every vector carries `table` (id to `effects`,
+each `low` or `high`, and optional `offer: false`; an entry with no effects
+brings none) and `parents` (id to the id above it).
+
+| `kind`        | Inputs                                        | Expected                                                                                                    |
+| ------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `taste_of`    | `ids`                                         | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named |
+| `taste_pan`   | `ids`                                         | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named) |
+| `taste_hints` | `ids`, `candidates` (`key`, `band`), `limit?` | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first  |
+
 ## Kinds of favourites (2026-11-27)
 
 Folder: `packages/engine/vectors/favourites/`, run by `test/favourites-vectors.test.ts`.

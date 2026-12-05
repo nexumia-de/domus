@@ -1,7 +1,14 @@
 // The Stock screen: what is there, the nearest use-by first, then by name. Rows show only the
 // detail that was entered; remaining days are plain words, never colour. Remove acts at once
 // with the toast and Undo.
-import { listStock, removeStockItem, restoreStock, stockUnavailable, today } from '../../notebook';
+import {
+  listGoneStaples,
+  listStock,
+  removeStockItem,
+  restoreStock,
+  stockUnavailable,
+  today,
+} from '../../notebook';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
@@ -80,7 +87,8 @@ export const stockScreen = (): HTMLElement => {
     list.setAttribute('aria-label', t.listLabel);
     list.append(...rows.map(row));
     section.append(el('h2', 'stock-other-heading', t.otherHeading), list);
-  } else if (stapleIds(listStock()).length === 0) section.append(el('p', 'empty', t.empty));
+  } else if (stapleIds(listStock()).length === 0 && listGoneStaples().length === 0)
+    section.append(el('p', 'empty', t.empty));
   const space = stockSpaceSection();
   if (space !== undefined) section.append(space);
   const guidance = el('details', 'guidance');

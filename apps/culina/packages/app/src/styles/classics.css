@@ -204,6 +204,7 @@
 
 .foot-block,
 .technique-more,
+.point-more,
 .handling-more,
 .substitute-more,
 .cook-whole {
@@ -212,6 +213,7 @@
 
 .foot-block summary,
 .technique-more summary,
+.point-more summary,
 .handling-more summary,
 .substitute-more summary,
 .cook-whole summary {
@@ -278,6 +280,7 @@
 }
 
 .technique-note,
+.point-note,
 .handling-note {
   margin: var(--sp-4) 0;
   padding: var(--sp-3);
@@ -287,6 +290,7 @@
 }
 
 .technique-note h3,
+.point-note h3,
 .handling-note h3,
 .substitute-note h3 {
   margin: 0 0 var(--sp-1);
@@ -294,6 +298,7 @@
 }
 
 .technique-note h4,
+.point-note h4,
 .handling-note h4,
 .substitute-note h4 {
   margin: var(--sp-2) 0 var(--sp-1);
@@ -301,6 +306,7 @@
 }
 
 .technique-sources a,
+.point-sources a,
 .handling-sources a,
 .substitute-sources a {
   display: inline-flex;
@@ -350,6 +356,51 @@
   border-radius: var(--radius);
 }
 
+.note-today {
+  display: block;
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.learning-point h2 {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-md);
+}
+
+.learning-point .point-note {
+  margin-top: var(--sp-2);
+}
+
+.learning-start,
+.learning-answer {
+  margin: var(--sp-2) 0;
+}
+
+.learning-end {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+
+.learning-ask,
+.learning-name {
+  margin: 0;
+}
+
+.learning-ask {
+  font-weight: 700;
+}
+
+.learning-buttons {
+  margin: 0;
+}
+
+.learning-buttons .btn {
+  flex: 1 1 auto;
+}
+
 .note-lead {
   margin: 0 0 var(--sp-1);
   font-weight: 600;
@@ -395,4 +446,21 @@
 
 .pairing-stage-note::before {
   content: ' · ';
+}
+
+/* "What it may still need" in the dish editor: one sentence per missing effect. */
+.taste-needs-list {
+  list-style: none;
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+/* Inside each part the offers are grouped by role: a quiet heading above each group. */
+.pairing-role {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
 }

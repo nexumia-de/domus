@@ -1,6 +1,8 @@
 // A short message above the add field or the bottom of the content, in the colours of the theme,
 // that goes by itself and may offer one action (Undo). One toast at a time: a new one replaces
-// the old one. The timers are options so that a test does not wait.
+// the old one. While it shows, the page has room under its last row: the toaster sets
+// `--toast-space` on the root element and an app adds it to the bottom padding of what scrolls
+// (docs/frame.md#tokens). The timers are options so that a test does not wait.
 import { el } from './dom';
 
 export interface ToastAction {
@@ -32,9 +34,21 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
   let timer: unknown;
   let ms = plainMs;
 
+  // The height of the toast and its distance from the lower edge, or nothing while it is empty.
+  const makeRoom = (): void => {
+    const height = node.firstChild ? node.getBoundingClientRect().height : 0;
+    const root = document.documentElement.style;
+    if (height > 0)
+      root.setProperty('--toast-space', `calc(${height}px + var(--toast-bottom, var(--sp-3)))`);
+    else root.removeProperty('--toast-space');
+  };
+  // A line that wraps differently after a turn of the device needs another height.
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(makeRoom).observe(node);
+
   const clear = (): void => {
     clearTimer(timer);
     node.replaceChildren();
+    makeRoom();
   };
   const arm = (): void => {
     clearTimer(timer);
@@ -63,6 +77,7 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
         node.append(button);
       }
       ms = action ? actionMs : plainMs;
+      makeRoom();
       arm();
     },
   };

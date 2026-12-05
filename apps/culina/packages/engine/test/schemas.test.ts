@@ -250,3 +250,32 @@ describe('data-model.md and the schemas agree', () => {
     }
   });
 });
+
+// The taste-effect table is a shipped data file, not an entity of data-model.md: its examples
+// are checked here, the shipped file in the app (test/taste-effects.test.ts).
+describe('the taste-effect table refuses what the app could misread', () => {
+  test('its valid and its invalid example (a third level)', () => {
+    const validate = validator('taste-effects');
+    expect(validate(example('taste-effects', 'valid')), JSON.stringify(validate.errors)).toBe(true);
+    expect(validate(example('taste-effects', 'invalid'))).toBe(false);
+  });
+  const fails = (change: (doc: Doc) => void): boolean => {
+    const doc = clone(example('taste-effects', 'valid'));
+    change(doc);
+    return !validator('taste-effects')(doc);
+  };
+  test('an effect the table does not have, or none at all without a reason', () => {
+    expect(fails((d: Doc) => (d.entries[0].effects.spicy = 'high'))).toBe(true);
+    expect(fails((d: Doc) => (d.entries[0].effects = {}))).toBe(true);
+  });
+  test('effects and a reason at once, and an offer that is not false', () => {
+    expect(fails((d: Doc) => (d.entries[0].why = 'none'))).toBe(true);
+    expect(fails((d: Doc) => (d.entries[1].offer = true))).toBe(true);
+    expect(fails((d: Doc) => (d.entries[2].offer = false))).toBe(true);
+  });
+  test('a basis that does not say a model wrote it', () => {
+    expect(
+      fails((d: Doc) => (d.basis = 'The cooking knowledge of the project, nothing more.')),
+    ).toBe(true);
+  });
+});

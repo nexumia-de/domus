@@ -1,0 +1,17 @@
+{
+  "pr-pfund": {
+    "kind": "mass",
+    "toBase": 467.71131,
+    "source": "Prussian pound (the Berlin Kramergewicht of 1816) = 1/66 of the weight of a Prussian cubic foot of distilled water = 467.711310 g: Maaß- und Gewichtsordnung für die Preußischen Staaten, 16 May 1816, § 18 (the pound) and § 21 (also the shopkeepers' weight), as quoted with the value in the German Wikipedia article \"Alte Maße und Gewichte (Preußen)\" (CC BY-SA 4.0), section on the new Prussian weight, read 2026-12-02."
+  },
+  "pr-loth": {
+    "kind": "mass",
+    "toBase": 14.6159784375,
+    "source": "Prussian Loth = 1/32 Prussian pound = 467.71131 g / 32 = 14.615978 g (the pound is divided into 32 Loth, the Loth into 4 Quentchen: Maaß- und Gewichtsordnung für die Preußischen Staaten, 16 May 1816, § 21, as quoted in the German Wikipedia article \"Alte Maße und Gewichte (Preußen)\" (CC BY-SA 4.0), read 2026-12-02; the article gives 14.616 g)."
+  },
+  "pr-quart": {
+    "kind": "volume",
+    "toBase": 1145.03744,
+    "source": "Prussian Quart (Berlin Quart) = 64 Prussian cubic inches = 64 x 0.01789121 l = 1.14503744 l (1816 ordinance § 13: the Quart is one third of the Metze, 64 cubic inches; the cubic inch is 0.01789121 l): Maaß- und Gewichtsordnung für die Preußischen Staaten, 16 May 1816, § 13, as quoted in the German Wikipedia article \"Alte Maße und Gewichte (Preußen)\" (CC BY-SA 4.0), read 2026-12-02; the article gives 1.145 l. Davidis 1849 states \"1 Maß gleich 1 Quart\" in its table of contents, so a Maß of the book is one Quart."
+  }
+}

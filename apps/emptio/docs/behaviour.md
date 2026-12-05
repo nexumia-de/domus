@@ -31,7 +31,7 @@ the list, bottom = the input.**
   [frame](../../../packages/host/docs/frame.md)): the title of the page
   (Shopping list, Categories, Settings, the name of an entry), a back
   arrow on the left of every subpage, and on the right the small sync
-  icon, and on the list the icons for Categories and Settings. There is
+  icon and the gear for Settings. Categories is no icon: it is a section of Settings with a link (its back arrow leads back to Settings, and the gear stays marked as the current page there). There is
   no bottom navigation. The body starts with content and never repeats
   the title. With several spaces (or a shared one) the list's header says
   which space it shows, under the title; several can be switched there.
@@ -136,7 +136,7 @@ Entries of a hidden or removed category are listed under Other.
 Which space's list is shown (the title of the page is in the header, the back arrow leads to the list), with the sync status of each space and a
 link to it in the Household app; language (device, English, German; a
 change reloads the page); appearance (device, light, dark); what the app
-is. A choice that cannot be kept (no storage in the browser) is said.
+is; Categories (a link to the page below). Radio buttons and check boxes take the app's accent (`accent-color`). A choice that cannot be kept (no storage in the browser) is said.
 
 # Spaces
 
