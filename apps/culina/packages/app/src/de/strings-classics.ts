@@ -171,7 +171,29 @@ export const classicsStringsDe: typeof classicsStrings = {
   skillsListLabel: 'Gelernte Techniken',
   teachAgain: 'Wieder zeigen',
   teachAgainLabel: (name: string): string => `Wieder zeigen: ${name}`,
+  iKnowThisLabel: (name: string): string => `Das kenne ich: ${name}`,
   taughtAgain: (name: string): string => `Der Hinweis zu ${name} wird wieder gezeigt.`,
+  // Technique pages
+  techniques: {
+    title: 'Techniken',
+    listIntro: 'Was jede Technik bewirkt und welche Gerichte sie üben.',
+    listLabel: 'Techniken',
+    pageLink: (name: string): string => `Mehr zu: ${name}`,
+    backToList: 'Alle Techniken',
+    unknown: 'Unter dieser Adresse gibt es keine Technik.',
+    learnedMark: 'Gelernt',
+    dishCount: (n: number): string => (n === 1 ? '1 Gericht' : `${n} Gerichte`),
+    doesHeading: 'Was sie bewirkt',
+    learnedLine: 'Du hast sie als gelernt markiert. Ihr Hinweis erscheint beim Kochen nicht mehr.',
+    notLearnedLine:
+      'Noch nicht als gelernt markiert. Der Hinweis erscheint beim ersten Schritt, der sie braucht.',
+    dishesHeading: 'Gerichte, die sie üben',
+    dishesLabel: 'Gerichte, die diese Technik üben',
+    dishesNone: 'Noch kein Gericht übt diese Technik.',
+    dishesNoneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
+    filterOn: (choices: string): string =>
+      `Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: ${choices}.`,
+  },
 };
 
 // German texts of the "Goes with" section; the keys and signatures of pairingStrings.

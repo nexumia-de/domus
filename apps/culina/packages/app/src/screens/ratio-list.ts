@@ -42,6 +42,9 @@ export const ratioList = (
   if (options.asHeading) pane.append(el('h1', undefined, strings.screens.ratios.title));
   else pane.setAttribute('aria-label', strings.ratios.listLabel);
   if (options.note !== undefined) pane.append(el('p', 'note-quiet', options.note));
+  const techniques = el('a', 'family-link technique-link', strings.classics.techniques.title);
+  techniques.href = hashFor('techniques');
+  pane.append(techniques);
 
   const search = el('input', 'field');
   search.type = 'search';

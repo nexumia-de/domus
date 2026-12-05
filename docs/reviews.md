@@ -48,6 +48,14 @@ were given one part each and reported back.
 - **Counts**: `check:culina` passes (engine 1336 tests, app 1453, native 26). The e2e was not run by the reviewer (no screen changed; CI runs it).
 - **Not verified by anyone**: any month against a seasonal calendar or a grower; the own German names by a native speaker; the 11 FlavorDB links entity by entity; any new row in a dish.
 
+## 2026-12-03: review of pull request 120 (Culina: technique pages, issue 72)
+
+- **Written by**: one agent (Claude Code): the list `#/techniques` and the page `#/techniques/<id>`, the derivation in `src/techniques/`, the links from the technique note and the learning point, the unit tests, `e2e/technique-pages.mjs`, the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it. It read the diff against issue 72 and the rules, ran a code review (one forked reviewer) and checked each finding in the code or a browser, ran `check:culina`, `npm run e2e -w culina` on the head a2df8cf0 and the technique e2e alone after its changes, and looked at the screenshots.
+- **Findings, fixed**: the filter line said "Your dish filter is on", a name the app uses nowhere, and did not say which choice hides dishes; it now names the choices under "What you feel like" (the check "with Without meat and fish …" fails on a2df8cf0, 2 of 2, English and German, and passes now; the other technique checks pass on both). The dishes of a page stood in the order of the data, now by name like the list; the aria label of "I know this" is a string of its own; the note's link builder no longer shares the name `techniquePage` with the screen; a CSS rule for a heading the list does not have is gone. New checks that pass on both heads (coverage, no fix): the "Learned" mark in the list, and the link on a cooking step to the page and back to the same step.
+- **Findings, left**: handling rules also name a technique, but they fire by ingredient (butter for the warm emulsion), so they do not make a dish practise it; the page counts steps only, as the issue says. The note on a handling rule has no link to the page. The own dish is read through `dishParts`, which works out amounts it does not need.
+- **Counts**: on a2df8cf0 `check:culina` passes (engine 1336 tests, app 1462, native 26) and `npm run e2e -w culina` passes (2667 checks "ok", none failing); after the changes see the pull request's last comment.
+
 ## 2026-12-03: review of pull request 117 (app icons as one family, issue 53)
 
 - **Written by**: one agent (Claude Code): the new `icon.svg` and `icon-maskable.svg` of Culina and Emptio and their PNGs, Household's `src/icon.svg`, Culina's symbolic icon, Emptio's native icon, the changelog fragments, the icon rule in this file and the screenshots.
