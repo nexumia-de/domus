@@ -32,6 +32,10 @@
 - **Tests**: `test/technique-pages.test.ts` (the lists the shipped data gives, a control for the four techniques no dish uses, the filter, an own dish), `e2e/technique-pages.mjs` (English and German at 360 px). Screenshots at 360 px (light, dark, German) and 1000 px. Not proved: a real device, a screen reader.
 - **Review** ([reviews](../../../docs/reviews.md)): the filter line named "your dish filter", which the app calls nowhere; it now names the choices under "What you feel like", as the random pick does. The dishes of a page stand by name, as the list does. e2e also checks the "Learned" mark in the list and the link on a cooking step and back to that step.
 
+## 2026-12-03 (app icon, issue 53)
+
+- **Update**: `icon.svg`, `icon-maskable.svg` and the PNGs show a white pot on Beet, the Cook icon, as the family has it ([design](design.md#icons)); the native symbolic icon is the same pot. Accent, manifest and `theme-color` unchanged. Not seen on a launcher.
+
 ## 2026-12-03 (a dish keeps its destination, issue 54)
 
 - **Changed** ([behaviour](behaviour.md#navigation)): a dish screen, with its cooking mode, stands under the destination it was opened from, not always under the Notebook. From Cook's list the bar and the rail keep Cook marked, from the Notebook's Dishes the Notebook. The shell notes it in the history entry's state (`navFrom`), so a reload and the browser's back keep it; a dish opened from another dish passes it on. By address a shipped dish stands under Cook and an own dish under the Notebook, the list its "Back to the list" leads to (the issue proposed Cook for both; the own dish follows its back link so the two agree). `navEntryFor(route, param, openedFrom)` and `isDishScreen` in `src/router.ts`, `src/shell/shell.ts`, `src/shell/nav.ts`.

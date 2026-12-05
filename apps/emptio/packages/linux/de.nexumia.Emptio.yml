@@ -40,8 +40,10 @@ modules:
         path: data/de.nexumia.Emptio.desktop
       - type: file
         path: data/de.nexumia.Emptio.metainfo.xml
+      # The web app's icon, as it is.
       - type: file
-        path: data/de.nexumia.Emptio.svg
+        path: ../app/src/assets/icon.svg
+        dest-filename: de.nexumia.Emptio.svg
       - type: file
         path: data/de.nexumia.Emptio-symbolic.svg
       - type: file

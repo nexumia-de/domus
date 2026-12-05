@@ -185,10 +185,19 @@ display, toast or banner of its own.
 - **Interface icons**: own line drawings, 24 × 24 grid, 2 px stroke,
   round caps and joins, `currentColor`, no fill; the frame's are in
   `FRAME_ICONS`. No icon set is used.
-- **App icons**: a rounded square in the app's accent with one white
-  glyph that says what the app is for, plus a maskable variant (content
-  in the central 80 %) and the PNGs 192, 512 and maskable 512. Two apps'
-  glyphs must not share a silhouette.
+- **App icons**: one family. A rounded square (`rx` 112 of 512) in the
+  app's light accent with one white line glyph on the 24 × 24 grid scaled
+  by 16 (`stroke-width` 1.75, so 28 of 512; round caps and joins), centred,
+  plus a maskable variant (full bleed, the same glyph at 80 %) and the
+  PNGs 192, 512 and maskable 512 made by the app's icon script. The glyph
+  says what the app is for and agrees with the app's own interface icons:
+  Mixtura a coupe glass, Culina a pot (Cook's icon), Emptio a checklist
+  (its symbolic icon), Household a house. Two apps' glyphs must not share
+  a silhouette. The native apps install the web app's `icon.svg`; their
+  symbolic icons follow the glyph. Seen together on paper and on dark
+  (160, 48 and 32 px, and the maskable ones under a circle at 48 px):
+  [light](screenshots/app-icons-light.png),
+  [dark](screenshots/app-icons-dark.png).
 
 # Where the apps differ
 
@@ -198,15 +207,14 @@ issues are sub-issues of [#48](https://github.com/nexumia-de/domus/issues/48),
 which also lists what was found in one app only. A row goes when its issue
 is closed.
 
-| Difference                                                                                                                                 | Apps                      | Issue                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- | ---------------------------------------------------- |
-| Culina is not on the frame: the header shows the app name, the body has its own "Back to the list"                                         | Culina                    | [#49](https://github.com/nexumia-de/domus/issues/49) |
-| Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                       | [#50](https://github.com/nexumia-de/domus/issues/50) |
-| The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio   | [#50](https://github.com/nexumia-de/domus/issues/50) |
-| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                       | [#51](https://github.com/nexumia-de/domus/issues/51) |
-| Culina's and Emptio's app glyphs are both a white sheet; Household's icon is an outline on cream                                           | Culina, Emptio, Household | [#53](https://github.com/nexumia-de/domus/issues/53) |
-| Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                    | [#56](https://github.com/nexumia-de/domus/issues/56) |
-| Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio   | D3 below                                             |
+| Difference                                                                                                                                 | Apps                    | Issue                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------- |
+| Culina is not on the frame: the header shows the app name, the body has its own "Back to the list"                                         | Culina                  | [#49](https://github.com/nexumia-de/domus/issues/49) |
+| Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                     | [#50](https://github.com/nexumia-de/domus/issues/50) |
+| The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio | [#50](https://github.com/nexumia-de/domus/issues/50) |
+| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                     | [#51](https://github.com/nexumia-de/domus/issues/51) |
+| Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                  | [#56](https://github.com/nexumia-de/domus/issues/56) |
+| Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio | D3 below                                             |
 
 # Questions for the owner
 
