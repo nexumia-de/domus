@@ -11,6 +11,7 @@ import { createMemoryStore, ensureSpace } from '@nexumia-de/hospes';
 import {
   classics,
   cookView,
+  framesNow,
   dishClassics,
   dishView,
   GROUP_COURSES,
@@ -25,10 +26,11 @@ import {
   stringsEn,
   useUpFrom,
   useUpNote,
+  withoutShoppingOf,
   type DishEntry,
 } from '@culina/app/core';
 import { shippedContent } from '@culina/app/make-classics.mjs';
-import { rowLine } from '../src/dish-choices';
+import { rowLine, summaryOf } from '../src/dish-choices';
 import { PREFS, createSession, type SessionOptions } from '../src/session';
 
 /** A value that the test knows is there. */
@@ -583,4 +585,191 @@ test("Cook's list by name stands in the web app's groups, the frames first; Use 
   // "Use up first" is one list in its own order.
   expect(session.cookView({}, { have: false, order: 'use-up' }).groups).toBeUndefined();
   session.stop();
+});
+
+test('"In season now" names what of a dish is harvested in the month of the app\'s clock, by the same rules as the web page', async () => {
+  const lines = (session: Awaited<ReturnType<typeof make>>['session'], id: string) => {
+    const shown = dishView(must(session.dish(id)), 4, 'en', (key) => key);
+    if (!shown.ok) throw new Error('no view');
+    return [...shown.view.components.flatMap((c) => c.lines), ...shown.view.slots];
+  };
+  const named = (session: Awaited<ReturnType<typeof make>>['session'], id: string) =>
+    session.inSeason(lines(session, id), (key) => must(session.catalogue().get(key)).name);
+  // The clock is the session's `today`: the same dish, three months.
+  const november = (await make({ today: () => '2026-11-15' })).session;
+  expect(named(november, 'pommes-au-beurre')).toEqual(['Apples']);
+  expect(named(november, 'gemuesebruehe')).toEqual(['Celeriac', 'Leeks']);
+  const may = (await make({ today: () => '2026-05-15' })).session;
+  expect(named(may, 'gemuesebruehe')).toEqual(['Parsley, fresh']);
+  // Control: no "out of season", the apples are named in no month they are not harvested in.
+  expect(named(may, 'pommes-au-beurre')).toEqual([]);
+  // An optional line is not counted, one with no catalogue ingredient is skipped, a name once.
+  expect(
+    may.inSeason(
+      [
+        { ingredient: 'fdc-168389', optional: true },
+        { optional: false },
+        { ingredient: 'fdc-168389', optional: false },
+        { ingredient: 'fdc-168389', optional: false },
+      ],
+      () => 'Asparagus',
+    ),
+  ).toEqual(['Asparagus']);
+  expect(may.inSeason([{ ingredient: 'fdc-168389', optional: true }], () => 'Asparagus')).toEqual(
+    [],
+  );
+  // The words are the web app's own.
+  expect(stringsEn.classics.seasonNow('Apples')).toBe('In season now: Apples');
+  november.stop();
+  may.stop();
+});
+
+/** Salt, oil, flour, eggs, rice and spices: the staples of the web app's test (without-shopping). */
+const KITCHEN = [
+  'fdc-173468',
+  'fdc-group-oil-sunflower',
+  'fdc-171413',
+  'fdc-group-wheat-flour',
+  'fdc-group-egg',
+  'fdc-group-rice',
+  'fdc-170931',
+  'fdc-171329',
+  'fdc-170932',
+  'fdc-170923',
+  'fdc-171328',
+  'fdc-170917',
+  'fdc-171320',
+  'fdc-171326',
+  'fdc-170926',
+  'fdc-170924',
+];
+/** What the web app finds for them: flat bread, four plain rices and boiled eggs. */
+const FOUND = ['bai-mi-fan', 'basmati-chawal', 'chapati', 'gohan', 'khao-suai', 'yude-tamago'];
+const NO_SHOPPING = { noShopping: true } as const;
+
+/** Writes records to the shown space's stock as the web app does (the native app writes no staple). */
+async function writeStock(
+  store: Awaited<ReturnType<typeof make>>['store'],
+  values: Record<string, unknown>,
+): Promise<void> {
+  const [space] = await ensureSpace(store, 'Home');
+  const { localChange } = await import('@nexumia-de/hospes');
+  await localChange(
+    store,
+    must(space).id,
+    STOCK,
+    () => '2026-11-21T08:00:00.000Z',
+    () => ({ put: Object.entries(values).map(([key, value]) => ({ key, value })) }),
+  );
+}
+
+const ids = (keys: Iterable<string>): string[] =>
+  [...keys].map((key) => key.replace(/^shipped:/, '')).sort();
+
+test('Without shopping keeps the dishes the web app finds for the staples of the stock', async () => {
+  // Real content and catalogue, the staples written as the web app's "Your staples" writes them.
+  // Not proved: the GTK row (nobody switched it on a screen in this test), a real storage.
+  const { session, store } = await make();
+  try {
+    await writeStock(
+      store,
+      Object.fromEntries(KITCHEN.map((id) => [id, { present: true, always: true }])),
+    );
+    await session.load();
+    const cook = session.cookView(NO_SHOPPING, { have: false, order: 'name' });
+    expect(cook.noStaples).toBe(false);
+    expect(ids(cook.rows.map((row) => row.entry.key))).toEqual(FOUND);
+    // The same answer as the web app's function on the same stock; nothing is judged here.
+    const web = withoutShoppingOf(
+      { ingredients: [], components: [], dishes: [], stock: session.state().stock },
+      '2026-11-21',
+      { classics: dishClassics(), catalogue: session.catalogue(), lang: 'en' },
+      framesNow(),
+    );
+    expect(ids(web.keys)).toEqual(FOUND);
+    expect(ids(session.dishes(NO_SHOPPING).map((e) => e.key))).toEqual(FOUND);
+    // The other choices still narrow; without the choice every dish is listed.
+    const indian = session.cookView(
+      { ...NO_SHOPPING, cuisine: 'in' },
+      { have: false, order: 'name' },
+    );
+    expect(ids(indian.rows.map((row) => row.entry.key))).toEqual(['basmati-chawal', 'chapati']);
+    expect(session.cookView({}, { have: false, order: 'name' }).rows).toHaveLength(
+      dishClassics().length,
+    );
+    // The closed filter names the choice.
+    expect(summaryOf(stringsEn, 'en', NO_SHOPPING)).toBe(stringsEn.browse.noShopping);
+  } finally {
+    session.stop();
+  }
+});
+
+test('control: the same foods ticked, not as staples, give nothing without shopping and the line that staples are needed', async () => {
+  const { session } = await make();
+  try {
+    await session.load();
+    for (const id of KITCHEN) expect(await session.tick(id)).toBe(true);
+    const none = session.cookView(NO_SHOPPING, { have: false, order: 'name' });
+    expect(none.rows).toHaveLength(0);
+    expect(none.noStaples).toBe(true);
+    expect(session.dishes(NO_SHOPPING)).toHaveLength(0);
+    // "Only with what I have" finds the six on the same stock.
+    const ready = session.cookView({}, { have: true, order: 'name' });
+    expect(ids(ready.rows.map((row) => row.entry.key))).toEqual(FOUND);
+  } finally {
+    session.stop();
+  }
+});
+
+test('a staple that is out still counts as set up: no line, and it allows nothing', async () => {
+  const { session, store } = await make();
+  try {
+    await writeStock(store, {
+      'fdc-group-rice': { present: false, always: true, goneAt: '2026-11-20T08:00:00.000Z' },
+    });
+    await session.load();
+    expect(session.state().stock).toHaveLength(0);
+    const cook = session.cookView(NO_SHOPPING, { have: false, order: 'name' });
+    expect(cook.noStaples).toBe(false);
+    expect(cook.rows).toHaveLength(0);
+    // Control: the same rice there as a staple finds the plain rices.
+    await writeStock(store, { 'fdc-group-rice': { present: true, always: true } });
+    await session.load();
+    expect(
+      ids(
+        session.cookView(NO_SHOPPING, { have: false, order: 'name' }).rows.map((r) => r.entry.key),
+      ),
+    ).toEqual(['bai-mi-fan', 'gohan', 'khao-suai']);
+  } finally {
+    session.stop();
+  }
+});
+
+test('a frame the staples allow only with another filling is listed and shown with that filling', async () => {
+  // The staples are the set meal with the omelette: the salmon it ships with is not among them.
+  resetChoices();
+  const { session, store } = await make();
+  try {
+    await writeStock(
+      store,
+      Object.fromEntries(OMELETTE_MEAL.map((id) => [id, { present: true, always: true }])),
+    );
+    await session.load();
+    const at = must(session.fillings('teishoku')[0]).slotIndex;
+    expect(session.dish('teishoku')?.slots[at]?.ref?.id).toBe('sake-no-shioyaki-salmon');
+    // Control: as shipped, "Only with what I have" on the same stock leaves it out.
+    const ready = session.cookView({}, { have: true, order: 'name' });
+    expect(ready.rows.some((row) => row.entry.id === 'teishoku')).toBe(false);
+    const cook = session.cookView(NO_SHOPPING, { have: false, order: 'name' });
+    const row = must(cook.rows.find((r) => r.entry.id === 'teishoku'));
+    // The list, the dish page and cooking show the dish that needs no shopping.
+    expect(session.dish('teishoku')?.slots[at]?.ref?.id).toBe('tamagoyaki-omelette');
+    expect(row.entry.meatFree).toBe(true);
+    // Asked again, the answer is kept and the frame stays as it is.
+    const again = session.cookView(NO_SHOPPING, { have: false, order: 'name' });
+    expect(again.rows.map((r) => r.entry.key)).toEqual(cook.rows.map((r) => r.entry.key));
+  } finally {
+    resetChoices();
+    session.stop();
+  }
 });

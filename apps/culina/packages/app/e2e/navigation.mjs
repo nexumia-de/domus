@@ -164,7 +164,7 @@ const gear = async (browser, origin, lang, width) => {
   await page.keyboard.press('Tab');
   const onGear = await page.evaluate(() => document.activeElement.className);
   check(
-    onGear === 'settings-link',
+    onGear.split(' ').includes('settings-link'),
     `${label}: Tab reaches the gear after the skip link (${onGear})`,
   );
   await page.keyboard.press('Enter');

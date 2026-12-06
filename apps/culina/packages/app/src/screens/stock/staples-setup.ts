@@ -26,6 +26,7 @@ import { strings } from '../../strings';
 import { catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
 import { nextId } from '../fields';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.stock;
 
@@ -82,14 +83,8 @@ const apply = async (
 
 export const staplesScreen = (): HTMLElement => {
   const section = el('section', 'screen staples-screen');
-  const back = el('a', 'back-link', t.staplesBack);
-  back.href = hashFor('stock');
-  section.append(
-    back,
-    el('h1', undefined, t.staplesTitle),
-    el('p', 'note-quiet', t.staplesIntro),
-    el('p', 'note-quiet', t.staplesJudgement),
-  );
+  pageHead({ title: t.staplesTitle, back: { label: t.staplesBack, href: hashFor('stock') } });
+  section.append(el('p', 'note-quiet', t.staplesIntro), el('p', 'note-quiet', t.staplesJudgement));
 
   const out = listGoneStaples().map((g) => g.id);
   const chosen = new Set(initialStaples(listStock(), out));

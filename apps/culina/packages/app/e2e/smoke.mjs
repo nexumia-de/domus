@@ -99,7 +99,10 @@ const shellAt = async (browser, origin, width, height) => {
     header: document.querySelectorAll('body header').length,
     nav: document.querySelectorAll('nav[aria-label]').length,
     main: document.querySelectorAll('main').length,
-    unnamed: [...document.querySelectorAll('a, button, input, summary')].filter(
+    // A hidden control (the sync icon with no space shown) is not in the accessibility tree.
+    unnamed: [
+      ...document.querySelectorAll('a:not([hidden]), button:not([hidden]), input, summary'),
+    ].filter(
       (n) =>
         !(
           n.getAttribute('aria-label') ||

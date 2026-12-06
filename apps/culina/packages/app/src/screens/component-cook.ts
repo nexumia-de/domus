@@ -20,7 +20,7 @@ import type { ComponentView, LineView } from '../classics/dish-view';
 import { handlingNotes, type HandlingNote } from '../classics/handling-view';
 import { currentLang } from '../classics/lang';
 import { learningPoint, type LearningPoint } from '../classics/learning-point';
-import { ingredientLabel, loadNames } from '../classics/names';
+import { ingredientLabel, loadNames, pieceNoun } from '../classics/names';
 import { portionsOf, setStep, stepOf } from '../classics/session';
 import { catalogueTree } from '../classics/tree';
 import { componentLines, ownCookView } from '../components/steps-view';
@@ -49,6 +49,7 @@ import { insteadFor } from './classics/substitute-block';
 import { techniqueNote } from './classics/technique-note';
 import { endVerdict } from './dish-verdict';
 import { storeText } from './editor/store-text';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.classics;
 
@@ -80,9 +81,8 @@ interface Cookable {
 
 const unknown = (backHash: string, backLabel: string, title: string, text: string): HTMLElement => {
   const section = el('section', 'screen cook-steps');
-  const back = el('a', 'family-link', backLabel);
-  back.href = backHash;
-  section.append(back, el('h1', undefined, title), el('p', 'note-quiet', text));
+  pageHead({ title, back: { label: backLabel, href: backHash } });
+  section.append(el('p', 'note-quiet', text));
   return section;
 };
 
@@ -94,17 +94,18 @@ const context = (learned: ReadonlySet<string>) => {
     lookup: characterLookup,
     known: techniques(),
     learned,
+    nounOf: (id: string, many: boolean) => pieceNoun(id, lang, many),
   };
 };
 
 const cookScreen = (cooked: Cookable): HTMLElement => {
   const section = el('section', 'screen cook-steps');
-  const back = el('a', 'family-link', cooked.backLabel);
-  back.href = cooked.backHash;
   const lang = currentLang();
   const instead = insteadFor(lang, (id) => ingredientLabel(id, lang));
-  const title = el('h1', undefined, cooked.name);
-  section.append(back, title);
+  const setHead = pageHead({
+    title: cooked.name,
+    back: { label: cooked.backLabel, href: cooked.backHash },
+  });
 
   const progress = el('progress', 'cook-progress');
   progress.setAttribute('aria-hidden', 'true');
@@ -148,7 +149,7 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     const view = cooked.view(learned);
     const { steps } = view;
     name = view.name;
-    title.textContent = name;
+    setHead({ title: name, back: { label: cooked.backLabel, href: cooked.backHash } });
     rules = handlingNotes(steps, handlingRulesList(), catalogueTree(), learned);
     if (!chosenAlready && steps.length > 0) {
       chosenAlready = true;

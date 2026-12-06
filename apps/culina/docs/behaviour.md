@@ -334,8 +334,16 @@ amounts. Now:
   weighing what goes in." Before, the total list left the component out
   ("Not added up") while the cook screen computed it. The component's own
   screen still scales by a factor until it has an output weight.
-- **Pieces and spoons.** A piece count is shown to a whole or a half, the
-  exact count quietly beside where they differ ("5½ pcs (5.33)"); a volume
+- **Pieces and spoons.** A piece count is shown in quarters below one
+  piece (¼, ½, ¾, 1), in halves from one ("1½", "5"), and as "a little" below
+  an eighth; the exact count is not written beside it, since a piece is cut by
+  eye. Where the catalogue gives the ingredient a piece name (`x-kitchen.piece`,
+  [kitchen names](ingredient-catalogue.md#kitchen-names)) the dish page writes
+  the figure before the noun in place of "pcs" and the name: "¼ Onion", "1½
+  Onions", "2–3 Bay leaves"; the noun is singular up to one shown piece and
+  plural above, a range by its top (German "¼ Zwiebel", "1½ Zwiebeln"). Where
+  there is none, or the line is not a catalogue ingredient, the unit stays: "¼
+  pcs". A volume
   the source wrote in a spoon or cup is shown in that measure to a quarter
   ("½ tbsp", "1 cup"), the millilitres beside where they differ. Both rules
   are the engine's (`roundPieces`, `roundMeasure`,
@@ -392,6 +400,21 @@ and from a dish of the notebook (`shownOfDish`: `slotRows`, `dishParts`,
 serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
 `#/classic/<id>/cook`. The addresses did not change.
 
+**Width (since 2026-12-06, issue 55).** The page of a dish is one reading
+column of at most `--content-w` (720 px, `.dish-card`), so its rows do not
+run the width of a wide window (the name and the star stand in the frame's
+header). From 720 px
+it stands beside a list as an own dish stands beside the Notebook's Dishes: a
+shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`, named
+"Cook" for assistive technology like the Notebook's pane beside a dish: the
+dish list with its filter, the dish shown marked `aria-current`; the arrow back
+in the header is hidden there); on a phone the list is hidden and the dish is
+its own screen, with the arrow "Back to the list". The list on that pane is the one of Cook, the same
+filter and order. **Test:** `e2e/dish-page.mjs` (1280 and 360 px, English and
+German: the column at most 720 px beside the list, the star in the header,
+the list hidden on a phone, the onion as a figure and its noun, the two texts).
+Not proved: a real desktop window, a screen reader, the pane with a long list.
+
 - **Top to bottom, for both:** Back; the name; the original name (only a
   shipped dish has one); the **quiet line**: course, cuisine, "Without
   meat and fish" or "With meat or fish", and the origin ("In my notebook",
@@ -399,8 +422,8 @@ serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
   dish's course and cuisine are read where the record has them, its meat
   flag is the derived one of the lists and is left out when not known);
   the note of an own dish; what the dish can do (own: version, Edit and
-  the rest as before; shipped: **Keep in my notebook**, the same copy as at
-  the end of cooking, left out for a dish with an ingredient the catalogue
+  the rest as before; shipped: **Copy to my notebook to change it**, the same
+  copy as the end of cooking's "Keep in my notebook", left out for a dish with an ingredient the catalogue
   lacks; since 2026-11-24 a copy's ingredient slots hold their amount per
   portion, so it shows its shipped dish's amounts at any portions; a copy
   kept before holds the total, `portions` times too much, which only the
@@ -1164,7 +1187,7 @@ removes the draft; "Discard changes" removes it and shows the stored record
 **Delete.** "Delete" on a component or dish, and in its editor, acts at once:
 every version record of the component or dish and every tasting note on one
 is tombstoned in the store (the user's delete of the whole thing, not a
-rewrite of history) and a toast offers "Undo" for 10 seconds (it goes by itself
+rewrite of history) and a toast offers "Undo" for 8 seconds (it goes by itself
 then, and also when the user goes to another screen: see
 [Toast](#toast-and-undo)); there is no confirmation dialog. Undo writes all kept records again.
 **Test:** `e2e/editor.mjs`, `e2e/editor-more.mjs`.
@@ -1532,6 +1555,13 @@ cooked ([data model](data-model.md#favourite), no food diary).
   entfernt.") or, when the store refuses, the store's sentence, and the mark
   stays as it was. The focus stays on the star. A second tap while a write is
   running does nothing.
+- **What the star is for** is said in one quiet line under the quiet line
+  (the status line's place) until the star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
+  Favorit für Kochen."); the button under it on a shipped dish is named for
+  what it does, "Copy to my notebook to change it" (German "In mein Notizbuch
+  kopieren, um es zu ändern"), and the note "It becomes version 1 of your own
+  dish, with its source named" stays at the end of cooking. Two actions, each
+  named for its own effect (issue 55).
 - **Per dish, not per version**: a new version of an own dish keeps the mark.
   A copy kept from a marked shipped dish is an own dish and starts unmarked; a
   variation is a dish of its own. Deleting an own dish takes its mark with it,
@@ -1585,15 +1615,25 @@ Since 2026-11-30 (issue 41). The table and its rules:
   the app's clock; the line is drawn again with the page.
 - The line is text, no control, and is the same at 360 px and at desktop
   width.
+- **The native Linux app** shows the same line under the dish's name
+  since 2026-12-04 (issue 92), by the same code: `seasonNames` with the
+  table and the month of the session's `today` (the device's day;
+  `CULINA_TODAY` fixes it for checks), as two labels, the muted one
+  with the words of whose judgement it is. It has no characters row, so
+  the line stands under the name. `session.inSeason`, `src/ui/dish-page.ts`
+  of `packages/linux`.
 
 Tests: `packages/engine/test/season-vectors.test.ts` (the rules, on
 invented tables), `test/season-table.test.ts` (the shipped file against
 the catalogue, asparagus in May and in November, what a page names),
 `e2e/dish-season.mjs` (360 px, English and German, injected clock: an own
 asparagus dish in May and November, the shipped gratin in August and
-November). Not verified: that a month of the table is right (a judgement,
-from no source), a real device's clock, a screen reader, the native
-Linux app (it has no such line).
+November); for the native app `packages/linux/test/session.test.ts` (what
+`session.inSeason` names in three months, optional and repeated lines) and
+`scripts/interact.mjs` (the dish page on a fixed day, no error in the app
+log; the line itself is judged on the screenshots at 360 x 720). Not
+verified: that a month of the table is right (a judgement, from no source),
+a real device's clock, a screen reader.
 
 ## What it may still need
 
@@ -1638,6 +1678,37 @@ English and German: empty dish, the owner's pan with sour, salty and fresh and n
 umami, the wording, the control, the filter). Screenshots:
 `screenshots/editor-what-it-needs-*`. Not verified: that a hint is useful to a
 cook, a screen reader, a real device, "Cooking now".
+
+## When to add
+
+Since 2026-12-02 (issue 20). The table and its rules: [add stages](add-stages.md).
+
+- **A second line on each offer of the dish editor's "Goes with"**, in
+  "proven together" and "from the flavour data" alike: the stage in words,
+  "At the start, with the onions" ("Am Anfang, zu den Zwiebeln"), "At the
+  end, off the heat" ("Zum Schluss, vom Herd"); where a stew differs,
+  "; in a stew: …" ("; im Eintopf: …"); then the table's note in the same
+  line after " · " ("Briefly, it turns bitter when it burns").
+  `src/screens/editor/pairing-suggest.ts`, `src/stage/view.ts`.
+- **Nothing for an offer the table has no stage for** (meat, flour, fruit,
+  an ingredient it does not name): the offer is the same as before.
+- **Once under the lists**, when at least one offer shows a stage, a muted
+  line: "When to add: a judgement of this app, written by an AI model. Nobody
+  has cooked it." ("Wann es dazukommt: eine Einschätzung dieser App, von einem
+  KI-Modell geschrieben. Niemand hat es nachgekocht.").
+- The offer is still one button that adds the ingredient; the stage is part
+  of it, text only, and the offer stays above 44 px.
+- Not here: the dish page's closed "Goes with" (it offers nothing to add),
+  "Cooking now" (issue 19, not merged), the native Linux app (issue 25).
+
+Tests: `test/add-stages.test.ts` (the shipped file against its schema, the
+catalogue and the coverage rule; the words in both languages),
+`packages/engine/test/add-stage-vectors.test.ts`, `e2e/editor-pairing.mjs`
+(360 px, English: with tomatoes in the draft garlic says "At the start", basil
+"At the end", olive oil "First"; the line about the judgement once).
+Screenshots: `screenshots/editor-goes-with-*`. Not verified: the German line in
+the browser (the German run of that check ends before the offers; the words
+are tested as strings), a screen reader, a real device.
 
 ## Dishes like this
 
@@ -1804,8 +1875,9 @@ own; the origin is only a choice of the filter.
   written to the stock; what is ticked as there without "always there"
   does not count; water is the kitchen's. It is not a fact of an entry:
   `matchesFilter` is given the keys the finder found and keeps no entry
-  without them. Cook's list and "Surprise me" ask; the finder from one
-  ingredient and the native app do not offer it. **A frame** is asked as
+  without them. Cook's list and "Surprise me" ask, and the native app's
+  Cook since 2026-12-06 ([native app](native-linux.md#the-filter-over-the-dishes));
+  the finder from one ingredient does not offer it. **A frame** is asked as
   the cook chose it and, if that needs more, with every other filling of
   its slots (the fewest slots changed first); the filling the staples
   allow becomes the cook's choice while the app is open
@@ -2212,7 +2284,7 @@ or frame** in the web app. Culina keeps no shopping list of its own
   something this page wrote can be taken back) and **Open the shopping
   list**, a link to `../emptio/` in a new tab, so the recipe and its
   Undo stay (the Household links open in the same tab: an owner
-  question). It is not the app's toast: the toast goes after 10 seconds
+  question). It is not the app's toast: the toast goes after 8 seconds
   and on every screen change and has one action, while the cook may look
   at the list in Emptio first and then take the hand-over back. The
   message, its Undo and the ticks live for **one screen shown**: a
@@ -2789,13 +2861,16 @@ view logic is in `src/classics/` (no DOM), the screens in
   origins since 2026-11-21, [dishes](#dishes)). In this order, so that the
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
-  app"); Keep in my notebook; the characters; a portions stepper, default 2; the ingredient lines per component and
+  app"); what the star is for ("The star marks a favourite for Cook.") and the
+  copy button, **Copy to my notebook to change it**, which keeps the dish as
+  version 1 of an own dish (the end of cooking still says "Keep in my
+  notebook"); the characters; a portions stepper, default 2; the ingredient lines per component and
   for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,
   `formatNumber` otherwise), and by the engine's display rules for pieces (to a
-  half, the exact count beside) and for a spoon or cup the source wrote (that
+  quarter or half, no exact count) and for a spoon or cup the source wrote (that
   measure to a quarter, "½ tbsp"; [amounts as a cook writes them](#components)).
   A range is shown as "100 ml to 150 ml" (the
   source's range, not the middle the engine uses for copies); a settled line is
@@ -3041,9 +3116,34 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   shipped dishes chosen; `#/components`, `#/dishes`, `#/stock`, `#/stock/add`,
   `#/stock/<id>/edit`, `#/cook/<id>/with` and `#/settings` are as before. The
   Notebook entry opens on Components.
+- **The header is the frame's** (`@nexumia-de/hospes/frame`, [frame](../../../packages/host/docs/frame.md);
+  issue 49, step 3 of the [shared shell](../../../docs/decisions/shared-shell.md)): on every page it
+  shows the page's title (the one `<h1>` of the page; the app's name is not in it, only in the document
+  title), a small line under it where a page has one (a dish's name in its own language), the way back
+  as an arrow on the left on every subpage, and on the right the actions of the page (the favourite
+  star of a dish), the sync icon and the gear. The body has no heading of its own and no "Back to
+  …" link. A screen draws only its content and says its head to the shell through `pageHead`
+  (`src/shell/page-head.ts`: title, subtitle, back, actions); the shell puts it into the header
+  (`src/shell/frame.ts`) and into the document title. A screen whose title changes after the first
+  draw (a dish's name once the catalogue is read) keeps the function `pageHead` gives back; a call
+  from a screen that has been left is ignored. The header is drawn again with every redraw of the
+  screen (the notebook or the stock changed); the title, arrow or action that had the focus keeps it,
+  by its place in the header (`e2e/stock.mjs`). The back arrow is a link with the name it had as a
+  link in the body ("Back to the list", "All components", "Back to the recipe"); a page opened from a
+  list goes back in the history instead of following the link (`history` in the head, so the list
+  keeps its filter and its place), and the arrow of a page that has the list beside it from 720 px
+  is not shown there. **Test:** `e2e/navigation.mjs`, `e2e/dish-browse.mjs`, `e2e/list-place.mjs`.
+- **The sync icon** in the header says how the stock of the used space is kept in step (hospes
+  `createSyncIndicator`, the words are `strings.stock.status`, English and German): on Cook, the stock
+  screens, a dish's page (shipped or own: what is ready in stock is not cooked again), cooking a dish
+  or component and the dish by chance, not on the others; a failure adds the slim banner with Retry,
+  which runs a cycle. The Stock screen has no status line of its own any more; it still names the
+  space and leads to the Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device
+  only", it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
 - **Settings is the gear** at the right end of the header, a 44 px target
   named for assistive technology ("Settings", "Einstellungen") and marked
-  `aria-current` on the Settings screen; it is the first stop after the skip link.
+  `aria-current` on the Settings screen; it is the last stop of the header, the first on a page
+  with no back arrow and no sync icon (after the skip link).
   It is there on every screen of a phone. From 720 px it is not in the header:
   Settings is the last entry of the side rail.
 - **Every former destination is at most two taps from Cook**: Ratios,
@@ -3061,7 +3161,7 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   to content") is the first focusable element. The document title is
   "<screen> - Cook's Workbench". **Test:** `e2e/smoke.mjs`.
 - **Focus on navigation.** When the user navigates forward, focus moves to the
-  screen heading (`<h1>`, `tabindex="-1"`), so a screen reader announces
+  title in the header (the page's `<h1>`, `tabindex="-1"`), so a screen reader announces
   the new screen; on the way back see the next point. When the page first loads or reloads, nothing is
   focused: no text field is focused when a screen opens. **Test:**
   `e2e/smoke.mjs`.
@@ -3095,8 +3195,9 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   `history.scrollRestoration` to `manual`: Chromium otherwise applies its
   own scroll of the entry being entered before `hashchange`, while the old
   screen is still up, and the place of the screen left was noted wrong.
-  From 720 px the header and the rail stand beside main and cover none of
-  it, so the band is the whole window there. The place lives in memory for
+  The header (with the sync banner) stays above main at every width; from 720 px the rail
+  stands beside it and covers none of main, so the band ends at the bottom of the window there.
+  The place lives in memory for
   the page, keyed by an id the shell writes into the history entry's state
   (`culinaScreen`, beside the mark of `list-return.ts`); nothing is
   written to the notebook or to localStorage, and after a reload the way
@@ -3139,10 +3240,11 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   and visible focus are WCAG 2.4.3 and 2.4.7[^wcag].
   **Test:** `e2e/smoke.mjs` (Tab to the skip link, ring on the
   first stop, which is the gear on a phone, Enter navigates and focuses the heading).
-  After a change of screen the heading takes focus for screen readers; the ring on it shows only
-  when a key led there. `:focus-visible` cannot tell that for a focus by script, so the shell keeps
-  the last kind of input (key or pointer) and marks the heading `focus-quiet` after a tap or a
-  click (`shell/shell.ts`). **Test:** `e2e/german.mjs` (no ring after a tap, a ring after Enter).
+  After a change of screen the title in the header takes focus for screen readers. A heading is not
+  a control: the frame's title shows no ring (`.fr-title:focus`), after a tap and after a key alike
+  (until 2026-12-06 the page's heading showed one after a key). The shell still keeps the last kind
+  of input (key or pointer), for the hand-over's sentence (`focus-quiet`, `hand-over/session.ts`).
+  **Test:** `e2e/german.mjs` (no ring after a tap, none after Enter).
 - **Names.** Every link, button, input and summary has an accessible
   name; icons are decorative. **Test:** `e2e/smoke.mjs`.
 - **Texts for the experienced cook.** Short, no tutorials; guidance only
@@ -3155,10 +3257,11 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
 
 ## Toast and Undo
 
-One quiet message at a time (`src/shell/toast.ts`), above the bottom navigation on a
-phone and in the corner from 720 px, with an optional action such as "Undo". **It goes by
-itself after 10 seconds**, which is long enough to use Undo, **and when the user goes to
-another screen** (the shell dismisses it on every navigation; a navigation within half a second of
+One quiet message at a time, the frame's toast (hospes `createToaster`, reached from any screen
+through `src/shell/toast.ts`), above the bottom navigation on a phone and over the page beside
+the rail from 720 px, with an optional action such as "Undo". **It goes by itself after 5 seconds,
+8 seconds with Undo** (the same in every app; until 2026-12-06 Culina's own took 10 seconds), it
+stays while focus is in it, **and it goes when the user goes to another screen** (the shell dismisses it on every navigation; a navigation within half a second of
 the toast belongs to the action that showed it, such as Save followed by the opened record, and
 keeps it). Undo after that is gone, as the [import](#the-import-screen) text says for a
 reload. While a toast shows, the page has room under its last row (`--toast-space` on the
@@ -3298,7 +3401,7 @@ with the technique's name.
   notebook's ingredients; the Cooklang step adds the catalogue's, see below).
 - **Replace everything.** Asks first with an inline row ("Replace the N records here with the M
   records of the file?"), then writes the file's records and gives the others a tombstone.
-- Both act at once with an **Undo** toast (10 s): the previous version of every touched record is
+- Both act at once with an **Undo** toast (8 s): the previous version of every touched record is
   put back, a record that was new is removed, other records are left alone. Deviation: the
   store's `backup` object store is cleared at every open and only holds migration data, so Undo
   keeps what it needs in memory; after the toast or a reload it is gone (hence the question before

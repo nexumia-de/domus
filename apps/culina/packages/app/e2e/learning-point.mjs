@@ -56,6 +56,13 @@ const cookToEnd = async (page) => {
   await page.locator('.verdict-prompt').waitFor();
 };
 
+// The status line at the end is filled once the cooked day is written: wait for it.
+const cookedLine = async (page) => {
+  const status = page.locator('.cook-body > [role="status"]').first();
+  await page.waitForFunction((node) => node?.textContent !== '', await status.elementHandle());
+  return status.innerText();
+};
+
 export const learningPoint = async (browser, server) => {
   for (const lang of ['en', 'de']) {
     const t = TEXT[lang];
@@ -153,7 +160,7 @@ export const learningPoint = async (browser, server) => {
     );
     await layout(page, `${label}, the end`);
     // Answering leaves the rest of the end as it was: the cooked line, a verdict line being typed.
-    const cooked = await page.locator('.cook-body > [role="status"]').first().innerText();
+    const cooked = await cookedLine(page);
     await page.locator('.verdict-note').fill('Crisp edges');
     await page.getByRole('button', { name: t.no, exact: true }).click();
     await page.locator('.learning-answer').waitFor();
@@ -179,6 +186,7 @@ export const learningPoint = async (browser, server) => {
     // "Yes" writes the skill; the dish page shows the next point.
     await go(page, origin, `classic/${DISH}/cook`);
     await cookToEnd(page);
+    await cookedLine(page);
     await page.locator('.verdict-note').fill('Crisp edges');
     await page.getByRole('button', { name: t.yes, exact: true }).click();
     await page.locator('.learning-answer').waitFor();

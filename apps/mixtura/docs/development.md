@@ -31,6 +31,8 @@ npm ci
 | `npm run e2e`                                          | builds, then walks the built app in Chromium at 360 x 720 and 1200 x 800                                                            |
 | `npm run build`, `smoke`, `interact -w @mixtura/linux` | The native Linux app, its check in real GJS and its screens through Broadway ([native Linux app](native-linux.md#build-run-checks)) |
 
+A test that starts the first read of the stock waits for it with `untilStockReady` (`test/helpers.ts`), never with a fixed pause: a pause passes on a fast machine and fails on a busy one.
+
 ## Layout
 
 - `packages/engine` (`@mixtura/engine`): the pure engine. `src/index.ts` is

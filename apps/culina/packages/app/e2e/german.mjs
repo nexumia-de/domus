@@ -281,14 +281,15 @@ const readerFixes = async (browser, origin) => {
   );
   await layout(page, `${label} technique note`);
 
-  // A heading focused after a tap has no ring; after a key it has one.
+  // The title in the frame's header is focused after a change of screen; a heading is not a control,
+  // so it shows no ring after a tap and none after a key.
   await page.goto(`${origin}/?no-sw#/ratios`);
   await heading(page, 'Verhältnisse').waitFor();
   await page.locator('nav .nav-link:visible', { hasText: 'Kochen' }).click();
   await heading(page, 'Kochen').waitFor();
   const ring = () =>
     page.evaluate(() => {
-      const h = document.querySelector('main h1');
+      const h = document.querySelector('header h1');
       return document.activeElement === h ? getComputedStyle(h).outlineStyle : 'not focused';
     });
   check((await ring()) === 'none', `${label}: after a tap the focused heading shows no ring`);
@@ -296,10 +297,7 @@ const readerFixes = async (browser, origin) => {
   await page.keyboard.press('Enter');
   await heading(page, 'Verhältnisse').waitFor();
   const keyRing = await ring();
-  check(
-    keyRing !== 'none' && keyRing !== 'not focused',
-    `${label}: after a key the focused heading shows its ring (${keyRing})`,
-  );
+  check(keyRing === 'none', `${label}: after a key the focused heading shows no ring either`);
 
   // Dates in the German form.
   await page.goto(`${origin}/?no-sw#/settings`);

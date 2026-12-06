@@ -5,7 +5,7 @@
 // is the collection `stock` of a space in the shared database `domus` (stock-helpers.mjs).
 import { check, watch } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
-import { domusStock, putStock, stockItems, stockRecords } from './stock-helpers.mjs';
+import { domusStock, putStock, stockItems, stockRecords, waitStock } from './stock-helpers.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { rowNamed } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
@@ -39,11 +39,7 @@ const rowText = async (page, name) =>
       .innerText()
   ).replace(/\s+/g, ' ');
 const stockRows = (page) => stockItems(page);
-const itemCount = (page, n) =>
-  page.waitForFunction(
-    async (count) => (await globalThis.__culinaStock.items()).length === count,
-    n,
-  );
+const itemCount = (page, n) => waitStock(page, (items) => items.length === n, `${n} items`);
 const byRef = (rows, id) => rows.filter((r) => r.ref.id === id);
 
 const ticking = async (browser, origin) => {
@@ -126,7 +122,7 @@ const ticking = async (browser, origin) => {
   // The page has room under its last row while the toast shows, so the toast never covers it.
   const room = await page.evaluate(() => ({
     padding: parseFloat(getComputedStyle(document.querySelector('.app-main')).paddingBottom),
-    toast: document.querySelector('.toast').getBoundingClientRect().height,
+    toast: document.querySelector('.fr-toast').getBoundingClientRect().height,
   }));
   check(
     room.padding >= room.toast + 12,
@@ -137,7 +133,7 @@ const ticking = async (browser, origin) => {
   await page.getByRole('link', { name: 'Ratios' }).click();
   await page.getByRole('heading', { level: 1, name: 'Ratios', exact: true }).waitFor();
   check(
-    (await page.locator('.toast').count()) === 0 &&
+    (await page.locator('.fr-toast-text').count()) === 0 &&
       (await page.evaluate(() =>
         document.documentElement.style.getPropertyValue('--toast-space'),
       )) === '',
@@ -393,8 +389,30 @@ const shared = async (browser, origin) => {
   await openAt(page, origin, 'stock');
   check(
     (await page.locator('.stock-space-name').innerText()) === 'Stock of Home' &&
-      (await page.locator('.stock-sync').innerText()) === 'Kept on this device only.',
-    `${label}: the stock screen names the space and says how it is kept`,
+      (await page.locator('header .fr-sync').getAttribute('aria-label')) === 'On this device only',
+    `${label}: the stock screen names the space; the sync icon in the header says how it is kept`,
+  );
+  // Another app writes the stock while the gear has the focus: the screen and its header are drawn
+  // again (the page comes to the front), and the gear keeps the focus.
+  await page.evaluate(() => {
+    document.querySelector('.stock-space-name').dataset.drawn = 'before';
+  });
+  await page.locator('header .settings-link').focus();
+  await putStock(page, { onion: { present: true } });
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('.stock-space-name:not([data-drawn])').waitFor();
+  check(
+    await page.evaluate(() => document.activeElement?.matches('header .settings-link')),
+    `${label}: a header control keeps the focus when the screen is drawn again`,
+  );
+  // An own dish reads the stock as a shipped one does (what is ready is not cooked again).
+  const syncShown = () => page.locator('header .fr-sync').isVisible();
+  await openAt(page, origin, 'dishes/example-flat-dough-with-sauce');
+  const onDish = await syncShown();
+  await openAt(page, origin, 'ratios');
+  check(
+    onDish && !(await syncShown()),
+    `${label}: the sync icon is on an own dish's page and not on Ratios (dish ${onDish})`,
   );
   await context.close();
   return problems;

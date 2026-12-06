@@ -215,6 +215,7 @@ export async function offlineStage(run, { page, context }) {
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); // the worker controls the page from this load on
   await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await page.waitForSelector('.entry'); // the list is drawn after the page: count it then
   const before = (await rows(page)).length;
   await context.setOffline(true);
   try {

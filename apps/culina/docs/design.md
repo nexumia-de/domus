@@ -62,6 +62,8 @@ Light over a dark system).
 | `--on-accent`   | `#FFFFFF` | `#2A0A12` | Text on `--accent`                       |
 | `--accent-soft` | `#F9E3E8` | `#3C1A24` | Current destination background           |
 | `--focus`       | `#1D1A17` | `#F3EFEA` | Focus ring                               |
+| `--error-bg`    | `#F9DCD6` | `#4A1F1A` | The frame's banner for a failed sync     |
+| `--error-text`  | `#7A1C10` | `#FFB4A8` | Text and icon of it                      |
 
 ## Accent: Beet
 
@@ -100,6 +102,8 @@ the computed value.
 | `--on-accent` on `--accent`       | 7.18  | 8.76  | 4.5    |
 | `--border` on `--bg`              | 3.81  | 4.90  | 3      |
 | `--border` on `--surface`         | 4.01  | 4.48  | 3      |
+| `--error-text` on `--error-bg`    | 8.11  | 8.22  | 4.5    |
+| `--error-text` on `--surface`     | 10.49 | 9.97  | 3      |
 | `--focus` on `--bg`               | 16.45 | 16.19 | 3      |
 | `--focus` on `--surface`          | 17.32 | 14.81 | 3      |
 | `--focus` on `--accent-soft`      | 14.17 | 13.44 | 3      |
@@ -119,7 +123,7 @@ System font stack `system-ui, -apple-system, 'Segoe UI', Roboto,
 | --------- | ---------------- | ----------------------------------- |
 | `--fs-xs` | 0.75rem (12 px)  | Navigation labels on the phone      |
 | `--fs-sm` | 0.875rem (14 px) | Secondary text                      |
-| `--fs-md` | 1rem (16 px)     | Body, side navigation, app name     |
+| `--fs-md` | 1rem (16 px)     | Body, side navigation               |
 | `--fs-lg` | 1.25rem (20 px)  | Screen headings                     |
 | `--fs-xl` | 1.5rem (24 px)   | Reserved for a large empty headline |
 
@@ -146,14 +150,15 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   wide system font (DejaVu Sans on many Linux devices and on the CI runner), and is never cut
   off, hidden, set smaller or wrapped; there are no soft hyphens (they were needed with six entries
   and are gone since there were four). **Settings is a gear** at the right end of the
-  **header** (`--header-h` 56 px, the gear a `--target` square, named
+  **header** (the frame's: `--header-h` 56 px, the page's title, the arrow back on a subpage, the sync icon, the gear a `--target` square, named
   "Settings" for assistive technology, marked `aria-current` on its screen), on
   every screen. **Test:** `e2e/navigation.mjs` (also with the wide font,
   [development](development.md#browser-checks-with-a-wide-font)), `e2e/german.mjs`.
   From 720 px: **side navigation** (`--side-w` wide, icon beside
-  label) below the app name, with the same three destinations and Settings as its last
-  entry at the bottom of the rail (the header and the rail stay in view; the gear is
-  hidden there), content on the right at most `--content-w` wide. **Test:**
+  label), the full height at the left, with the same three destinations and Settings as its last
+  entry at the bottom of the rail; the frame's header stands above the content on the right (the
+  header and the rail stay in view; the gear is hidden there; the app's name is in neither, only in
+  the document title), content at most `--content-w` wide. **Test:**
   `e2e/smoke.mjs` (bottom bar at 360 px, side column at 1000 px), `e2e/navigation.mjs`.
 - **Parts of a destination.** The Notebook has two parts (components,
   dishes), a row of equal links at the top of its screens (`.section-tabs`, bordered, 44 px high); the current one is
@@ -250,6 +255,7 @@ sticks above the bottom navigation** (`.cook-buttons`: `--surface`, a `--border`
 `bottom: var(--nav-real-h)`, `--nav-real-h` being the measured height of the bar, which grows with
 two-line German labels); the technique note is a box with
 `--accent-soft` and a `--border` outline, its "why" behind a 44 px summary; a handling note is the same box under it, no louder. "Instead" is a quiet 44 px button in the second column of a line; its panel spans the line and holds one outlined card per replacement. The
+dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside Cook's list (`.split`, `.cook-pane`), as an own dish beside the Notebook's; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
 dish screen runs name, portions, ingredients, "Cook step by step", method, and
 then Nutrition per portion and Source, each a closed `<details>`
 (`.foot-block`, 44 px summary) so that the ingredients are on the first screen
@@ -277,8 +283,8 @@ lines show their unit as a fixed muted "%", with the grams they come to in
 of the number fields and a quiet sentence **at that field** (`.hint.field-error`, the left
 bar of the hint style, announced as an alert), never an alarm colour. Save and
 Discard are a bar that sticks above the bottom navigation (`.editor-bar`, `--surface`, a `--border`
-line on top, side by side at 360 px). The toast is a bordered `--surface` box with the accent bar, above the
-bottom navigation on a phone and in the corner from 720 px; it ends by itself after 10 s and when
+line on top, side by side at 360 px). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
+bottom navigation on a phone); it ends by itself after 5 s (8 s with Undo) and when
 the user goes to another screen, and the page keeps room under its last row while it shows
 ([behaviour](behaviour.md#toast-and-undo)). No new token.
 Rules of use: [behaviour](behaviour.md#editor).
@@ -316,8 +322,8 @@ name; the gear in the header is such a button-like link and has one).
 Navigation icons are in `src/icons/icons.ts`: Start (a bowl), Cook (a pot), Notebook (an open
 book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header on a phone
 and at the bottom of the side rail). App icons are in `src/assets/`: `icon.svg` (rounded square,
-Beet with a notebook and a bookmark), `icon-maskable.svg` (full bleed,
-content inside the central 80 % safe zone); the PNGs (192, 512 and
+Beet with a white pot, the Cook icon, as the [family](../../../docs/design.md#icons) has it),
+`icon-maskable.svg` (full bleed, content inside the central 80 % safe zone); the PNGs (192, 512 and
 maskable 512) are made by `scripts/make-icons.mjs` with Playwright's
 Chromium and committed.
 

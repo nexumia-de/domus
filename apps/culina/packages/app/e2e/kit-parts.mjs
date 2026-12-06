@@ -54,7 +54,9 @@ export const kitParts = async (browser, server) => {
   await open(page, server.origin, 'classic/tacos');
   await page.getByRole('heading', { level: 1, name: 'Tacos' }).waitFor();
   check(
-    (await page.getByRole('button', { name: 'In mein Notizbuch übernehmen' }).count()) === 1,
+    (await page
+      .getByRole('button', { name: 'In mein Notizbuch kopieren, um es zu ändern' })
+      .count()) === 1,
     `${label} frame: the tacos can be kept in the notebook`,
   );
   // The fillings: the tacos are shown with the chicken, and the beans, their alternative, are no

@@ -133,7 +133,7 @@ const flow = async (browser, origin, width) => {
     (await page.locator('.dish-quiet').innerText()).includes('Shipped with the app') &&
       (await page
         .locator('.classic-copy')
-        .getByRole('button', { name: 'Keep in my notebook' })
+        .getByRole('button', { name: 'Copy to my notebook to change it' })
         .count()) === 1,
     `${label}: the quiet line names the origin, and the dish can be kept from its screen`,
   );

@@ -24,6 +24,7 @@ import { showToast } from '../shell/toast';
 import { strings } from '../strings';
 import { areaField, button, textField } from './editor/form-bits';
 import { storeText } from './editor/store-text';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.versions;
 type Kind = 'components' | 'dishes';
@@ -37,22 +38,25 @@ interface Editing {
 
 export const historyScreen = (kind: Kind, id?: string): HTMLElement => {
   const screen = el('section', 'screen history');
-  const back = el('a', 'back-link', strings[kind === 'components' ? 'components' : 'dishes'].back);
-  back.href = hashFor(kind);
+  const back = {
+    label: strings[kind === 'components' ? 'components' : 'dishes'].back,
+    href: hashFor(kind),
+  };
   const known =
     id === undefined ? undefined : kind === 'components' ? getComponent(id) : getDish(id);
   const head = id === undefined ? undefined : headOfFamily(kind, id);
   if (known === undefined || head === undefined) {
-    screen.append(back, el('h1', undefined, t.historyLink));
+    pageHead({ title: t.historyLink, back });
     screen.append(el('p', 'note-quiet', strings[kind].unknown));
     return screen;
   }
-  const current = el('a', 'back-link', t.backToCurrent);
-  current.href = hashFor(kind, head.id);
-  const heading = el('h1', undefined, t.historyTitle(head.name));
+  pageHead({
+    title: t.historyTitle(head.name),
+    back: { label: t.backToCurrent, href: hashFor(kind, head.id) },
+  });
   const list = el('ol', 'history-list');
   const count = el('p', 'muted', '');
-  screen.append(current, heading, count, list);
+  screen.append(count, list);
   let editing: Editing | undefined;
 
   const draw = (): void => {

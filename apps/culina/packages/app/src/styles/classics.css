@@ -22,18 +22,8 @@
   text-decoration: none;
 }
 
-/* The name of a dish and its favourite toggle (src/screens/favourite-toggle.ts): a star of 44 px at
-   the end of the line, accent while the dish is a favourite. */
-.dish-title-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-
-.dish-title-row h1 {
-  min-width: 0;
-}
+/* The favourite toggle (src/screens/favourite-toggle.ts), in the header beside the name: a star of
+   44 px, accent while the dish is a favourite. */
 
 .favourite-toggle {
   display: inline-flex;
@@ -134,7 +124,7 @@
 }
 
 /* The message takes the focus after a hand-over, for a screen reader; after a tap it shows no
-   ring, as the screen heading (shell.ts, `focus-quiet`). */
+   ring (hand-over/session.ts, `focus-quiet`). */
 .handover-said.focus-quiet:focus {
   outline: none;
 }
@@ -425,6 +415,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--sp-2);
+  justify-content: flex-start;
   width: 100%;
   text-align: start;
 }
@@ -434,6 +425,17 @@
   margin: var(--sp-3) 0 var(--sp-1);
   font-size: var(--fs-md);
   font-weight: 600;
+}
+
+/* When to add, the second line of an offer in "Goes with"; its hint beside it. */
+.pairing-stage {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.pairing-stage-note::before {
+  content: ' · ';
 }
 
 /* "What it may still need" in the dish editor: one sentence per missing effect. */
@@ -473,4 +475,19 @@
 
 .technique-link {
   margin-bottom: var(--sp-2);
+}
+
+/* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
+   star stays near the name. Beside Cook's or the Notebook's list it is the column after the list. */
+.dish-card {
+  max-width: var(--content-w);
+}
+
+/* What the star is for, one quiet line under the name; and the copy button's long name on one line. */
+.favourite-status {
+  margin-block: 0 var(--sp-1);
+}
+
+.classic-copy .keep-button {
+  font-size: var(--fs-sm);
 }

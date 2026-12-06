@@ -1,5 +1,5 @@
 /** Every visible text of the app, English: the canonical set. `strings.ts` chooses the language. */
-import { classicsStrings, pairingStrings } from './strings-classics';
+import { classicsStrings, pairingStrings, stagesStrings } from './strings-classics';
 import { cookStrings } from './strings-cook';
 import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
@@ -226,6 +226,8 @@ export const appStrings = {
     favouriteRemove: 'Remove from favourites',
     favouriteAdded: 'Added to favourites.',
     favouriteRemoved: 'Removed from favourites.',
+    /** Under the dish's quiet line until the star is tapped: what the star is for, apart from "Copy to my notebook". */
+    favouriteHint: 'The star marks a favourite for Cook.',
     originOwn: 'In my notebook',
     originShipped: 'Shipped with the app',
     fromStock: (name: string): string => `From stock: ${name}`,
@@ -1025,6 +1027,7 @@ export const appStrings = {
   },
   nutrition: nutritionStrings,
   pairing: pairingStrings,
+  stages: stagesStrings,
   taste: tasteStrings,
   // Texts for the store's error codes; the editing screens show them.
   store: {
@@ -1056,6 +1059,8 @@ export const appStrings = {
     'count-one': 'pc',
     percent: '%',
   },
-  /** An amount rounded for display with the exact figure quietly beside: "5½ (5.33)". */
+  /** A piece count below an eighth: "a little onion"; with no noun the amount is this alone. */
+  aLittle: 'a little',
+  /** An amount rounded for display with the exact figure quietly beside: "¼ tsp (1.6 ml)". */
   exactBeside: (shown: string, exact: string): string => `${shown} (${exact})`,
 };

@@ -4,6 +4,7 @@
 import { deriveClassic, pickText, techniqueNotes } from '@culina/engine';
 import type { Classic, Lang, Technique, TextStep } from '@culina/engine';
 import { temperatureText, timeText } from './amounts';
+import type { NounOf } from './amounts';
 import { dishView } from './dish-view';
 import type { LineView, NameOf } from './dish-view';
 
@@ -39,6 +40,7 @@ export type CookViewResult = { ok: true; steps: StepView[] } | { ok: false; code
  * @param nameOf - The name of a catalogue ingredient.
  * @param known - The techniques the engine knows.
  * @param learned - Technique ids the user marked as learned.
+ * @param nounOf - What a counted ingredient is called; see `dishView`.
  * @returns The steps; a technique the engine does not know gives no note, not an error.
  */
 export function cookView(
@@ -48,10 +50,11 @@ export function cookView(
   nameOf: NameOf,
   known: readonly Technique[],
   learned: ReadonlySet<string>,
+  nounOf?: NounOf,
 ): CookViewResult {
   const derived = deriveClassic(classic, { portions, lang });
   if (!derived.ok) return { ok: false, code: derived.error.code };
-  const shown = dishView(classic, portions, lang, nameOf);
+  const shown = dishView(classic, portions, lang, nameOf, nounOf);
   if (!shown.ok) return shown;
   const flat: { step: TextStep; component: number }[] = derived.components.flatMap((c, component) =>
     c.steps.map((step) => ({ step, component })),

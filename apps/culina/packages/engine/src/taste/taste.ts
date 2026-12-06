@@ -8,6 +8,7 @@
 // ingredients that bring the effect and are not a poor fit with the pan. The table is data of the
 // app (docs/taste-effects.md); nothing here knows a language.
 import type { FitBand } from '../pairing/types';
+import { nearestKey, type ParentOf } from '../tree/nearest';
 
 /** The taste effects. `hot` is chili heat; `fresh` is herbs, citrus zest and raw allium. */
 export const TASTE_EFFECTS = [
@@ -52,8 +53,7 @@ export interface TasteEntry {
 /** The table by ingredient id. */
 export type TasteTable = ReadonlyMap<string, TasteEntry>;
 
-/** The id of the ingredient above an ingredient, undefined at the top. */
-export type ParentOf = (id: string) => string | undefined;
+export type { ParentOf };
 
 /** The ingredient and its ancestors, the ingredient first; a loop of parents ends. */
 const chainOf = (id: string, parentOf: ParentOf): string[] => {
@@ -63,9 +63,9 @@ const chainOf = (id: string, parentOf: ParentOf): string[] => {
   return chain;
 };
 
-/** The nearest of the id and its ancestors that the table names. */
+/** The nearest of the id and its ancestors that the table names; a loop of parents ends. */
 export function tasteKey(id: string, table: TasteTable, parentOf: ParentOf): string | undefined {
-  return chainOf(id, parentOf).find((at) => table.has(at));
+  return nearestKey(id, table, parentOf);
 }
 
 /** What the table says about an ingredient: the entry it stands for and the effects it brings. */

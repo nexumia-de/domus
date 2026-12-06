@@ -17,6 +17,7 @@ import { dishesPractising } from '../techniques/practising';
 import { noteCard } from './classics/technique-note';
 import { filterChoiceLabel } from './dish-filter';
 import { storeText } from './editor/store-text';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.classics.techniques;
 const c = strings.classics;
@@ -104,11 +105,8 @@ export const techniquePage = (technique: Technique): HTMLElement => {
   const name = pickText(technique.name, lang);
   const card = el('article', 'card technique-page');
   card.dataset.technique = technique.id;
-  const back = el('a', 'family-link', t.backToList);
-  back.href = hashFor('techniques');
+  pageHead({ title: name, back: { label: t.backToList, href: hashFor('techniques') } });
   card.append(
-    back,
-    el('h1', undefined, name),
     el('h2', undefined, t.doesHeading),
     noteCard('technique', {
       text: pickText(technique.watch, lang),

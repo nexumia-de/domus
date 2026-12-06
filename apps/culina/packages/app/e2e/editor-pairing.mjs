@@ -136,6 +136,38 @@ export const editorPairing = async (browser, server) => {
       (await section.innerText()).includes('a judgement of this app, written by an AI model'),
       `${label}: the proven pairs say that they are the app's judgement, written by an AI model`,
     );
+    // When to add: the stage as a second line of an offer, and whose judgement it is, once.
+    const [atStart, atEnd, theFat, basis] =
+      lang === 'de'
+        ? [
+            'Am Anfang, zu den Zwiebeln',
+            'Zum Schluss, vom Herd',
+            'Zuerst, das Fett für die Pfanne',
+            'eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht',
+          ]
+        : [
+            'At the start, with the onions',
+            'At the end, off the heat',
+            'First, the fat for the pan',
+            'a judgement of this app, written by an AI model. Nobody has cooked it',
+          ];
+    const stageOf = async (id) =>
+      (
+        await section
+          .locator(`.pairing-proven [data-ingredient="${id}"] .pairing-stage`)
+          .innerText()
+      ).trim();
+    check(
+      (await stageOf('fdc-169230')).startsWith(atStart) &&
+        (await stageOf('fdc-172232')).startsWith(atEnd) &&
+        (await stageOf('fdc-171413')).startsWith(theFat),
+      `${label}: garlic goes in at the start, basil at the end, olive oil first (${await stageOf('fdc-169230')} | ${await stageOf('fdc-172232')} | ${await stageOf('fdc-171413')})`,
+    );
+    check(
+      (await section.locator('.pairing-stage-basis').count()) === 1 &&
+        (await section.locator('.pairing-stage-basis').innerText()).includes(basis),
+      `${label}: the stage lines say once that they are the app's judgement, nobody cooked it`,
+    );
     const adds = section.locator('.pairing-computed button.pairing-add');
     await adds.first().waitFor();
     check(

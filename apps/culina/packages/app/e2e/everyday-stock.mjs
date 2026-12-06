@@ -10,7 +10,7 @@
 // here: a real phone, amounts in stock, desktop width.
 import { check, watch } from './harness.mjs';
 import { FORBIDDEN, overflow, smallTargets } from './measure.mjs';
-import { stockItems } from './stock-helpers.mjs';
+import { stockItems, waitStock } from './stock-helpers.mjs';
 
 const label = 'everyday stock (German, 360px)';
 const WORDS = [
@@ -63,9 +63,10 @@ export const everydayStock = async (browser, server) => {
     offered.push((await first.locator('.entry-name').innerText()).trim());
     const before = (await stockItems(page)).length;
     await first.click();
-    await page.waitForFunction(
-      async (n) => (await globalThis.__culinaStock.items()).length > n,
-      before,
+    await waitStock(
+      page,
+      (items) => items.length > before,
+      `more than ${before} items after picking`,
     );
   }
   check(
@@ -86,8 +87,10 @@ export const everydayStock = async (browser, server) => {
   await page.getByRole('checkbox', { name: /^Salz/ }).waitFor();
   await page.getByRole('button', { name: 'Grundvorrat speichern' }).click();
   await page.getByRole('heading', { level: 1, name: 'Vorrat' }).waitFor();
-  await page.waitForFunction(
-    async () => (await globalThis.__culinaStock.items()).filter((i) => i.always).length >= 2,
+  await waitStock(
+    page,
+    (items) => items.filter((i) => i.always).length >= 2,
+    'two staples always there after Grundvorrat speichern',
   );
   const staples = await page.locator('.stock-staples').innerText();
   check(staples.includes('Salz'), `${label}: salt shows among the staples`);

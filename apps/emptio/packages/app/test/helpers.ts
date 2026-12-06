@@ -79,6 +79,26 @@ export function memoryPrefs(initial: Record<string, string> = {}): Prefs {
   });
 }
 
+/** A store whose reads take a turn of the event loop, as IndexedDB's do, not a microtask. */
+export function slowReads(store: Store): Store {
+  return {
+    ...store,
+    readCollection: (space, name) =>
+      new Promise((r) => setTimeout(r, 1)).then(() => store.readCollection(space, name)),
+  };
+}
+
 /** Timers that never fire by themselves: a test asks for cycles itself. */
 export const noTimers = { setTimer: () => 0, clearTimer: () => undefined };
-export const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 30));
+
+/**
+ * Waits until `done` holds, for what no promise tells (a run a timer or a switch started).
+ * A fixed pause is too short on a loaded machine; this one ends as soon as the thing is there.
+ */
+export async function until(done: () => boolean, limitMs = 10_000): Promise<void> {
+  const end = Date.now() + limitMs;
+  while (!done()) {
+    if (Date.now() > end) throw new Error('until: the condition did not hold in time');
+    await new Promise((r) => setTimeout(r, 5));
+  }
+}

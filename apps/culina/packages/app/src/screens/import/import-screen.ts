@@ -18,6 +18,7 @@ import { aiPasteBlock } from './ai-paste';
 import { renderAiImport, renderAnswerErrors } from './ai-import';
 import { renderCookImport } from './import-cook';
 import { renderJsonImport } from './json-import';
+import { pageHead } from '../../shell/page-head';
 
 const text = strings.importing;
 
@@ -36,12 +37,10 @@ const recipeAnswerOf = (content: string): unknown => {
 
 export const importScreen = (): HTMLElement => {
   const section = el('section', 'screen import');
-  const back = el('a', 'back-link', text.back);
-  back.href = hashFor('settings');
+  pageHead({ title: text.title, back: { label: text.back, href: hashFor('settings') } });
   const status = el('p', 'note');
   status.setAttribute('role', 'status');
   const host = el('div', 'import-host');
-  section.append(back, el('h1', undefined, text.title));
 
   const problem = storeProblem();
   if (problem !== undefined || state.store === undefined) {

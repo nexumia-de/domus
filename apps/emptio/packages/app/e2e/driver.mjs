@@ -64,10 +64,17 @@ export async function goTo(page, hash, heading) {
   await page.waitForFunction((h) => document.querySelector('h1')?.textContent === h, heading);
 }
 
-/** Tab through the page: which visible controls did the keyboard never reach? */
-export async function unreachedByTab(page) {
+/**
+ * One pass of Tab through the page: which visible controls did the keyboard never reach, and did
+ * the page change on the way (a redraw replaces the focused control and the pass proves nothing)?
+ */
+async function tabPass(page) {
   await page.evaluate(() => {
     window.__seen = new Set();
+    window.__changes = 0;
+    window.__watch?.disconnect();
+    window.__watch = new MutationObserver(() => (window.__changes += 1));
+    window.__watch.observe(document.body, { childList: true, subtree: true });
     document.addEventListener('focusin', (e) => window.__seen.add(e.target));
   });
   await page.evaluate(() => document.activeElement?.blur());
@@ -87,8 +94,23 @@ export async function unreachedByTab(page) {
         `${node.tagName.toLowerCase()} ${node.textContent.trim() || node.name || node.className}`,
       );
     }
-    return out;
+    return { out, quiet: window.__changes === 0 };
   });
+}
+
+/**
+ * Tab through the page: which visible controls did the keyboard never reach? The app draws the
+ * screen before the list and the sync state are in and draws again when they arrive, which on a
+ * loaded machine can fall in the middle of the pass. A pass during which the page changed is
+ * repeated; a control that is missed on a page that stood still stays missed on every pass.
+ */
+export async function unreachedByTab(page) {
+  let last;
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    last = await tabPass(page);
+    if (last.quiet) break;
+  }
+  return last.out;
 }
 
 /**

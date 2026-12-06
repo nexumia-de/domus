@@ -11,7 +11,7 @@ import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
   en: {
-    keep: 'Keep in my notebook',
+    keep: 'Copy to my notebook to change it',
     label: 'Favourite',
     add: 'Add to favourites',
     remove: 'Remove from favourites',
@@ -25,7 +25,7 @@ const TEXT = {
     row: 'Favourite',
   },
   de: {
-    keep: 'In mein Notizbuch übernehmen',
+    keep: 'In mein Notizbuch kopieren, um es zu ändern',
     label: 'Favorit',
     add: 'Zu den Favoriten',
     remove: 'Aus den Favoriten entfernen',

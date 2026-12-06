@@ -36,6 +36,9 @@ const HAVE_SWITCH = [311, 140];
 const ORDER_ROW = [180, 194];
 const USE_UP = [259, 295];
 const FIRST_DISH = [180, 325];
+// The burgers, the first row of the "Put together" group with the switch off (as of 2026-12-04;
+// FIRST_DISH above is from the flat list and stale, docs/native-linux.md).
+const BURGERS = [180, 365];
 const TICK_WHAT = [180, 529];
 const PLUS = [312, 150];
 const COOK_BACK = [57, 675];
@@ -315,6 +318,37 @@ async function main() {
       confirmShort: [254, 443],
     },
   });
+
+  // "In season now" on a dish page: the app's clock is fixed by CULINA_TODAY. The burgers (the
+  // first row of the "Put together" group, as of 2026-12-04) have cabbage and carrots, harvested in
+  // August and not in January: the page is drawn with the line in August and without it in January.
+  {
+    let january;
+    for (const [day, lang] of [
+      ['2026-01-15', 'en'],
+      ['2026-08-15', 'en'],
+      ['2026-08-15', 'de'],
+    ]) {
+      process.env.CULINA_TODAY = day;
+      const s = forAScreen(360, 720, seed(`season-${day}-${lang}`, lang), gjsFile, lang);
+      try {
+        await s.start();
+        await s.click(...BURGERS);
+        const shot = shotName(`50-season-${day}-${lang}`);
+        await s.shot(shot);
+        if (january === undefined) january = shot;
+        else if (lang === 'en')
+          check(
+            (await changedSince(s, january, `51-season-${day}-${lang}`)) > 0.02,
+            'a dish with produce in season shows the line, the same dish in January does not',
+          );
+        check(defects(s).length === 0, `no error in the app log (season, ${day}, ${lang})`);
+      } finally {
+        await s.stop();
+        delete process.env.CULINA_TODAY;
+      }
+    }
+  }
 
   // Desktop size: Cook with the switch off and on, and a dish. The switch and the first dish are
   // at the same height as on a phone; the column is centred (at most 600 px wide).

@@ -94,7 +94,10 @@ export const dishLike = async (browser, server) => {
   const page = await context.newPage();
   await open(page, server.origin, 'classic/gratin-dauphinois');
   await page.locator('.like-section').waitFor();
-  await page.locator('.classic-copy').getByRole('button', { name: 'Keep in my notebook' }).click();
+  await page
+    .locator('.classic-copy')
+    .getByRole('button', { name: 'Copy to my notebook to change it' })
+    .click();
   await page.waitForURL(/#\/dishes\//);
   // As above: the shipped gratin's page, whose rows are the same, stands until the copy's is
   // drawn; the version line is on the copy's page only.

@@ -1,9 +1,14 @@
 // The stock in a browser check: the collection `stock` of the used space in the shared database
 // `domus`, read and written through the page's test hook (`?e2e-store`, src/store/e2e-hook.ts), or
 // read straight from IndexedDB without any app code.
+import { until } from './harness.mjs';
 
 /** The stored items as the app shows them: `{ id, ref, ...detail }`. */
 export const stockItems = (page) => page.evaluate(() => globalThis.__culinaStock.items());
+
+/** Waits until the stored items pass `done(items)`; fails with a sentence naming `what`. */
+export const waitStock = (page, done, what) =>
+  until(`the stock with ${what}`, () => stockItems(page), done);
 
 /** The live records of the used space: key to value. */
 export const stockRecords = (page) => page.evaluate(() => globalThis.__culinaStock.records());

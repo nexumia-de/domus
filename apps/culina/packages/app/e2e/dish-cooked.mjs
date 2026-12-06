@@ -16,7 +16,7 @@ import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
   en: {
-    keep: 'Keep in my notebook',
+    keep: 'Copy to my notebook to change it',
     cookStep: 'Cook step by step',
     kept: 'Marked as cooked on 2 Nov 2026.',
     line2: 'Last cooked: 2 Nov 2026',
@@ -35,7 +35,7 @@ const TEXT = {
     zone: 'America/New_York',
   },
   de: {
-    keep: 'In mein Notizbuch übernehmen',
+    keep: 'In mein Notizbuch kopieren, um es zu ändern',
     cookStep: 'Schritt für Schritt kochen',
     kept: 'Als gekocht am 02.11.2026 vermerkt.',
     line2: 'Zuletzt gekocht: 02.11.2026',

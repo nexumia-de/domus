@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexumia-de.github.io/culina/schemas/add-stages.schema.json",
+  "title": "Add stages",
+  "description": "The file data/add-stages.json of the app: when an ingredient goes into a pan or pot, one entry per catalogue ingredient or group. The project's own judgement, written by an AI model and read once more by another agent (docs/add-stages.md). Not a stored record: it is shipped with the app and never exported.",
+  "type": "object",
+  "required": [
+    "format",
+    "formatVersion",
+    "written",
+    "basis",
+    "licence",
+    "note",
+    "review",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "culina-add-stages" },
+    "formatVersion": { "const": 1 },
+    "written": {
+      "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/date"
+    },
+    "basis": { "type": "string", "minLength": 40, "pattern": "written by an AI model" },
+    "licence": { "type": "string", "pattern": "AGPL-3.0-or-later" },
+    "note": { "type": "string", "minLength": 1 },
+    "review": {
+      "description": "The second reading: who read the table once more, when, and what was changed. `changed` is empty only when nothing was.",
+      "type": "object",
+      "required": ["by", "at", "changed"],
+      "additionalProperties": false,
+      "properties": {
+        "by": { "type": "string", "minLength": 1 },
+        "at": {
+          "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/date"
+        },
+        "changed": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [{ "$ref": "#/$defs/withStage" }, { "$ref": "#/$defs/withoutStage" }]
+      }
+    }
+  },
+  "$defs": {
+    "stage": { "enum": ["fat", "aromatics", "hard", "medium", "soft", "liquid", "finish"] },
+    "id": { "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "withStage": {
+      "description": "An ingredient or group that goes into the pan at a stage; `stew` only where a stew really differs; `note`, short, in both languages.",
+      "type": "object",
+      "required": ["id", "name", "stage"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "stage": { "$ref": "#/$defs/stage" },
+        "stew": { "$ref": "#/$defs/stage" },
+        "note": {
+          "type": "object",
+          "required": ["en", "de"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "de": { "type": "string", "minLength": 1, "maxLength": 80 }
+          }
+        }
+      }
+    },
+    "withoutStage": {
+      "description": "An ingredient or group with no moment of its own; `why` says it, for the reader of the file, and the app shows nothing.",
+      "type": "object",
+      "required": ["id", "name", "why"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "why": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    }
+  }
+}

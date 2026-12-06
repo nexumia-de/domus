@@ -125,7 +125,7 @@ const roundTrip = async (context, page, origin) => {
   await chooseFile(page, origin, file(file1.name, file1.text));
   await page.locator('.plan').waitFor();
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported:' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported:' }).waitFor();
   const merged = await listAll(page);
   for (const kind of Object.keys(before)) {
     check(
@@ -173,7 +173,7 @@ const roundTrip = async (context, page, origin) => {
     `${label}: the confirmation is an inline row, not a dialog`,
   );
   await page.getByRole('button', { name: 'Yes, replace' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: everything here is now' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: everything here is now' }).waitFor();
   const after = await listAll(page);
   for (const kind of Object.keys(before)) {
     check(
@@ -193,8 +193,8 @@ const roundTrip = async (context, page, origin) => {
   );
 
   // Undo puts the old state back (here: an empty notebook), then the data is imported again.
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   const undone = await listAll(page);
   check(
     Object.values(undone).every((list) => list.length === 0),
@@ -204,7 +204,7 @@ const roundTrip = async (context, page, origin) => {
   await page.getByLabel('Replace everything here').check();
   await page.getByRole('button', { name: 'Replace everything now' }).click();
   await page.getByRole('button', { name: 'Yes, replace' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: everything here' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: everything here' }).waitFor();
   check(same(await listAll(page), before), `${label}: imported again, identical again`);
   return { before, file1 };
 };
@@ -230,7 +230,7 @@ const merging = async (page, origin, { before, file1 }) => {
   );
   await layout(page, `${label} (merge with a conflict)`);
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: 1 added, 0 replaced' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: 1 added, 0 replaced' }).waitFor();
   let now = await listAll(page);
   check(
     same(
@@ -242,8 +242,8 @@ const merging = async (page, origin, { before, file1 }) => {
     `${label}: by default the notebook's own record stays, the missing note is added, nothing is lost`,
   );
   // Undo of a merge removes what it added only.
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   now = await listAll(page);
   check(
     now.tastings.length === 1 && now.ingredients.some((r) => r.id === uid(99)),
@@ -255,7 +255,7 @@ const merging = async (page, origin, { before, file1 }) => {
   await page.locator('.conflict').waitFor();
   await page.getByLabel("Take the file's").check();
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: 1 added, 1 replaced' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: 1 added, 1 replaced' }).waitFor();
   now = await listAll(page);
   check(
     same(
@@ -264,8 +264,8 @@ const merging = async (page, origin, { before, file1 }) => {
     ),
     `${label}: "Take the file's" replaces the record with the file's`,
   );
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   check(
     same(
       (await listAll(page)).ingredients.find((r) => r.id === FLOUR),
@@ -292,14 +292,14 @@ const merging = async (page, origin, { before, file1 }) => {
     `${label}: a differing version record offers no choice and says it stays`,
   );
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported:' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported:' }).waitFor();
   now = await listAll(page);
   check(
     now.components.find((r) => r.id === V1).lines[0].amount.value === 30,
     `${label}: the stored version record is never overwritten`,
   );
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
 
   // An ingredient with a new id but a name that is here already (the example data has a Flour).
   const dup = {
@@ -323,7 +323,7 @@ const merging = async (page, origin, { before, file1 }) => {
     `${label}: an ingredient whose id is new and whose name is known is matched, preselected only for the exact match`,
   );
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: 1 added' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: 1 added' }).waitFor();
   now = await listAll(page);
   const adopted = now.components.find((r) => r.id === uid(78));
   check(
@@ -402,14 +402,14 @@ const refusals = async (page, origin) => {
   await chooseFile(page, origin, file('two.json', JSON.stringify(two)));
   await page.locator('.skills-not-in-file').waitFor();
   await page.getByRole('button', { name: 'Merge now' }).click();
-  await page.locator('.toast-text', { hasText: 'Imported: 1 added' }).waitFor();
+  await page.locator('.fr-toast-text', { hasText: 'Imported: 1 added' }).waitFor();
   const afterTwo = await listAll(page);
   check(
     afterTwo.ingredients.some((r) => r.id === uid(83)) && same(afterTwo.skills, before.skills),
     `${label}: a format 2 file is merged and the skill state stays (${afterTwo.skills.length})`,
   );
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   check(same(await listAll(page), before), `${label}: Undo of the format 2 merge`);
 };
 
