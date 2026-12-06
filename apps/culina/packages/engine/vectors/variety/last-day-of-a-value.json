@@ -1,0 +1,62 @@
+{
+  "id": "last-day-of-a-value",
+  "description": "A value cooked often is judged by its latest dish, whatever order the dishes come in; a technique named twice by one dish counts that dish once",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "day": "2026-01-10",
+        "cuisine": "it",
+        "techniques": ["sear", "sear"]
+      },
+      {
+        "day": "2026-08-20",
+        "cuisine": "it",
+        "techniques": ["sear"]
+      },
+      {
+        "day": "2026-05-05",
+        "cuisine": "it",
+        "techniques": []
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [
+        {
+          "id": "it",
+          "count": 3
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "it",
+          "last": "2026-08-20"
+        }
+      ]
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [
+        {
+          "id": "sear",
+          "count": 2
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "sear",
+          "last": "2026-08-20"
+        }
+      ]
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}
