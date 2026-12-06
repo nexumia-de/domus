@@ -1,9 +1,8 @@
 // The screen shape of Components and Dishes: the list, and the detail of one entry beside it
 // (desktop) or as its own screen (phone). An unknown id shows the list with a quiet note.
-import { hashFor, type Route } from '../router';
-import { strings } from '../strings';
+import type { Route } from '../router';
 import { el } from '../shell/el';
-import { sectionTabs } from './section-tabs';
+import { notebookTabs } from './notebook-tabs';
 import type { PaneOptions } from './entry-list';
 
 interface Shape {
@@ -22,14 +21,7 @@ export type NotebookScreen = Shape & { pane(options: PaneOptions): HTMLElement }
 export const notebookScreen = (config: NotebookScreen, param?: string): HTMLElement => {
   const { route } = config;
   const pane = (options: PaneOptions): HTMLElement => config.pane(options);
-  const tabs = sectionTabs(strings.notebook.sectionsLabel, [
-    {
-      label: strings.screens.components.title,
-      hash: hashFor('components'),
-      current: route === 'components',
-    },
-    { label: strings.screens.dishes.title, hash: hashFor('dishes'), current: route === 'dishes' },
-  ]);
+  const tabs = notebookTabs(route);
   const screen = el('section', `screen split ${route}-screen`);
   const detail = param === undefined ? undefined : config.detail(param);
   if (detail === undefined || param === undefined) {
