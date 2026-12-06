@@ -15,6 +15,7 @@ import type { Below, Lookup } from '../characters/classes';
 import { CHARACTER_ORDER } from '../characters/correction';
 import { factsOfClassic } from '../characters/classic';
 import { factsOfDish } from '../characters/dish';
+import { meatFreeWithOptions } from '../characters/frame-options';
 import { meatFreeOf } from '../characters/meat-free';
 import { characterIds } from '../characters/view';
 import type { DishRecord, Notebook } from '../records';
@@ -184,7 +185,7 @@ export const entryOfClassic = (
     href: `#/classic/${encodeURIComponent(classic.id)}`,
     course: classic.course,
     cuisine: classic.country,
-    meatFree: classic.vegetarian,
+    meatFree: meatFreeWithOptions(classic, lookup),
     characters: characterIds(factsOfClassic(classic, lookup)),
     complete: classicComplete(classic),
     ...(classic.frame === true ? { frame: true as const } : {}),

@@ -69,9 +69,10 @@ export const componentsUsed = (classic: Classic): Set<string> => {
 /**
  * The base with another component in a slot: `componentId` must be an alternative of the slot at
  * `slotIndex` (`slotAlternatives`); the component that filled the slot becomes an alternative in
- * its turn, by the same rule. In a frame, where every component says whether its recipe is
- * vegetarian, the flag follows the components now in the dish. Anything else returns the base
- * unchanged.
+ * its turn, by the same rule. In a frame, where every component taken from a recipe says whether
+ * that recipe is vegetarian, the flag follows those components now in the dish; a component of
+ * ingredients (`from` absent) is judged by the app, which knows the catalogue
+ * (`entryOfClassic`). Anything else returns the base unchanged.
  */
 export const chooseAlternative = (
   classic: Classic,
@@ -86,7 +87,7 @@ export const chooseAlternative = (
   );
   const chosen: Classic = { ...classic, slots };
   const inDish = componentsInDish(chosen);
-  const parts = (chosen.components ?? []).filter((c) => inDish.has(c.id));
+  const parts = (chosen.components ?? []).filter((c) => inDish.has(c.id) && c.from !== undefined);
   const known = parts.every((c) => c.from?.vegetarian !== undefined);
   return classic.frame === true && known
     ? { ...chosen, vegetarian: parts.every((c) => c.from?.vegetarian === true) }

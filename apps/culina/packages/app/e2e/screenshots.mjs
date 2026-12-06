@@ -496,6 +496,41 @@ shots.push(
   ['technique-page-1000x700-light.png', 1000, 700, 'light', 'techniques/sear', undefined, true],
 );
 
+// A framework (issue 68) over the shipped content: the grain salad's ingredients and its choices,
+// with bulgur chosen.
+const grainSaladChosen = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption('starch-fdc-170688');
+  await page
+    .locator('.recipe-block h2')
+    .first()
+    .evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+const GRAIN_SALAD = 'classic/grain-salad';
+const grainSaladChoices = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption('starch-fdc-170688');
+  await page.locator('.filling-choices h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  ['framework-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, grainSaladChosen, false],
+  ['framework-choice-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, grainSaladChoices, false],
+  ['framework-360x720-dark.png', 360, 720, 'dark', GRAIN_SALAD, grainSaladChosen, false],
+  [
+    'framework-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    grainSaladChosen,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
+);
+
 // "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them.
 const goesWith = async (page) => {
   await editorReady(page);

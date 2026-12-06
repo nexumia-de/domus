@@ -48,6 +48,8 @@ export const appStrings = {
     starch: 'Starch',
     side: 'Side',
     soup: 'Soup',
+    vegetable: 'Vegetables',
+    herb: 'Herbs',
     // The roles of the ratio cards.
     flour: 'Flour',
     water: 'Water',

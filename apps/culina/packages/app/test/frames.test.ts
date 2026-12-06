@@ -43,12 +43,13 @@ const recipes = new Map(CLASSICS.map((c) => [c.id, c]));
 const frame = (id: string): Classic => must(FRAMES.find((f) => f.id === id));
 
 describe('the shipped frames', () => {
-  test('there are thirteen, each a base marked as a frame, with an id no recipe has', () => {
+  test('there are fourteen, each a base marked as a frame, with an id no recipe has', () => {
     expect(FRAMES.map((f) => f.id)).toEqual([
       'burger-plate',
       'burrito',
       'chana-masala-plate',
       'fried-egg-rice-plate',
+      'grain-salad',
       'kofte-plate',
       'miso-ramen',
       'pizza-margherita',
@@ -77,7 +78,8 @@ describe('the shipped frames', () => {
 
   test('every component says which recipe it is, with that recipe as it is shipped', () => {
     for (const f of FRAMES) {
-      for (const c of f.components ?? []) {
+      // A part that is an ingredient (a grain salad's) says no recipe; test/frame-options.test.ts.
+      for (const c of (f.components ?? []).filter((k) => k.from !== undefined)) {
         const from = must(c.from);
         const recipe = must(recipes.get(from.recipe));
         expect(from.name, `${f.id}/${c.id}`).toEqual(recipe.name);
@@ -262,8 +264,9 @@ describe('the shipped frames', () => {
       expect(kept.ok, f.id).toBe(true);
       if (!kept.ok) continue;
       expect(kept.dish['x-origin']).toEqual({ classic: f.id, own: true, year: 2026 });
+      // A part that is an ingredient comes from the frame itself.
       expect(kept.components.map((c) => c['x-origin'].classic).sort()).toEqual(
-        (f.components ?? []).map((c) => must(c.from).recipe).sort(),
+        (f.components ?? []).map((c) => c.from?.recipe ?? f.id).sort(),
       );
     }
   });

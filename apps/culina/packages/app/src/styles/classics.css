@@ -49,6 +49,12 @@
   display: none;
 }
 
+/* "Choose what goes in": one labelled select per slot, the select a full-width field. */
+.filling-choice {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+
 .recipe-block h2 {
   margin: var(--sp-4) 0 var(--sp-2);
 }

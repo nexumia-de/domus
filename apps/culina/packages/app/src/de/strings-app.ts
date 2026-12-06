@@ -54,6 +54,8 @@ export const appStringsDe: typeof appStrings = {
     starch: 'Stärke',
     side: 'Beilage',
     soup: 'Suppe',
+    vegetable: 'Gemüse',
+    herb: 'Kräuter',
     // Die Rollen der Verhältniskarten.
     flour: 'Mehl',
     water: 'Wasser',

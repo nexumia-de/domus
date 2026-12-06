@@ -1438,7 +1438,7 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   leaves the rest of the end as it is (the day line, a verdict line being
   typed). The dish page then shows the next point, or none.
 - **Shipped dishes with a point.** With nothing learned, 110 of the 134
-  shipped recipes and 13 of the 13 frames get one (the rest name no technique);
+  shipped recipes and 14 of the 14 frames get one (the rest name no technique);
   the count is pinned in `test/learning-point.test.ts`, so a new dish that
   changes it makes the test fail until this line is updated.
 - **Not here:** no model, no choice by the day or by chance, not in the
@@ -3161,6 +3161,42 @@ view logic is in `src/classics/` (no DOM), the screens in
   (`test/fixtures/classics-example.json`) on `globalThis.__culinaContent`
   before it loads (`src/classics/content.ts`); without that query nothing is
   read from there.
+
+## Frameworks: a slot of ingredients
+
+Since 2026-12-06 (issue 68, [frameworks](decisions/frameworks.md), point 1;
+[format](classic-format.md#a-slot-of-ingredients)). A frame slot may be a
+role with a share by weight and a choice of catalogue ingredients; the
+first shipped one is the grain salad (grain, vegetables, herbs, salt and
+the mustard vinaigrette).
+
+- **The dish screen** lists the ingredient of each such slot as a line
+  with its grams and without a heading, first; a recipe in the frame (the
+  vinaigrette) keeps its heading. For 2 portions the grain salad shows
+  120 g pearl barley, 280 g cucumber, 20 g parsley and 2 g salt.
+- **"Choose what goes in"** offers each slot with more than one option as
+  it offers a recipe's alternatives; the line and its grams follow the
+  choice, and the portions scale it. A slot with one option (the salt)
+  offers nothing. The choice lasts while the app is open, as every frame
+  choice. The select is a full-width field 44 px high (it was a bare
+  select of 19 px inside a bordered label, for every frame; the layout
+  check of `e2e/grain-salad.mjs` found it).
+- **The source section** says that the shares by weight, the amounts and
+  the options are the app's own, written by an AI model, read a second
+  time by another AI session, and that nobody cooked it; it lists the
+  recipes the frame takes (the vinaigrette) with their sources.
+- **"Without meat and fish"** judges each option as the filter judges an
+  ingredient (`meatFreeWithOptions`, `src/characters/frame-options.ts`):
+  the frame's flag for its recipe parts, and for its ingredients the
+  catalogue (`meatFreeOf`). Everything else that reads the frame's flag
+  (the Linux dish page, "What it can become") gets the recipe parts only;
+  `test/frame-options.test.ts` pins that the two agree for every shipped
+  frame and filling, so a frame with an option of meat or fish fails it.
+- **Tests**: `test/frame-options.test.ts` (the derived amounts for 4 and 2
+  persons, the build's refusals, the thirteen older frames byte for byte,
+  the filter), `e2e/grain-salad.mjs` (English and German at 360 px).
+  Not proved: that the salad tastes right (nobody cooked it), a real
+  phone.
 
 # Language
 

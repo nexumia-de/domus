@@ -108,9 +108,9 @@ describe('every copy kept unchanged is judged like its shipped dish', () => {
         }
       }
       expect(differ).toEqual([]);
-      // 132 files kept twice; 15 cannot be kept (a `wanted` line). A smaller count means files
+      // 133 files kept twice; 15 cannot be kept (a `wanted` line). A smaller count means files
       // were not read, and the test would prove less.
-      expect(kept).toBe(264);
+      expect(kept).toBe(266);
     },
   );
 
@@ -132,7 +132,7 @@ describe('every copy kept unchanged is judged like its shipped dish', () => {
       }
     }
     expect(differ).toEqual([]);
-    expect(fillings).toBe(14);
+    expect(fillings).toBe(25);
   });
 });
 
