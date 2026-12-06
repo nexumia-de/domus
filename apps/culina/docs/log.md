@@ -1,12 +1,14 @@
 # Log
 
-## 2026-12-03 (variety, issue 73)
+## 2026-12-06 (variety, issue 73; written 2026-12-03)
 
 - **Built** ([behaviour](behaviour.md#variety)): the part Variety of the Notebook at `#/variety`: this year's cooked dishes by cuisine, frame and technique, and "Not for a long time" with a link to the dishes of each value. Derived from the days kept, the steps and the one dish filter; nothing stored; `varietyOf` in the engine takes `today`.
 - **Decided by the agent**, for the owner's review: "this year" is the last 12 months, not the calendar year; "not for a long time" is more than 3 months (both constants in the engine); the one dish filter applies; the part sits in the Notebook as a third tab until issue 50 gives a profile place; a frame is counted as the shipped frame a dish is or was kept from.
-- **Built on** the technique pages of issue 72 (pull request 120, not merged when this was written): the dish-to-technique derivation is theirs, not copied.
+- **Built on** the technique pages of issue 72 (pull request 120, merged into `main` since): the dish-to-technique derivation is theirs, not copied.
 - **Changed on the way**: the links of the Notebook's part row take the room their words need (`flex: 1 1 auto`); with three parts, "Components" broke inside the word at 360 px.
 - **Tests**: `vectors/variety` (9 vectors, a year of days on a fixed `today`, controls with no day, no dish, only old days, only recent days), `test/variety.test.ts`, `e2e/variety.mjs` (English and German at 360 px). Screenshots at 360 px (light, dark, German, empty) and 1000 px.
+- **Owner**: accepted the look and the choices as they are (answer "a" on pull request 121).
+- **Merged `main`** in the review (the shared frame, pull request 136): Variety said its title as its own `h1` and not through `pageHead`, so the frame's header stayed empty and the page had two `h1`; `e2e/variety.mjs` aborted on that ("strict mode violation", on `2870ee6b`) and passes with the fix, with `e2e/navigation.mjs` (396 checks). The variety and Notebook list screenshots were taken again with the frame.
 
 ## 2026-12-06 (native "Without shopping", issue 84)
 

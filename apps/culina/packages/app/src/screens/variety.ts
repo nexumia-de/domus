@@ -13,6 +13,7 @@ import { withoutShoppingNow } from '../dishes/without-shopping';
 import { cookedByFamily, cookedDishes, listDishes, localToday } from '../notebook';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import { practisingDishes } from '../techniques/dishes';
 import { varietyDishes } from '../variety/dishes';
@@ -151,8 +152,9 @@ const section = (
 
 export const varietyScreen = (): HTMLElement => {
   const lang = currentLang();
+  pageHead({ title: t.title });
   const screen = el('section', 'screen variety-screen');
-  screen.append(el('h1', undefined, t.title), notebookTabs('variety'));
+  screen.append(notebookTabs('variety'));
   const filter = currentDishFilter();
   const staples = filter.noShopping === true ? withoutShoppingNow() : undefined;
   const today = localToday();
