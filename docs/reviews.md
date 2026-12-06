@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-06: review of pull request 141 (Culina: frameworks, issue 68)
+
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 68 and the rules, `check:culina`, `boundaries`, format, the full `npm run e2e -w culina` (passed), `npm run smoke -w @culina/linux` (passed), `npm run interact -w @culina/linux` (the 4 failures of issue 130, as on `main`), the grain salad page on the web (360 px, English and German) and in the native app under Broadway (lines without a heading, "Choose what goes in", the source section).
+- **Findings, fixed**: the required check "culina / Changelog" was red, no fragment; a slot with `options` and a plain `ingredient` or `amount` built without a word and dropped them (now refused, test in `test/frame-options.test.ts`, fails without the fix); the note said "pearled barley", the line "Pearl barley".
+- **Findings, left**: "For the dish" repeats the parts' names on every frame (also the burrito on `main`), so on the grain salad four of its five lines repeat the plain lines above (issue 142).
+- **Not verified by anyone**: the taste, a real phone, a screen reader.
+
 ## 2026-12-06: frameworks, a frame slot of ingredients with a share (Culina, issue 68)
 
 - **Written by**: two sessions of one model (Claude Code, Opus 5.5). A first session (2026-12-04, stopped unfinished, its work left in a stash) wrote the format and build (`options`, `parts` as a share, `perPerson`, `gramsPerPerson`, `slotGrams`, the refusals), `meatFreeWithOptions`, the first grain salad and `test/frame-options.test.ts`. The lead (2026-12-06) took that over onto `main`, fixed two wrong expectations in that test, and wrote the rest: the framework's source text and `check.note`, the ingredient parts as lines without a heading (web and Linux), the 44 px select of "Choose what goes in", four kitchen names, the guard test of the frame's flag, `e2e/grain-salad.mjs`, the counts, the screenshots and the docs.

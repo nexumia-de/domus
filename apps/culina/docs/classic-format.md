@@ -603,7 +603,7 @@ The dish screen lists such a component as a line without a heading.
 
 **The build refuses**, with every reason: an option id the catalogue does
 not have, an option named twice, an empty `options`, a slot with
-`options` and recipe parts, a share that is not a number above zero, a
+`options` and recipe parts or a plain `ingredient` or `amount`, a share that is not a number above zero, a
 slot with both or neither of `parts` and `perPerson`, a `perPerson`
 that is no amount above zero with a unit, and shares without a `gramsPerPerson` above
 zero. A frame of recipe parts only builds as before, byte for byte

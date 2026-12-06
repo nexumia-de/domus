@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06 (review of pull request 141, issue 68)
+
+- **Changed in review**: the build also refuses a slot with `options` and a plain `ingredient` or `amount`, which it used to drop without a word (`compose-frames.mjs`, `test/frame-options.test.ts`); the grain salad's note says "pearl barley" as its line does; a changelog fragment for the native app (`packages/linux/changelog.d/grain-salad-68.feature.md`).
+
 ## 2026-12-06 (frameworks: a frame slot of ingredients with a share, issue 68)
 
 - **Built** ([format](classic-format.md#a-slot-of-ingredients), [behaviour](behaviour.md#frameworks-a-slot-of-ingredients), [frameworks](decisions/frameworks.md) point 1): a frame slot may hold `options` (catalogue ingredient or group ids, the first the default) and `parts`, its share of the frame's `gramsPerPerson`, or `perPerson` for a seasoning; the build (`compose-frames.mjs`, `slotGrams`) derives the grams and makes each option a component of one line with the slot's role, so the other options are alternatives by the rule of a base and Keep, Swap, the finder and "Only with what I have" are unchanged. The build refuses an unknown option, a slot with options and recipe parts, a share that is not above zero, and five more, each with its reason.

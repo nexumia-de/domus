@@ -195,6 +195,15 @@ describe('the build refuses what it cannot derive, each with its reason', () => 
     ]);
   });
 
+  test('a slot with options and a plain ingredient or amount, which the build would drop', () => {
+    expect(problemsOf(withSlots(slot({ ingredient: CUCUMBER })))).toEqual([
+      'slots[0]: has options and an ingredient or amount',
+    ]);
+    expect(problemsOf(withSlots(slot({ amount: { value: 100, unit: 'g' } })))).toEqual([
+      'slots[0]: has options and an ingredient or amount',
+    ]);
+  });
+
   test.each([[0], [-1], [Number.NaN], ['2'], [null]])(
     'parts that are not positive: %s',
     (parts) => {

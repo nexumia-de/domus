@@ -34,12 +34,14 @@ const nameOfRecord = (record) => ({
 
 /**
  * The reasons a slot with `options` cannot be built, empty when it can: its options are known
- * catalogue ids, it holds no recipe parts, and it has exactly one of `parts` (a share) and
+ * catalogue ids, it holds no recipe parts and no plain ingredient or amount, and it has exactly one of `parts` (a share) and
  * `perPerson` (a starting amount, for a seasoning).
  */
 const optionProblems = (slot, catalogue) => {
   const problems = [];
   if (Array.isArray(slot.parts)) problems.push('has options and recipe parts');
+  if (slot.ingredient !== undefined || slot.amount !== undefined)
+    problems.push('has options and an ingredient or amount');
   if (!Array.isArray(slot.options) || slot.options.length === 0)
     return [...problems, 'options is not a list of at least one ingredient'];
   const seen = new Set();
