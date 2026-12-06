@@ -1,0 +1,37 @@
+{
+  "id": "no-day-kept",
+  "description": "Dishes without a day count for nothing, however much else they state",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "cuisine": "it",
+        "frame": "taco-frame",
+        "techniques": ["sear"]
+      },
+      {
+        "day": "not-a-day",
+        "cuisine": "fr",
+        "techniques": ["bake"]
+      }
+    ]
+  },
+  "expected": {
+    "cooked": false,
+    "cuisines": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [],
+      "notForLong": []
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

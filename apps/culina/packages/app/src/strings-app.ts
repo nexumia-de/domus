@@ -1,7 +1,9 @@
 /** Every visible text of the app, English: the canonical set. `strings.ts` chooses the language. */
 import { classicsStrings, pairingStrings, stagesStrings } from './strings-classics';
 import { cookStrings } from './strings-cook';
+import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
+import { cookingStrings } from './strings-cooking';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
@@ -46,6 +48,8 @@ export const appStrings = {
     starch: 'Starch',
     side: 'Side',
     soup: 'Soup',
+    vegetable: 'Vegetables',
+    herb: 'Herbs',
     // The roles of the ratio cards.
     flour: 'Flour',
     water: 'Water',
@@ -953,6 +957,7 @@ export const appStrings = {
   stock: stockStrings,
   handOver: handOverStrings,
   cook: cookStrings,
+  variety: varietyStrings,
   classics: classicsStrings,
   // The one filter over every dish (browse/filter.ts): the list, the finder and the pick.
   browse: {
@@ -1025,6 +1030,7 @@ export const appStrings = {
   },
   nutrition: nutritionStrings,
   pairing: pairingStrings,
+  cooking: cookingStrings,
   stages: stagesStrings,
   taste: tasteStrings,
   // Texts for the store's error codes; the editing screens show them.

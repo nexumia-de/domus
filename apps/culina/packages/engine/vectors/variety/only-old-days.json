@@ -1,0 +1,48 @@
+{
+  "id": "only-old-days",
+  "description": "Cooked, but only before the last twelve months: nothing this year, everything under 'not for a long time'",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "day": "2024-05-01",
+        "cuisine": "it",
+        "frame": "taco-frame",
+        "techniques": ["sear"]
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [],
+      "notForLong": [
+        {
+          "id": "it",
+          "last": "2024-05-01"
+        }
+      ]
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": [
+        {
+          "id": "taco-frame",
+          "last": "2024-05-01"
+        }
+      ]
+    },
+    "techniques": {
+      "thisYear": [],
+      "notForLong": [
+        {
+          "id": "sear",
+          "last": "2024-05-01"
+        }
+      ]
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

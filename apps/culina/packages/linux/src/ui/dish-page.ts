@@ -133,7 +133,9 @@ export function dishPage(ui: Ui, id: string): Page {
       group.add_row(row);
     };
     if (shown.frameParts !== undefined) {
-      line(s.classics.frameSource);
+      const framework = shown.frameOptions === true;
+      line(framework ? s.classics.frameworkSource : s.classics.frameSource);
+      if (framework && shown.frameParts.length > 0) line(s.classics.frameworkParts);
       for (const part of shown.frameParts)
         line(
           part.source.own === true
@@ -146,7 +148,7 @@ export function dishPage(ui: Ui, id: string): Page {
               ),
         );
       line(s.classics.ownPersons(persons.value));
-      line(s.classics.frameChecked);
+      line(framework ? s.classics.frameworkChecked : s.classics.frameChecked);
     } else if (source.own === true) {
       line(s.classics.ownSource);
       line(s.classics.ownPersons(persons.value));
@@ -213,8 +215,11 @@ export function dishPage(ui: Ui, id: string): Page {
     ingredients.add(lists);
     body.append(ingredients);
     const several = shown.components.length > 1;
+    // A framework's ingredient parts: lines without a heading, first, as on the web.
+    const plain = shown.components.filter((c) => c.plain === true).flatMap((c) => c.lines);
+    if (plain.length > 0) lists.append(lineList(ui, plain));
     for (const component of shown.components) {
-      if (component.lines.length === 0) continue;
+      if (component.lines.length === 0 || component.plain === true) continue;
       const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
       if (several) box.append(text(component.name, 'heading'));
       box.append(lineList(ui, component.lines));

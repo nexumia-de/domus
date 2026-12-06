@@ -22,8 +22,8 @@ const openFilter = async (page) => {
 const TEXT = {
   en: {
     locale: 'en-US',
-    frames: 'Put together · 13 dishes',
-    mainFrames: 'Put together · 12 dishes',
+    frames: 'Put together · 14 dishes',
+    mainFrames: 'Put together · 13 dishes',
     main: 'Main course · 38 dishes',
     course: 'Course',
     mainOption: 'Main course',
@@ -40,8 +40,8 @@ const TEXT = {
   },
   de: {
     locale: 'de-DE',
-    frames: 'Zusammengestellt · 13 Gerichte',
-    mainFrames: 'Zusammengestellt · 12 Gerichte',
+    frames: 'Zusammengestellt · 14 Gerichte',
+    mainFrames: 'Zusammengestellt · 13 Gerichte',
     main: 'Hauptgericht · 38 Gerichte',
     course: 'Gang',
     mainOption: 'Hauptgericht',
@@ -90,9 +90,9 @@ const oneLanguage = async (browser, server, lang) => {
     );
   check(
     counts.every(([rows, said, labelled]) => rows === said && rows > 0 && labelled) &&
-      counts.reduce((n, [rows]) => n + rows, 0) === 120 &&
-      (await page.locator('.dish-row').count()) === 120,
-    `${label}: every group says how many it holds, none is empty, 120 rows in all (${JSON.stringify(counts)})`,
+      counts.reduce((n, [rows]) => n + rows, 0) === 121 &&
+      (await page.locator('.dish-row').count()) === 121,
+    `${label}: every group says how many it holds, none is empty, 121 rows in all (${JSON.stringify(counts)})`,
   );
   const firstGroup = await page
     .locator('.dish-group')
@@ -100,7 +100,7 @@ const oneLanguage = async (browser, server, lang) => {
     .locator('.entry-name')
     .allInnerTexts();
   check(
-    firstGroup.includes('Tacos') && firstGroup.length === 13,
+    firstGroup.includes('Tacos') && firstGroup.length === 14,
     `${label}: the tacos are among the frames (${firstGroup.join(', ')})`,
   );
   await layout(page, label);
@@ -113,7 +113,7 @@ const oneLanguage = async (browser, server, lang) => {
     two.length === 2 &&
       two[0] === t.mainFrames &&
       two[1] === t.main &&
-      (await page.locator('.dish-count').innerText()) === t.count(50),
+      (await page.locator('.dish-count').innerText()) === t.count(51),
     `${label}: main course leaves the frames and the main courses (${two.join(' | ')})`,
   );
   // Soup leaves two groups too: the soup frame stays among the frames, not in its course.
@@ -136,7 +136,7 @@ const oneLanguage = async (browser, server, lang) => {
   await page.getByLabel(t.order, { exact: true }).selectOption({ label: t.useUp });
   check(
     (await page.locator('.dish-group-heading').count()) === 0 &&
-      (await page.locator('.dish-row').count()) === 120,
+      (await page.locator('.dish-row').count()) === 121,
     `${label}: Use up first is one flat list of every dish`,
   );
   await page.getByLabel(t.order, { exact: true }).selectOption({ label: t.byName });
@@ -200,7 +200,7 @@ const keptFrame = async (browser, server) => {
       );
   const tacos = await groupOf('Tacos');
   check(
-    same(tacos, ['Put together · 14 dishes', 'Put together · 14 dishes']),
+    same(tacos, ['Put together · 15 dishes', 'Put together · 15 dishes']),
     `${label}: the kept tacos stand under Put together beside the shipped ones (${tacos.join(' | ')})`,
   );
   const gratin = await groupOf('Potato gratin, Dauphiné style');
@@ -220,7 +220,7 @@ const keptFrame = async (browser, server) => {
   await page.locator('.dish-group').first().waitFor();
   const edited = await groupOf('Tacos');
   check(
-    same(edited, ['Put together · 14 dishes', 'Put together · 14 dishes']),
+    same(edited, ['Put together · 15 dishes', 'Put together · 15 dishes']),
     `${label}: the kept tacos, edited and saved, still stand under Put together (${edited.join(' | ')})`,
   );
   // A kept copy is judged like its shipped dish (docs/dish-characters.md): the kept pizza and the

@@ -568,7 +568,7 @@ test("Cook's list by name stands in the web app's groups, the frames first; Use 
   expect(ids.slice(1)).toEqual(GROUP_COURSES.filter((course) => ids.includes(course)));
   expect(groups.flatMap((group) => group.rows).length).toBe(view.rows.length);
   expect(must(groups[0]).rows.every((row) => row.entry.frame === true)).toBe(true);
-  expect(must(groups[0]).rows.length).toBe(13);
+  expect(must(groups[0]).rows.length).toBe(14);
   // In a course's group the row no longer carries its course (the heading says it); a frame does.
   expect(must(groups[1]).rows.every((row) => row.meta.course === undefined)).toBe(true);
   expect(must(groups[0]).rows.every((row) => row.meta.course !== undefined)).toBe(true);

@@ -67,6 +67,12 @@ export const classicsStrings = {
     `${name}: after ${author}, ${title} (${year}).`,
   frameChecked:
     'Each part was read a second time. Nobody read the combination as a whole, and nobody has cooked it.',
+  /** A framework: a frame with ingredient slots (docs/decisions/frameworks.md). */
+  frameworkSource:
+    'Put together by this app: the shares by weight, the amounts and the options are its own, written by an AI model.',
+  frameworkParts: 'The recipes it takes, each a recipe of its own:',
+  frameworkChecked:
+    'Read a second time by another AI session, as each recipe it takes. Nobody of the project has cooked it.',
   personsStated: (n: number): string => `The source gives its amounts for ${n} persons.`,
   personsSettled: (n: number): string => `The source names no number; we took ${n} persons.`,
   portionsLabel: 'Portions',

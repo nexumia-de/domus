@@ -1,0 +1,29 @@
+{
+  "id": "months-before",
+  "description": "The same day some months earlier; a shorter month gives its last day, leap years count",
+  "inputs": {
+    "kind": "variety_months_before",
+    "cases": [
+      ["2026-12-03", 12],
+      ["2026-12-03", 3],
+      ["2026-05-31", 3],
+      ["2028-05-31", 3],
+      ["2026-01-15", 3],
+      ["2028-02-29", 12],
+      ["2026-03-31", 1]
+    ]
+  },
+  "expected": {
+    "days": [
+      "2025-12-03",
+      "2026-09-03",
+      "2026-02-28",
+      "2028-02-29",
+      "2025-10-15",
+      "2027-02-28",
+      "2026-02-28"
+    ]
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

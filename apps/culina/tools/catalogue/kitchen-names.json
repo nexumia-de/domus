@@ -179,6 +179,10 @@
       "en": "White mushrooms",
       "de": "Champignons"
     },
+    "fdc-169276": {
+      "en": "Radishes",
+      "de": "Radieschen"
+    },
     "fdc-169282": {
       "en": "Edamame",
       "de": "Edamame"
@@ -216,6 +220,14 @@
     "fdc-169698": {
       "en": "Cornstarch",
       "de": "Speisestärke"
+    },
+    "fdc-169699": {
+      "en": "Couscous",
+      "de": "Couscous"
+    },
+    "fdc-169702": {
+      "en": "Millet",
+      "de": "Hirse"
     },
     "fdc-169714": {
       "en": "Rice flour",
@@ -350,6 +362,10 @@
     "fdc-170172": {
       "en": "Coconut milk",
       "de": "Kokosmilch"
+    },
+    "fdc-170284": {
+      "en": "Pearl barley",
+      "de": "Perlgraupen"
     },
     "fdc-170379": {
       "en": "Broccoli",

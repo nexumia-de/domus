@@ -29,6 +29,13 @@ export const cookListScreen = (): HTMLElement => {
   head.append(stock);
   section.append(head);
   pageHead({ title: t.title });
+  const now = el('a', 'btn cooking-entry');
+  now.href = hashFor('cook', undefined, 'now');
+  now.append(
+    el('span', 'cooking-entry-name', strings.cooking.entry),
+    el('span', 'muted cooking-entry-hint', strings.cooking.entryHint),
+  );
+  section.append(now);
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
   else {

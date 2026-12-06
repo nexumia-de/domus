@@ -327,8 +327,9 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       const box = el('section', 'filling-choices');
       box.append(el('h2', undefined, t.fillingHeading));
       for (const choice of choices) {
-        const label = el('label', 'field filling-choice');
-        const select = el('select');
+        // The label wraps the control; the select is the field (44 px high), as on Cook's filter.
+        const label = el('label', 'filling-choice');
+        const select = el('select', 'field');
         select.dataset['slot'] = String(choice.slotIndex);
         for (const option of choice.options) {
           const item = el('option', undefined, option.name);
