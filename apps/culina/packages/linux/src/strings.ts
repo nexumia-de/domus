@@ -25,6 +25,8 @@ export interface Texts extends SharedTexts {
     undo: string;
   };
   preferencesText: { spacesIntro: string };
+  /** Under "Without shopping" when no staple is set up: where staples come from. */
+  filter: { staplesWhere: string };
   failure: SharedTexts['failure'] & { store: string; content: string };
   about: { comments: string; data: string; dataNotice: string };
 }
@@ -60,6 +62,10 @@ export const textsEn: Texts = {
   preferencesText: {
     spacesIntro:
       'A space is a household, or this device alone. Each space has its own stock. A space can be created here; it is shared from the Household app in a browser, and this app joins one by its invitation link.',
+  },
+  filter: {
+    staplesWhere:
+      'Staples are set up in the web app under “Your staples” and come here through a shared space.',
   },
   failure: {
     ...sharedEn.failure,
@@ -105,6 +111,10 @@ export const textsDe: Texts = {
   preferencesText: {
     spacesIntro:
       'Ein Space ist ein Haushalt oder dieses Gerät allein. Jeder Space hat seinen eigenen Vorrat. Ein Space kann hier angelegt werden; geteilt wird er in der App Haushalt im Browser, und diese App tritt einem über seinen Einladungslink bei.',
+  },
+  filter: {
+    staplesWhere:
+      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Space hierher.',
   },
   failure: {
     ...sharedDe.failure,

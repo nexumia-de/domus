@@ -2,7 +2,7 @@
 // alone allow. On the real shipped files and the real catalogue (fetched through a stubbed
 // `fetch`), with a stock written here. Not proved: a browser (e2e/without-shopping.mjs), a stock
 // read from a storage (the source is built by hand; `withoutShoppingNow` reads the notebook's),
-// the native screens, which do not offer the choice.
+// the native app (its session is tested in packages/linux/test/session.test.ts).
 import { afterAll, afterEach, beforeAll, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
