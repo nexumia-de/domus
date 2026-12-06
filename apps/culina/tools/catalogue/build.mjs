@@ -123,7 +123,8 @@ export const buildRows = (foods, release, refuse = new Map(), wikidata = undefin
 
 /**
  * Entries with the kitchen names added as `x-kitchen` (kitchen-names.json: the name a cook writes,
- * in English and German). The entry's `name` and `names` stay; an id the catalogue lacks is
+ * in English and German, and `piece`, what it is called when counted, where the file has one).
+ * The entry's `name` and `names` stay; an id the catalogue lacks is
  * reported. The input is not changed.
  */
 export const mergeKitchenNames = (ingredients, kitchen) => {
@@ -131,7 +132,15 @@ export const mergeKitchenNames = (ingredients, kitchen) => {
   const unknown = Object.keys(kitchen.names).filter((id) => !known.has(id));
   const rows = ingredients.map((row) => {
     const own = kitchen.names[row.id];
-    return own === undefined ? row : { ...row, 'x-kitchen': { en: own.en, de: own.de } };
+    if (own === undefined) return row;
+    return {
+      ...row,
+      'x-kitchen': {
+        en: own.en,
+        de: own.de,
+        ...(own.piece === undefined ? {} : { piece: own.piece }),
+      },
+    };
   });
   return { ingredients: rows, unknown };
 };

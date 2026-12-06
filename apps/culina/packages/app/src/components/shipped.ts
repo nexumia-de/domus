@@ -6,6 +6,7 @@
 // no arithmetic of its own. Pure: no DOM.
 import { componentsReached, pickText, wantedLines } from '@culina/engine';
 import type { Classic, Lang, Technique } from '@culina/engine';
+import type { NounOf } from '../classics/amounts';
 import { cookView, type StepView } from '../classics/cook-view';
 import { dishView, type DishView, type LineView, type NameOf } from '../classics/dish-view';
 
@@ -89,6 +90,7 @@ export type ShippedViewResult = { ok: true; view: ShippedView } | { ok: false; c
  * @param nameOf - The name of a catalogue ingredient.
  * @param known - The techniques the app knows.
  * @param learned - The techniques the user marked as learned.
+ * @param nounOf - What a counted ingredient is called; see `dishView`.
  * @returns The view, `unknown-component`, or the engine's error code.
  */
 export function shippedView(
@@ -99,14 +101,15 @@ export function shippedView(
   nameOf: NameOf,
   known: readonly Technique[],
   learned: ReadonlySet<string>,
+  nounOf?: NounOf,
 ): ShippedViewResult {
   const all = classic.components ?? [];
   const index = all.findIndex((c) => c.id === componentId);
   const source = all[index];
   if (source === undefined) return { ok: false, code: 'unknown-component' };
-  const dish = dishView(classic, portions, lang, nameOf);
+  const dish = dishView(classic, portions, lang, nameOf, nounOf);
   if (!dish.ok) return dish;
-  const cooked = cookView(classic, portions, lang, nameOf, known, learned);
+  const cooked = cookView(classic, portions, lang, nameOf, known, learned, nounOf);
   if (!cooked.ok) return cooked;
   // cookView lists the steps of every component in file order: this component's follow those before it.
   const before = all.slice(0, index).reduce((n, c) => n + (c.steps?.length ?? 0), 0);

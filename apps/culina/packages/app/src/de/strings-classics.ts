@@ -153,6 +153,7 @@ export const classicsStringsDe: typeof classicsStrings = {
   doneHeading: 'Fertig gekocht',
   doneText: 'Du kannst das Gericht in deinem Notizbuch behalten und nach Belieben ändern.',
   keepButton: 'In mein Notizbuch übernehmen',
+  copyButton: 'In mein Notizbuch kopieren, um es zu ändern',
   keepWorking: 'Gericht wird übernommen…',
   keepNote: 'Es wird Version 1 deines eigenen Gerichts, mit genannter Quelle.',
   keepCannot: (names: string): string =>

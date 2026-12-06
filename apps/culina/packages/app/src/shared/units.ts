@@ -30,14 +30,30 @@ export const fraction = (n: number, lang: Lang = appLang): string => {
 };
 
 /**
- * Pieces as shown: to a whole or a half, with the exact count quietly beside where they differ.
- * "5½ Stück (5,33)". The exact count stays the one in sums and nutrition.
+ * A piece count as a cook says it, without the unit: below one piece in quarters ("¼", "¾"), then
+ * in halves ("1½", "5"), "a little" below an eighth. The exact count stays the one in sums and
+ * nutrition; it is not written beside, since a piece is cut by eye.
+ */
+export const piecesFigure = (count: number): string => {
+  const shown = roundPieces(count);
+  if (!shown.ok) return formatNumber(count, 2);
+  return shown.value === 0 ? strings.aLittle : fraction(shown.value);
+};
+
+/** Whether a piece count reads in the plural: more than one piece once rounded for display. */
+export const piecesMany = (count: number): boolean => {
+  const shown = roundPieces(count);
+  return shown.ok ? shown.value > 1 : count > 1;
+};
+
+/**
+ * Pieces as shown where the entry has no noun: the figure and "pcs" ("5½ pcs", "¼ pcs"); "a
+ * little" stands alone.
  */
 export const piecesText = (count: number): string => {
   const shown = roundPieces(count);
   if (!shown.ok) return writtenAmount({ value: count, unit: 'count' });
-  const text = `${fraction(shown.value)} ${unitName('count')}`;
-  return shown.exact ? text : strings.exactBeside(text, formatNumber(count, 2));
+  return shown.value === 0 ? strings.aLittle : `${fraction(shown.value)} ${unitName('count')}`;
 };
 
 /**
@@ -54,7 +70,7 @@ export const measureText = (ml: number, measure: HouseholdMeasure): string => {
 };
 
 /**
- * An amount written in a unit, scaled by a factor, as shown: pieces to the half, every other unit
+ * An amount written in a unit, scaled by a factor, as shown: pieces as `piecesText` shows them, every other unit
  * as a number with its name. For a line that cannot be weighed, so it keeps its own unit.
  */
 export const scaledWritten = (amount: { value: number; unit: string }, factor: number): string =>

@@ -227,6 +227,7 @@ export const appStringsDe: typeof appStrings = {
     favouriteRemove: 'Aus den Favoriten entfernen',
     favouriteAdded: 'Zu den Favoriten hinzugefügt.',
     favouriteRemoved: 'Aus den Favoriten entfernt.',
+    favouriteHint: 'Der Stern: Favorit für Kochen.',
     originOwn: 'In meinem Notizbuch',
     originShipped: 'Mit der App geliefert',
     fromStock: (name: string): string => `Aus dem Vorrat: ${name}`,
@@ -1074,5 +1075,6 @@ export const appStringsDe: typeof appStrings = {
     'count-one': 'Stück',
     percent: '%',
   },
+  aLittle: 'etwas',
   exactBeside: (shown: string, exact: string): string => `${shown} (${exact})`,
 };

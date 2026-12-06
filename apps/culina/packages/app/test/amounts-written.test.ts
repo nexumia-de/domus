@@ -131,10 +131,16 @@ test('B: an unweighed component with a line that cannot be weighed is scaled by 
   expect(page[0]?.lines[0]?.amount).toBe('161 g');
 });
 
-test('C: pieces to a whole or a half with the exact count beside; spoons as the spoon', () => {
-  expect(piecesText(5.333333333)).toBe('5½ pcs (5.33)');
+test('C: pieces in quarters below one and halves from one, no exact count; spoons as the spoon', () => {
+  expect(piecesText(5.333333333)).toBe('5½ pcs');
   expect(piecesText(4)).toBe('4 pcs');
-  expect(piecesText(0.2)).toBe('½ pcs (0.2)');
+  expect(piecesText(0.2)).toBe('¼ pcs');
+  expect(piecesText(0.7)).toBe('¾ pcs');
+  expect(piecesText(0.9)).toBe('1 pcs');
+  expect(piecesText(1.3)).toBe('1½ pcs');
+  // Below an eighth "a little" stands alone: "a little pcs" is no phrase.
+  expect(piecesText(0.1)).toBe('a little');
+  expect(piecesText(0.125)).toBe('¼ pcs');
   expect(amountText({ value: 7.393382391, unit: 'ml' }, 'tbsp')).toBe('½ tbsp');
   expect(amountText({ value: 236.5882365, unit: 'ml' }, 'cup')).toBe('1 cup');
   expect(amountText({ value: 1.642973864583, unit: 'ml' }, 'tsp')).toBe('¼ tsp (1.6 ml)');

@@ -787,6 +787,20 @@ the project's own, written by an AI model and read by another agent (five
 were changed), a judgement: `tools/catalogue/kitchen-names.json`, merged by
 the generator, with its SHA-256 in the envelope (`kitchenNamesDataset`).
 
+- **Piece names (since 2026-12-06, issue 55).** An entry that a recipe counts
+  in pieces may also carry `x-kitchen.piece`: `{ en: { one, many }, de: { one,
+many } }` ("Onion" / "Onions", "Zwiebel" / "Zwiebeln"), written by an AI
+  model in the same file (`piece` beside `en` and `de`), a judgement. The dish
+  page writes the figure and this noun in place of "pcs" and the name ("½
+  Onion"); `test/piece-names.test.ts` fails when a shipped recipe counts an
+  ingredient that has none, except ground cloves (the source means whole ones,
+  the catalogue has only ground, and a noun "clove" would claim the other
+  food: that line keeps "pcs"). 30 entries have one. Where the count is a part
+  of the food the noun says it ("Lemon, juiced", "Egg white", "Garlic clove");
+  a head or a stalk where a recipe counts those ("Head of lettuce", "Celery
+  stalk"). The generated file is merged offline by
+  `tools/catalogue/merge-kitchen-names.mjs` when only this file changed.
+  Not verified: no cook read the nouns.
 - **Shown, not renamed.** `displayName` (`src/shared/names.ts`) shows the
   kitchen name wherever an ingredient is named, in both languages; the
   entry's `name` and `names` stay what they are, and a search finds the

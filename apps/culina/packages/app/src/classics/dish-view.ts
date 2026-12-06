@@ -3,7 +3,7 @@
 import { deriveClassic, pickText } from '@culina/engine';
 import type { Classic, DerivedLine, DerivedRange, Lang } from '@culina/engine';
 import { strings } from '../strings';
-import { lineAmountText } from './amounts';
+import { countedLine, lineAmountText, type NounOf } from './amounts';
 
 const t = strings.classics;
 
@@ -73,6 +73,7 @@ const rangeOf = (ranges: readonly DerivedRange[], componentId: string | undefine
  * @param portions - Portions wanted, above zero.
  * @param lang - The content language.
  * @param nameOf - The name of a catalogue ingredient.
+ * @param nounOf - What a counted ingredient is called ("Onion"); without it a counted line keeps "pcs".
  * @returns The view, or the engine's error code (for example `invalid-portions`).
  */
 export function dishView(
@@ -80,6 +81,7 @@ export function dishView(
   portions: number,
   lang: Lang,
   nameOf: NameOf,
+  nounOf?: NounOf,
 ): DishViewResult {
   const derived = deriveClassic(classic, { portions, lang });
   if (!derived.ok) return { ok: false, code: derived.error.code };
@@ -96,11 +98,13 @@ export function dishView(
     settled: boolean,
     optional: boolean,
   ): LineView => {
-    const amount = lineAmountText(line, rangeOf(derived.ranges, componentId, index));
+    const range = rangeOf(derived.ranges, componentId, index);
+    const counted = line.wanted === undefined ? countedLine(line, range, nounOf) : undefined;
+    const amount = counted?.amount ?? lineAmountText(line, range);
     return {
       ...(line.key === undefined ? {} : { key: line.key }),
       ...(line.ref?.kind === 'ingredient' ? { ingredient: line.ref.id } : {}),
-      name: nameFor(line),
+      name: counted?.name ?? nameFor(line),
       ...(amount !== undefined || line.amountWord === undefined
         ? {}
         : { amountWord: line.amountWord === 'as-needed' ? t.asNeeded : t.toTaste }),

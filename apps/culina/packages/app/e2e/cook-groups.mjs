@@ -177,7 +177,7 @@ const keptFrame = async (browser, server) => {
     await open(page, server.origin, `classic/${id}`);
     await page
       .locator('.classic-copy')
-      .getByRole('button', { name: 'Keep in my notebook' })
+      .getByRole('button', { name: 'Copy to my notebook to change it' })
       .click();
     await page.waitForURL(/#\/dishes\//);
     await page.locator('.dish-card .version-lines').waitFor();

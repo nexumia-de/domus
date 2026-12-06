@@ -1,0 +1,14 @@
+{
+  "id": "round-pieces-quarter",
+  "description": "0.2 of a piece shows as a quarter",
+  "inputs": {
+    "kind": "round_pieces",
+    "count": 0.2
+  },
+  "expected": {
+    "value": 0.25,
+    "exact": false
+  },
+  "tolerance": 1e-9,
+  "source": "0.2 / 0.25 = 0.8, rounds to 1 quarter. Display rule (assumption, unverified, no source): pieces below one to the nearest quarter, a count below an eighth is 'a little' (value 0), from one to the nearest half; the exact count is kept for sums."
+}

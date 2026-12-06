@@ -7,7 +7,7 @@ import type { Classic } from '@culina/engine';
 import { classicOf, techniques } from '../classics/content';
 import { keepShippedComponent } from '../classics/keep';
 import { currentLang } from '../classics/lang';
-import { ingredientLabel, loadNames } from '../classics/names';
+import { ingredientLabel, loadNames, pieceNoun } from '../classics/names';
 import { portionsOf, setPortions } from '../classics/session';
 import { roleLabel } from '../components/names';
 import { parseShippedKey, shippedView, type ShippedView } from '../components/shipped';
@@ -107,6 +107,7 @@ export const shippedComponentDetail = (key: string): HTMLElement | undefined => 
       (id) => ingredientLabel(id, lang),
       techniques(),
       learnedSkills(),
+      (id, many) => pieceNoun(id, lang, many),
     );
   let portions = portionsOf(classic.id);
   const first = viewFor(portions);

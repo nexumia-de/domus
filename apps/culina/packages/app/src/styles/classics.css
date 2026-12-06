@@ -476,3 +476,18 @@
 .technique-link {
   margin-bottom: var(--sp-2);
 }
+
+/* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
+   star stays near the name. Beside Cook's or the Notebook's list it is the column after the list. */
+.dish-card {
+  max-width: var(--content-w);
+}
+
+/* What the star is for, one quiet line under the name; and the copy button's long name on one line. */
+.favourite-status {
+  margin-block: 0 var(--sp-1);
+}
+
+.classic-copy .keep-button {
+  font-size: var(--fs-sm);
+}

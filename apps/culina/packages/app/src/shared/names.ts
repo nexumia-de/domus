@@ -7,12 +7,21 @@ import type { Lang } from '@culina/engine';
 /** The language entries of a record, as the ingredient schema defines them. */
 export type NamesByLanguage = Record<string, { name: string; aliases?: string[]; source?: string }>;
 
+/** What a counted entry is called, per language, for one piece and for more ("Onion", "Onions"). */
+export type PieceNames = Record<'en' | 'de', { one: string; many: string }>;
+
 export interface Named {
   name: string;
   names?: NamesByLanguage;
   /** The name a cook writes for a catalogue entry, where the catalogue's own reads like its database. */
-  'x-kitchen'?: { en: string; de: string };
+  'x-kitchen'?: { en: string; de: string; piece?: PieceNames };
 }
+
+/** The noun of a counted entry: "Onion" for one piece or less, "Onions" for more; undefined without one. */
+export const pieceName = (record: Named, lang: Lang, many: boolean): string | undefined => {
+  const names = record['x-kitchen']?.piece?.[lang];
+  return names === undefined ? undefined : many ? names.many : names.one;
+};
 
 /**
  * The name to show: the kitchen name in the language when the record has one ("Olive oil" for

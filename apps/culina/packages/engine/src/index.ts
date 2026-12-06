@@ -9,6 +9,7 @@ export {
   HOUSEHOLD_MEASURES,
   MEASURE_STEP,
   PIECE_STEP,
+  PIECE_STEP_BELOW_ONE,
   roundMass,
   roundMeasure,
   roundPieces,

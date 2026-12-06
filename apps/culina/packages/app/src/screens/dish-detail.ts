@@ -23,7 +23,7 @@ import { asChosen, chooseFilling, fillingChoices, withChoices } from '../classic
 import { classicOf, techniques } from '../classics/content';
 import { currentLang } from '../classics/lang';
 import { learningPoint } from '../classics/learning-point';
-import { catalogueEntries, ingredientLabel, loadNames } from '../classics/names';
+import { catalogueEntries, ingredientLabel, loadNames, pieceNoun } from '../classics/names';
 import { portionsOf, setPortions, setStep } from '../classics/session';
 import { roleLabel } from '../components/names';
 import { cookInput } from '../cook/input';
@@ -55,6 +55,7 @@ import { showToast } from '../shell/toast';
 import { strings } from '../strings';
 import { characterRow } from './character-chips';
 import { dishCooklangAction } from './cooklang-action';
+import { dishList } from './dish-list';
 import { favouriteToggle } from './favourite-toggle';
 import { cookedSection } from './dish-cooked';
 import { keepButton } from './classics/finish';
@@ -250,6 +251,7 @@ const context = () => {
     lookup: characterLookup,
     known: techniques(),
     learned: learnedSkills(),
+    nounOf: (id: string, many: boolean) => pieceNoun(id, lang, many),
   };
 };
 
@@ -257,6 +259,28 @@ const context = () => {
 export const stockOptions = {
   ready: (componentId: string) => stockOf({ kind: 'component', id: componentId }).length > 0,
   fromStock: strings.dishes.fromStock,
+};
+
+/**
+ * A shipped dish stands beside Cook's one list from 720 px, as an own dish stands beside the
+ * Notebook's list; on a phone the list is hidden and the dish is its own screen.
+ */
+const besideCookList = (card: HTMLElement, id: string): HTMLElement => {
+  const screen = el('section', 'screen split has-detail classic-screen');
+  const pane = el('section', 'split-list cook-pane');
+  // Named like the Notebook's pane beside a dish: the frame's header holds the dish's name.
+  pane.setAttribute('aria-label', strings.cook.title);
+  pane.append(
+    dishList({
+      screen: 'cook',
+      current: id,
+      currentOrigin: 'shipped',
+      listLabel: strings.browse.startListLabel,
+      empty: [el('p', 'empty', strings.empty.dishes)],
+    }),
+  );
+  screen.append(pane, card);
+  return screen;
 };
 
 export const classicScreen = (id: string | undefined): HTMLElement => {
@@ -272,10 +296,10 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
   }
   const lang = currentLang();
   let refillKeep: () => void = () => undefined;
-  return dishPage({
+  const page = dishPage({
     id: classic.id,
     card,
-    back: backToList('cook', false),
+    back: backToList('cook', true),
     title: classic.id,
     startPortions: portionsOf(classic.id),
     // Shown as it is cooked with the fillings chosen; Keep copies the base with its alternatives.
@@ -289,7 +313,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       status.setAttribute('role', 'status');
       const fill = (): void =>
         box.replaceChildren(
-          keepButton(withChoices(classic), portions, lang, '.classic-copy', 'quiet'),
+          keepButton(withChoices(classic), portions, lang, '.classic-copy', 'quiet', t.copyButton),
           status,
         );
       fill();
@@ -330,6 +354,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     likeKey: entryKey('shipped', classic.id),
     favourite: { origin: 'shipped', id: classic.id },
   });
+  return besideCookList(page, classic.id);
 };
 
 export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {

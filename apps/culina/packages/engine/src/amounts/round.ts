@@ -43,10 +43,16 @@ export const HOUSEHOLD_MEASURES = ['tsp', 'tbsp', 'cup'] as const satisfies read
 export type HouseholdMeasure = (typeof HOUSEHOLD_MEASURES)[number];
 
 /**
- * Display step of a piece count: a half. Assumption, unverified: a cook takes whole pieces or
- * halves (an egg, an onion); no source.
+ * Display step of a piece count of one or more: a half. Assumption, unverified: a cook takes whole
+ * pieces or halves (an egg, an onion); no source.
  */
 export const PIECE_STEP = 0.5;
+
+/**
+ * Display step of a piece count below one: a quarter. Assumption, unverified: a cook cuts an
+ * onion or a lemon in quarters, not finer; no source.
+ */
+export const PIECE_STEP_BELOW_ONE = 0.25;
 
 /**
  * Display step of a household measure: a quarter. Assumption, unverified: measuring spoons and
@@ -69,14 +75,23 @@ function roundAtLeastStep(n: number, step: number): ShownNumberResult {
 }
 
 /**
- * A piece count as shown: to the nearest half, at least a half. Only what is shown changes; the
- * caller keeps the exact count for sums and shows it quietly beside where `exact` is false.
+ * A piece count as shown: below one piece to the nearest quarter, from one piece to the nearest
+ * half. A count below an eighth is "a little": the value is 0, which a shown count never is
+ * otherwise. Only what is shown changes; the caller keeps the exact count for sums.
  *
  * @param count - Pieces, finite and greater than 0.
- * @returns The shown count and whether it equals `count`; or `invalid-value`.
+ * @returns The shown count (0 for "a little") and whether it equals `count`; or `invalid-value`.
  */
 export function roundPieces(count: number): ShownNumberResult {
-  return roundAtLeastStep(count, PIECE_STEP);
+  if (!Number.isFinite(count) || count <= 0) return { ok: false, error: { code: 'invalid-value' } };
+  if (count >= 1) return roundAtLeastStep(count, PIECE_STEP);
+  const rounded = roundMass(count, PIECE_STEP_BELOW_ONE);
+  if (!rounded.ok) return { ok: false, error: { code: 'invalid-value' } };
+  return {
+    ok: true,
+    value: rounded.g,
+    exact: rounded.g > 0 && Math.abs(count - rounded.g) <= 1e-8 * rounded.g,
+  };
 }
 
 /**

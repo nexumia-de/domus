@@ -161,9 +161,12 @@ stated once here and used by every screen that shows such an amount; they
 change only what is shown, never a stored or derived number, and the sums
 and the nutrition keep the exact figures:
 
-- `roundPieces(count)`: a piece count to the nearest half, at least a half
-  (`PIECE_STEP` 0.5), with `exact` false where that differs from the count;
-  the screen then writes the exact count quietly beside ("5½ pcs (5.33)").
+- `roundPieces(count)`: a piece count below one to the nearest quarter
+  (`PIECE_STEP_BELOW_ONE` 0.25), from one to the nearest half (`PIECE_STEP`
+  0.5); below an eighth the shown count is 0, which the screen writes as "a
+  little" (an eighth itself rounds up, ties away from zero). `exact` is false
+  where the shown count differs from the count; the screens do not write the
+  exact count of a piece beside it.
 - `roundMeasure(ml, measure)`: a volume in a household measure (`tsp`,
   `tbsp`, `cup`, the US sizes of the unit table) to the nearest quarter, at
   least a quarter (`MEASURE_STEP` 0.25), with `exact` as above (the screen
@@ -173,8 +176,9 @@ and the nutrition keep the exact figures:
 - `householdMeasureOf(ml)`: the household measure whose size equals a
   source word's size (to 10 significant digits), so a classic's
   "tablespoonful" taken as the US tablespoon is shown in tablespoons.
-- **Assumption, unverified**: a cook takes whole pieces or halves, and
-  measuring spoons and cups come in quarters; no source says so.
+- **Assumption, unverified**: a cook takes a quarter of a piece below one
+  and halves from one (an onion, a lemon), and measuring spoons and cups come
+  in quarters; no source says so.
 
 Both round through `roundMass`; nothing else in the engine rounds.
 Vectors: `round-pieces-*`, `round-measure-*`, `household-measure-*` in
