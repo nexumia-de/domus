@@ -55,25 +55,29 @@ export function entityOf(
   return undefined;
 }
 
+/** The rank of an id as the name of an entity: a group before a single food, then the shortest id. */
+const nameRank = (id: string): [number, number, string] => [
+  id.startsWith('fdc-group-') ? 0 : 1,
+  id.length,
+  id,
+];
+
+/** Whether `a` names an entity better than `b`: a group before a single food, then the shortest id. */
+export function namesBetter(a: string, b: string): boolean {
+  const x = nameRank(a);
+  const y = nameRank(b);
+  return x[0] !== y[0] ? x[0] < y[0] : x[1] !== y[1] ? x[1] < y[1] : x[2] < y[2];
+}
+
 /**
  * The catalogue ingredient that names an entity: of those linked to it, a group before a single
  * food, then the shortest id, then the id; so "Apples" stands for the apple, not one variety.
  */
 export function namedBy(loaded: LoadedPairings): Map<number, string> {
-  const rank = (id: string): [number, number, string] => [
-    id.startsWith('fdc-group-') ? 0 : 1,
-    id.length,
-    id,
-  ];
-  const better = (a: string, b: string): boolean => {
-    const x = rank(a);
-    const y = rank(b);
-    return x[0] !== y[0] ? x[0] < y[0] : x[1] !== y[1] ? x[1] < y[1] : x[2] < y[2];
-  };
   const out = new Map<number, string>();
   for (const [id, entity] of loaded.links) {
     const known = out.get(entity);
-    if (known === undefined || better(id, known)) out.set(entity, id);
+    if (known === undefined || namesBetter(id, known)) out.set(entity, id);
   }
   return out;
 }
@@ -136,9 +140,25 @@ export interface FitView {
 }
 
 /**
+ * The candidates that are not in the pan, in the order given: one that is in it as itself, as the
+ * group of a line or as a member of one is left out.
+ */
+export function outsidePan(
+  lines: readonly PairingLine[],
+  candidates: readonly string[],
+  parentOf: PairingNames['parentOf'],
+): string[] {
+  const lineIds = new Set(lines.map((line) => line.ingredient));
+  const inPan = new Set(lines.flatMap((line) => chainOf(line.ingredient, parentOf)));
+  return candidates.filter(
+    (id) => !inPan.has(id) && !chainOf(id, parentOf).some((at) => lineIds.has(at)),
+  );
+}
+
+/**
  * How well each candidate fits with the lines of the pan (`pairingFit`): by band, the strongest
  * first, the candidates the data cannot speak for last, each in the order given. A candidate that
- * is in the pan, as itself, as the group of a line or as a member of one, is left out.
+ * is in the pan, as itself, as the group of a line or as a member of one, is left out (`outsidePan`).
  */
 export function fitView(
   lines: readonly PairingLine[],
@@ -150,14 +170,14 @@ export function fitView(
   const nameOf = new Map<string, string>();
   for (const line of lines)
     if (!nameOf.has(line.ingredient)) nameOf.set(line.ingredient, line.name);
-  const inPan = new Set(lines.flatMap((line) => chainOf(line.ingredient, names.parentOf)));
   const pan: FitItem[] = [...nameOf.keys()].map((key) => ({
     key,
     entity: entityOf(key, loaded, names.parentOf),
   }));
-  const offered: FitItem[] = candidates
-    .filter((id) => !inPan.has(id) && !chainOf(id, names.parentOf).some((at) => nameOf.has(at)))
-    .map((key) => ({ key, entity: entityOf(key, loaded, names.parentOf) }));
+  const offered: FitItem[] = outsidePan(lines, candidates, names.parentOf).map((key) => ({
+    key,
+    entity: entityOf(key, loaded, names.parentOf),
+  }));
   const fits = pairingFit(
     pan,
     offered,

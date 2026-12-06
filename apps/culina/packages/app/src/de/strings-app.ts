@@ -6,6 +6,7 @@ import { classicsStringsDe, pairingStringsDe, stagesStringsDe } from './strings-
 import { cookStringsDe } from './strings-cook';
 import { varietyStringsDe } from './strings-variety';
 import { nutritionStringsDe } from './strings-nutrition';
+import { cookingStringsDe } from './strings-cooking';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
 import { handOverStringsDe } from './strings-handover';
@@ -1044,6 +1045,7 @@ export const appStringsDe: typeof appStrings = {
   },
   nutrition: nutritionStringsDe,
   pairing: pairingStringsDe,
+  cooking: cookingStringsDe,
   stages: stagesStringsDe,
   taste: tasteStringsDe,
   // Texts for the store's error codes; the editing screens show them.

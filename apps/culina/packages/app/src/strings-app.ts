@@ -3,6 +3,7 @@ import { classicsStrings, pairingStrings, stagesStrings } from './strings-classi
 import { cookStrings } from './strings-cook';
 import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
+import { cookingStrings } from './strings-cooking';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
@@ -1027,6 +1028,7 @@ export const appStrings = {
   },
   nutrition: nutritionStrings,
   pairing: pairingStrings,
+  cooking: cookingStrings,
   stages: stagesStrings,
   taste: tasteStrings,
   // Texts for the store's error codes; the editing screens show them.

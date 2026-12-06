@@ -179,7 +179,14 @@ export const dishBrowse = async (browser, server) => {
   // The first screen of Cook as it opens, the filter folded behind its summary line (the fold's
   // purpose, docs/design.md): the switch, the order, the filter and the first result above the bar.
   // Unfolded, the filter's own controls take that room (this check measured Start unfolded until
-  // Cook added the switch and the order: docs/decisions/cook-screen.md).
+  // Cook added the switch and the order: docs/decisions/cook-screen.md). Measured with the one-time
+  // staples offer answered: until then the first result may sit below the bar (owner's answer A on
+  // issue 19, 2026-12-04: the way to "Cooking now" has its own row under the title).
+  const offer = page.locator('.staples-offer');
+  if ((await offer.count()) > 0) {
+    await offer.getByRole('button').click();
+    await offer.waitFor({ state: 'detached' });
+  }
   const fold = page.locator('details.dish-filter-fold');
   if (await fold.evaluate((d) => d.open)) await fold.locator('summary').click();
   check(

@@ -16,6 +16,16 @@ export const tasteStrings = {
     umami: { none: 'Nothing savoury (umami) yet.', when: 'If it tastes thin' },
     fresh: { none: 'Nothing fresh yet.', when: 'If it tastes heavy or dull' },
   } satisfies Record<HintEffect, { none: string; when: string }>,
+  /** The closed fold's quiet line (Cooking now): what nothing brings yet, "sour, salty, fresh". */
+  short: {
+    sour: 'sour',
+    salty: 'salty',
+    umami: 'savoury',
+    fresh: 'fresh',
+    covered: 'sour, salty, savoury and fresh are in',
+    loading: 'loading…',
+    notLoaded: 'not loaded',
+  } satisfies Record<HintEffect | 'covered' | 'loading' | 'notLoaded', string>,
   /** The sentence of a hint with ingredients to try; `list` is "a, b or c". */
   hint: (none: string, when: string, list: string): string => `${none} ${when}, try ${list}.`,
   /** The sentence of a hint when nothing that brings the effect fits what is in the pan. */

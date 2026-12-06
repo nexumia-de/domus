@@ -4,9 +4,8 @@
 // is given; the words are in ../strings-taste.ts.
 import { panEffects, tasteHints } from '@culina/engine';
 import type { HintEffect, TasteTable } from '@culina/engine';
-import { lineOf } from '../characters/classes';
 import type { Below, Lookup } from '../characters/classes';
-import { meatFreeOf } from '../characters/meat-free';
+import { ingredientMeatFree } from '../characters/ingredient-meat-free';
 import type { AffinityTable } from '../pairing/affinity';
 import type { LoadedPairings } from '../pairing/load';
 import { fitView } from '../pairing/view';
@@ -43,11 +42,7 @@ const WITH_NAMES = 3;
  * for an ingredient whose class the catalogue cannot tell.
  */
 export const knownWithoutMeatAndFish = (id: string, lookup: Lookup, below: Below): boolean =>
-  meatFreeOf(
-    { lines: [lineOf(id, undefined, lookup, below)], techniques: [], stepsKnown: false },
-    lookup,
-    below,
-  ) === true;
+  ingredientMeatFree(id, lookup, below) === true;
 
 /**
  * @param lines - the ingredients of the pan or dish.

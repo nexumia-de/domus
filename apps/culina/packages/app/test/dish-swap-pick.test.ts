@@ -262,8 +262,8 @@ test('"Make it a dish" hands the picks to the dish editor once, as slots without
   expect(takeDishPrefill()).toBeUndefined();
   setDishPrefill({
     slots: [
-      { role: 'main', componentId: 'u-patty' },
-      { role: 'starch', componentId: 'u-rice' },
+      { role: 'main', ref: comp('u-patty') },
+      { role: 'starch', ref: comp('u-rice') },
     ],
   });
   const prefill = must(takeDishPrefill(), 'prefill');
