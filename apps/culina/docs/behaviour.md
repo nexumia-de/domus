@@ -25,13 +25,13 @@ Mixtura[^mixtura].
 
 # Screens
 
-| Screen   | Route                                                                               | Today                                                                                                                                                                                                                                                                                                                                          | Source                                               |
-| -------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Ratios   | `#/ratios`, `#/ratios/<id>`                                                         | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
-| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random` | Two parts, Components and Dishes: the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                                                              | `src/screens/components.ts`, `src/screens/dishes.ts` |
-| Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook` | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
-| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                       | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                     | `src/screens/stock/`                                 |
-| Settings | `#/settings` (the gear in the header)                                               | Theme (Follow system, Light, Dark), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                                                            | `src/screens/settings.ts`                            |
+| Screen   | Route                                                                                            | Today                                                                                                                                                                                                                                                                                                                                          | Source                                               |
+| -------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Ratios   | `#/ratios`, `#/ratios/<id>`                                                                      | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
+| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
+| Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
+| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                     | `src/screens/stock/`                                 |
+| Settings | `#/settings` (the gear in the header)                                                            | Theme (Follow system, Light, Dark), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                                                            | `src/screens/settings.ts`                            |
 
 An unknown route (`#/nope`, empty), and the old start screen `#/start`,
 show Cook and rewrite the URL to `#/cook` without a new history entry. The
@@ -1493,6 +1493,48 @@ and the steps of the dishes ([data model](data-model.md#skill-state)).
   back to that step, an unknown address; targets of 44 px, no horizontal scroll. Not
   checked: a real phone, a screen reader, an own dish on the page (the
   derivation is tested).
+
+## Variety
+
+Built on 2026-12-03 (issue 73, [frameworks](decisions/frameworks.md), point 6). Nothing is
+stored: the page reads the day kept per dish ([data model](data-model.md#date-a-dish-was-cooked)),
+the techniques the steps of each dish name ([technique pages](#technique-pages)) and the one dish
+filter. Culina's goal is more varied, not more often, so the page shows breadth and what was left
+aside, and rewards nothing.
+
+- **Where.** `#/variety`, the third part of the Notebook next to Components and Dishes (the bar
+  and the rail mark Notebook). The owner's issue named the Notebook or the profile place of issue
+  50, which does not exist yet; moving the part there later is a link, not a rebuild.
+- **The window** (`packages/engine/src/variety/variety.ts`, pure, `today` comes in from the host):
+  "In the last 12 months" is every day after the same day a year ago; "Not for a long time" is
+  every value whose latest dish was cooked before the same day three months ago, however long ago.
+  A rolling window, not the calendar year, so that on 2 January the page does not start from
+  nothing. A value cooked 4 to 12 months ago stands in both lists.
+- **Counts** by cuisine, by frame ("Put together": the shipped frame a dish is, or was kept from)
+  and by technique (the techniques the steps name, each once per dish). A dish counts once per
+  value, on the day it was last marked as cooked: one day per dish is the honest limit of "no food
+  diary", so a dish cooked twice counts once and the older day is gone. Most dishes first, equal
+  counts by name. A dish without a cuisine, frame or technique adds nothing to that kind; a
+  kind with no row is not drawn.
+- **Not for a long time** lists the same kinds, the longest ago first, each with "last cooked 9
+  months ago" and a link to its dishes: a cuisine opens Cook under that cuisine (the other
+  choices of the one filter stay), a frame opens its dish, a technique its page. The "this year"
+  rows are no links.
+- **The one dish filter** applies (a cook who keeps "Without meat and fish" sees only what that
+  keeps), and the page names the choices that are on, as the technique pages do. With no dish
+  marked as cooked (or none the filter keeps) the page says so in one sentence and shows nothing
+  else.
+- **Not here:** no streak, no score, no goal, no number to reach, no setting, nothing stored, not
+  in the native Linux app. The three parts of the Notebook share one row (`notebookTabs`); its
+  links take the room their words need, so that "Components" and "Komponenten" stay on one line
+  at 360 px.
+- **Checked** at 360 x 720 in English and German in `e2e/variety.mjs` on a fixed clock: the
+  empty state, the part under Notebook, five shipped dishes cooked on set days (counts, order,
+  the frame cooked 14 months ago, the links and where each leads, the filter, a filter that keeps
+  no cooked dish), no streak or goal word on the page, the tabs on one line, targets of 44 px, no
+  horizontal scroll. Engine vectors (`vectors/variety`) and `test/variety.test.ts` pin the
+  derivation. Not checked: a real phone, a screen reader, an own dish on the page (the derivation
+  is tested), a year of real use.
 
 ## Favourites
 

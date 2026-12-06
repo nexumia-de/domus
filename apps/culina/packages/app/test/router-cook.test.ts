@@ -50,9 +50,9 @@ test('the navigation has three destinations; every route is shown under one, Set
     else expect(NAV_ENTRIES).toContain(entry);
   }
   // Cook holds the one list, the finder from one ingredient and the stock; the Notebook the
-  // components, its lists and the old address of the classics.
+  // components, its lists, the variety view and the old address of the classics.
   for (const route of ['cook', 'stock'] as const) expect(navEntryFor(route)).toBe('cook');
-  for (const route of ['components', 'dishes', 'classics'] as const)
+  for (const route of ['components', 'dishes', 'variety', 'classics'] as const)
     expect(navEntryFor(route)).toBe('notebook');
   expect(navEntryFor('ratios')).toBe('ratios');
 });

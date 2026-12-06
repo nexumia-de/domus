@@ -34,7 +34,7 @@ Cook screen and these documents.
 | 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas (built), 42 one learning point (built)                            | 4, 5, 9    |
 | Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                    |            |
 | 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks, 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
-| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages (built), 73 variety this year                                                    | 5, 7, 9    |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages (built), 73 variety this year (built)                                            | 5, 7, 9    |
 | Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                               | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
