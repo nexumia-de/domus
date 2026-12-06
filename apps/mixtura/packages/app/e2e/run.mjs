@@ -74,11 +74,17 @@ const SLOW_FLAGS = ['--throttle=4', '--slow-frames=100'];
 const flags = process.argv.slice(2);
 const slow = flags.includes('--slow');
 const shardFlag = flags.find((flag) => flag.startsWith('--shard='));
-const [index, count] = shardFlag
-  ? shardFlag.slice('--shard='.length).split('/').map(Number)
-  : [1, 1];
+const shard = shardFlag ? shardFlag.slice('--shard='.length).split('/').map(Number) : [1, 1];
+const [index, count] = shard;
 const known = flags.every((flag) => flag === '--slow' || flag === shardFlag);
-if (!known || !Number.isInteger(index) || !Number.isInteger(count) || index < 1 || index > count) {
+if (
+  !known ||
+  shard.length !== 2 ||
+  !Number.isInteger(index) ||
+  !Number.isInteger(count) ||
+  index < 1 ||
+  index > count
+) {
   console.error('usage: node e2e/run.mjs [--slow] [--shard=I/N]');
   process.exit(2);
 }
