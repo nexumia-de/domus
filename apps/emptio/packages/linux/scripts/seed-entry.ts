@@ -5,8 +5,11 @@ import { createFileStore, ensureSpace } from '@nexumia-de/hospes';
 import { nodeFiles } from '@nexumia-de/gjs/node-files';
 import { addCategory, addToList, setBought, type ListDeps } from '@emptio/app/core';
 
-/** A household's list on an ordinary day; German when `lang` is `de`. */
-export async function seed(folder: string, lang: 'en' | 'de'): Promise<void> {
+/**
+ * A household's list on an ordinary day; German when `lang` is `de`. `long` adds enough
+ * entries for the list to scroll at 360 × 720.
+ */
+export async function seed(folder: string, lang: 'en' | 'de', long = false): Promise<void> {
   const store = createFileStore(nodeFiles(folder));
   let tick = 0;
   let id = 0;
@@ -35,7 +38,11 @@ export async function seed(folder: string, lang: 'en' | 'de'): Promise<void> {
   if (butter) await setBought(deps, space.id, butter.id, true);
   if (rice) await setBought(deps, space.id, rice.id, true);
   await addCategory(deps, space.id, de ? 'Garten' : 'Garden');
+  if (long) {
+    for (let n = 1; n <= 12; n++)
+      await add(`${de ? 'Ding' : 'Item'} ${n}`, { categoryId: 'pantry' });
+  }
 }
 
-const [folder, lang] = process.argv.slice(2);
-if (folder) await seed(folder, lang === 'de' ? 'de' : 'en');
+const [folder, lang, long] = process.argv.slice(2);
+if (folder) await seed(folder, lang === 'de' ? 'de' : 'en', long === 'long');

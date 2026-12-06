@@ -44,6 +44,8 @@ const REMOVE = [180, 416];
 const SAVE = [180, 686];
 const UNDO = [268, 672];
 const CLEAR_BOUGHT = [296, 575];
+// A row of the scrolled long list (step 13c).
+const TICK_LONG = [43, 193];
 const FIRST_SWITCH = [311, 148];
 // The first category name at 1000x700, two letters into "Fruit & vegetables".
 const WIDE_FIRST_NAME = [243, 139];
@@ -61,11 +63,13 @@ const SPACES_AT = {
 };
 
 const keys = new Map();
-const seed = (name) => {
+const seed = (name, ...more) => {
   const dir = join(root, name);
-  const run = spawnSync(process.execPath, [join(import.meta.dirname, 'seed.mjs'), dir, 'en'], {
-    encoding: 'utf8',
-  });
+  const run = spawnSync(
+    process.execPath,
+    [join(import.meta.dirname, 'seed.mjs'), dir, 'en', ...more],
+    { encoding: 'utf8' },
+  );
   if (run.status !== 0) throw new Error(`seed failed: ${run.stderr}`);
   // A removed record keeps only its key, so the seeded names are remembered.
   keys.set(dir, new Map(list(dir).map((r) => [r.value.name, r.key])));
@@ -383,6 +387,42 @@ async function main() {
         renamed.length === 1,
         'a tap on a category name focuses it: typing and Enter rename that category',
         categories(),
+      );
+    } finally {
+      await s.stop();
+    }
+  }
+
+  // 13c: a list that scrolls, at 360x720. Ticking an entry rebuilds the rows; the list used to
+  // jump back to the top, away from the entry the person was at (issue 132). Scrolled down to
+  // the end, Item 8 is ticked and the part of the list above it must stay where it was. Broadway is not Phosh: the touch is made in the page, not by a finger.
+  {
+    const ldir = seed('long', 'long');
+    const s = forAScreen(360, 720, ldir, gjsFile);
+    try {
+      await s.start();
+      await s.page.waitForTimeout(1000);
+      for (let drag = 0; drag < 2; drag++) {
+        await s.touch(180, 600, 180, 100);
+        await sleep(1500); // the kinetic scrolling comes to rest
+      }
+      const before = shotName('13c-list-scrolled') ?? join(root, 'tick-before.png');
+      await s.shot(before);
+      await s.touch(...TICK_LONG);
+      await sleep(1000);
+      const after = shotName('13c-list-after-tick') ?? join(root, 'tick-after.png');
+      await s.shot(after);
+      const bought = live(ldir).filter((r) => r.value?.bought !== undefined).length;
+      check(
+        bought === 3,
+        'ticking an entry of the scrolled list marks it bought',
+        `${bought} bought`,
+      );
+      const kept = await scrolledBy(s, before, after, { top: 60, bottom: TICK_LONG[1] - 40 });
+      check(
+        kept.dy === 0 && kept.rest < 0.05,
+        'ticking an entry keeps the list where it was scrolled to',
+        `the list above the tick moved ${kept.dy} px, ${(kept.rest * 100).toFixed(1)} % differ`,
       );
     } finally {
       await s.stop();
