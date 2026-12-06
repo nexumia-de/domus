@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- **Update**: CI is faster (`.github/workflows/ci.yml`). Mixtura's browser scripts and its slow-device pass run in three jobs each instead of one (9.4 and 8.2 minutes were the longest jobs of a run on `main`); `culina-e2e`, `emptio-e2e` and `domus-e2e` start together with their app's check instead of after it, which was the longest path of a Culina pull request; a newer push to a pull request cancels its running checks; every job has a time limit of 30 minutes (one run had hung for six hours).
 - **Update**: Culina's web app is on the shared frame (issue 49, step 3 of the [shared shell](decisions/shared-shell.md)): header with the page's title, back in the header, the frame's toast and sync icon; the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md), [frame](../packages/host/docs/frame.md).
 
 ## 2026-12-04

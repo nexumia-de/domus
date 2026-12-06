@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06 (faster CI)
+
+- **Update of browser checks** (new `e2e/run.mjs`; the app and the scripts were not changed): `npm run e2e` and `npm run e2e:slow` were one long `&&` chain and one shell loop in `package.json`; the runner now holds both lists and takes `--shard=I/N`, so CI runs each pass in three jobs at the same time instead of 9.4 and 8.2 minutes in one ([development](development.md)).
+
 ## 2026-12-04 (browser check waits, issue 89)
 
 - **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`, `e2e/update.mjs`, `e2e/store.mjs`, new `e2e/until.mjs`; the app was not changed): three waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once: the wait for an empty `drafts` store after Save (`savedDrink` in `save-interrupt.mjs`), `settingStored` in `stock.mjs` and the wait for the one cache after an update in `update.mjs`. They now read the database or the caches with `page.evaluate` and poll through one loop, `until(what, read, wanted, tries)` in `e2e/until.mjs`, which fails with "… did not come" after 5 s (10 s for a setting, 15 s for the cache); `waitSettings` in `store.mjs` (issue 76) uses it too. Each new wait was made to wait for a state that never comes and stopped the script with its sentence. Not proved: that an old wait ever let a check fail.
