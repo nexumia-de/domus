@@ -559,9 +559,10 @@ shots.push(
 );
 
 // "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
-// search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines.
+// search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines,
+// `needs` opens the folded "What it may still need".
 const cookingNow =
-  (terms, list = false) =>
+  (terms, list = false, needs = false) =>
   async (page) => {
     const search = page.locator('.cooking-now input[type="search"]');
     for (const [term, id] of terms) {
@@ -570,8 +571,9 @@ const cookingNow =
       await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
     }
     await search.fill('');
-    await page.locator('.taste-need').first().waitFor();
+    await page.locator('.taste-need').first().waitFor({ state: 'attached' });
     await page.locator('.cooking-band').first().waitFor();
+    if (needs) await page.locator('.cooking-pan .taste-needs summary').click();
     if (list) {
       await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
       await page.evaluate(() => globalThis.scrollBy(0, -70));
@@ -593,6 +595,14 @@ shots.push(
   ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-needs-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_EN, false, true),
+  ],
   [
     'cooking-now-de-360x720-light.png',
     360,

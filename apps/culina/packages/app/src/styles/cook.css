@@ -237,8 +237,7 @@
   font-size: var(--fs-sm);
 }
 
-/* The dish editor's "What it may still need" under the pan, its heading the size of "In the pan". */
-.cooking-needs .taste-needs h2 {
-  margin: var(--sp-4) 0 var(--sp-2);
-  font-size: var(--fs-md);
+/* The dish editor's "What it may still need" under the pan, folded behind one line (fold.ts). */
+.cooking-needs .taste-needs {
+  margin-top: var(--sp-3);
 }

@@ -2898,7 +2898,10 @@ Linux app (issue 25).
   itself is not edited by the filter.
 - **What it may still need.** Under the pan's buttons, while the pan holds
   something, the dish editor's section ([taste effects](taste-effects.md),
-  issue 21) for the pan: for sour, salty, savoury and fresh that nothing in
+  issue 21) for the pan, folded behind one line that names what nothing in
+  the pan brings yet ("What it may still need · sour, salty, fresh"; "sour, salty, savoury and fresh are in" when nothing is left), closed on opening and opened with a
+  tap, so the search field stays on the first screen at 360 x 720 (owner's
+  answer b on pull request 138). Opened: for sour, salty, savoury and fresh that nothing in
   the pan brings, up to three ingredients that bring it and fit, with what
   they go with; text only (a tap on the list adds). "Without meat and fish"
   holds there as in the list. For the owner's pan: nothing sour, nothing
@@ -2930,8 +2933,9 @@ adds it, a reload that keeps the pan, Undo, Start over, no data under its
 heading, Save as dish with one slot per ingredient and no amount, nothing in
 the stock, the filter with its control, the list by name again after Start
 over, the chips in stage order, ginger
-"At the start, with the onions", "What it may still need" naming nothing
-sour and no missing savoury).
+"At the start, with the onions", "What it may still need" as one closed
+line naming sour and not savoury with the search field on the first screen,
+and opened by a tap with the hint for nothing sour).
 
 # Classics
 

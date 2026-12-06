@@ -112,7 +112,7 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', `${strings.pairing.source} ${strings.pairing.links}`),
     el('p', 'muted', strings.stages.basis),
   );
-  const needs = tasteNeeds({ lines: () => panLines(), load: loadPairings });
+  const needs = tasteNeeds({ lines: () => panLines(), load: loadPairings, folded: true });
   pan.needs.append(needs.element);
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 

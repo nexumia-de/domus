@@ -247,7 +247,9 @@ and a muted line), and on its screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line
 saying so), the buttons "Save as dish" (primary) and "Start over", the
-dish editor's "What it may still need" while the pan holds something, the
+dish editor's "What it may still need" while the pan holds something, folded
+behind one line (`screens/fold.ts`, the look of the random pick's folds) whose
+quiet text names the effects nothing brings yet, then the
 search field, the list under "What fits": `.rows` with one button per
 ingredient, the name and the band in words in one line, then muted lines for
 what it goes with, "✓ Proven together with …" and when it goes in. The band

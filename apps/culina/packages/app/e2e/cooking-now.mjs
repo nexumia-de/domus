@@ -26,6 +26,7 @@ const TEXT = {
     ginger: 'ginger',
     gingerStage: 'At the start, with the onions',
     needsHeading: 'What it may still need',
+    needWords: ['sour', 'salty', 'savoury', 'fresh'],
     chicken: 'chicken breast',
     mayo: 'mayonnaise, made with tofu',
     bands: ['Strong fit', 'Some fit', 'Little fit'],
@@ -51,6 +52,7 @@ const TEXT = {
     ginger: 'ingwer',
     gingerStage: 'Am Anfang, zu den Zwiebeln',
     needsHeading: 'Was noch guttun kann',
+    needWords: ['sauer', 'salzig', 'herzhaft', 'frisch'],
     chicken: 'hähnchenbrust',
     mayo: 'mayonnaise, mit tofu',
     bands: ['Passt gut', 'Passt etwas', 'Passt wenig'],
@@ -157,14 +159,34 @@ export const cookingNow = async (browser, server) => {
         (await page.locator('.cooking-pan-order').isVisible()),
       `${label}: the chips stand in the order they go into the pan, and say so (${order})`,
     );
-    const needs = page.locator('.cooking-pan .taste-needs');
+    // Folded behind one line that names what is missing (owner's answer b on pull request 138),
+    // so the search stays on the first screen at 360 x 720.
+    const needs = page.locator('.cooking-pan details.taste-needs');
+    const summary = needs.locator('summary');
+    await page.waitForFunction((words) => {
+      const text = document.querySelector('.cooking-pan .taste-needs .fold-choices')?.textContent;
+      return text !== undefined && text.split(', ').every((w) => words.includes(w));
+    }, t.needWords);
+    const named = (await needs.locator('.fold-choices').innerText()).trim().split(', ');
+    const searchBox = await page.getByLabel(t.search).boundingBox();
+    check(
+      !(await needs.evaluate((d) => d.open)) &&
+        (await summary.locator('.fold-name').innerText()).trim() === t.needsHeading &&
+        named.includes(t.needWords[0]) &&
+        !named.includes(t.needWords[2]) &&
+        searchBox !== null &&
+        searchBox.y + searchBox.height <= 720,
+      `${label}: "${t.needsHeading}" is one closed line naming sour, not savoury (mushrooms: ${named}), and the search is on the first screen`,
+    );
+    await summary.click();
     await needs.locator('.taste-need, .taste-needs-covered').first().waitFor();
     check(
-      (await needs.getByRole('heading', { level: 2 }).innerText()).trim() === t.needsHeading &&
-        (await needs.locator('.taste-need[data-effect="sour"]').count()) === 1 &&
+      (await needs.evaluate((d) => d.open)) &&
+        (await needs.locator('.taste-need[data-effect="sour"]').isVisible()) &&
         (await needs.locator('.taste-need[data-effect="umami"]').count()) === 0,
-      `${label}: "${t.needsHeading}" names nothing sour, and nothing savoury missing (mushrooms)`,
+      `${label}: a tap opens it with the hint for nothing sour`,
     );
+    await summary.click();
     const bands = await page.locator('.cooking-band').allInnerTexts();
     check(
       bands.length > 0 &&
