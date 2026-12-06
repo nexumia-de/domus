@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06 (the list stays put when an entry is ticked, issue 132)
+
+- **Fix**: in the native app, ticking an entry of a list that was scrolled threw the list back to the top ([issue 132](https://github.com/nexumia-de/domus/issues/132)). `update()` makes all rows again; the tapped check button was destroyed with its row, and the focus then moved on to the first widget, which the `GtkViewport` (`scroll-to-focus`) scrolled into view with an animation (value 733 to 52 in the debug run, read from `value-changed`). Now `list-page.ts` gives the focus to the same entry's new check button while the viewport's `scroll-to-focus` is off, and turns it on again after the rows are made; with a keyboard the focus stays on the entry too. Interaction check, step 13c, at 360 × 720 in Broadway: a list of 20 entries scrolled to the end, Item 8 ticked, and the part of the list above it must not move. It fails on the code before (the list jumped to the top), passes after; without `scroll-to-focus` off the check fails again (23 px). Not proved: a finger on Phosh, the on-screen keyboard, kinetic scrolling still running while a sync redraws the list. The web app was not changed and not run for this: its `show()` resets the scroll position on a route change only (read from `main.ts`), and the issue names the Phosh app.
+
 ## 2026-12-03 (app icon, issue 53)
 
 - **Update**: `icon.svg`, `icon-maskable.svg`, the PNGs and so the native app's icon show a white checklist (three ticks, three lines) on Green, as the family has it ([root design](../../../docs/design.md#icons)); the symbolic icon was already that. The Flatpak installs the web app's `icon.svg` under the app id, as Culina and Mixtura do, instead of the copy `data/de.nexumia.Emptio.svg` (gone). Accent, manifest and `theme-color` unchanged. Not seen on a launcher.

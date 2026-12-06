@@ -38,10 +38,11 @@ export function listPage(ui: Ui, menu: any): Page {
     margin_start: 12,
     margin_end: 12,
   });
+  const viewport = new Gtk.Viewport({ child: new Adw.Clamp({ maximum_size: 600, child: body }) });
   const scrolled = new Gtk.ScrolledWindow({
     hscrollbar_policy: Gtk.PolicyType.NEVER,
     vexpand: true,
-    child: new Adw.Clamp({ maximum_size: 600, child: body }),
+    child: viewport,
   });
   // Pulling the list down past its top syncs (docs/behaviour.md#sync); the menu has Sync now too.
   let pulling = false;
@@ -102,6 +103,9 @@ export function listPage(ui: Ui, menu: any): Page {
   view.add_bottom_bar(bar);
   const page = new Adw.NavigationPage({ title: t.appName, tag: 'list', child: view });
 
+  /** The check button of every entry shown, to give the focus back after the rows are made again. */
+  const ticks = new Map<string, any>();
+
   function row(entry: Entry, category: string): any {
     const detail = [entry.amount, entry.bought === undefined ? category : undefined, entry.note]
       .filter((part) => part !== undefined && part !== '')
@@ -115,6 +119,7 @@ export function listPage(ui: Ui, menu: any): Page {
       valign: Gtk.Align.CENTER,
       css_classes: ['selection-mode', 'emptio-target'],
     });
+    ticks.set(entry.id, tick);
     tick.update_property([Gtk.AccessibleProperty.LABEL], [t.list.tick(entry.name)]);
     tick.connect('toggled', () => {
       const bought: boolean = tick.get_active();
@@ -194,6 +199,12 @@ export function listPage(ui: Ui, menu: any): Page {
     );
     const other = names.get('other') ?? '';
     const sorted = homeOrder(state.entries, order);
+    // The rows are made again. The viewport scrolls to the widget that has the focus, so the
+    // focus goes to the same entry's new check button while the viewport does not follow it;
+    // without a focus the list would be scrolled back to the top.
+    const focused = [...ticks].find(([, button]) => button.is_focus())?.[0];
+    viewport.set_scroll_to_focus(false);
+    ticks.clear();
     for (let child = body.get_first_child(); child !== null; child = body.get_first_child()) {
       body.remove(child);
     }
@@ -221,6 +232,8 @@ export function listPage(ui: Ui, menu: any): Page {
       for (const entry of bought) group.add(row(entry, ''));
       body.append(group);
     }
+    if (focused !== undefined) ticks.get(focused)?.grab_focus();
+    viewport.set_scroll_to_focus(true);
   }
 
   update();
