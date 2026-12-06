@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-06 (native "Without shopping", issue 84)
+
+- **Built** ([native app](native-linux.md#the-filter-over-the-dishes), [decision](decisions/without-shopping.md)): the native filter has the switch row **Without shopping**; the session asks the web app's `withoutShoppingOf` on the staples of the shown space (with the frames' fillings, applied by `applyFillings`) before the entries are read, keeps the keys with the other answers and passes them to `dishListView` (`CookNarrowing.noShopping`) and `matchesFilter` (`session.dishes`). While no item is a staple, there or out (`CookView.noStaples`), a row says the web app's line and that staples are set up in the web app and come through a shared space; the closed filter names the choice.
+- **Exported** from `@culina/app/core`: `withoutShoppingOf`, `applyFillings`, `framesNow`, `hasStaples`, `outStapleOf` and the types `WithoutShopping`, `Filling`.
+- **Tests**: `packages/linux/test/session.test.ts` (4 new: the six dishes of the web app's test for its staples, equal to `withoutShoppingOf` on the same stock, with a cuisine too; control with the same foods ticked, not as staples: none and the line; an out staple: no line, nothing found; the set meal found with the omelette and shown with it). All four fail on `origin/main` (`6d9a2fa0`); the other 19 pass before and after. Not proved: the GTK rows were looked at in screenshots only, staples synced from a real web app, a real phone.
+- **Recorded data**: `scripts/seed.mjs <folder> [en|de] staples` marks six of the kitchen's items as staples (the web app's `tickEdit(…, true)`); without the word nothing changes for the other checks.
+- **Looked at** in screenshots at 360 x 720 (English and German, light and dark) and 1000 x 700, with and without staples: the switch, the line wrapping inside the column, the closed filter naming the choice, one dish (soft-boiled eggs for ramen). `npm run interact` fails only the four checks of issue 130, as on `main`.
+- **Open**: the native app cannot mark a staple itself; the owner's question is issue 143.
+
 ## 2026-12-06 (dish page: pieces, the two keep actions, width, issue 55)
 
 - **Built** ([behaviour](behaviour.md#dishes), [engine rules](engine-rules.md#rounding), [ingredient catalogue](ingredient-catalogue.md#kitchen-names)), the owner's answers 1a, 2a, 3: a piece count is shown in quarters below one and halves from one, "a little" below an eighth, never with the exact count; the dish page writes the noun where the catalogue has one ("¼ Onion", `x-kitchen.piece`, 30 entries, an AI model's judgement); the star says what it is for and the button reads "Copy to my notebook to change it"; the dish page is one column of at most 720 px, beside Cook's list from 720 px.

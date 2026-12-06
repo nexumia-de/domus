@@ -149,6 +149,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
       filter,
       list,
       cook.noStock,
+      cook.noStaples,
       cook.useUp === undefined ? null : [cook.useUp.ok, cook.useUp.anyDated],
       // The line under a row too: a choice of filling on a dish page changes "with meat or fish".
       cook.rows.map((row) => [row.entry.key, rowLine(s, row), row.meta.useUp ?? null]),
@@ -157,6 +158,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
     shown = signature;
     // The choices may have been changed elsewhere ("Show all", another window).
     filterRow?.show(filter);
+    filterRow?.needsStaples(cook.noStaples);
     quiet = true;
     have.set_active(list.have);
     order.set_selected(Math.max(0, ORDERS.indexOf(list.order)));
