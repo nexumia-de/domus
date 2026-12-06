@@ -305,7 +305,11 @@ const phone = async (browser, origin, label) => {
   check(!FORBIDDEN.test(text), `${label}: no wording says wrong, invalid, failed or missing`);
   const unnamed = await page.evaluate(
     () =>
-      [...document.querySelectorAll('a, button, input, select, summary')].filter(
+      [
+        ...document.querySelectorAll(
+          'a:not([hidden]), button:not([hidden]), input, select, summary',
+        ),
+      ].filter(
         (n) =>
           !(
             n.getAttribute('aria-label') ||

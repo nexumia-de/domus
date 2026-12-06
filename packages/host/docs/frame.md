@@ -79,8 +79,13 @@ Not proven: a screen reader, real touch, another browser.
 
 ## Used by
 
-Emptio (step 1) and Mixtura (step 2 of the
+Emptio (step 1), Mixtura (step 2) and Culina (step 3 of the
 [shared shell](../../../docs/decisions/shared-shell.md)). Mixtura redraws
 the whole page from its store, so it makes the frame once and puts the
 same nodes into every redraw (a toast keeps its timer); a modal sheet
-makes the header `inert` for the time it is open.
+makes the header `inert` for the time it is open. Culina's screens draw
+only their content and say their title, subtitle and way back to the
+shell (`pageHead`), which puts them into the one header; the back arrow
+of a page opened from a list is a link that goes back in the history,
+and the sync icon shows the stock's state on Cook, the stock screens and
+a shipped dish.

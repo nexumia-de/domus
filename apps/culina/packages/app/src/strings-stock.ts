@@ -102,17 +102,26 @@ export const stockStrings = {
   household: 'Spaces in the Household app',
   unavailable:
     'The stock cannot be opened: this browser gives no shared storage to the page (a private window?).',
+  // The sync status, in the words the frame's sync icon says (hospes StatusWords); the failures are
+  // by the codes of the host's cycle.
   status: {
-    deviceOnly: 'Kept on this device only.',
-    never: 'Not synced yet.',
+    deviceOnly: 'On this device only',
+    notInStepShort: 'Not in step.',
+    retry: 'Retry',
     syncing: 'Syncing …',
-    inStep: 'In step with the household.',
-    notInStep: (why: string): string => `Not in step: ${why}. See the Household app.`,
+    never: 'Not synced yet',
+    offline: 'Offline',
+    inStep: (ago: string): string => `Synced ${ago}`,
+    notInStep: (why: string): string => `Not in step: ${why}.`,
+    justNow: 'just now',
+    minutes: (n: number): string => `${n} min ago`,
+    hours: (n: number): string => `${n} h ago`,
     reasons: {
       access: 'the storage refused the access',
       notFound: 'the storage was not found',
       unreachable: 'the storage could not be reached',
       wait: 'the storage asks to wait',
+      server: 'the storage had a problem',
       conflict: 'another device was writing',
       storage: 'this version does not know the storage',
       otherSpace: 'the file in the storage belongs to another space',

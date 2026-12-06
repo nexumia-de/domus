@@ -27,44 +27,26 @@
   transform: none;
 }
 
-.app-header {
+.app-top {
   grid-area: header;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
   /* Stays at the top while the page scrolls, as the navigation stays at the bottom. */
   position: sticky;
   top: 0;
   z-index: 1;
-  min-height: var(--header-h);
-  padding: env(safe-area-inset-top) var(--sp-2) 0 var(--sp-4);
+  padding-top: env(safe-area-inset-top);
   background: var(--surface);
-  border-bottom: 1px solid var(--divider);
 }
 
-/* Settings on a phone: a gear at the right end of the header, a 44 px target on every screen. */
-.settings-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: var(--target);
-  height: var(--target);
-  border-radius: var(--radius-sm);
+/* Settings on a phone: the gear at the right end of the frame's header. */
+.fr-header .settings-link {
   color: var(--text-muted);
 }
 
-.settings-link[aria-current='page'] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  box-shadow: inset 0 calc(-1 * var(--sp-1)) 0 var(--accent);
-}
-
-.app-title {
-  margin: 0;
-  font-size: var(--fs-md);
-  font-weight: 700;
+/* The list stands beside the page from 720 px: the arrow back to it is not needed there. */
+@media (min-width: 720px) {
+  .fr-header [data-list-beside] {
+    display: none;
+  }
 }
 
 .app-main {
@@ -76,12 +58,6 @@
 }
 
 .app-main:focus {
-  outline: none;
-}
-
-/* The screen heading, focused by script after a change of screen that a tap or a click led to
-   (shell.ts): a heading is not a control, so the ring stays for keyboard use only. */
-.app-main h1.focus-quiet:focus {
   outline: none;
 }
 
@@ -154,18 +130,11 @@
   .app {
     grid-template-columns: var(--side-w) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    grid-template-areas: 'header main' 'nav main';
-  }
-
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    border-right: 1px solid var(--divider);
+    grid-template-areas: 'nav header' 'nav main';
   }
 
   /* Settings is the last entry of the side rail; the gear of the header is for the phone. */
-  .settings-link {
+  .fr-header .settings-link {
     display: none;
   }
 
@@ -173,14 +142,14 @@
     padding: var(--sp-5);
   }
 
-  /* The rail stays in view below the header, so that Settings at its bottom is always there. */
+  /* The rail stays in view beside the header and the page, so that Settings at its bottom is always there. */
   .app-nav {
     position: sticky;
-    top: var(--header-h);
+    top: 0;
     align-self: start;
     display: flex;
-    height: calc(100vh - var(--header-h));
-    height: calc(100dvh - var(--header-h));
+    height: 100vh;
+    height: 100dvh;
     border-top: 0;
     border-right: 1px solid var(--divider);
   }

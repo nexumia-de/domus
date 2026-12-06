@@ -45,6 +45,7 @@ import {
 import { fold } from './fold';
 import { currentDishFilter, keepDishFilter } from '../browse/filter';
 import { everyEntry } from './dish-list';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.dishes;
 const tb = strings.browse;
@@ -137,8 +138,7 @@ const metaOf = (entry: DishEntry): string =>
 
 export const randomDishScreen = (): HTMLElement => {
   const screen = el('section', 'screen dish-random');
-  const back = el('a', 'back-link', t.back);
-  back.href = hashFor('dishes');
+  pageHead({ title: t.pickTitle, back: { label: t.back, href: hashFor('dishes') } });
   let filter: DishFilter = currentDishFilter();
   // The list and the finder write the same filter: what was judged or found under another choice
   // no longer holds when the screen is opened again.
@@ -482,6 +482,6 @@ export const randomDishScreen = (): HTMLElement => {
       rolesFold.element,
     );
   }
-  screen.append(back, el('h1', undefined, t.pickTitle), dishSection, roleSection);
+  screen.append(dishSection, roleSection);
   return screen;
 };

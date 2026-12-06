@@ -19,6 +19,7 @@ import { storeText } from '../editor/store-text';
 import { stockLookup } from './lookup';
 import { stockSpaceSection } from './stock-space';
 import { staplesSection } from './staples';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.stock;
 
@@ -64,9 +65,7 @@ const row = (r: StockRow): HTMLElement => {
 export const stockScreen = (): HTMLElement => {
   const section = el('section', 'screen stock-screen');
   // Its own screen, reached from Cook (docs/decisions/cook-screen.md); the way back is plain.
-  const back = el('a', 'back-link', strings.cook.backToCook);
-  back.href = hashFor('cook');
-  section.append(back, el('h1', undefined, t.title));
+  pageHead({ title: t.title, back: { label: strings.cook.backToCook, href: hashFor('cook') } });
   // Stock lives in the database all apps share, not in the notebook's own store.
   if (stockUnavailable()) {
     section.append(el('p', 'note-quiet', t.unavailable));

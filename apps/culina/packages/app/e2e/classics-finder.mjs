@@ -286,7 +286,9 @@ const lackingFlow = async (browser, origin, width) => {
     return {
       name: top(document.querySelector('h1')),
       original: top(
-        [...document.querySelectorAll('p')].find((p) => p.textContent.startsWith('Original name')),
+        [...document.querySelectorAll('p, .fr-subtitle')].find((p) =>
+          p.textContent.startsWith('Original name'),
+        ),
       ),
       portions: top(
         document.querySelector('.stepper, [class*="stepper"]') ?? document.querySelector('input'),

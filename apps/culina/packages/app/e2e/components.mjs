@@ -333,7 +333,7 @@ const phone = async (browser, origin) => {
     `${label}: an open slot is an invitation (${openText})`,
   );
   const alarms = await page.evaluate(() => ({
-    alert: document.querySelectorAll('[role=alert], [aria-invalid=true]').length,
+    alert: document.querySelectorAll('[role=alert]:not(.fr-banner), [aria-invalid=true]').length,
     openMarks: document.querySelectorAll('.slot-open [role], .slot-open svg, .slot-open img')
       .length,
     openColor: getComputedStyle(document.querySelector('.slot-invite')).color,
@@ -344,9 +344,15 @@ const phone = async (browser, origin) => {
     `${label}: the open slot has no alert role, no icon and the quiet text colour (${JSON.stringify(alarms)})`,
   );
   const css = await (await page.request.get(`${origin}/app.css`)).text();
+  // The one use of an error colour is the frame's banner of a failed sync (--error-bg, --error-text,
+  // read by `.fr-*` rules of hospes' frame.css only); no rule of Culina's own reads one.
+  const errorUses = [...css.matchAll(/([^{}]+)\{[^{}]*var\(--error[^{}]*\}/g)].map((m) => m[1]);
   check(
-    !/--(danger|error|alert|warning|invalid)\b/i.test(css),
-    `${label}: no error, danger or warning colour token exists`,
+    !/--(danger|alert|warning|invalid)\b/i.test(css) &&
+      errorUses.every((selectors) =>
+        selectors.split(',').every((s) => s.trim().startsWith('.fr-')),
+      ),
+    `${label}: no danger or warning colour token exists; the error colours are read by the frame only (${errorUses.join(' | ')})`,
   );
   const plateRaw = fx.dishRawTable(PLATE, 2);
   check(
