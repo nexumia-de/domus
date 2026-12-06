@@ -1833,8 +1833,9 @@ own; the origin is only a choice of the filter.
   written to the stock; what is ticked as there without "always there"
   does not count; water is the kitchen's. It is not a fact of an entry:
   `matchesFilter` is given the keys the finder found and keeps no entry
-  without them. Cook's list and "Surprise me" ask; the finder from one
-  ingredient and the native app do not offer it. **A frame** is asked as
+  without them. Cook's list and "Surprise me" ask, and the native app's
+  Cook since 2026-12-06 ([native app](native-linux.md#the-filter-over-the-dishes));
+  the finder from one ingredient does not offer it. **A frame** is asked as
   the cook chose it and, if that needs more, with every other filling of
   its slots (the fewest slots changed first); the filling the staples
   allow becomes the cook's choice while the app is open

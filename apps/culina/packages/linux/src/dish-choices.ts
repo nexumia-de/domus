@@ -75,6 +75,7 @@ export const summaryOf = (s: Strings, lang: Lang, filter: DishFilter): string =>
     }),
     ...(filter.meatFree === true ? [s.browse.meatFree] : []),
     ...(filter.completeOnly === true ? [s.browse.completeOnly] : []),
+    ...(filter.noShopping === true ? [s.browse.noShopping] : []),
   ];
   return parts.length === 0 ? s.browse.characterAny : parts.join(' · ');
 };
