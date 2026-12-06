@@ -193,9 +193,9 @@ By best practice, for the owner to overrule:
    vinegar. That is the data's limit, not a choice about salt.
 7. **Text only in the dish editor**: the offers are not buttons. Adding
    one is "Goes with" or the slot picker.
-8. **Not wired: "Cooking now"** (issue 19, not merged): its hints above
-   "What fits" are added by that issue with `tasteView`, which takes the
-   pan's lines; the filter for it is `knownWithoutMeatAndFish`. The character
+8. **"Cooking now"** (issue 19, [behaviour](behaviour.md#cooking-now))
+   shows the same section for its pan, under the pan's buttons and above
+   "What fits", with the same filter. The character
    table's "spicy" and "lemony" do not read the table (optional in the
    issue, not cheap).
 
@@ -210,8 +210,8 @@ By best practice, for the owner to overrule:
   the review gave these their own entries, other groups were not combed).
 - That the offers are good: they follow the data's fit and the table,
   nothing else. Whether a cook finds "try yogurt" useful is the owner's.
-- The German wording by a native speaker; "Cooking now" and the native
-  Linux app (issue 25), which have no such section yet; a screen reader; a
+- The German wording by a native speaker; the native Linux app (issue 25),
+  which has no such section yet; a screen reader; a
   real device.
 
 [^decision]: [The daily helper](decisions/daily-helper.md), point 2.

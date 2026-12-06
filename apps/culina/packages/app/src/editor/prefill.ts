@@ -1,7 +1,9 @@
 // "Make a recipe from this ratio": the ratio card hands the calculator's amounts to the new
 // component editor. "Make it a dish": the random pick hands its components to the new dish
-// editor. In memory only; the editor keeps what it takes as its draft at once.
+// editor; "Save as dish" of "Cooking now" hands its ingredients to it the same way. In memory only;
+// the editor keeps what it takes as its draft at once.
 import { displayStep, roundMass } from '@culina/engine';
+import type { ComponentRef } from '@culina/engine';
 import { appLang, withDecimalMark } from '../shared/locale';
 import type { ComponentForm } from './component-form';
 import { newComponentForm } from './component-form';
@@ -48,8 +50,8 @@ export const formFromPrefill = (prefill: Prefill, id: string): ComponentForm => 
 });
 
 export interface DishPrefill {
-  /** One slot per role that got a component, in the order of the pick. */
-  slots: { role: string; componentId: string }[];
+  /** One slot per role that got a component, in the order of the pick, or per ingredient of the pan. */
+  slots: { role: string; ref: ComponentRef }[];
 }
 
 let pendingDish: DishPrefill | undefined;
@@ -70,7 +72,7 @@ export const dishFormFromPick = (prefill: DishPrefill, id: string): DishForm => 
   ...newDishForm(id),
   slots: prefill.slots.map((slot) => ({
     role: slot.role,
-    ref: { kind: 'component' as const, id: slot.componentId },
+    ref: slot.ref,
     amount: '',
     unit: 'g' as const,
   })),

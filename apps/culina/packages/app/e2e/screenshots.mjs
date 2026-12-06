@@ -558,6 +558,56 @@ shots.push(
   ],
 );
 
+// "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
+// search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines.
+const cookingNow =
+  (terms, list = false) =>
+  async (page) => {
+    const search = page.locator('.cooking-now input[type="search"]');
+    for (const [term, id] of terms) {
+      await search.fill(term);
+      await page.locator(`.cooking-row[data-id="${id}"]`).click();
+      await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
+    }
+    await search.fill('');
+    await page.locator('.taste-need').first().waitFor();
+    await page.locator('.cooking-band').first().waitFor();
+    if (list) {
+      await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+    } else await page.evaluate(() => globalThis.scrollTo(0, 0));
+  };
+const PAN_EN = [
+  ['carrots', 'fdc-170393'],
+  ['mushrooms', 'fdc-group-mushrooms'],
+  ['onions', 'fdc-170000'],
+  ['oil, coconut', 'fdc-171412'],
+];
+const PAN_DE = [
+  ['karotten', 'fdc-170393'],
+  ['pilze', 'fdc-group-mushrooms'],
+  ['zwiebeln', 'fdc-170000'],
+  ['kokosöl', 'fdc-171412'],
+];
+shots.push(
+  ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_DE),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
+);
+
 buildApp();
 mkdirSync(out, { recursive: true });
 const server = await serve(distDir);

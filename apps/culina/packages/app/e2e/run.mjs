@@ -10,6 +10,7 @@ import { componentsShipped } from './components-shipped.mjs';
 import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
 import { cookIdeas } from './cook-ideas.mjs';
+import { cookingNow } from './cooking-now.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
@@ -88,6 +89,7 @@ try {
   await frameChoice(browser, server);
   await handOver(browser, server);
   await cookGroups(browser, server);
+  await cookingNow(browser, server);
   await listPlace(browser, server);
   await dishBrowse(browser, server);
   await catalogue(browser, server);

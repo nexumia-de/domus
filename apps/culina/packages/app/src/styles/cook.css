@@ -132,3 +132,113 @@
 .cook-ideas-other {
   margin-top: var(--sp-2);
 }
+
+/* "Cooking now": the way in from Cook, the pan with its chips, and the ranked list. */
+.cooking-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+  text-align: start;
+}
+
+.cooking-entry-name {
+  font-weight: 600;
+}
+
+.cooking-entry-hint {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+.cooking-pan {
+  margin: var(--sp-3) 0;
+}
+
+.cooking-pan-heading,
+.cooking-list-heading {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.cooking-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.cooking-chips[hidden],
+.cooking-pan-empty[hidden],
+.cooking-pan-order[hidden],
+.cooking-pan-actions[hidden],
+.cooking-pan[hidden],
+.cooking-results[hidden] {
+  display: none;
+}
+
+.cooking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  border-radius: 999px;
+}
+
+.cooking-chip-cross {
+  font-weight: 700;
+}
+
+.cooking-pan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.cooking-slot:empty {
+  display: none;
+}
+
+.cooking-results {
+  margin-top: var(--sp-3);
+}
+
+.cooking-row {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--fs-md);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cooking-band {
+  font-weight: 600;
+}
+
+.cooking-nodata-heading {
+  margin: var(--sp-4) 0 var(--sp-1);
+  font-size: var(--fs-md);
+}
+
+.cooking-more {
+  margin-top: var(--sp-3);
+}
+
+.cooking-basis {
+  margin-top: var(--sp-4);
+}
+
+.cooking-pan-order {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+/* The dish editor's "What it may still need" under the pan, its heading the size of "In the pan". */
+.cooking-needs .taste-needs h2 {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
