@@ -15,6 +15,8 @@ const packDir = fileURLToPath(new URL('./data/pack/', import.meta.url));
 const frameDir = fileURLToPath(new URL('./data/frames/', import.meta.url));
 const out = fileURLToPath(new URL('./src/classics/classics.generated.ts', import.meta.url));
 
+const cataloguePath = fileURLToPath(new URL('./data/ingredient-catalogue.json', import.meta.url));
+
 const techniqueDir = fileURLToPath(new URL('../engine/data/techniques/', import.meta.url));
 const handlingDir = fileURLToPath(new URL('../engine/data/handling/', import.meta.url));
 const substituteDir = fileURLToPath(new URL('../engine/data/substitutes/', import.meta.url));
@@ -47,6 +49,12 @@ export const frameContent = (classics = readClassics()) =>
   composeFrames(
     frameFiles().map((f) => JSON.parse(readFileSync(frameDir + f, 'utf8'))),
     classics,
+    new Map(
+      JSON.parse(readFileSync(cataloguePath, 'utf8')).ingredients.map((record) => [
+        record.id,
+        record,
+      ]),
+    ),
   );
 
 /** The content of dist/classics.json: every dish (path order), then the frames, the techniques and substitutes (file name order). */

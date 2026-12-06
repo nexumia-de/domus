@@ -31,6 +31,7 @@ import { staples } from './staples.mjs';
 import { staplesGone } from './staples-gone.mjs';
 import { exportImport } from './export-import.mjs';
 import { frameChoice } from './frame-choice.mjs';
+import { grainSalad } from './grain-salad.mjs';
 import { handOver } from './hand-over.mjs';
 import { german } from './german.mjs';
 import { buildApp, check, distDir, failureCount, launch } from './harness.mjs';
@@ -86,6 +87,7 @@ try {
   await editorTaste(browser, server);
   await kitParts(browser, server);
   await frameChoice(browser, server);
+  await grainSalad(browser, server);
   await handOver(browser, server);
   await cookGroups(browser, server);
   await listPlace(browser, server);

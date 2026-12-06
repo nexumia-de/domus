@@ -36,7 +36,10 @@ export const lineList = (
   return list;
 };
 
-/** The ingredients: a heading per component and one for the dish's own slots. */
+/**
+ * The ingredients: a heading per component and one for the dish's own slots. A framework's
+ * ingredient parts (`plain`) come first, as lines without a heading, which would only repeat them.
+ */
 export const ingredientsBlock = (
   components: readonly ComponentView[],
   slots: readonly LineView[],
@@ -44,8 +47,10 @@ export const ingredientsBlock = (
 ): HTMLElement => {
   const block = el('section', 'recipe-block');
   block.append(el('h2', undefined, t.ingredientsHeading));
+  const plain = components.filter((c) => c.plain === true).flatMap((c) => c.lines);
+  if (plain.length > 0) block.append(lineList(plain, t.ingredientsHeading, extra));
   for (const c of components) {
-    if (c.lines.length === 0) continue;
+    if (c.lines.length === 0 || c.plain === true) continue;
     block.append(el('h3', undefined, c.name));
     if (c.note !== undefined) block.append(el('p', 'note-quiet part-note', c.note));
     block.append(lineList(c.lines, c.name, extra));

@@ -65,6 +65,11 @@ export const classicsStringsDe: typeof classicsStrings = {
     `${name}: nach ${author}, ${title} (${year}).`,
   frameChecked:
     'Jeder Teil wurde gegengelesen. Die Zusammenstellung als Ganzes hat niemand gelesen und niemand gekocht.',
+  frameworkSource:
+    'Von dieser App zusammengestellt: Anteile nach Gewicht, Mengen und die Zutaten zur Wahl hat ein KI-Modell geschrieben.',
+  frameworkParts: 'Die Rezepte darin, jedes ein eigenes Rezept:',
+  frameworkChecked:
+    'Von einer zweiten KI-Sitzung gegengelesen, wie jedes Rezept darin. Niemand aus dem Projekt hat es nachgekocht.',
   personsStated: (n: number): string => `Die Quelle gibt ihre Mengen für ${n} Personen an.`,
   personsSettled: (n: number): string => `Die Quelle nennt keine Zahl; angenommen: ${n} Personen.`,
   portionsLabel: 'Portionen',

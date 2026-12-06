@@ -32,12 +32,21 @@ export const sourceDetails = (view: DishView): HTMLDetailsElement => {
               ),
         ),
       );
-    block.append(
-      el('p', 'own-source', t.frameSource),
-      parts,
-      el('p', 'muted', t.ownPersons(persons.value)),
-      el('p', 'muted', t.frameChecked),
-    );
+    if (view.frameOptions === true)
+      // A framework: its shares and options are the app's own; the recipes it takes are listed.
+      block.append(
+        el('p', 'own-source', t.frameworkSource),
+        ...(view.frameParts.length > 0 ? [el('p', undefined, t.frameworkParts), parts] : []),
+        el('p', 'muted', t.ownPersons(persons.value)),
+        el('p', 'muted', t.frameworkChecked),
+      );
+    else
+      block.append(
+        el('p', 'own-source', t.frameSource),
+        parts,
+        el('p', 'muted', t.ownPersons(persons.value)),
+        el('p', 'muted', t.frameChecked),
+      );
   } else if (source.own === true) {
     // The project's own recipe: nothing to cite, and the block says what it is instead.
     block.append(

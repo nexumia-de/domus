@@ -1,0 +1,97 @@
+{
+  "id": "grain-salad",
+  "name": {
+    "en": "Grain salad",
+    "de": "Getreidesalat"
+  },
+  "originalName": "Grain salad",
+  "country": "us",
+  "course": "main",
+  "persons": 4,
+  "year": 2026,
+  "gramsPerPerson": 210,
+  "slots": [
+    {
+      "role": "starch",
+      "options": ["fdc-170284", "fdc-170688", "fdc-169699", "fdc-169702"],
+      "parts": 3,
+      "steps": [
+        {
+          "text": {
+            "en": "Cook pearl barley or millet in plenty of salted water (about 1 teaspoon of salt per litre) until tender, drain and rinse cold. Pour boiling water over bulgur or couscous, 1½ times its volume for bulgur and the same volume for couscous, cover and leave it to swell, then loosen it with a fork. Let the grain cool.",
+            "de": "Perlgraupen oder Hirse in reichlich Salzwasser (etwa 1 Teelöffel Salz pro Liter) weich kochen, abgießen und kalt abspülen. Bulgur oder Couscous mit kochendem Wasser übergießen, beim Bulgur die anderthalbfache, beim Couscous die gleiche Menge, zugedeckt quellen lassen und mit einer Gabel auflockern. Das Getreide abkühlen lassen."
+          },
+          "technique": "boil",
+          "uses": ["starch"]
+        }
+      ]
+    },
+    {
+      "role": "vegetable",
+      "options": [
+        "fdc-169225",
+        "fdc-170457",
+        "fdc-170427",
+        "fdc-170393",
+        "fdc-169276",
+        "fdc-169385"
+      ],
+      "parts": 7,
+      "steps": [
+        {
+          "text": {
+            "en": "Cut the vegetables into small, even pieces.",
+            "de": "Das Gemüse in kleine, gleichmäßige Stücke schneiden."
+          },
+          "technique": "knife-cuts",
+          "uses": ["vegetable"]
+        }
+      ]
+    },
+    {
+      "role": "herb",
+      "options": ["fdc-170416", "fdc-173475", "fdc-172233", "fdc-169994"],
+      "parts": 0.5,
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the herbs, pick the leaves or fronds and chop them; cut chives into fine rolls.",
+            "de": "Die Kräuter waschen, Blätter oder Spitzen abzupfen und hacken; Schnittlauch in feine Röllchen schneiden."
+          },
+          "action": "prepare",
+          "uses": ["herb"]
+        }
+      ]
+    },
+    {
+      "role": "sauce",
+      "parts": ["vinaigrette-moutarde"]
+    },
+    {
+      "role": "salt",
+      "options": ["fdc-173468"],
+      "perPerson": {
+        "value": 1,
+        "unit": "g"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Once the grain is cool, fold it together with the vegetables, the herbs, the vinaigrette and the salt and leave it for 15 minutes. Pour off any water the cucumber or tomatoes have given.",
+            "de": "Sobald das Getreide abgekühlt ist, mit Gemüse, Kräutern, Vinaigrette und Salz vermengen und 15 Minuten ziehen lassen. Wasser, das Gurke oder Tomaten abgegeben haben, abgießen."
+          },
+          "action": "mix",
+          "uses": ["salt"],
+          "time": {
+            "value": 15,
+            "unit": "min"
+          }
+        }
+      ]
+    }
+  ],
+  "note": {
+    "en": "Cook the grain first: pearled barley takes about 30 minutes in boiling salted water, millet about 20; bulgur and couscous only swell in boiling water for 10 to 15 minutes. The amounts of the grain are for the dry grain. While it cools, cut the vegetables, chop the herbs and stir the vinaigrette. The salt is the starting amount for the salad itself; the cooking water and the vinaigrette have their own. Taste at the end and adjust with salt, vinegar or oil.",
+    "de": "Zuerst das Getreide garen: Perlgraupen brauchen etwa 30 Minuten in kochendem Salzwasser, Hirse etwa 20; Bulgur und Couscous quellen nur 10 bis 15 Minuten in kochendem Wasser. Die Mengen des Getreides gelten für das trockene Getreide. Während es abkühlt, das Gemüse schneiden, die Kräuter hacken und die Vinaigrette anrühren. Das Salz ist die Startmenge für den Salat selbst; Kochwasser und Vinaigrette haben ihr eigenes. Am Ende abschmecken und mit Salz, Essig oder Öl nachbessern."
+  }
+}
