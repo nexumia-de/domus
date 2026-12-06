@@ -23,12 +23,13 @@ export const keepButton = (
   lang: Lang,
   scope: string,
   className: string,
+  label: string = t.keepButton,
 ): HTMLButtonElement => {
   const say = (text: string): void => {
     const live = document.querySelector(`${scope} [role="status"]`);
     if (live !== null) live.textContent = text;
   };
-  const keep = el('button', `btn ${className} keep-button`, t.keepButton);
+  const keep = el('button', `btn ${className} keep-button`, label);
   keep.type = 'button';
   keep.addEventListener('click', () => {
     if (keeping) return;

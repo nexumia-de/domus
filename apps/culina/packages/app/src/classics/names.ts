@@ -3,7 +3,7 @@
 import type { Lang } from '@culina/engine';
 import { loadCatalogue } from '../catalogue/load';
 import { getIngredient } from '../notebook';
-import { displayName } from '../shared/names';
+import { displayName, pieceName } from '../shared/names';
 import type { IngredientRecord } from '../records';
 
 let catalogue: ReadonlyMap<string, IngredientRecord> = new Map();
@@ -30,4 +30,13 @@ export const catalogueEntries = (): ReadonlyMap<string, IngredientRecord> => cat
 export const ingredientLabel = (id: string, lang: Lang): string => {
   const record = getIngredient(id) ?? catalogue.get(id);
   return record === undefined ? id : displayName(record, lang);
+};
+
+/**
+ * What a counted ingredient is called in a language: "Onion" for one piece or less, "Onions" for
+ * more; undefined where the entry has no such name (the line then keeps "pcs").
+ */
+export const pieceNoun = (id: string, lang: Lang, many: boolean): string | undefined => {
+  const record = getIngredient(id) ?? catalogue.get(id);
+  return record === undefined ? undefined : pieceName(record, lang, many);
 };

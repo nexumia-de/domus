@@ -20,7 +20,7 @@ import type { ComponentView, LineView } from '../classics/dish-view';
 import { handlingNotes, type HandlingNote } from '../classics/handling-view';
 import { currentLang } from '../classics/lang';
 import { learningPoint, type LearningPoint } from '../classics/learning-point';
-import { ingredientLabel, loadNames } from '../classics/names';
+import { ingredientLabel, loadNames, pieceNoun } from '../classics/names';
 import { portionsOf, setStep, stepOf } from '../classics/session';
 import { catalogueTree } from '../classics/tree';
 import { componentLines, ownCookView } from '../components/steps-view';
@@ -94,6 +94,7 @@ const context = (learned: ReadonlySet<string>) => {
     lookup: characterLookup,
     known: techniques(),
     learned,
+    nounOf: (id: string, many: boolean) => pieceNoun(id, lang, many),
   };
 };
 

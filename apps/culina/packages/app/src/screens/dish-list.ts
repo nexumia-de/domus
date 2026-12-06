@@ -99,6 +99,7 @@ const rowOf = (
   row: ListRow,
   list: ListScreen,
   current: string | undefined,
+  currentOrigin: 'own' | 'shipped',
   useUp: UseUpNow | undefined,
 ): HTMLElement => {
   const { entry } = row;
@@ -106,7 +107,8 @@ const rowOf = (
   item.dataset.key = entry.key;
   const a = el('a', `entry-row row-link dish-row dish-row-${entry.origin}`);
   a.href = entry.href;
-  if (entry.origin === 'own' && entry.id === current) a.setAttribute('aria-current', 'page');
+  if (entry.origin === currentOrigin && entry.id === current)
+    a.setAttribute('aria-current', 'page');
   a.addEventListener('click', () => noteOpenedFromList(list, entry.href));
   a.append(el('span', 'entry-name', entry.name));
   const meta = metaText(row, useUp);
@@ -118,8 +120,9 @@ const rowOf = (
 export interface DishListOptions {
   /** The screen the list stands on: a dish opened from it leads back there. */
   screen: ListScreen;
-  /** The id of the own dish shown beside the list. */
+  /** The id of the dish shown beside the list, own unless `currentOrigin` says shipped. */
   current?: string;
+  currentOrigin?: 'own' | 'shipped';
   /** The label of the list of rows, for assistive technology. */
   listLabel: string;
   /** Shown instead of the rows when there is no dish at all. */
@@ -290,7 +293,11 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     }
     const rowsOf = (shown: readonly ListRow[]): HTMLElement => {
       const ul = el('ul', 'rows dish-rows-list');
-      ul.append(...shown.map((row) => rowOf(row, options.screen, options.current, useUp)));
+      ul.append(
+        ...shown.map((row) =>
+          rowOf(row, options.screen, options.current, options.currentOrigin ?? 'own', useUp),
+        ),
+      );
       return ul;
     };
     // By name the list stands in groups (frames, then the courses); "Use up first" stays one list

@@ -10,14 +10,14 @@ import type {
   StepTime,
 } from '@culina/engine';
 import { formatMass, formatNumber } from '../shared/mass';
-import { measureText, piecesText, unitName } from '../shared/units';
+import { measureText, piecesFigure, piecesMany, piecesText, unitName } from '../shared/units';
 import { strings } from '../strings';
 
 const t = strings.classics;
 
 /**
- * One derived amount as text: grams; millilitres, or the spoon or cup the source wrote; pieces to
- * a whole or a half, the exact count quietly beside where they differ.
+ * One derived amount as text: grams; millilitres, or the spoon or cup the source wrote; pieces in
+ * quarters below one and in halves from one, "a little" below an eighth.
  */
 export const amountText = (a: Amount, measure?: HouseholdMeasure): string => {
   if (a.unit === 'g') return formatMass(a.value, 'g');
@@ -36,6 +36,32 @@ export const lineAmountText = (
   if (range !== undefined)
     return t.amountRange(amountText(range.min, line.measure), amountText(range.max, line.measure));
   return line.amount === undefined ? undefined : amountText(line.amount, line.measure);
+};
+
+/** What a counted ingredient is called: the noun for one piece or less, or for more ("Onion"). */
+export type NounOf = (id: string, many: boolean) => string | undefined;
+
+/**
+ * The amount and the name of a line the recipe counts, where the entry has a noun: "½" and
+ * "Onion", "2–3" and "Bay leaves", so the line reads "½ Onion". Undefined for any other line, which
+ * keeps its amount ("1 pcs") and its name.
+ */
+export const countedLine = (
+  line: Pick<DerivedLine, 'amount' | 'ref'>,
+  range: DerivedRange | undefined,
+  nounOf: NounOf | undefined,
+): { amount: string; name: string } | undefined => {
+  const first = range?.min ?? line.amount;
+  const last = range?.max ?? line.amount;
+  if (nounOf === undefined || line.ref?.kind !== 'ingredient') return undefined;
+  if (first?.unit !== 'count' || last?.unit !== 'count') return undefined;
+  const name = nounOf(line.ref.id, piecesMany(last.value));
+  if (name === undefined) return undefined;
+  const amount =
+    range === undefined
+      ? piecesFigure(first.value)
+      : t.amountRange(piecesFigure(first.value), piecesFigure(last.value));
+  return { amount, name };
 };
 
 const TIME = { s: t.seconds, min: t.minutes, h: t.hours } as const;

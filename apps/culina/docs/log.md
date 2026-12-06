@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-06 (dish page: pieces, the two keep actions, width, issue 55)
+
+- **Built** ([behaviour](behaviour.md#dishes), [engine rules](engine-rules.md#rounding), [ingredient catalogue](ingredient-catalogue.md#kitchen-names)), the owner's answers 1a, 2a, 3: a piece count is shown in quarters below one and halves from one, "a little" below an eighth, never with the exact count; the dish page writes the noun where the catalogue has one ("¼ Onion", `x-kitchen.piece`, 30 entries, an AI model's judgement); the star says what it is for and the button reads "Copy to my notebook to change it"; the dish page is one column of at most 720 px, beside Cook's list from 720 px.
+- **Changed** `roundPieces` (vectors `round-pieces-*`: the old "at least a half" is gone, six new ones), the spoon rule is as before (the millilitres stay beside a spoon where they differ).
+- **Tests**: `test/piece-names.test.ts`, `test/amounts-written.test.ts` (C), the vectors, `e2e/dish-page.mjs`. Not proved: the nouns by a cook, the rounding steps (no source), a real desktop or phone.
+- **Left as it was**: the end of cooking still says "Keep in my notebook" (its text explains the copy); the shopping list's whole pieces and the own dishes' amounts.
+
 ## 2026-12-05 (add stages after merging main, pull request 104)
 
 - **Merged** `main` into the pull request of issue 20: the offers of "Goes with" are grouped by role (issue 22), and each row keeps its stage line; the role note and the stage note both stand under the lists.

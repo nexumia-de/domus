@@ -10,5 +10,5 @@
     "exact": true
   },
   "tolerance": 1e-9,
-  "source": "3 is a whole number of halves. Display rule (assumption, unverified, no source): pieces to the nearest half, at least a half; the exact count is kept for sums."
+  "source": "3 is a whole number of halves. Display rule (assumption, unverified, no source): pieces below one to the nearest quarter, a count below an eighth is 'a little' (value 0), from one to the nearest half; the exact count is kept for sums."
 }

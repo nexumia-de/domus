@@ -6,6 +6,7 @@
 import type { Classic, Lang, Technique } from '@culina/engine';
 import { entryOfClassic, entryOfDish, type DishEntry, type Origin } from '../browse/entry';
 import type { Lookup } from '../characters/classes';
+import type { NounOf } from '../classics/amounts';
 import { cookView, type StepView } from '../classics/cook-view';
 import { dishView } from '../classics/dish-view';
 import type { ComponentView, DishView, LineView, NameOf } from '../classics/dish-view';
@@ -63,6 +64,8 @@ export interface ShownContext {
   /** The techniques the app knows, and those the user marked as learned. */
   known: readonly Technique[];
   learned: ReadonlySet<string>;
+  /** What a counted ingredient is called ("Onion"); without it a counted line keeps "pcs". */
+  nounOf?: NounOf;
 }
 
 const MEAT_FLAGS: readonly string[] = ['with-meat', 'with-fish'];
@@ -79,9 +82,17 @@ const withoutMeatFlags = (ids: readonly string[]): string[] =>
  * @returns The dish, or the engine's error code (for example `invalid-portions`).
  */
 export function shownOfClassic(classic: Classic, portions: number, ctx: ShownContext): ShownResult {
-  const shown = dishView(classic, portions, ctx.lang, ctx.nameOf);
+  const shown = dishView(classic, portions, ctx.lang, ctx.nameOf, ctx.nounOf);
   if (!shown.ok) return shown;
-  const steps = cookView(classic, portions, ctx.lang, ctx.nameOf, ctx.known, ctx.learned);
+  const steps = cookView(
+    classic,
+    portions,
+    ctx.lang,
+    ctx.nameOf,
+    ctx.known,
+    ctx.learned,
+    ctx.nounOf,
+  );
   const entry = entryOfClassic(classic, ctx.lookup, ctx.lang);
   const { view } = shown;
   return {

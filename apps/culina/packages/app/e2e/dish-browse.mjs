@@ -209,8 +209,8 @@ export const dishBrowse = async (browser, server) => {
   await openWith(page, origin, `classic/${PAN.id}`);
   await page.getByRole('heading', { level: 1, name: PAN.name.en }).waitFor();
   check(
-    (await page.getByRole('button', { name: 'Keep in my notebook' }).count()) === 1,
-    `${label}: the shipped dish's screen offers Keep in my notebook`,
+    (await page.getByRole('button', { name: 'Copy to my notebook to change it' }).count()) === 1,
+    `${label}: the shipped dish's screen offers Copy to my notebook`,
   );
   await openWith(page, origin, 'cook');
   check(same(await names(page), ALL), `${label}: back on Cook, every dish again`);

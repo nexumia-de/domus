@@ -13,7 +13,7 @@ import type {
   Step,
 } from '@culina/engine';
 import type { StoredCorrection } from './characters/correction';
-import type { NamesByLanguage } from './shared/names';
+import type { NamesByLanguage, PieceNames } from './shared/names';
 
 export interface IngredientRecord {
   id: string;
@@ -22,7 +22,7 @@ export interface IngredientRecord {
   /** Names in other languages by language tag; `name` stays the canonical English name. */
   names?: NamesByLanguage;
   /** The name a cook writes for a catalogue entry (tools/catalogue/kitchen-names.json). */
-  'x-kitchen'?: { en: string; de: string };
+  'x-kitchen'?: { en: string; de: string; piece?: PieceNames };
   roles?: string[];
   yields?: IngredientYield[];
   shelfLife?: {

@@ -1,0 +1,14 @@
+{
+  "id": "round-pieces-eighth-tie",
+  "description": "0.125 of a piece rounds away from zero to a quarter",
+  "inputs": {
+    "kind": "round_pieces",
+    "count": 0.125
+  },
+  "expected": {
+    "value": 0.25,
+    "exact": false
+  },
+  "tolerance": 1e-9,
+  "source": "0.125 / 0.25 = 0.5, a tie, away from zero: 1 quarter, so an eighth is not \"a little\". Display rule (assumption, unverified, no source): pieces below one to the nearest quarter, a count below an eighth is 'a little' (value 0), from one to the nearest half; the exact count is kept for sums."
+}

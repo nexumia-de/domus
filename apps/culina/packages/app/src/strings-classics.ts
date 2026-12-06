@@ -155,6 +155,8 @@ export const classicsStrings = {
   doneHeading: 'Done cooking',
   doneText: 'You can keep this dish in your notebook and change it as you like.',
   keepButton: 'Keep in my notebook',
+  /** The same action on the dish page, where the star beside the name is the other one. */
+  copyButton: 'Copy to my notebook to change it',
   keepWorking: 'Keeping the dish…',
   keepNote: 'It becomes version 1 of your own dish, with its source named.',
   keepCannot: (names: string): string =>

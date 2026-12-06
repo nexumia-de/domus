@@ -1,7 +1,7 @@
 {
   "format": "culina-kitchen-names",
   "formatVersion": 1,
-  "note": "The name a cook would write in a recipe for a catalogue entry, in English and German, where the catalogue's own name reads like the database it comes from (docs/ingredient-catalogue.md, Kitchen names). Written by an AI model for the project, a judgement; the catalogue's name stays the entry's name and stays searchable.",
+  "note": "The name a cook would write in a recipe for a catalogue entry, in English and German, where the catalogue's own name reads like the database it comes from (docs/ingredient-catalogue.md, Kitchen names). Written by an AI model for the project, a judgement; the catalogue's name stays the entry's name and stays searchable. An entry may also carry `piece`: what the entry is called when it is counted, per language, one and many (\"Onion\" / \"Onions\"), for a line the recipe writes in pieces; without it the line keeps the unit \"pcs\" (docs/ingredient-catalogue.md, Kitchen names).",
   "names": {
     "fdc-167723": {
       "en": "Sake",
@@ -13,11 +13,31 @@
     },
     "fdc-167747": {
       "en": "Lemon juice",
-      "de": "Zitronensaft"
+      "de": "Zitronensaft",
+      "piece": {
+        "en": {
+          "one": "Lemon, juiced",
+          "many": "Lemons, juiced"
+        },
+        "de": {
+          "one": "Zitrone, ausgepresst",
+          "many": "Zitronen, ausgepresst"
+        }
+      }
     },
     "fdc-167749": {
       "en": "Lemon zest",
-      "de": "Zitronenschale"
+      "de": "Zitronenschale",
+      "piece": {
+        "en": {
+          "one": "Lemon, zested",
+          "many": "Lemons, zested"
+        },
+        "de": {
+          "one": "Zitrone, abgerieben",
+          "many": "Zitronen, abgerieben"
+        }
+      }
     },
     "fdc-167811": {
       "en": "Pork back fat",
@@ -25,7 +45,17 @@
     },
     "fdc-168155": {
       "en": "Limes",
-      "de": "Limetten"
+      "de": "Limetten",
+      "piece": {
+        "en": {
+          "one": "Lime",
+          "many": "Limes"
+        },
+        "de": {
+          "one": "Limette",
+          "many": "Limetten"
+        }
+      }
     },
     "fdc-168156": {
       "en": "Lime juice",
@@ -57,7 +87,17 @@
     },
     "fdc-168576": {
       "en": "Jalapeños",
-      "de": "Jalapeños"
+      "de": "Jalapeños",
+      "piece": {
+        "en": {
+          "one": "Jalapeño",
+          "many": "Jalapeños"
+        },
+        "de": {
+          "one": "Jalapeño",
+          "many": "Jalapeños"
+        }
+      }
     },
     "fdc-168694": {
       "en": "Beef round",
@@ -97,7 +137,17 @@
     },
     "fdc-169225": {
       "en": "Cucumber, peeled",
-      "de": "Gurke, geschält"
+      "de": "Gurke, geschält",
+      "piece": {
+        "en": {
+          "one": "Cucumber, peeled",
+          "many": "Cucumbers, peeled"
+        },
+        "de": {
+          "one": "Gurke, geschält",
+          "many": "Gurken, geschält"
+        }
+      }
     },
     "fdc-169228": {
       "en": "Eggplant",
@@ -105,7 +155,17 @@
     },
     "fdc-169230": {
       "en": "Garlic",
-      "de": "Knoblauch"
+      "de": "Knoblauch",
+      "piece": {
+        "en": {
+          "one": "Garlic clove",
+          "many": "Garlic cloves"
+        },
+        "de": {
+          "one": "Knoblauchzehe",
+          "many": "Knoblauchzehen"
+        }
+      }
     },
     "fdc-169231": {
       "en": "Fresh ginger",
@@ -125,7 +185,17 @@
     },
     "fdc-169291": {
       "en": "Zucchini",
-      "de": "Zucchini"
+      "de": "Zucchini",
+      "piece": {
+        "en": {
+          "one": "Zucchini",
+          "many": "Zucchini"
+        },
+        "de": {
+          "one": "Zucchini",
+          "many": "Zucchini"
+        }
+      }
     },
     "fdc-169385": {
       "en": "Fennel",
@@ -161,11 +231,31 @@
     },
     "fdc-169986": {
       "en": "Cauliflower",
-      "de": "Blumenkohl"
+      "de": "Blumenkohl",
+      "piece": {
+        "en": {
+          "one": "Head of cauliflower",
+          "many": "Heads of cauliflower"
+        },
+        "de": {
+          "one": "Kopf Blumenkohl",
+          "many": "Köpfe Blumenkohl"
+        }
+      }
     },
     "fdc-169988": {
       "en": "Celery",
-      "de": "Staudensellerie"
+      "de": "Staudensellerie",
+      "piece": {
+        "en": {
+          "one": "Celery stalk",
+          "many": "Celery stalks"
+        },
+        "de": {
+          "one": "Selleriestange",
+          "many": "Selleriestangen"
+        }
+      }
     },
     "fdc-169991": {
       "en": "Swiss chard",
@@ -181,15 +271,45 @@
     },
     "fdc-170000": {
       "en": "Onions",
-      "de": "Zwiebeln"
+      "de": "Zwiebeln",
+      "piece": {
+        "en": {
+          "one": "Onion",
+          "many": "Onions"
+        },
+        "de": {
+          "one": "Zwiebel",
+          "many": "Zwiebeln"
+        }
+      }
     },
     "fdc-170005": {
       "en": "Spring onions",
-      "de": "Frühlingszwiebeln"
+      "de": "Frühlingszwiebeln",
+      "piece": {
+        "en": {
+          "one": "Spring onion",
+          "many": "Spring onions"
+        },
+        "de": {
+          "one": "Frühlingszwiebel",
+          "many": "Frühlingszwiebeln"
+        }
+      }
     },
     "fdc-170028": {
       "en": "Potatoes",
-      "de": "Kartoffeln"
+      "de": "Kartoffeln",
+      "piece": {
+        "en": {
+          "one": "Potato",
+          "many": "Potatoes"
+        },
+        "de": {
+          "one": "Kartoffel",
+          "many": "Kartoffeln"
+        }
+      }
     },
     "fdc-170054": {
       "en": "Tomato sauce",
@@ -197,11 +317,31 @@
     },
     "fdc-170106": {
       "en": "Red chili peppers",
-      "de": "Rote Chilischoten"
+      "de": "Rote Chilischoten",
+      "piece": {
+        "en": {
+          "one": "Red chili pepper",
+          "many": "Red chili peppers"
+        },
+        "de": {
+          "one": "Rote Chilischote",
+          "many": "Rote Chilischoten"
+        }
+      }
     },
     "fdc-170108": {
       "en": "Red bell pepper",
-      "de": "Rote Paprika"
+      "de": "Rote Paprika",
+      "piece": {
+        "en": {
+          "one": "Red bell pepper",
+          "many": "Red bell peppers"
+        },
+        "de": {
+          "one": "Rote Paprikaschote",
+          "many": "Rote Paprikaschoten"
+        }
+      }
     },
     "fdc-170150": {
       "en": "Sesame seeds",
@@ -221,7 +361,17 @@
     },
     "fdc-170393": {
       "en": "Carrots",
-      "de": "Karotten"
+      "de": "Karotten",
+      "piece": {
+        "en": {
+          "one": "Carrot",
+          "many": "Carrots"
+        },
+        "de": {
+          "one": "Karotte",
+          "many": "Karotten"
+        }
+      }
     },
     "fdc-170400": {
       "en": "Celeriac",
@@ -241,11 +391,31 @@
     },
     "fdc-170427": {
       "en": "Green bell pepper",
-      "de": "Grüne Paprika"
+      "de": "Grüne Paprika",
+      "piece": {
+        "en": {
+          "one": "Green bell pepper",
+          "many": "Green bell peppers"
+        },
+        "de": {
+          "one": "Grüne Paprikaschote",
+          "many": "Grüne Paprikaschoten"
+        }
+      }
     },
     "fdc-170457": {
       "en": "Tomatoes",
-      "de": "Tomaten"
+      "de": "Tomaten",
+      "piece": {
+        "en": {
+          "one": "Tomato",
+          "many": "Tomatoes"
+        },
+        "de": {
+          "one": "Tomate",
+          "many": "Tomaten"
+        }
+      }
     },
     "fdc-170459": {
       "en": "Tomato paste",
@@ -257,7 +427,17 @@
     },
     "fdc-170497": {
       "en": "Green chili peppers",
-      "de": "Grüne Chilischoten"
+      "de": "Grüne Chilischoten",
+      "piece": {
+        "en": {
+          "one": "Green chili pepper",
+          "many": "Green chili peppers"
+        },
+        "de": {
+          "one": "Grüne Chilischote",
+          "many": "Grüne Chilischoten"
+        }
+      }
     },
     "fdc-170499": {
       "en": "Shallots",
@@ -285,7 +465,17 @@
     },
     "fdc-170917": {
       "en": "Bay leaves",
-      "de": "Lorbeerblätter"
+      "de": "Lorbeerblätter",
+      "piece": {
+        "en": {
+          "one": "Bay leaf",
+          "many": "Bay leaves"
+        },
+        "de": {
+          "one": "Lorbeerblatt",
+          "many": "Lorbeerblätter"
+        }
+      }
     },
     "fdc-170919": {
       "en": "Cardamom",
@@ -353,7 +543,17 @@
     },
     "fdc-171287": {
       "en": "Eggs, fresh",
-      "de": "Eier, frisch"
+      "de": "Eier, frisch",
+      "piece": {
+        "en": {
+          "one": "Egg, fresh",
+          "many": "Eggs, fresh"
+        },
+        "de": {
+          "one": "Ei, frisch",
+          "many": "Eier, frisch"
+        }
+      }
     },
     "fdc-171304": {
       "en": "Greek yogurt",
@@ -401,7 +601,17 @@
     },
     "fdc-171447": {
       "en": "Chicken, with skin",
-      "de": "Hähnchen mit Haut"
+      "de": "Hähnchen mit Haut",
+      "piece": {
+        "en": {
+          "one": "Chicken, with skin",
+          "many": "Chickens, with skin"
+        },
+        "de": {
+          "one": "Hähnchen mit Haut",
+          "many": "Hähnchen mit Haut"
+        }
+      }
     },
     "fdc-171583": {
       "en": "Vegetable broth",
@@ -413,7 +623,17 @@
     },
     "fdc-171705": {
       "en": "Avocados",
-      "de": "Avocados"
+      "de": "Avocados",
+      "piece": {
+        "en": {
+          "one": "Avocado",
+          "many": "Avocados"
+        },
+        "de": {
+          "one": "Avocado",
+          "many": "Avocados"
+        }
+      }
     },
     "fdc-172231": {
       "en": "Ground turmeric",
@@ -593,7 +813,17 @@
     },
     "fdc-175116": {
       "en": "Herring",
-      "de": "Hering"
+      "de": "Hering",
+      "piece": {
+        "en": {
+          "one": "Herring",
+          "many": "Herrings"
+        },
+        "de": {
+          "one": "Hering",
+          "many": "Heringe"
+        }
+      }
     },
     "fdc-175199": {
       "en": "Pinto beans",
@@ -601,7 +831,17 @@
     },
     "fdc-group-apples": {
       "en": "Apples",
-      "de": "Äpfel"
+      "de": "Äpfel",
+      "piece": {
+        "en": {
+          "one": "Apple",
+          "many": "Apples"
+        },
+        "de": {
+          "one": "Apfel",
+          "many": "Äpfel"
+        }
+      }
     },
     "fdc-group-beef": {
       "en": "Beef",
@@ -625,15 +865,45 @@
     },
     "fdc-group-egg-white": {
       "en": "Egg whites",
-      "de": "Eiweiß"
+      "de": "Eiweiß",
+      "piece": {
+        "en": {
+          "one": "Egg white",
+          "many": "Egg whites"
+        },
+        "de": {
+          "one": "Eiweiß",
+          "many": "Eiweiß"
+        }
+      }
     },
     "fdc-group-egg-whole": {
       "en": "Eggs",
-      "de": "Eier"
+      "de": "Eier",
+      "piece": {
+        "en": {
+          "one": "Egg",
+          "many": "Eggs"
+        },
+        "de": {
+          "one": "Ei",
+          "many": "Eier"
+        }
+      }
     },
     "fdc-group-egg-yolk": {
       "en": "Egg yolks",
-      "de": "Eigelb"
+      "de": "Eigelb",
+      "piece": {
+        "en": {
+          "one": "Egg yolk",
+          "many": "Egg yolks"
+        },
+        "de": {
+          "one": "Eigelb",
+          "many": "Eigelb"
+        }
+      }
     },
     "fdc-group-fat": {
       "en": "Fat",
@@ -645,7 +915,17 @@
     },
     "fdc-group-lettuce": {
       "en": "Lettuce",
-      "de": "Salat"
+      "de": "Salat",
+      "piece": {
+        "en": {
+          "one": "Head of lettuce",
+          "many": "Heads of lettuce"
+        },
+        "de": {
+          "one": "Kopf Salat",
+          "many": "Köpfe Salat"
+        }
+      }
     },
     "fdc-group-mayonnaise": {
       "en": "Mayonnaise",
@@ -665,7 +945,17 @@
     },
     "fdc-group-mushrooms": {
       "en": "Mushrooms",
-      "de": "Pilze"
+      "de": "Pilze",
+      "piece": {
+        "en": {
+          "one": "Mushroom",
+          "many": "Mushrooms"
+        },
+        "de": {
+          "one": "Pilz",
+          "many": "Pilze"
+        }
+      }
     },
     "fdc-group-noodles-egg-dry": {
       "en": "Dried egg noodles",
@@ -689,7 +979,17 @@
     },
     "fdc-group-peppers-sweet": {
       "en": "Bell peppers",
-      "de": "Paprikaschoten"
+      "de": "Paprikaschoten",
+      "piece": {
+        "en": {
+          "one": "Bell pepper",
+          "many": "Bell peppers"
+        },
+        "de": {
+          "one": "Paprikaschote",
+          "many": "Paprikaschoten"
+        }
+      }
     },
     "fdc-group-rice": {
       "en": "Rice",

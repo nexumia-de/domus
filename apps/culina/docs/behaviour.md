@@ -334,8 +334,16 @@ amounts. Now:
   weighing what goes in." Before, the total list left the component out
   ("Not added up") while the cook screen computed it. The component's own
   screen still scales by a factor until it has an output weight.
-- **Pieces and spoons.** A piece count is shown to a whole or a half, the
-  exact count quietly beside where they differ ("5½ pcs (5.33)"); a volume
+- **Pieces and spoons.** A piece count is shown in quarters below one
+  piece (¼, ½, ¾, 1), in halves from one ("1½", "5"), and as "a little" below
+  an eighth; the exact count is not written beside it, since a piece is cut by
+  eye. Where the catalogue gives the ingredient a piece name (`x-kitchen.piece`,
+  [kitchen names](ingredient-catalogue.md#kitchen-names)) the dish page writes
+  the figure before the noun in place of "pcs" and the name: "¼ Onion", "1½
+  Onions", "2–3 Bay leaves"; the noun is singular up to one shown piece and
+  plural above, a range by its top (German "¼ Zwiebel", "1½ Zwiebeln"). Where
+  there is none, or the line is not a catalogue ingredient, the unit stays: "¼
+  pcs". A volume
   the source wrote in a spoon or cup is shown in that measure to a quarter
   ("½ tbsp", "1 cup"), the millilitres beside where they differ. Both rules
   are the engine's (`roundPieces`, `roundMeasure`,
@@ -392,6 +400,19 @@ and from a dish of the notebook (`shownOfDish`: `slotRows`, `dishParts`,
 serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
 `#/classic/<id>/cook`. The addresses did not change.
 
+**Width (since 2026-12-06, issue 55).** The page of a dish is one reading
+column of at most `--content-w` (720 px, `.dish-card`), so its rows do not
+run the width of a wide window and the star stays near the name. From 720 px
+it stands beside a list as an own dish stands beside the Notebook's Dishes: a
+shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`: the
+heading "Cook" and the dish list with its filter, the dish shown marked
+`aria-current`); on a phone the list is hidden and the dish is its own screen,
+with "Back to the list". The list on that pane is the one of Cook, the same
+filter and order. **Test:** `e2e/dish-page.mjs` (1280 and 360 px, English and
+German: the column at most 720 px beside the list, the star within it, the
+list hidden on a phone, the onion as a figure and its noun, the two texts).
+Not proved: a real desktop window, a screen reader, the pane with a long list.
+
 - **Top to bottom, for both:** Back; the name; the original name (only a
   shipped dish has one); the **quiet line**: course, cuisine, "Without
   meat and fish" or "With meat or fish", and the origin ("In my notebook",
@@ -399,8 +420,8 @@ serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
   dish's course and cuisine are read where the record has them, its meat
   flag is the derived one of the lists and is left out when not known);
   the note of an own dish; what the dish can do (own: version, Edit and
-  the rest as before; shipped: **Keep in my notebook**, the same copy as at
-  the end of cooking, left out for a dish with an ingredient the catalogue
+  the rest as before; shipped: **Copy to my notebook to change it**, the same
+  copy as the end of cooking's "Keep in my notebook", left out for a dish with an ingredient the catalogue
   lacks; since 2026-11-24 a copy's ingredient slots hold their amount per
   portion, so it shows its shipped dish's amounts at any portions; a copy
   kept before holds the total, `portions` times too much, which only the
@@ -1490,6 +1511,13 @@ cooked ([data model](data-model.md#favourite), no food diary).
   entfernt.") or, when the store refuses, the store's sentence, and the mark
   stays as it was. The focus stays on the star. A second tap while a write is
   running does nothing.
+- **What the star is for** is said in one quiet line under the name until the
+  star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
+  Favorit für Kochen."); the button beside it on a shipped dish is named for
+  what it does, "Copy to my notebook to change it" (German "In mein Notizbuch
+  kopieren, um es zu ändern"), and the note "It becomes version 1 of your own
+  dish, with its source named" stays at the end of cooking. Two actions, each
+  named for its own effect (issue 55).
 - **Per dish, not per version**: a new version of an own dish keeps the mark.
   A copy kept from a marked shipped dish is an own dish and starts unmarked; a
   variation is a dish of its own. Deleting an own dish takes its mark with it,
@@ -2788,13 +2816,16 @@ view logic is in `src/classics/` (no DOM), the screens in
   origins since 2026-11-21, [dishes](#dishes)). In this order, so that the
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
-  app"); Keep in my notebook; the characters; a portions stepper, default 2; the ingredient lines per component and
+  app"); what the star is for ("The star marks a favourite for Cook.") and the
+  copy button, **Copy to my notebook to change it**, which keeps the dish as
+  version 1 of an own dish (the end of cooking still says "Keep in my
+  notebook"); the characters; a portions stepper, default 2; the ingredient lines per component and
   for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,
   `formatNumber` otherwise), and by the engine's display rules for pieces (to a
-  half, the exact count beside) and for a spoon or cup the source wrote (that
+  quarter or half, no exact count) and for a spoon or cup the source wrote (that
   measure to a quarter, "½ tbsp"; [amounts as a cook writes them](#components)).
   A range is shown as "100 ml to 150 ml" (the
   source's range, not the middle the engine uses for copies); a settled line is
