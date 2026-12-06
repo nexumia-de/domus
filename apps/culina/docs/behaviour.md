@@ -3050,17 +3050,20 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   (`src/shell/page-head.ts`: title, subtitle, back, actions); the shell puts it into the header
   (`src/shell/frame.ts`) and into the document title. A screen whose title changes after the first
   draw (a dish's name once the catalogue is read) keeps the function `pageHead` gives back; a call
-  from a screen that has been left is ignored. The back arrow is a link with the name it had as a
+  from a screen that has been left is ignored. The header is drawn again with every redraw of the
+  screen (the notebook or the stock changed); the title, arrow or action that had the focus keeps it,
+  by its place in the header (`e2e/stock.mjs`). The back arrow is a link with the name it had as a
   link in the body ("Back to the list", "All components", "Back to the recipe"); a page opened from a
   list goes back in the history instead of following the link (`history` in the head, so the list
   keeps its filter and its place), and the arrow of a page that has the list beside it from 720 px
   is not shown there. **Test:** `e2e/navigation.mjs`, `e2e/dish-browse.mjs`, `e2e/list-place.mjs`.
 - **The sync icon** in the header says how the stock of the used space is kept in step (hospes
   `createSyncIndicator`, the words are `strings.stock.status`, English and German): on Cook, the stock
-  screens and a shipped dish's page, not on the others; a failure adds the slim banner with Retry,
+  screens, a dish's page (shipped or own: what is ready in stock is not cooked again), cooking a dish
+  or component and the dish by chance, not on the others; a failure adds the slim banner with Retry,
   which runs a cycle. The Stock screen has no status line of its own any more; it still names the
   space and leads to the Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device
-  only"); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
+  only", it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
 - **Settings is the gear** at the right end of the header, a 44 px target
   named for assistive technology ("Settings", "Einstellungen") and marked
   `aria-current` on the Settings screen; it is the last stop of the header, the first on a page

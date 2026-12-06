@@ -10,7 +10,8 @@ import {
 import { type StatusWords } from '@nexumia-de/hospes';
 import { icon } from '../icons/icons';
 import { stockOnline, stockStatus, stockSpaces } from '../notebook';
-import { type Route } from '../router';
+import { isDishScreen, type Action, type Route } from '../router';
+import { e2eNow } from '../store/e2e-clock';
 import { strings } from '../strings';
 import { type PageHead } from './page-head';
 
@@ -33,8 +34,27 @@ const words: StatusWords = {
   },
 };
 
-/** The screens that read or set the stock say its sync state in the header. */
-const SHOWS_SYNC: readonly Route[] = ['cook', 'stock', 'classic'];
+/** The screen shown: its route, the id in the address and the action. */
+export interface Shown {
+  route: Route;
+  param: string | undefined;
+  action: Action | undefined;
+}
+
+/**
+ * The screens that read or set the stock say its sync state in the header: Cook, the stock screens,
+ * the page of a dish (shipped or own: what is ready in stock is not cooked again), cooking it and the
+ * dish by chance.
+ */
+const showsSync = ({ route, param, action }: Shown): boolean =>
+  route === 'cook' ||
+  route === 'stock' ||
+  action === 'cook' ||
+  action === 'random' ||
+  (isDishScreen(route, param) && action === undefined);
+
+/** The clock of the stock's sync (the browser check's, `?e2e-now=`), so that "ago" is said by one clock. */
+const now = e2eNow(globalThis.location.search) ?? ((): string => new Date().toISOString());
 
 const online = (): boolean => globalThis.navigator?.onLine !== false;
 
@@ -46,7 +66,7 @@ export interface Frame {
   /** The page's one `h1`, which takes the focus after a change of screen. */
   heading: HTMLElement;
   /** Fills the header for the page shown. */
-  show(head: PageHead, route: Route): void;
+  show(head: PageHead, shown: Shown): void;
   /** The sync state of the stock changed (or the connection). */
   updateSync(): void;
   /** Says something from any screen: a toast with an optional Undo. */
@@ -61,7 +81,7 @@ export const createFrame = (): Frame => {
   const header = createHeader();
   const sync = createSyncIndicator({
     words,
-    now: () => new Date().toISOString(),
+    now,
     bannerText: notInStepShort,
     retryLabel: status.retry,
     say: (text) => toaster.say(text),
@@ -74,17 +94,26 @@ export const createFrame = (): Frame => {
   header.node.addEventListener('click', (event) => {
     const target =
       event.target instanceof Element ? event.target.closest('[data-history-back]') : null;
-    if (target === null || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey)
+    if (
+      target === null ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
       return;
     event.preventDefault();
     window.history.back();
   });
-  let route: Route | undefined;
+  let shown: Shown | undefined;
+  const controls = (): HTMLElement[] => [
+    ...header.node.querySelectorAll<HTMLElement>('h1, a[href], button'),
+  ];
 
   const updateSync = (): void => {
-    const shown =
-      route !== undefined && SHOWS_SYNC.includes(route) && stockSpaces().used !== undefined;
-    sync.update(shown ? stockStatus() : undefined, online());
+    const says = shown !== undefined && showsSync(shown) && stockSpaces().used !== undefined;
+    sync.update(says ? stockStatus() : undefined, online());
   };
 
   return {
@@ -95,13 +124,14 @@ export const createFrame = (): Frame => {
     clearToast: () => toaster.clear(),
     updateSync,
     show(head, current) {
-      route = current;
+      shown = current;
       updateSync();
-      if (current === 'settings') gear.setAttribute('aria-current', 'page');
+      if (current.route === 'settings') gear.setAttribute('aria-current', 'page');
       else gear.removeAttribute('aria-current');
       // The header is drawn again with every change of the head (a dish's name once the catalogue
-      // is read): the title keeps the focus it was given after the change of screen.
-      const titleFocused = document.activeElement === header.heading;
+      // is read) and every redraw of the screen (the notebook changed): the title, the arrow back or
+      // the action that has the focus keeps it, by its place in the header.
+      const focusAt = controls().indexOf(document.activeElement as HTMLElement);
       const { back } = head;
       const subtitle =
         head.subtitle === undefined ? undefined : document.createTextNode(head.subtitle);
@@ -120,7 +150,7 @@ export const createFrame = (): Frame => {
         ...(subtitle && { subtitle }),
         actions: [...(head.actions ?? []), sync.button, gear],
       });
-      if (titleFocused) header.heading.focus({ preventScroll: true });
+      if (focusAt >= 0) controls()[focusAt]?.focus({ preventScroll: true });
     },
   };
 };

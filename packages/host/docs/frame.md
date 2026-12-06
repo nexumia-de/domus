@@ -87,5 +87,6 @@ makes the header `inert` for the time it is open. Culina's screens draw
 only their content and say their title, subtitle and way back to the
 shell (`pageHead`), which puts them into the one header; the back arrow
 of a page opened from a list is a link that goes back in the history,
-and the sync icon shows the stock's state on Cook, the stock screens and
-a shipped dish.
+the sync icon shows the stock's state on the screens that read it (Cook,
+the stock screens, a dish and its cooking), and a redraw of the header
+keeps the focus on the control that had it.

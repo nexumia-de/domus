@@ -248,7 +248,7 @@ export const mountShell = (root: HTMLElement): Shell => {
   /** What the screen shown says about its page goes into the header. */
   const takeHead = (head: PageHead): void => {
     if (shown === undefined) return;
-    frameTop.show(head, shown.route);
+    frameTop.show(head, shown);
     document.title = `${head.title} - ${strings.appName}`;
   };
 

@@ -392,6 +392,28 @@ const shared = async (browser, origin) => {
       (await page.locator('header .fr-sync').getAttribute('aria-label')) === 'On this device only',
     `${label}: the stock screen names the space; the sync icon in the header says how it is kept`,
   );
+  // Another app writes the stock while the gear has the focus: the screen and its header are drawn
+  // again (the page comes to the front), and the gear keeps the focus.
+  await page.evaluate(() => {
+    document.querySelector('.stock-space-name').dataset.drawn = 'before';
+  });
+  await page.locator('header .settings-link').focus();
+  await putStock(page, { onion: { present: true } });
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.locator('.stock-space-name:not([data-drawn])').waitFor();
+  check(
+    await page.evaluate(() => document.activeElement?.matches('header .settings-link')),
+    `${label}: a header control keeps the focus when the screen is drawn again`,
+  );
+  // An own dish reads the stock as a shipped one does (what is ready is not cooked again).
+  const syncShown = () => page.locator('header .fr-sync').isVisible();
+  await openAt(page, origin, 'dishes/example-flat-dough-with-sauce');
+  const onDish = await syncShown();
+  await openAt(page, origin, 'ratios');
+  check(
+    onDish && !(await syncShown()),
+    `${label}: the sync icon is on an own dish's page and not on Ratios (dish ${onDish})`,
+  );
   await context.close();
   return problems;
 };
