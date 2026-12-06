@@ -310,7 +310,10 @@ export const appStringsDe: typeof appStrings = {
       'cookie-dough': { name: 'Keksteig' },
       'pound-cake': { name: 'Sandkuchen', note: 'Die Quelle nennt Butter als Fett.' },
       vinaigrette: { name: 'Vinaigrette' },
-      roux: { name: 'Mehlschwitze', note: 'Die Quelle nennt geklärte Butter als Fett.' },
+      roux: {
+        name: 'Mehlschwitze mit geklärter Butter',
+        note: 'Die Quelle nennt geklärte Butter als Fett.',
+      },
       'roux-whole-butter': {
         name: 'Mehlschwitze mit ganzer Butter',
         note: 'Die Quelle nennt ganze Butter als Fett.',
@@ -326,6 +329,7 @@ export const appStringsDe: typeof appStrings = {
       },
       'ciabatta-stiff-biga': { name: 'Ciabatta mit fester Biga' },
     },
+    families: { 'bread-dough-ratio': 'Brotteig', roux: 'Mehlschwitze' },
     familyHeading: 'Familie',
     parentLabel: 'Abwandlung von',
     variationsLabel: 'Abwandlungen',

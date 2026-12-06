@@ -64,6 +64,8 @@ Light over a dark system).
 | `--focus`       | `#1D1A17` | `#F3EFEA` | Focus ring                               |
 | `--error-bg`    | `#F9DCD6` | `#4A1F1A` | The frame's banner for a failed sync     |
 | `--error-text`  | `#7A1C10` | `#FFB4A8` | Text and icon of it                      |
+| `--danger`      | `#A5282C` | `#F08F92` | Erasing everything on this device only   |
+| `--on-danger`   | `#FFFFFF` | `#3A0A0C` | Text on `--danger`                       |
 
 ## Accent: Beet
 
@@ -77,6 +79,18 @@ in the three blocks of `tokens.css` and the two `theme-color` metas,
 `manifest.webmanifest` and the SVG icons (the build does not copy the
 accent to them; `test/manifest.test.ts` checks the metas and the
 manifest against `--bg`).
+
+## Danger: erasing only
+
+`--danger` (the same values as Emptio and Household) draws one thing:
+**Erase everything on this device** in Settings, which Undo cannot bring
+back. The button is outlined in it (`.btn.danger`), the confirmation
+"Erase everything" is filled with it (`.btn.danger.primary`); "Export
+everything" and every other button stay neutral. Amounts, ratios and
+stock keep no alarm colour. The owner chose this on issue 56 (question D5
+of the [root design](../../../docs/design.md#questions-for-the-owner)).
+`test/danger-only-erase.test.ts` fails when another class or rule uses
+it; `e2e/erase-device.mjs` checks the computed colour of the button.
 
 ## Contrast
 
@@ -104,6 +118,9 @@ the computed value.
 | `--border` on `--surface`         | 4.01  | 4.48  | 3      |
 | `--error-text` on `--error-bg`    | 8.11  | 8.22  | 4.5    |
 | `--error-text` on `--surface`     | 10.49 | 9.97  | 3      |
+| `--danger` on `--bg`              | 6.78  | 7.99  | 4.5    |
+| `--danger` on `--surface`         | 7.14  | 7.31  | 4.5    |
+| `--on-danger` on `--danger`       | 7.14  | 7.37  | 4.5    |
 | `--focus` on `--bg`               | 16.45 | 16.19 | 3      |
 | `--focus` on `--surface`          | 17.32 | 14.81 | 3      |
 | `--focus` on `--accent-soft`      | 14.17 | 13.44 | 3      |
@@ -375,6 +392,8 @@ Made by `npm run screenshots -w @culina/app` (Chromium, scale 2).
 | Ratios, 360 x 720 light      | ![Ratios, light](screenshots/ratios-360x720-light.png)                          |
 | Ratios, 360 x 720 dark       | ![Ratios, dark](screenshots/ratios-360x720-dark.png)                            |
 | Settings, 360 x 720          | ![Settings](screenshots/settings-360x720-light.png)                             |
+| Erase question, light        | ![Erase question, light](screenshots/settings-erase-360x720-light.png)          |
+| Erase question, dark         | ![Erase question, dark](screenshots/settings-erase-360x720-dark.png)            |
 | Ratios, 1000 x 700           | ![Ratios, desktop](screenshots/ratios-1000x700-light.png)                       |
 | Ratio list, 360 x 720        | ![Ratio list](screenshots/ratio-list-360x720-light.png)                         |
 | Ratio card, 360 light        | ![Ratio card, light](screenshots/ratio-card-360x720-light.png)                  |

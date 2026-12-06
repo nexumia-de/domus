@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-06 (erasing in --danger; ratio family headings, issue 56)
+
+- **Built** ([design](design.md#danger-erasing-only), [behaviour](behaviour.md#erase-everything-on-this-device)), the owner's answer (a) to D5: `--danger` and `--on-danger` (the values of Emptio and Household; contrast pairs in `test/contrast-math.ts` and [design](design.md#tokens)) draw "Erase everything on this device" outlined and its confirmation "Erase everything" filled; "Export everything" and every other button stay neutral. Amounts, ratios and stock keep no alarm colour.
+- **Fixed** ([behaviour](behaviour.md#ratios)): the ratio list headed the bread dough family "Bread dough, ratio", the name of its first row; a shipped family now has a name of its own (`strings.ratios.families`: "Bread dough"/"Brotteig", "Roux"/"Mehlschwitze"), and the root roux is "Roux with clarified butter"/"Mehlschwitze mit geklärter Butter" (it was "Roux", which the heading repeated too; the source names clarified butter for the 3 : 2 ratio).
+- **Tests**: `test/ratios-view.test.ts` (the seed families' headings in both languages repeat no row), `test/danger-only-erase.test.ts` (only the erase buttons carry the class, only `.btn.danger` rules read the token), `test/contrast.test.ts`, `e2e/erase-device.mjs` (computed colour), `e2e/ratios.mjs`, `e2e/ratio-family.mjs`; `e2e/components.mjs` now allows `--danger` for the two `.btn.danger` rules only (it pinned that no danger token exists). With the new tests on 6d9a2fa0, 8 fail (the two seed-family tests, the names test, three contrast tests, two danger tests) and 1477 pass, among them the fixture grouping and the relatives; the browser tests were not run there. Not proved: a real phone, a screen reader, the German screens in a browser.
+- **Screenshots**: `settings-erase-360x720-{light,dark}` new; the ratio list, ratios and settings shots taken again.
+
 ## 2026-12-06 (dish page: pieces, the two keep actions, width, issue 55)
 
 - **Built** ([behaviour](behaviour.md#dishes), [engine rules](engine-rules.md#rounding), [ingredient catalogue](ingredient-catalogue.md#kitchen-names)), the owner's answers 1a, 2a, 3: a piece count is shown in quarters below one and halves from one, "a little" below an eighth, never with the exact count; the dish page writes the noun where the catalogue has one ("¼ Onion", `x-kitchen.piece`, 30 entries, an AI model's judgement); the star says what it is for and the button reads "Copy to my notebook to change it"; the dish page is one column of at most 720 px, beside Cook's list from 720 px.

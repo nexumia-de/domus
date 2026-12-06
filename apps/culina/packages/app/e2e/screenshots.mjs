@@ -204,6 +204,12 @@ const withIdeas = async (page) => {
   await page.reload();
   await page.locator('.cook-ideas[data-drawn="true"]').waitFor({ state: 'attached' });
 };
+// The question of "Erase everything on this device", with the erase drawn in --danger (D5).
+const erasing = async (page) => {
+  await page.getByRole('button', { name: 'Erase everything on this device' }).click();
+  await page.locator('.erase-what').waitFor();
+  await page.locator('.erase-ask').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+};
 const LATER = `&e2e-now=${new Date(Date.now() + 40 * 86_400_000).toISOString()}`;
 // [file, width, height, colour scheme, route, steps after load, whole page, with example data, extra query]
 const shots = [
@@ -211,6 +217,8 @@ const shots = [
   ['ratios-360x720-dark.png', 360, 720, 'dark', 'ratios'],
   ['settings-360x720-light.png', 360, 720, 'light', 'settings', undefined, true],
   ['settings-1000x700-light.png', 1000, 700, 'light', 'settings', undefined, true],
+  ['settings-erase-360x720-light.png', 360, 720, 'light', 'settings', erasing, false, true],
+  ['settings-erase-360x720-dark.png', 360, 720, 'dark', 'settings', erasing, false, true],
   ['import-merge-360x720-light.png', 360, 720, 'light', 'settings/import', IMPORT_JSON, true, true],
   [
     'import-merge-1000x700-light.png',

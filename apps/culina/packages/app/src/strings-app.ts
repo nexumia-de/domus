@@ -307,7 +307,10 @@ export const appStrings = {
       'cookie-dough': { name: 'Cookie dough' },
       'pound-cake': { name: 'Pound cake', note: 'The source names butter as the fat.' },
       vinaigrette: { name: 'Vinaigrette' },
-      roux: { name: 'Roux', note: 'The source names clarified butter as the fat.' },
+      roux: {
+        name: 'Roux with clarified butter',
+        note: 'The source names clarified butter as the fat.',
+      },
       'roux-whole-butter': {
         name: 'Roux with whole butter',
         note: 'The source names whole butter as the fat.',
@@ -323,6 +326,11 @@ export const appStrings = {
       },
       'ciabatta-stiff-biga': { name: 'Ciabatta with stiff biga' },
     } as Record<string, { name: string; note?: string }>,
+    /**
+     * The heading of a shipped family in the list, by the id of its root: it names what the family
+     * makes, so it never repeats the name of its first row.
+     */
+    families: { 'bread-dough-ratio': 'Bread dough', roux: 'Roux' } as Record<string, string>,
     familyHeading: 'Family',
     parentLabel: 'Variation of',
     variationsLabel: 'Variations',

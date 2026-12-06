@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- **Update**: the owner chose (a) for D5: Culina draws "Erase everything on this device" in `--danger`, and nothing else; the question moved to "Decided by the owner" and the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md).
 - **Update**: Culina's web app is on the shared frame (issue 49, step 3 of the [shared shell](decisions/shared-shell.md)): header with the page's title, back in the header, the frame's toast and sync icon; the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md), [frame](../packages/host/docs/frame.md).
 
 ## 2026-12-04

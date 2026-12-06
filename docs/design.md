@@ -161,8 +161,9 @@ display, toast or banner of its own.
   dot or a word beside it, never the fill of the control.
 - **Erasing** something that Undo cannot bring back (all data of an app
   on this device) says what goes and is drawn in `--danger`; everything
-  else acts at once with Undo. Culina has no alarm colour by its own
-  rule; see D5.
+  else acts at once with Undo. In Culina that is "Erase everything on
+  this device" and nothing else: its rule "no alarm colour" stays for
+  amounts, ratios and stock (D5, decided below).
 - **Icon-only buttons** have an accessible name and a tooltip; icons
   are `aria-hidden`. An icon whose meaning is not common (the sync state)
   is explained where it is first met; an entry with no common sign (Emptio's
@@ -212,7 +213,6 @@ is closed.
 | Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                     | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio | [#50](https://github.com/nexumia-de/domus/issues/50) |
 | Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                     | [#51](https://github.com/nexumia-de/domus/issues/51) |
-| Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                  | [#56](https://github.com/nexumia-de/domus/issues/56) |
 | Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio | D3 below                                             |
 
 # Questions for the owner
@@ -225,7 +225,13 @@ Each has the agent's proposal; nothing is decided until the owner says so.
 | D2  | The control for a choice of a few                                                           | Segmented buttons for two to four short choices (Mixtura), radio rows beyond that or for long labels (Culina); no select for fewer than five.                                                                                                                                         |
 | D3  | One breakpoint                                                                              | 720 px for all; Mixtura's two panes need 88 + 380 + 360 px and fit from 840 px, so Mixtura keeps 840 for its panes only.                                                                                                                                                              |
 | D4  | Emptio's green-tinted neutrals                                                              | Keep: the tint is slight and tells the list apart; the accent table above is what the apps share.                                                                                                                                                                                     |
-| D5  | A danger colour in Culina                                                                   | Add `--danger` for "Erase everything on this device" only, as Emptio and Household have it; the rule "no alarm colour" stays for amounts, ratios and stock.                                                                                                                           |
+
+Decided by the owner:
+
+- **D5, a danger colour in Culina** ([#56](https://github.com/nexumia-de/domus/issues/56),
+  2026-12-04): yes, `--danger` for "Erase everything on this device" only,
+  as Emptio and Household have it; the rule "no alarm colour" stays for
+  amounts, ratios and stock.
 
 # Checklist for a screen
 
