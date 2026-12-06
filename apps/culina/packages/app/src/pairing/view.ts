@@ -140,9 +140,25 @@ export interface FitView {
 }
 
 /**
+ * The candidates that are not in the pan, in the order given: one that is in it as itself, as the
+ * group of a line or as a member of one is left out.
+ */
+export function outsidePan(
+  lines: readonly PairingLine[],
+  candidates: readonly string[],
+  parentOf: PairingNames['parentOf'],
+): string[] {
+  const lineIds = new Set(lines.map((line) => line.ingredient));
+  const inPan = new Set(lines.flatMap((line) => chainOf(line.ingredient, parentOf)));
+  return candidates.filter(
+    (id) => !inPan.has(id) && !chainOf(id, parentOf).some((at) => lineIds.has(at)),
+  );
+}
+
+/**
  * How well each candidate fits with the lines of the pan (`pairingFit`): by band, the strongest
  * first, the candidates the data cannot speak for last, each in the order given. A candidate that
- * is in the pan, as itself, as the group of a line or as a member of one, is left out.
+ * is in the pan, as itself, as the group of a line or as a member of one, is left out (`outsidePan`).
  */
 export function fitView(
   lines: readonly PairingLine[],
@@ -154,14 +170,14 @@ export function fitView(
   const nameOf = new Map<string, string>();
   for (const line of lines)
     if (!nameOf.has(line.ingredient)) nameOf.set(line.ingredient, line.name);
-  const inPan = new Set(lines.flatMap((line) => chainOf(line.ingredient, names.parentOf)));
   const pan: FitItem[] = [...nameOf.keys()].map((key) => ({
     key,
     entity: entityOf(key, loaded, names.parentOf),
   }));
-  const offered: FitItem[] = candidates
-    .filter((id) => !inPan.has(id) && !chainOf(id, names.parentOf).some((at) => nameOf.has(at)))
-    .map((key) => ({ key, entity: entityOf(key, loaded, names.parentOf) }));
+  const offered: FitItem[] = outsidePan(lines, candidates, names.parentOf).map((key) => ({
+    key,
+    entity: entityOf(key, loaded, names.parentOf),
+  }));
   const fits = pairingFit(
     pan,
     offered,

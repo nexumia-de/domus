@@ -2835,7 +2835,8 @@ Linux app (issue 25).
   "At the start, with the onions", with the table's hint; nothing where the
   table has no stage). The score is never shown.
   The list is drawn again on every change of the pan. An ingredient that
-  stands for an ingredient in the pan, or for a group of one, is left out.
+  stands for an ingredient in the pan, or for a group of one, is left out,
+  also while the data loads or when it did not load (`outsidePan`).
 - **One row per flavour entity.** The catalogue has 780 entries and the data
   one entity for, say, twenty kinds of milk; ranked one by one they would
   fill the first pages with one fit. The list shows the entry that names its
@@ -2845,6 +2846,8 @@ Linux app (issue 25).
   milk, are listed once. A search finds each of them."). A search shows every
   entry that matches, so "buttermilk" finds all its kinds. Entries without an
   entity and the cook's own ingredients (not in the catalogue) are all shown.
+  Only a ranked list is folded: with an empty pan (also after "Start over")
+  or one the data does not know, the list holds every entry by name.
   The ranking itself (`fitView`) is over every entry. Decided by the agent,
   not by the owner: the issue says "every catalogue ingredient ranked".
 - **No data comes last.** The ingredients the flavour data cannot speak for
@@ -2866,7 +2869,8 @@ Linux app (issue 25).
 - **Kept across a reload.** The pan is a draft in the drafts store
   ([data model](data-model.md#drafts)), key `cooking-now`, `{ format, ids }`:
   not a dish, not stock, not exported, not synced. **Start over** clears it,
-  with a toast and Undo. Nothing ticked here is ever written to the stock
+  with a toast and Undo; Undo brings the pan back and keeps what was ticked
+  since. Nothing ticked here is ever written to the stock
   (no inventory); the staples are not part of the pan, not ranked against
   and not counted by "What it may still need" (salt in the cupboard is not
   salt in the pan; decided by the agent): they count as there where the pan
@@ -2875,7 +2879,8 @@ Linux app (issue 25).
   (as every pick from the catalogue does) and opens the new dish editor
   with one slot per ingredient and no amounts, each slot the first of the
   dish's roles no slot has yet and "garnish" when they are all taken
-  (`src/cooking/slots.ts`); name and amounts are still to be given. The pan
+  (`src/cooking/slots.ts`); name and amounts are still to be given. A second
+  tap while the first still copies does nothing. The pan
   stays until "Start over". The date a dish was cooked is set as it is
   today in the editor and on the dish page, no more: no food diary.
 - **"Without meat and fish".** While the one dish filter's choice
@@ -2915,13 +2920,15 @@ cheddar, pork, beef and chicken). A real phone's keyboard was not tried.
 
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
 offered with the filter on and the control without it, the ranking on the
-shipped files with the owner's pan, one row per entity, the search by every name),
+shipped files with the owner's pan, what is left out while the data did not
+load, Undo of Start over, one row per entity, the search by every name),
 `test/router-cook.test.ts`, `e2e/cooking-now.mjs` (360 px, English and
 German: the way in, nothing focused, the owner's pan ticked by the search,
 the list redrawn with bands, paging, ginger's band by search and a tap that
 adds it, a reload that keeps the pan, Undo, Start over, no data under its
 heading, Save as dish with one slot per ingredient and no amount, nothing in
-the stock, the filter with its control, the chips in stage order, ginger
+the stock, the filter with its control, the list by name again after Start
+over, the chips in stage order, ginger
 "At the start, with the onions", "What it may still need" naming nothing
 sour and no missing savoury).
 

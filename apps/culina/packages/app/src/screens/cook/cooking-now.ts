@@ -8,7 +8,15 @@ import { inStageOrder } from '@culina/engine';
 import { adoptEntry } from '../../catalogue/adopt';
 import { catalogueBelow } from '../../characters/below';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
-import { PAN_KEY, panDraft, readPan, withAdded, withoutId, withRestored } from '../../cooking/pan';
+import {
+  PAN_KEY,
+  panDraft,
+  readPan,
+  withAdded,
+  withoutId,
+  withRestored,
+  withUndone,
+} from '../../cooking/pan';
 import { slotsFromPan } from '../../cooking/slots';
 import {
   PAGE,
@@ -138,7 +146,9 @@ export const cookingNowScreen = (): HTMLElement => {
     const searching = query.trim() !== '';
     const rows = searching
       ? searchRows(ranking.rows, recordOf, query, appLang)
-      : onePerEntity(ranking.rows, loaded, names.parentOf, (id) => !catalogue.has(id));
+      : ranking.known
+        ? onePerEntity(ranking.rows, loaded, names.parentOf, (id) => !catalogue.has(id))
+        : ranking.rows;
     const grouped = !searching && ranking.known && rows.length < ranking.rows.length;
     const nodes: HTMLElement[] = [
       ...notes,
@@ -213,10 +223,21 @@ export const cookingNowScreen = (): HTMLElement => {
   function startOver(): void {
     const before = ids;
     change([]);
-    showToast(t.startedOver, { label: t.undo, run: () => change(before) });
+    showToast(t.startedOver, { label: t.undo, run: () => change(withUndone(before, ids)) });
+  }
+  // A second tap while the first is still copying does nothing: it would copy the same entries again.
+  let saving = false;
+  async function save(): Promise<void> {
+    if (saving) return;
+    saving = true;
+    try {
+      await adoptAndOpen();
+    } finally {
+      saving = false;
+    }
   }
   /** Copies the pan's catalogue ingredients into the notebook, then opens a new dish with one slot each. */
-  async function save(): Promise<void> {
+  async function adoptAndOpen(): Promise<void> {
     for (const line of panLines()) {
       const entry = catalogue.get(line.ingredient);
       if (getIngredient(line.ingredient) !== undefined || entry === undefined) continue;

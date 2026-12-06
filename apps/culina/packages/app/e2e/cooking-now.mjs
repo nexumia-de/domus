@@ -83,6 +83,8 @@ const load = async (page, origin, hash) => {
 const row = (page, id) => page.locator(`.cooking-row[data-id="${id}"]`);
 const chips = (page) => page.locator('.cooking-chip');
 const chipIds = (page) => chips(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.id));
+const rowIds = (page) =>
+  page.locator('.cooking-row').evaluateAll((nodes) => nodes.map((n) => n.dataset.id));
 // Polled: page.waitForFunction does not await an async predicate.
 const savedPan = (page) =>
   page.evaluate(async () => {
@@ -142,6 +144,7 @@ export const cookingNow = async (browser, server) => {
         (await page.locator('.cooking-row').count()) > 0,
       `${label}: an empty pan lists the ingredients by name without a band`,
     );
+    const byName = await rowIds(page);
     await layout(page, `${label} empty pan`);
 
     // The owner's pan, ticked through the search.
@@ -242,6 +245,10 @@ export const cookingNow = async (browser, server) => {
     check(
       (await chips(page).count()) === 0 && (await page.locator('.cooking-band').count()) === 0,
       `${label}: Start over empties the pan and the list is by name again`,
+    );
+    check(
+      JSON.stringify(await rowIds(page)) === JSON.stringify(byName),
+      `${label}: after Start over the list holds every ingredient by name, as on opening`,
     );
     await waitSaved(page, 0);
     await page.locator('.fr-toast-action').click();

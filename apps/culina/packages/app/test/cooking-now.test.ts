@@ -14,6 +14,7 @@ import {
   withAdded,
   withoutId,
   withRestored,
+  withUndone,
 } from '../src/cooking/pan';
 import { slotsFromPan } from '../src/cooking/slots';
 import { PAGE, offeredIngredients, onePerEntity, rankPan, searchRows } from '../src/cooking/view';
@@ -72,6 +73,12 @@ describe('the pan draft', () => {
     expect(withRestored(['a', 'c'], 'b', 1)).toEqual(['a', 'b', 'c']);
     expect(withRestored(['a'], 'b', 5)).toEqual(['a', 'b']);
     expect(withRestored(['a', 'b'], 'b', 0)).toEqual(['a', 'b']);
+  });
+
+  test('Undo of Start over brings the pan back and keeps what was ticked since', () => {
+    expect(withUndone(['a', 'b'], [])).toEqual(['a', 'b']);
+    expect(withUndone(['a', 'b'], ['c'])).toEqual(['a', 'b', 'c']);
+    expect(withUndone(['a', 'b'], ['b', 'c'])).toEqual(['a', 'b', 'c']);
   });
 });
 
@@ -168,6 +175,20 @@ describe('the ranking of the owner’s pan', () => {
       expect(result.rows.every((r) => r.band === 'none')).toBe(true);
     }
     expect(rankPan([], offered, loaded, names, AFFINITIES).rows).toHaveLength(offered.length);
+  });
+
+  test('data that did not load leaves out what the pan holds as the ranking does: a group’s members too', () => {
+    const members = offered.filter((r) => r.parentId === MUSHROOMS).map((r) => r.id);
+    expect(members.length).toBeGreaterThan(0);
+    const ranked = new Set(ranking.rows.map((r) => r.ingredient));
+    const fallback = rankPan(pan, offered, undefined, names, AFFINITIES).rows.map(
+      (r) => r.ingredient,
+    );
+    for (const id of [...members, CARROT, MUSHROOMS]) {
+      expect(ranked.has(id)).toBe(false);
+      expect(fallback).not.toContain(id);
+    }
+    expect(new Set(fallback)).toEqual(ranked);
   });
 
   test('a pan the data does not know ranks nothing', () => {

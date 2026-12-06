@@ -32,6 +32,12 @@ export const withAdded = (ids: readonly string[], id: string): string[] =>
 export const withoutId = (ids: readonly string[], id: string): string[] =>
   ids.filter((at) => at !== id);
 
+/** Undo of "Start over": the pan from before, then what was ticked since, each once. */
+export const withUndone = (before: readonly string[], now: readonly string[]): string[] => [
+  ...before,
+  ...now.filter((id) => !before.includes(id)),
+];
+
 /** The pan with the ingredient back at its place (Undo), or last when the place is gone. */
 export const withRestored = (ids: readonly string[], id: string, index: number): string[] => {
   if (ids.includes(id)) return [...ids];

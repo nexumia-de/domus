@@ -5,7 +5,14 @@
 import type { FitBand, Lang } from '@culina/engine';
 import type { AffinityTable } from '../pairing/affinity';
 import type { LoadedPairings } from '../pairing/load';
-import { entityOf, fitView, namesBetter, type FitRow, type PairingNames } from '../pairing/view';
+import {
+  entityOf,
+  fitView,
+  namesBetter,
+  outsidePan,
+  type FitRow,
+  type PairingNames,
+} from '../pairing/view';
 import type { Below, Lookup } from '../characters/classes';
 import type { IngredientRecord } from '../records';
 import { displayName, foundThrough, matchesAnyName } from '../shared/names';
@@ -73,18 +80,21 @@ export const rankPan = (
   table: AffinityTable,
 ): Ranking => {
   if (loaded === undefined || pan.length === 0) {
-    const inPan = new Set(pan.map((line) => line.ingredient));
+    // What the pan holds is left out as `fitView` leaves it out: itself, its group and its members.
+    const ids = outsidePan(
+      pan,
+      offered.map((record) => record.id),
+      names.parentOf,
+    );
     return {
       known: false,
-      rows: offered
-        .filter((record) => !inPan.has(record.id))
-        .map((record) => ({
-          ingredient: record.id,
-          name: names.nameOf(record.id),
-          band: 'none' as FitBand,
-          with: [],
-          proven: [],
-        })),
+      rows: ids.map((id) => ({
+        ingredient: id,
+        name: names.nameOf(id),
+        band: 'none' as FitBand,
+        with: [],
+        proven: [],
+      })),
     };
   }
   return fitView(
