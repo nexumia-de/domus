@@ -395,7 +395,8 @@ async function main() {
 
   // 13c: a list that scrolls, at 360x720. Ticking an entry rebuilds the rows; the list used to
   // jump back to the top, away from the entry the person was at (issue 132). Scrolled down to
-  // the end, Item 8 is ticked and the part of the list above it must stay where it was. Broadway is not Phosh: the touch is made in the page, not by a finger.
+  // the end, Item 8 is ticked and the part of the list above it must stay where it was.
+  // Broadway is not Phosh: the touch is made in the page, not by a finger.
   {
     const ldir = seed('long', 'long');
     const s = forAScreen(360, 720, ldir, gjsFile);
@@ -413,10 +414,11 @@ async function main() {
       const after = shotName('13c-list-after-tick') ?? join(root, 'tick-after.png');
       await s.shot(after);
       const bought = live(ldir).filter((r) => r.value?.bought !== undefined).length;
+      const item8 = named(ldir, 'Item 8')?.value?.bought !== undefined;
       check(
-        bought === 3,
+        item8 && bought === 3,
         'ticking an entry of the scrolled list marks it bought',
-        `${bought} bought`,
+        `${bought} bought, Item 8 ${item8 ? 'among them' : 'not'}`,
       );
       const kept = await scrolledBy(s, before, after, { top: 60, bottom: TICK_LONG[1] - 40 });
       check(
