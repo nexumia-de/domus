@@ -22,6 +22,7 @@ import { strings } from '../../strings';
 import { nextId } from '../fields';
 import { catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.stock;
 
@@ -37,9 +38,7 @@ const toggleAlways = async (ref: ComponentRef): Promise<void> => {
 
 export const stockAddScreen = (): HTMLElement => {
   const section = el('section', 'screen stock-add');
-  const back = el('a', 'btn quiet new-link', t.back);
-  back.href = hashFor('stock');
-  section.append(el('h1', undefined, t.addTitle), back);
+  pageHead({ title: t.addTitle, back: { label: t.back, href: hashFor('stock') } });
 
   const search = el('input', 'field');
   search.type = 'search';

@@ -23,6 +23,7 @@ import { storeText } from '../editor/store-text';
 import { emptyState, noNotebook, nothingTicked } from './empty';
 import { cookEntry, rowOf } from './entry';
 import { filterControls } from './filters';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.cook;
 
@@ -66,12 +67,7 @@ export const cookScreen = (ingredientId?: string): HTMLElement => {
   const today = cookToday();
   const chosen =
     ingredientId === undefined ? undefined : source.ingredients.find((i) => i.id === ingredientId);
-  const heading = el(
-    'h1',
-    undefined,
-    chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)),
-  );
-  section.append(heading);
+  pageHead({ title: chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)) });
   const problem = storeProblem();
   if (problem !== undefined) {
     section.append(el('p', 'note-quiet', storeText(problem)));

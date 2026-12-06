@@ -65,6 +65,7 @@ import { storeText } from './store-text';
 import { versionFields } from './version-fields';
 import { asNextVersion, tastingText } from '../../editor/version-save';
 import { unitOptions } from '../../shared/units';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.editor;
 const isForm = (value: unknown): value is DishForm =>
@@ -92,10 +93,10 @@ const needsText = (p: DishProblem): string => {
 export const dishEditor = (id?: string): HTMLElement => {
   const stored = id === undefined ? undefined : headOfFamily('dishes', id);
   const screen = el('section', 'screen editor dish-editor');
-  const back = el('a', 'back-link', strings.dishes.back);
-  back.href = hashFor('dishes');
-  const heading = (): HTMLElement => el('h1', undefined, stored ? t.editDish : t.newDish);
-  screen.append(back, heading());
+  pageHead({
+    title: stored ? t.editDish : t.newDish,
+    back: { label: strings.dishes.back, href: hashFor('dishes') },
+  });
   if (id !== undefined && stored === undefined) {
     screen.append(el('p', 'note-quiet', strings.dishes.unknown));
     return screen;
@@ -115,7 +116,7 @@ export const dishEditor = (id?: string): HTMLElement => {
               ? dishFormFromRecord(stored)
               : newDishForm(newId());
       build(screen, form, key, prefill !== undefined || isForm(draft), () => {
-        screen.replaceChildren(back, heading());
+        screen.replaceChildren();
         start();
       });
     })();

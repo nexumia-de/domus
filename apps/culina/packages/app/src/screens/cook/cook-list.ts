@@ -15,18 +15,20 @@ import { storeText } from '../editor/store-text';
 import { staplesOffer } from '../stock/staples';
 import { ideasSection } from './ideas';
 import { startSection } from './start';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.cook;
 
 export const cookListScreen = (): HTMLElement => {
   const section = el('section', 'screen cook-screen cook-list-screen');
-  // The title and the way to the stock on one line, so that the first rows stay on a phone's first
-  // screen.
+  // The way to the stock on a line of its own, short, so that the first rows stay on a phone's
+  // first screen.
   const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
   stock.href = hashFor('stock');
   const head = el('div', 'cook-title-row');
-  head.append(el('h1', undefined, t.title), stock);
+  head.append(stock);
   section.append(head);
+  pageHead({ title: t.title });
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
   else {

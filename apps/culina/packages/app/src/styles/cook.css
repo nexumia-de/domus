@@ -2,15 +2,8 @@
    and the finder from one ingredient with its filters and entries. */
 .cook-title-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2) var(--sp-3);
+  justify-content: flex-end;
   margin-bottom: var(--sp-2);
-}
-
-.cook-title-row h1 {
-  margin: 0;
 }
 
 .cook-list-choices {

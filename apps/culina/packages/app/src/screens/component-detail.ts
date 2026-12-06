@@ -18,12 +18,14 @@ import { versionLines, versionSection } from './version-info';
 import { linesSection } from './component-lines';
 import { scaleSections } from './component-scale';
 import { yieldSection } from './component-yield';
+import { pageHead } from '../shell/page-head';
 
 export const componentDetail = (nb: Notebook, component: ComponentRecord): HTMLElement => {
   const card = el('article', 'card component-card');
-  const back = el('a', 'back-link', strings.components.back);
-  back.href = hashFor('components');
-  card.append(back, el('h1', undefined, component.name));
+  pageHead({
+    title: component.name,
+    back: { label: strings.components.back, href: hashFor('components'), listBeside: true },
+  });
   if (component.role !== undefined) card.append(el('p', 'muted', roleLabel(component.role)));
   card.append(versionLines('components', component));
   if (headOfFamily('components', component.id)?.id === component.id) {

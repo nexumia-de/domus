@@ -17,6 +17,7 @@ import { shelfLifeOf } from './lookup';
 import { removeWithUndo } from './stock-screen';
 import { useSome } from './use-some';
 import { unitOptions } from '../../shared/units';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.stock;
 const STATES: Option[] = [
@@ -42,14 +43,15 @@ const dateField = (label: string, value: string) => {
 export const stockEditScreen = (id: string | undefined): HTMLElement => {
   const section = el('section', 'screen stock-edit editor');
   const item = id === undefined ? undefined : getStockItem(id);
-  const back = el('a', 'btn quiet new-link', t.back);
-  back.href = hashFor('stock');
+  const back = { label: t.back, href: hashFor('stock') };
   if (item === undefined) {
-    section.append(el('h1', undefined, t.title), back, el('p', 'empty', t.notFound));
+    pageHead({ title: t.title, back });
+    section.append(el('p', 'empty', t.notFound));
     return section;
   }
   const name = stockName(item) ?? t.gone;
-  section.append(el('h1', undefined, t.editTitle(name)), back, el('p', 'note-quiet', t.detailHint));
+  pageHead({ title: t.editTitle(name), back });
+  section.append(el('p', 'note-quiet', t.detailHint));
 
   const form = el('form', 'stock-form');
   form.noValidate = true;
