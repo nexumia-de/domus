@@ -196,7 +196,7 @@ export const aiImport = async (page, origin, { openAt, listAll, nowQuery }) => {
     ]),
     `${label}: the result lists the guessed amount`,
   );
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   check(same(await ours(listAll, page), before), `${label}: Undo takes both recipes back`);
 };

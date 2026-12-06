@@ -1,6 +1,7 @@
 // What the list panes of the Notebook share (Components: component-list.ts, Dishes: dish-list.ts):
 // the options a pane is given, its texts, its head and the collapsible guidance.
 import { el } from '../shell/el';
+import { pageHead } from '../shell/page-head';
 
 /** What a list pane is given by the screen around it (notebook-screen.ts). */
 export interface PaneOptions {
@@ -30,7 +31,7 @@ export interface ListText {
 
 /** The head of a list pane: the h1 or the region's label, the parts, a note and the actions. */
 export const paneHead = (pane: HTMLElement, text: ListText, options: PaneOptions): void => {
-  if (options.asHeading) pane.append(el('h1', undefined, text.title));
+  if (options.asHeading) pageHead({ title: text.title });
   else pane.setAttribute('aria-label', text.listLabel);
   if (options.tabs !== undefined) pane.append(options.tabs);
   if (options.note !== undefined) pane.append(el('p', 'note-quiet', options.note));

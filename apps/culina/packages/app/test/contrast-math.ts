@@ -39,6 +39,8 @@ export const PAIRS: readonly Pair[] = [
   { fg: '--on-accent', bg: '--accent', min: 4.5, use: 'Text on accent' },
   { fg: '--border', bg: '--bg', min: 3, use: 'Control outline' },
   { fg: '--border', bg: '--surface', min: 3, use: 'Control outline on bars' },
+  { fg: '--error-text', bg: '--error-bg', min: 4.5, use: 'Banner of a failed sync' },
+  { fg: '--error-text', bg: '--surface', min: 3, use: 'Sync icon when it failed' },
   { fg: '--focus', bg: '--bg', min: 3, use: 'Focus ring' },
   { fg: '--focus', bg: '--surface', min: 3, use: 'Focus ring on bars' },
   { fg: '--focus', bg: '--accent-soft', min: 3, use: 'Focus ring on selected' },

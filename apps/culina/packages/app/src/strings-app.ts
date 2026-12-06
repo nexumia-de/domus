@@ -225,7 +225,7 @@ export const appStrings = {
     favouriteRemove: 'Remove from favourites',
     favouriteAdded: 'Added to favourites.',
     favouriteRemoved: 'Removed from favourites.',
-    /** Under the name until the star is tapped: what the star is for, apart from "Copy to my notebook". */
+    /** Under the dish's quiet line until the star is tapped: what the star is for, apart from "Copy to my notebook". */
     favouriteHint: 'The star marks a favourite for Cook.',
     originOwn: 'In my notebook',
     originShipped: 'Shipped with the app',

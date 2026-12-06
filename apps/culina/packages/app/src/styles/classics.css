@@ -22,18 +22,8 @@
   text-decoration: none;
 }
 
-/* The name of a dish and its favourite toggle (src/screens/favourite-toggle.ts): a star of 44 px at
-   the end of the line, accent while the dish is a favourite. */
-.dish-title-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--sp-2);
-}
-
-.dish-title-row h1 {
-  min-width: 0;
-}
+/* The favourite toggle (src/screens/favourite-toggle.ts), in the header beside the name: a star of
+   44 px, accent while the dish is a favourite. */
 
 .favourite-toggle {
   display: inline-flex;
@@ -134,7 +124,7 @@
 }
 
 /* The message takes the focus after a hand-over, for a screen reader; after a tap it shows no
-   ring, as the screen heading (shell.ts, `focus-quiet`). */
+   ring (hand-over/session.ts, `focus-quiet`). */
 .handover-said.focus-quiet:focus {
   outline: none;
 }

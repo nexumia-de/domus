@@ -12,6 +12,7 @@ import { strings } from '../strings';
 import { practisingDishes } from '../techniques/dishes';
 import { practisingCounts } from '../techniques/practising';
 import { filterLine } from './technique-page';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.classics.techniques;
 
@@ -38,7 +39,7 @@ export const techniqueList = (note?: string): HTMLElement => {
     item.append(link);
     list.append(item);
   }
-  screen.append(el('h1', undefined, t.title));
+  pageHead({ title: t.title });
   if (note !== undefined) screen.append(el('p', 'note-quiet', note));
   screen.append(el('p', 'note-quiet', t.listIntro));
   screen.append(...filterLine(filter));

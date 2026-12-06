@@ -70,7 +70,7 @@ export const measureText = (ml: number, measure: HouseholdMeasure): string => {
 };
 
 /**
- * An amount written in a unit, scaled by a factor, as shown: pieces to the half, every other unit
+ * An amount written in a unit, scaled by a factor, as shown: pieces as `piecesText` shows them, every other unit
  * as a number with its name. For a line that cannot be weighed, so it keeps its own unit.
  */
 export const scaledWritten = (amount: { value: number; unit: string }, factor: number): string =>

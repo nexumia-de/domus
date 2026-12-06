@@ -1,7 +1,7 @@
 // The page of a shipped dish in a browser (issue 55): the amounts of the pieces read like a cook
 // writes them ("¼ Onion", not "½ pcs (0.2)"); the star and the copy button say what each does; from
-// 720 px the dish is one reading column beside Cook's list, the star near the name; on a phone the
-// list is hidden. Real shipped content and catalogue, English and German.
+// 720 px the dish is one reading column beside Cook's list, the star in the header with the name;
+// on a phone the list is hidden. Real shipped content and catalogue, English and German.
 // What it does not prove: a real phone or desktop, a screen reader, a cook reading the nouns.
 import { check, watch } from './harness.mjs';
 import { layout } from './editor-helpers.mjs';
@@ -13,12 +13,14 @@ const TEXT = {
     onion: /^Onions?$/,
     copy: 'Copy to my notebook to change it',
     hint: 'The star marks a favourite for Cook.',
+    back: 'Back to the list',
   },
   de: {
     locale: 'de-DE',
     onion: /^Zwiebeln?$/,
     copy: 'In mein Notizbuch kopieren, um es zu ändern',
     hint: 'Der Stern: Favorit für Kochen.',
+    back: 'Zurück zur Liste',
   },
 };
 
@@ -71,11 +73,14 @@ export const dishPage = async (browser, server) => {
           (await page.getByRole('button', { name: t.copy }).count()) === 1,
         `${label}: the star says what it is for, the button says it copies`,
       );
+      check(
+        (await page.locator('header .favourite-toggle').count()) === 1,
+        `${label}: the star stands in the header with the name`,
+      );
 
       const box = async (selector) => page.locator(selector).first().boundingBox();
       const card = await box('.dish-card');
-      const star = await box('.favourite-toggle');
-      const name = await box('.dish-title-row h1');
+      const back = page.locator(`header a[aria-label="${t.back}"]`);
       const pane = page.locator('.cook-pane');
       if (width >= 720) {
         const side = await box('.cook-pane');
@@ -87,17 +92,13 @@ export const dishPage = async (browser, server) => {
           `${label}: one reading column of at most 720 px (${Math.round(card.width)}) beside Cook's list`,
         );
         check(
-          star.x + star.width - name.x <= 720,
-          `${label}: the star stays within the column, near the name`,
-        );
-        check(
           (await pane.locator('a[aria-current="page"]').count()) === 1 &&
-            (await page.locator('.back-to-list').isVisible()) === false,
+            (await back.isVisible()) === false,
           `${label}: the list marks the dish shown and the way back is hidden`,
         );
       } else {
         check(
-          !(await pane.isVisible()) && (await page.locator('.back-to-list').isVisible()),
+          !(await pane.isVisible()) && (await back.isVisible()),
           `${label}: the list is hidden and "Back to the list" shows`,
         );
         await layout(page, label);

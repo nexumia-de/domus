@@ -1,6 +1,6 @@
 import { loadContent } from './classics/content';
 import { currentLang } from './classics/lang';
-import { startNotebook, stockOnline, subscribe, wakeStock } from './notebook';
+import { onStockStatus, startNotebook, stockOnline, subscribe, wakeStock } from './notebook';
 import { e2eNow } from './store/e2e-clock';
 import { startRouter } from './router';
 import { classicsRedirect } from './screens/classics/classics-list';
@@ -23,11 +23,15 @@ if (root) {
     loadContent(),
   ]).then(() => {
     subscribe(shell.refresh);
+    // The sync icon in the header follows the stock's sync and the connection.
+    onStockStatus(shell.updateSync);
+    window.addEventListener('offline', shell.updateSync);
     // Stock is shared with the household: read it again when the page comes to the front.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') wakeStock();
     });
     window.addEventListener('online', stockOnline);
+    window.addEventListener('online', shell.updateSync);
     startRouter(
       window,
       ({ route, param, action, initial }) => shell.show(route, param, !initial, action),

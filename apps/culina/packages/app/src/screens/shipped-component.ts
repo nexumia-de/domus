@@ -20,6 +20,7 @@ import { lineItem, methodBlock } from './classics/recipe';
 import { sourceDetails } from './classics/source-block';
 import { storeText } from './editor/store-text';
 import { stepper } from './stepper';
+import { pageHead } from '../shell/page-head';
 
 const t = strings.components;
 const tc = strings.classics;
@@ -113,9 +114,10 @@ export const shippedComponentDetail = (key: string): HTMLElement | undefined => 
   if (!first.ok) return undefined;
 
   const card = el('article', 'card component-card shipped-component-card');
-  const back = el('a', 'back-link', t.back);
-  back.href = hashFor('components');
-  const title = el('h1', undefined, first.view.name);
+  pageHead({
+    title: first.view.name,
+    back: { label: t.back, href: hashFor('components'), listBeside: true },
+  });
   const quiet = [
     first.view.role === undefined ? undefined : roleLabel(first.view.role),
     strings.dishes.originShipped,
@@ -124,7 +126,7 @@ export const shippedComponentDetail = (key: string): HTMLElement | undefined => 
   dish.href = hashFor('classic', classic.id);
   const dishLine = el('p');
   dishLine.append(dish);
-  card.append(back, title, el('p', 'muted', quiet.join(' · ')), dishLine);
+  card.append(el('p', 'muted', quiet.join(' · ')), dishLine);
   card.append(keepBox(classic, componentId, first.view, () => portions));
 
   const results = el('div', 'classic-results');

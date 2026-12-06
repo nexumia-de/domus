@@ -52,6 +52,7 @@ import {
 import { ratioInfo } from './ratio-info';
 import { storeText } from './store-text';
 import { versionFields } from './version-fields';
+import { pageHead } from '../../shell/page-head';
 
 const t = strings.editor;
 const isForm = (value: unknown): value is ComponentForm =>
@@ -85,9 +86,10 @@ export const componentEditor = (id?: string): HTMLElement => {
   // An older version is never edited: the editor opens the current one of its family.
   const stored = id === undefined ? undefined : headOfFamily('components', id);
   const screen = el('section', 'screen editor component-editor');
-  const back = el('a', 'back-link', strings.components.back);
-  back.href = hashFor('components');
-  screen.append(back, el('h1', undefined, stored ? t.editComponent : t.newComponent));
+  pageHead({
+    title: stored ? t.editComponent : t.newComponent,
+    back: { label: strings.components.back, href: hashFor('components') },
+  });
   if (id !== undefined && stored === undefined) {
     screen.append(el('p', 'note-quiet', strings.components.unknown));
     return screen;
@@ -107,7 +109,7 @@ export const componentEditor = (id?: string): HTMLElement => {
       build(screen, form, key, fromRatio || isForm(draft), restart);
     })();
   const restart = (): void => {
-    screen.replaceChildren(back, el('h1', undefined, stored ? t.editComponent : t.newComponent));
+    screen.replaceChildren();
     start();
   };
   start();

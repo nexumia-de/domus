@@ -148,7 +148,7 @@ export const cooklang = async (page, origin, { openAt, file, listAll }) => {
     `${label}: lines, amounts, the unmeasured lines as text and the steps are as decided`,
   );
   check(
-    (await page.locator('.toast-text').innerText()) === 'Imported Imported sauce.',
+    (await page.locator('.fr-toast-text').innerText()) === 'Imported Imported sauce.',
     `${label}: the toast offers Undo for the import`,
   );
   await page.getByRole('link', { name: 'Open the component' }).click();
@@ -395,8 +395,8 @@ const sections = async (page, origin, { pick, file, listAll, nowQuery, openAt })
     same(await page.locator('.cook-result li').allTextContents(), ['saffron (1 pinch)']),
     `${label}: the line left open is reported`,
   );
-  await page.locator('.toast-action').click();
-  await page.locator('.toast-text', { hasText: 'The import was undone.' }).waitFor();
+  await page.locator('.fr-toast-action').click();
+  await page.locator('.fr-toast-text', { hasText: 'The import was undone.' }).waitFor();
   const undone = await imported(listAll, page);
   check(
     undone.dishes.length === 0 && undone.parts.length === 0,

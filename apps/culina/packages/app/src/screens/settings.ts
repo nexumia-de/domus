@@ -10,6 +10,7 @@ import { strings } from '../strings';
 import { storeText } from './editor/store-text';
 import { classicsSettings } from './settings-classics';
 import { dataSection } from './settings-data';
+import { pageHead } from '../shell/page-head';
 
 const STORAGE: Record<PersistenceState, string> = {
   persistent: strings.settings.storagePersistent,
@@ -82,8 +83,8 @@ export const settingsScreen = (): HTMLElement => {
     }),
   );
 
+  pageHead({ title: strings.settings.title });
   section.append(
-    el('h1', undefined, strings.settings.title),
     group,
     note,
     ...classicsSettings(),

@@ -402,15 +402,17 @@ serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
 
 **Width (since 2026-12-06, issue 55).** The page of a dish is one reading
 column of at most `--content-w` (720 px, `.dish-card`), so its rows do not
-run the width of a wide window and the star stays near the name. From 720 px
+run the width of a wide window (the name and the star stand in the frame's
+header). From 720 px
 it stands beside a list as an own dish stands beside the Notebook's Dishes: a
-shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`: the
-heading "Cook" and the dish list with its filter, the dish shown marked
-`aria-current`); on a phone the list is hidden and the dish is its own screen,
-with "Back to the list". The list on that pane is the one of Cook, the same
+shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`, named
+"Cook" for assistive technology like the Notebook's pane beside a dish: the
+dish list with its filter, the dish shown marked `aria-current`; the arrow back
+in the header is hidden there); on a phone the list is hidden and the dish is
+its own screen, with the arrow "Back to the list". The list on that pane is the one of Cook, the same
 filter and order. **Test:** `e2e/dish-page.mjs` (1280 and 360 px, English and
-German: the column at most 720 px beside the list, the star within it, the
-list hidden on a phone, the onion as a figure and its noun, the two texts).
+German: the column at most 720 px beside the list, the star in the header,
+the list hidden on a phone, the onion as a figure and its noun, the two texts).
 Not proved: a real desktop window, a screen reader, the pane with a long list.
 
 - **Top to bottom, for both:** Back; the name; the original name (only a
@@ -1185,7 +1187,7 @@ removes the draft; "Discard changes" removes it and shows the stored record
 **Delete.** "Delete" on a component or dish, and in its editor, acts at once:
 every version record of the component or dish and every tasting note on one
 is tombstoned in the store (the user's delete of the whole thing, not a
-rewrite of history) and a toast offers "Undo" for 10 seconds (it goes by itself
+rewrite of history) and a toast offers "Undo" for 8 seconds (it goes by itself
 then, and also when the user goes to another screen: see
 [Toast](#toast-and-undo)); there is no confirmation dialog. Undo writes all kept records again.
 **Test:** `e2e/editor.mjs`, `e2e/editor-more.mjs`.
@@ -1511,9 +1513,9 @@ cooked ([data model](data-model.md#favourite), no food diary).
   entfernt.") or, when the store refuses, the store's sentence, and the mark
   stays as it was. The focus stays on the star. A second tap while a write is
   running does nothing.
-- **What the star is for** is said in one quiet line under the name until the
-  star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
-  Favorit für Kochen."); the button beside it on a shipped dish is named for
+- **What the star is for** is said in one quiet line under the quiet line
+  (the status line's place) until the star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
+  Favorit für Kochen."); the button under it on a shipped dish is named for
   what it does, "Copy to my notebook to change it" (German "In mein Notizbuch
   kopieren, um es zu ändern"), and the note "It becomes version 1 of your own
   dish, with its source named" stays at the end of cooking. Two actions, each
@@ -2239,7 +2241,7 @@ or frame** in the web app. Culina keeps no shopping list of its own
   something this page wrote can be taken back) and **Open the shopping
   list**, a link to `../emptio/` in a new tab, so the recipe and its
   Undo stay (the Household links open in the same tab: an owner
-  question). It is not the app's toast: the toast goes after 10 seconds
+  question). It is not the app's toast: the toast goes after 8 seconds
   and on every screen change and has one action, while the cook may look
   at the list in Emptio first and then take the hand-over back. The
   message, its Undo and the ticks live for **one screen shown**: a
@@ -3071,9 +3073,34 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   shipped dishes chosen; `#/components`, `#/dishes`, `#/stock`, `#/stock/add`,
   `#/stock/<id>/edit`, `#/cook/<id>/with` and `#/settings` are as before. The
   Notebook entry opens on Components.
+- **The header is the frame's** (`@nexumia-de/hospes/frame`, [frame](../../../packages/host/docs/frame.md);
+  issue 49, step 3 of the [shared shell](../../../docs/decisions/shared-shell.md)): on every page it
+  shows the page's title (the one `<h1>` of the page; the app's name is not in it, only in the document
+  title), a small line under it where a page has one (a dish's name in its own language), the way back
+  as an arrow on the left on every subpage, and on the right the actions of the page (the favourite
+  star of a dish), the sync icon and the gear. The body has no heading of its own and no "Back to
+  …" link. A screen draws only its content and says its head to the shell through `pageHead`
+  (`src/shell/page-head.ts`: title, subtitle, back, actions); the shell puts it into the header
+  (`src/shell/frame.ts`) and into the document title. A screen whose title changes after the first
+  draw (a dish's name once the catalogue is read) keeps the function `pageHead` gives back; a call
+  from a screen that has been left is ignored. The header is drawn again with every redraw of the
+  screen (the notebook or the stock changed); the title, arrow or action that had the focus keeps it,
+  by its place in the header (`e2e/stock.mjs`). The back arrow is a link with the name it had as a
+  link in the body ("Back to the list", "All components", "Back to the recipe"); a page opened from a
+  list goes back in the history instead of following the link (`history` in the head, so the list
+  keeps its filter and its place), and the arrow of a page that has the list beside it from 720 px
+  is not shown there. **Test:** `e2e/navigation.mjs`, `e2e/dish-browse.mjs`, `e2e/list-place.mjs`.
+- **The sync icon** in the header says how the stock of the used space is kept in step (hospes
+  `createSyncIndicator`, the words are `strings.stock.status`, English and German): on Cook, the stock
+  screens, a dish's page (shipped or own: what is ready in stock is not cooked again), cooking a dish
+  or component and the dish by chance, not on the others; a failure adds the slim banner with Retry,
+  which runs a cycle. The Stock screen has no status line of its own any more; it still names the
+  space and leads to the Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device
+  only", it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
 - **Settings is the gear** at the right end of the header, a 44 px target
   named for assistive technology ("Settings", "Einstellungen") and marked
-  `aria-current` on the Settings screen; it is the first stop after the skip link.
+  `aria-current` on the Settings screen; it is the last stop of the header, the first on a page
+  with no back arrow and no sync icon (after the skip link).
   It is there on every screen of a phone. From 720 px it is not in the header:
   Settings is the last entry of the side rail.
 - **Every former destination is at most two taps from Cook**: Ratios,
@@ -3091,7 +3118,7 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   to content") is the first focusable element. The document title is
   "<screen> - Cook's Workbench". **Test:** `e2e/smoke.mjs`.
 - **Focus on navigation.** When the user navigates forward, focus moves to the
-  screen heading (`<h1>`, `tabindex="-1"`), so a screen reader announces
+  title in the header (the page's `<h1>`, `tabindex="-1"`), so a screen reader announces
   the new screen; on the way back see the next point. When the page first loads or reloads, nothing is
   focused: no text field is focused when a screen opens. **Test:**
   `e2e/smoke.mjs`.
@@ -3125,8 +3152,9 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   `history.scrollRestoration` to `manual`: Chromium otherwise applies its
   own scroll of the entry being entered before `hashchange`, while the old
   screen is still up, and the place of the screen left was noted wrong.
-  From 720 px the header and the rail stand beside main and cover none of
-  it, so the band is the whole window there. The place lives in memory for
+  The header (with the sync banner) stays above main at every width; from 720 px the rail
+  stands beside it and covers none of main, so the band ends at the bottom of the window there.
+  The place lives in memory for
   the page, keyed by an id the shell writes into the history entry's state
   (`culinaScreen`, beside the mark of `list-return.ts`); nothing is
   written to the notebook or to localStorage, and after a reload the way
@@ -3169,10 +3197,11 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   and visible focus are WCAG 2.4.3 and 2.4.7[^wcag].
   **Test:** `e2e/smoke.mjs` (Tab to the skip link, ring on the
   first stop, which is the gear on a phone, Enter navigates and focuses the heading).
-  After a change of screen the heading takes focus for screen readers; the ring on it shows only
-  when a key led there. `:focus-visible` cannot tell that for a focus by script, so the shell keeps
-  the last kind of input (key or pointer) and marks the heading `focus-quiet` after a tap or a
-  click (`shell/shell.ts`). **Test:** `e2e/german.mjs` (no ring after a tap, a ring after Enter).
+  After a change of screen the title in the header takes focus for screen readers. A heading is not
+  a control: the frame's title shows no ring (`.fr-title:focus`), after a tap and after a key alike
+  (until 2026-12-06 the page's heading showed one after a key). The shell still keeps the last kind
+  of input (key or pointer), for the hand-over's sentence (`focus-quiet`, `hand-over/session.ts`).
+  **Test:** `e2e/german.mjs` (no ring after a tap, none after Enter).
 - **Names.** Every link, button, input and summary has an accessible
   name; icons are decorative. **Test:** `e2e/smoke.mjs`.
 - **Texts for the experienced cook.** Short, no tutorials; guidance only
@@ -3185,10 +3214,11 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
 
 ## Toast and Undo
 
-One quiet message at a time (`src/shell/toast.ts`), above the bottom navigation on a
-phone and in the corner from 720 px, with an optional action such as "Undo". **It goes by
-itself after 10 seconds**, which is long enough to use Undo, **and when the user goes to
-another screen** (the shell dismisses it on every navigation; a navigation within half a second of
+One quiet message at a time, the frame's toast (hospes `createToaster`, reached from any screen
+through `src/shell/toast.ts`), above the bottom navigation on a phone and over the page beside
+the rail from 720 px, with an optional action such as "Undo". **It goes by itself after 5 seconds,
+8 seconds with Undo** (the same in every app; until 2026-12-06 Culina's own took 10 seconds), it
+stays while focus is in it, **and it goes when the user goes to another screen** (the shell dismisses it on every navigation; a navigation within half a second of
 the toast belongs to the action that showed it, such as Save followed by the opened record, and
 keeps it). Undo after that is gone, as the [import](#the-import-screen) text says for a
 reload. While a toast shows, the page has room under its last row (`--toast-space` on the
@@ -3328,7 +3358,7 @@ with the technique's name.
   notebook's ingredients; the Cooklang step adds the catalogue's, see below).
 - **Replace everything.** Asks first with an inline row ("Replace the N records here with the M
   records of the file?"), then writes the file's records and gives the others a tombstone.
-- Both act at once with an **Undo** toast (10 s): the previous version of every touched record is
+- Both act at once with an **Undo** toast (8 s): the previous version of every touched record is
   put back, a record that was new is removed, other records are left alone. Deviation: the
   store's `backup` object store is cleared at every open and only holds migration data, so Undo
   keeps what it needs in memory; after the toast or a reload it is gone (hence the question before

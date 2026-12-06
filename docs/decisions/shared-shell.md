@@ -52,7 +52,7 @@ navigation, toasts and sync display. Three reasons:
    store-driven toast calls `createToaster`), then its navigation and
    settings; its browser checks adapted (the app is fixed, not the
    checks).
-3. Culina's web app, the same way.
+3. Culina's web app, the same way: **done** (2026-12-06, branch `culina/frame-49`, issue 49): header, back, toast and sync from the frame; its screens say their title, subtitle and way back through `pageHead` (`shell/page-head.ts`) and draw only content; its browser checks adapted (the app is fixed, not the checks).
 4. Shared navigation and settings page in `packages/host` once steps 2
    and 3 show what the two have in common; Emptio adopts it.
 5. Native apps: the texts each app still copies (join, status, style)
@@ -84,8 +84,9 @@ Mixtura's native apps. What is left, as steps:
     `Adw.Toast` (the same copy in each `main.ts`: 4 s, 10 s with Undo,
     which differs from the web frame's 5 s / 8 s) and banners; one helper
     in `packages/gjs`, with the web timing, replaces the three copies.
-11. **Culina** is not covered here: its web app is step 3, done in
-    another session.
+11. **Culina's web app** is step 3, done. What is left of its shell is its
+    own: the navigation (bottom bar and rail), the backup reminder
+    banner and the settings screen (step 7).
 
 ## Not decided
 

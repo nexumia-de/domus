@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-06
+
+- **Update**: Culina's web app is on the shared frame (issue 49, step 3 of the [shared shell](decisions/shared-shell.md)): header with the page's title, back in the header, the frame's toast and sync icon; the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md), [frame](../packages/host/docs/frame.md).
+
 ## 2026-12-04
 
 - **Fix of a browser check** (`scripts/site-e2e.mjs`, issue 89): the wait for each app's cache in a fresh profile handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await, so it returned at once; it now polls `caches.keys()` from Node and fails with a sentence after 15 s. [Reviews](reviews.md) has the entry for pull request 127.

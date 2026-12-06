@@ -25,7 +25,6 @@
   display: none;
 }
 
-.back-link,
 .family-link {
   display: inline-flex;
   align-items: center;
@@ -45,10 +44,6 @@
   .split.has-detail .split-list,
   .split .pane-empty {
     display: block;
-  }
-
-  .back-link {
-    display: none;
   }
 }
 

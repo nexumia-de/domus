@@ -1,4 +1,4 @@
-/* Editors, buttons, the picker and the toast: every colour, size and space is a token. */
+/* Editors, buttons, the picker and the toast's place: every colour, size and space is a token. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -267,42 +267,26 @@
   margin-top: var(--sp-4);
 }
 
-/* The toast sits above the bottom navigation on a phone and in the corner from 720 px. */
+/* The frame's toast (hospes frame.css) sits above the bottom navigation on a phone and over the
+   page beside the rail from 720 px; the host is the positioned container the frame asks for. */
 .toast-host {
   position: fixed;
-  right: var(--sp-4);
-  bottom: calc(var(--nav-real-h, var(--nav-h)) + var(--sp-3));
-  left: var(--sp-4);
+  top: 0;
+  right: 0;
+  bottom: var(--nav-real-h, var(--nav-h));
+  left: 0;
   z-index: 3;
   pointer-events: none;
 }
 
-.toast {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
-  max-width: 32rem;
-  margin-inline: auto;
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: inset var(--sp-1) 0 0 var(--accent);
+.toast-host .fr-toast {
   pointer-events: auto;
-}
-
-.toast-text {
-  flex: 1 1 8rem;
-  min-width: 0;
 }
 
 @media (min-width: 720px) {
   .toast-host {
-    left: auto;
-    bottom: var(--sp-4);
-    width: 24rem;
+    bottom: 0;
+    left: var(--side-w);
   }
 }
 
