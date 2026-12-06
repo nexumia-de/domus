@@ -8,6 +8,7 @@ import { buildApp, distDir, launch } from './harness.mjs';
 import { rowNamed, searchBox, shownName } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { serve } from './serve.mjs';
+import { DAYS as VARIETY_DAYS, NOW as VARIETY_NOW } from './variety.mjs';
 import { ANSWER as AI_ANSWER, paste } from './ai-import-flow.mjs';
 
 const out = fileURLToPath(new URL('../../../docs/screenshots/', import.meta.url));
@@ -590,6 +591,123 @@ shots.push(
     whatItNeeds,
     false,
     false,
+  ],
+);
+
+// "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
+// search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines,
+// `needs` opens the folded "What it may still need".
+const cookingNow =
+  (terms, list = false, needs = false) =>
+  async (page) => {
+    const search = page.locator('.cooking-now input[type="search"]');
+    for (const [term, id] of terms) {
+      await search.fill(term);
+      await page.locator(`.cooking-row[data-id="${id}"]`).click();
+      await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
+    }
+    await search.fill('');
+    await page.locator('.taste-need').first().waitFor({ state: 'attached' });
+    await page.locator('.cooking-band').first().waitFor();
+    if (needs) await page.locator('.cooking-pan .taste-needs summary').click();
+    if (list) {
+      await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+    } else await page.evaluate(() => globalThis.scrollTo(0, 0));
+  };
+const PAN_EN = [
+  ['carrots', 'fdc-170393'],
+  ['mushrooms', 'fdc-group-mushrooms'],
+  ['onions', 'fdc-170000'],
+  ['oil, coconut', 'fdc-171412'],
+];
+const PAN_DE = [
+  ['karotten', 'fdc-170393'],
+  ['pilze', 'fdc-group-mushrooms'],
+  ['zwiebeln', 'fdc-170000'],
+  ['kokosöl', 'fdc-171412'],
+];
+shots.push(
+  ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-needs-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_EN, false, true),
+  ],
+  [
+    'cooking-now-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_DE),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
+);
+
+// Variety (issue 73): five shipped dishes cooked on the days of e2e/variety.mjs, on 3 December 2026.
+const VARIETY_QUERY = `&e2e-store&e2e-now=${VARIETY_NOW}`;
+const withDays = async (page) => {
+  for (const [dish, date] of Object.entries(VARIETY_DAYS)) {
+    await page.evaluate(
+      async ([id, day]) =>
+        (await globalThis.__culinaStore).store.put('cooked', {
+          id: `cooked-shipped-${id}`,
+          origin: 'shipped',
+          dish: id,
+          date: day,
+        }),
+      [dish, date],
+    );
+  }
+  await page.reload();
+  await page.locator('.variety-section').first().waitFor();
+};
+shots.push(
+  [
+    'variety-empty-360x720-light.png',
+    360,
+    720,
+    'light',
+    'variety',
+    undefined,
+    true,
+    false,
+    VARIETY_QUERY,
+  ],
+  ['variety-360x720-light.png', 360, 720, 'light', 'variety', withDays, true, false, VARIETY_QUERY],
+  ['variety-360x720-dark.png', 360, 720, 'dark', 'variety', withDays, true, false, VARIETY_QUERY],
+  [
+    'variety-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'variety',
+    withDays,
+    true,
+    false,
+    VARIETY_QUERY,
+    'de-DE',
+  ],
+  [
+    'variety-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    'variety',
+    withDays,
+    true,
+    false,
+    VARIETY_QUERY,
   ],
 );
 

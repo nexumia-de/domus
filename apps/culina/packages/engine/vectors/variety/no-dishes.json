@@ -1,0 +1,26 @@
+{
+  "id": "no-dishes",
+  "description": "No dish at all: nothing cooked, every list empty (the view shows its empty state)",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": []
+  },
+  "expected": {
+    "cooked": false,
+    "cuisines": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [],
+      "notForLong": []
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

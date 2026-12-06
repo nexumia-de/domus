@@ -29,13 +29,13 @@ it. Tracking issue [26](https://github.com/nexumia-de/domus/issues/26).
 One agent works through the phases in order, since the issues share the
 Cook screen and these documents.
 
-| Phase          | Issues, in order                                                                                                                                                                                              | Goal below |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas (built), 42 one learning point (built)                            | 4, 5, 9    |
-| Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                    |            |
-| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen, 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
-| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages (built), 73 variety this year                                                    | 5, 7, 9    |
-| Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                               | 8, 10      |
+| Phase          | Issues, in order                                                                                                                                                                                                      | Goal below |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas (built), 42 one learning point (built)                                    | 4, 5, 9    |
+| Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                            |            |
+| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says; then 72 technique pages (built), 73 variety this year (built)                                                    | 5, 7, 9    |
+| Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                                       | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
@@ -161,10 +161,13 @@ pages (72) and a view of variety without streaks (73).
    add and what the pan still needs come from two tables written by an AI
    model and marked as judgement, and offers by role and the native app
    follow; issues 18 to 22 and 25 under the tracking issue 26. Fit in
-   bands is built (issue 18). **What a dish still needs is built as the
+   bands is built (issue 18), and so is the screen "Cooking now" (issue 19,
+   [behaviour](behaviour.md#cooking-now), 2026-12-06): the pan ticked by a
+   search, every ingredient ranked in bands with when it goes in, kept across
+   a reload, "Save as dish". **What a dish still needs is built as the
    app's judgement on 2026-12-02** (issue 21, [taste effects](taste-effects.md)):
    a table of 331 entries, written by an AI model and read once more by another
-   agent, and the dish editor's "What it may still need"; "Cooking now" (issue 19) and the book's checklist follow. **Added on 2026-11-28**
+   agent, and the dish editor's "What it may still need"; "Cooking now" shows it too (issue 19, [behaviour](behaviour.md#cooking-now), 2026-12-06), and the book's checklist follows. **Added on 2026-11-28**
    ([daily flow](decisions/daily-flow.md)): "Cooking now" is also the
    "I have" step, nothing ticked is written to the stock, and what the
    ticked ingredients can become is issue 38.

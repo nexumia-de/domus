@@ -10,6 +10,7 @@ import { componentsShipped } from './components-shipped.mjs';
 import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
 import { cookIdeas } from './cook-ideas.mjs';
+import { cookingNow } from './cooking-now.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
@@ -50,6 +51,7 @@ import { stepsKit } from './steps-kit.mjs';
 import { stock } from './stock.mjs';
 import { store } from './store.mjs';
 import { techniquePages } from './technique-pages.mjs';
+import { variety } from './variety.mjs';
 import { versions } from './versions.mjs';
 import { withoutShopping } from './without-shopping.mjs';
 
@@ -75,6 +77,7 @@ try {
   await dishVerdict(browser, server);
   await learningPoint(browser, server);
   await techniquePages(browser, server);
+  await variety(browser, server);
   await amountsWritten(browser, server);
   await dishSwap(browser, server);
   await dishCharacters(browser, server);
@@ -90,6 +93,7 @@ try {
   await grainSalad(browser, server);
   await handOver(browser, server);
   await cookGroups(browser, server);
+  await cookingNow(browser, server);
   await listPlace(browser, server);
   await dishBrowse(browser, server);
   await catalogue(browser, server);

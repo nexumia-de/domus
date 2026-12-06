@@ -4,9 +4,10 @@
 // over the dishes (the web app's `DishFilter` on the web app's entries) and Cook's one list with
 // "Only with what I have" and the order "Use up first" (the web app's `dishListView`, asked of the
 // finder with `readyKeysOf` and `useUpFrom`, kept under the web app's `culina.cookList`), in the
-// web app's groups (`groupRows`), and a shipped dish as it is cooked with the cook's choice of
-// filling (the web app's `classics/choices.ts`). The screens read `state()` and are told when it
-// changed.
+// web app's groups (`groupRows`), "Without shopping" (the web app's `withoutShoppingOf` on the
+// staples of the stock, with the filling it names for a frame), and a shipped dish as it is cooked
+// with the cook's choice of filling (the web app's `classics/choices.ts`). The screens read
+// `state()` and are told when it changed.
 // No `gi://` here, so Node tests run it.
 import type { Classic, Lang } from '@culina/engine';
 import type { SpaceView, Store, SyncStatus } from '@nexumia-de/hospes';
@@ -17,12 +18,15 @@ import {
   COURSE_ORDER,
   DISH_FILTER_KEY,
   SPACE_KEY,
+  applyFillings,
   asChosen,
   chooseFilling,
   classics,
   dishClassics,
   fillingChoices,
+  framesNow,
   groupRows,
+  hasStaples,
   createStockSpace,
   dishListView,
   entryOfClassic,
@@ -32,6 +36,7 @@ import {
   matchesFilter,
   monthOf,
   offeredBy,
+  outStapleOf,
   parseCookList,
   parseDishFilter,
   readyKeysOf,
@@ -41,6 +46,7 @@ import {
   tickEdit,
   untickEdit,
   useUpFrom,
+  withoutShoppingOf,
   type CookList,
   type CookSource,
   type DishEntry,
@@ -92,6 +98,11 @@ export interface CookView {
   useUp?: UseUpNow;
   /** "Only with what I have" is on and nothing is ticked: the list gives way to the way to tick. */
   noStock: boolean;
+  /**
+   * No item of the shown space is a staple, there or out (the web app's `staplesSetUp`): "Without
+   * shopping" can find nothing, and the filter says what it needs.
+   */
+  noStaples: boolean;
 }
 
 export interface SessionOptions {
@@ -130,7 +141,10 @@ export interface Session {
   entries(): readonly DishEntry[];
   /** The choices the filter offers: the characters, courses and cuisines the dishes have. */
   offered(): Offered;
-  /** The dishes that pass the filter, in the order of the content. */
+  /**
+   * The dishes that pass the filter, in the order of the content; "Without shopping" as in
+   * `cookView`.
+   */
   dishes(filter: DishFilter): DishEntry[];
   /** The kept filter over the dishes (the web app's key, shared by the list and the finder). */
   dishFilter(): DishFilter;
@@ -143,7 +157,11 @@ export interface Session {
   cookList(): CookList;
   /** Keeps them and tells the listeners. */
   setCookList(list: CookList): void;
-  /** Cook's one list: the dishes that pass the filter and the choices, in the chosen order. */
+  /**
+   * Cook's one list: the dishes that pass the filter and the choices, in the chosen order. With
+   * "Without shopping" a frame the staples allow only with another filling gets that filling, as
+   * in the web app (`applyFillings`: for as long as the app runs, never stored).
+   */
   cookView(filter: DishFilter, list: CookList): CookView;
   /**
    * A shipped dish as it is cooked: without the alternatives of its slots, each slot filled as the
@@ -205,8 +223,11 @@ export function createSession(options: SessionOptions): Session {
         classics: readonly Classic[];
         ready?: Set<string>;
         useUp?: UseUpNow;
+        noShopping?: Set<string>;
       }
     | undefined;
+  /** An item of the shown space is a staple that is out (`present: false`, `always: true`). */
+  let staplesOut = false;
   /** The entries, made once the catalogue is read (the characters need it). */
   const allEntries = (): DishEntry[] => {
     const now = dishClassics();
@@ -245,6 +266,12 @@ export function createSession(options: SessionOptions): Session {
       new Set(itemsFromRecords(records, resolve).map((item) => item.ref.id)).size,
     onRecords: () => {
       const read = space.state();
+      staplesOut = read.records.some(
+        (record) =>
+          record.deleted !== true &&
+          resolve(record.key) !== undefined &&
+          outStapleOf(record.value) !== undefined,
+      );
       current = {
         phase: content ? read.phase : 'no-content',
         spaces: read.spaces,
@@ -268,6 +295,48 @@ export function createSession(options: SessionOptions): Session {
   ): Promise<{ ok: true; outcome: T } | { ok: false }> => {
     const done = await space.change(decide);
     return done.ok ? { ok: true, outcome: done.outcome as T } : { ok: false };
+  };
+
+  /** The stock alone is the source: the native app has no notebook, the dishes are the shipped ones. */
+  const sourceNow = (): CookSource => ({
+    ingredients: [],
+    components: [],
+    dishes: [],
+    stock: current.stock,
+  });
+
+  /** The finder's answers for the stock, the day and the dishes as they are now, kept until one changes. */
+  const answers = (today: string): NonNullable<typeof asked> => {
+    const classicsNow = dishClassics();
+    if (
+      asked === undefined ||
+      asked.stock !== current.stock ||
+      asked.today !== today ||
+      asked.classics !== classicsNow
+    ) {
+      asked = { stock: current.stock, today, classics: classicsNow };
+    }
+    return asked;
+  };
+
+  /**
+   * The keys of the dishes the staples alone allow (the web app's `withoutShoppingNow`, on the
+   * stock of the shown space). A frame they allow only with another filling gets it, so the
+   * dishes are new after it and the answers are kept for them.
+   */
+  const withoutShopping = (today: string): Set<string> => {
+    const kept = answers(today);
+    if (kept.noShopping !== undefined) return kept.noShopping;
+    const found = withoutShoppingOf(
+      sourceNow(),
+      today,
+      { classics: kept.classics, catalogue: names, lang },
+      framesNow(),
+    );
+    applyFillings(found.fillings);
+    const now = answers(today);
+    now.noShopping = found.keys;
+    return found.keys;
   };
 
   return {
@@ -299,7 +368,10 @@ export function createSession(options: SessionOptions): Session {
         courses: COURSE_ORDER,
         cuisines: COUNTRIES,
       }),
-    dishes: (filter) => allEntries().filter((entry) => matchesFilter(entry, filter)),
+    dishes(filter) {
+      const staples = filter.noShopping === true ? withoutShopping(options.today()) : undefined;
+      return allEntries().filter((entry) => matchesFilter(entry, filter, staples));
+    },
     dishFilter: () => {
       // "Favourites only" asks for the marks of the web app's notebook; the native app has none, so a
       // kept choice would hide every dish: it is left out.
@@ -326,35 +398,24 @@ export function createSession(options: SessionOptions): Session {
       tell();
     },
     cookView(filter, list) {
-      const entries = allEntries();
       const today = options.today();
-      const classicsNow = dishClassics();
-      if (
-        asked === undefined ||
-        asked.stock !== current.stock ||
-        asked.today !== today ||
-        asked.classics !== classicsNow
-      ) {
-        asked = { stock: current.stock, today, classics: classicsNow };
-      }
-      // The native app has no notebook: the source is the stock alone, the dishes the shipped ones.
-      const source: CookSource = {
-        ingredients: [],
-        components: [],
-        dishes: [],
-        stock: current.stock,
-      };
-      const shipped = { classics: classicsNow, catalogue: names, lang };
-      if (list.have && asked.ready === undefined) asked.ready = readyKeysOf(source, today, shipped);
-      if (list.order === 'use-up' && asked.useUp === undefined) {
+      // First, as it may give a frame another filling: the entries are read after it.
+      const noShopping = filter.noShopping === true ? withoutShopping(today) : undefined;
+      const entries = allEntries();
+      const kept = answers(today);
+      const source = sourceNow();
+      const shipped = { classics: kept.classics, catalogue: names, lang };
+      if (list.have && kept.ready === undefined) kept.ready = readyKeysOf(source, today, shipped);
+      if (list.order === 'use-up' && kept.useUp === undefined) {
         if (byKey?.entries !== entries)
           byKey = { entries, map: new Map(entries.map((entry) => [entry.key, entry])) };
-        asked.useUp = useUpFrom(source, today, byKey.map, shipped);
+        kept.useUp = useUpFrom(source, today, byKey.map, shipped);
       }
-      const useUp = list.order === 'use-up' ? asked.useUp : undefined;
+      const useUp = list.order === 'use-up' ? kept.useUp : undefined;
       const view = dishListView(entries, filter, '', lang, {
-        ...(list.have && asked.ready !== undefined ? { ready: asked.ready } : {}),
+        ...(list.have && kept.ready !== undefined ? { ready: kept.ready } : {}),
         ...(useUp === undefined ? {} : { useUp: useUp.marks }),
+        ...(noShopping === undefined ? {} : { noShopping }),
       });
       // By name the list stands in the web app's groups; "Use up first" is one list in its order.
       const groups = list.order === 'name' ? groupRows(view.rows) : undefined;
@@ -364,6 +425,7 @@ export function createSession(options: SessionOptions): Session {
         total: view.total,
         ...(useUp === undefined ? {} : { useUp }),
         noStock: list.have && current.stock.length === 0,
+        noStaples: !hasStaples(source) && !staplesOut,
       };
     },
     dish(id) {

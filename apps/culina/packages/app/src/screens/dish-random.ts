@@ -349,7 +349,9 @@ export const randomDishScreen = (): HTMLElement => {
     const list = el('ul', 'pick-rows');
     list.append(...picks.map(row));
     const chosen = picks.flatMap((p) =>
-      p.choice === undefined ? [] : [{ role: p.role, componentId: p.choice.id }],
+      p.choice === undefined
+        ? []
+        : [{ role: p.role, ref: { kind: 'component' as const, id: p.choice.id } }],
     );
     const nodes: HTMLElement[] = [heading, list];
     if (chosen.length > 0) {

@@ -6,6 +6,7 @@ import { cookClassicScreen, cookComponentScreen, cookDishScreen } from './compon
 import { componentsScreen } from './components';
 import { cookScreen } from './cook/cook-screen';
 import { cookListScreen } from './cook/cook-list';
+import { cookingNowScreen } from './cook/cooking-now';
 import { randomDishScreen } from './dish-random';
 import { classicScreen } from './dish-detail';
 import { dishesScreen } from './dishes';
@@ -14,6 +15,7 @@ import { dishEditor } from './editor/dish-editor';
 import { ratiosScreen } from './ratios';
 import { settingsScreen } from './settings';
 import { techniquesScreen } from './techniques';
+import { varietyScreen } from './variety';
 import { stockAddScreen } from './stock/stock-add';
 import { staplesScreen } from './stock/staples-setup';
 import { stockEditScreen } from './stock/stock-edit';
@@ -24,6 +26,7 @@ const SCREENS: Record<Route, (param?: string) => HTMLElement> = {
   classic: classicScreen,
   ratios: ratiosScreen,
   techniques: techniquesScreen,
+  variety: () => varietyScreen(),
   components: componentsScreen,
   dishes: dishesScreen,
   // #/cook/use-up is replaced by #/cook before a screen is drawn (cookRedirect in main.ts).
@@ -44,6 +47,7 @@ export const renderScreen = (route: Route, param?: string, action?: Action): HTM
   if (action === 'random' && route === 'dishes') return randomDishScreen();
   if (action === 'import' && route === 'settings') return importScreen();
   if (route === 'cook' && action === 'with') return cookScreen(param);
+  if (route === 'cook' && action === 'now') return cookingNowScreen();
   if (route === 'stock' && action === 'add') return stockAddScreen();
   if (route === 'stock' && action === 'staples') return staplesScreen();
   if (route === 'stock' && action === 'edit') return stockEditScreen(param);

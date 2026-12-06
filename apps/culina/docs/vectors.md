@@ -277,6 +277,16 @@ dates and names.
 | `cooked_dates`  | `records`                         | `dates`: family id to day; a record with a stray id is left out |
 | `cooked_order`  | `dishes`: `name`, optional `date` | `names` sorted by `byNotCookedForLong`, then by name            |
 
+## Kinds of variety (2026-12-03)
+
+Folder: `packages/engine/vectors/variety/`, run by `test/variety-vectors.test.ts`.
+Rules: [behaviour](behaviour.md#variety). Invented ids, days and dishes.
+
+| `kind`                  | Inputs                                                              | Expected                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `variety_months_before` | `cases`: pairs of a day and a number of months                      | `days`: the same day that many months earlier, the last day of a shorter month                                        |
+| `variety_of`            | `today`, `dishes`: optional `day`, `cuisine`, `frame`, `techniques` | `cooked`, and per kind `cuisines`, `frames`, `techniques`: `thisYear` (`id`, `count`) and `notForLong` (`id`, `last`) |
+
 ## Kinds of the season (2026-11-30)
 
 Folder: `packages/engine/vectors/season/`, run by `test/season-vectors.test.ts`.

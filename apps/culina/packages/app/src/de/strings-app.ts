@@ -4,7 +4,9 @@
 import type { appStrings } from '../strings-app';
 import { classicsStringsDe, pairingStringsDe, stagesStringsDe } from './strings-classics';
 import { cookStringsDe } from './strings-cook';
+import { varietyStringsDe } from './strings-variety';
 import { nutritionStringsDe } from './strings-nutrition';
+import { cookingStringsDe } from './strings-cooking';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
 import { handOverStringsDe } from './strings-handover';
@@ -972,6 +974,7 @@ export const appStringsDe: typeof appStrings = {
   stock: stockStringsDe,
   handOver: handOverStringsDe,
   cook: cookStringsDe,
+  variety: varietyStringsDe,
   classics: classicsStringsDe,
   // The one filter over every dish (browse/filter.ts): the list, the finder and the pick.
   browse: {
@@ -1044,6 +1047,7 @@ export const appStringsDe: typeof appStrings = {
   },
   nutrition: nutritionStringsDe,
   pairing: pairingStringsDe,
+  cooking: cookingStringsDe,
   stages: stagesStringsDe,
   taste: tasteStringsDe,
   // Texts for the store's error codes; the editing screens show them.
