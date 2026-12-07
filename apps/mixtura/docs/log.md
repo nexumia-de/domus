@@ -1,8 +1,5 @@
 # Log
 
-## 2026-12-06 (faster CI)
-
-- **Update of browser checks** (new `e2e/run.mjs`; the app and the scripts were not changed): `npm run e2e` and `npm run e2e:slow` were one long `&&` chain and one shell loop in `package.json`; the runner now holds both lists and takes `--shard=I/N`, so CI runs each pass in three jobs at the same time instead of 9.4 and 8.2 minutes in one ([development](development.md)).
 ## 2026-12-07 (issue 50)
 
 - **Update**: the navigation is the frame's (`createNav`, `nav.css`): the rail from 720 px (was 840 px, design D3), the list beside the detail still from 840 px; the bar is 64 px high (was 56 px). The settings' choices are the frame's `segmented` buttons, the theme its `displaySettings` with the shared words ("Theme": Follow device / Light / Dark, was "Appearance": Follow System); `.segmented` is gone for `.fr-segmented` (also the Stock views and the batch mode). `--header-h` is the frame's. Checks: `e2e/breakpoint.mjs` at 719, 720, 839 and 840 px; the other browser checks with the new class names.
@@ -10,6 +7,10 @@
 ## 2026-12-07 (wrangler 4.171.0, pull request 149)
 
 - **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.171.0, the version `tools/wrangler/package.json` pins; it still said 4.158.0 after three Dependabot bumps. Licence unchanged (MIT OR Apache-2.0). `wrangler@4.171.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs as 4.168.0 does; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
+## 2026-12-06 (faster CI)
+
+- **Update of browser checks** (new `e2e/run.mjs`; the app and the scripts were not changed): `npm run e2e` and `npm run e2e:slow` were one long `&&` chain and one shell loop in `package.json`; the runner now holds both lists and takes `--shard=I/N`, so CI runs each pass in three jobs at the same time instead of 9.4 and 8.2 minutes in one ([development](development.md)).
 
 ## 2026-12-04 (browser check waits, issue 89)
 
