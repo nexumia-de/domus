@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 157 (Mixtura: template page slots readable at 360 px, issue 96)
+
+- **Written by**: one agent (Claude Code): the slots as rows with a subgrid from a 480 px card, parts with an en dash and a digit kept below 0.01, the basis as one sentence from `slotEvidence` and `usual.evidence` without `source.note`, the four variant `notes` rewritten, `e2e/template-page.mjs`, the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 96 and the rules; that `strings.balance.evidence` and `unverified` are still used on the drink page, so no string was left dead; that the selectors of `template-page.mjs` reach the slots, ranges and notes cards (so the code check cannot pass empty); `check:mixtura` (1677 + 521 + 13 tests); `template-page.mjs` and `reflow.mjs` alone; CI's three `mixtura-e2e` and `mixtura-e2e-slow` jobs green on the head 85d0ddb5; the committed screenshots and own ones of Daiquiri at 320 px, at 620 px (the column layout), Non-alcoholic highball in dark at 360 px and Flip with the root font at 200 %, all looked at.
+- **Findings, not fixed here**: slot notes still written for maintainers ("role texture … (ingredient tree)", "a counted line … adds no ratio", 15 times "; Band chosen here" with a capital), and the template page names no source for its ratios, which the removed research note half did. Data and design work, so issue 158.
+- **Not verified by anyone**: a real phone, a screen reader; the full `npm run e2e -w mixtura` ran in CI only.
+
 ## 2026-12-07: review of pull request 156 (Culina: a prefill offers an unfinished new dish back with Undo, issue 139)
 
 - **Written by**: one agent (Claude Code): `unfinishedDraft` in `src/editor/prefill.ts`, the toast with Undo in `src/screens/editor/replaced-draft.ts`, its use in the dish and component editors, the strings, `test/prefill-draft.test.ts`, the checks in `e2e/dish-swap.mjs` and `e2e/editor-more.mjs`, the docs.
