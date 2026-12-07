@@ -70,8 +70,6 @@ export const strings = {
     shortcuts: 'Keyboard shortcuts',
     shortcutsHint:
       'Single keys on the Drinks list: / searches, n starts a new drink, arrow keys move between drinks. Turn them off if they get in the way of assistive technology.',
-    appearance: 'Appearance',
-    themeValues: { system: 'Follow System', light: 'Light', dark: 'Dark' },
     about: 'About',
     aboutHint: 'Version, sources, notes',
     household: 'Household',

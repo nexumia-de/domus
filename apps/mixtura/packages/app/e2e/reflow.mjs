@@ -39,7 +39,7 @@ const findings = () => {
   const out = [];
   const root = document.scrollingElement;
   if (root.scrollWidth > root.clientWidth) out.push(`page ${root.scrollWidth}>${root.clientWidth}`);
-  for (const el of document.querySelectorAll('.pane-scroll, .sheet-scroll, .nav, body')) {
+  for (const el of document.querySelectorAll('.pane-scroll, .sheet-scroll, .fr-nav, body')) {
     if (el.scrollWidth > el.clientWidth + 1)
       out.push(`${el.tagName}.${el.className} ${el.scrollWidth}>${el.clientWidth}`);
   }
@@ -53,7 +53,7 @@ const findings = () => {
     out.push(`${el.tagName}.${el.className} right=${Math.round(el.getBoundingClientRect().right)}`);
   const cut = [
     ...document.querySelectorAll(
-      'h1, h2, h3, .nav *, button, [role="tab"], label, .row-title, .row-sub, .line-ingredient-name, .tag',
+      'h1, h2, h3, .fr-nav *, button, [role="tab"], label, .row-title, .row-sub, .line-ingredient-name, .tag',
     ),
   ]
     .filter((el) => {

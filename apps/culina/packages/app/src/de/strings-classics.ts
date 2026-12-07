@@ -166,12 +166,6 @@ export const classicsStringsDe: typeof classicsStrings = {
   keepProblem: 'Das Gericht ließ sich diesmal nicht übernehmen. Das Rezept ist unverändert.',
   backToRecipe: 'Zurück zum Rezept',
   // Settings
-  contentLegend: 'Sprache',
-  contentDevice: 'Wie das Gerät',
-  contentEn: 'English',
-  contentDe: 'Deutsch',
-  contentNotSaved:
-    'Die Auswahl ließ sich auf diesem Gerät nicht speichern, deshalb gilt sie nicht.',
   skillsHeading: 'Techniken, die du als gelernt markiert hast',
   skillsNone: 'Noch keine. Markiere beim Kochen eine Technik mit „Das kenne ich“.',
   skillsListLabel: 'Gelernte Techniken',

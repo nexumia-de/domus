@@ -364,12 +364,6 @@ export const appStringsDe: typeof appStrings = {
   },
   settings: {
     title: 'Einstellungen',
-    themeLegend: 'Darstellung',
-    themeSystem: 'Wie das System',
-    themeLight: 'Hell',
-    themeDark: 'Dunkel',
-    themeNotSaved:
-      'Die Auswahl ließ sich auf diesem Gerät nicht speichern. Sie gilt, bis die App geschlossen wird.',
     privacy: 'Alles bleibt auf diesem Gerät. Nichts wird irgendwohin gesendet.',
     engineLine: (name: string): string => `Rechenkern: ${name}`,
     storagePersistent: 'Speicher: vom Browser dauerhaft gehalten',

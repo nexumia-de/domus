@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 50)
+
+- **Update**: the navigation is the frame's (`createNav`, `nav.css`): icon above word at every width, the current entry in the accent, bold, with a filled pill (was a tinted cell with a bar); the rail is at least 88 px (was 220 px, icon beside word). Settings is the gear in the header at every width; the rail no longer has it as its last entry. The language and the theme are the frame's `displaySettings` (segmented buttons, Follow device / Light / Dark, was a radio group with "Follow system" / "Wie das System"); the language moved from the classics' part of the settings to the top. `--header-h` is the frame's, `--side-w` is gone. Checks: `e2e/navigation.mjs` (the rail), `e2e/smoke.mjs` (the theme), `e2e/german.mjs` and `e2e/classics.mjs` (the language), the class names in the others.
+
 ## 2026-12-07 (wrangler 4.171.0, pull request 149)
 
 - **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.171.0, the version `tools/wrangler/package.json` pins; it still said 4.158.0 after three Dependabot bumps. Licence unchanged (MIT OR Apache-2.0). `wrangler@4.171.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs as 4.168.0 does; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).

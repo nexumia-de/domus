@@ -361,12 +361,6 @@ export const appStrings = {
   },
   settings: {
     title: 'Settings',
-    themeLegend: 'Theme',
-    themeSystem: 'Follow system',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-    themeNotSaved:
-      'The choice could not be saved on this device. It applies until the app is closed.',
     privacy: 'Everything stays on this device. Nothing is sent anywhere.',
     engineLine: (name: string): string => `Engine: ${name}`,
     storagePersistent: 'Storage: kept by the browser',

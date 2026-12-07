@@ -1,0 +1,101 @@
+/*
+ * The navigation of an app with several destinations (nav.ts): a bar at the bottom below 720 px,
+ * a rail from 720 px (D3 of docs/design.md). Where the bar or rail stands in the page (its grid
+ * area, sticky or not) is the app's layout; how it looks is here. The current destination: the
+ * accent, bold text and the filled pill, never colour alone. Reads --surface, --surface-2,
+ * --text-muted, --accent, --accent-soft (optional), --divider, --sp-1 to --sp-3, --fs-xs and
+ * --focus-width (optional). It sets --rail-w, the rail's least width.
+ */
+:root {
+  --rail-w: 88px;
+}
+
+.fr-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--divider);
+  background: var(--surface);
+}
+
+.fr-nav-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fr-nav-list > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fr-nav-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--sp-2) var(--sp-1);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.fr-nav-link:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width, 3px));
+}
+
+.fr-nav-pill {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: min(56px, 100%);
+  height: 32px;
+  border-radius: 16px;
+}
+
+.fr-nav-link[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fr-nav-link[aria-current='page'] .fr-nav-pill {
+  background: var(--accent-soft, var(--surface-2));
+}
+
+@media (min-width: 720px) {
+  /* At least --rail-w wide, wider where a word needs it (German "Verhältnisse" in a wide font):
+     a word in the rail is never broken or cut. */
+  .fr-nav {
+    width: max-content;
+    min-width: var(--rail-w);
+    padding-top: var(--sp-3);
+    padding-bottom: 0;
+    border-top: 0;
+    border-right: 1px solid var(--divider);
+  }
+
+  .fr-nav-list {
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .fr-nav-list > li {
+    flex: none;
+  }
+
+  .fr-nav-link {
+    padding-inline: var(--sp-2);
+  }
+
+  .fr-nav-label {
+    white-space: nowrap;
+  }
+}

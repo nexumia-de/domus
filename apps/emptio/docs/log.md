@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 50)
+
+- **Update**: the language and the theme in Settings are the frame's `displaySettings` (segmented buttons under "Display", Follow device / Light / Dark, was two selects with "As the device"); the header is 56 px like every app's (the frame's `--header-h`, was 52 px). Check: `e2e/settings-scenario.mjs` (the words, the pressed button, reload). The unused tokens `--nav-h` and `--rail-w` (13rem) are gone: Emptio has no navigation, and `--rail-w` is the frame's (review of pull request 151).
+
 ## 2026-12-06 (the list stays put when an entry is ticked, issue 132)
 
 - **Fix**: in the native app, ticking an entry of a list that was scrolled threw the list back to the top ([issue 132](https://github.com/nexumia-de/domus/issues/132)). `update()` makes all rows again; the tapped check button was destroyed with its row, and the focus then moved on to the first widget, which the `GtkViewport` (`scroll-to-focus`) scrolled into view with an animation (value 733 to 52 in the debug run, read from `value-changed`). Now `list-page.ts` gives the focus to the same entry's new check button while the viewport's `scroll-to-focus` is off, and turns it on again after the rows are made; with a keyboard the focus stays on the entry too. Interaction check, step 13c, at 360 × 720 in Broadway: a list of 20 entries scrolled to the end, Item 8 ticked, and the part of the list above it must not move. It fails on the code before (the list jumped to the top), passes after; without `scroll-to-focus` off the check fails again (23 px). Not proved: a finger on Phosh, the on-screen keyboard, kinetic scrolling still running while a sync redraws the list. The web app was not changed and not run for this: its `show()` resets the scroll position on a route change only (read from `main.ts`), and the issue names the Phosh app.

@@ -76,8 +76,13 @@ const reportCss = readFileSync(
   fileURLToPath(import.meta.resolve('@nexumia-de/hospes/report-dialog.css')),
   'utf8',
 );
+const navCss = readFileSync(
+  fileURLToPath(import.meta.resolve('@nexumia-de/hospes/nav.css')),
+  'utf8',
+);
 const css = [
   frameCss,
+  navCss,
   reportCss,
   ...styles.map((name) => readFileSync(join('src', 'styles', `${name}.css`), 'utf8')),
 ].join('\n');

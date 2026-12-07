@@ -145,13 +145,14 @@ export const mountShell = (root: HTMLElement): Shell => {
   } catch {
     // Not offered: the place is then noted after the browser's own scroll.
   }
-  // The real height of the bottom bar (German labels take two lines): what sticks above it, and the
-  // toast, sit on top of it, not behind it.
-  const measureNav = (): void =>
-    document.documentElement.style.setProperty(
-      '--nav-real-h',
-      `${nav.element.getBoundingClientRect().height}px`,
-    );
+  // The real height of the bottom bar: what sticks above it, and the toast, sit on top of it, not
+  // behind it.
+  const measureNav = (): void => {
+    const box = nav.element.getBoundingClientRect();
+    document.documentElement.style.setProperty('--nav-real-h', `${box.height}px`);
+    // The rail's width from 720 px: it grows where a word needs it; the toast stands beside it.
+    document.documentElement.style.setProperty('--nav-real-w', `${box.width}px`);
+  };
   measureNav();
   if (typeof ResizeObserver === 'function') new ResizeObserver(measureNav).observe(nav.element);
   let shown: { route: Route; param: string | undefined; action: Action | undefined } | undefined;
@@ -302,7 +303,7 @@ export const mountShell = (root: HTMLElement): Shell => {
       // The default is noted too: back to a dish opened by address from another destination must
       // not take that one.
       if (dish && marked !== undefined) markNavFrom(marked);
-      nav.setCurrent(route, marked);
+      nav.setCurrent(marked);
       // After the screen is drawn: a dish screen marks its entry first (list-return.ts).
       entry = markEntry();
       if (place !== undefined) {

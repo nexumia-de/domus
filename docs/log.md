@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-07 (issue 50)
+
+- **Update**: shared navigation and settings pieces (steps 4 and 7 of the [shared shell](decisions/shared-shell.md)): the frame's navigation (bar below 720 px, rail from 720 px, the current entry in the accent, bold, with a filled pill) in Mixtura and Culina; the language and theme as the frame's segmented buttons with one wording (Follow device / Light / Dark, Wie das Gerät / Hell / Dunkel) in all four web apps; one `--header-h` (56 px) set by the frame. D2 and D3 of [design](design.md), decided by the owner, are recorded there and the three rows of the differences are gone. [Frame](../packages/host/docs/frame.md), the logs of [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Household](../apps/domus/docs/log.md). The native apps keep GNOME's "Follow System" (`packages/gjs/src/texts.ts`).
+- **Update**: [reviews](reviews.md) has the entry for the review of pull request 151; a tap on the pressed segmented button no longer reloads the page.
+
 ## 2026-12-06
 
 - **Update**: the toolkit's reusable release workflow (`.github/workflows/release.yml`, the three native apps) is pinned to v0.10.0 (`3cf8d3f`, before v0.8.1), the tag the app repositories use now.

@@ -111,7 +111,7 @@ export const techniquePages = async (browser, server) => {
       `${label}: the dishes that practise knife cuts include the gratin we came from`,
     );
     check(
-      (await page.locator('nav .nav-link[aria-current="page"]:visible').first().innerText()) ===
+      (await page.locator('nav .fr-nav-link[aria-current="page"]:visible').first().innerText()) ===
         t.ratios,
       `${label}: the page stands under Ratios`,
     );

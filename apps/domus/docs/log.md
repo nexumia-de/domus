@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 50)
+
+- **Update**: the language and the theme in the footer are the frame's `displaySettings` (segmented buttons with the words of every app, were two selects); the app now loads `frame.css`. Check: `e2e/scenario.mjs` (narrow: the words, Dark kept after a reload, Follow device). The frame's header is issue 99.
+
 ## 2026-12-03 (icon, issue 53)
 
 - **Update**: `src/icon.svg` (the page's icon) is a white house on Blue in the family's rounded square, no longer an outline on cream ([design](../../../docs/design.md#icons)). No manifest, so no PNGs or maskable variant. Looked at in Chromium; no device.

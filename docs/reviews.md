@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 151 (shared navigation and settings pieces, issue 50)
+
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 50, the owner's answer (D2, D3) and the rules; `npm run check`; the full browser checks of Household, Culina, Emptio and Mixtura, one after another; the changed screens run and looked at: Culina at 320 and 720 px (German, bar and rail, the rail 101 px wide for "Verhältnisse"), Settings at 360 and 1000 px dark (the gear marked, no entry of the rail), Mixtura at 719, 720, 839 and 840 px dark (`e2e/breakpoint.mjs` shots: rail with one pane from 720 px), Emptio Settings at 320 px German and 360 px dark, Household's footer at 320 px German and 1000 px dark; the chosen theme kept after a reload in all four. The pressed button's accent on `--accent-soft` measured 5.2 to 7.6 : 1 in the four apps, light and dark.
+- **Findings, fixed**: a tap on the pressed button of `segmented` called `pick` again, so a tap on the language already chosen reloaded the page (a select or radio fired no change there) and lost what was typed above it, such as Emptio's KitchenOwl token; it now does nothing. Test: "a tap on the chosen language does not reload the page" in `apps/domus/e2e/scenario.mjs`, which fails on ec7a51d0 (4 runs) and passes after. The docs called the rail 88 px; it is at least 88 px and wider where a word needs it. Emptio still set `--rail-w` (13rem, unused) and `--nav-h`, against "the frame sets `--rail-w`"; removed.
+- **Findings, left**: Emptio's header title breaks inside a word at 320 px in German ("Einstellunge / n") from the frame's `overflow-wrap: anywhere`, which this pull request does not change (issue 152).
+- **Not verified by anyone**: a real phone, touch, a screen reader, browsers other than Chromium.
+
 ## 2026-12-06: review of pull request 141 (Culina: frameworks, issue 68)
 
 - **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 68 and the rules, `check:culina`, `boundaries`, format, the full `npm run e2e -w culina` (passed), `npm run smoke -w @culina/linux` (passed), `npm run interact -w @culina/linux` (the 4 failures of issue 130, as on `main`), the grain salad page on the web (360 px, English and German) and in the native app under Broadway (lines without a heading, "Choose what goes in", the source section).

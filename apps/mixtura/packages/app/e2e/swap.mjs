@@ -65,7 +65,7 @@ const targets = async (where) => {
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text links inside running text and the list pane's rows are not swap controls.
-      if (el.closest('.pane.list') || el.closest('.nav')) continue;
+      if (el.closest('.pane.list') || el.closest('.fr-nav')) continue;
       if (box.height < 43.5 || box.width < 43.5) {
         bad.push(`${el.tagName} ${el.textContent.trim().slice(0, 20)} ${box.width}x${box.height}`);
       }
