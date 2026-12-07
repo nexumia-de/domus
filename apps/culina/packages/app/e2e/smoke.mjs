@@ -23,7 +23,7 @@ const HEADINGS = {
   cook: 'Cook',
   settings: 'Settings',
   classics: 'Cook',
-  stock: 'What is there',
+  stock: 'Stock',
 };
 
 const measure = (page) =>

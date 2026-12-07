@@ -93,7 +93,7 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   Filters button with the count of active filters; active filters as
   chips below (each removable with one tap); the list. Row: name,
   template and ABV after dilution on the second line, and at the end a
-  tag: **Makeable** with a check, or "Missing X" (one missing
+  tag: **Can make** with a check, or "Missing X" (one missing
   ingredient named; "Missing 3" when more). Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
@@ -105,7 +105,7 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
 - **States.** _Empty, no drinks at all_: cannot occur with seed data; if
   it does, "No drinks yet" with New Drink. _No hit_: "No drink matches
   the search and filters." with Clear Filters (the chips stay visible).
-  _Makeable filter with an empty stock_: "Nothing in stock yet. Mark what
+  _Can make filter with an empty stock_: "Nothing in stock yet. Mark what
   you have to see what you can make." with a button to Stock.
   _Error_: store unreadable, see
   [general failure](behaviour.md#failure-and-offline-in-general).
@@ -128,7 +128,7 @@ Filters button on desktop. Mock-up: [html](mockups/filters.html),
 - **Purpose.** Narrow the list; the filters are the same ones the
   bartender thinks in.
 - **Content.** Groups of chips, wrapping, one tap each (check mark and
-  bold when on): **Availability** (Makeable now, Missing one, Any),
+  bold when on): **Availability** (Can make now, Missing one, Any),
   **Alcohol** (Without alcohol (calculated), Low ABV; the lines are
   chosen in Settings, [as built](#as-built-37-alcohol-filters)), **Template** (the root templates
   and their variants), **Status** (Draft, On menu, Retired). Sticky
@@ -158,7 +158,7 @@ URL `#/drinks/<id>`, pushed on Drinks. Mock-up: [html](mockups/spec.html),
   a swap, an edit or a riff.
 - **Content, top to bottom.** Top bar: back, name, overflow (Versions,
   Family, Export spec, Retire, Delete). Tags: template (tappable to the
-  template), version and status (a built-in drink shows the tag "Built-in" instead: versions and status belong to the user's own specs), Makeable or "Missing X". **Ingredients**
+  template), version and status (a built-in drink shows the tag "Built-in" instead: versions and status belong to the user's own specs), Can make or "Missing X". **Ingredients**
   card: the lines in order, amount in the display unit
   ([units](units.md#display-and-rounding)) right-aligned in a fixed
   column, ingredient name, role tag; optional lines marked "optional";
@@ -254,7 +254,7 @@ template) forced some of it.
   "(suggested)"). List rows and the template filter use the stored id only.
 - **Drinks list.** Rows show name, template (left out when the drink has none, issue 60 of nexumia-de/domus) and ABV after
   dilution (whole percent, "No ABV figure" for 36 drinks), sorted by name; the
-  newest version of each lineage; retired drinks are hidden. Makeable tag and filter: see [stock screens](screens-stock-settings.md#as-built-30-33); sort menu, status filter, arrow keys and `n`: [#75](#as-built-75). Rows are drawn 60 at a time (the next 60 when the "Show more drinks"
+  newest version of each lineage; retired drinks are hidden. Can make tag and filter: see [stock screens](screens-stock-settings.md#as-built-30-33); sort menu, status filter, arrow keys and `n`: [#75](#as-built-75). Rows are drawn 60 at a time (the next 60 when the "Show more drinks"
   button comes within 600 px of the view); the count shown is remembered per
   list address so Back restores the scroll position (also after a reload,
   session storage). Balance is computed per row when the row is drawn, and for
@@ -423,11 +423,11 @@ unverified` in `alcohol-thresholds.json`, and Settings shows the basis of
 
 Closes the follow-up of [#30 and #33](screens-stock-settings.md#as-built-30-33).
 
-- **Tag.** Next to the template and version tags: **Makeable**, **With
+- **Tag.** Next to the template and version tags: **Can make**, **With
   substitute**, **Missing {name}** (**Missing N ingredients** for more than
   one) or "Has an ingredient not in your data". A check, a swap or a dash
   goes with the word. No tag while nothing is in stock, and none in swap mode.
-- **Panel "What you have"** (a card under the ingredients; on a wide screen in
+- **Panel "Stock"** (a card under the ingredients; on a wide screen in
   the left column): one row per line. `Have: Light Rum` (exact or a stocked
   descendant, with the asked name in brackets when it differs), `Made from your
 stock: {prepared ingredient}`, `Substitute: Sugar for Simple Syrup` (a listed

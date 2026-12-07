@@ -30,7 +30,7 @@ const check = (good, text, detail = '') => {
 const BAR_BUTTON = [180, 681];
 const BACK_ARROW = [23, 22];
 // Cook: the filter row, the switch "Only with what I have", the order row and its popover's
-// "Use up first", the first dish below the count, and "Tick what is there" with nothing ticked.
+// "Use up first", the first dish below the count, and "Tick what you have" with nothing ticked.
 const FILTER_ROW = [180, 85];
 const HAVE_SWITCH = [311, 140];
 const ORDER_ROW = [180, 194];
@@ -195,7 +195,7 @@ async function main() {
       await s.click(...BAR_BUTTON);
       check(
         (await changedSince(s, all, '15-stock')) > 0.1,
-        'What is there in the bottom bar opens the stock',
+        'Stock in the bottom bar opens the stock',
       );
       await s.click(...BACK_ARROW);
       check(
@@ -266,7 +266,7 @@ async function main() {
       await s.click(...TICK_WHAT);
       check(
         (await changedSince(s, explained, '22-empty-tick-what')) > 0.1,
-        'Tick what is there opens the stock',
+        'Tick what you have opens the stock',
       );
       check(records(empty).length === 0, 'looking writes no record');
     } finally {

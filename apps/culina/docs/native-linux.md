@@ -99,7 +99,7 @@ dishes, ingredients and notes come in both languages from the data.
   Back and Next are 56 px high in a 1:2 grid in the bottom bar, "Finish"
   on the last step. The screen is kept on while the page is shown
   (`Gtk.Application.inhibit`; nobody saw it work, see below).
-- **What is there** (pushed from Cook, so swiping back returns): the stock of the shown space: what is at hand with a
+- **Stock** (pushed from Cook, so swiping back returns): the stock of the shown space: what is in stock with a
   switch each, and a search over the ingredient catalogue (all names and
   aliases, in both languages, folded as in the web app). A switch writes
   the shared collection `stock` at once with the web app's own edits
@@ -128,7 +128,7 @@ nothing of it is judged here:
   stock covers today: the web app's `readyKeysOf`, the engine's
   `classicsMakeable` at threshold 0, the same question as the web app's
   switch and its random pick. With nothing ticked, the list gives way to
-  "Nothing is ticked yet …" and **Tick what is there**, which opens the
+  "Nothing is ticked yet …" and **Tick what you have**, which opens the
   stock. The finder's own choices of the old page ("lacking at most",
   the nearest dishes) are not on Cook, as in the web app.
 - **Use up first** puts the dishes that use a stock item with a use-by

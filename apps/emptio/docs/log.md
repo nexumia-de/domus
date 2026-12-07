@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 100)
+
+- **Update** ([words](../../../docs/design.md#words)): German "Raum" / "Räume" instead of "Space" / "Spaces" in Settings, the KitchenOwl page, the unnamed space and the sync failure, on the web and natively, as Household says.
+
 ## 2026-12-07 (native app, issue 98)
 
 - **Update** (issue 98, [native app](native-linux.md)): the native app is drawn in its own Green (`#1f6b4a`) instead of libadwaita's blue, with the shared `accentCss`, and its entry page opens with no field focused (the shared `keepFocusOff`), so the on-screen keyboard no longer covers Amount, How pressing and Category and a stray key no longer replaces the name. Interaction check (`npm run interact -w @emptio/linux`): the add and Save buttons are measured in the accent (`isNear('#1f6b4a')` instead of `isBlue`), and "a key on the opened entry page goes into no field" types `x` and saves, then checks the name is kept; on the code before it fails (the name became "x"); the rename after it clicks Name first. Screenshots `screenshots/native-list-*.png` and `native-entry-*.png` (360 × 720 light and dark, 1000 × 700), under Broadway with libadwaita 1.7. No phone, no on-screen keyboard.

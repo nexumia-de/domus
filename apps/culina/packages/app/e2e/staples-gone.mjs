@@ -14,7 +14,7 @@ const SALT = 'fdc-173468';
 const TEXT = {
   en: {
     locale: 'en-US',
-    stock: 'What is there',
+    stock: 'Stock',
     save: 'Save staples',
     saved: 'Staples saved.',
     undo: 'Undo',

@@ -136,11 +136,11 @@ const cookList = async (browser, origin) => {
     `${where}: the injected clock moves the days; a passed date is plain words (${later})`,
   );
   // The stock is one tap away and leads back.
-  await page.getByRole('link', { name: 'What is there', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
+  await page.getByRole('link', { name: 'Stock', exact: true }).click();
+  await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   check(
     page.url().endsWith('#/stock') &&
-      (await page.getByRole('link', { name: 'Tick what is there' }).count()) === 1 &&
+      (await page.getByRole('link', { name: 'Tick what you have' }).count()) === 1 &&
       (await page.locator('nav [aria-current="page"]').innerText()).trim() === 'Cook',
     `${where}: the stock is its own screen under Cook, with its tick action`,
   );
@@ -235,7 +235,7 @@ const ordering = async (browser, origin) => {
   check(
     soup.complete &&
       (await li('cook-potato-leek-soup').innerText()).includes(
-        'Cream is there; how much is not known.',
+        'Cream is in stock; how much is not known.',
       ),
     `${label}: a stock item without an amount is flagged, the dish still complete`,
   );
@@ -401,7 +401,7 @@ const empties = async (browser, origin) => {
   await reopen(page, origin, WITH);
   check(
     (await text(page, '.cook-empty .empty'))[0].startsWith('Nothing is ticked yet') &&
-      (await page.getByRole('link', { name: 'Tick what is there' }).last().getAttribute('href')) ===
+      (await page.getByRole('link', { name: 'Tick what you have' }).last().getAttribute('href')) ===
         '#/stock/add',
     `${label}: nothing ticked invites ticking, with the link`,
   );

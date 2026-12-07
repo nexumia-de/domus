@@ -14,11 +14,11 @@ const LANGS = {
   en: {
     names: ['Cook', 'Notebook', 'Ratios'],
     settings: 'Settings',
-    stockLink: 'What is there',
+    stockLink: 'Stock',
     notebookParts: ['Components', 'Dishes', 'Variety'],
     titles: {
       cook: 'Cook',
-      stock: 'What is there',
+      stock: 'Stock',
       components: 'Components',
       dishes: 'Dishes',
       ratios: 'Ratios',

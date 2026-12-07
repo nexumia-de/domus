@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (one word for one thing, issue 100)
+
+- **Creation**: [words](design.md#words), the glossary of what several apps show: space / Raum, storage / Speicher, stock / Vorrat, in stock / im Vorrat, can make / machbar, each with the spellings it replaces, and `npm run words` (`scripts/check-words.mjs`, in `npm run check` and CI's `root-checks`), which reads that table and fails when a string file still uses one ([development](development.md#words)). The texts follow it: German "Space" is "Raum" in Emptio (web and native), Culina (web and native), Mixtura's native app and the shared native pieces (`packages/gjs`); Culina's stock is "Stock" (was "What is there") on the web and natively; Mixtura says "Can make" (was "Makeable") and "in stock" (was "at hand", natively also "im Vorrat" for "im Haus"). The logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
+
 ## 2026-12-07 (issue 99)
 
 - **Update**: Household is on the shared frame (step 12 of the [shared shell](decisions/shared-shell.md)): the frame's header with title, back and the gear, a Settings page with language, theme, About and Report a problem; no footer. [Household's log](../apps/domus/docs/log.md).

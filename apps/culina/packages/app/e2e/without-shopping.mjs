@@ -18,7 +18,7 @@ const TEXT = {
     go: 'Set up your staples',
     staples: 'Your staples',
     save: 'Save staples',
-    stock: 'What is there',
+    stock: 'Stock',
     later: 'Not now',
     none: 'No dish fits these choices.',
     count: '15 dishes',
@@ -126,7 +126,7 @@ const run = async (browser, origin, lang, shots) => {
   await page.getByRole('heading', { level: 1, name: t.staples }).waitFor();
   const all = await page.getByRole('checkbox').count();
   await page.getByRole('button', { name: t.save }).click();
-  await page.getByRole('heading', { level: 1, name: t.stock }).waitFor();
+  await page.getByRole('heading', { level: 1, name: t.stock, exact: true }).waitFor();
   await waitItems(page, all);
   const before = JSON.stringify(await stockRecords(page));
 

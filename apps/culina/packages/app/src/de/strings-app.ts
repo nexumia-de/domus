@@ -376,7 +376,7 @@ export const appStringsDe: typeof appStrings = {
       'Eine Datei enthält jeden Eintrag und jede Version, die du angelegt hast, deine markierten Fertigkeiten und deine Kochdaten.',
     notInFileStock: (space: string | undefined): string =>
       space === undefined
-        ? 'Nicht in der Datei: der Vorrat, gehalten in einem Space mit den anderen Apps des Haushalts.'
+        ? 'Nicht in der Datei: der Vorrat, gehalten in einem Raum mit den anderen Apps des Haushalts.'
         : `Nicht in der Datei: der Vorrat von „${space}“, gehalten mit den anderen Apps des Haushalts.`,
     notInFileOther: 'Auch nicht: nicht gespeicherte Entwürfe und die Einstellungen dieses Geräts.',
     exportButton: 'Alles exportieren',
@@ -402,9 +402,8 @@ export const appStringsDe: typeof appStrings = {
     eraseNothing: 'Von dieser App ist auf diesem Gerät nichts zu löschen.',
     eraseStockStays: (space: string): string =>
       `Der Vorrat von „${space}“ bleibt: Er wird mit den anderen Apps des Haushalts geteilt.`,
-    eraseStockWhere:
-      'Um ihn von diesem Gerät zu entfernen, entferne den Space in der App Haushalt.',
-    eraseHousehold: 'Den Space in der App Haushalt öffnen',
+    eraseStockWhere: 'Um ihn von diesem Gerät zu entfernen, entferne den Raum in der App Haushalt.',
+    eraseHousehold: 'Den Raum in der App Haushalt öffnen',
     eraseExportFirst: 'Zuerst exportieren',
     eraseConfirm: 'Alles löschen',
     eraseCancel: 'Abbrechen',

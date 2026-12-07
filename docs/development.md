@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Development
-description: The layout of the repository, the one npm workspace and its lockfile, the checks from the root and per part, the boundaries check, CI, how the four histories were imported, and what still points at the old repositories.
+description: The layout of the repository, the one npm workspace and its lockfile, the checks from the root and per part, the boundaries and words checks, CI, how the four histories were imported, and what still points at the old repositories.
 tags: [development, workspace, checks, ci, boundaries, import]
 generated: { by: claude-code, at: 2026-11-19 }
 sources:
@@ -54,6 +54,7 @@ From the root:
 | `npm run check`         | everything below, in this order                                                                                        |
 | `npm run format:check`  | Prettier on the root files (not `apps/`, not `packages/`)                                                              |
 | `npm run boundaries`    | no app imports another app, no shared package imports an app, no pure package (`model`, `list`) imports a host package |
+| `npm run words`         | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                          |
 | `npm run check:model`   | materia: format, lint, typecheck, tests, build                                                                         |
 | `npm run check:host`    | hospes: format, lint, typecheck, tests                                                                                 |
 | `npm run check:list`    | the list package: format, lint, typecheck, tests                                                                       |
@@ -115,6 +116,21 @@ arrives with an app's next release, not before.
 To look at the shots from a cloud session, the artifact download needs
 the host `productionresultssa4.blob.core.windows.net` (GitHub's artifact
 storage; added by the owner on 2026-11-22).
+
+### Words
+
+`scripts/check-words.mjs` reads the table under [words](design.md#words)
+and every string file (`*strings*.ts`, `*texts*.ts`, `*i18n*.ts` under a
+`src/` of `apps/` or `packages/`, not tests). It looks only inside string
+literals, without their `${…}` parts and without quoted object keys, so
+`makeable` as a name in code and `'other-space'` as a key pass. German is
+a file under `de/`, a file `*-de.ts`, or the part of a file below a
+top-level `const` whose name ends in `De` (`textsDe`, `sharedDe`); the
+rest is English. A phrase matches as whole words, in any case. It does
+not read Markdown, the e2e scripts or the shipped content (dishes,
+drinks), and it cannot tell a word that names the same thing in another
+way; the table holds only the spellings found so far. On `main` before
+issue 100 it listed 53 texts; after it, none.
 
 ### Boundaries
 

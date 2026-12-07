@@ -54,8 +54,8 @@ const ticking = async (browser, origin) => {
   );
   await layout(page, `${label} (empty list)`);
 
-  await page.getByRole('link', { name: 'Tick what is there' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Tick what is there' }).waitFor();
+  await page.getByRole('link', { name: 'Tick what you have' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Tick what you have' }).waitFor();
   check(page.url().endsWith('#/stock/add'), `${label}: the quick entry is #/stock/add`);
   check(await noFieldFocused(page), `${label}: no field is focused when the quick entry opens`);
   await layout(page, `${label} (quick entry)`);
@@ -203,7 +203,7 @@ const detail = async (browser, origin) => {
   await page.getByLabel('Use by').fill('2026-11-20');
   await layout(page, `${label} (detail)`);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   let onion = byRef(await stockRows(page), 'onion')[0];
   check(
     same(onion.amount, { value: 500, unit: 'g' }) &&
@@ -270,7 +270,7 @@ const detail = async (browser, origin) => {
   // Reload keeps it all.
   const before = await stockRows(page);
   await page.reload();
-  await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   check(
     same(await stockRows(page), before) && (await rowNames(page)).length === 2,
     `${label}: a reload keeps every item`,
@@ -351,7 +351,7 @@ const remaining = async (browser, origin) => {
   await openAt(page, origin, 'stock/celery/edit');
   await page.getByLabel('Note').fill('crisper drawer');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   const x = (await stockRecords(page)).celery;
   check(
     same(x, {
@@ -376,7 +376,7 @@ const shared = async (browser, origin) => {
   await tickBox(page, 'Carrot').click();
   await isTicked(page, 'Carrot');
   await page.reload();
-  await page.getByRole('heading', { level: 1, name: 'Tick what is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Tick what you have' }).waitFor();
   await isTicked(page, 'Carrot');
   const rows = await domusStock(page);
   const carrot = rows.flatMap((row) => row.records).find((r) => r.key === 'carrot');
@@ -435,11 +435,11 @@ const offline = async (browser, origin) => {
   const problems = watch(context, origin);
   const page = await context.newPage();
   await page.goto(`${origin}/?e2e-store#/stock/add`);
-  await page.getByRole('heading', { level: 1, name: 'Tick what is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Tick what you have' }).waitFor();
   await controlled(page);
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole('heading', { level: 1, name: 'Tick what is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Tick what you have' }).waitFor();
   await page.getByLabel('Search your notebook to tick').fill('egg, whole, fresh');
   const choice = page
     .locator('.picker-catalogue')
@@ -453,7 +453,7 @@ const offline = async (browser, origin) => {
     `${label}: offline, searching the catalogue and ticking work`,
   );
   await page.goto(`${origin}/#/stock`);
-  await page.getByRole('heading', { level: 1, name: 'What is there' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   check((await rowNames(page)).length === 1, `${label}: offline, the list shows what was ticked`);
   await context.close();
   return problems;

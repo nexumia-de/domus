@@ -56,7 +56,7 @@ export const cookStrings = {
   ideaCloseLike: (name: string, shared: string): string => `Like your ${name}: ${shared}`,
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */
-  tabStock: 'What is there',
+  tabStock: 'Stock',
   backToCook: 'Back to Cook',
   /** "As of 18 Nov 2026": the day the ranking was made for, `YYYY-MM-DD` in. */
   asOf: (date: string): string => {
@@ -101,8 +101,8 @@ export const cookStrings = {
   roleInSentence: (label: string): string => `${label}`.toLowerCase(),
   lacksHeading: 'Lacks',
   lacksShort: (name: string, have: string, need: string): string =>
-    `${name} (${have} there, ${need} needed)`,
-  lacksOtherState: (name: string): string => `${name} (there, in another state)`,
+    `${name} (${have} in stock, ${need} needed)`,
+  lacksOtherState: (name: string): string => `${name} (in stock, in another state)`,
   substitution: (substitute: string, asked: string): string =>
     `with ${substitute} in place of ${asked}`,
   /** A group in stock covers a line that names a member of it. */
@@ -110,7 +110,7 @@ export const cookStrings = {
     `${inStock} in stock counts for ${asked}`,
   /** A whole in stock covers a line that names a part of it. */
   throughPart: (whole: string, part: string): string => `${part} from the ${whole} in stock`,
-  amountUnknown: (name: string): string => `${name} is there; how much is not known.`,
+  amountUnknown: (name: string): string => `${name} is in stock; how much is not known.`,
   offer: (invite: string, names: string): string => `You could add ${invite}: ${names}`,
   /** The entry's whole link, for a screen reader. */
   openLabel: (name: string): string => `Open ${name}`,
@@ -121,7 +121,7 @@ export const cookStrings = {
   // Start from one ingredient
   startSummary: 'Start from one ingredient',
   startHint: 'Own components and dishes that use it, or something it can stand in for.',
-  startStock: 'From what is there',
+  startStock: 'From stock',
   startSearchLabel: 'Search your ingredients',
   startFound: 'Ingredients found',
   startNone: 'No ingredient of yours has that name.',
@@ -134,7 +134,7 @@ export const cookStrings = {
   withUnknown: 'That ingredient is no longer in your notebook.',
   // Empty states
   emptyNothingTicked: 'Nothing is ticked yet, so there is nothing to cook from.',
-  tickLink: 'Tick what is there',
+  tickLink: 'Tick what you have',
   emptyNoNotebook: 'Your notebook has no components or dishes yet.',
   addComponent: 'Add a component',
   importLink: 'Import a recipe',

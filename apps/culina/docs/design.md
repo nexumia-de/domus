@@ -225,7 +225,7 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top: the h1 and a quiet 44 px button "What is there" (the
+and no views at the top: the h1 and a quiet 44 px button "Stock" (the
 stock) on one line, wrapping under it when the line is too narrow; the search;
 the tick "Only with what I have" (the 44 px tick of the filter); the select
 "Order" (by name, Use up first; 44 px, in the `.cook-filters` grid); the

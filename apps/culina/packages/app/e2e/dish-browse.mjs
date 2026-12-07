@@ -97,7 +97,7 @@ export const dishBrowse = async (browser, server) => {
   );
   check(
     (await page.locator('.section-tabs').count()) === 0 &&
-      (await page.getByRole('link', { name: 'What is there', exact: true }).count()) === 1,
+      (await page.getByRole('link', { name: 'Stock', exact: true }).count()) === 1,
     `${label}: Cook is one screen, with the way to the stock`,
   );
   await layout(page, 'Cook');

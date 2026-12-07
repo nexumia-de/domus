@@ -98,8 +98,8 @@ jobs:
             echo "domus=$domus"
           } | tee -a "$GITHUB_OUTPUT"
 
-  # Prettier over the root files and the check that no part reaches into
-  # another. Cheap, so it always runs.
+  # Prettier over the root files, the check that no part reaches into
+  # another and the glossary check of the texts. Cheap, so it always runs.
   root-checks:
     name: root-checks
     runs-on: ubuntu-24.04
@@ -113,6 +113,7 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run boundaries
+      - run: npm run words
 
   model-check:
     name: model-check

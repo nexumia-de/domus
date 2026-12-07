@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 100)
+
+- **Update** ([words](../../../docs/design.md#words)): the stock is called "Stock" on the web and natively (was "What is there"), its link and the title of the tick screen "Tick what you have" (was "Tick what is there"; "Tick what is in stock" took two lines in the header at 360 px), the start of Cook "From stock"; a ticked thing "is in stock" (tick label, the native toasts, the native count "9 in stock", the lacking lines "200 g in stock, 300 g needed" and "Cream is in stock; how much is not known."), German "im Vorrat" (was "da"). German "Space" is "Raum" in the web app's Settings and the native Preferences. Staples keep their own words ("Always there", "It's there again"). E2E scripts and `test/cook-finder.test.ts` follow the new texts; headings named "Stock" are matched exactly, so "Tick what you have" is not taken for it. Texts in [behaviour](behaviour.md), [design](design.md) and [native app](native-linux.md).
+
 ## 2026-12-07 (native app, issue 98)
 
 - **Update** (issue 98): the accent's lines come from the shared `accentCss` and `window.set_focus(null)` from the shared `keepFocusOff`, which also unfocuses after a pushed page. No visible change: the What is there page looks the same before and after at 360 × 720 (Broadway), and no pushed page of Culina starts with a text field.

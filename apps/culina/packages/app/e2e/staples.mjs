@@ -11,7 +11,7 @@ import { putStock, stockItems, stockRecords, waitStock } from './stock-helpers.m
 const TEXT = {
   en: {
     locale: 'en-US',
-    stock: 'What is there',
+    stock: 'Stock',
     staples: 'Your staples',
     change: 'Change staples',
     save: 'Save staples',
@@ -108,7 +108,7 @@ const run = async (browser, origin, lang) => {
   await box(page, t.salt).click();
   await box(page, t.honey).click();
   await page.getByRole('button', { name: t.save }).click();
-  await page.getByRole('heading', { level: 1, name: t.stock }).waitFor();
+  await page.getByRole('heading', { level: 1, name: t.stock, exact: true }).waitFor();
   await waitItems(page, all - 2);
   const items = await stockItems(page);
   const records = Object.values(await stockRecords(page)).map((r) => Object.keys(r).sort());

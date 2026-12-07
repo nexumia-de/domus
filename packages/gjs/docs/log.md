@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 100)
+
+- **Update** ([words](../../../docs/design.md#words)): the German shared texts say "Raum" / "Räume" instead of "Space" / "Spaces" (Preferences, Join, Create, Remove, the sync failure). No change to an export.
+
 ## 2026-12-07 (issue 98)
 
 - **Update** (issue 98): `accent.ts` (`accentCss`, pure, with `test/accent.test.ts`: 4 tests) gives the three native apps their accent from one place; Mixtura's and Culina's copies of the four lines are gone and Emptio, which had none and was drawn in libadwaita's blue, now has its Green. `focus.ts` (`keepFocusOff`) unfocuses after every pushed page as well as when the window opens; the three apps' own `window.set_focus(null)` went into it. Tooling: `interact-pixels.mjs` exports `isNear(hex)` instead of `isBlue` (only Emptio's check used it, for the blue it no longer has). [Platform pieces](platform.md).
