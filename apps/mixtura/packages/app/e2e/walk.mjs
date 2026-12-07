@@ -40,7 +40,7 @@ const phone = width < 840;
 const shot = (name) => page.screenshot({ path: join(OUT, `${name}-${width}x${height}.png`) });
 const docShot = (name) =>
   docs ? page.screenshot({ path: join(DOCS, `${name}-${width}x${height}.png`) }) : undefined;
-const dest = (name) => page.locator('nav.nav').getByRole('link', { name, exact: true });
+const dest = (name) => page.locator('nav.fr-nav').getByRole('link', { name, exact: true });
 // Settings is not a destination of the bar: it is the icon in the header.
 const settingsLink = () =>
   page.locator('.fr-header').getByRole('link', { name: 'Settings', exact: true });
@@ -57,14 +57,14 @@ const noOverflow = async (where) => {
 };
 
 await page.goto(site.url, { waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 expect((await page.evaluate(() => location.hash)) === '#/drinks', 'the empty hash opens Drinks');
 await page.evaluate(() => navigator.serviceWorker.ready);
 await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 expect(true, 'the service worker controls the page');
 
 // The three destinations, in order, as bottom navigation or rail; Settings is in the header.
-const labels = await page.locator('nav.nav a').allInnerTexts();
+const labels = await page.locator('nav.fr-nav a').allInnerTexts();
 expect(
   labels.join() === 'Drinks,Templates,Stock',
   'three destinations in order; Settings is not among them',
@@ -72,7 +72,7 @@ expect(
 // Measured inside the page: a late redraw replaces the element, and a locator's
 // boundingBox() answers null for the one it lost (seen on a slow CI runner).
 const box = await page.evaluate(() => {
-  const r = document.querySelector('nav.nav').getBoundingClientRect();
+  const r = document.querySelector('nav.fr-nav').getBoundingClientRect();
   return { x: r.x, y: r.y, width: r.width, height: r.height };
 });
 expect(phone ? box.y > height / 2 : box.x === 0 && box.width === 88, 'bottom bar or rail');
@@ -80,7 +80,7 @@ expect(phone ? box.y > height / 2 : box.x === 0 && box.width === 88, 'bottom bar
 // redraw has already replaced, and a replaced link measures 0 x 0 (seen in
 // e2e-slow on pull request #144).
 const linkSizes = await page.evaluate(() =>
-  [...document.querySelectorAll('nav.nav a')].map((a) => {
+  [...document.querySelectorAll('nav.fr-nav a')].map((a) => {
     const r = a.getBoundingClientRect();
     return { width: r.width, height: r.height };
   }),
@@ -117,7 +117,7 @@ await settingsLink().click();
 await titleIs('Settings');
 expect((await settingsLink().getAttribute('aria-current')) === 'page', 'Settings icon is current');
 expect(
-  (await page.locator('nav.nav [aria-current="page"]').count()) === 0,
+  (await page.locator('nav.fr-nav [aria-current="page"]').count()) === 0,
   'no destination of the bar is current on Settings',
 );
 await noOverflow('on Settings');
@@ -189,7 +189,7 @@ expect(
   (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
   'the theme survives a reload',
 );
-await page.getByRole('button', { name: 'Follow System' }).click();
+await page.getByRole('button', { name: 'Follow device' }).click();
 await page.getByRole('button', { name: 'Back' }).click();
 await titleIs('Drinks');
 
@@ -200,7 +200,7 @@ page.on('response', (response) => {
   if (!response.fromServiceWorker()) fromNetwork.push(response.url());
 });
 await page.reload({ waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 await titleIs('Drinks');
 expect(true, 'a reload with the network off shows the app');
 await page.goto(`${site.url}#/settings`);
@@ -228,7 +228,7 @@ expect((await page.evaluate(() => window.marker)) === 'still here', 'no reload b
 await docShot('shell-update');
 await page.getByRole('button', { name: 'Update', exact: true }).click();
 await page.waitForFunction(() => window.marker === undefined);
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 expect((await page.getByText('Update available').count()) === 0, 'the banner is gone after Update');
 const after = await cacheNames();
 expect(

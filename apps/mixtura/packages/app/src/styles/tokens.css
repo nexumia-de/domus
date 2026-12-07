@@ -29,7 +29,6 @@
   --radius-sm: 8px;
   --target: 44px;
   /* What the shared frame reads (packages/host/docs/frame.md#tokens). */
-  --header-h: 56px;
   --error-bg: #f9dcd6;
   --error-text: #7a1c10;
   --toast-bottom: calc(88px + env(safe-area-inset-bottom));

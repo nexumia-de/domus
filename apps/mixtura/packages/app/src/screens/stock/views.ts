@@ -8,7 +8,7 @@ export function views(active: 'stock' | 'buy-next'): HTMLElement {
     h('a', { href, 'aria-current': active === id ? 'true' : undefined }, label);
   return h(
     'div',
-    { class: 'segmented', role: 'group', 'aria-label': 'Stock views' },
+    { class: 'fr-segmented', role: 'group', 'aria-label': 'Stock views' },
     link('stock', strings.titles.stock, '#/stock'),
     link('buy-next', strings.titles.buyNext, '#/stock/buy-next'),
   );

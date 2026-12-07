@@ -71,8 +71,8 @@ The shell (#17) is plain TypeScript building DOM; no framework. Source in
 exports `screens: Screen[]` (`match(route)` and `view(context)` returning
 `{ title, body, actions?, list? }`), and add one line to
 `screens/index.ts`. The shell never changes: `list` makes it a two-pane
-screen from 840 px, `actions` replaces the bottom navigation with an
-action bar on a pushed screen. Screens read `context.state` and write
+screen from 840 px, `actions` puts an action bar under a pushed
+screen, which hides the bottom navigation below 720 px. Screens read `context.state` and write
 with `context.store.set`; every change redraws the whole app, and a focused
 element with a `data-focus` attribute keeps focus across the redraw.
 

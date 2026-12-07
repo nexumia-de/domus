@@ -27,10 +27,12 @@ this file wins and the mock-up is fixed.
   widened. Minimum width 320 px must not break (text wraps, nothing is
   cut). No horizontal scrolling of the page or of any list; chip rows
   wrap.
-- **Two layouts, one breakpoint at 840 px.** Below: one pane at a time,
-  bottom navigation. From 840 px: a rail (88 px) on the left, the list
-  pane (380 px) and the detail pane side by side; screens that have no
-  list (stock, settings) centre their content at most 720 px wide.
+- **The breakpoints of the family** ([design D3](../../../docs/design.md#layout)).
+  Below 720 px: one pane at a time, the frame's bottom navigation. From
+  720 px: the frame's rail (88 px) on the left, still one pane. From
+  840 px: the list pane (380 px) and the detail pane side by side; screens
+  that have no list (stock, settings) centre their content at most 720 px
+  wide.
 - **Touch targets at least 44 × 44 px** for everything tappable,
   including icon buttons, chips, checkboxes, toggles and list rows
   (rows are at least 56 px high). Targets are 8 px apart. Elements that
@@ -147,7 +149,7 @@ Names used by the mock-ups and the app: header (the shared frame: title, back,
 actions, sync icon, Settings), bottom navigation
 (three destinations), action bar, list row (title, one line of detail,
 one end tag), card, tag, chip (filter, toggles with a check when on),
-segmented control, input, text area, toggle row (a check box, not a
+segmented control (the frame's `segmented`, design D2), input, text area, toggle row (a check box, not a
 switch, so the on state has a shape), stepper, banner, toast with
 Undo, sheet (filters, ingredient picker, batch), status page
 (empty and error states, [strings](ui-strings.md)). Style classes
@@ -225,13 +227,13 @@ goes when the evidence table says verified.
 
 For the owner; each has a proposal and nothing is decided silently.
 
-| #   | Question                 | Proposal                                                                                                                                                                                                                                            |
-| --- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | Accent colour            | Copper, `#9A4A12` / `#F0A468` (above).                                                                                                                                                                                                              |
-| Q2  | Navigation structure     | Bottom navigation with three destinations (Drinks, Templates, Stock; Settings moved to the header on 2026-11-21), rail from 840 px; see [navigation](behaviour.md#navigation). Alternative: drinks list only as the home and Templates as a filter. |
-| Q3  | Default unit system      | Metric, as the [decision](decisions/units-and-display.md) proposes; the Settings screen asks nothing at first start.                                                                                                                                |
-| Q4  | Where Buy Next lives     | As a second view of the Stock destination (Stock / Buy Next), not a fifth destination.                                                                                                                                                              |
-| Q5  | Hash URLs (`#/drinks/…`) | Yes: static hosting on GitHub Pages needs no server rewrite and the installed app works the same.                                                                                                                                                   |
+| #   | Question                 | Proposal                                                                                                                                                                                                                                                                          |
+| --- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Accent colour            | Copper, `#9A4A12` / `#F0A468` (above).                                                                                                                                                                                                                                            |
+| Q2  | Navigation structure     | Bottom navigation with three destinations (Drinks, Templates, Stock; Settings moved to the header on 2026-11-21), rail from 720 px (the frame's, since issue 50); see [navigation](behaviour.md#navigation). Alternative: drinks list only as the home and Templates as a filter. |
+| Q3  | Default unit system      | Metric, as the [decision](decisions/units-and-display.md) proposes; the Settings screen asks nothing at first start.                                                                                                                                                              |
+| Q4  | Where Buy Next lives     | As a second view of the Stock destination (Stock / Buy Next), not a fifth destination.                                                                                                                                                                                            |
+| Q5  | Hash URLs (`#/drinks/…`) | Yes: static hosting on GitHub Pages needs no server rewrite and the installed app works the same.                                                                                                                                                                                 |
 
 # Review checklist
 

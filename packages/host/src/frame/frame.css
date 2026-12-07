@@ -1,10 +1,17 @@
 /*
- * The shared frame of the household apps: header, icon buttons, sync banner, toast. It has no
- * colours of its own; it reads the tokens every app defines (docs/frame.md#tokens): --surface,
- * --surface-2, --text, --text-muted, --accent, --border, --divider, --error-bg, --error-text,
- * --target, --header-h, --radius, --radius-sm, --sp-1 to --sp-4, --fs-sm, --fs-lg; optional:
- * --accent-soft, --content-w, --toast-bottom, --toast-z.
+ * The shared frame of the household apps: header, icon buttons, sync banner, toast, and the
+ * choice of a few of the settings pages. It has no colours of its own; it reads the tokens every
+ * app defines (docs/frame.md#tokens): --surface, --surface-2, --text, --text-muted, --accent,
+ * --border, --divider, --error-bg, --error-text, --target, --radius, --radius-sm, --sp-1 to
+ * --sp-4, --fs-xs to --fs-lg; optional: --accent-soft, --content-w, --toast-bottom, --toast-z.
+ * The navigation is in nav.css.
  */
+
+/* One header height in every app. */
+:root {
+  --header-h: 56px;
+}
+
 .fr-header {
   display: flex;
   align-items: center;
@@ -103,8 +110,8 @@
   color: var(--error-text);
 }
 
-/* "On this device only" in words beside the icon, from the breakpoint on (720 px, the one of
-   Culina and Emptio; Mixtura's is 840 px until D3 of docs/design.md). */
+/* "On this device only" in words beside the icon, from the breakpoint on (720 px, D3 of
+   docs/design.md). */
 .fr-sync-word {
   display: none;
   font-size: var(--fs-sm);
@@ -196,6 +203,79 @@
 
 .fr-toast-action {
   color: var(--accent);
+}
+
+/* A choice of a few (design D2): segmented buttons under their label, the pressed one in the
+   accent's tint and bold. A label wraps inside its button rather than widening the page. */
+.fr-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.fr-label {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.fr-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.fr-hint:empty {
+  display: none;
+}
+
+.fr-segmented {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.fr-segmented > * {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  min-height: var(--target);
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.fr-segmented > * + * {
+  border-left: 1px solid var(--border);
+}
+
+.fr-segmented > [aria-pressed='true'],
+.fr-segmented > [aria-current='true'],
+.fr-segmented > [aria-current='page'] {
+  background: var(--accent-soft, var(--surface-2));
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.fr-segmented > :focus-visible {
+  outline-offset: calc(-1 * var(--focus-width, 3px));
+}
+
+.fr-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
 }
 
 /* `hidden` must win over the display of the rules above. */

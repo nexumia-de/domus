@@ -27,7 +27,7 @@ for (const prefix of PREFIXES) {
   });
 
   await page.goto(site.url, { waitUntil: 'load' });
-  await page.locator('nav.nav').waitFor();
+  await page.locator('nav.fr-nav').waitFor();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   expect(true, `under ${prefix} the app loads and the service worker controls the page`);
@@ -82,7 +82,7 @@ for (const prefix of PREFIXES) {
     if (!response.fromServiceWorker()) fromNetwork.push(response.url());
   });
   await page.reload({ waitUntil: 'load' });
-  await page.locator('nav.nav').waitFor();
+  await page.locator('nav.fr-nav').waitFor();
   expect(true, `an offline reload under ${prefix} shows the app`);
   await page.goto(`${site.url}index.html#/settings`);
   await page.getByRole('heading', { name: 'Settings', exact: true }).waitFor();

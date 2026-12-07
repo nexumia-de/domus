@@ -82,13 +82,13 @@ expect(
 );
 
 await page.goto(site.url, { waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 await page.evaluate(() => navigator.serviceWorker.ready);
 await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 expect(true, 'the service worker controls the page');
 // A reload so the page itself is served by the worker.
 await page.reload({ waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 
 const walk = async (label) => {
   for (const route of routes) {
@@ -111,7 +111,7 @@ await walk('online');
 
 await context.setOffline(true);
 await page.reload({ waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 await walk('offline');
 const found = await violations();
 if (found.length > 0) throw new Error(`Policy violations:\n${found.join('\n')}`);

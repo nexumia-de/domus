@@ -226,7 +226,7 @@ expect(problems.length === 0, `accessibility pass over ${scenes.length} screens 
 // or be cut off.
 const overflow = () => ({
   page: document.documentElement.scrollWidth > innerWidth,
-  clipped: [...document.querySelectorAll('.pane-scroll, .sheet-scroll, .nav')]
+  clipped: [...document.querySelectorAll('.pane-scroll, .sheet-scroll, .fr-nav')]
     .filter((el) => el.scrollWidth > el.clientWidth + 1)
     .map((el) => `${el.className} ${el.scrollWidth}>${el.clientWidth}`),
   wide: [...document.querySelectorAll('body *')]
