@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 156 (Culina: a prefill offers an unfinished new dish back with Undo, issue 139)
+
+- **Written by**: one agent (Claude Code): `unfinishedDraft` in `src/editor/prefill.ts`, the toast with Undo in `src/screens/editor/replaced-draft.ts`, its use in the dish and component editors, the strings, `test/prefill-draft.test.ts`, the checks in `e2e/dish-swap.mjs` and `e2e/editor-more.mjs`, the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 139 and the rules; the draft session (`close` clears the pending autosave before the draft is put back) and the toast's lifetime; `check:culina` (1353 / 1552 / 31 passed); `editor-more.mjs` and `dish-swap.mjs` alone (0 failing). In a browser at 360 × 720, with a script outside the repository: the component editor's Undo after "Make a recipe from this ratio" (form and draft back, also after a reload); "Save as dish" of Cooking now over an unfinished new dish (toast, one prefilled slot), a name typed into the prefilled form and Undo at once (the draft stays the old dish 0.8 s later and after a reload); no toast when the kept draft is the empty form; no console errors. The toast looked at in English light (component) and German dark (dish): two lines above the navigation.
+- **Findings**: none.
+- **Not pinned by a test**: the component editor's Undo and "Save as dish" (checked by hand above). **Not verified by anyone**: a real phone, two tabs with the new dish editor open, Undo pressed after leaving the editor within 0.5 s of the toast (by reading `shell/toast.ts`, the toast then stays on the next screen).
+
 ## 2026-12-07: review of pull request 155 (Mixtura e2e: import through Import File, issue 85)
 
 - **Written by**: one agent (Claude Code): `e2e/import-file.mjs` (`importFile`: Import File, then the file chooser), its use in `e2e/versions.mjs` and `e2e/editor.mjs` instead of the hidden input, and the docs.
