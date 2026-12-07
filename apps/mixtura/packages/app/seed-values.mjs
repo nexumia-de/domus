@@ -10,7 +10,13 @@
  */
 export function applyValues(ingredients, values) {
   const byId = new Map();
-  for (const v of values) byId.set(v.id, [...(byId.get(v.id) ?? []), v]);
+  for (const v of values) {
+    const own = byId.get(v.id) ?? [];
+    if (own.some((o) => o.property === v.property)) {
+      throw new Error(`values.json: ${v.id} ${v.property} is given twice`);
+    }
+    byId.set(v.id, [...own, v]);
+  }
   return ingredients.map((i) => {
     const own = byId.get(i.id);
     if (!own) return i;

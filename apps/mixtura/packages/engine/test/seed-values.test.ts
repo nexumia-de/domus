@@ -46,6 +46,12 @@ describe('own values', () => {
     expect(spirits?.valueSources?.acid?.name).toBe('Mixtura');
   });
 
+  test('a value given twice for one ingredient is refused, not overwritten', () => {
+    expect(() => applyValues(base, [...values, { ...(values[0] as Value), value: 0 }])).toThrow(
+      /twice/,
+    );
+  });
+
   test('the inputs are untouched and nothing else changes', () => {
     expect(base.find((i) => i.id === 'lime-juice')?.acid).toBeUndefined();
     const ids = new Set(values.map((v) => v.id));

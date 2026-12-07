@@ -386,6 +386,7 @@ expect(
 );
 expect((await page.locator('.balance .band').count()) === 0, 'no band without a range');
 await docShot('spec-no-template');
+await noOverflow('on a spec without a template');
 
 // ---- Issue 101: no line has an acid value (sherry, vermouth, bitters) ----
 await page.goto(`${site.url}#/drinks/adonis`);
@@ -399,7 +400,7 @@ expect(
 );
 await page.locator('[data-figures-note]').scrollIntoViewIfNeeded();
 await docShot('spec-acid-unknown');
-await noOverflow('on a spec without a template');
+await noOverflow('on a spec without an acid value');
 
 // ---- Templates ----
 await page.goto(`${site.url}#/templates`);

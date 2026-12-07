@@ -10,6 +10,7 @@ import { amountText, listNames } from '../src/screens/spec/format';
 import { initialSpecView } from '../src/screens/spec/session';
 import { balanceVM } from '../src/screens/spec/balance-vm';
 import { compactItems, specVM, type SpecVM } from '../src/screens/spec/view-model';
+import { figuresChange } from '../src/screens/versions/diff-vm';
 import { seedModel } from './browse-fixture';
 
 const dir = fileURLToPath(new URL('../../engine/vectors/classics/', import.meta.url));
@@ -183,6 +184,44 @@ describe('the seed drinks as the app shows them', () => {
     expect(balance.figuresNote).toBe('Acid is not known for these ingredients.');
     expect(balance.more.map((m) => m.label)).toEqual(['ABV before dilution', 'Units of alcohol']);
     expect(texts(specVM(model, spec, 'metric'))).not.toMatch(/acid value/);
+  });
+
+  test('a change from a known acid to no acid on any line still shows the acid change (issue 101)', () => {
+    const daiquiri = model.byLineage.get('daiquiri')!.spec;
+    const before: SpecData = {
+      ...daiquiri,
+      id: 'acid-before',
+      lineageId: 'acid-before',
+      lines: [
+        { ingredientId: 'vodka', amount: 45, unit: 'ml' },
+        { ingredientId: 'lime-juice', amount: 15, unit: 'ml' },
+      ],
+    };
+    const after: SpecData = {
+      ...before,
+      id: 'acid-after',
+      lines: [
+        { ingredientId: 'cointreau', amount: 45, unit: 'ml' },
+        { ingredientId: 'sweet-vermouth', amount: 15, unit: 'ml' },
+      ],
+    };
+    const changed = figuresChange(model, before, after);
+    const acid = changed.figures.find((f) => f.key === 'acid')!;
+    expect(acid.valueText).toBe('No figure');
+    expect(acid.change).toMatch(/^Was \d+\.\d\d %/);
+    expect(changed.figuresNote).toBeUndefined();
+    // Without the change to show, the same drink says it once.
+    expect(figuresChange(model, after, after).figuresNote).toBe(
+      'Acid is not known for these ingredients.',
+    );
+    // A change to a drink without amounts keeps the figures it had.
+    const blank: SpecData = { ...before, id: 'acid-blank', lines: [] };
+    const emptied = figuresChange(model, before, blank);
+    expect(emptied.empty).toBeUndefined();
+    expect(emptied.figures.map((f) => f.key)).toEqual(['abv', 'sugar', 'acid']);
+    expect(figuresChange(model, blank, blank).empty).toBe(
+      'Add ingredients and a method to see the balance.',
+    );
   });
 
   test('a drink without amounts is one line, not a panel of "No figure" (issue 101)', () => {

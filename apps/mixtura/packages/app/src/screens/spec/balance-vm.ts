@@ -224,7 +224,9 @@ export function balanceVM(
     };
   }
   const value: BalanceFigures = result.value;
-  if (isEmpty(value)) {
+  // A swap or a version diff from a drink that had figures keeps the panel, so the change shows.
+  const had = (key: RangeFigure) => delta?.figures[key].before !== undefined;
+  if (isEmpty(value) && !FIGURES.some((spec) => had(spec.key))) {
     return {
       title,
       figures: [],
@@ -237,7 +239,7 @@ export function balanceVM(
   }
   const after = value.after;
   const checks = template ? checkRange(template, after) : [];
-  const acidHidden = noLineHas(value, value.before.acidG);
+  const acidHidden = noLineHas(value, value.before.acidG) && !had('acid');
   const figures = FIGURES.filter((spec) => !(acidHidden && spec.key === 'acid')).map((spec) => {
     const figure =
       after?.[{ abv: 'abvPct', sugar: 'sugarPer100Ml', acid: 'acidPct' }[spec.key] as 'abvPct'];

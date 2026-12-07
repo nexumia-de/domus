@@ -189,7 +189,8 @@ names only the ingredients that lack that value; it is never shown as 0.
 When no line has a value for acid, the acid block and sugar to acid are
 replaced by one line, "Acid is not known for these ingredients."; a drink
 without any amount shows only "Add ingredients and a method to see the
-balance." (issue 101).
+balance." (issue 101). Try a Swap and a version diff keep a figure the
+drink before the change had, so "Was … → now No figure" still shows.
 
 **Assumed ranges.** While the evidence of a range is `assumption` (or not
 stated) the block shows the value, the band dashed, the footer "Assumed
