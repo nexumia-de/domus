@@ -32,9 +32,10 @@ a URL.
 
 # Themes
 
-Three choices on the Settings screen, a radio group: **Follow system**
-(default), **Light**, **Dark**. The choice is kept in `localStorage`
-under `culina.theme`. It sets `data-theme` on `<html>`; Follow system
+Three choices on the Settings screen, the frame's segmented buttons
+with the words of every app (`displaySettings`, [design D2](../../../docs/design.md#controls)):
+**Follow device** (default), **Light**, **Dark**. The choice is kept in `localStorage`
+under `culina.theme`. It sets `data-theme` on `<html>`; Follow device
 removes the attribute. `tokens.css` has the light set on `:root`, the
 dark set under `@media (prefers-color-scheme: dark)` guarded by
 `:root:not([data-theme='light'])`, and the same dark set under
@@ -44,7 +45,7 @@ there is no flash; it is a file, not inline, because the Content Security
 Policy allows no inline script. **Tests:** `test/prefs.test.ts`
 (storage missing or throwing, unknown value), `test/contrast.test.ts`
 (both dark blocks identical, same tokens in both themes),
-`e2e/smoke.mjs` (switching, reload, Follow system with a dark system,
+`e2e/smoke.mjs` (the words, switching, reload, Follow device with a dark system,
 Light over a dark system).
 
 # Colour
@@ -131,7 +132,7 @@ Sizes are in `rem`, so the system's text size setting scales them.
 Weights: 400 body, 600 labels and summaries, 700 headings and the current
 destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
 `--sp-5` 24, `--sp-6` 32 px; radius `--radius` 12 px, `--radius-sm` 8 px;
-`--target` 44 px; `--dim` 0.6 (opacity of results shown again while an entry is not a number); `--nav-h` 64 px; `--side-w` 220 px; `--content-w`
+`--target` 44 px; `--dim` 0.6 (opacity of results shown again while an entry is not a number); `--nav-h` 64 px; `--content-w`
 720 px; focus ring `--focus-width` 3 px with `--focus-offset` 2 px.
 
 # Layout and breakpoints
@@ -141,23 +142,23 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   (every screen at 320, 360 and 1000 px).
 - **One breakpoint at 720 px** (`@media (min-width: 720px)` in
   `shell.css`; media queries cannot read custom properties). Below it:
-  sticky header, one pane, **bottom navigation** (icon above label, sticky, 64 px
-  high). **Three destinations** (four with Start until 2026-11-22,
+  sticky header, one pane, **bottom navigation** (the frame's `createNav`: icon above label in a
+  pill, sticky, 64 px high; the current one in the accent, bold, with a filled pill). **Three destinations** (four with Start until 2026-11-22,
   [decision](decisions/cook-screen.md)), the usual three to five for a
   bottom bar: Cook, Notebook, Ratios (German Kochen, Notizbuch,
-  Verhältnisse), each as wide as its one-word label needs, the rest shared.
+  Verhältnisse), sharing the width.
   Every label is on one line at 320 and 360 px, in the default font and in a
   wide system font (DejaVu Sans on many Linux devices and on the CI runner), and is never cut
   off, hidden, set smaller or wrapped; there are no soft hyphens (they were needed with six entries
   and are gone since there were four). **Settings is a gear** at the right end of the
-  **header** (the frame's: `--header-h` 56 px, the page's title, the arrow back on a subpage, the sync icon, the gear a `--target` square, named
+  **header** (the frame's: 56 px, the frame's `--header-h`, the page's title, the arrow back on a subpage, the sync icon, the gear a `--target` square, named
   "Settings" for assistive technology, marked `aria-current` on its screen), on
   every screen. **Test:** `e2e/navigation.mjs` (also with the wide font,
   [development](development.md#browser-checks-with-a-wide-font)), `e2e/german.mjs`.
-  From 720 px: **side navigation** (`--side-w` wide, icon beside
-  label), the full height at the left, with the same three destinations and Settings as its last
-  entry at the bottom of the rail; the frame's header stands above the content on the right (the
-  header and the rail stay in view; the gear is hidden there; the app's name is in neither, only in
+  From 720 px: the frame's **rail** (at least `--rail-w`, 88 px, wider where a word needs it,
+  icon above label), the full height at the left, with the same three destinations; Settings stays
+  the gear in the header (the rail's last entry until issue 50); the frame's header stands above the
+  content on the right (the header and the rail stay in view; the app's name is in neither, only in
   the document title), content at most `--content-w` wide. **Test:**
   `e2e/smoke.mjs` (bottom bar at 360 px, side column at 1000 px), `e2e/navigation.mjs`.
 - **Parts of a destination.** The Notebook has two parts (components,
@@ -339,8 +340,7 @@ beside them. An icon-only button, when one is added, gets an `aria-label`
 (`e2e/smoke.mjs` fails on any link, button, input or summary without a
 name; the gear in the header is such a button-like link and has one).
 Navigation icons are in `src/icons/icons.ts`: Start (a bowl), Cook (a pot), Notebook (an open
-book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header on a phone
-and at the bottom of the side rail). App icons are in `src/assets/`: `icon.svg` (rounded square,
+book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header). App icons are in `src/assets/`: `icon.svg` (rounded square,
 Beet with a white pot, the Cook icon, as the [family](../../../docs/design.md#icons) has it),
 `icon-maskable.svg` (full bleed, content inside the central 80 % safe zone); the PNGs (192, 512 and
 maskable 512) are made by `scripts/make-icons.mjs` with Playwright's
@@ -378,7 +378,6 @@ the same word means the same thing in each:
 | tick (stock)  | anhaken              |
 | settings      | Einstellungen        |
 | Follow device | Wie das Gerät        |
-| Follow system | Wie das System       |
 | Undo          | Rückgängig           |
 
 The mechanism is meant to be repeated in the sister apps: one English object per area, one German

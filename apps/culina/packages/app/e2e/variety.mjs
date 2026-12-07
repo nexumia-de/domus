@@ -133,8 +133,10 @@ export const variety = async (browser, server) => {
     check(
       page.url().endsWith('#/variety') &&
         (await page.locator('.section-tab[aria-current="page"]').innerText()) === t.title &&
-        (await page.locator('nav .nav-link[aria-current="page"]:visible').first().innerText()) ===
-          t.notebook,
+        (await page
+          .locator('nav .fr-nav-link[aria-current="page"]:visible')
+          .first()
+          .innerText()) === t.notebook,
       `${label}: Variety is a part of the Notebook, marked as the current one (${page.url()})`,
     );
 

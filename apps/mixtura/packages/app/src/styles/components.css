@@ -1,4 +1,4 @@
-/* Buttons, fields, segmented control, rows, cards, banner. */
+/* Buttons, fields, rows, cards, banner. The segmented control is the frame's (.fr-segmented). */
 /* ---- Buttons and fields ---- */
 
 .btn {
@@ -119,39 +119,6 @@
 .chip[aria-pressed='true'] {
   background: var(--accent-soft);
   border-color: var(--accent);
-  font-weight: 700;
-}
-
-.segmented {
-  display: flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.segmented > * {
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-  flex: 1;
-  min-height: var(--target);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-sm);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.segmented > * + * {
-  border-left: 1px solid var(--border);
-}
-
-.segmented > [aria-current='true'],
-.segmented > [aria-pressed='true'] {
-  background: var(--accent-soft);
   font-weight: 700;
 }
 

@@ -134,9 +134,10 @@ Entries of a hidden or removed category are listed under Other.
 # Settings
 
 Which space's list is shown (the title of the page is in the header, the back arrow leads to the list), with the sync status of each space and a
-link to it in the Household app; language (device, English, German; a
-change reloads the page); appearance (device, light, dark); what the app
-is; Categories (a link to the page below). Radio buttons and check boxes take the app's accent (`accent-color`). A choice that cannot be kept (no storage in the browser) is said.
+link to it in the Household app; under Display the language (Follow device,
+English, Deutsch; a change reloads the page) and the theme (Follow device,
+Light, Dark), the frame's segmented buttons with the words every app uses
+(`displaySettings`); what the app is; Categories (a link to the page below). Radio buttons and check boxes take the app's accent (`accent-color`). A choice that cannot be kept (no storage in the browser) is said.
 
 # Spaces
 

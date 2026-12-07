@@ -34,12 +34,12 @@ earlier Places sheet are still listed below and are marked.
 
 A script writes only the files it names, so a file that no script
 writes is stale: add its screen to a script or delete it, and keep this
-page complete. `e2e/breakpoint.mjs` (839 and 840 px in dark) writes to
+page complete. `e2e/breakpoint.mjs` (719, 720, 839 and 840 px in dark) writes to
 `dist/walk/` only.
 
 ## Shell and navigation
 
-Bottom bar at 360 px, rail from 840 px, the update banner and the theme setting.
+Bottom bar at 360 px, rail from 720 px, the update banner and the theme setting.
 
 | Screen                | 360x720                                                                                                                                                            | 1200x800                                                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

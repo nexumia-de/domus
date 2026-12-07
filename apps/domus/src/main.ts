@@ -45,7 +45,7 @@ if (root) {
     { class: 'app-header' },
     h('a', { class: 'app-title', href: '#/' }, t.appName),
   );
-  root.append(skip, header, main, displayFooter(t));
+  root.append(skip, header, main, displayFooter(t, lang));
 
   const screenFor = (route: Route): HTMLElement => {
     switch (route.name) {

@@ -23,9 +23,10 @@ sources:
 
 Phone first (320 to 360 px, touch targets of at least 44 px, no horizontal
 scroll), the same at desktop width (a column of 36 rem). English and German;
-the language follows the browser, a select in the footer of every page
-overrides it (`Follow device`, `English`, `Deutsch`; a change reloads the
-page) next to a theme select (`Follow device`, `Light`, `Dark`). The form of
+the language follows the browser; in the footer of every page the frame's
+segmented buttons (`displaySettings`, the same control and words as in every
+app) override it (`Follow device`, `English`, `Deutsch`; a change reloads the
+page), with the theme under it (`Follow device`, `Light`, `Dark`). The form of
 address in German is "du". Every text is in `src/strings.ts` and
 `src/strings-de.ts`. The words "space" and "storage" are _Raum_ and _Speicher_
 in German; app names stay as they are.

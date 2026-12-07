@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 50)
+
+- **Update**: the navigation is the frame's (`createNav`, `nav.css`): icon above word at every width, the current entry in the accent, bold, with a filled pill (was a tinted cell with a bar); the rail is at least 88 px (was 220 px, icon beside word). Settings is the gear in the header at every width; the rail no longer has it as its last entry. The language and the theme are the frame's `displaySettings` (segmented buttons, Follow device / Light / Dark, was a radio group with "Follow system" / "Wie das System"); the language moved from the classics' part of the settings to the top. `--header-h` is the frame's, `--side-w` is gone. Checks: `e2e/navigation.mjs` (the rail), `e2e/smoke.mjs` (the theme), `e2e/german.mjs` and `e2e/classics.mjs` (the language), the class names in the others.
+
 ## 2026-12-06 (review of pull request 141, issue 68)
 
 - **Changed in review**: the build also refuses a slot with `options` and a plain `ingredient` or `amount`, which it used to drop without a word (`compose-frames.mjs`, `test/frame-options.test.ts`); the grain salad's note says "pearl barley" as its line does; a changelog fragment for the native app (`packages/linux/changelog.d/grain-salad-68.feature.md`).

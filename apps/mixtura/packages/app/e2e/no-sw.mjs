@@ -24,7 +24,7 @@ await page.addInitScript(() => {
 });
 
 await page.goto(`${site.url}index.html`, { waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 expect(
   await page.evaluate(() => navigator.serviceWorker === undefined && !navigator.storage),
   'the page has neither service worker nor storage API',

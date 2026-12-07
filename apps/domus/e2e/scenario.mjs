@@ -1031,6 +1031,28 @@ export async function narrow(browser, run) {
     );
   };
   await walk('', '[data-testid=empty]', 'home');
+  // The theme in the footer: the frame's segmented buttons with the words of every app.
+  const theme = (value) => page.locator(`.fr-segmented [data-focus="theme-${value}"]`);
+  const words = await page.locator('.fr-segmented').last().locator('button').allInnerTexts();
+  check(
+    words.join(' / ') ===
+      (run.lang === 'de' ? 'Wie das Gerät / Hell / Dunkel' : 'Follow device / Light / Dark') &&
+      (await theme('system').getAttribute('aria-pressed')) === 'true',
+    `${label} at 320: the theme reads ${words.join(' / ')}, Follow device pressed`,
+  );
+  await theme('dark').click();
+  await page.reload();
+  await page.waitForSelector('[data-testid=empty]');
+  check(
+    (await page.locator('html').getAttribute('data-theme')) === 'dark' &&
+      (await theme('dark').getAttribute('aria-pressed')) === 'true',
+    `${label} at 320: Dark is applied, kept and pressed after a reload`,
+  );
+  await theme('system').click();
+  check(
+    (await page.locator('html').getAttribute('data-theme')) === null,
+    `${label} at 320: Follow device removes data-theme`,
+  );
   await walk('#/join/AAAA', 'h2', 'a bad invite');
   await page.goto(`${origin}/#/spaces/new`);
   await page.fill('[data-testid=name-input]', 'Narrow');

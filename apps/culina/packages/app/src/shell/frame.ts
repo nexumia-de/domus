@@ -87,7 +87,7 @@ export const createFrame = (): Frame => {
     say: (text) => toaster.say(text),
     retry: stockOnline,
   });
-  // On a phone Settings is the gear in the header; from 720 px it is the last entry of the rail.
+  // Settings is the gear in the header, at every width.
   const gear = headerLink(strings.nav.settings, icon('settings'), '#/settings');
   gear.classList.add('settings-link');
   // "Back to the list" goes back in the history when the page was opened from the list.

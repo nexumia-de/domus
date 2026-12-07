@@ -2,7 +2,7 @@
 
 import { ALCOHOL_PRESETS, type AlcoholPreset } from '@mixtura/engine';
 import { feedbackEn } from '@nexumia-de/hospes';
-import { openReportDialog } from '@nexumia-de/hospes/frame';
+import { displayEn, displaySettings, openReportDialog, segmented } from '@nexumia-de/hospes/frame';
 import { type Theme, type Units } from '../../app-state';
 import { type YesNo } from '../../store';
 import { h, icon } from '../../dom';
@@ -13,6 +13,7 @@ import { saveShortcuts } from '../../shortcuts-pref';
 import { version } from '../../version';
 import { dataRow, dataView, reminderBanner } from './data';
 
+/** A choice of a few as the frame's segmented buttons (design D2), the words of the app. */
 function choice<V extends string>(
   name: string,
   label: string,
@@ -20,27 +21,8 @@ function choice<V extends string>(
   current: V,
   pick: (value: V) => void,
 ): HTMLElement {
-  return h(
-    'div',
-    { class: 'field' },
-    h('span', { class: 'label', id: `label-${name}` }, label),
-    h(
-      'div',
-      { class: 'segmented', role: 'group', 'aria-labelledby': `label-${name}` },
-      ...(Object.keys(values) as V[]).map((value) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            'aria-pressed': String(value === current),
-            'data-focus': `${name}-${value}`,
-            onclick: () => pick(value),
-          },
-          values[value],
-        ),
-      ),
-    ),
-  );
+  const options = (Object.keys(values) as V[]).map((value) => ({ value, label: values[value] }));
+  return segmented({ name, label, options, current, pick });
 }
 
 function presetLabels(
@@ -134,9 +116,17 @@ function settings(context: ScreenContext): HTMLElement {
         store.set({ shortcuts });
       }),
       h('span', { class: 'hint' }, s.shortcutsHint),
-      choice<Theme>('theme', s.appearance, s.themeValues, state.theme, (theme) =>
-        store.set({ theme }),
-      ),
+      // The theme: the same control and words in every app (the frame's); Mixtura is English only.
+      displaySettings({
+        texts: displayEn,
+        theme: {
+          current: state.theme,
+          pick: (theme: Theme) => {
+            store.set({ theme });
+            return true;
+          },
+        },
+      }),
       h(
         'div',
         { class: 'field' },
