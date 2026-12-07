@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07
+
+- **Update**: `actions/setup-node` 7.2.0 (pull request 148). Dependabot's `github-actions` entry also watches the composite actions in `.github/actions/` (`directories`), whose `setup-node` pin it had left at 7.1.0.
+
 ## 2026-12-06
 
 - **Update**: the toolkit's reusable release workflow (`.github/workflows/release.yml`, the three native apps) is pinned to v0.10.0 (`3cf8d3f`, before v0.8.1), the tag the app repositories use now.
