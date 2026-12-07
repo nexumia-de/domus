@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (native app, issue 98)
+
+- **Update** (issue 98, [native app](native-linux.md)): the drinks page's bottom bar says what its two buttons do: the toggle **Can make** (a tick, `object-select-symbolic`, and the words; its icon `emblem-ok-symbolic` was not in the Adwaita theme and was drawn as a missing image) and the button **Bottles** (was a list icon); a tooltip alone does not show on touch. German: Machbar, Flaschen. The search takes the rest of the width (German placeholder cut at 360 px while the tick shows). In review: the toggle was drawn flat with its tick also when off (a toolbar flattens icon buttons, not text buttons), so off it read as on and on it looked like the Bottles button; now both are raised and the tick shows only while the toggle is on (screenshots only, no automated check). The accent comes from the shared `accentCss`, and pushed pages open with no widget focused (`keepFocusOff`; the Bottles page had Clear all focused). `npm run interact -w @mixtura/linux` passes unchanged (30 checks; the buttons stayed where it taps). Screenshots `screenshots/native-drinks-*.png` and `native-can-make-360x720-dark.png` (360 × 720 light, dark and German, 1000 × 700), under Broadway. No phone.
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast on this device only offers **Set up sync**, which opens Household's Connect a storage of the first ticked space on this device only (`deviceOnlyShown` in `src/stock/shown-status.ts`, given to the frame by `shell/render.ts`); before it had no action. `src/household.ts` is gone: `householdHref` is the host package's. Browser check: `e2e/frame.mjs` (was "a plain toast has no action"; now the one action and its target), both sizes. Chromium only; no device.

@@ -14,7 +14,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import {
   heightOf,
-  isBlue,
+  isNear,
   difference,
   isRed,
   pixelAt,
@@ -42,6 +42,7 @@ const TICK_BREAD = [43, 125];
 const TICK_BREAD_BOUGHT = [43, 570];
 const REMOVE = [180, 416];
 const SAVE = [180, 686];
+const NAME = [180, 90];
 const UNDO = [268, 672];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
@@ -101,8 +102,10 @@ async function onList(s, name) {
   await s.shot(file);
   return file;
 }
-/** The list page shows the add bar; the entry page a blue Save button at that place. */
-const isListPage = async (s) => !isBlue(await pixelAt(s, ...FIELD));
+/** Emptio's accent (root docs/design.md); libadwaita's blue would fail every check of it. */
+const isAccent = isNear('#1f6b4a');
+/** The list page shows the add bar; the entry page a Save button in the accent at that place. */
+const isListPage = async (s) => !isAccent(await pixelAt(s, ...FIELD));
 
 async function addTyped(s, text) {
   await s.click(...FIELD);
@@ -127,7 +130,7 @@ async function main() {
     try {
       await s.start();
       await onList(s, '01-start');
-      await measure(s, 'add button', 322, 696, isBlue);
+      await measure(s, 'add button', 322, 696, isAccent);
       await s.press('x');
       await s.click(...ADD);
       await sleep(500);
@@ -204,8 +207,20 @@ async function main() {
       const pushed = !(await isListPage(s));
       await s.shot(shotName('05-entry-page'));
       check(pushed, 'tapping a row pushes the entry page');
-      await measure(s, 'Save button', 40, 696, isBlue);
+      await measure(s, 'Save button', 40, 696, isAccent);
       await measure(s, 'Remove button', 100, 416, isRed);
+      // No field has the focus when the page opens: a stray key changes nothing, so Save keeps
+      // the name (with Name focused and selected, as before, the name became "x").
+      await s.type('x');
+      await s.click(...SAVE);
+      await sleep(500);
+      check(
+        named(dir, 'Toilet paper')?.value?.name === 'Toilet paper',
+        'a key on the opened entry page goes into no field',
+        JSON.stringify(live(dir).map((r) => r.value.name)),
+      );
+      await s.click(...ROW.toilet);
+      await s.click(...NAME);
       await s.page.keyboard.press('Control+a');
       await s.type('Loo roll');
       await s.click(...SAVE);

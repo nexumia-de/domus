@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Platform pieces
-description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file and the style helpers, with what the checks prove and what nobody verified.
+description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
 tags: [gjs, platform, crypto, fetch, files, native]
 generated: { by: claude-code, at: 2026-11-21 }
 sources:
@@ -85,6 +85,21 @@ data of the checks and for tests; it is a separate entry
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
   stylesheet (its accent colour and the 44 px controls).
+- **`accent.ts`** (pure): `accentCss('#rrggbb')`, the stylesheet lines
+  that make the colour the app's accent with white text on it, both ways
+  libadwaita reads one (`@define-color` for 1.5, `--accent-*` for 1.6 and
+  newer). It throws for a colour that is not `#rrggbb` or carries white
+  text below 4.5 : 1, so a wrong colour stops the smoke check. Each app
+  passes its colour from the [root design](../../../docs/design.md#accents)
+  (Mixtura `#9a4a12`, Culina `#a02b45`, Emptio `#1f6b4a`).
+- **`focus.ts`** (GTK): `keepFocusOff(window, nav)`, called after
+  `window.present()`: no widget has the focus when the window opens or
+  a page is pushed onto the navigation view. GTK focuses a window's
+  first focusable widget and libadwaita's navigation view moves the
+  focus into a pushed page, so a page that starts with a text field
+  opened with it focused (Emptio's entry page: the on-screen keyboard
+  covered the page, a stray key replaced the name). Going back is left
+  alone: the page underneath gets back the widget it had.
 - **`keyring.ts`**: `createKeyring({ appId, labels, memoryEnv })`,
   secrets by kind in the keyring through libsecret (loaded with
   `imports.gi`, so a missing typelib does not stop the app; in the
@@ -180,6 +195,14 @@ used.
   wrong field, a public repository only when agreed, a read-only token
   never, a failed look or cycle leaves nothing behind. The rules
   themselves are tested in the host package (`space-setup.test.ts`).
+- `test/accent.test.ts`: the stylesheet lines, the contrast of the
+  three apps' accents with white (computed after WCAG 2.2) and the
+  refused colours. Not that libadwaita draws them: the apps' screenshots
+  and Emptio's interaction check (its add and Save buttons measured in
+  the accent) show that, under libadwaita 1.7 in Broadway.
+- `keepFocusOff` is checked by Emptio's interaction check: a key typed
+  on the opened entry page goes into no field (fails without it: the
+  name became "x").
 - The GTK parts (`spaces.ts`, `rows.ts`) are checked by each app's
   interaction check: create a space against the fake GitHub, leave it,
   and Emptio's scroll step ([tooling](tooling.md#broadway)).
