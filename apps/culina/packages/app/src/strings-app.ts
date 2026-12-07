@@ -435,6 +435,12 @@ export const appStrings = {
     deleted: (name: string): string => `Deleted ${name}`,
     undo: 'Undo',
     restored: (name: string): string => `Restored ${name}`,
+    replacedDish: (name: string): string =>
+      name === '' ? 'Replaced the unfinished new dish' : `Replaced the unfinished dish ${name}`,
+    replacedComponent: (name: string): string =>
+      name === ''
+        ? 'Replaced the unfinished new component'
+        : `Replaced the unfinished component ${name}`,
     nameLabel: 'Name',
     roleLabel: 'Usual role in a dish',
     roleNone: 'None',

@@ -8,8 +8,15 @@
 // the roll per role with a character chosen: the components here are made of ingredients the user
 // typed, which have no character, so the browser sees only the honest "none" of that roll; the
 // narrowing itself is proved with catalogue ingredients in the unit test.
-import { check, watch } from './harness.mjs';
-import { addNewIngredient, formReady, layout, listStore, open } from './editor-helpers.mjs';
+import { check, until, watch } from './harness.mjs';
+import {
+  addNewIngredient,
+  draftName,
+  formReady,
+  layout,
+  listStore,
+  open,
+} from './editor-helpers.mjs';
 import { wrappedTexts } from './measure.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -251,6 +258,17 @@ const swap = async (page) => {
 
 const random = async (page, origin) => {
   const label = '360px random pick';
+  // An unfinished new dish waits as the draft: "Make it a dish" must not lose it (issue 139).
+  await open(page, origin, 'dishes/new');
+  await formReady(page);
+  await page.getByLabel('Name', { exact: true }).fill('Half done');
+  await page.getByRole('link', { name: 'Ratios' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
+  await until(
+    'the unfinished new dish is kept as the draft',
+    () => draftName(page, 'dish:new'),
+    (name) => name === 'Half done',
+  );
   await open(page, origin, 'dishes');
   await page.getByRole('link', { name: 'Put a dish together at random' }).click();
   await page.getByRole('heading', { level: 1, name: 'Random pick' }).waitFor();
@@ -358,6 +376,26 @@ const random = async (page, origin) => {
   const stored = (await listStore(page, 'dishes')).length;
   await page.getByRole('button', { name: 'Make it a dish' }).click();
   await formReady(page);
+  const toast = page.locator('.fr-toast-action');
+  await toast.waitFor();
+  check(
+    (await page.getByText('Replaced the unfinished dish Half done').count()) === 1 &&
+      (await toast.innerText()).trim() === 'Undo',
+    `${label}: the pick replacing the unfinished new dish says so and offers Undo`,
+  );
+  await toast.click();
+  await page.locator('.dish-editor .slot-edit').first().waitFor({ state: 'detached' });
+  check(
+    (await page.getByLabel('Name', { exact: true }).inputValue()) === 'Half done' &&
+      (await draftName(page, 'dish:new')) === 'Half done',
+    `${label}: Undo puts the unfinished new dish back as the form and the draft`,
+  );
+  // The picks are still there: make the dish again, this time without Undo.
+  await page.goBack();
+  await page.getByRole('heading', { level: 1, name: 'Random pick' }).waitFor();
+  await page.getByRole('button', { name: 'Make it a dish' }).click();
+  await formReady(page);
+  await page.locator('.dish-editor .slot-edit').first().waitFor();
   check(
     page.url().endsWith('#/dishes/new') &&
       same(await page.locator('.slot-edit .pick-name').allInnerTexts(), ['Swap patties', picked]) &&

@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-07 (issue 139)
+
+- **Fixed** ([behaviour](behaviour.md#editor)): a prefill ("Make it a dish", "Save as dish", "Make a recipe from this ratio") replaced an unfinished new dish or component draft without a word. It still opens at once, but when the kept draft holds anything (`unfinishedDraft` in `src/editor/prefill.ts`: not equal to the empty form), a toast "Replaced the unfinished dish …" offers Undo, which ends the prefilled form's draft session, puts the old draft back and shows it (`src/screens/editor/replaced-draft.ts`). Undo, not a question, as the design's rule for acting at once. The issue proposed a second draft key or a question; a second key would need a way to reach the second new dish, which the app does not have.
+- **Tests**: `test/prefill-draft.test.ts`, `e2e/dish-swap.mjs` (random pick: the toast, Undo brings back form and draft), `e2e/editor-more.mjs` (the ratio's toast); both browser checks fail on `main` (dfeca518, no toast). `draftName` in `e2e/editor-helpers.mjs`. Not proved: "Save as dish" of Cooking now in a browser (same code path in the dish editor), a real phone.
+
 ## 2026-12-07 (issue 50)
 
 - **Update**: the navigation is the frame's (`createNav`, `nav.css`): icon above word at every width, the current entry in the accent, bold, with a filled pill (was a tinted cell with a bar); the rail is at least 88 px (was 220 px, icon beside word). Settings is the gear in the header at every width; the rail no longer has it as its last entry. The language and the theme are the frame's `displaySettings` (segmented buttons, Follow device / Light / Dark, was a radio group with "Follow system" / "Wie das System"); the language moved from the classics' part of the settings to the top. `--header-h` is the frame's, `--side-w` is gone. Checks: `e2e/navigation.mjs` (the rail), `e2e/smoke.mjs` (the theme), `e2e/german.mjs` and `e2e/classics.mjs` (the language), the class names in the others.

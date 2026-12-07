@@ -444,6 +444,10 @@ export const appStringsDe: typeof appStrings = {
     deleted: (name: string): string => `${name} gelöscht`,
     undo: 'Rückgängig',
     restored: (name: string): string => `${name} wiederhergestellt`,
+    replacedDish: (name: string): string =>
+      name === '' ? 'Unfertiges neues Gericht ersetzt' : `Unfertiges Gericht ${name} ersetzt`,
+    replacedComponent: (name: string): string =>
+      name === '' ? 'Unfertige neue Komponente ersetzt' : `Unfertige Komponente ${name} ersetzt`,
     nameLabel: 'Name',
     roleLabel: 'Übliche Rolle im Gericht',
     roleNone: 'Keine',

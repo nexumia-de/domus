@@ -673,7 +673,8 @@ together from components, and a component names the role it usually fills
   dish editor with one slot per picked component (role and filling; name
   and amounts are still to be given), the way a ratio hands its amounts to
   the component editor (`src/editor/prefill.ts`); nothing is stored until
-  the dish is saved there. The ticks and the last picks are kept in memory
+  the dish is saved there, and an unfinished new dish it replaces comes back
+  with Undo ([drafts](#editor)). The ticks and the last picks are kept in memory
   while the app is open. Each pick is kept under its role, never by its
   place in the list, so a later change of what a role may hold cannot move
   a component into another role's row. Ticking or unticking "Only what is
@@ -1181,8 +1182,16 @@ and at once when the screen is left or the page is hidden. One draft per
 edited record, one for "new component", one for "new dish". Opening the
 editor again shows the draft's state directly, without a dialog. Save
 removes the draft; "Discard changes" removes it and shows the stored record
-(or an empty form) again. **Test:** `test/store-drafts.test.ts`,
-`e2e/editor.mjs` (leave at once, return, reload).
+(or an empty form) again. A prefill ("Make it a dish" of the random pick,
+"Save as dish" of Cooking now, "Make a recipe from this ratio") becomes the
+draft of the new dish or component at once; when the draft it replaces holds
+anything (it is not the empty form), a toast says "Replaced the unfinished
+dish …" ("… component …"; without a name "the unfinished new dish") and its
+Undo puts that draft back and shows it (issue 139; Undo, not a question, as
+for Delete). **Test:** `test/store-drafts.test.ts`,
+`e2e/editor.mjs` (leave at once, return, reload), `test/prefill-draft.test.ts`
+(what counts as unfinished), `e2e/dish-swap.mjs` (random pick: the toast,
+Undo), `e2e/editor-more.mjs` (the ratio's toast).
 
 **Delete.** "Delete" on a component or dish, and in its editor, acts at once:
 every version record of the component or dish and every tasting note on one

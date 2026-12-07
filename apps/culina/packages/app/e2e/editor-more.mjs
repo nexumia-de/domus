@@ -1,7 +1,14 @@
 // More editor checks: a recipe from a ratio card, the dish editor, desktop layout.
-import { check, watch } from './harness.mjs';
+import { check, until, watch } from './harness.mjs';
 import { shown, engine } from './notebook-fixture.mjs';
-import { formReady, layout, listStore, noFieldFocused, open } from './editor-helpers.mjs';
+import {
+  draftName,
+  formReady,
+  layout,
+  listStore,
+  noFieldFocused,
+  open,
+} from './editor-helpers.mjs';
 import { seed } from './seed.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -9,6 +16,15 @@ const CARD = 'ratios/bread-dough-bakers-percent';
 
 const fromRatio = async (page, origin) => {
   const label = '360px ratio to editor';
+  // An unfinished new component waits as the draft: the ratio takes its place with Undo (issue 139).
+  await open(page, origin, 'components/new');
+  await formReady(page);
+  await page.getByLabel('Name', { exact: true }).fill('Half written');
+  await until(
+    'the unfinished new component is kept as the draft',
+    () => draftName(page, 'component:new'),
+    (name) => name === 'Half written',
+  );
   await open(page, origin, CARD);
   await page.locator('.calc input.field').fill('500');
   const results = await page
@@ -18,6 +34,11 @@ const fromRatio = async (page, origin) => {
     );
   await page.getByRole('link', { name: 'Make a recipe from this ratio' }).click();
   await formReady(page);
+  await page.locator('.fr-toast-action').waitFor();
+  check(
+    (await page.getByText('Replaced the unfinished component Half written').count()) === 1,
+    `${label}: the ratio replacing the unfinished new component says so and offers Undo`,
+  );
   check(
     page.url().endsWith('#/components/new'),
     `${label}: the card opens the new component editor`,

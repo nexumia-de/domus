@@ -12,7 +12,7 @@ import {
   type Problem,
 } from '../../editor/component-form';
 import { inCycle } from '../../editor/cycle';
-import { formFromPrefill, takePrefill } from '../../editor/prefill';
+import { formFromPrefill, takePrefill, unfinishedDraft } from '../../editor/prefill';
 import { asNextVersion, tastingText } from '../../editor/version-save';
 import { MASS_ONLY, ROLE_IDS, type MassUnit } from '../../editor/units';
 import {
@@ -37,6 +37,7 @@ import { linesEditor } from './component-lines-editor';
 import { keepsEditor } from './component-keeps-editor';
 import { stepsEditor } from './component-steps-editor';
 import { removeWithUndo } from './delete';
+import { offerReplacedBack } from './replaced-draft';
 import { draftSession } from './draft-session';
 import { editorActions } from './editor-actions';
 import {
@@ -100,13 +101,16 @@ export const componentEditor = (id?: string): HTMLElement => {
       const draft = await loadDraft(key);
       let form: ComponentForm;
       let fromRatio = false;
+      const kept = isForm(draft) ? draft : undefined;
       const prefill = id === undefined ? takePrefill() : undefined;
       if (prefill !== undefined) {
         form = formFromPrefill(prefill, newId());
         fromRatio = true;
-      } else if (isForm(draft)) form = draft;
+      } else if (kept !== undefined) form = kept;
       else form = stored ? formFromRecord(stored) : newComponentForm(newId());
-      build(screen, form, key, fromRatio || isForm(draft), restart);
+      // An unfinished new component the ratio replaces is offered back with Undo.
+      const replaced = fromRatio ? unfinishedDraft(kept, newComponentForm) : undefined;
+      build(screen, form, key, fromRatio || kept !== undefined, restart, replaced);
     })();
   const restart = (): void => {
     screen.replaceChildren();
@@ -122,9 +126,12 @@ const build = (
   key: string,
   dirty: boolean,
   restart: () => void,
+  replaced?: ComponentForm,
 ): void => {
   const session = draftSession(key, () => form);
   if (dirty) session.change();
+  if (replaced !== undefined)
+    offerReplacedBack(session, key, replaced, t.replacedComponent(replaced.name.trim()), restart);
   const changed = (): void => {
     session.change();
     syncAll();
