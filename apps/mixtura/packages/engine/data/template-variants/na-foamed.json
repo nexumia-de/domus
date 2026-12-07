@@ -43,5 +43,5 @@
     "licence": "AGPL-3.0-or-later",
     "note": "Assumption, unverified: no source says that these ratios or ranges fit a drink without ethanol; see docs/templates.md#variants-by-alcohol-class."
   },
-  "notes": "Flip with aquafaba in the texture slot. No ABV range. Sugar equals the Flip's because the nominal spec swaps egg for aquafaba volume for volume (aquafaba sugar 0 is the seed's value, shelf life unverified)."
+  "notes": "The Flip without alcohol, with aquafaba in place of the egg. It has no ABV range; sugar is the Flip's, because the egg is swapped for aquafaba volume for volume."
 }

@@ -38,6 +38,7 @@ const SCRIPTS = [
   ['alcohol', BOTH],
   ['a11y', BOTH],
   ['reflow', OWN],
+  ['template-page', OWN],
   ['breakpoint', OWN],
   ['subpath', OWN],
   ['no-sw', OWN],

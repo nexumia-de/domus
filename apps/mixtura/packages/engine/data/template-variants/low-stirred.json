@@ -29,5 +29,5 @@
   ],
   "slotEvidence": "assumption",
   "method": "stir",
-  "notes": "Martini whose base is a fortified or aromatised wine, so the drink has ethanol and is shown with its computed ABV. No usual ranges: no source and no class value for fortified wine ABV (docs/non-alcoholic.md, Low-ABV drinks)."
+  "notes": "A Martini whose base is a fortified or aromatised wine, so the drink has some alcohol and shows its computed ABV. It has no usual ranges: no source for them was read."
 }
