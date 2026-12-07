@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (native app, issue 98)
+
+- **Update** (issue 98, [native app](native-linux.md)): the native app is drawn in its own Green (`#1f6b4a`) instead of libadwaita's blue, with the shared `accentCss`, and its entry page opens with no field focused (the shared `keepFocusOff`), so the on-screen keyboard no longer covers Amount, How pressing and Category and a stray key no longer replaces the name. Interaction check (`npm run interact -w @emptio/linux`): the add and Save buttons are measured in the accent (`isNear('#1f6b4a')` instead of `isBlue`), and "a key on the opened entry page goes into no field" types `x` and saves, then checks the name is kept; on the code before it fails (the name became "x"); the rename after it clicks Name first. Screenshots `screenshots/native-list-*.png` and `native-entry-*.png` (360 × 720 light and dark, 1000 × 700), under Broadway with libadwaita 1.7. No phone, no on-screen keyboard.
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast of a space on this device only offers **Set up sync** (opens Household's Connect a storage of the space) instead of **Sync now**, which had nothing to sync with; spaces with a storage keep Sync now. The frame chooses the action (`setUp`, `syncNow` of `createSyncIndicator`); `householdHref` is the host package's now (`env.ts` lost its copy). Browser checks: `e2e/scenario.mjs` (the toast's one action, and its target) and, added in review, `e2e/sync-scenario.mjs` (with a storage the toast's one action is still Sync now; fails when the frame passes no action), 360 × 720 and 1200 × 800, English and German. Chromium only; no device.

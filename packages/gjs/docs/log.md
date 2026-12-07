@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 98)
+
+- **Update** (issue 98): `accent.ts` (`accentCss`, pure, with `test/accent.test.ts`: 4 tests) gives the three native apps their accent from one place; Mixtura's and Culina's copies of the four lines are gone and Emptio, which had none and was drawn in libadwaita's blue, now has its Green. `focus.ts` (`keepFocusOff`) unfocuses after every pushed page as well as when the window opens; the three apps' own `window.set_focus(null)` went into it. Tooling: `interact-pixels.mjs` exports `isNear(hex)` instead of `isBlue` (only Emptio's check used it, for the blue it no longer has). [Platform pieces](platform.md).
+
 ## 2026-11-22
 
 - **Fix and update** (the owner's three defects in the native apps): `rows.ts` (`editOnTap`: a text field in a list takes the focus on a tap, never on the touch that starts a scroll; [why](platform.md#text-fields-in-a-scrolling-list)), `create.ts` (`createFromForm`, pure, on the host package's new `createSpace`), `spaces.ts` (`spacesGroup`: show, leave and create a space in the preferences; [spaces](platform.md#spaces-in-the-preferences)), texts for creating and leaving in `texts.ts`. Tooling: `Session.touch`, `scrolledBy`, `interact-spaces.mjs` ([Broadway](tooling.md#broadway)). Tests: `test/create.test.ts` (6; 17 in the package now). All three native apps use the group and the rows.

@@ -50,14 +50,20 @@ export function drinksPage(ui: Ui, menu: any): Page {
     css_classes: ['mixtura-target'],
   });
   search.update_property([Gtk.AccessibleProperty.LABEL], [t.drinks.search]);
+  // Both buttons say what they do in words: a tooltip does not show on touch, and these are the
+  // most used controls of the app. The search field takes the width that is left.
   const only = new Gtk.ToggleButton({
-    icon_name: 'emblem-ok-symbolic',
+    child: new Adw.ButtonContent({
+      icon_name: 'object-select-symbolic',
+      label: t.drinks.canMakeButton,
+      use_underline: false,
+    }),
     tooltip_text: t.drinks.canMake,
     css_classes: ['mixtura-target'],
   });
   only.update_property([Gtk.AccessibleProperty.LABEL], [t.drinks.canMake]);
   const bottles = new Gtk.Button({
-    icon_name: 'view-list-symbolic',
+    label: t.drinks.bottlesButton,
     tooltip_text: t.drinks.bottles,
     css_classes: ['mixtura-target'],
   });
