@@ -10,7 +10,7 @@
 // The shipped dishes under the switch and the order are checked with fictional content in
 // classics-finder.mjs; here only the own entries are compared. Not proved here: a real device's
 // clock, the real 48 shipped dishes against the engine.
-import { check, watch } from './harness.mjs';
+import { check, inSheet, openSheet, watch } from './harness.mjs';
 import { layout } from './editor-helpers.mjs';
 import { FORBIDDEN, overflow } from './measure.mjs';
 import { controlled } from './smoke.mjs';
@@ -87,16 +87,16 @@ const cookList = async (browser, origin) => {
     `${where}: one screen, no views; every dish, by name, at first`,
   );
   // "Only with what I have": the own dishes the engine finds complete at threshold 0.
-  await have(page).check();
+  await inSheet(page, () => have(page).check());
   const ready = ranked(0).candidates.filter((c) => c.kind === 'dish' && c.complete);
   check(
     ready.length >= 1 &&
       JSON.stringify(await rowKeys(page)) === JSON.stringify(ready.map((c) => `own:${c.id}`)),
     `${where}: "Only with what I have" keeps the dishes the engine finds complete (${await rowKeys(page)})`,
   );
-  await have(page).uncheck();
+  await inSheet(page, () => have(page).uncheck());
   // "Use up first": the dish that uses the leek, one day before its use-by, says so.
-  await order(page).selectOption({ label: 'Use up first' });
+  await inSheet(page, () => order(page).selectOption({ label: 'Use up first' }));
   const soup = ranked(1000).candidates.find((c) => c.id === 'cook-soup-plate');
   const meta = await page
     .locator('.dish-row', { hasText: 'Soup plate' })
@@ -115,9 +115,9 @@ const cookList = async (browser, origin) => {
   const rowsAndNotes = async () =>
     (await page.locator('.dish-list').innerText()) +
     (await page.locator('.cook-list-note').innerText());
-  await have(page).check();
+  await inSheet(page, () => have(page).check());
   const judged = [await rowsAndNotes()];
-  await have(page).uncheck();
+  await inSheet(page, () => have(page).uncheck());
   judged.push(await rowsAndNotes());
   check(
     judged.every((text) => !/wrong|too much|falsch|zu viel|error/i.test(text)),
@@ -600,7 +600,7 @@ const oldEntry = async (browser, origin) => {
   );
   await reopen(page, origin, 'cook');
   await page.locator('.dish-row').first().waitFor();
-  await page.locator('details.dish-filter-fold summary').click();
+  await openSheet(page);
   check(
     !(await page.locator('.dish-filter-meat-free input').isChecked()),
     `${label}: on Cook the old meat choice is not ticked`,

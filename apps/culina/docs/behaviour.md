@@ -437,12 +437,18 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   component and "For the dish", each line with its amount for the
   portions, its note, "optional", the settled mark of a shipped line and
   "Instead" where there are substitutes; for an own dish the role slots
-  with Swap ([below](#dishes)); **Cook step by step**, where there are
-  steps; **Method**, every step grouped by the part it belongs to; for an
-  own dish "What goes in, all the way down"; **Dishes like this**, only
+  with Swap ([below](#dishes)); **Method**, every step grouped by the part
+  it belongs to; the day it was last cooked with **Cooked today** and the
+  verdict ([below](#the-date-a-dish-was-cooked), after the method since issue
+  102, where it was under the name before); for an own dish "What goes in,
+  all the way down"; **Dishes like this**, only
   where some dish is alike enough ([below](#dishes-like-this)); then behind
   a tap **Goes with**, **Nutrition per portion** and, for a shipped dish,
-  **Source**.
+  **Source**. **Cook step by step**, where there are steps, stands in a bar
+  that sticks above the bottom navigation (issue 102), as Back and Next do
+  while cooking, so that the page's main action is on its first screen and
+  stays there while it scrolls (`e2e/classics-finder.mjs` checks it in view
+  at 360 x 720).
 - **Portions** are kept in memory per dish while the app is open
   (`src/classics/session.ts`): a shipped dish starts at 2, an own dish at
   its stored `portions` or 1. The cook screen cooks the portions chosen on
@@ -1927,15 +1933,24 @@ own; the origin is only a choice of the filter.
 - **One list** (`src/screens/dish-list.ts`, view logic in
   `src/browse/list-view.ts`), on **Cook** (`#/cook`, since 2026-11-22,
   [decision](decisions/cook-screen.md); before, the same list stood on
-  Start and on the Notebook's Dishes). In this order: search by name, the
-  tick **Only with what I have** and the select **Order** (by name, or
-  **Use up first**; both below, under [Cook](#cook)), the filter folded
-  behind one line ("What you feel like" and the active choices, or
-  "Everything"; a `<details>`, so a button for assistive technology, opened
-  with Enter or Space, and it stays open or closed until the page is
-  closed), and opened the selects (origin, character, course, cuisine in two
-  columns from 360 px) and the two ticks; a count line ("4 dishes"), the
-  rows. Every dish whose entry passes the filter and the search, sorted by
+  Start and on the Notebook's Dishes). In this order: one row with the
+  search by name and the button **Filter** (since issue 102; its name for
+  assistive technology says how many choices are active, "Filter, 2
+  chosen"); the active choices as chips, each named "Remove “…”" for
+  assistive technology, a tap drops that choice and the focus goes to the
+  chip now in its place, or to Filter when none is left; a count line ("4
+  dishes"), the rows. **Filter** opens a sheet (a modal `<dialog>`: Escape,
+  the cross and a tap beside it close it, the focus returns to the button)
+  with the tick **Only with what I have**, the select **Order** (by name,
+  **Use up first**, **Not cooked for long**, **Favourites first**; both
+  below, under [Cook](#cook)) and the filter's selects (origin, character,
+  course, cuisine in two columns from 360 px) and ticks; the list behind
+  follows every change at once; at the foot **Show all** (while a choice is
+  active: lets go of the filter and of "Only with what I have", the order
+  stays) and **Show <n> dishes**, which closes the sheet. An order other
+  than by name is a chip too; dropping it orders by name. Until issue 102
+  the switch and the order stood above the list and the filter was folded
+  behind one line (a `<details>`). Every dish whose entry passes the filter and the search, sorted by
   name in the content language, own and shipped mixed; by name in groups
   under a heading each ([below](#cook), since 2026-11-24). A row is the name and
   a quiet line: course (not in a course's group, whose heading says it), cuisine, and the origin ("My dish", "Shipped") while
@@ -2013,12 +2028,17 @@ own; the origin is only a choice of the filter.
   a screen reader announcing the row, a real phone, scrolling by touch
   (the check scrolls by script), the German texts (the mechanism has
   none).
-- **The first screen at 360 x 720.** On Cook the title with the way to the
-  stock on one line, the way to "Cooking now" on its own line, the search,
-  the switch, the order, the folded filter and the first row above the bar
-  ("Start from one ingredient" follows the list). It is measured with the
-  one-time staples offer answered: while the offer shows, the first row may
-  sit below the bar (owner's answer A on issue 19, 2026-12-04).
+- **The first screen at 360 x 720** (issue 102). On Cook "Cooking now" and
+  the way to the stock in one row, the one-time staples offer in one line,
+  today's ideas, then the search and Filter in one row, the chips and the
+  rows ("Start from one ingredient" follows the list). The first dish, an
+  idea or else the first row, starts in the upper half of the screen, with
+  the staples offer still showing (`e2e/dish-browse.mjs`: 354 of 720 with
+  the two fictional dishes, in Chromium with the local font; not measured
+  with DejaVu Sans). Before, the first row was at y ≈ 565 and the check
+  allowed it to the bar once the offer was answered (owner's answer A on
+  issue 19, 2026-12-04, which keeps "Cooking now" its own link under the
+  title).
 - **The old country lists.** `#/classics` and `#/classics/<country>` are no
   screens of their own any more: the router hands them to
   `classicsRedirect` (`src/screens/classics/classics-list.ts`), which stores
@@ -2040,8 +2060,8 @@ filter with a store that throws; entries written by hand),
 `e2e/dish-browse.mjs` (360 x 720, the two fictional shipped dishes and the
 example data: both origins in one list on Cook, each choice narrows, choices
 combine, Show all, the choice across a reload and on the old address
-`#/start`, the first result on the first screen of Cook with the filter
-folded and the staples offer answered, the Notebook's Dishes as the own dishes in a plain list without the
+`#/start`, the first dish in the upper half of Cook's first screen with the
+sheet closed and the staples offer showing, the Notebook's Dishes as the own dishes in a plain list without the
 filter and without a choice of origin, a shipped row of Cook opens its
 dish, the old addresses, the way back to Cook with the filter untouched, no option of a select cut off in English and German, no "nothing
 fits" while the catalogue is held back, the focus after Show all, no
@@ -2085,7 +2105,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
 - **Staples** (issue 39, 2026-11-28; before: salt and pepper to tick on the
   list). Set up once on "Your staples" (`#/stock/staples`), reached from the
   stock list ("Change staples") and from a quiet one-time offer on Cook's
-  first visit ("Set up your staples" or "Not now"; either is remembered on
+  first visit, one line since issue 102 ("Set up your staples" and a cross
+  named "Not now"; either is remembered on
   the device under `culina.staples-offer`). The screen lists the app's
   preselection, 31 catalogue ingredients of a central European home kitchen
   (`src/stock/staples.ts`; the list is the app's judgement and says so on the

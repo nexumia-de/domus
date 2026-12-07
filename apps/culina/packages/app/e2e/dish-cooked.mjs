@@ -11,7 +11,7 @@
 // that the list is by name.
 // What it does not prove: a real device's clock (the clock is injected), a screen reader, two tabs,
 // the export (test/backup-cooked.test.ts).
-import { check, watch } from './harness.mjs';
+import { check, inSheet, watch } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -106,13 +106,13 @@ export const dishCooked = async (browser, server) => {
       (await page.locator('.cook-no-days').count()) === 0,
       `${label}: by name no sentence about the days (control)`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.notCooked });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.notCooked }));
     await page.locator('.cook-no-days').waitFor();
     check(
       (await page.locator('.cook-no-days').innerText()).trim() === t.noDays,
       `${label}: with no dish marked the order says ${t.noDays}`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.byName }));
 
     // Since issue 43 a shipped dish cooked to its end keeps its day too (by its id).
     await go(page, at(origin, NOV2, 'classic/pot-au-feu/cook'));
@@ -232,7 +232,7 @@ export const dishCooked = async (browser, server) => {
       (await page.locator('.dish-group').count()) > 1,
       `${label}: by name the list stands in groups`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.notCooked });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.notCooked }));
     await page.waitForFunction(() => document.querySelectorAll('.dish-group').length === 0);
     const names = await page.locator('.dish-rows .entry-name').allInnerTexts();
     check(
@@ -253,14 +253,14 @@ export const dishCooked = async (browser, server) => {
     await go(page, at(origin, NOV24, 'cook'));
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
-      (await page.getByLabel(t.order).inputValue()) === 'not-cooked',
+      (await page.getByLabel(t.order, { exact: true }).inputValue()) === 'not-cooked',
       `${label}: the order is kept on this device`,
     );
     check(
       (await page.locator('.cook-no-days').count()) === 0,
       `${label}: with a dish marked the sentence is gone`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.byName }));
     await page.locator('.dish-group').first().waitFor();
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();
@@ -294,6 +294,9 @@ const beside = async (browser, server) => {
   );
   const scroll = () =>
     page.evaluate(() => [window.scrollY, document.querySelector('.dishes-pane')?.scrollTop]);
+  // The button stands after the method (issue 102): brought into view first, so that only a scroll
+  // by the app would count.
+  await page.getByRole('button', { name: t.today }).scrollIntoViewIfNeeded();
   const before = await scroll();
   await page.getByRole('button', { name: t.today }).click();
   await page.waitForFunction(

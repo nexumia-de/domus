@@ -190,16 +190,28 @@
   outline-offset: calc(-1 * var(--focus-width));
 }
 
+/* One line (issue 102): the way to set them up, and a cross that puts the offer away. */
 .staples-offer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
 }
 
-.staples-offer p {
-  flex: 1 1 100%;
-  margin: 0;
+.staples-offer .staples-offer-go {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: start;
+}
+
+.staples-offer .staples-offer-later {
+  flex: none;
+  background: transparent;
 }
 
 .staples-save {

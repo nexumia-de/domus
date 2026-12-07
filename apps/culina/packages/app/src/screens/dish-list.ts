@@ -1,7 +1,8 @@
 // The one list of every dish, the notebook's and the shipped ones, as Cook shows it
-// (docs/decisions/cook-screen.md): the search, "Only with what I have" and the order (by name or
-// "Use up first", kept under `culina.cookList`), the shared filter controls (dish-filter.ts) folded
-// behind a summary line of the active choices, a count line and one row per dish. The filter is the
+// (docs/decisions/cook-screen.md): one row with the search and the Filter button, the active
+// choices as chips under it (filter-chips.ts), a count line and one row per dish. The button opens a
+// sheet (filter-sheet.ts) with "Only with what I have", the order (by name or "Use up first", kept
+// under `culina.cookList`) and the shared filter controls (dish-filter.ts). The filter is the
 // one kept choice (`currentDishFilter`/`keepDishFilter` in browse/filter.ts), shared with the random
 // pick; the search text lives as long as the page. In the order by name the rows stand in groups
 // with a heading each (frames, then the courses: browse/groups.ts); "Use up first", "Not cooked
@@ -42,16 +43,17 @@ import {
   filterChoiceLabel,
   replaceFilterControls,
   tick,
+  without,
 } from './dish-filter';
 import { nothingTicked } from './cook/empty';
 import { nextId } from './fields';
+import { drawChips, type Chip } from './filter-chips';
+import { filterSheet } from './filter-sheet';
+import { icon } from '../icons/icons';
 import { noteOpenedFromList, type ListScreen } from './list-return';
 
 /** The search text, until the page is closed. */
 const search = { query: '' };
-
-/** Whether the filter is unfolded; it stays so until the page closes. */
-let unfolded = false;
 
 /**
  * True once the catalogue has been read (or could not be): before that, a dish's characters and
@@ -87,12 +89,6 @@ const groupName = (id: GroupId): string => {
   if (id === 'frames') return strings.browse.groupFrames;
   if (id === 'none') return strings.browse.groupNoCourse;
   return courseLabel(id);
-};
-
-/** The summary of the folded filter: what it is, then the active choices or "Everything". */
-const summaryText = (filter: DishFilter): string => {
-  const chosen = activeChoices(filter).map(filterChoiceLabel);
-  return chosen.length === 0 ? strings.browse.anything : chosen.join(' · ');
 };
 
 const rowOf = (
@@ -131,17 +127,22 @@ export interface DishListOptions {
   onFilterChange?: () => void;
 }
 
-/** The order select of Cook's list: by name, "Use up first", "Not cooked for long" or "Favourites first". */
-const orderSelect = (list: CookList, onChange: (next: CookList) => void): HTMLElement => {
+/** The orders of Cook's list with their names. */
+const orders = (): readonly (readonly [CookList['order'], string])[] => {
   const tc = strings.cook;
-  const control = el('select', 'field cook-order');
-  control.id = nextId('cook-order');
-  for (const [value, text] of [
+  return [
     ['name', tc.orderName],
     ['use-up', tc.tabUseUp],
     ['not-cooked', tc.orderNotCooked],
     ['favourites', tc.orderFavourites],
-  ] as const) {
+  ];
+};
+
+/** The order select of Cook's list: by name, "Use up first", "Not cooked for long" or "Favourites first". */
+const orderSelect = (list: CookList, onChange: (next: CookList) => void): HTMLSelectElement => {
+  const control = el('select', 'field cook-order');
+  control.id = nextId('cook-order');
+  for (const [value, text] of orders()) {
     const option = el('option', undefined, text);
     option.value = value;
     control.append(option);
@@ -150,7 +151,12 @@ const orderSelect = (list: CookList, onChange: (next: CookList) => void): HTMLEl
   control.addEventListener('change', () =>
     onChange({ ...list, order: parseCookList({ order: control.value }).order }),
   );
-  const text = el('label', 'field-label', tc.orderLabel);
+  return control;
+};
+
+/** A labelled field around a select. */
+const labelled = (label: string, control: HTMLSelectElement): HTMLElement => {
+  const text = el('label', 'field-label', label);
   text.htmlFor = control.id;
   const wrap = el('div', 'field-wrap');
   wrap.append(text, control);
@@ -158,7 +164,8 @@ const orderSelect = (list: CookList, onChange: (next: CookList) => void): HTMLEl
 };
 
 /**
- * The search, the switch and the order, the filter, the count and the rows. The entries are read
+ * The search and the Filter button, the chips, the count and the rows; the sheet with the switch,
+ * the order and the filter. The entries are read
  * again once the catalogue is there (it gives the characters of the ingredients it places, and the
  * tree the finder needs for the shipped dishes), and the list is drawn again.
  */
@@ -197,41 +204,51 @@ export const dishList = (options: DishListOptions): HTMLElement => {
   input.spellcheck = false;
   input.id = nextId('search');
   input.value = search.query;
-  const label = el('label', 'field-label', strings.notebook.searchLabel);
+  // The label is read, not shown: the field says it as its placeholder, so that the search and the
+  // Filter button share one row and the first rows are on a phone's first screen (issue 102).
+  input.placeholder = strings.notebook.searchLabel;
+  const label = el('label', 'sr-only', strings.notebook.searchLabel);
   label.htmlFor = input.id;
-  const searchWrap = el('div', 'field-wrap');
+  const searchWrap = el('div', 'field-wrap dish-search-wrap');
   searchWrap.append(label, input);
 
-  // The filter folds behind one line, so that the first rows are on a phone's first screen. A
-  // native <details>: a button for assistive technology, Enter and Space open it.
-  const fold = el('details', 'dish-filter-fold');
-  fold.open = unfolded;
-  fold.addEventListener('toggle', () => {
-    unfolded = fold.open;
-  });
-  const summary = el('summary', 'dish-filter-summary');
-  const summaryName = el('span', 'dish-filter-summary-name', t.filtersLabel);
-  const summaryChoices = el('span', 'dish-filter-summary-choices');
-  summary.append(summaryName, summaryChoices);
+  const sheet = filterSheet(() => clearChoices());
+  const open = el('button', 'btn dish-filter-open');
+  open.type = 'button';
+  open.setAttribute('aria-haspopup', 'dialog');
+  const openCount = el('span', 'dish-filter-open-count');
+  openCount.setAttribute('aria-hidden', 'true');
+  open.append(icon('filter'), el('span', 'dish-filter-open-name', t.filterButton), openCount);
+  open.addEventListener('click', () => sheet.open());
+  const tools = el('div', 'dish-list-tools');
+  tools.append(searchWrap, open);
+  const chips = el('ul', 'filter-chips');
+  chips.setAttribute('aria-label', t.filtersLabel);
+  chips.hidden = true;
   const controls = el('div', 'dish-list-controls');
-  fold.append(summary, controls);
 
   // "Only with what I have" and the order: drawn once; a change asks the finder again.
   const choices = el('div', 'cook-list-choices');
   const setList = (next: CookList): void => {
     list = next;
     writeCookList(store, list);
+    haveInput.checked = list.have;
+    order.value = list.order;
     ask();
     drawRows(currentDishFilter());
+    drawChoices(currentDishFilter());
   };
   const haveTick = tick('cook-have', strings.cook.haveLabel, list.have, (on) =>
     setList({ ...list, have: on }),
   );
+  const haveInput = haveTick.querySelector('input') as HTMLInputElement;
   const haveRow = el('div', 'tick-choices cook-have-row');
   haveRow.append(haveTick);
   const orderRow = el('div', 'cook-filters cook-order-row');
-  orderRow.append(orderSelect(list, (next) => setList(next)));
+  const order = orderSelect(list, (next) => setList(next));
+  orderRow.append(labelled(strings.cook.orderLabel, order));
   choices.append(haveRow, orderRow);
+  sheet.body.append(choices, controls);
   const note = el('div', 'cook-list-note');
 
   const count = el('p', 'dish-count muted');
@@ -243,6 +260,8 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     count.textContent = t.count(view.rows.length);
     // Nothing in stock: "Only with what I have" keeps nothing, and the way to tick is offered.
     const noStock = list.have && notebookSource().stock.length === 0;
+    // "Show all" in the sheet lets go of what it can clear: not the order.
+    sheet.update(noStock ? 0 : view.rows.length, list.have || activeChoices(filter).length > 0);
     note.replaceChildren(
       ...(noStock ? [nothingTicked()] : []),
       ...(useUpNote(useUp) === 'no-dates'
@@ -277,14 +296,7 @@ export const dishList = (options: DishListOptions): HTMLElement => {
       all.addEventListener('click', () => {
         search.query = '';
         input.value = '';
-        // "Show all" also lets go of "Only with what I have"; the order stays.
-        if (list.have) {
-          list = { ...list, have: false };
-          writeCookList(store, list);
-          (haveTick.querySelector('input') as HTMLInputElement).checked = false;
-          ask();
-        }
-        change(EMPTY_FILTER);
+        clearChoices();
         // The button is gone with the empty state; the search field takes the focus.
         input.focus();
       });
@@ -340,9 +352,53 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     if (again instanceof HTMLElement) again.focus({ preventScroll: true });
   };
 
+  // "Show all" lets go of the filter and of "Only with what I have"; the order stays.
+  function clearChoices(): void {
+    if (list.have) {
+      list = { ...list, have: false };
+      writeCookList(store, list);
+      haveInput.checked = false;
+      ask();
+    }
+    change(EMPTY_FILTER);
+  }
+
+  // The active choices: "Only with what I have", the filter's, and an order other than by name.
+  // Each is a chip that drops it.
+  function chosen(filter: DishFilter): Chip[] {
+    const orderName = orders().find(([value]) => value === list.order)?.[1];
+    return [
+      ...(list.have
+        ? [
+            {
+              label: strings.cook.haveLabel,
+              kind: 'have',
+              remove: () => setList({ ...list, have: false }),
+            },
+          ]
+        : []),
+      ...activeChoices(filter).map((choice) => ({
+        label: filterChoiceLabel(choice),
+        kind: choice.kind,
+        remove: () => change(without(currentDishFilter(), choice.kind)),
+      })),
+      ...(list.order === 'name' || orderName === undefined
+        ? []
+        : [{ label: orderName, kind: 'order', remove: () => setList({ ...list, order: 'name' }) }]),
+    ];
+  }
+
+  // The chips and the number on the Filter button.
+  function drawChoices(filter: DishFilter): void {
+    const active = chosen(filter);
+    drawChips(chips, active, open);
+    openCount.textContent = active.length === 0 ? '' : String(active.length);
+    open.setAttribute('aria-label', t.filterButtonLabel(active.length));
+  }
+
   // The controls are drawn anew on every change; the control that had focus keeps it.
   const drawControls = (filter: DishFilter): void => {
-    summaryChoices.textContent = summaryText(filter);
+    drawChoices(filter);
     replaceFilterControls(
       controls,
       dishFilterControls(filter, offeredBy(entries, ORDER), change, {
@@ -378,6 +434,6 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     draw();
   });
 
-  block.append(searchWrap, choices, fold, note, count, rows);
+  block.append(tools, chips, sheet.element, note, count, rows);
   return block;
 };

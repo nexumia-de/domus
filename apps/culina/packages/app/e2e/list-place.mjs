@@ -13,7 +13,7 @@
 // meanwhile in another tab (the filter now "Main course", the dessert gone): no error, a row in the
 // band has the focus. Chromium only; no screen reader, no real phone, no touch scrolling (the page
 // is scrolled by script).
-import { check, watch } from './harness.mjs';
+import { check, inSheet, openSheet, watch } from './harness.mjs';
 import { open } from './editor-helpers.mjs';
 
 const near = (a, b) => Math.abs(a - b) <= 1;
@@ -207,8 +207,7 @@ export const listPlace = async (browser, server) => {
   await dishReady();
   const other = await context.newPage();
   await open(other, server.origin, 'cook');
-  const fold = other.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
+  await openSheet(other);
   await other.getByLabel('Course', { exact: true }).selectOption({ label: 'Main course' });
   await other.close();
   await page.goBack();
@@ -226,7 +225,7 @@ export const listPlace = async (browser, server) => {
 };
 
 const openFilterAndReset = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
-  await page.getByLabel('Course', { exact: true }).selectOption({ label: 'Any course' });
+  await inSheet(page, () =>
+    page.getByLabel('Course', { exact: true }).selectOption({ label: 'Any course' }),
+  );
 };

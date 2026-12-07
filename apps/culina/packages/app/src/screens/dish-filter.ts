@@ -110,7 +110,8 @@ export const tick = (
   return choice;
 };
 
-const without = (filter: DishFilter, key: keyof DishFilter): DishFilter =>
+/** The filter without one of its choices; a chip of Cook's list drops its choice by it. */
+export const without = (filter: DishFilter, key: keyof DishFilter): DishFilter =>
   Object.fromEntries(Object.entries(filter).filter(([k]) => k !== key)) as DishFilter;
 
 export interface DishFilterOptions {

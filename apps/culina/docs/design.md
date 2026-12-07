@@ -217,7 +217,7 @@ source at the foot) and the quiet Keep button of the dish screen.
 The Notebook's Dishes use the same pane (`src/screens/notebook-list.ts`): own
 dishes, then the shipped ones by name, the search and **From**; under the title
 "Add a dish" and "Put a dish together at random". It has none of Cook's
-controls (the folded filter, the switch, the order), so the two screens do not
+controls (the Filter button and its sheet), so the two screens do not
 look alike: Cook is for choosing what to cook, the Notebook for keeping and
 changing.
 
@@ -225,14 +225,27 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top: the h1 and a quiet 44 px button "What is there" (the
-stock) on one line, wrapping under it when the line is too narrow; the search;
-the tick "Only with what I have" (the 44 px tick of the filter); the select
-"Order" (by name, Use up first; 44 px, in the `.cook-filters` grid); the
-folded dish filter; the count and the rows of the one list, whose quiet line
-adds "uses the Leek with 1 day left" in the order Use up first; then "Start
-from one ingredient", closed. At 360 x 720 the first row is above the bar
-with the filter folded. **What uses <ingredient>** keeps the finder's look:
+and no views at the top (issue 102): the h1 in the frame's header; one row
+with "Cooking now" and a quiet 44 px button "What is there" (the stock); the
+one-time staples offer as one line (a quiet "Set up your staples" on
+`--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
+with the search field (its label read, not shown: the placeholder says it)
+and the **Filter** button (a line icon, the word and, while choices are
+active, their number in an `--accent` pill); under it the active choices as
+chips (`.filter-chips`, the look of the pan's chips in Cooking now: a pill
+with the name and a ×, 44 px high, a tap drops the choice; an order other
+than by name is a chip too); the count and the rows of the one list, whose
+quiet line adds "uses the Leek with 1 day left" in the order Use up first;
+then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
+modal `<dialog>`: from the bottom at full width on a phone, a centred panel
+of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
+`--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
+with what I have", the select "Order" and the dish filter's selects and
+ticks; only this body scrolls; at its foot "Show all" (while a choice is
+active) and "Show <n> dishes" (primary), which closes it. The list behind
+it follows every change at once. At 360 x 720 the first dish (an idea, else
+the first row) starts in the upper half of the screen, the staples offer
+still showing (`e2e/dish-browse.mjs`). **What uses <ingredient>** keeps the finder's look:
 the date, the two selects of the finder (44 px, one grid), then two groups
 under an h2 each, "Dishes" and "Components and ratios", in the `.rows`
 style: name, a quiet origin or kind word and status as text, then the reason
@@ -243,8 +256,10 @@ first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
 on top, [behaviour](behaviour.md#todays-ideas)).
 
 **Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
-link of one button's height on its own row under Cook's title row (the name
-and a muted line), and on its screen the title and the back arrow in the
+link under the title, the first in its row and as wide as the row leaves
+beside "What is there" (the name and a muted line; owner's answer A on issue
+19 kept it its own link, issue 102 put "What is there" beside it), and on its
+screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line
 saying so), the buttons "Save as dish" (primary) and "Start over", the
@@ -254,10 +269,7 @@ quiet text names the effects nothing brings yet, then the
 search field, the list under "What fits": `.rows` with one button per
 ingredient, the name and the band in words in one line, then muted lines for
 what it goes with, "✓ Proven together with …" and when it goes in. The band
-is words, not colour. `styles/cook.css`. Cook's first result is on the
-first screen at 360 x 720 once the staples offer is answered; while the
-offer shows, the entry pushes it below the bar (owner's answer A on issue
-19).
+is words, not colour. `styles/cook.css`.
 Screenshots: `docs/screenshots/cooking-now-*` (the owner's pan; `-list` the
 ranked list with its stage lines).
 
@@ -276,10 +288,16 @@ sticks above the bottom navigation** (`.cook-buttons`: `--surface`, a `--border`
 two-line German labels); the technique note is a box with
 `--accent-soft` and a `--border` outline, its "why" behind a 44 px summary; a handling note is the same box under it, no louder. "Instead" is a quiet 44 px button in the second column of a line; its panel spans the line and holds one outlined card per replacement. The
 dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside Cook's list (`.split`, `.cook-pane`), as an own dish beside the Notebook's; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
-dish screen runs name, portions, ingredients, "Cook step by step", method, and
+dish screen runs name, portions, ingredients, method, the day it was last
+cooked with "Cooked today" and the verdict, and
 then Nutrition per portion and Source, each a closed `<details>`
 (`.foot-block`, 44 px summary) so that the ingredients are on the first screen
-at 360 x 720; Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
+at 360 x 720. **"Cook step by step"**, the page's main action, stands in a bar
+that sticks above the bottom navigation like Cooking's Back and Next
+(`.dish-cook-bar`: `--surface`, a `--border` line on top, a primary button of
+56 px across the width; from 720 px at the foot of the dish's column), so that
+it is on every screen of the page (issue 102); a dish without steps has no
+bar. Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
 plain list. What was left out of the nutrition is a second `<details>` inside it. The whole recipe is a `<details>` too. Nutrition is a two-column list (names left, numbers right, bold, a `--divider` line between rows) in plain text colour: no colour, bar or icon carries a meaning. Tokens only, in
 `styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`.
 

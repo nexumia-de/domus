@@ -9,14 +9,12 @@
   margin: 0 0 var(--sp-2);
 }
 
-/* The folded filter: one line, a 44 px target, naming the active choices. The same look for the
-   folds of the random pick and of the dish editor's "What it is like" (screens/fold.ts). */
-.dish-filter-fold,
+/* A fold: one line, a 44 px target, naming the active choices: the random pick's filter and the
+   dish editor's "What it is like" (screens/fold.ts). */
 .fold {
   margin: 0 0 var(--sp-2);
 }
 
-.dish-filter-summary,
 .fold-summary {
   display: flex;
   flex-wrap: wrap;
@@ -31,13 +29,11 @@
   list-style: none;
 }
 
-.dish-filter-summary::-webkit-details-marker,
 .fold-summary::-webkit-details-marker {
   display: none;
 }
 
 /* The chevron that says the line opens: right when folded, down when open. */
-.dish-filter-summary::before,
 .fold-summary::before {
   content: '';
   flex: none;
@@ -49,17 +45,14 @@
   transform: rotate(-45deg);
 }
 
-.dish-filter-fold[open] .dish-filter-summary::before,
 .fold[open] > .fold-summary::before {
   transform: rotate(45deg);
 }
 
-.dish-filter-summary-name,
 .fold-name {
   font-weight: 600;
 }
 
-.dish-filter-summary-choices,
 .fold-choices {
   min-width: 0;
   color: var(--text-muted);
@@ -67,9 +60,122 @@
   overflow-wrap: anywhere;
 }
 
-.dish-filter-fold[open] .dish-filter-summary,
 .fold[open] > .fold-summary {
   margin-bottom: var(--sp-2);
+}
+
+/* Cook's list (issue 102): the search and the Filter button in one row, the active choices as chips
+   under it; the button opens the sheet. */
+.dish-list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+}
+
+.dish-list-tools .dish-search-wrap {
+  flex: 1 1 10rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.dish-filter-open {
+  flex: none;
+  padding-inline: var(--sp-3);
+}
+
+.dish-filter-open-count:empty {
+  display: none;
+}
+
+.dish-filter-open-count {
+  min-width: 1.5em;
+  padding: 0 var(--sp-1);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-sm);
+}
+
+/* The sheet: from the bottom on a phone, a centred panel from 720 px. Only its body scrolls. */
+.filter-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.filter-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-sheet::backdrop {
+  background: var(--scrim);
+}
+
+.filter-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-2) 0 var(--sp-4);
+}
+
+.filter-sheet-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.filter-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.filter-sheet-foot {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+}
+
+.filter-sheet-foot .btn {
+  flex: 1 1 0;
+  padding-inline: var(--sp-2);
+}
+
+.filter-sheet-foot .filter-sheet-show {
+  flex-grow: 2;
+}
+
+.filter-sheet-body .cook-have-row {
+  margin-bottom: var(--sp-3);
+}
+
+.filter-sheet-foot .btn[hidden] {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .filter-sheet {
+    width: min(36rem, calc(100% - 2 * var(--sp-5)));
+    margin: auto;
+    border-radius: var(--radius);
+  }
+}
+
+.icon-btn {
+  padding: var(--sp-2);
+  border-color: transparent;
 }
 
 .dish-count {

@@ -6,7 +6,7 @@
 // Cook with their filter. "Only with what I have" and "Use up first" are in e2e/cook.mjs. No horizontal
 // scroll, 44 px targets, nothing focused on open, no console error. Not proved here: the real 48
 // shipped dishes, desktop width, German (the texts are the same keys), a real phone.
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, openSheet, watch } from './harness.mjs';
 import { openWith, PAN, SECOND } from './classics-fixture.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { seed } from './seed.mjs';
@@ -21,11 +21,9 @@ const ALL = [...byName([PAN.name.en, ...OWN]), SECOND.name.en];
 
 const names = (page) => page.locator('.dish-rows .entry-name').allInnerTexts();
 const count = (page) => page.locator('.dish-count').innerText();
-/** Opens the folded filter (a `<details>`) when it is closed. */
+/** Opens the sheet of Cook's list (filter and order) when it is closed. */
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if ((await fold.count()) > 0 && !(await fold.evaluate((d) => d.open)))
-    await fold.locator('summary').click();
+  await openSheet(page);
 };
 const choose = async (page, name, option) => {
   await openFilter(page);
@@ -146,6 +144,7 @@ export const dishBrowse = async (browser, server) => {
     `${label}: nothing found says so`,
   );
   await layout(page, 'nothing found');
+  await closeSheet(page);
   await page.getByRole('button', { name: 'Show all' }).click();
   check(same(await names(page), ALL), `${label}: Show all empties the filter`);
   check(
@@ -176,29 +175,28 @@ export const dishBrowse = async (browser, server) => {
     `${label}: #/start is Cook with the same choice and list (${hashOf(page)}: ${await names(page)})`,
   );
   await choose(page, 'Cuisine', { label: 'Any cuisine' });
-  // The first screen of Cook as it opens, the filter folded behind its summary line (the fold's
-  // purpose, docs/design.md): the switch, the order, the filter and the first result above the bar.
-  // Unfolded, the filter's own controls take that room (this check measured Start unfolded until
-  // Cook added the switch and the order: docs/decisions/cook-screen.md). Measured with the one-time
-  // staples offer answered: until then the first result may sit below the bar (owner's answer A on
-  // issue 19, 2026-12-04: the way to "Cooking now" has its own row under the title).
+  // The first screen of Cook as it opens (issue 102): "Cooking now" and "What is there" in one row,
+  // the staples offer in one line, then the search and the Filter button in one row; the filter's
+  // controls are in the sheet. The first dish (an idea for today, else the first row of the list)
+  // starts in the upper half of the screen, with the one-time staples offer still showing.
+  const sheet = page.locator('dialog.filter-sheet');
+  await closeSheet(page);
+  check(
+    !(await sheet.evaluate((d) => d.open)),
+    `${label}: the sheet is closed before the first screen is measured`,
+  );
+  const firstDish = page.locator('.idea-row, .dish-row').first();
+  const top = await firstDish.boundingBox();
+  const height = page.viewportSize()?.height ?? 0;
+  check(
+    top !== null && top.y < height / 2,
+    `${label}: Cook's first dish starts in the upper half of the screen (${top?.y} of ${height}, staples offer ${await page.locator('.staples-offer').count()})`,
+  );
   const offer = page.locator('.staples-offer');
   if ((await offer.count()) > 0) {
     await offer.getByRole('button').click();
     await offer.waitFor({ state: 'detached' });
   }
-  const fold = page.locator('details.dish-filter-fold');
-  if (await fold.evaluate((d) => d.open)) await fold.locator('summary').click();
-  check(
-    !(await fold.evaluate((d) => d.open)),
-    `${label}: the filter is folded before the first screen is measured`,
-  );
-  const first = await page.locator('.dish-row').first().boundingBox();
-  const bar = await page.locator('.app-nav').boundingBox();
-  check(
-    first !== null && bar !== null && first.y + first.height <= bar.y,
-    `${label}: Cook shows the first result on its first screen (${first?.y} + ${first?.height} / ${bar?.y})`,
-  );
   // The Notebook's Dishes: the own dishes for editing and building on, one plain list; no shipped
   // dish (they are on Cook, docs/decisions/sauces-are-parts.md), no dish filter, nothing of Cook.
   await openWith(page, origin, 'dishes');
@@ -207,7 +205,7 @@ export const dishBrowse = async (browser, server) => {
     same(await page.locator('.notebook-row-own .entry-name').allInnerTexts(), OWN) &&
       (await page.locator('.notebook-row-shipped').count()) === 0 &&
       (await page.getByLabel('From').count()) === 0 &&
-      (await page.locator('.dish-row, .dish-filter-fold, .cook-order-row').count()) === 0 &&
+      (await page.locator('.dish-row, .dish-filter-open, .cook-order-row').count()) === 0 &&
       (await page.getByRole('link', { name: 'Add a dish' }).count()) === 1 &&
       (await page.getByRole('link', { name: 'Put a dish together at random' }).count()) === 1,
     `${label}: the Notebook's Dishes list the own dishes only, with "Add a dish" and the random pick, without a choice of origin or the dish filter`,
@@ -264,6 +262,7 @@ export const backToList = async (browser, origin) => {
   await page.getByLabel('Without meat and fish').check();
   const before = await page.evaluate(() => localStorage.getItem('culina.dishes'));
   const shownBefore = await names(page);
+  await closeSheet(page);
   await page.locator('.dish-row', { hasText: PAN.name.en }).click();
   await page.getByRole('heading', { level: 1, name: PAN.name.en }).waitFor();
   const back = page.locator('header a[aria-label="Back to the list"]');
@@ -289,6 +288,7 @@ export const backToList = async (browser, origin) => {
   // without meat, so that choice is dropped first.)
   await openFilter(page);
   await page.getByLabel('Without meat and fish').uncheck();
+  await closeSheet(page);
   await page.locator('.dish-row-own').first().click();
   await page.locator('header h1').waitFor();
   await page.locator('header a[aria-label="Back to the list"]:visible').click();

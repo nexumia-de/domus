@@ -87,3 +87,23 @@ export const until = async (what, read, wanted, tries = 200) => {
   }
   throw new Error(`${what} did not come`);
 };
+
+/** Opens the sheet of Cook's list (filter and order, issue 102) when it is closed. */
+export const openSheet = async (page) => {
+  const sheet = page.locator('dialog.filter-sheet');
+  if (!(await sheet.evaluate((d) => d.open))) await page.locator('.dish-filter-open').click();
+};
+
+/** Closes the sheet of Cook's list with its last button, when it is open. */
+export const closeSheet = async (page) => {
+  const sheet = page.locator('dialog.filter-sheet');
+  if ((await sheet.count()) > 0 && (await sheet.evaluate((d) => d.open)))
+    await page.locator('.filter-sheet-show').click();
+};
+
+/** Does `work` with the sheet of Cook's list open and closes it again. */
+export const inSheet = async (page, work) => {
+  await openSheet(page);
+  await work();
+  await closeSheet(page);
+};
