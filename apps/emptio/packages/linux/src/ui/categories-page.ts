@@ -1,5 +1,5 @@
-// The categories of the shown space: a switch shows or hides a starting one,
-// the name is edited in place, an own one can be removed, and a new one added.
+// The categories of the shown space: a switch shows or hides a starting one, the pencil edits
+// the name in place, an own one can be removed, and a new one added.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import {
@@ -10,12 +10,12 @@ import {
   setCategoryHidden,
   type Category,
 } from '@emptio/app/core';
-import { editOnTap } from '@nexumia-de/gjs';
 import type { Page, Ui } from './context';
+import { editInPlace, keepScroll } from './edit-in-place';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function categoriesPage(ui: Ui): Page {
-  const { app, t } = ui;
+  const { app, t, n } = ui;
   const view = new Adw.ToolbarView();
   view.add_top_bar(new Adw.HeaderBar());
   const page = new Adw.NavigationPage({ title: t.categories.title, child: view });
@@ -37,73 +37,118 @@ export function categoriesPage(ui: Ui): Page {
     if (done === undefined) ui.toast(t.failure.write);
   };
 
-  function row(category: Category): any {
-    // A drag that starts on a name scrolls the list; only a tap edits it.
-    const line = editOnTap(
-      new Adw.EntryRow({
-        title: category.hidden ? `${t.entry.name} (${t.categories.hidden})` : t.entry.name,
-        text: category.name,
-        show_apply_button: true,
-      }),
+  function hideSwitch(category: Category): any {
+    const shown = new Gtk.Switch({
+      active: !category.hidden,
+      valign: Gtk.Align.CENTER,
+      tooltip_text: category.hidden ? t.categories.show : t.categories.hide,
+    });
+    shown.update_property(
+      [Gtk.AccessibleProperty.LABEL],
+      [`${category.name}: ${t.categories.show}`],
     );
-    line.connect('apply', () => {
-      const text: string = line.get_text();
+    shown.connect('notify::active', () => {
+      const hidden = !shown.get_active();
       void app
         .act((deps, spaceId) =>
-          renameCategory(deps, spaceId, category.id, text, category.starting).then(() => true),
+          setCategoryHidden(deps, spaceId, category.id, hidden).then(() => true),
         )
         .then(failed);
     });
-    if (category.id === 'other') return line;
-    if (category.starting) {
-      const shown = new Gtk.Switch({
-        active: !category.hidden,
-        valign: Gtk.Align.CENTER,
-        tooltip_text: category.hidden ? t.categories.show : t.categories.hide,
+    return shown;
+  }
+
+  function removeButton(category: Category): any {
+    const remove = new Gtk.Button({
+      icon_name: 'user-trash-symbolic',
+      valign: Gtk.Align.CENTER,
+      tooltip_text: t.categories.remove,
+      css_classes: ['flat', 'emptio-target'],
+    });
+    remove.update_property(
+      [Gtk.AccessibleProperty.LABEL],
+      [`${category.name}: ${t.categories.remove}`],
+    );
+    remove.connect('clicked', () => {
+      void app
+        .act((deps, spaceId) => removeCategory(deps, spaceId, category.id).then(() => true))
+        .then((done) => {
+          if (done === undefined) return ui.toast(t.failure.write);
+          ui.toast(t.categories.removed(category.name));
+        });
+    });
+    return remove;
+  }
+
+  function row(category: Category): any {
+    // A plain row: a drag that starts on it scrolls the list. Only the pencil makes the name a
+    // field (issue 162).
+    const line = new Adw.ActionRow({
+      title: category.name,
+      use_markup: false,
+      subtitle: category.hidden ? n.categories.hidden : '',
+    });
+    const pencil = new Gtk.Button({
+      icon_name: 'document-edit-symbolic',
+      valign: Gtk.Align.CENTER,
+      tooltip_text: t.categories.rename,
+      css_classes: ['flat', 'emptio-target'],
+    });
+    pencil.update_property(
+      [Gtk.AccessibleProperty.LABEL],
+      [`${category.name}: ${t.categories.rename}`],
+    );
+    pencil.connect('clicked', () => {
+      const field = new Adw.EntryRow({
+        title: t.entry.name,
+        text: category.name,
+        show_apply_button: true,
       });
-      shown.update_property(
-        [Gtk.AccessibleProperty.LABEL],
-        [`${category.name}: ${t.categories.show}`],
+      editInPlace(
+        line,
+        field,
+        (text) => {
+          void app
+            .act((deps, spaceId) =>
+              renameCategory(deps, spaceId, category.id, text, category.starting).then(() => true),
+            )
+            .then(failed);
+        },
+        pencil,
       );
-      shown.connect('notify::active', () => {
-        const hidden = !shown.get_active();
-        void app
-          .act((deps, spaceId) =>
-            setCategoryHidden(deps, spaceId, category.id, hidden).then(() => true),
-          )
-          .then(failed);
-      });
-      line.add_suffix(shown);
-    } else {
-      const remove = new Gtk.Button({
-        icon_name: 'user-trash-symbolic',
-        valign: Gtk.Align.CENTER,
-        tooltip_text: t.categories.remove,
-        css_classes: ['flat', 'emptio-target'],
-      });
-      remove.update_property(
-        [Gtk.AccessibleProperty.LABEL],
-        [`${category.name}: ${t.categories.remove}`],
-      );
-      remove.connect('clicked', () => {
-        void app
-          .act((deps, spaceId) => removeCategory(deps, spaceId, category.id).then(() => true))
-          .then((done) => {
-            if (done === undefined) return ui.toast(t.failure.write);
-            ui.toast(t.categories.removed(category.name));
-          });
-      });
-      line.add_suffix(remove);
+    });
+    // A starting category can be hidden, an own one removed; the last one neither.
+    const own: any[] = [];
+    if (category.id !== 'other') {
+      own.push(category.starting ? hideSwitch(category) : removeButton(category));
     }
+    // Last, so the pencils of all rows are one column.
+    own.push(pencil);
+    for (const control of own) line.add_suffix(control);
+    controls.set(category.id, own);
     return line;
   }
 
+  /** Each row's switch or remove button and its pencil, by category. */
+  const controls = new Map<string, any[]>();
   let shown = '';
   function update(): void {
     const categories = categoriesOf(app.state().changes, ui.lang, t.categories.unnamed);
     const signature = JSON.stringify(categories);
     if (signature === shown) return;
     shown = signature;
+    // The rows are made again; the focus goes to the same control of the same category, and the
+    // list stays where it was scrolled to.
+    let focused: [string, number] | undefined;
+    for (const [id, own] of controls) {
+      const at = own.findIndex((control) => control.has_focus);
+      if (at >= 0) focused = [id, at];
+    }
+    keepScroll(body, () => rebuild(categories, focused));
+  }
+
+  function rebuild(categories: Category[], focused: [string, number] | undefined): void {
+    controls.clear();
     for (let child = body.get_first_child(); child !== null; child = body.get_first_child()) {
       body.remove(child);
     }
@@ -111,16 +156,23 @@ export function categoriesPage(ui: Ui): Page {
     for (const category of categories) group.add(row(category));
     body.append(group);
 
-    const fresh = editOnTap(
-      new Adw.EntryRow({ title: t.categories.addLabel, show_apply_button: true }),
-    );
-    fresh.connect('apply', () => {
-      const text: string = fresh.get_text();
-      void app.act((deps, spaceId) => addCategory(deps, spaceId, text)).then(failed);
+    const fresh = new Adw.ButtonRow({
+      title: n.categories.add,
+      start_icon_name: 'list-add-symbolic',
+    });
+    fresh.connect('activated', () => {
+      const field = new Adw.EntryRow({ title: t.categories.addLabel, show_apply_button: true });
+      editInPlace(
+        fresh,
+        field,
+        (text) => void app.act((deps, spaceId) => addCategory(deps, spaceId, text)).then(failed),
+        fresh,
+      );
     });
     const adding = new Adw.PreferencesGroup();
     adding.add(fresh);
     body.append(adding);
+    if (focused !== undefined) controls.get(focused[0])?.[focused[1]]?.grab_focus();
   }
 
   update();
