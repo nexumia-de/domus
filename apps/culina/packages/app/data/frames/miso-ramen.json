@@ -12,7 +12,14 @@
   "slots": [
     {
       "role": "soup",
-      "parts": ["miso-ramen-no-supu"]
+      "parts": ["miso-ramen-no-supu"],
+      "why": {
+        "text": {
+          "en": "It is the soul of the bowl: a savoury, deep broth with garlic and ginger.",
+          "de": "Sie ist die Seele der Schüssel: eine herzhafte, tiefe Brühe mit Knoblauch und Ingwer."
+        },
+        "technique": "simmer"
+      }
     },
     {
       "role": "starch",
@@ -20,11 +27,25 @@
       "amount": {
         "value": 400,
         "unit": "g"
+      },
+      "why": {
+        "text": {
+          "en": "It is the body that makes the soup a meal and carries the broth.",
+          "de": "Sie sind der Körper, der die Suppe zur Mahlzeit macht und die Brühe trägt."
+        },
+        "technique": "boil"
       }
     },
     {
       "role": "garnish",
-      "parts": ["yude-tamago"]
+      "parts": ["yude-tamago"],
+      "why": {
+        "text": {
+          "en": "It brings richness and a soft yolk that melts into the broth.",
+          "de": "Es bringt Fülle und ein weiches Eigelb, das in die Brühe läuft."
+        },
+        "technique": "boil"
+      }
     },
     {
       "role": "crunch",
@@ -32,7 +53,56 @@
       "amount": {
         "value": 4,
         "unit": "count"
+      },
+      "why": {
+        "text": {
+          "en": "It brings a fresh, sharp bite on top of the warm bowl.",
+          "de": "Sie bringt einen frischen, scharfen Biss auf der warmen Schüssel."
+        },
+        "technique": "knife-cuts"
       }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "umami", "hot"],
+    "text": {
+      "en": "Taste the broth before it meets the noodles. If it tastes flat, stir in 1 teaspoon of miso (about 0.5 g of salt) at a time, off the heat; if it tastes thin, add 1/2 teaspoon of soy sauce. For heat, add 1/4 teaspoon of chilli flakes per bowl.",
+      "de": "Die Brühe probieren, bevor sie auf die Nudeln kommt. Schmeckt sie flach, bei abgeschaltetem Herd jeweils 1 Teelöffel Miso (etwa 0,5 g Salz) einrühren; schmeckt sie dünn, ½ Teelöffel Sojasauce zugeben. Für Schärfe ¼ Teelöffel Chiliflocken pro Schüssel zugeben."
+    }
+  },
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the broth ahead?",
+        "de": "Kann ich die Brühe vorkochen?"
+      },
+      "answer": {
+        "en": "Yes. Cool it within 1 hour and keep it 3 days in the fridge, without the noodles. Heat it until steaming, but do not let it boil, or the miso loses flavour.",
+        "de": "Ja. Innerhalb von 1 Stunde abkühlen und ohne die Nudeln 3 Tage im Kühlschrank aufbewahren. Erhitzen, bis sie dampft, aber nicht kochen, sonst verliert das Miso Aroma."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Why cook the noodles separately?",
+        "de": "Warum die Nudeln extra kochen?"
+      },
+      "answer": {
+        "en": "Their starch would make the broth cloudy and thick. Cook them in plenty of water, drain them, and put them into the bowls just before the broth.",
+        "de": "Ihre Stärke würde die Brühe trüb und dick machen. In reichlich Wasser kochen, abgießen und erst kurz vor der Brühe in die Schüsseln geben."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How long do the eggs keep?",
+        "de": "Wie lange halten sich die Eier?"
+      },
+      "answer": {
+        "en": "Peeled, soft-boiled eggs keep 1 day in the fridge in a closed box. Boil them fresh if you can: 6½ to 7 minutes, then 5 minutes in cold water.",
+        "de": "Geschälte, weich gekochte Eier halten sich 1 Tag im Kühlschrank in einer verschlossenen Dose. Besser frisch kochen: 6½ bis 7 Minuten, dann 5 Minuten in kaltem Wasser."
+      },
+      "judgement": true
     }
   ],
   "note": {

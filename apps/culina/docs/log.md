@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-07 (what a frame says, issue 71)
+
+- **Built** ([format](classic-format.md#what-a-frame-says), [behaviour](behaviour.md#what-a-frame-says), [frameworks](decisions/frameworks.md) point 2): a frame file says per slot why it is there and its technique (`why`), the last step "Taste and adjust" with its levers (`taste`), two or three named combinations (`combinations`, a frame with a choice only) and up to four questions, each marked as the app's judgement or sourced (`questions`). The build (`frame-texts.mjs`) carries them into the base as `framework` (`classic.schema.json`, `ClassicFramework` of the engine) and refuses a combination naming a filling its slot lacks, a technique that does not exist and a question without a source or judgement mark, each with its reason.
+- **The fourteen frames** got the texts in English and German, written by an AI model as the project's own and read once more by another agent, which changed about 40 things; the lead then changed six more (the grain salad's answers on keeping, warm or cold and another grain; a chicken the rice bowl does not offer; "scharf" for sharp in two German texts). The entry in the root [reviews](../../../docs/reviews.md).
+- **Dish screen** (web): the combinations as pressed buttons at the top of "Choose what goes in", "What each part brings" with a link to the technique's page, "Taste and adjust" as the last step of the method and of cooking step by step (its lines are the dish's lines that bring a lever, by the [taste-effect table](taste-effects.md)), the questions behind a tap each under the method. Screenshots `docs/screenshots/frame-texts-*.png`, `frame-questions-*.png`; `framework-choice-360x720-light.png` shows the combinations now.
+- **Tests**: `test/frame-texts.test.ts`, `e2e/frame-texts.mjs` (English and German at 360 px); the thirteen older frames are still pinned byte for byte without their `framework` (`test/frame-options.test.ts`).
+- **Left**: the native Linux app shows none of it (issue [153](https://github.com/nexumia-de/domus/issues/153)); nobody cooked any frame.
+
 ## 2026-12-07 (wrangler 4.171.0, pull request 149)
 
 - **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.171.0, the version `tools/wrangler/package.json` pins; it still said 4.158.0 after three Dependabot bumps. Licence unchanged (MIT OR Apache-2.0). `wrangler@4.171.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs as 4.168.0 does; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).

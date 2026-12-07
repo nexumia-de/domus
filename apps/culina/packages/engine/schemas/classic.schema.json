@@ -248,6 +248,110 @@
     },
     "note": {
       "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+    },
+    "framework": {
+      "description": "A frame only, composed by the build from its frame file (docs/classic-format.md, What a frame says): why each slot is there and its technique, the last step taste and adjust, named combinations of fillings, questions with answers.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "why": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["slot", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "slot": { "type": "integer", "minimum": 0 },
+              "text": {
+                "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+              },
+              "technique": {
+                "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id"
+              }
+            }
+          }
+        },
+        "taste": {
+          "type": "object",
+          "required": ["levers", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "levers": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["sour", "salty", "sweet", "bitter", "umami", "hot", "fresh", "fat"]
+              }
+            },
+            "text": {
+              "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+            }
+          }
+        },
+        "combinations": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["name", "choose"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+              },
+              "choose": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["slot", "component"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "slot": { "type": "integer", "minimum": 0 },
+                    "component": { "type": "string", "minLength": 1, "maxLength": 120 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["question", "answer"],
+            "additionalProperties": false,
+            "oneOf": [{ "required": ["judgement"] }, { "required": ["source"] }],
+            "properties": {
+              "question": {
+                "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+              },
+              "answer": {
+                "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/i18nText"
+              },
+              "judgement": { "const": true },
+              "source": {
+                "type": "object",
+                "required": ["title", "place", "sentence"],
+                "additionalProperties": false,
+                "properties": {
+                  "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+                  "place": { "type": "string", "minLength": 1, "maxLength": 200 },
+                  "url": { "type": "string", "pattern": "^https?://\\S+$", "maxLength": 500 },
+                  "licence": { "type": "string", "minLength": 1, "maxLength": 60 },
+                  "sentence": { "type": "string", "minLength": 1, "maxLength": 300 }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

@@ -1,0 +1,61 @@
+/* What a framework says on a frame's dish screen (src/screens/classics/framework-blocks.ts): the
+   named combinations inside "Choose what goes in", why each part is there, the questions. */
+.frame-combinations {
+  margin-bottom: var(--sp-3);
+}
+
+.frame-combinations .field-label {
+  margin: 0 0 var(--sp-1);
+}
+
+.frame-combinations .actions {
+  flex-wrap: wrap;
+}
+
+/* The combination the dish shows now: a check mark and a bar as well as colour. */
+.frame-combination[aria-pressed='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 calc(-1 * var(--sp-1)) 0 var(--accent);
+  font-weight: 700;
+}
+
+.frame-combination[aria-pressed='true']::before {
+  content: '✓ ';
+}
+
+.frame-why h2,
+.frame-questions h2 {
+  margin: var(--sp-4) 0 var(--sp-2);
+}
+
+.frame-why-list {
+  margin: 0;
+  padding-left: var(--sp-4);
+}
+
+.frame-why-list li {
+  margin-bottom: var(--sp-2);
+}
+
+.frame-why-technique .family-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+.frame-question {
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-question summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.frame-question p {
+  margin: 0 0 var(--sp-2);
+}

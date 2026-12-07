@@ -12,19 +12,120 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["tortillas-de-harina"]
+      "parts": ["tortillas-de-harina"],
+      "why": {
+        "text": {
+          "en": "It is the soft, warm wrapper with a little browning.",
+          "de": "Sie ist die weiche, warme Hülle mit etwas Röstaroma."
+        },
+        "technique": "roll-dough"
+      }
     },
     {
       "role": "main",
-      "parts": ["pollo-deshebrado-en-jitomate", "frijoles-refritos"]
+      "parts": ["pollo-deshebrado-en-jitomate", "frijoles-refritos"],
+      "why": {
+        "text": {
+          "en": "It is the savoury, filling heart of the taco.",
+          "de": "Sie ist das herzhafte, sättigende Herz des Tacos."
+        },
+        "technique": "simmer"
+      }
     },
     {
       "role": "sauce",
-      "parts": ["guacamole", "crema-de-limon"]
+      "parts": ["guacamole", "crema-de-limon"],
+      "why": {
+        "text": {
+          "en": "It brings cool creaminess and richness that tames the heat.",
+          "de": "Sie bringt kühle Cremigkeit und Fülle, die die Schärfe zähmt."
+        }
+      }
     },
     {
       "role": "acid",
-      "parts": ["pico-de-gallo"]
+      "parts": ["pico-de-gallo"],
+      "why": {
+        "text": {
+          "en": "It brings fresh juice, acid and a little heat.",
+          "de": "Sie bringt frischen Saft, Säure und etwas Schärfe."
+        },
+        "technique": "knife-cuts"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "hot", "fat"],
+    "text": {
+      "en": "Taste a filled taco. If it tastes flat, add salt a pinch (about 0.5 g) at a time to the salsa; if it tastes heavy, squeeze over 1 teaspoon of lime juice. Add 1/2 teaspoon of chopped jalapeño per taco for more heat.",
+      "de": "Einen gefüllten Taco probieren. Schmeckt er flach, der Salsa jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt er schwer, 1 Teelöffel Limettensaft darüberträufeln. Für mehr Schärfe ½ Teelöffel gehackte Jalapeño pro Taco zugeben."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Chicken with lime cream",
+        "de": "Hähnchen mit Limettencreme"
+      },
+      "choose": {
+        "main": "pollo-deshebrado-en-jitomate",
+        "sauce": "crema-de-limon"
+      }
+    },
+    {
+      "name": {
+        "en": "Chicken with avocado",
+        "de": "Hähnchen mit Avocado"
+      },
+      "choose": {
+        "main": "pollo-deshebrado-en-jitomate",
+        "sauce": "guacamole"
+      }
+    },
+    {
+      "name": {
+        "en": "Beans with avocado",
+        "de": "Bohnen mit Avocado"
+      },
+      "choose": {
+        "main": "frijoles-refritos",
+        "sauce": "guacamole"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the filling ahead?",
+        "de": "Kann ich die Füllung vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. The chicken and the beans keep 2 to 3 days in the fridge; heat them until steaming. The salsa is best the same day, the guacamole within 1 hour.",
+        "de": "Ja. Hähnchen und Bohnen halten sich 2 bis 3 Tage im Kühlschrank; erhitzen, bis sie dampfen. Die Salsa schmeckt am selben Tag am besten, die Guacamole innerhalb von 1 Stunde."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How do I keep the tortillas warm?",
+        "de": "Wie halte ich die Tortillas warm?"
+      },
+      "answer": {
+        "en": "Stack them in a cloth right out of the pan; they stay soft for about 30 minutes. Reheat bought or stored ones in a dry pan, 20 seconds per side.",
+        "de": "Direkt aus der Pfanne in einem Tuch stapeln; sie bleiben etwa 30 Minuten weich. Gekaufte oder aufbewahrte in der trockenen Pfanne aufwärmen, 20 Sekunden pro Seite."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How many tacos per person?",
+        "de": "Wie viele Tacos pro Person?"
+      },
+      "answer": {
+        "en": "Two to three: the recipe makes 8 tortillas for 4 people, two each. For three each, make 1½ times the dough.",
+        "de": "Zwei bis drei: Das Rezept gibt 8 Tortillas für 4 Personen, also zwei pro Person. Für drei pro Person den Teig 1½-fach ansetzen."
+      },
+      "judgement": true
     }
   ],
   "note": {

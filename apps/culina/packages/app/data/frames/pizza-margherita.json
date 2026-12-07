@@ -12,7 +12,14 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["impasto-per-pizza"]
+      "parts": ["impasto-per-pizza"],
+      "why": {
+        "text": {
+          "en": "It is the base: a thin, chewy dough with a browned, airy rim.",
+          "de": "Er ist die Grundlage: ein dünner, zäher Teig mit gebräuntem, luftigem Rand."
+        },
+        "technique": "proof-yeast"
+      }
     },
     {
       "role": "sauce",
@@ -20,6 +27,12 @@
       "amount": {
         "value": 250,
         "unit": "g"
+      },
+      "why": {
+        "text": {
+          "en": "It brings sweetness and gentle acid, and moisture to the dough.",
+          "de": "Sie bringt Süße und milde Säure und gibt dem Teig Feuchtigkeit."
+        }
       }
     },
     {
@@ -28,6 +41,12 @@
       "amount": {
         "value": 250,
         "unit": "g"
+      },
+      "why": {
+        "text": {
+          "en": "It brings melting, milky richness.",
+          "de": "Er bringt zart schmelzende, milchige Fülle."
+        }
       }
     },
     {
@@ -36,7 +55,55 @@
       "amount": {
         "value": 10,
         "unit": "g"
+      },
+      "why": {
+        "text": {
+          "en": "It brings scent and a fresh green note after the heat.",
+          "de": "Es bringt Duft und eine frische grüne Note nach der Hitze."
+        }
       }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "fat"],
+    "text": {
+      "en": "Taste the tomato sauce on its own before spreading it. If it tastes flat, stir in a pinch of salt (about 0.5 g); if it tastes sharp, add 1/2 teaspoon of sugar. After baking, add 1 teaspoon of olive oil over each pizza if it tastes dry.",
+      "de": "Die Tomatensauce vor dem Aufstreichen einzeln probieren. Schmeckt sie flach, eine Prise Salz (etwa 0,5 g) einrühren; ist sie sauer, ½ Teelöffel Zucker zugeben. Schmeckt die Pizza nach dem Backen trocken, 1 Teelöffel Olivenöl über jede Pizza träufeln."
+    }
+  },
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the dough ahead?",
+        "de": "Kann ich den Teig vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. After shaping the balls, keep them covered in the fridge for up to 2 days, then bring them out 1 hour before baking. The balls also freeze for 1 month.",
+        "de": "Ja. Nach dem Formen der Kugeln abgedeckt bis zu 2 Tage im Kühlschrank lassen und 1 Stunde vor dem Backen herausnehmen. Die Kugeln lassen sich auch 1 Monat einfrieren."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What if my oven does not get hot enough?",
+        "de": "Was, wenn mein Ofen nicht heiß genug wird?"
+      },
+      "answer": {
+        "en": "Use the highest setting, 250 °C or more, and heat the tray for 30 minutes. Bake on the lowest rack until the rim is browned, about 10 to 12 minutes.",
+        "de": "Die höchste Stufe, 250 °C oder mehr, nehmen und das Blech 30 Minuten vorheizen. Auf der untersten Schiene backen, bis der Rand braun ist, etwa 10 bis 12 Minuten."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Does the pizza keep?",
+        "de": "Hält sich die Pizza?"
+      },
+      "answer": {
+        "en": "Eat it fresh. Leftover slices keep 1 day in the fridge; reheat them in a hot pan for 3 minutes, until hot all through, not in a microwave.",
+        "de": "Frisch essen. Übrige Stücke halten 1 Tag im Kühlschrank; in einer heißen Pfanne 3 Minuten aufwärmen, bis sie durch und durch heiß sind, nicht in der Mikrowelle."
+      },
+      "judgement": true
     }
   ],
   "note": {

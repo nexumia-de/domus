@@ -485,6 +485,7 @@ export type {
   AmountWord,
   Classic,
   ClassicComponent,
+  ClassicFramework,
   ClassicKind,
   ClassicSource,
   ComponentFrom,
@@ -493,6 +494,7 @@ export type {
   ClassicUnit,
   Country,
   Course,
+  QuestionSource,
   Settled,
   SourceAmount,
 } from './classics/types';

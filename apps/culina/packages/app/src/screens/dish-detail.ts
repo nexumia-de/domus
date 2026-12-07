@@ -59,6 +59,7 @@ import { dishList } from './dish-list';
 import { favouriteToggle } from './favourite-toggle';
 import { cookedSection } from './dish-cooked';
 import { keepButton } from './classics/finish';
+import { combinationRow, questionsBlock, whyBlock } from './classics/framework-blocks';
 import { pointBlock } from './classics/learning-point';
 import { nutritionDetails } from './classics/nutrition-block';
 import { pairingDetails } from './classics/pairing-block';
@@ -322,10 +323,18 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     },
     offer: (portions, redraw) => handOverOffer(classic, portions, lang, redraw),
     afterIngredients: (_dish, redraw) => {
+      // A frame: why each part is there (docs/behaviour.md#what-a-frame-says), under the choice.
+      const why = whyBlock(classic, lang, techniques());
       const choices = fillingChoices(classic, lang);
-      if (choices.length === 0) return [];
+      if (choices.length === 0) return why === undefined ? [] : [why];
       const box = el('section', 'filling-choices');
       box.append(el('h2', undefined, t.fillingHeading));
+      const combinations = combinationRow(classic, lang, (k) => {
+        refillKeep();
+        redraw();
+        card.querySelector<HTMLElement>(`.frame-combination[data-combination="${k}"]`)?.focus();
+      });
+      if (combinations !== undefined) box.append(combinations);
       for (const choice of choices) {
         // The label wraps the control; the select is the field (44 px high), as on Cook's filter.
         const label = el('label', 'filling-choice');
@@ -349,7 +358,11 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
         label.append(el('span', 'field-label', roleLabel(choice.role)), select);
         box.append(label);
       }
-      return [box];
+      return why === undefined ? [box] : [box, why];
+    },
+    afterMethod: () => {
+      const questions = questionsBlock(classic, lang);
+      return questions === undefined ? [] : [questions];
     },
     cookHref: hashFor('classic', classic.id, 'cook'),
     likeKey: entryKey('shipped', classic.id),

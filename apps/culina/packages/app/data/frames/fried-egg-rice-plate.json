@@ -12,15 +12,86 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["bai-mi-fan"]
+      "parts": ["bai-mi-fan"],
+      "why": {
+        "text": {
+          "en": "It is the quiet base that takes up the juice of the pan.",
+          "de": "Er ist die ruhige Grundlage, die den Saft aus der Pfanne aufnimmt."
+        },
+        "technique": "cook-rice"
+      }
     },
     {
       "role": "main",
-      "parts": ["fanqie-chao-dan", "chao-shi-cai"]
+      "parts": ["fanqie-chao-dan", "chao-shi-cai"],
+      "why": {
+        "text": {
+          "en": "It is the hot, savoury centre of the plate, cooked in minutes over high heat.",
+          "de": "Es ist die heiße, herzhafte Mitte des Tellers, in Minuten bei starker Hitze gegart."
+        },
+        "technique": "saute"
+      }
     },
     {
       "role": "crunch",
-      "parts": ["pai-huanggua"]
+      "parts": ["pai-huanggua"],
+      "why": {
+        "text": {
+          "en": "It brings cool crunch and garlic against the warm stir-fry.",
+          "de": "Er bringt kühlen Biss und Knoblauch gegen das warme Pfannengericht."
+        }
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "umami", "sweet", "sour"],
+    "text": {
+      "en": "Taste the stir-fry with a spoon of rice. If it tastes flat, add 1 teaspoon of soy sauce (about 1 g of salt) at a time; if the tomato egg is sharp, add 1/2 teaspoon of sugar. If the plate tastes heavy, add 1 teaspoon of vinegar to the cucumber.",
+      "de": "Das Pfannengericht mit einem Löffel Reis probieren. Schmeckt es flach, jeweils 1 Teelöffel Sojasauce (etwa 1 g Salz) zugeben; ist das Tomaten-Ei sauer, ½ Teelöffel Zucker zugeben. Schmeckt der Teller schwer, 1 Teelöffel Essig an die Gurke geben."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Soft and sweet-sour",
+        "de": "Weich und süßsauer"
+      },
+      "choose": {
+        "main": "fanqie-chao-dan"
+      }
+    },
+    {
+      "name": {
+        "en": "Savoury, with bite",
+        "de": "Herzhaft, mit Biss"
+      },
+      "choose": {
+        "main": "chao-shi-cai"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I keep leftover rice for fried rice?",
+        "de": "Kann ich übrigen Reis für gebratenen Reis aufheben?"
+      },
+      "answer": {
+        "en": "Yes, if you cool it within 1 hour, spread out on a plate, and keep it in the fridge for at most 1 day. Heat it through until steaming and never warm it a second time.",
+        "de": "Ja, wenn er innerhalb von 1 Stunde ausgebreitet auf einem Teller abkühlt und höchstens 1 Tag kalt steht. Durcherhitzen, bis er dampft, und nie ein zweites Mal aufwärmen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I do the stir-fry ahead?",
+        "de": "Kann ich das Pfannengericht vorbereiten?"
+      },
+      "answer": {
+        "en": "Cut everything ahead, up to 1 day, but cook it just before serving: eggs and vegetables lose their texture when they stand. Dress the cucumber just before serving, after it has drained for 10 minutes.",
+        "de": "Alles bis zu 1 Tag vorher schneiden, aber erst kurz vor dem Essen garen: Ei und Gemüse verlieren beim Stehen ihre Textur. Die Gurke erst kurz vor dem Servieren anmachen, nachdem sie 10 Minuten abgetropft ist."
+      },
+      "judgement": true
     }
   ],
   "note": {

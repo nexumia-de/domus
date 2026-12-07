@@ -12,15 +12,78 @@
   "slots": [
     {
       "role": "main",
-      "parts": ["kofte"]
+      "parts": ["kofte"],
+      "why": {
+        "text": {
+          "en": "It is the centre: spiced, juicy köfte with a browned crust from the grill.",
+          "de": "Sie sind die Mitte: gewürzte, saftige Köfte mit gebräunter Kruste vom Grill."
+        },
+        "technique": "sear"
+      }
     },
     {
       "role": "starch",
-      "parts": ["bulgur-pilavi"]
+      "parts": ["bulgur-pilavi"],
+      "why": {
+        "text": {
+          "en": "It brings a nutty, soft grain that takes up the juices.",
+          "de": "Er bringt ein nussiges, weiches Getreide, das den Bratensaft aufnimmt."
+        },
+        "technique": "sweat"
+      }
     },
     {
       "role": "side",
-      "parts": ["coban-salatasi"]
+      "parts": ["coban-salatasi"],
+      "why": {
+        "text": {
+          "en": "It brings fresh crunch and acid against the rich meat.",
+          "de": "Er bringt frischen Biss und Säure gegen das reichhaltige Fleisch."
+        },
+        "technique": "knife-cuts"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour"],
+    "text": {
+      "en": "Fry a small test patty of the meat mixture before you shape the rest and taste it; add 1/4 teaspoon of salt at a time to the mixture. Taste the salad again before serving: add 1 teaspoon of lemon juice if it tastes flat.",
+      "de": "Vor dem Formen ein kleines Probestück aus der Fleischmasse braten und probieren; der Masse jeweils ¼ Teelöffel Salz zugeben. Den Salat vor dem Servieren noch einmal probieren: Schmeckt er flach, 1 Teelöffel Zitronensaft zugeben."
+    }
+  },
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the köfte ahead?",
+        "de": "Kann ich die Köfte vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. Shape them up to 1 day ahead and keep them covered in the fridge, or freeze them raw for up to 2 months. Cooked köfte keep 2 days in the fridge.",
+        "de": "Ja. Sie bis zu 1 Tag vorher formen und abgedeckt kalt stellen oder roh bis zu 2 Monate einfrieren. Gegarte Köfte halten sich 2 Tage im Kühlschrank."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What if I have no grill?",
+        "de": "Was, wenn ich keinen Grill habe?"
+      },
+      "answer": {
+        "en": "Use a heavy pan over high heat, or the oven grill at the top rack: 8 to 10 minutes, turned once. The köfte are done at 71 °C in the middle.",
+        "de": "Eine schwere Pfanne bei starker Hitze oder den Backofengrill auf der obersten Schiene verwenden: 8 bis 10 Minuten, einmal gewendet. Die Köfte sind bei 71 °C in der Mitte gar."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I cook the bulgur ahead?",
+        "de": "Kann ich den Bulgur vorkochen?"
+      },
+      "answer": {
+        "en": "Yes, up to 1 day. Cool it within 1 hour, keep it in the fridge and heat it with 2 tablespoons of water until it steams.",
+        "de": "Ja, bis zu 1 Tag vorher. Innerhalb von 1 Stunde abkühlen, kalt stellen und mit 2 Esslöffeln Wasser erhitzen, bis er dampft."
+      },
+      "judgement": true
     }
   ],
   "note": {
