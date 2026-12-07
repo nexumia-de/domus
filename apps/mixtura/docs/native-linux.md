@@ -64,11 +64,13 @@ language); the drinks' and ingredients' names are the built-in data's own
   only what the bottles at hand allow, in three groups (can make, with a
   substitute, missing one ingredient). Without that button each row says
   what it needs ("Can make", "With a substitute", "Missing 2"). The
-  search, the toggle **Can make** (a tick and the words) and the button
-  **Bottles** are in a bottom bar within reach of the thumb; both say
-  what they do in words, since a tooltip does not show on touch, and the
-  search takes the width left (at 360 px in German its placeholder is cut
-  to "Drinks suc…"). 60 rows per group at first, then "Show
+  search, the toggle **Can make** and the button **Bottles** are in a
+  bottom bar within reach of the thumb; both say what they do in words,
+  since a tooltip does not show on touch, and the search takes the width
+  left. Both are drawn raised, so they look alike while the toggle is
+  off; on, it is darker and shows a tick (a tick on an off toggle reads
+  as on). At 360 px in German the search's placeholder is cut to
+  "Drinks suc…" while the tick shows. 60 rows per group at first, then "Show
   more". Space name and sync status are the header's subtitle.
 - **Drink**: whether the bottles at hand allow it, its ingredients with
   amounts in the chosen units (substitutes, "optional" and notes in the

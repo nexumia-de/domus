@@ -51,15 +51,17 @@ export function drinksPage(ui: Ui, menu: any): Page {
   });
   search.update_property([Gtk.AccessibleProperty.LABEL], [t.drinks.search]);
   // Both buttons say what they do in words: a tooltip does not show on touch, and these are the
-  // most used controls of the app. The search field takes the width that is left.
+  // most used controls of the app. The search field takes the width that is left. A toolbar draws
+  // an icon button flat and a text button raised; the toggle is raised too, so both look alike
+  // while it is off, and it shows its tick only while it is on (a tick on an off toggle reads as on).
+  const tick = new Gtk.Image({ icon_name: 'object-select-symbolic', visible: false });
+  const onlyContent = new Gtk.Box({ spacing: 6, halign: Gtk.Align.CENTER });
+  onlyContent.append(tick);
+  onlyContent.append(new Gtk.Label({ label: t.drinks.canMakeButton }));
   const only = new Gtk.ToggleButton({
-    child: new Adw.ButtonContent({
-      icon_name: 'object-select-symbolic',
-      label: t.drinks.canMakeButton,
-      use_underline: false,
-    }),
+    child: onlyContent,
     tooltip_text: t.drinks.canMake,
-    css_classes: ['mixtura-target'],
+    css_classes: ['raised', 'mixtura-target'],
   });
   only.update_property([Gtk.AccessibleProperty.LABEL], [t.drinks.canMake]);
   const bottles = new Gtk.Button({
@@ -94,6 +96,7 @@ export function drinksPage(ui: Ui, menu: any): Page {
     update();
   });
   only.connect('toggled', () => {
+    tick.set_visible(only.get_active());
     limit = STEP;
     update();
   });

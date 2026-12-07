@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 160 (native apps: Emptio's green, no keyboard on pushed pages, Mixtura's bar in words, issue 98)
+
+- **Written by**: one agent (Claude Code): `accentCss` and `keepFocusOff` in `packages/gjs` with `test/accent.test.ts`, their use in the three native apps, Emptio's Green, Mixtura's **Can make** and **Bottles**, `isNear` in the interaction tooling and Emptio's check "a key on the opened entry page goes into no field", the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 98 and the rules; that no app grabs the focus on a push (Culina's `grab_focus` calls follow a tap), so `keepFocusOff` undoes nothing wanted; `check:gjs`, `check:emptio`, `check:mixtura`, `check:culina`; the three smoke checks; `npm run interact -w @emptio/linux` (35 ok) and, with the `pushed` handler commented out, the new check fails (the name became "x"); `npm run interact -w @mixtura/linux` (30 ok); Mixtura's bar at 360 × 720 light, dark and German and at 1000 × 700, off and on.
+- **Findings, fixed**: Mixtura's **Can make** toggle was drawn flat with its tick also while off (libadwaita's toolbar flattens icon and icon-with-label buttons but not text buttons), so off it read as on and on it looked like the resting **Bottles** button; now both are raised and the tick shows only while it is on. Screenshots only, no automated check.
+- **Not verified by anyone**: a phone, the on-screen keyboard, Phosh, libadwaita 1.9, a screen reader (no widget has the focus after a push, so a screen reader may not announce the new page), Culina's `interact` (issue 130).
+
 ## 2026-12-07: review of pull request 159 (set up sync from Household's Home and every app's sync icon, issue 97)
 
 - **Written by**: one agent (Claude Code): `householdHref` in the host package's main entry (replacing Emptio's, Mixtura's and Culina's copies), `setUp`/`syncNow`/`go` of `createSyncIndicator` with the pure `detailsAction`, `syncEn`/`syncDe`; Household's Home with `spaceToConnect`, the card's action and chevron, Connect “Home” first and Create a space outlined with a hint; the browser checks in all four web apps.
