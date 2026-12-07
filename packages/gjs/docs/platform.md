@@ -200,8 +200,14 @@ scrolls and focuses nothing, a tap focuses, and only the tap that stops
 a flick focused a field; plain rows focus on every drag. A press held
 for 600 ms and then dragged scrolls no list in GTK, with or without a
 field (the scrolled window's long press stops its drag); that is GTK's
-own and not treated. Not tried: Phosh, phoc and squeekboard, a real
-finger and the scale of a phone's screen.
+own and not treated. Not treated either: a flick on a list that is
+already at its end does not change the adjustment's value (GTK only
+overshoots), so a tap right after it still focuses the field under the
+finger; the scrolled window's `edge-overshot` fires once, when the drag
+passes the edge, not while the list springs back, so it is no better
+signal (seen in Broadway in the review of pull request 170). Not tried:
+Phosh, phoc and squeekboard, a real finger and the scale of a phone's
+screen.
 
 Not treated, because no drag in a scrolling area can start on them: the
 add field of Emptio's list (`list-page.ts`) and the search fields of

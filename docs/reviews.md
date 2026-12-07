@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 170 (native apps: a touch that stops a moving list no longer focuses a field, issue 164)
+
+- **Written by**: one agent (Claude Code): `editOnTap` in `packages/gjs/src/rows.ts` (scroll steps watched per adjustment, a touch within 150 ms of one focuses nothing, the row's `focus-on-click` off for a touch), the check `npm run interact -w @nexumia-de/gjs` (`tooling/interact-rows.mjs`, `src/rows-check.ts`), `Session.touch`'s `restMs`, the tries on headless mutter, the docs and the changelog fragments.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 164 and the rules; `check:gjs`; `npm run smoke` for Emptio, Mixtura and Culina; `npm run interact -w @emptio/linux` (45 ok); `npm run interact -w @nexumia-de/gjs` 9/9 on 081b64e1, and with main's `rows.ts` the step "a tap that stops a moving list focuses nothing" fails (field 21 focused) while the other 8 pass; with either half of the fix removed (the 150 ms rule, or the row's `focus-on-click` for a touch) that step fails too, so the check proves both; the call sites (every `editOnTap` row is made fresh, so `map` comes after the call).
+- **Findings**: none blocking, no code changed. Not treated and now written in [platform.md](../packages/gjs/docs/platform.md#text-fields-in-a-scrolling-list): a tap right after a flick on a list already at its end still focuses the field (the value does not change; `edge-overshot` fires only once, tried and dropped).
+- **Not verified by anyone**: a phone, Phosh and squeekboard, a real finger; that 150 ms is enough on a slow phone whose frames come late.
+
 ## 2026-12-07: review of pull request 165 (Shopping List native: a pencil edits a category, so the categories scroll, issue 162)
 
 - **Written by**: one agent (Claude Code): `src/ui/edit-in-place.ts` (`editInPlace`, `keepScroll`), the categories page with a pencil per row and **Add Category**, the native texts, steps 13 and 13b of Emptio's interaction check, the screenshots and the docs.
