@@ -60,21 +60,76 @@ export function languages(path, text) {
   });
 }
 
+/**
+ * Every string literal of `code`: where it starts and ends and its words. The `${…}` parts of a
+ * template literal are read as code, so the strings in them (a ternary's plural, a nested
+ * template) are literals of their own; comments are skipped.
+ */
+export function literals(code) {
+  const found = [];
+  const quoted = (i) => {
+    const quote = code[i];
+    let j = i + 1;
+    while (j < code.length && code[j] !== quote && code[j] !== '\n') j += code[j] === '\\' ? 2 : 1;
+    found.push({ start: i, end: j + 1, words: code.slice(i + 1, j) });
+    return j + 1;
+  };
+  const template = (i) => {
+    let j = i + 1;
+    let words = '';
+    while (j < code.length && code[j] !== '`') {
+      if (code[j] === '\\') {
+        words += code.slice(j, j + 2);
+        j += 2;
+      } else if (code.startsWith('${', j)) {
+        words += ' ';
+        j = scan(j + 2, true);
+      } else {
+        words += code[j];
+        j += 1;
+      }
+    }
+    found.push({ start: i, end: j + 1, words });
+    return j + 1;
+  };
+  // Reads code from `i`; inside `${…}` it returns after the `}` that closes it.
+  const scan = (i, inside) => {
+    let depth = 0;
+    while (i < code.length) {
+      const c = code[i];
+      if (code.startsWith('//', i)) {
+        const end = code.indexOf('\n', i);
+        i = end < 0 ? code.length : end;
+      } else if (code.startsWith('/*', i)) {
+        const end = code.indexOf('*/', i + 2);
+        i = end < 0 ? code.length : end + 2;
+      } else if (c === "'" || c === '"') i = quoted(i);
+      else if (c === '`') i = template(i);
+      else if (c === '{') {
+        depth += 1;
+        i += 1;
+      } else if (c === '}' && inside && depth === 0) return i + 1;
+      else {
+        if (c === '}') depth -= 1;
+        i += 1;
+      }
+    }
+    return i;
+  };
+  scan(0, false);
+  return found.sort((a, b) => a.start - b.start);
+}
+
 /** Every use of a banned phrase inside a string literal of `text`. */
 export function findWords(path, text, banned) {
   const langOf = languages(path, text);
-  const token =
-    /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
   const found = [];
-  for (const match of text.matchAll(token)) {
-    if (match[0].startsWith('/')) continue;
-    const end = match.index + match[0].length;
+  for (const { start, end, words } of literals(text)) {
     const isKey =
-      /[{,]\s*$/.test(text.slice(Math.max(0, match.index - 200), match.index)) &&
+      /[{,]\s*$/.test(text.slice(Math.max(0, start - 200), start)) &&
       /^\s*:/.test(text.slice(end, end + 20));
     if (isKey) continue;
-    const line = text.slice(0, match.index).split('\n').length;
-    const words = match[0].replace(/\$\{[^}]*\}/g, ' ');
+    const line = text.slice(0, start).split('\n').length;
     for (const { phrase, use } of banned[langOf[line - 1]]) {
       if (pattern(phrase).test(words)) found.push({ line, phrase, use });
     }

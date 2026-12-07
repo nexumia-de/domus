@@ -122,8 +122,11 @@ storage; added by the owner on 2026-11-22).
 `scripts/check-words.mjs` reads the table under [words](design.md#words)
 and every string file (`*strings*.ts`, `*texts*.ts`, `*i18n*.ts` under a
 `src/` of `apps/` or `packages/`, not tests). It looks only inside string
-literals, without their `${…}` parts and without quoted object keys, so
-`makeable` as a name in code and `'other-space'` as a key pass. German is
+literals and not at quoted object keys, so `makeable` as a name in code
+and `'other-space'` as a key pass; the `${…}` parts of a template
+literal are read as code, so a plural in a ternary there
+(`` `${n === 1 ? 'Raum' : 'Räume'}` ``) and a nested template are read
+too. `scripts/check-words.test.mjs` pins these cases and runs first. German is
 a file under `de/`, a file `*-de.ts`, or the part of a file below a
 top-level `const` whose name ends in `De` (`textsDe`, `sharedDe`); the
 rest is English. A phrase matches as whole words, in any case. It does

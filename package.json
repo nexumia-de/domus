@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "boundaries": "node scripts/check-boundaries.mjs",
-    "words": "node scripts/check-words.mjs",
+    "words": "node --test scripts/check-words.test.mjs && node scripts/check-words.mjs",
     "check:model": "npm run check -w @nexumia-de/materia",
     "check:host": "npm run check -w @nexumia-de/hospes",
     "check:list": "npm run check -w @nexumia-de/list",

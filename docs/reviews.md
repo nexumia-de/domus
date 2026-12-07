@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 166 (one word for one thing: space and stock, issue 100)
+
+- **Written by**: one agent (Claude Code): the glossary under [words](design.md#words), `scripts/check-words.mjs` in `npm run check` and CI's `root-checks`, German "Space" → "Raum" in Emptio, Culina, Mixtura's native app and `packages/gjs`, Culina's "What is there" → "Stock" and "Tick what you have", Mixtura's "Makeable" → "Can make" and "at hand" → "in stock", the e2e scripts, docs and screenshots.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 100 and the rules; that the check lists 53 texts on `main` and none on the branch; how it sorts every string file into English and German (no German line read as English); a scan of all other source files, schemas and data for the replaced spellings (only code names, comments and shipped recipe prose); `npm run check:gjs`, `check:mixtura`, `check:culina`, `check:emptio`, `format:check`, `boundaries`, `words` (green); the Culina Stock and Mixtura Can make screenshots at 360 px.
+- **Findings, fixed**: the check removed the `${…}` parts of a template literal before reading it, so the strings in them were never read, and that is where plurals are written (`${n === 1 ? 'Raum' : 'Räume'}`); a template nested in `${…}` (five in the string files) ended the outer one early. The scanner now reads `${…}` as code. Tests: `scripts/check-words.test.mjs`, run first by `npm run words`; its cases "the strings of a ternary inside ${…}" and "a template literal nested in ${…}" fail on 35b1932a, the three others pass before and after. The native apps had no changelog fragment for their changed words (the three red Changelog checks); added. Comments in Culina's native stock and Cook pages and three lines of Mixtura's stock docs still used the old words.
+- **Not verified by anyone**: a phone, a screen reader, a German reader; spellings not in the table; Culina's native `interact` (issue 130).
+
 ## 2026-12-07: review of pull request 161 (Household on the shared frame, issue 99)
 
 - **Written by**: one agent (Claude Code): the frame's header, back and gear in `src/main.ts`, `ctx.head` in the screens, the Settings page `src/screens/settings.ts`, the Back buttons and the footer removed, the `framed` check and the 320 px Settings walk in `e2e/scenario.mjs`, the screenshots and the docs.
