@@ -95,6 +95,13 @@ Mixtura's native apps. What is left, as steps:
     left of its shell is its own: the backup reminder banner. Settings
     is the gear in the header at every width (before, from 720 px it was
     the last entry of Culina's rail).
+12. **Household's web app**: **done** (2026-12-07, branch
+    `household-frame-99`, issue 99): the frame's header with the page's
+    title, back on every subpage (in Create a space and Connect a storage
+    the step before) and the gear to a Settings page with language, theme,
+    About and Report a problem; the footer and the Back buttons in the
+    body are gone. Its screens say their title and way back through
+    `ctx.head`. No sync icon: Household shows no single space.
 
 ## Not decided
 
@@ -102,7 +109,3 @@ Mixtura's native apps. What is left, as steps:
   names an app may not define).
 - Where Mixtura's and Culina's other navigation entries go exactly; the
   owner decides it with step 2.
-- Household has no frame header and no settings page yet: its language
-  and theme are the frame's pieces in the footer of every page
-  ([#99](https://github.com/nexumia-de/domus/issues/99) moves it onto
-  the frame).

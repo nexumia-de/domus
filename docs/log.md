@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 99)
+
+- **Update**: Household is on the shared frame (step 12 of the [shared shell](decisions/shared-shell.md)): the frame's header with title, back and the gear, a Settings page with language, theme, About and Report a problem; no footer. [Household's log](../apps/domus/docs/log.md).
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update**: [design](design.md#frame): the sync icon's toast of a space on this device only offers Set up sync (Household's Connect a storage for the space), never Sync now, in every web app; Household's Home offers Connect “Home” to a storage first while no space has a storage. [Frame](../packages/host/docs/frame.md), the logs of [Household](../apps/domus/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md). The native apps have no Household to open and are unchanged.

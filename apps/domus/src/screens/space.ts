@@ -14,8 +14,13 @@ import { statusView } from './status-view';
 export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  const heading = h('h1', { 'data-testid': 'space-title' }, t.common.loading);
-  page.append(heading);
+  // The header shows the space's name once it is read.
+  let title = t.common.loading;
+  const head = (text: string): void => {
+    title = text;
+    ctx.head({ title, back: { href: hashFor.home } });
+  };
+  head(title);
   const flash = ctx.flash.text;
   ctx.flash.text = undefined;
   const body = h('div');
@@ -29,15 +34,14 @@ export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
       space = undefined;
     }
     if (!space) {
-      heading.textContent = t.space.notFound;
+      head(t.space.notFound);
       body.append(buttonRow(linkButton(t.space.home, hashFor.home, { primary: true })));
       return;
     }
     const type = space.storage.type;
     // On this device only: no cycle, no invite, no access; a storage can be connected.
     const local = isDeviceOnly(space);
-    heading.textContent = space.name ?? t.join.unnamed;
-    document.title = `${heading.textContent} - ${t.appName}`;
+    head(space.name ?? t.join.unnamed);
 
     const messages = h('div', { 'data-testid': 'space-messages' });
     if (flash !== undefined) messages.append(notice('ok', flash));
@@ -70,10 +74,9 @@ export function spaceScreen(ctx: Ctx, id: string): HTMLElement {
     };
     const refreshTitle = async (): Promise<void> => {
       const current = await ctx.deps.store.getSpace(id);
-      if (current?.name !== undefined && current.name !== heading.textContent) {
-        heading.textContent = current.name;
+      if (current?.name !== undefined && current.name !== title) {
+        head(current.name);
         name.input.value = current.name;
-        document.title = `${current.name} - ${t.appName}`;
       }
     };
 

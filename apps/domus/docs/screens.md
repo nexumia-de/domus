@@ -23,10 +23,7 @@ sources:
 
 Phone first (320 to 360 px, touch targets of at least 44 px, no horizontal
 scroll), the same at desktop width (a column of 36 rem). English and German;
-the language follows the browser; in the footer of every page the frame's
-segmented buttons (`displaySettings`, the same control and words as in every
-app) override it (`Follow device`, `English`, `Deutsch`; a change reloads the
-page), with the theme under it (`Follow device`, `Light`, `Dark`). The form of
+the language follows the browser; [Settings](#settings) overrides it. The form of
 address in German is "du". Every text is in `src/strings.ts` and
 `src/strings-de.ts`. The words "space" and "storage" are _Raum_ and _Speicher_
 in German; app names stay as they are.
@@ -42,15 +39,38 @@ in German; app names stay as they are.
 | `#/spaces/<id>/connect` | Connect a storage, for a space on this device only                                                       |
 | `#/spaces/<id>/access`  | Change the storage access (not in the brief, see [decisions](#decisions))                                |
 | `#/join/<data>`         | Join; `<data>` is the fragment an invite link carries; `#/join` alone says "Paste the invite link first" |
+| `#/settings`            | Settings                                                                                                 |
 
-An unknown hash is Home. The back stack is the browser history; Create has its
-own Back button for each step.
+An unknown hash is Home. The back stack is the browser history.
+
+## The frame
+
+Every page is on the shared frame (`@nexumia-de/hospes/frame`, issue 99;
+[shared shell](../../../docs/decisions/shared-shell.md)): the frame's header
+across the window, kept at the top while the page scrolls, holds the page's
+title (its one `h1`, which takes the focus after a route change) and on the
+right the gear to [Settings](#settings) (marked as the current page there).
+Every page but Home has the back arrow on the left, labelled **Back**:
+
+| Page                              | Back goes to                                           |
+| --------------------------------- | ------------------------------------------------------ |
+| Create a space, Connect a storage | the step before; from the first step Home or the space |
+| A space, Join, Settings           | Home                                                   |
+| Invite, Change access             | the space                                              |
+
+The body is content only: no Back button of its own (the wizards' Back buttons
+and Invite's **Back to the space** went into the header arrow), no language or
+theme. The screens say their title and way back through `ctx.head`
+(`src/screens/context.ts`); a space's page says its name once it is read. The
+document title is the page's title and the app's name (`Family - Household`),
+on Home the app's name alone.
+Screenshots (test build): [a space at 360](screenshots/space-device-only-360x720-light.png),
+[Create a space, step 2, German, dark](screenshots/create-storage-360x720-dark-de.png).
 
 ## Home
 
-The header says **Household**; the page's own heading of the same word is
-there for the outline and assistive technology only (`.visually-hidden`), so
-the name is on the screen once. The apps first (`.apps`: Drink Builder at
+The header says **Household**, the page's title, so the name is on the
+screen once. The apps first (`.apps`: Drink Builder at
 `mixtura/`, Cook's Workbench at `culina/`, Shopping List at `emptio/`): each
 card shows the app's own icon, which carries its accent (`<app>/icons/icon.svg`
 from the app's folder at the address, decorative, 40 px), the name, one line on
@@ -102,8 +122,8 @@ spot with the sentence of its error.
 
 ## Create a space
 
-One decision per step, **Step n of 4**, Back always possible (the first Back
-leaves for Home). Typed values stay when going back.
+One decision per step, **Step n of 4**, the header's back always possible (on
+the first step it leaves for Home). Typed values stay when going back.
 
 1. **Name.** Default suggestion `Home` / `Zuhause`; 1 to 60 characters; an empty
    name is refused in words.
@@ -217,8 +237,8 @@ WebDAV, GitHub's three guided steps with the pick, the public warning and the
 read-only block, WebDAV with its test), from the same code
 (`src/screens/storage-steps.ts`, `src/screens/wizard.ts`). No name is asked
 for; a line above the steps says which space this is and that the space, its
-secret and its data stay as they are. Back on the first step leaves for the
-space's page.
+secret and its data stay as they are. The header's back on the first step leaves
+for the space's page.
 
 3. **Connect.** A summary (space, storage), then **Connect storage**
    (`connectStorage`): the storage is looked at once more (`checkStorage`), the
@@ -287,6 +307,22 @@ synced), the join succeeds with the invite's name and says so.
 For a token that expired or a password that changed: the same fields as Join,
 tested first and stored only when they work, then a cycle.
 
+## Settings
+
+Behind the gear in the header of every page. **Display**: the frame's
+`displaySettings`, the same control and words as in every app: the language
+(`Follow device`, `English`, `Deutsch`; a change reloads the page, a tap on the
+chosen one does nothing) and the theme (`Follow device`, `Light`, `Dark`,
+applied at once), kept in `localStorage` (see below); when a choice cannot be
+kept, a line says so. **About**: one sentence on what Household does and that
+it sends nothing until a space has a storage, **Report a problem…** (the
+frame's dialog, a GitHub issue; [feedback](../../../docs/feedback.md)), the
+licence. Before issue 99 the language and theme were in the footer of every
+page and Report a problem was on Home.
+Screenshots: [360 light](screenshots/settings-360x720-light.png),
+[360 dark, German](screenshots/settings-360x720-dark-de.png),
+[1200 light](screenshots/settings-1200x800-light.png).
+
 ## Failures in words
 
 Every failure of the storage port and of the cycle is a `Failure`
@@ -338,15 +374,13 @@ Where the brief was open, wrong or silent:
   passes its build constant to `adapterFor`, `findRepositories` and `testGithub`.
   It is never read from a stored space or an invite.
 - **Home shows each thing once** (issue 59, decided by best practice for the
-  owner on 2026-11-30). The page keeps its `h1` for the outline, the document
-  title and the focus after a route change, but hidden from the screen, because
-  the header already says the name. Of the two ways to join, the button stays
+  owner on 2026-11-30). The name is the frame header's title (issue 99; before,
+  a hidden `h1` under a header of the same word). Of the two ways to join, the button stays
   and opens the form: a first visit is shorter, and with spaces on the device
   joining another is still one tap away. The app cards read the icon from the
   app's folder instead of a copy in Household, so an icon cannot drift from
   its app; the card takes no colour of its own, the icon is the accent. To go
-  back: drop `visually-hidden` in `screens/home.ts`, or remove `hidden` from
-  the form in `screens/home-join.ts`.
+  back: remove `hidden` from the form in `screens/home-join.ts`.
 - **QR code**: drawn with a few lines of our own on `qrcode-generator`'s matrix.
   Mixtura has an equivalent; by the repository's rule ("what two apps need moves
   to a shared package, never as a copy") the two should become one function in

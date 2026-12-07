@@ -1,8 +1,7 @@
-// A wizard: one decision per step, "Step n of m", and Back always possible. The trail of steps
-// is kept here; what a step shows is the screen's.
+// A wizard: one decision per step, "Step n of m", and back always possible: the header's back
+// arrow runs `goBack`. The trail of steps is kept here; what a step shows is the screen's.
 import { h } from '../dom';
 import type { Strings } from '../strings';
-import { button } from './parts';
 
 export interface Wizard<Step extends string> {
   /** Shows a step; `back` returns to it instead of adding to the trail. */
@@ -11,7 +10,6 @@ export interface Wizard<Step extends string> {
   goBack: () => void;
   /** "Step n of m" and the step's heading. */
   header: (heading: string) => HTMLElement[];
-  backButton: () => HTMLButtonElement;
   draw: () => void;
 }
 
@@ -61,6 +59,5 @@ export function createWizard<Step extends string>(options: {
       ),
       h('h2', { tabindex: '-1', 'data-testid': 'step-heading' }, heading),
     ],
-    backButton: () => button(t.common.back, goBack, { quiet: true, testid: 'back' }),
   };
 }
