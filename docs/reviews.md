@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 155 (Mixtura e2e: import through Import File, issue 85)
+
+- **Written by**: one agent (Claude Code): `e2e/import-file.mjs` (`importFile`: Import File, then the file chooser), its use in `e2e/versions.mjs` and `e2e/editor.mjs` instead of the hidden input, and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 85 and the rules; in the app that Import File is enabled only after `local` is set (`data.ts` sets the store before `storage: ready`), so the button path cannot hit the early return of `chooseFile`; the other uses of the hidden input (`exchange.mjs`, all after `openData`); `check:mixtura`; with `seed/seed.json` delayed 3 s in the fresh profile, `versions.mjs 360 720` and `editor.mjs 1200 800` time out waiting for `import-preview` on `main` (`66c8fbb5`) and pass on the head 9d59b455 (59 and 80 checks "ok"); the full `npm run e2e -w mixtura` run alone (2084 checks "ok", none failing).
+- **Findings, fixed**: a capital letter after a semicolon in `apps/mixtura/docs/development.md`.
+- **Not verified by anyone**: the CI runners under their own load; the delay is a stand-in for a busy machine.
+
 ## 2026-12-07: review of pull request 151 (shared navigation and settings pieces, issue 50)
 
 - **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 50, the owner's answer (D2, D3) and the rules; `npm run check`; the full browser checks of Household, Culina, Emptio and Mixtura, one after another; the changed screens run and looked at: Culina at 320 and 720 px (German, bar and rail, the rail 101 px wide for "Verhältnisse"), Settings at 360 and 1000 px dark (the gear marked, no entry of the rail), Mixtura at 719, 720, 839 and 840 px dark (`e2e/breakpoint.mjs` shots: rail with one pane from 720 px), Emptio Settings at 320 px German and 360 px dark, Household's footer at 320 px German and 1000 px dark; the chosen theme kept after a reload in all four. The pressed button's accent on `--accent-soft` measured 5.2 to 7.6 : 1 in the four apps, light and dark.
