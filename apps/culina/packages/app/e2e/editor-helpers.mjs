@@ -38,6 +38,14 @@ export const listStore = (page, kind) =>
     return (await opened.store.list(k)).records;
   }, kind);
 
+/** The name in the kept draft under `key` (`dish:new`, `component:new`), or undefined. */
+export const draftName = (page, key) =>
+  page.evaluate(async (k) => {
+    const opened = await globalThis.__culinaStore;
+    const got = await opened.store.drafts.get(k);
+    return got.ok ? got.draft?.value?.name : undefined;
+  }, key);
+
 export const putStore = (page, kind, record) =>
   page.evaluate(
     async ([k, r]) => {
