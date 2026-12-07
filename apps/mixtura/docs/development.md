@@ -117,12 +117,13 @@ off, no request outside the origin, and the update flow with a second
 installed and another Chromium build is, set `MIXTURA_CHROMIUM` to its
 binary (the cloud image has headless shell build 1243:
 `/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`).
-`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). CI runs it as the job `mixtura-e2e` after `npx playwright install --with-deps chromium`.
+`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). `e2e/run.mjs` lists every script with its sizes and runs them one after another; `--shard=I/N` runs every Nth of them, and a new script goes into its list. CI runs it as the three jobs `mixtura-e2e (1/3)` to `(3/3)` after `npx playwright install --with-deps chromium` (in one job the scripts took over 9 minutes).
 
 **Slow-device pass.** Every script takes `--throttle=N` and
-`--slow-frames=MS`; `npm run e2e:slow -w @mixtura/app` runs all of them at
-both sizes with `--throttle=4 --slow-frames=100` (about 5 minutes; CI job
-`mixtura-e2e-slow`). It found no race when it was added (2026-11-17). Timing
+`--slow-frames=MS`; `npm run e2e:slow -w @mixtura/app` (`e2e/run.mjs
+--slow`) runs the scripts of its list at
+both sizes with `--throttle=4 --slow-frames=100` (about 8 minutes; CI jobs
+`mixtura-e2e-slow (1/3)` to `(3/3)`). It found no race when it was added (2026-11-17). Timing
 budgets (the swap redraw under 50 ms) are only printed in that run, because
 `--slow-frames` delays the frame they wait for. A failure there is a race
 to fix at its cause with a wait for a specific condition: no retry, sleep or
@@ -156,7 +157,8 @@ the root ([development of the repository](../../../docs/development.md)).
 Mixtura has three jobs in it, run when Mixtura, the host package or the
 model changed: `mixtura-check` runs `npm ci` and `npm run check:mixtura`;
 `mixtura-e2e` runs the browser scripts (including the accessibility
-pass); `mixtura-e2e-slow` the slow-device pass above. There is no job
+pass) and `mixtura-e2e-slow` the slow-device pass above, each split over
+three jobs. There is no job
 against a WebDAV server any more: `mixtura-webdav`, the Docker servers of
 `tools/webdav-server` and the fronts of `tools/webdav-front` were removed
 on 2026-11-20 with Mixtura's own sync
