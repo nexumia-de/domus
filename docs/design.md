@@ -160,7 +160,9 @@ display, toast or banner of its own.
   `--toast-space`; what scrolls adds it to its bottom padding.
 - **The sync icon "on this device only"** is a screen with a slash (not
   shared), never a phone; from 720 px the words "On this device only"
-  stand beside it.
+  stand beside it. Its toast offers **Set up sync** (Household's Connect
+  a storage for the space), never Sync now: there is nothing to sync
+  with (issue 97).
 - **A heading that gets focus on a change of page** (for screen
   readers) shows no focus ring; every control does.
 

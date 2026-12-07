@@ -68,8 +68,10 @@ or token), and the state of its last cycle:
 
 A space **on this device only** (made by an app before sync was set up, see
 [below](#a-space-on-this-device-only)) shows its name and **On this device
-only** (German: _Nur auf diesem Gerät_) in place of the storage words and the
-state: it has no cycle, so no state and no failure.
+only · Connect a storage** (German: _Nur auf diesem Gerät · Speicher
+verbinden_) in place of the storage words and the state: it has no cycle, so
+no state and no failure, and the words say what its page offers. Every space
+card ends in the chevron of the app cards: it opens.
 
 Without a space the empty state says in two sentences what a space is (a group
 of people and what they share; every device that knows the secret keeps the same
@@ -77,7 +79,21 @@ data in step, through a storage chosen by the person, encrypted, and nothing
 leaves the device until a space is created or joined).
 
 Below the spaces or the empty state: **Create a space** and **Join with a
-link**, with or without a space, also when the spaces could not be read. The
+link**, with or without a space, also when the spaces could not be read.
+While a space on this device only exists and no space has a storage, the
+filled button is **Connect “Home” to a storage** (the first such space in
+the stored list; German: _„Home“ mit einem Speicher verbinden_), which opens its
+[Connect a storage](#a-space-on-this-device-only); **Create a space** is then
+the outlined button, with one sentence under the row: “A new space starts
+empty; what the apps keep in “Home” stays there.” Why (issue 97): the apps
+make “Home” on first use, and a person who wanted the list on a second phone
+pressed the one filled button, Create a space, got a second, empty space and
+left the list behind; spaces cannot be merged yet (issue 29). Which space is
+offered is `spaceToConnect` (`src/logic/home-offer.ts`); the hint stands
+under Create a space, before Join with a link. Screenshots (made from the
+test build, English): [360 light](screenshots/home-device-only-360x720-light.png),
+[360 dark](screenshots/home-device-only-360x720-dark.png),
+[1200 light](screenshots/home-device-only-1200x800-light.png). The
 second button opens and closes the form for the pasted invite link
 (`aria-expanded`; the form is closed at first, so the words are on the screen
 once) and puts the focus into its field: the whole link, the `#/join/…` end of

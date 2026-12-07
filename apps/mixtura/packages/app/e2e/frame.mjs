@@ -104,10 +104,17 @@ expect(
   'the last row of the page is not covered by the toast',
 );
 await page.screenshot({ path: join(OUT, `frame-toast-room-${width}x${height}.png`) });
+// On this device only there is nothing to sync with: the details offer setting sync up in
+// Household (issue 97), never Sync now.
 expect(
-  (await page.getByTestId('toast').getByRole('button').count()) === 0,
-  'a plain toast has no action',
+  (await page.getByTestId('toast').getByRole('button').allInnerTexts()).join('|') === 'Set up sync',
+  'the toast of a space on this device only offers "Set up sync" and nothing else',
 );
+await page.getByTestId('toast').getByRole('button', { name: 'Set up sync' }).click();
+await page.waitForURL(/\/#\/spaces\/[0-9a-f]{32}\/connect$/);
+expect(true, '"Set up sync" opens Connect a storage of the space in Household');
+await page.goto(`${site.url}#/stock`, { waitUntil: 'load' });
+await titleIs('Stock');
 expect((await page.locator('.fr-banner').isVisible()) === false, 'no banner without an error');
 
 // ---- A shared space that fails: the banner with Retry ----

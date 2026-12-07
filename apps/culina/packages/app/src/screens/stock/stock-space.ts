@@ -1,6 +1,7 @@
 // The part of the Stock screen that says whose stock it is: the used space (a choice when the
 // device has more than one) and the way to the Household app, where spaces are made, shared and
 // given a storage. How it is kept in step is the sync icon in the header (shell/frame.ts).
+import { householdHref } from '@nexumia-de/hospes';
 import { chooseStockSpace, stockSpaces } from '../../notebook';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
@@ -25,7 +26,7 @@ export const stockSpaceSection = (): HTMLElement | undefined => {
   }
   // The Household app is at the root of the address; it opens the space that is used.
   const household = el('a', 'btn quiet new-link stock-household', t.household);
-  household.href = `../#/spaces/${encodeURIComponent(used.id)}`;
+  household.href = householdHref(used.id);
   box.append(el('p', 'note-quiet', t.spaceHint), household);
   return box;
 };

@@ -41,6 +41,9 @@ export const stringsDe: Strings = {
       'Ein Raum ist eine Gruppe von Menschen und das, was sie teilen, zum Beispiel ein Haushalt: Jedes Gerät, das das Geheimnis des Raums kennt, hält dieselben Daten gleich. Die Daten laufen verschlüsselt über einen Speicher deiner Wahl, und nichts verlässt dieses Gerät, bis du einen Raum anlegst oder beitrittst.',
     spacesLabel: 'Räume auf diesem Gerät',
     create: 'Raum anlegen',
+    connectLocal: (name) => `„${name}“ mit einem Speicher verbinden`,
+    createHint: (name) =>
+      `Ein neuer Raum beginnt leer; was die Apps in „${name}“ ablegen, bleibt dort.`,
     join: 'Mit einem Link beitreten',
     joinTitle: 'Mit einem Link beitreten',
     joinLabel: 'Einladungslink',

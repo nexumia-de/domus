@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (set up sync, issue 97)
+
+- **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast of a space on this device only offers **Set up sync** (opens Household's Connect a storage of the space) instead of **Sync now**, which had nothing to sync with; spaces with a storage keep Sync now. The frame chooses the action (`setUp`, `syncNow` of `createSyncIndicator`); `householdHref` is the host package's now (`env.ts` lost its copy). Browser checks: `e2e/scenario.mjs` (the toast's one action, and its target) and, added in review, `e2e/sync-scenario.mjs` (with a storage the toast's one action is still Sync now; fails when the frame passes no action), 360 × 720 and 1200 × 800, English and German. Chromium only; no device.
+
 ## 2026-12-07 (issue 50)
 
 - **Update**: the language and the theme in Settings are the frame's `displaySettings` (segmented buttons under "Display", Follow device / Light / Dark, was two selects with "As the device"); the header is 56 px like every app's (the frame's `--header-h`, was 52 px). Check: `e2e/settings-scenario.mjs` (the words, the pressed button, reload). The unused tokens `--nav-h` and `--rail-w` (13rem) are gone: Emptio has no navigation, and `--rail-w` is the frame's (review of pull request 151).

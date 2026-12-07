@@ -3321,9 +3321,11 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   `createSyncIndicator`, the words are `strings.stock.status`, English and German): on Cook, the stock
   screens, a dish's page (shipped or own: what is ready in stock is not cooked again), cooking a dish
   or component and the dish by chance, not on the others; a failure adds the slim banner with Retry,
-  which runs a cycle. The Stock screen has no status line of its own any more; it still names the
-  space and leads to the Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device
-  only", it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
+  which runs a cycle. A tap says the details in a toast; on this device only the toast offers
+  **Set up sync**, which opens Household's Connect a storage for the used space (issue 97). The
+  Stock screen has no status line of its own any more; it still names the space and leads to the
+  Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device only", its toast offers
+  only "Set up sync" and opens `#/spaces/<id>/connect`, it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
 - **Settings is the gear** at the right end of the header, a 44 px target
   named for assistive technology ("Settings", "Einstellungen") and marked
   `aria-current` on the Settings screen; it is the last stop of the header, the first on a page

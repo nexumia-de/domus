@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 97)
+
+- **Update** ([Home](screens.md#home)): with a space on this device only and none with a storage, the filled button is **Connect “Home” to a storage** (opens `#/spaces/<id>/connect`), **Create a space** is outlined with one sentence that a new space starts empty; the card of such a space reads “On this device only · Connect a storage”, and every space card has the chevron of the app cards. `spaceToConnect` in `src/logic/home-offer.ts`. Tests: `test/small.test.ts` › “what Home offers first (issue 97)” (the offer, and that the apps' `householdHref(id, 'connect')` is this router's connect route); browser checks in `e2e/scenario.mjs` (device only: the card, the one filled button, its target, the hint; after connecting the ordinary Home again), 360 × 720 and 1200 × 800, English and German. Chromium only; no device, no person.
+
 ## 2026-12-07 (issue 50)
 
 - **Update**: the language and the theme in the footer are the frame's `displaySettings` (segmented buttons with the words of every app, were two selects); the app now loads `frame.css`. Check: `e2e/scenario.mjs` (narrow: the words, Dark kept after a reload, Follow device). The frame's header is issue 99.
