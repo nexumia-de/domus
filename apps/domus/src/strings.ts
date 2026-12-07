@@ -35,15 +35,6 @@ export const stringsEn = {
   },
   display: {
     legend: 'Display',
-    language: 'Language',
-    langDevice: 'Follow device',
-    langEn: 'English',
-    langDe: 'Deutsch',
-    theme: 'Theme',
-    themeSystem: 'Follow device',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-    notSaved: 'The choice could not be kept on this device.',
   },
   time: {
     justNow: 'just now',

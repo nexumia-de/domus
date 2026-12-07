@@ -21,7 +21,7 @@ page.on('pageerror', (error) => {
 });
 
 await page.goto(site.url, { waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 await page.evaluate(() => navigator.serviceWorker.ready);
 await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
 const before = await page.evaluate(() => caches.keys());
@@ -45,7 +45,7 @@ await page.evaluate(() => {
 });
 await page.getByRole('button', { name: 'Update', exact: true }).click();
 await page.waitForFunction(() => window.marker === undefined);
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 const names = await until(
   'one cache after the update',
   () => page.evaluate(() => caches.keys()),
@@ -63,7 +63,7 @@ expect(
 );
 
 await page.reload({ waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 const served = await page.evaluate(async () =>
   (await (await fetch('main.js')).text()).endsWith('/* new build */'),
 );

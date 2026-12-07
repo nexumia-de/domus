@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (navigation and settings, issue 50)
+
+- **Update**: [frame](frame.md): new exports `createNav` (`FrameNav`, `NavEntry`), `segmented` (`ChoiceOption`, `SegmentedOptions`), `displaySettings` (`DisplaySettingsOptions`), `displayEn`, `displayDe`, `THEME_CHOICES`, `LANG_CHOICES` (`DisplayTexts`, `ThemeChoice`, `LangChoice`), and the stylesheet `@nexumia-de/hospes/nav.css` (new export). `frame.css` gains `.fr-segmented` (moved from Mixtura's `.segmented`) and sets `--header-h: 56px` on `:root`, so an app no longer sets it (Emptio had 52 px); `nav.css` sets `--rail-w: 88px`. A tap on the pressed button of `segmented` calls no `pick` (found in review: Household reloaded the page on a tap on the chosen language; check in `apps/domus/e2e/scenario.mjs`). Other exports unchanged. Test: `test/display-texts.test.ts` (2, the words); the DOM is checked in the apps' browser checks (Chromium only).
+
 ## 2026-12-03 (frame, issue 52)
 
 - **Update**: [frame](frame.md): the toaster sets `--toast-space` on the root element while a toast shows (apps add it to the bottom padding of what scrolls; Emptio and Mixtura do); `FRAME_ICONS.local` is a screen with a slash instead of a phone; the sync button shows the words beside the icon for "on this device only" from 720 px (`.fr-sync-word`). Exports unchanged, the accessible name too. Checked in Emptio's and Mixtura's browser checks (Chromium, 360 x 720 and desktop); not checked: another browser, a device.

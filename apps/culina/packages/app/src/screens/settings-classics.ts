@@ -1,52 +1,14 @@
-// Settings for the classics: the language of the whole app (its texts, the dishes and the notes),
-// and the skills marked as learned, each with "Teach again".
+// Settings for the classics: the skills marked as learned, each with "Teach again". The language
+// of the whole app (its texts, the dishes and the notes) is the frame's choice on the settings page.
 import { pickText } from '@culina/engine';
 import { techniques } from '../classics/content';
-import {
-  currentLang,
-  LANG_CHOICES,
-  readLangChoice,
-  writeLangChoice,
-  type LangChoice,
-} from '../classics/lang';
+import { currentLang } from '../classics/lang';
 import { learnedSkills, setLearned } from '../notebook';
-import { browserStore } from '../prefs';
 import { el } from '../shell/el';
 import { strings } from '../strings';
 import { storeText } from './editor/store-text';
 
 const t = strings.classics;
-
-const LABELS: Record<LangChoice, string> = {
-  device: t.contentDevice,
-  en: t.contentEn,
-  de: t.contentDe,
-};
-
-const languageGroup = (): HTMLElement => {
-  const store = browserStore();
-  const group = el('fieldset', 'choices');
-  group.append(el('legend', undefined, t.contentLegend));
-  const note = el('p', 'note');
-  note.setAttribute('role', 'status');
-  for (const choice of LANG_CHOICES) {
-    const input = el('input');
-    input.type = 'radio';
-    input.name = 'content-lang';
-    input.value = choice;
-    input.checked = choice === readLangChoice(store);
-    input.addEventListener('change', () => {
-      // The app's own texts are chosen at start, so a kept choice reloads the app (strings.ts).
-      if (writeLangChoice(store, choice)) window.location.reload();
-      else note.textContent = t.contentNotSaved;
-    });
-    const label = el('label', 'choice');
-    label.append(input, el('span', undefined, LABELS[choice]));
-    group.append(label);
-  }
-  group.append(note);
-  return group;
-};
 
 const skillsSection = (): HTMLElement => {
   const section = el('section', 'skills-section');
@@ -86,5 +48,5 @@ const skillsSection = (): HTMLElement => {
   return section;
 };
 
-/** The two parts of the settings that belong to the classics. */
-export const classicsSettings = (): HTMLElement[] => [languageGroup(), skillsSection()];
+/** The part of the settings that belongs to the classics (the language is the frame's, settings.ts). */
+export const classicsSettings = (): HTMLElement => skillsSection();

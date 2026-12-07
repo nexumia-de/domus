@@ -1,5 +1,6 @@
 /* Navigation, panes, app bar, action bar. */
-/* ---- Shell: bottom navigation on a phone, rail from 840 px ---- */
+/* ---- Shell: the frame's navigation (hospes nav.css) at the bottom on a phone, a rail from
+   720 px; the list beside the detail from 840 px (design D3) ---- */
 
 .app {
   position: relative;
@@ -47,61 +48,24 @@
   flex: none;
 }
 
-.nav {
-  display: flex;
+.fr-nav {
   order: 2;
-  background: var(--surface);
-  border-top: 1px solid var(--divider);
 }
 
-.nav a {
-  flex: 1;
-  min-height: 56px;
-  min-width: 0;
-  padding: 0 var(--sp-1);
-  text-align: center;
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
-.nav a[aria-current='page'] {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.nav a[aria-current='page'] .nav-pill {
-  background: var(--accent-soft);
-}
-
-.nav-pill {
-  display: flex;
-  justify-content: center;
-  width: min(56px, 100%);
-  height: 32px;
-  flex: none;
-  align-items: center;
-  border-radius: 16px;
+@media (max-width: 719px) {
+  .app--pushed .fr-nav {
+    display: none;
+  }
 }
 
 @media (max-width: 839px) {
-  .app--pushed .nav {
-    display: none;
-  }
-
   .panes[data-phone='list'] .pane.detail,
   .panes[data-phone='detail'] .pane.list {
     display: none;
   }
 }
 
-@media (min-width: 840px) {
+@media (min-width: 720px) {
   :root {
     --toast-bottom: var(--sp-3);
   }
@@ -110,21 +74,13 @@
     flex-direction: row;
   }
 
-  .nav {
+  .fr-nav {
     order: 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 88px;
-    padding-top: var(--sp-3);
-    border-top: 0;
-    border-right: 1px solid var(--divider);
-  }
-
-  .nav a {
     flex: none;
-    min-height: 64px;
   }
+}
 
+@media (min-width: 840px) {
   .pane.list {
     flex: none;
     width: 380px;

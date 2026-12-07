@@ -62,7 +62,7 @@ for (const [hash, name, back] of [
   const settings = header.getByRole('link', { name: 'Settings', exact: true });
   expect((await settings.count()) === 1, `${name}: Settings is in the header`);
   expect(
-    (await page.locator('nav.nav a', { hasText: 'Settings' }).count()) === 0,
+    (await page.locator('nav.fr-nav a', { hasText: 'Settings' }).count()) === 0,
     `${name}: Settings is not in the bar`,
   );
   expect(
@@ -160,7 +160,7 @@ await toast.filter({ hasText: 'Marked Lime Juice in stock' }).waitFor();
 expect((await toast.getByRole('button', { name: 'Undo' }).count()) === 1, 'the toast offers Undo');
 const place = await toast.evaluate((el) => {
   const r = el.getBoundingClientRect();
-  const bar = document.querySelector('nav.nav')?.getBoundingClientRect();
+  const bar = document.querySelector('nav.fr-nav')?.getBoundingClientRect();
   return {
     bottom: r.bottom,
     barTop: bar?.top ?? Infinity,

@@ -84,9 +84,10 @@ by the tests of the repository.
 
 - **Three top-level destinations**, always in the same order: **Drinks**
   (the list of all specs, the home), **Templates**, **Stock** (with the
-  second view **Buy Next**). Below 840 px they are a bottom navigation
-  bar (56 px high, icon and label); from 840 px a rail on the left
-  under the header.
+  second view **Buy Next**). They are the frame's navigation
+  (`createNav`): below 720 px a bottom bar (64 px high, icon over label),
+  from 720 px a rail on the left under the header; the current one in
+  the accent, bold, with a filled pill.
 - **The header** is the shared frame (`@nexumia-de/hospes/frame`,
   [frame](../../../packages/host/docs/frame.md), [decision](../../../docs/decisions/shared-shell.md)):
   one bar across the window with the page title (the page's one `h1`),

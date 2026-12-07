@@ -69,7 +69,7 @@ export function batchControls(control: BatchControl, actions: BatchActions): HTM
     h('h3', { id: 'batch-mode' }, t.mode),
     h(
       'div',
-      { class: 'segmented', role: 'group', 'aria-labelledby': 'batch-mode' },
+      { class: 'fr-segmented', role: 'group', 'aria-labelledby': 'batch-mode' },
       choice(t.byDrinks, !volume, actions.useDrinks, 'batch-drinks'),
       choice(
         t.byVolume,

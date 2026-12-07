@@ -16,10 +16,6 @@
   min-height: 0;
 }
 
-.nav {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
 .actionbar {
   padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom));
 }

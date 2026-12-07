@@ -1,22 +1,13 @@
 // Settings: which space's list is shown and how each is kept in step, the
-// KitchenOwl list of the shown space, language,
-// appearance, what the app is, and reporting a problem.
+// KitchenOwl list of the shown space, language and theme (the frame's
+// pieces), what the app is, and reporting a problem.
 import { STARTING_CATEGORIES_SOURCE } from '@emptio/engine';
 import { feedbackDe, feedbackEn } from '@nexumia-de/hospes';
-import { openReportDialog } from '@nexumia-de/hospes/frame';
+import { displayDe, displayEn, displaySettings, openReportDialog } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
 import { householdHref } from '../env';
 import { statusText } from '../list/status';
-import {
-  KEYS,
-  LANG_CHOICES,
-  THEMES,
-  applyTheme,
-  langChoiceOf,
-  themeOf,
-  type LangChoice,
-  type Theme,
-} from '../prefs';
+import { KEYS, applyTheme, langChoiceOf, themeOf } from '../prefs';
 import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
 import { kitchenowlSection } from './kitchenowl';
@@ -79,27 +70,6 @@ export function settingsScreen(ctx: Ctx): Screen {
   }
 
   const notKept = h('p', { class: 'notice notice-error', role: 'alert', hidden: true });
-  const keep = (key: string, value: string): void => {
-    notKept.hidden = prefs.set(key, value);
-    notKept.textContent = t.settings.notKept;
-  };
-
-  function select<T extends string>(
-    id: string,
-    label: string,
-    choices: readonly T[],
-    words: Record<T, string>,
-    current: T,
-    change: (value: T) => void,
-  ): HTMLElement {
-    const node = h(
-      'select',
-      { id, class: 'field' },
-      ...choices.map((c) => h('option', { value: c, selected: c === current }, words[c])),
-    );
-    node.addEventListener('change', () => change(node.value as T));
-    return h('label', { class: 'form-field' }, h('span', { class: 'form-label' }, label), node);
-  }
 
   // Whether the app syncs by itself (docs/behaviour.md#sync); the choice of this device.
   const auto = h('input', {
@@ -150,31 +120,27 @@ export function settingsScreen(ctx: Ctx): Screen {
     ),
     ...syncSection,
     kitchenowl.node,
-    h('h2', {}, t.settings.language),
-    select<LangChoice>(
-      'lang',
-      t.settings.language,
-      LANG_CHOICES,
-      t.settings.langs,
-      langChoiceOf(prefs.get(KEYS.lang)),
-      (value) => {
-        keep(KEYS.lang, value);
-        // The texts are chosen once at the start; the page reads them again.
-        if (notKept.hidden) window.location.reload();
+    h('h2', {}, t.settings.display),
+    // Language and theme: the same control and words in every app (the frame's).
+    displaySettings({
+      texts: ctx.lang === 'de' ? displayDe : displayEn,
+      lang: {
+        current: langChoiceOf(prefs.get(KEYS.lang)),
+        pick: (value) => {
+          const kept = prefs.set(KEYS.lang, value);
+          // The texts are chosen once at the start; the page reads them again.
+          if (kept) window.location.reload();
+          return kept;
+        },
       },
-    ),
-    h('h2', {}, t.settings.theme),
-    select<Theme>(
-      'theme',
-      t.settings.theme,
-      THEMES,
-      t.settings.themes,
-      themeOf(prefs.get(KEYS.theme)),
-      (value) => {
-        applyTheme(document.documentElement, value);
-        keep(KEYS.theme, value);
+      theme: {
+        current: themeOf(prefs.get(KEYS.theme)),
+        pick: (value) => {
+          applyTheme(document.documentElement, value);
+          return prefs.set(KEYS.theme, value);
+        },
       },
-    ),
+    }),
     notKept,
     h('h2', {}, t.settings.about),
     h('p', {}, t.settings.aboutText),

@@ -31,7 +31,7 @@ Mixtura[^mixtura].
 | Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
 | Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
 | Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                     | `src/screens/stock/`                                 |
-| Settings | `#/settings` (the gear in the header)                                                            | Theme (Follow system, Light, Dark), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                                                            | `src/screens/settings.ts`                            |
+| Settings | `#/settings` (the gear in the header)                                                            | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                | `src/screens/settings.ts`                            |
 
 An unknown route (`#/nope`, empty), and the old start screen `#/start`,
 show Cook and rewrite the URL to `#/cook` without a new history entry. The
@@ -3356,8 +3356,8 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   named for assistive technology ("Settings", "Einstellungen") and marked
   `aria-current` on the Settings screen; it is the last stop of the header, the first on a page
   with no back arrow and no sync icon (after the skip link).
-  It is there on every screen of a phone. From 720 px it is not in the header:
-  Settings is the last entry of the side rail.
+  It is there on every screen at every width (until issue 50 Settings was the last entry of the
+  rail from 720 px).
 - **Every former destination is at most two taps from Cook**: Ratios,
   Components, the stock and Settings one, Dishes two; "Use up first" is a
   choice of Cook's order. The stock is two taps from every screen (Cook,
@@ -3447,7 +3447,7 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   hover. **Test:** `test/tokens-only.test.ts` (no `:hover` in any stylesheet).
 - **Keyboard.** Everything works with the keyboard: Tab order follows the
   reading order (skip link, navigation, content), Enter follows a link,
-  arrow keys and Space work in the theme radio group, the focus ring is
+  Space and Enter work on the theme and language buttons, the focus ring is
   always visible ([design](design.md#layout-and-breakpoints)); focus order
   and visible focus are WCAG 2.4.3 and 2.4.7[^wcag].
   **Test:** `e2e/smoke.mjs` (Tab to the skip link, ring on the

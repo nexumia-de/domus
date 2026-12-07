@@ -19,15 +19,6 @@ export const stringsDe: Strings = {
   },
   display: {
     legend: 'Darstellung',
-    language: 'Sprache',
-    langDevice: 'Wie das Gerät',
-    langEn: 'English',
-    langDe: 'Deutsch',
-    theme: 'Farbschema',
-    themeSystem: 'Wie das Gerät',
-    themeLight: 'Hell',
-    themeDark: 'Dunkel',
-    notSaved: 'Die Wahl konnte auf diesem Gerät nicht gespeichert werden.',
   },
   time: {
     justNow: 'gerade eben',

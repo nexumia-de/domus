@@ -132,6 +132,7 @@ other console error is.
   `strings.ts` and `strings-de.ts` (`failures.generic`; the compiler stops
   otherwise).
 - **A language**: a third strings file of type `Strings`, a choice in `prefs.ts`
-  and `lang.ts`, a select option in `screens/display.ts`.
+  and `lang.ts`; the choice itself is the host frame's (`displaySettings`,
+  `LANG_CHOICES` and the words in `display-texts.ts`).
 - **A storage type**: the host package's `adapterFor` first; then its fields in
   the create flow, `validAddress` and `storageWords`, and its sentences.
