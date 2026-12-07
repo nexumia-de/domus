@@ -1945,9 +1945,12 @@ own; the origin is only a choice of the filter.
   **Use up first**, **Not cooked for long**, **Favourites first**; both
   below, under [Cook](#cook)) and the filter's selects (origin, character,
   course, cuisine in two columns from 360 px) and ticks; the list behind
-  follows every change at once; at the foot **Show all** (while a choice is
-  active: lets go of the filter and of "Only with what I have", the order
-  stays) and **Show <n> dishes**, which closes the sheet. An order other
+  follows every change at once; at the foot **Show all** (while a choice or
+  a search is active: lets go of the search, the filter and of "Only with
+  what I have", as the list's own Show all does; the order stays) and
+  **Show <n> dishes**, which closes the sheet. With "Only with what I have"
+  on and nothing ticked, a quiet line under the switch says why the sheet
+  shows no dish (the way to tick is in the note behind it). An order other
   than by name is a chip too; dropping it orders by name. Until issue 102
   the switch and the order stood above the list and the filter was folded
   behind one line (a `<details>`). Every dish whose entry passes the filter and the search, sorted by

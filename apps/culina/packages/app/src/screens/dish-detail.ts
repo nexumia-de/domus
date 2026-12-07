@@ -145,6 +145,11 @@ const dishPage = (page: DishPage): HTMLElement => {
   const characterHost = el('div', 'character-host');
   const seasonHost = el('div', 'season-host');
   const results = el('div', 'dish-results classic-results');
+  // The cooked section keeps its own place: drawn once and never moved, so that a redraw (the
+  // catalogue, Swap, the portions) leaves the focus on "Cooked today" or the verdict.
+  const cookedHost = el('div', 'dish-cooked-host');
+  cookedHost.append(page.cooked);
+  const afterHost = el('div', 'dish-after-method');
   const nutrition = nutritionDetails();
   const pairing = pairingDetails();
   // The source section is drawn again with the names (the catalogue loads after the first draw);
@@ -163,6 +168,9 @@ const dishPage = (page: DishPage): HTMLElement => {
     const shown = page.shown(portions);
     if (!shown.ok) {
       results.replaceChildren(el('p', 'note-quiet', t.portionsUnknown));
+      afterHost.replaceChildren();
+      // Nothing to cook for these portions: the main action goes with the recipe.
+      cookBar.hidden = true;
       return;
     }
     const { dish } = shown;
@@ -196,9 +204,8 @@ const dishPage = (page: DishPage): HTMLElement => {
       ...(page.afterIngredients?.(dish, draw) ?? []),
       ...(point === undefined ? [] : [pointBlock(point, lang)]),
       ...(method === undefined ? [] : [method]),
-      page.cooked,
-      ...(page.afterMethod?.(dish) ?? []),
     );
+    afterHost.replaceChildren(...(page.afterMethod?.(dish) ?? []));
     cookBar.hidden = dish.steps.length === 0;
     const like = likeSection(
       likeInput(dish.entry, page.likeKey, dishEntriesByKey().get(page.likeKey)),
@@ -236,6 +243,8 @@ const dishPage = (page: DishPage): HTMLElement => {
     seasonHost,
     control.wrap,
     results,
+    cookedHost,
+    afterHost,
     likeHost,
     pairing.element,
     nutrition.element,

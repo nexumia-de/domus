@@ -155,6 +155,18 @@ export const dishBrowse = async (browser, server) => {
     (await page.getByLabel('From', { exact: true }).inputValue()) === '',
     `${label}: Show all resets the controls`,
   );
+  // The sheet's Show all does what the list's does: the search goes too, so that its count is
+  // that of every dish.
+  await page.locator('.dish-search').fill('zzz');
+  await choose(page, 'Course', { label: 'Soup' });
+  await page.locator('.filter-sheet-all').click();
+  check(
+    (await page.locator('.dish-search').inputValue()) === '' &&
+      (await page.locator('.filter-sheet-show').innerText()) === `Show ${ALL.length} dishes`,
+    `${label}: the sheet's Show all clears the search too (${await page.locator('.filter-sheet-show').innerText()})`,
+  );
+  await closeSheet(page);
+  check(same(await names(page), ALL), `${label}: after the sheet's Show all every dish is listed`);
 
   // The choice survives a reload, and the old address of Start shows the same.
   await choose(page, 'Cuisine', { label: 'German' });
@@ -188,9 +200,10 @@ export const dishBrowse = async (browser, server) => {
   const firstDish = page.locator('.idea-row, .dish-row').first();
   const top = await firstDish.boundingBox();
   const height = page.viewportSize()?.height ?? 0;
+  const bar = await page.locator('.app-nav').boundingBox();
   check(
-    top !== null && top.y < height / 2,
-    `${label}: Cook's first dish starts in the upper half of the screen (${top?.y} of ${height}, staples offer ${await page.locator('.staples-offer').count()})`,
+    top !== null && bar !== null && top.y < height / 2 && top.y + top.height <= bar.y,
+    `${label}: Cook's first dish starts in the upper half of the screen and ends above the bar (${top?.y} + ${top?.height} of ${height}, bar ${bar?.y}, staples offer ${await page.locator('.staples-offer').count()})`,
   );
   const offer = page.locator('.staples-offer');
   if ((await offer.count()) > 0) {

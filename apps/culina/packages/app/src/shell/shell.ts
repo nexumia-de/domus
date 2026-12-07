@@ -185,11 +185,15 @@ export const mountShell = (root: HTMLElement): Shell => {
     if (typeof MutationObserver !== 'function') return;
     let link = first;
     const href = link.getAttribute('href');
-    const words = link.textContent;
+    // A button's words: its text and its aria-label. An icon button without either is not
+    // looked for, or the nearest other icon button would take the focus.
+    const wordsOf = (node: Element): string =>
+      `${node.getAttribute('aria-label') ?? ''}\n${node.textContent?.trim() ?? ''}`;
+    const words = wordsOf(first);
     const top = pageTop(link);
     const alike = (node: Element): boolean =>
       href === null
-        ? node.tagName === first.tagName && node.textContent === words
+        ? words !== '\n' && node.tagName === first.tagName && wordsOf(node) === words
         : node.getAttribute('href') === href;
     const observer = new MutationObserver(() => {
       const active = document.activeElement;

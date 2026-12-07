@@ -212,7 +212,7 @@ export const dishList = (options: DishListOptions): HTMLElement => {
   const searchWrap = el('div', 'field-wrap dish-search-wrap');
   searchWrap.append(label, input);
 
-  const sheet = filterSheet(() => clearChoices());
+  const sheet = filterSheet(() => showAll());
   const open = el('button', 'btn dish-filter-open');
   open.type = 'button';
   open.setAttribute('aria-haspopup', 'dialog');
@@ -243,11 +243,14 @@ export const dishList = (options: DishListOptions): HTMLElement => {
   );
   const haveInput = haveTick.querySelector('input') as HTMLInputElement;
   const haveRow = el('div', 'tick-choices cook-have-row');
+  // Nothing in stock: the sheet says why it shows no dish; the way to tick is in the note behind it.
+  const haveEmpty = el('p', 'note-quiet cook-have-empty', strings.cook.emptyNothingTicked);
+  haveEmpty.hidden = true;
   haveRow.append(haveTick);
   const orderRow = el('div', 'cook-filters cook-order-row');
   const order = orderSelect(list, (next) => setList(next));
   orderRow.append(labelled(strings.cook.orderLabel, order));
-  choices.append(haveRow, orderRow);
+  choices.append(haveRow, haveEmpty, orderRow);
   sheet.body.append(choices, controls);
   const note = el('div', 'cook-list-note');
 
@@ -260,8 +263,12 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     count.textContent = t.count(view.rows.length);
     // Nothing in stock: "Only with what I have" keeps nothing, and the way to tick is offered.
     const noStock = list.have && notebookSource().stock.length === 0;
+    haveEmpty.hidden = !noStock;
     // "Show all" in the sheet lets go of what it can clear: not the order.
-    sheet.update(noStock ? 0 : view.rows.length, list.have || activeChoices(filter).length > 0);
+    sheet.update(
+      noStock ? 0 : view.rows.length,
+      list.have || activeChoices(filter).length > 0 || search.query !== '',
+    );
     note.replaceChildren(
       ...(noStock ? [nothingTicked()] : []),
       ...(useUpNote(useUp) === 'no-dates'
@@ -294,9 +301,7 @@ export const dishList = (options: DishListOptions): HTMLElement => {
       const all = el('button', 'btn quiet dish-show-all', t.reset);
       all.type = 'button';
       all.addEventListener('click', () => {
-        search.query = '';
-        input.value = '';
-        clearChoices();
+        showAll();
         // The button is gone with the empty state; the search field takes the focus.
         input.focus();
       });
@@ -352,8 +357,11 @@ export const dishList = (options: DishListOptions): HTMLElement => {
     if (again instanceof HTMLElement) again.focus({ preventScroll: true });
   };
 
-  // "Show all" lets go of the filter and of "Only with what I have"; the order stays.
-  function clearChoices(): void {
+  // "Show all", here and in the sheet, lets go of the search, the filter and of "Only with what I
+  // have"; the order stays.
+  function showAll(): void {
+    search.query = '';
+    input.value = '';
     if (list.have) {
       list = { ...list, have: false };
       writeCookList(store, list);

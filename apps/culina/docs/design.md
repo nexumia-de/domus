@@ -240,9 +240,11 @@ then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
 modal `<dialog>`: from the bottom at full width on a phone, a centred panel
 of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
 `--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
-with what I have", the select "Order" and the dish filter's selects and
-ticks; only this body scrolls; at its foot "Show all" (while a choice is
-active) and "Show <n> dishes" (primary), which closes it. The list behind
+with what I have" (with nothing ticked, a quiet line under it says why no
+dish is shown), the select "Order" and the dish filter's selects and
+ticks; only this body scrolls; at its foot "Show all" (while a choice or a
+search is active; as wide as its words) and "Show <n> dishes" (primary,
+the rest of the row), which closes it. The list behind
 it follows every change at once. At 360 x 720 the first dish (an idea, else
 the first row) starts in the upper half of the screen, the staples offer
 still showing (`e2e/dish-browse.mjs`). **What uses <ingredient>** keeps the finder's look:

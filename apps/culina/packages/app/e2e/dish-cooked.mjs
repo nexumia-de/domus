@@ -9,6 +9,7 @@
 // list beside the dish page follows "Cooked today" and "Clear the date" at once, the focus staying
 // on the status line and the page not scrolling. With no dish marked, "Not cooked for long" says
 // that the list is by name.
+// With the focus on "Cooked today" the page's redraw once the catalogue is read leaves it there.
 // What it does not prove: a real device's clock (the clock is injected), a screen reader, two tabs,
 // the export (test/backup-cooked.test.ts).
 import { check, inSheet, watch } from './harness.mjs';
@@ -267,6 +268,46 @@ export const dishCooked = async (browser, server) => {
   }
   await beside(browser, server);
   await midnight(browser, server);
+  await focusThroughRedraw(browser, server);
+};
+
+/**
+ * Since issue 102 the cooked section stands after the method, among what the page draws again once
+ * the catalogue is there: the focus on "Cooked today" stays through that redraw. The catalogue is
+ * held back until the button has the focus.
+ */
+const focusThroughRedraw = async (browser, server) => {
+  const t = TEXT.en;
+  const label = '360px day a dish was cooked, the focus through a redraw';
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 720 },
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    serviceWorkers: 'block',
+  });
+  const problems = watch(context, server.origin);
+  const page = await context.newPage();
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route('**/catalogue.json', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await go(page, at(server.origin, NOV24, 'classic/gratin-dauphinois'));
+  const today = page.getByRole('button', { name: t.today });
+  await today.focus();
+  // The ingredients drawn before the catalogue: they go with the redraw.
+  await page.evaluate(() => {
+    window.e2eBefore = document.querySelector('.dish-results > *');
+  });
+  release();
+  await page.waitForFunction(() => window.e2eBefore?.isConnected === false);
+  check(
+    await page.evaluate(() => document.activeElement?.classList.contains('dish-cooked-today')),
+    `${label}: the focus stays on "Cooked today" (${await page.evaluate(() => document.activeElement?.className)})`,
+  );
+  check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
+  await context.close();
 };
 
 /** From 720 px the Notebook's list stands beside the dish page: its row follows set and clear. */

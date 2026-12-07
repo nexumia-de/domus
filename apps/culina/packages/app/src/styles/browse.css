@@ -157,8 +157,18 @@
   flex-grow: 2;
 }
 
+/* "Show all" as wide as its words, so that "Alle zeigen" stays on one line at 360 px. */
+.filter-sheet-foot .filter-sheet-all {
+  flex: none;
+  padding-inline: var(--sp-3);
+}
+
 .filter-sheet-body .cook-have-row {
   margin-bottom: var(--sp-3);
+}
+
+.filter-sheet-body .cook-have-empty {
+  margin: 0 0 var(--sp-3);
 }
 
 .filter-sheet-foot .btn[hidden] {

@@ -171,6 +171,16 @@ const cookList = async (browser, origin) => {
     `${where}: with no dated item, "Use up first" says so`,
   );
   await layout(empty.page, `${where} (nothing ticked)`);
+  // The sheet covers that note: it says why it shows no dish itself.
+  await openSheet(empty.page);
+  check(
+    (await empty.page.locator('.filter-sheet .cook-have-empty').isVisible()) &&
+      (await text(empty.page, '.filter-sheet .cook-have-empty'))[0].startsWith(
+        'Nothing is ticked yet',
+      ) &&
+      (await empty.page.locator('.filter-sheet-show').innerText()) === 'Show 0 dishes',
+    `${where}: with nothing ticked, the sheet says why it shows no dish`,
+  );
   await empty.context.close();
   return [...problems, ...empty.problems];
 };
