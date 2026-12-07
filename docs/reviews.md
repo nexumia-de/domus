@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 165 (Shopping List native: a pencil edits a category, so the categories scroll, issue 162)
+
+- **Written by**: one agent (Claude Code): `src/ui/edit-in-place.ts` (`editInPlace`, `keepScroll`), the categories page with a pencil per row and **Add Category**, the native texts, steps 13 and 13b of Emptio's interaction check, the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 162 and the rules; `check:emptio`, `check:gjs`, `boundaries`, `npm run smoke -w @emptio/linux`; `npm run interact -w @emptio/linux` (41 ok on aeb57cd4, 45 ok after the fixes); the screenshots at 360 × 720 and 1000 × 700; in GJS under Xvfb, that a window losing the active state emits `leave` on an `EventControllerFocus` while the window keeps its focus widget.
+- **Findings, fixed**: (1) after **Add Category**, and after a remove button, the focus was lost with the removed row and the list jumped (274 px after an add); the focus now goes to **Add Category** or to the row that takes the removed one's place. (2) Another window in front closed an open field and dropped what was typed; such a leave now keeps it open. Four new checks in step 13b fail on aeb57cd4 and pass after.
+- **Not verified by anyone**: a phone, Phosh and its on-screen keyboard (that the list now scrolls there), a real compositor's window switch, a screen reader; a sync that redraws the categories while a field is open still drops the field (as the text fields did before).
+
 ## 2026-12-07: review of pull request 161 (Household on the shared frame, issue 99)
 
 - **Written by**: one agent (Claude Code): the frame's header, back and gear in `src/main.ts`, `ctx.head` in the screens, the Settings page `src/screens/settings.ts`, the Back buttons and the footer removed, the `framed` check and the 320 px Settings walk in `e2e/scenario.mjs`, the screenshots and the docs.

@@ -55,6 +55,9 @@ const WIDE_FIRST_NAME = [243, 130];
 const WIDE_FIRST_PENCIL = [750, 130];
 const WIDE_SECOND_PENCIL = [750, 189];
 const WIDE_ADD = [500, 653];
+// Scrolled to the end at 1000x700: the remove button of "Garden"; the header bar.
+const WIDE_GARDEN_REMOVE = [672, 525];
+const WIDE_HEADER = [300, 22];
 // The preferences (a bottom sheet at 360x720), the page Create a Space and the confirmation.
 const SPACES_AT = {
   createRow: [180, 410],
@@ -116,6 +119,39 @@ async function addTyped(s, text) {
   await s.click(...FIELD);
   await s.type(text);
   await s.press('Enter');
+  await sleep(500);
+}
+
+/**
+ * Shows another app's window on the session's Broadway display for a moment, so the app's window
+ * is no longer the active one (as when a person switches to another app), then clicks the app's
+ * header bar to make it active again.
+ */
+async function coverWindow(s) {
+  const code = [
+    "imports.gi.versions.Gtk = '4.0';",
+    'const { Gtk, GLib } = imports.gi;',
+    'Gtk.init();',
+    'const loop = GLib.MainLoop.new(null, false);',
+    "const w = new Gtk.Window({ title: 'other', child: new Gtk.Entry() });",
+    'w.present();',
+    'GLib.timeout_add(0, 1500, () => { w.destroy(); loop.quit(); return false; });',
+    'loop.run();',
+  ].join('\n');
+  const other = spawnSync('gjs', ['-c', code], {
+    env: {
+      ...process.env,
+      GDK_BACKEND: 'broadway',
+      BROADWAY_DISPLAY: `:${Number(new URL(s.page.url()).port) - 8080}`,
+      XDG_RUNTIME_DIR: join(s.work, 'run'),
+      DBUS_SESSION_BUS_ADDRESS: s.bus,
+    },
+    encoding: 'utf8',
+    timeout: 15000,
+  });
+  if (other.status !== 0) throw new Error(`the other window: ${other.stderr.slice(-400)}`);
+  await sleep(500);
+  await s.click(...WIDE_HEADER);
   await sleep(500);
 }
 
@@ -518,19 +554,73 @@ async function main() {
         'the focus leaving a field closes it unapplied: another pencil renames only its own category',
         JSON.stringify(names()),
       );
-      await s.page.mouse.move(500, 400);
-      for (let i = 0; i < 10; i++) await s.page.mouse.wheel(0, 400);
-      await s.page.waitForTimeout(800);
+      const toEnd = async () => {
+        await s.page.mouse.move(500, 400);
+        for (let i = 0; i < 10; i++) await s.page.mouse.wheel(0, 400);
+        await s.page.waitForTimeout(800);
+      };
+      // A removed category's row hands the focus to the row that takes its place ("Other", whose
+      // only control is its pencil): Enter opens that name.
+      await toEnd();
+      await s.click(...WIDE_GARDEN_REMOVE);
+      await sleep(1000);
+      await s.press('Enter');
+      await sleep(500);
+      await s.type('T');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        !names().includes('Garden') && names().includes('OtherT'),
+        'removing a category hands the focus to the next row: Enter opens its pencil',
+        JSON.stringify(names()),
+      );
+      await toEnd();
+      const atEnd = join(root, 'add-before.png');
+      await s.shot(atEnd);
       await s.click(...WIDE_ADD);
       await sleep(500);
       await s.shot(shotName('13b-add-open'));
       await s.type('Garage');
       await s.press('Enter');
       await sleep(1000);
-      await s.shot(shotName('13b-added'));
+      const added = shotName('13b-added') ?? join(root, 'add-after.png');
+      await s.shot(added);
       check(
         names().includes('Garage'),
         'the add row opens a field: typing and Enter add a category',
+      );
+      const stayed = await scrolledBy(s, atEnd, added, { top: 60, bottom: 400, width: 900 });
+      check(
+        stayed.dy === 0 && stayed.rest < 0.05,
+        'adding a category keeps the list where it was scrolled to',
+        `the rows above moved ${stayed.dy} px, ${(stayed.rest * 100).toFixed(1)} % differ`,
+      );
+      await s.press('Enter');
+      await sleep(500);
+      await s.type('Shed');
+      await s.press('Enter');
+      await sleep(1000);
+      check(
+        names().includes('Shed'),
+        'after adding, the focus is on the add row: Enter opens another field',
+        JSON.stringify(names()),
+      );
+      // Another window in front is no leaving: the field stays open with what was typed.
+      await s.page.mouse.move(500, 400);
+      for (let i = 0; i < 10; i++) await s.page.mouse.wheel(0, -400);
+      await s.page.waitForTimeout(800);
+      await s.click(...WIDE_FIRST_PENCIL);
+      await sleep(500);
+      await s.type('V');
+      await coverWindow(s);
+      await s.shot(shotName('13b-after-other-window'));
+      await s.type('X');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        names().includes('Fruit & vegetablesQVX'),
+        'another window in front closes no field: what was typed before and after is applied',
+        JSON.stringify(names()),
       );
     } finally {
       await s.stop();

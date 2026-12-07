@@ -129,25 +129,31 @@ export function categoriesPage(ui: Ui): Page {
     return line;
   }
 
-  /** Each row's switch or remove button and its pencil, by category. */
+  /** Each row's switch or remove button and its pencil, by category, in the order shown. */
   const controls = new Map<string, any[]>();
+  /** The row that adds a category. */
+  let addRow: any;
+  /** Where the focus was before the rows are made again. */
+  type Focused = { id: string; row: number; at: number } | 'add';
   let shown = '';
   function update(): void {
     const categories = categoriesOf(app.state().changes, ui.lang, t.categories.unnamed);
     const signature = JSON.stringify(categories);
     if (signature === shown) return;
     shown = signature;
-    // The rows are made again; the focus goes to the same control of the same category, and the
-    // list stays where it was scrolled to.
-    let focused: [string, number] | undefined;
-    for (const [id, own] of controls) {
+    // The rows are made again and the list stays where it was scrolled to. The focus goes to the
+    // same control of the same category; of a removed one, to the row that took its place; after
+    // a category was added, back to the row that adds one. A focused widget that is removed
+    // without a successor leaves the window without focus, and the next key scrolls to the top.
+    let focused: Focused | undefined = addRow?.has_focus ? 'add' : undefined;
+    [...controls].forEach(([id, own], row) => {
       const at = own.findIndex((control) => control.has_focus);
-      if (at >= 0) focused = [id, at];
-    }
+      if (at >= 0) focused = { id, row, at };
+    });
     keepScroll(body, () => rebuild(categories, focused));
   }
 
-  function rebuild(categories: Category[], focused: [string, number] | undefined): void {
+  function rebuild(categories: Category[], focused: Focused | undefined): void {
     controls.clear();
     for (let child = body.get_first_child(); child !== null; child = body.get_first_child()) {
       body.remove(child);
@@ -172,7 +178,15 @@ export function categoriesPage(ui: Ui): Page {
     const adding = new Adw.PreferencesGroup();
     adding.add(fresh);
     body.append(adding);
-    if (focused !== undefined) controls.get(focused[0])?.[focused[1]]?.grab_focus();
+    addRow = fresh;
+    if (focused === undefined) return;
+    if (focused === 'add') {
+      fresh.grab_focus();
+      return;
+    }
+    const own = controls.get(focused.id) ?? [...controls.values()][focused.row];
+    if (own === undefined) fresh.grab_focus();
+    else own[Math.min(focused.at, own.length - 1)].grab_focus();
   }
 
   update();

@@ -64,11 +64,14 @@ export function editInPlace(
   });
   field.add_controller(keys);
   // The apply button does not take the focus on a click, so a tap on it is no leaving. The
-  // field is removed after the focus change is through, not during it.
+  // field is removed after the focus change is through, not during it. A window that another
+  // window or app covers reports a leave too but keeps the field as its focus: then the field
+  // stays open with what was typed, for when the person comes back.
   const focus = new Gtk.EventControllerFocus();
   focus.connect('leave', () => {
     GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-      close(false);
+      const now = field.get_root()?.get_focus();
+      if (!now || !(now === field || now.is_ancestor(field))) close(false);
       return GLib.SOURCE_REMOVE;
     });
   });
