@@ -1,5 +1,4 @@
-import { feedbackDe, feedbackEn, isDeviceOnly } from '@nexumia-de/hospes';
-import { openReportDialog } from '@nexumia-de/hospes/frame';
+import { isDeviceOnly } from '@nexumia-de/hospes';
 import { h } from '../dom';
 import { problemOf } from '../logic/failures';
 import { storageWords } from '../logic/storage';
@@ -10,18 +9,14 @@ import { failureText } from '../logic/words';
 import type { Ctx } from './context';
 import { appList } from './app-list';
 import { homeJoin } from './home-join';
-import { button, linkButton, notice, buttonRow } from './parts';
+import { linkButton, notice, buttonRow } from './parts';
 import { statusView } from './status-view';
 
 export function homeScreen(ctx: Ctx): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  // The header above already shows the app's name, so the page's heading is for assistive
-  // technology and the document outline only.
-  page.append(
-    h('h1', { class: 'visually-hidden' }, t.home.title),
-    h('p', { class: 'lead' }, t.home.intro),
-  );
+  ctx.head({ title: t.home.title });
+  page.append(h('p', { class: 'lead' }, t.home.intro));
   if (ctx.flash.text !== undefined) {
     page.append(notice('ok', ctx.flash.text));
     ctx.flash.text = undefined;
@@ -38,16 +33,6 @@ export function homeScreen(ctx: Ctx): HTMLElement {
   const join = homeJoin(ctx);
   sync.append(join.form);
   page.append(sync);
-
-  // Report a problem or an idea as a GitHub issue (docs/feedback.md in the root).
-  const feedback = ctx.lang === 'de' ? feedbackDe : feedbackEn;
-  page.append(
-    buttonRow(
-      button(feedback.open, () =>
-        openReportDialog({ texts: feedback, appName: t.appName, app: 'Household', version: 'web' }),
-      ),
-    ),
-  );
 
   void (async () => {
     try {

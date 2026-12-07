@@ -54,6 +54,29 @@ const fakeDav = () => {
   return { files, handler };
 };
 
+/**
+ * The frame on a page (issue 99): the header holds the page's one `h1`, a back arrow on every page
+ * but home, and the gear; language and theme are on Settings only. What is wrong, in words.
+ */
+const framed = (page) =>
+  page.evaluate(() => {
+    const header = document.querySelector('header.fr-header');
+    const titles = document.querySelectorAll('h1');
+    const home = ['', '#', '#/'].includes(location.hash);
+    const back = header?.querySelector('[data-testid=back]');
+    const wrong = [];
+    if (!header) wrong.push('no header');
+    if (titles.length !== 1 || !header?.contains(titles[0]) || !titles[0].textContent) {
+      wrong.push('the one h1 is not the header title');
+    }
+    if (home === Boolean(back)) wrong.push(home ? 'back on home' : 'no back');
+    if (!header?.querySelector('[data-testid=settings]')) wrong.push('no gear');
+    if (location.hash !== '#/settings' && document.querySelector('.fr-segmented')) {
+      wrong.push('language or theme outside Settings');
+    }
+    return wrong;
+  });
+
 const decodeInvite = (link) => {
   const data = link.slice(link.indexOf('#/join/') + '#/join/'.length);
   return JSON.parse(
@@ -84,6 +107,11 @@ export async function scenario(browser, run) {
   const looked = async (page, name) => {
     const found = await audit(page);
     ok(found.overflow <= 0, `${name}: no horizontal scroll (${found.overflow})`);
+    const frame = await framed(page);
+    ok(
+      frame.length === 0,
+      `${name}: the frame's header with the title, back on a subpage and the gear; no language or theme (${frame.join('; ')})`,
+    );
     ok(
       found.small.length === 0,
       `${name}: every tap target is at least 44 px (${found.small.join('; ')})`,
@@ -134,14 +162,15 @@ export async function scenario(browser, run) {
     (await a.getByRole('button', { name: t.home.join }).count()) === 1,
     'home: offers "Join with a link"',
   );
-  // Each thing once on the screen (issue #59): the name is in the header, so the page's own
-  // heading is there for the outline but takes no room; the join form is closed until asked for.
+  // Each thing once on the screen (issue #59): the name is the frame's header title (issue 99),
+  // not repeated in the body; the join form is closed until asked for.
   const visible = async (page, text) =>
     page.getByText(text, { exact: true }).filter({ visible: true }).count();
-  const box = await a.locator('h1').boundingBox();
   ok(
-    box !== null && box.width <= 1 && box.height <= 1,
-    `home: the heading is not shown below the header that already says "${t.appName}"`,
+    (await a.locator('header.fr-header h1').isVisible()) &&
+      (await visible(a, t.appName)) === 1 &&
+      (await a.locator('[data-testid=report]').count()) === 0,
+    `home: "${t.appName}" is the header's title, once; Report a problem is on Settings only`,
   );
   ok((await visible(a, t.home.join)) === 1, 'home: "Join with a link" is on the screen once');
   ok(
@@ -297,7 +326,7 @@ export async function scenario(browser, run) {
     'github: a public repository is warned about, not blocked',
   );
   await looked(a, 'create-3-public-warning');
-  await a.click('[data-testid=back]');
+  await a.click('[data-testid=public-other]');
   await tryToken(MULTI);
   await a.waitForSelector('[data-testid=repository]');
   ok(
@@ -683,6 +712,11 @@ export async function deviceOnly(browser, run) {
   const looked = async (page, name) => {
     const found = await audit(page);
     ok(found.overflow <= 0, `${name}: no horizontal scroll (${found.overflow})`);
+    const frame = await framed(page);
+    ok(
+      frame.length === 0,
+      `${name}: the frame's header with the title, back on a subpage and the gear; no language or theme (${frame.join('; ')})`,
+    );
     ok(
       found.small.length === 0,
       `${name}: every tap target is at least 44 px (${found.small.join('; ')})`,
@@ -794,6 +828,23 @@ export async function deviceOnly(browser, run) {
   // ---- Connect a storage --------------------------------------------------------------------
   await d.setViewportSize({ width: 320, height: 640 });
   await looked(d, 'space-at-320');
+  // The sticky header hides nothing the keyboard moves to: "Connect a storage" scrolled to 20 px
+  // from the top (in the window, under the header), Shift+Tab to it brings it out below the header.
+  await d.evaluate(() => {
+    const link = document.querySelector('[data-testid=connect-storage]');
+    window.scrollTo(0, window.scrollY + link.getBoundingClientRect().top - 20);
+  });
+  await d.locator('[data-testid=person-name]').focus();
+  await d.keyboard.press('Shift+Tab');
+  const covered = await d.evaluate(() => {
+    const focused = document.activeElement;
+    const header = document.querySelector('header.fr-header');
+    if (focused?.dataset.testid !== 'connect-storage' || !header) return 'not reached';
+    const top = focused.getBoundingClientRect().top;
+    const bottom = header.getBoundingClientRect().bottom;
+    return top < bottom ? `top ${Math.round(top)} under the header's ${Math.round(bottom)}` : '';
+  });
+  ok(covered === '', `space at 320: Shift+Tab up is not hidden under the header (${covered})`);
   await d.click('[data-testid=connect-storage]');
   await d.waitForSelector('[data-testid=type-github]');
   ok(
@@ -1063,22 +1114,38 @@ export async function narrow(browser, run) {
       found.overflow <= 0,
       `${label} at 320: ${name}: no horizontal scroll (${found.overflow})`,
     );
+    const frame = await framed(page);
+    check(
+      frame.length === 0,
+      `${label} at 320: ${name}: the frame's header; no language or theme outside Settings (${frame.join('; ')})`,
+    );
     check(
       found.small.length === 0,
       `${label} at 320: ${name}: every tap target is at least 44 px (${found.small.join('; ')})`,
     );
   };
   await walk('', '[data-testid=empty]', 'home');
+  // Language, theme and Report a problem are on Settings, behind the gear (issue 99).
+  await page.click('header [data-testid=settings]');
+  await page.waitForSelector('.fr-segmented');
+  await walk('#/settings', '.fr-segmented', 'settings');
+  check(
+    (await page.locator('h1').innerText()) === t.settings.title &&
+      (await page.locator('header [data-testid=settings]').getAttribute('aria-current')) ===
+        'page' &&
+      (await page.locator('[data-testid=report]').count()) === 1,
+    `${label} at 320: the gear opens "${t.settings.title}", marked as the current page, with Report a problem`,
+  );
   // A tap on the language already chosen keeps the page: no reload (a select fired no change).
   await page.evaluate(() => (window.sameLangTap = true));
   await page.locator('.fr-segmented [data-focus^="lang-"][aria-pressed="true"]').click();
   await page.waitForTimeout(500);
   check(
     (await page.evaluate(() => window.sameLangTap === true)) &&
-      (await page.locator('[data-testid=empty]').count()) === 1,
+      (await page.locator('.fr-segmented').count()) === 2,
     `${label} at 320: a tap on the chosen language does not reload the page`,
   );
-  // The theme in the footer: the frame's segmented buttons with the words of every app.
+  // The theme: the frame's segmented buttons with the words of every app.
   const theme = (value) => page.locator(`.fr-segmented [data-focus="theme-${value}"]`);
   const words = await page.locator('.fr-segmented').last().locator('button').allInnerTexts();
   check(
@@ -1089,7 +1156,7 @@ export async function narrow(browser, run) {
   );
   await theme('dark').click();
   await page.reload();
-  await page.waitForSelector('[data-testid=empty]');
+  await page.waitForSelector('.fr-segmented');
   check(
     (await page.locator('html').getAttribute('data-theme')) === 'dark' &&
       (await theme('dark').getAttribute('aria-pressed')) === 'true',
@@ -1099,6 +1166,22 @@ export async function narrow(browser, run) {
   check(
     (await page.locator('html').getAttribute('data-theme')) === null,
     `${label} at 320: Follow device removes data-theme`,
+  );
+  await page.click('header [data-testid=back]');
+  await page.waitForSelector('[data-testid=empty]');
+  check(
+    (await page.evaluate(() => location.hash)) === '#/' &&
+      (await page.evaluate(() => document.activeElement?.tagName)) === 'H1',
+    `${label} at 320: back on Settings goes home, the focus on the title`,
+  );
+  // The header's back on the first step of a wizard leaves it.
+  await page.goto(`${origin}/#/spaces/new`);
+  await page.waitForSelector('[data-testid=name-input]');
+  await page.click('header [data-testid=back]');
+  await page.waitForSelector('[data-testid=empty]');
+  check(
+    (await page.evaluate(() => location.hash)) === '#/',
+    `${label} at 320: back on the first step of Create a space goes home`,
   );
   await walk('#/join/AAAA', 'h2', 'a bad invite');
   await page.goto(`${origin}/#/spaces/new`);

@@ -28,6 +28,8 @@ describe('router', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' });
     expect(parseHash('#/nowhere')).toEqual({ name: 'home' });
     expect(parseHash('#/spaces/new')).toEqual({ name: 'new' });
+    expect(parseHash(hashFor.settings)).toEqual({ name: 'settings' });
+    expect(parseHash('#/settings/x')).toEqual({ name: 'home' });
     expect(parseHash(hashFor.space(ID))).toEqual({ name: 'space', id: ID });
     expect(parseHash(hashFor.invite(ID))).toEqual({ name: 'invite', id: ID });
     expect(parseHash(hashFor.access(ID))).toEqual({ name: 'access', id: ID });

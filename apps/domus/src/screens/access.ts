@@ -12,7 +12,7 @@ import { busy, buttonRow, linkButton, notice } from './parts';
 export function accessScreen(ctx: Ctx, id: string): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.access.title));
+  ctx.head({ title: t.access.title, back: { href: hashFor.space(id) } });
   const body = h('div');
   page.append(body);
 
@@ -39,11 +39,7 @@ export function accessScreen(ctx: Ctx, id: string): HTMLElement {
       t.access.save,
     );
     const element = h('form', { novalidate: true });
-    element.append(
-      form.element,
-      message,
-      buttonRow(linkButton(t.common.back, hashFor.space(id), { quiet: true }), save),
-    );
+    element.append(form.element, message, buttonRow(save));
     element.addEventListener('submit', (event) => {
       event.preventDefault();
       const access = form.read();
