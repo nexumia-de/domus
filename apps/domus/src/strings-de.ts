@@ -17,8 +17,14 @@ export const stringsDe: Strings = {
     show: 'Zeigen',
     hide: 'Verbergen',
   },
-  display: {
-    legend: 'Darstellung',
+  nav: { settings: 'Einstellungen' },
+  settings: {
+    title: 'Einstellungen',
+    display: 'Darstellung',
+    about: 'Über die App',
+    aboutText:
+      'Haushalt richtet den Abgleich einmal für alle Apps dieser Adresse ein: Räume, Speicher und Einladungen. Die App sendet nichts, bis ein Raum einen Speicher hat, den du gewählt hast.',
+    licence: 'Freie Software unter der Lizenz AGPL-3.0-or-later.',
   },
   time: {
     justNow: 'gerade eben',
@@ -258,7 +264,6 @@ export const stringsDe: Strings = {
     qrLabel: 'QR-Code des Einladungslinks',
     qrTooLong: 'Der Link ist für einen QR-Code zu lang. Schicke stattdessen den Link.',
     qrNote: 'Auf diesem Gerät gezeichnet; der Link wird nirgends hingeschickt.',
-    backToSpace: 'Zurück zum Raum',
   },
   join: {
     title: 'Einem Raum beitreten',

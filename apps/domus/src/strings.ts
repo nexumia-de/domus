@@ -33,8 +33,14 @@ export const stringsEn = {
     show: 'Show',
     hide: 'Hide',
   },
-  display: {
-    legend: 'Display',
+  nav: { settings: 'Settings' },
+  settings: {
+    title: 'Settings',
+    display: 'Display',
+    about: 'About',
+    aboutText:
+      'Household sets up sync once for all apps on this address: spaces, storages and invites. It sends nothing anywhere until a space has a storage you chose.',
+    licence: 'Free software under the AGPL-3.0-or-later licence.',
   },
   time: {
     justNow: 'just now',
@@ -273,7 +279,6 @@ export const stringsEn = {
     qrLabel: 'QR code of the invite link',
     qrTooLong: 'The link is too long for a QR code. Send the link instead.',
     qrNote: 'Drawn on this device; the link is not sent anywhere.',
-    backToSpace: 'Back to the space',
   },
   join: {
     title: 'Join a space',

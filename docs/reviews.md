@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 161 (Household on the shared frame, issue 99)
+
+- **Written by**: one agent (Claude Code): the frame's header, back and gear in `src/main.ts`, `ctx.head` in the screens, the Settings page `src/screens/settings.ts`, the Back buttons and the footer removed, the `framed` check and the 320 px Settings walk in `e2e/scenario.mjs`, the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 99, the shared-shell decision and the rules; that the header is used as in Emptio and Culina (gear with `aria-current` on Settings, the title focused after a route change); a header call from a page already left being ignored; the wizards' back (`goBack`, `leave` from the first step) and Connect's switch from the space's address to the step before; `check:domus` (75 tests), `boundaries`, format; the full `npm run e2e -w @domus/app` (1068, then 1072 checks "ok"). In Chromium, own screenshots looked at: Home at 360 light and scrolled (header kept on top), Settings at 360 German dark and 1200, Connect a storage and a bad invite at 320 German (two-line titles, no word broken), a space at 1200 German, Create a space at 1200 dark.
+- **Findings, fixed**: the sticky header covered what the keyboard moved to: an element still in the window but under the header (Shift+Tab up a page) was not scrolled, so the focus was hidden. Now `scroll-padding-top` on `html`. Test: "space at 320: Shift+Tab up is not hidden under the header" in `apps/domus/e2e/scenario.mjs`, which fails on the head 2d13c61a (in all four browser runs, "top 20 under the header's 56") and passes after. The check "back on the first step of Create a space goes home" was `check(true, …)`; it now compares the address.
+- **Findings, left**: a header redrawn while the keyboard is on its back arrow or gear (a space's name read within milliseconds of opening the page) drops the focus to the page; not reached by hand, no test.
+- **Not verified by anyone**: a real phone, touch, a screen reader, browsers other than Chromium.
+
 ## 2026-12-07: review of pull request 160 (native apps: Emptio's green, no keyboard on pushed pages, Mixtura's bar in words, issue 98)
 
 - **Written by**: one agent (Claude Code): `accentCss` and `keepFocusOff` in `packages/gjs` with `test/accent.test.ts`, their use in the three native apps, Emptio's Green, Mixtura's **Can make** and **Bottles**, `isNear` in the interaction tooling and Emptio's check "a key on the opened entry page goes into no field", the screenshots and the docs.
