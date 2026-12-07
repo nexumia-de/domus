@@ -32,12 +32,12 @@ pieces that were the same in every app.
   `householdHref(id, 'connect')` of the shown space (issue 97; nothing
   when the app names none); never Sync now. Every other state offers
   the app's `syncNow`, if it gives one (Emptio does). `go` opens the
-  address (`location.assign` by default).
+  address (`location.assign` by default). `worstStatus(statuses)` picks
+  the one status to show when an app counts several spaces (Mixtura's
+  stock): failed, syncing, never, in step, device only.
 - `householdHref(spaceId?, page?)` (main entry): `../`, a space
   `../#/spaces/<id>`, or its Connect a storage `…/connect`, the routes
-  of Household one folder above every app. `worstStatus(statuses)` picks the one status to show when an app
-  counts several spaces (Mixtura's stock): failed, syncing, never, in
-  step, device only.
+  of Household one folder above every app.
 - The title wraps to at most four lines and then ends in an ellipsis
   (`-webkit-line-clamp: 4`), in every app: a long title stays whole at
   the large text sizes (WCAG 1.4.4, 1.4.10) without a tall header (two and three lines cut "Daiquiri: versions" at 320 px and 200 % text, where the title column is 148 px wide and needs four, found by Mixtura's `e2e/reflow.mjs`). Mixtura's own

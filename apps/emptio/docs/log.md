@@ -2,7 +2,7 @@
 
 ## 2026-12-07 (set up sync, issue 97)
 
-- **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast of a space on this device only offers **Set up sync** (opens Household's Connect a storage of the space) instead of **Sync now**, which had nothing to sync with; spaces with a storage keep Sync now. The frame chooses the action (`setUp`, `syncNow` of `createSyncIndicator`); `householdHref` is the host package's now (`env.ts` lost its copy). Browser check: `e2e/scenario.mjs` (the toast's one action, and its target), 360 × 720 and 1200 × 800, English and German. Chromium only; no device.
+- **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast of a space on this device only offers **Set up sync** (opens Household's Connect a storage of the space) instead of **Sync now**, which had nothing to sync with; spaces with a storage keep Sync now. The frame chooses the action (`setUp`, `syncNow` of `createSyncIndicator`); `householdHref` is the host package's now (`env.ts` lost its copy). Browser checks: `e2e/scenario.mjs` (the toast's one action, and its target) and, added in review, `e2e/sync-scenario.mjs` (with a storage the toast's one action is still Sync now; fails when the frame passes no action), 360 × 720 and 1200 × 800, English and German. Chromium only; no device.
 
 ## 2026-12-07 (issue 50)
 

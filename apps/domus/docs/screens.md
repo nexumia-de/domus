@@ -81,8 +81,8 @@ leaves the device until a space is created or joined).
 Below the spaces or the empty state: **Create a space** and **Join with a
 link**, with or without a space, also when the spaces could not be read.
 While a space on this device only exists and no space has a storage, the
-filled button is **Connect “Home” to a storage** (the first such space by
-name; German: _„Home“ mit einem Speicher verbinden_), which opens its
+filled button is **Connect “Home” to a storage** (the first such space in
+the stored list; German: _„Home“ mit einem Speicher verbinden_), which opens its
 [Connect a storage](#a-space-on-this-device-only); **Create a space** is then
 the outlined button, with one sentence under the row: “A new space starts
 empty; what the apps keep in “Home” stays there.” Why (issue 97): the apps

@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 159 (set up sync from Household's Home and every app's sync icon, issue 97)
+
+- **Written by**: one agent (Claude Code): `householdHref` in the host package's main entry (replacing Emptio's, Mixtura's and Culina's copies), `setUp`/`syncNow`/`go` of `createSyncIndicator` with the pure `detailsAction`, `syncEn`/`syncDe`; Household's Home with `spaceToConnect`, the card's action and chevron, Connect “Home” first and Create a space outlined with a hint; the browser checks in all four web apps.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 97 and the rules; `npm run check` (green); Household's Home at 360 px in English and German with a 60-character space name (the filled button and the hint wrap, no horizontal scroll) and with Join with a link open; Emptio's `syncStage` with the check below (360 px English and German, 1200 px English).
+- **Findings, fixed**: no browser check pinned that a space with a storage keeps Sync now as the toast's one action (only the unit test of `detailsAction`); now `apps/emptio/packages/app/e2e/sync-scenario.mjs`, which fails when the frame passes no action (run with that line broken: all three runs failed). `packages/host/docs/frame.md` put the sentence on `worstStatus` under `householdHref`; Household's `screens.md` said the offered space is the first by name, it is the first in the stored list.
+- **Not verified by anyone**: a real phone, a screen reader, browsers other than Chromium; which space is offered when two spaces on this device only exist (an app's `ensureSpace` makes only one).
+
 ## 2026-12-07: review of pull request 157 (Mixtura: template page slots readable at 360 px, issue 96)
 
 - **Written by**: one agent (Claude Code): the slots as rows with a subgrid from a 480 px card, parts with an en dash and a digit kept below 0.01, the basis as one sentence from `slotEvidence` and `usual.evidence` without `source.note`, the four variant `notes` rewritten, `e2e/template-page.mjs`, the screenshots and the docs.
