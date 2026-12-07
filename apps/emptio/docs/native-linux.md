@@ -78,7 +78,8 @@ is pushed, so swiping back works.
   **Add Category**). A focused row removed without a successor would leave
   the window without focus, and the next key would scroll it to the top.
   The other text fields of the app take the focus on a tap only
-  (`editOnTap`).
+  (`editOnTap`), and a touch that stops a flicked page focuses none
+  ([issue 164](https://github.com/nexumia-de/domus/issues/164)).
 - **Preferences**: style (Follow System, Light, Dark), the spaces with their status, which one is shown, **Leave** per space
   (asks first; [what it does](../../../packages/gjs/docs/platform.md#spaces-in-the-preferences))
   and **Create a Space** (a GitHub repository with a token, or a WebDAV

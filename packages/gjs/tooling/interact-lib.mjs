@@ -198,7 +198,7 @@ export class Session {
    * stopped after a few pixels. The first finger is the one GTK treats as the pointer, as on a
    * phone.
    */
-  async touch(x, y, toX = x, toY = y, { steps = 20, stepMs = 16 } = {}) {
+  async touch(x, y, toX = x, toY = y, { steps = 20, stepMs = 16, restMs = 900 } = {}) {
     const send = (type, px, py) =>
       this.page.evaluate(
         ([type, px, py]) => {
@@ -238,7 +238,7 @@ export class Session {
     }
     await this.page.waitForTimeout(moving ? stepMs : 60);
     await send('touchend', toX, toY);
-    await this.page.waitForTimeout(900);
+    await this.page.waitForTimeout(restMs);
   }
 
   async type(text) {
