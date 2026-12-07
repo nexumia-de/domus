@@ -59,6 +59,7 @@ export function computeBalance(
         choice.ok || choice.reason === 'invalid-fraction' ? undefined : choice.reason,
       estimated: estimatedIds.length > 0,
       estimatedIds,
+      measuredIds: [...new Set(parts.filter((p) => p.ml > 0).map((p) => p.id))],
       excluded,
       ...figures(parts, unknown, dilution),
     },

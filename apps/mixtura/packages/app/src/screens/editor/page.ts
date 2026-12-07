@@ -36,6 +36,7 @@ import { checkForm, parentChoices } from './ingredient-form';
 import { pickerVM } from './picker-vm';
 import {
   detailFields,
+  methodFields,
   nameField,
   preparedFigures,
   preparedSection,
@@ -326,6 +327,7 @@ export function editorPage(ctx: Ctx): Page {
       h(
         'div',
         { class: 'stack' },
+        ...methodFields(ctx, vm),
         balance,
         note,
         ...detailFields(ctx, vm),

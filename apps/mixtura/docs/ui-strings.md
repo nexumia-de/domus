@@ -246,7 +246,10 @@ no stated basis. · Drinks that follow it · Show in Drinks ·
 Variant of {name} · This template is not here. Spec: Ingredients · Notes ·
 Method · Glass · Garnish · optional · or {ingredient} · Top · {name} template
 (suggested) · This drink fits none of the templates. That is a normal state.
-Balance: No figure: {ingredients} have no acid value · No figure after
+Balance: No figure: {ingredients} have no acid value (for sugar to acid
+one such clause per missing value, joined by "; ") · Acid is not known
+for these ingredients. · Add ingredients and a method to see the
+balance. · No figure after
 dilution: the drink has no method the model knows · ABV before dilution ·
 Sugar to acid · Units of alcohol · How the figures are computed. Texts of
 the panel are scanned by a test for the words listed under "Never used".

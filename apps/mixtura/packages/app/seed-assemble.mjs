@@ -1,12 +1,13 @@
 // Assembles the seed file the app loads (seed/seed.json) from the engine
 // package: the converted Bar Assistant ingredients and specs, Mixtura's own
-// additions (data/mixtura/, kept apart so the converter output stays
+// additions and own property values (data/mixtura/, kept apart so the converter output stays
 // reproducible), the vocabulary, the six root templates and the variants for
 // the alcohol classes. Used by build.mjs and by the tests; the result is read-only
 // data (docs/seed-data.md, docs/store.md).
 import { readFileSync } from 'node:fs';
 import { ROOT_TEMPLATES, VARIANT_TEMPLATES } from '@mixtura/engine';
 import { applyCorrections } from './seed-corrections.mjs';
+import { applyValues } from './seed-values.mjs';
 
 const engineData = new URL('../engine/data/seed/', import.meta.url);
 const own = new URL('../engine/data/mixtura/', import.meta.url);
@@ -20,16 +21,17 @@ export function assembleSeed() {
   const mixturaIngredients = read('ingredients.json', own);
   const mixturaSpecs = read('specs.json', own);
   const { corrections } = read('corrections.json', own);
+  const values = read('values.json', own);
   const { attribution } = ingredients;
   return {
-    seedVersion: `bar-assistant-${attribution.commit.slice(0, 7)}+mixtura-2`,
+    seedVersion: `bar-assistant-${attribution.commit.slice(0, 7)}+mixtura-3`,
     attribution: {
       ...attribution,
-      notice: `${attribution.notice} ${mixturaIngredients.attribution.notice}`,
+      notice: `${attribution.notice} ${mixturaIngredients.attribution.notice} ${values.attribution.notice}`,
     },
     vocabulary: { methods: vocabulary.methods, glasses: vocabulary.glasses },
     ingredients: [
-      ...applyCorrections(ingredients.ingredients, corrections),
+      ...applyValues(applyCorrections(ingredients.ingredients, corrections), values.values),
       ...mixturaIngredients.ingredients,
     ],
     templates: [...ROOT_TEMPLATES, ...VARIANT_TEMPLATES],

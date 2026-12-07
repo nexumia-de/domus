@@ -423,6 +423,14 @@ to `no-method` or `unknown-method`; no fraction is invented.
   definition) when the acid total is 0, as in the vectors.
 - With zero volume the totals are known but every concentration is
   unknown with no ingredient to blame (reason: no volume).
+- `measuredIds` lists the ingredients of the lines whose volume (above 0)
+  is in the figures, in line order, each once (not a solid by mass, not an
+  excluded line). The panel compares a figure's `missingIds` with it: when
+  every such line lacks acid, it says "Acid is not known for these
+  ingredients." instead of an acid block; with no measured line, no
+  excluded line and no solid sugar it shows only "Add ingredients and a
+  method to see the balance." (issue 101; flag `measured_ids` of the
+  vectors).
 - Water of dilution is `V0 * f`; `after.waterMl` reports it.
 
 **Vectors** in `packages/engine/vectors/balance/`, schema

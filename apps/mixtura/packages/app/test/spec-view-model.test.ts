@@ -9,7 +9,7 @@ import type { Ingredient, SpecData, Template } from '../src/screens/browse/types
 import { amountText, listNames } from '../src/screens/spec/format';
 import { initialSpecView } from '../src/screens/spec/session';
 import { balanceVM } from '../src/screens/spec/balance-vm';
-import { specVM, type SpecVM } from '../src/screens/spec/view-model';
+import { compactItems, specVM, type SpecVM } from '../src/screens/spec/view-model';
 import { seedModel } from './browse-fixture';
 
 const dir = fileURLToPath(new URL('../../engine/vectors/classics/', import.meta.url));
@@ -31,6 +31,8 @@ function texts(vm: SpecVM): string {
     vm.tags[0]?.text ?? '',
     b.title,
     b.failure ?? '',
+    b.empty ?? '',
+    b.figuresNote ?? '',
     ...b.figures.flatMap((f) => [
       f.name,
       f.valueText,
@@ -139,22 +141,67 @@ describe('the seed drinks as the app shows them', () => {
     expect(vm.noTemplateNote).toBeUndefined();
   });
 
-  test('acid is unknown and names the ingredients without a value', () => {
-    const acid = view('daiquiri').balance.figures[2]!;
-    expect(acid).toMatchObject({
-      key: 'acid',
-      known: false,
-      status: 'unknown',
-      valueText: 'No figure',
-    });
-    expect(acid.missing).toMatch(/^No figure: .* no acid value$/);
-    expect(acid.missing).toContain('Light Rum');
+  test('the Daiquiri has an acid figure inside its usual range (issue 101)', () => {
+    const balance = view('daiquiri').balance;
+    const acid = balance.figures[2]!;
+    expect(acid).toMatchObject({ key: 'acid', known: true, assumed: true });
+    expect(acid.valueText).toMatch(/^0\.\d\d %$/);
+    expect(acid.missing).toBeUndefined();
     expect(acid.footer).toBe('Assumed range 0.75–0.82 %');
-    expect(acid.track?.markLeft).toBeUndefined();
-    expect(view('daiquiri').balance.more[1]).toMatchObject({
-      label: 'Sugar to acid',
-      value: 'No figure',
+    expect(acid.track?.within).toBe(true);
+    expect(acid.track?.markLeft).toBeTypeOf('number');
+    expect(balance.figuresNote).toBeUndefined();
+    expect(balance.more[1]).toMatchObject({ label: 'Sugar to acid', missing: undefined });
+    expect(balance.more[1]?.value).toMatch(/^\d+\.\d g per g$/);
+  });
+
+  test('a missing value names only the lines that lack it (issue 101)', () => {
+    // Cosmopolitan: vodka and lime juice have an acid value, Cointreau and cranberry juice none;
+    // every line has a sugar value.
+    const balance = view('cosmopolitan').balance;
+    const acid = balance.figures.find((f) => f.key === 'acid')!;
+    expect(acid.missing).toBe('No figure: Cointreau and Cranberry juice have no acid value');
+    const ratio = balance.more.find((m) => m.label === 'Sugar to acid')!;
+    expect(ratio.value).toBe('No figure');
+    expect(ratio.missing).toBe('No figure: Cointreau and Cranberry juice have no acid value');
+    expect(ratio.missing).not.toMatch(/sugar|Vodka|Lime/);
+  });
+
+  test('with no acid value on any line, acid is one sentence, not a row of "No figure" (issue 101)', () => {
+    const spec: SpecData = {
+      ...model.byLineage.get('daiquiri')!.spec,
+      id: 'no-acid',
+      lineageId: 'no-acid',
+      templateId: undefined,
+      lines: [
+        { ingredientId: 'cointreau', amount: 30, unit: 'ml' },
+        { ingredientId: 'sweet-vermouth', amount: 30, unit: 'ml' },
+      ],
+    };
+    const balance = specVM(model, spec, 'metric').balance;
+    expect(balance.figures.map((f) => f.key)).toEqual(['abv', 'sugar']);
+    expect(balance.figuresNote).toBe('Acid is not known for these ingredients.');
+    expect(balance.more.map((m) => m.label)).toEqual(['ABV before dilution', 'Units of alcohol']);
+    expect(texts(specVM(model, spec, 'metric'))).not.toMatch(/acid value/);
+  });
+
+  test('a drink without amounts is one line, not a panel of "No figure" (issue 101)', () => {
+    const spec: SpecData = {
+      ...model.byLineage.get('daiquiri')!.spec,
+      id: 'blank',
+      lineageId: 'blank',
+      method: undefined,
+      lines: [],
+    };
+    const vm = specVM(model, spec, 'metric');
+    expect(vm.balance).toMatchObject({
+      empty: 'Add ingredients and a method to see the balance.',
+      figures: [],
+      more: [],
+      details: [],
     });
+    expect(compactItems(vm.balance)).toEqual([]);
+    expect(texts(vm)).not.toMatch(/No figure|No usual range|UK units/);
   });
 
   test('a drink without a template is a normal state: values, no range, no band', () => {

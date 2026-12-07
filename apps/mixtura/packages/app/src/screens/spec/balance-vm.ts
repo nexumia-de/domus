@@ -17,6 +17,7 @@ import { trackGeometry, type TrackGeometry } from '../../components/track';
 import { strings } from '../../strings';
 import type { Template } from '../browse/types';
 import { fixed, listNames } from './format';
+import { noLineHas } from './no-value';
 import { signed, type FigureChange, type SwapDelta } from './swap-delta';
 import { swapStrings } from './swap-strings';
 
@@ -60,6 +61,10 @@ export interface CompactItem {
 export interface BalanceVM {
   title: string;
   figures: FigureVM[];
+  /** Said below the figures instead of a figure that no line has a value for ("Acid is not known ..."). */
+  figuresNote?: string;
+  /** No line has an amount yet: the panel is this one line and nothing else. */
+  empty?: string;
   volume?: string;
   more: { label: string; value: string; missing?: string }[];
   notes: string[];
@@ -167,6 +172,34 @@ function figureVM(
   return vm;
 }
 
+/** No line has an amount: no volume, nothing left out, no sugar from a solid. */
+function isEmpty(value: BalanceFigures): boolean {
+  const sugar = value.before.sugarG;
+  return (
+    value.measuredIds.length === 0 &&
+    value.excluded.length === 0 &&
+    sugar.known &&
+    sugar.value === 0
+  );
+}
+
+/** Why sugar to acid has no figure, naming for each value only the lines that lack it. */
+function ratioMissing(value: BalanceFigures, nameOf: (id: string) => string | undefined): string {
+  const lacking: string[] = [];
+  for (const [total, property] of [
+    [value.before.sugarG, 'sugar'],
+    [value.before.acidG, 'acid'],
+  ] as const) {
+    if (total.known) continue;
+    lacking.push(
+      total.missingIds.length
+        ? strings.balance.lacks(names(total.missingIds, nameOf), property)
+        : total.reason,
+    );
+  }
+  return `${strings.balance.noFigure}: ${lacking.join('; ')}`;
+}
+
 export function balanceVM(
   result: BalanceResult,
   method: string | undefined,
@@ -191,9 +224,21 @@ export function balanceVM(
     };
   }
   const value: BalanceFigures = result.value;
+  if (isEmpty(value)) {
+    return {
+      title,
+      figures: [],
+      more: [],
+      notes: [],
+      notCounted: [],
+      details: [],
+      empty: strings.balance.empty,
+    };
+  }
   const after = value.after;
   const checks = template ? checkRange(template, after) : [];
-  const figures = FIGURES.map((spec) => {
+  const acidHidden = noLineHas(value, value.before.acidG);
+  const figures = FIGURES.filter((spec) => !(acidHidden && spec.key === 'acid')).map((spec) => {
     const figure =
       after?.[{ abv: 'abvPct', sugar: 'sugarPer100Ml', acid: 'acidPct' }[spec.key] as 'abvPct'];
     const vm = figureVM(
@@ -223,19 +268,16 @@ export function balanceVM(
       : strings.balance.noFigureNamed(names(before.missingIds, nameOf), 'ABV'),
   });
   const ratio = value.sugarAcidRatio;
-  if (ratio.known) {
+  // With no acid value on any line, acid is said once, below the figures.
+  if (!acidHidden) {
     more.push({
       label: strings.balance.sugarAcidRatio,
-      value:
-        ratio.value === null
+      value: !ratio.known
+        ? strings.balance.noFigure
+        : ratio.value === null
           ? strings.balance.ratioUndefined
           : `${fixed(ratio.value, 1)} ${strings.balance.ratioUnit}`,
-    });
-  } else {
-    more.push({
-      label: strings.balance.sugarAcidRatio,
-      value: strings.balance.noFigure,
-      missing: strings.balance.noFigureNamed(names(ratio.missingIds, nameOf), 'acid or sugar'),
+      missing: ratio.known ? undefined : ratioMissing(value, nameOf),
     });
   }
   const uk = value.ukUnits;
@@ -275,6 +317,7 @@ export function balanceVM(
   return {
     title,
     figures,
+    ...(acidHidden && { figuresNote: strings.balance.acidNotKnown }),
     volume: after ? strings.balance.volume(after.volumeMl) : undefined,
     volumeWas:
       delta?.volume.before !== undefined &&

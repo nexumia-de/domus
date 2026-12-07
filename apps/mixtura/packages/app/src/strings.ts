@@ -9,6 +9,10 @@ const trim = (n: number): string => String(Math.round(n * 100) / 100);
 const trimParts = (n: number): string =>
   n > 0 && n < 0.01 ? String(Number(n.toPrecision(1))) : trim(n);
 
+/** "Lime juice has no acid value", "Rum and Cointreau have no acid value". */
+const lacks = (names: string, property: string): string =>
+  `${names} ${/ and |, /.test(names) ? 'have' : 'has'} no ${property} value`;
+
 const templateBasisSubject = {
   both: 'The slot bands and the usual ranges',
   bands: 'The slot bands',
@@ -540,8 +544,10 @@ export const strings = {
     noRangeDrink: 'No usual range for this drink',
     noRangeTemplate: 'No usual range for this template',
     noFigure: 'No figure',
-    noFigureNamed: (names: string, property: string) =>
-      `No figure: ${names} ${/ and |, /.test(names) ? 'have' : 'has'} no ${property} value`,
+    noFigureNamed: (names: string, property: string) => `No figure: ${lacks(names, property)}`,
+    lacks,
+    acidNotKnown: 'Acid is not known for these ingredients.',
+    empty: 'Add ingredients and a method to see the balance.',
     noFigureDilution: 'No figure after dilution: the drink has no method the model knows',
     unknown: 'unknown',
     volume: (ml: number) => `Volume after dilution ${Math.round(ml)} ml`,
