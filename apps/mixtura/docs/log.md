@@ -4,6 +4,10 @@
 
 - **Update**: the navigation is the frame's (`createNav`, `nav.css`): the rail from 720 px (was 840 px, design D3), the list beside the detail still from 840 px; the bar is 64 px high (was 56 px). The settings' choices are the frame's `segmented` buttons, the theme its `displaySettings` with the shared words ("Theme": Follow device / Light / Dark, was "Appearance": Follow System); `.segmented` is gone for `.fr-segmented` (also the Stock views and the batch mode). `--header-h` is the frame's. Checks: `e2e/breakpoint.mjs` at 719, 720, 839 and 840 px; the other browser checks with the new class names.
 
+## 2026-12-07 (wrangler 4.171.0, pull request 149)
+
+- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.171.0, the version `tools/wrangler/package.json` pins; it still said 4.158.0 after three Dependabot bumps. Licence unchanged (MIT OR Apache-2.0). `wrangler@4.171.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs as 4.168.0 does; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
 ## 2026-12-04 (browser check waits, issue 89)
 
 - **Fix of browser checks** (`e2e/save-interrupt.mjs`, `e2e/stock.mjs`, `e2e/update.mjs`, `e2e/store.mjs`, new `e2e/until.mjs`; the app was not changed): three waits handed `page.waitForFunction` a predicate that returns a promise, which Playwright does not await (a promise is truthy), so they returned at once: the wait for an empty `drafts` store after Save (`savedDrink` in `save-interrupt.mjs`), `settingStored` in `stock.mjs` and the wait for the one cache after an update in `update.mjs`. They now read the database or the caches with `page.evaluate` and poll through one loop, `until(what, read, wanted, tries)` in `e2e/until.mjs`, which fails with "… did not come" after 5 s (10 s for a setting, 15 s for the cache); `waitSettings` in `store.mjs` (issue 76) uses it too. Each new wait was made to wait for a state that never comes and stopped the script with its sentence. Not proved: that an old wait ever let a check fail.
