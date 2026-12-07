@@ -2,7 +2,7 @@
 
 ## 2026-12-07 (navigation and settings, issue 50)
 
-- **Update**: [frame](frame.md): new exports `createNav` (`FrameNav`, `NavEntry`), `segmented` (`ChoiceOption`, `SegmentedOptions`), `displaySettings` (`DisplaySettingsOptions`), `displayEn`, `displayDe`, `THEME_CHOICES`, `LANG_CHOICES` (`DisplayTexts`, `ThemeChoice`, `LangChoice`), and the stylesheet `@nexumia-de/hospes/nav.css` (new export). `frame.css` gains `.fr-segmented` (moved from Mixtura's `.segmented`) and sets `--header-h: 56px` on `:root`, so an app no longer sets it (Emptio had 52 px); `nav.css` sets `--rail-w: 88px`. Other exports unchanged. Test: `test/display-texts.test.ts` (2, the words); the DOM is checked in the apps' browser checks (Chromium only).
+- **Update**: [frame](frame.md): new exports `createNav` (`FrameNav`, `NavEntry`), `segmented` (`ChoiceOption`, `SegmentedOptions`), `displaySettings` (`DisplaySettingsOptions`), `displayEn`, `displayDe`, `THEME_CHOICES`, `LANG_CHOICES` (`DisplayTexts`, `ThemeChoice`, `LangChoice`), and the stylesheet `@nexumia-de/hospes/nav.css` (new export). `frame.css` gains `.fr-segmented` (moved from Mixtura's `.segmented`) and sets `--header-h: 56px` on `:root`, so an app no longer sets it (Emptio had 52 px); `nav.css` sets `--rail-w: 88px`. A tap on the pressed button of `segmented` calls no `pick` (found in review: Household reloaded the page on a tap on the chosen language; check in `apps/domus/e2e/scenario.mjs`). Other exports unchanged. Test: `test/display-texts.test.ts` (2, the words); the DOM is checked in the apps' browser checks (Chromium only).
 
 ## 2026-12-03 (frame, issue 52)
 

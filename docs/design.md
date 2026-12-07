@@ -118,7 +118,8 @@ Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 24,
   wraps rather than being cut, also at 200 % text.
 - **Two layouts, one breakpoint at 720 px** (D3). Below it one pane,
   with the frame's bottom navigation where an app has several
-  destinations. From 720 px the frame's rail (88 px, `--rail-w`) on the
+  destinations. From 720 px the frame's rail (at least 88 px, `--rail-w`, wider where
+  a word needs it) on the
   left; a list and its detail side by side where the app has a list
   (Culina from 720 px, Mixtura from 840 px, because its list, detail and
   rail need 88 + 380 + 360 px); otherwise the content centred, at most

@@ -2,7 +2,7 @@
 
 ## 2026-12-07 (issue 50)
 
-- **Update**: the language and the theme in Settings are the frame's `displaySettings` (segmented buttons under "Display", Follow device / Light / Dark, was two selects with "As the device"); the header is 56 px like every app's (the frame's `--header-h`, was 52 px). Check: `e2e/settings-scenario.mjs` (the words, the pressed button, reload).
+- **Update**: the language and the theme in Settings are the frame's `displaySettings` (segmented buttons under "Display", Follow device / Light / Dark, was two selects with "As the device"); the header is 56 px like every app's (the frame's `--header-h`, was 52 px). Check: `e2e/settings-scenario.mjs` (the words, the pressed button, reload). The unused tokens `--nav-h` and `--rail-w` (13rem) are gone: Emptio has no navigation, and `--rail-w` is the frame's (review of pull request 151).
 
 ## 2026-12-06 (the list stays put when an entry is ticked, issue 132)
 

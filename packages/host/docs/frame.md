@@ -57,7 +57,8 @@ pieces that were the same in every app.
   a word, an address and a line icon; `show` marks the current one with
   `aria-current="page"` and can change addresses (Mixtura reopens a
   destination where it was left). `nav.css`: a bar at the bottom below
-  720 px, a rail of `--rail-w` (88 px) from 720 px (design D3), icon
+  720 px, a rail of at least `--rail-w` (88 px, wider where a word
+  needs it) from 720 px (design D3), icon
   over word in both; the current entry is in the accent, bold, with a
   filled pill behind the icon. Where the bar stands in the page (grid
   area, sticky) is the app's layout. Settings is no entry: it is the
@@ -65,7 +66,9 @@ pieces that were the same in every app.
 - `segmented({ name, label, options, current, pick, hint? })`: a choice
   of two to four short words as toggle buttons (`aria-pressed`) under
   their label (design D2); a tap marks the button at once and calls
-  `pick`. Each button has `data-focus="<name>-<value>"`, the focus key
+  `pick`; a tap on the button already pressed does nothing (no
+  `pick`, so a language is not kept again and the page not reloaded).
+  Each button has `data-focus="<name>-<value>"`, the focus key
   of an app that redraws (Mixtura). `.fr-segmented` is also the look of
   an app's own segmented links (Mixtura's Stock views).
 - `displaySettings({ texts, theme, lang? })`: the language (where an app

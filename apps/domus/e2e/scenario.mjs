@@ -1031,6 +1031,15 @@ export async function narrow(browser, run) {
     );
   };
   await walk('', '[data-testid=empty]', 'home');
+  // A tap on the language already chosen keeps the page: no reload (a select fired no change).
+  await page.evaluate(() => (window.sameLangTap = true));
+  await page.locator('.fr-segmented [data-focus^="lang-"][aria-pressed="true"]').click();
+  await page.waitForTimeout(500);
+  check(
+    (await page.evaluate(() => window.sameLangTap === true)) &&
+      (await page.locator('[data-testid=empty]').count()) === 1,
+    `${label} at 320: a tap on the chosen language does not reload the page`,
+  );
   // The theme in the footer: the frame's segmented buttons with the words of every app.
   const theme = (value) => page.locator(`.fr-segmented [data-focus="theme-${value}"]`);
   const words = await page.locator('.fr-segmented').last().locator('button').allInnerTexts();

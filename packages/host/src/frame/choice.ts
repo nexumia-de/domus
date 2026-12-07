@@ -22,6 +22,7 @@ export interface SegmentedOptions<V extends string> {
 /**
  * A labelled group of toggle buttons (`aria-pressed`). A tap marks the button at once, so an app
  * that does not redraw shows the choice too; an app that redraws gets the same look from `current`.
+ * A tap on the button already pressed does nothing.
  */
 export function segmented<V extends string>(options: SegmentedOptions<V>): HTMLElement {
   const { name, label, current, pick, hint } = options;
@@ -43,6 +44,9 @@ export function segmented<V extends string>(options: SegmentedOptions<V>): HTMLE
     const option = options.options[index];
     if (option === undefined) continue;
     button.addEventListener('click', () => {
+      // A tap on the pressed button changes nothing: no `pick`, so a language is not kept again
+      // and the page not reloaded (a select or a radio fires no change there either).
+      if (button.getAttribute('aria-pressed') === 'true') return;
       for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
       pick(option.value);
     });
