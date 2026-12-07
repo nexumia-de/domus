@@ -828,6 +828,23 @@ export async function deviceOnly(browser, run) {
   // ---- Connect a storage --------------------------------------------------------------------
   await d.setViewportSize({ width: 320, height: 640 });
   await looked(d, 'space-at-320');
+  // The sticky header hides nothing the keyboard moves to: "Connect a storage" scrolled to 20 px
+  // from the top (in the window, under the header), Shift+Tab to it brings it out below the header.
+  await d.evaluate(() => {
+    const link = document.querySelector('[data-testid=connect-storage]');
+    window.scrollTo(0, window.scrollY + link.getBoundingClientRect().top - 20);
+  });
+  await d.locator('[data-testid=person-name]').focus();
+  await d.keyboard.press('Shift+Tab');
+  const covered = await d.evaluate(() => {
+    const focused = document.activeElement;
+    const header = document.querySelector('header.fr-header');
+    if (focused?.dataset.testid !== 'connect-storage' || !header) return 'not reached';
+    const top = focused.getBoundingClientRect().top;
+    const bottom = header.getBoundingClientRect().bottom;
+    return top < bottom ? `top ${Math.round(top)} under the header's ${Math.round(bottom)}` : '';
+  });
+  ok(covered === '', `space at 320: Shift+Tab up is not hidden under the header (${covered})`);
   await d.click('[data-testid=connect-storage]');
   await d.waitForSelector('[data-testid=type-github]');
   ok(
@@ -1162,7 +1179,10 @@ export async function narrow(browser, run) {
   await page.waitForSelector('[data-testid=name-input]');
   await page.click('header [data-testid=back]');
   await page.waitForSelector('[data-testid=empty]');
-  check(true, `${label} at 320: back on the first step of Create a space goes home`);
+  check(
+    (await page.evaluate(() => location.hash)) === '#/',
+    `${label} at 320: back on the first step of Create a space goes home`,
+  );
   await walk('#/join/AAAA', 'h2', 'a bad invite');
   await page.goto(`${origin}/#/spaces/new`);
   await page.fill('[data-testid=name-input]', 'Narrow');

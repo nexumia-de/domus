@@ -6,6 +6,11 @@
   z-index: 5;
 }
 
+/* What the keyboard or a script moves to is scrolled out from under that header. */
+html {
+  scroll-padding-top: calc(var(--header-h) + var(--sp-2));
+}
+
 .app-main {
   max-width: var(--content-w);
   margin: 0 auto;

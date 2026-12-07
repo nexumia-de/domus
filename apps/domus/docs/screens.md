@@ -49,7 +49,8 @@ Every page is on the shared frame (`@nexumia-de/hospes/frame`, issue 99;
 [shared shell](../../../docs/decisions/shared-shell.md)): the frame's header
 across the window, kept at the top while the page scrolls, holds the page's
 title (its one `h1`, which takes the focus after a route change) and on the
-right the gear to [Settings](#settings) (marked as the current page there).
+right the gear to [Settings](#settings) (marked as the current page there). What
+the keyboard moves to is scrolled out from under the header (`scroll-padding-top`).
 Every page but Home has the back arrow on the left, labelled **Back**:
 
 | Page                              | Back goes to                                           |
