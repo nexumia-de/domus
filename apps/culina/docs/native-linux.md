@@ -114,7 +114,8 @@ dishes, ingredients and notes come in both languages from the data.
 - **About** with the support link and a legal section for the data.
 
 The accent colour is Beet (`#a02b45`, white on it) set in the app's one
-stylesheet ([design](design.md)); every control a finger taps is at least
+stylesheet with the shared `accentCss` ([design](design.md),
+[platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
 44 px.
 
 ## Cook's list

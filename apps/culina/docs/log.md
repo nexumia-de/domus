@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (native app, issue 98)
+
+- **Update** (issue 98): the accent's lines come from the shared `accentCss` and `window.set_focus(null)` from the shared `keepFocusOff`, which also unfocuses after a pushed page. No visible change: the What is there page looks the same before and after at 360 × 720 (Broadway), and no pushed page of Culina starts with a text field.
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast on this device only offers **Set up sync** (German: Abgleich einrichten), which opens Household's Connect a storage of the used space; before it had no action. The two links to Household use the host package's `householdHref`. Browser check: `e2e/stock.mjs` (the one action and its target, 360 px, English). Chromium only; no device.

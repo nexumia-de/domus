@@ -10,6 +10,8 @@ export {
   type CreateFromFormResult,
   type StorageKind,
 } from './create';
+export { accentCss } from './accent';
+export { keepFocusOff } from './focus';
 export { gioFiles } from './gio-files';
 export { joinByLink, type JoinResult } from './join';
 export { filePrefs, type FilePrefs } from './prefs';

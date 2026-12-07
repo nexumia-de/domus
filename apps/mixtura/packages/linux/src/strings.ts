@@ -11,7 +11,9 @@ export const textsEn = {
   drinks: {
     search: 'Search drinks',
     canMake: 'Show only drinks I can make',
+    canMakeButton: 'Can make',
     bottles: 'Bottles at hand',
+    bottlesButton: 'Bottles',
     all: (n: number) => `All drinks (${n})`,
     makeable: (n: number) => `Can make (${n})`,
     substitute: (n: number) => `With a substitute (${n})`,
@@ -100,7 +102,9 @@ export const textsDe: Texts = {
   drinks: {
     search: 'Drinks suchen',
     canMake: 'Nur Drinks zeigen, die ich machen kann',
+    canMakeButton: 'Machbar',
     bottles: 'Flaschen im Haus',
+    bottlesButton: 'Flaschen',
     all: (n) => `Alle Drinks (${n})`,
     makeable: (n) => `Machbar (${n})`,
     substitute: (n) => `Mit Ersatz (${n})`,

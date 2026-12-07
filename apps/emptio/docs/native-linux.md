@@ -56,7 +56,9 @@ is pushed, so swiping back works.
   sync status are the header's subtitle. The rows are made again after every change; the list keeps its scroll position and the focus stays on the entry's check button. Empty, loading and a store that
   cannot be read are an `AdwStatusPage`.
 - **Entry**: name, amount, note, priority, category; Save in the bottom
-  bar; Remove at the end of the page, acting at once with a toast
+  bar. No field has the focus when the page opens (`keepFocusOff`), so
+  the on-screen keyboard does not cover the page and a stray key changes
+  nothing; Name takes the focus when it is tapped; Remove at the end of the page, acting at once with a toast
   offering Undo.
 - **Categories**: the name edited in place, a switch for a starting
   category, a remove button for an own one, a row to add one. Every row
@@ -73,6 +75,12 @@ is pushed, so swiping back works.
   none. The space is stored and the first cycle says whether the storage
   works; the Household app's connection test before storing is not here.
 - **About** with the support link.
+
+The accent colour is the web app's Green (`#1f6b4a`, white on it, about
+6.4 : 1), set in the app's one stylesheet with the shared `accentCss`
+([platform](../../../packages/gjs/docs/platform.md)); before issue 98 the
+app had none and was drawn in libadwaita's blue. Every control a finger
+taps is at least 44 px.
 
 Not in the native app: suggestions while typing, the amount in the add
 bar, inviting someone to a space (the invitation link is made in the
