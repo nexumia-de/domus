@@ -65,7 +65,7 @@
     }
   ],
   "taste": {
-    "levers": ["salty", "sour", "fat"],
+    "levers": ["salty", "sweet", "fat"],
     "text": {
       "en": "Taste the tomato sauce on its own before spreading it. If it tastes flat, stir in a pinch of salt (about 0.5 g); if it tastes sharp, add 1/2 teaspoon of sugar. After baking, add 1 teaspoon of olive oil over each pizza if it tastes dry.",
       "de": "Die Tomatensauce vor dem Aufstreichen einzeln probieren. Schmeckt sie flach, eine Prise Salz (etwa 0,5 g) einrühren; ist sie sauer, ½ Teelöffel Zucker zugeben. Schmeckt die Pizza nach dem Backen trocken, 1 Teelöffel Olivenöl über jede Pizza träufeln."

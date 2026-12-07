@@ -11,6 +11,9 @@ export const LEVERS = ['sour', 'salty', 'sweet', 'bitter', 'umami', 'hot', 'fres
 /** At most this many questions per frame. */
 export const MAX_QUESTIONS = 4;
 
+/** At most this many levers per frame. */
+export const MAX_LEVERS = 4;
+
 const isText = (text) =>
   typeof text === 'object' &&
   text !== null &&
@@ -37,6 +40,7 @@ const tasteProblems = (taste) => {
   if (!isText(taste.text)) problems.push('taste has no text in both languages');
   if (!Array.isArray(taste.levers) || taste.levers.length === 0)
     return [...problems, 'taste names no lever'];
+  if (taste.levers.length > MAX_LEVERS) problems.push(`taste names more than ${MAX_LEVERS} levers`);
   for (const lever of taste.levers)
     if (!LEVERS.includes(lever)) problems.push(`taste names the lever ${lever}, which is no taste`);
   if (new Set(taste.levers).size !== taste.levers.length)
@@ -80,7 +84,15 @@ const combinationsOf = (combinations, fillings) => {
     }
     if (picks.length < choose.length) return;
     picks.sort((a, b) => a.slot - b.slot);
-    const key = picks.map((p) => `${p.slot}=${p.component}`).join(' ');
+    // Compared by what the dish then shows: a slot the combination does not name keeps its shipped
+    // filling, so naming the shipped filling is the same choice as naming nothing for that slot.
+    const key = fillings
+      .flatMap((f, i) => {
+        if (f === undefined || f.by.size < 2) return [];
+        const shipped = f.by.values().next().value;
+        return [`${i}=${picks.find((p) => p.slot === i)?.component ?? shipped}`];
+      })
+      .join(' ');
     if (seen.has(key)) problems.push(`${at} chooses what another combination chooses`);
     seen.add(key);
     out.push({ name: combination.name, choose: picks });

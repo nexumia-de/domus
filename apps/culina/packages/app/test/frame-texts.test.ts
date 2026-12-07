@@ -164,6 +164,30 @@ describe('the build refuses, with every reason', () => {
     ]);
   });
 
+  test('two combinations that fill every slot the same, one naming the shipped filling', () => {
+    // The screen presses every combination whose fillings the dish shows: both would be pressed.
+    const shippedVegetable = must(salad.slots[1]?.options?.[0]);
+    expect(
+      problemsOf({
+        ...salad,
+        combinations: [
+          combination({ starch: BULGUR }),
+          combination({ starch: BULGUR, vegetable: shippedVegetable }),
+        ],
+      }),
+    ).toEqual(['combinations[1] chooses what another combination chooses']);
+    // Control: a different vegetable is another combination.
+    expect(
+      problemsOf({
+        ...salad,
+        combinations: [
+          combination({ starch: BULGUR }),
+          combination({ starch: BULGUR, vegetable: TOMATOES }),
+        ],
+      }),
+    ).toEqual([]);
+  });
+
   test('a technique that does not exist, a why without text', () => {
     const slots = salad.slots.map((slot, i) =>
       i === 0
@@ -204,7 +228,7 @@ describe('the build refuses, with every reason', () => {
     expect(problemsOf({ ...salad, questions: [{ ...unmarked, source }] })).toEqual([]);
   });
 
-  test('a lever that is no taste, a lever twice, none, a taste without text', () => {
+  test('a lever that is no taste, a lever twice, none, five, a taste without text', () => {
     expect(
       problemsOf({
         ...salad,
@@ -218,6 +242,14 @@ describe('the build refuses, with every reason', () => {
     expect(problemsOf({ ...salad, taste: { levers: [], text: must(salad.taste).text } })).toEqual([
       'taste names no lever',
     ]);
+    const text = must(salad.taste).text;
+    expect(
+      problemsOf({ ...salad, taste: { levers: ['salty', 'sour', 'fat', 'sweet', 'hot'], text } }),
+    ).toEqual(['taste names more than 4 levers']);
+    // Control: four are allowed.
+    expect(
+      problemsOf({ ...salad, taste: { levers: ['salty', 'sour', 'fat', 'sweet'], text } }),
+    ).toEqual([]);
   });
 });
 
@@ -281,6 +313,25 @@ describe('the views of the dish screen', () => {
     expect(
       tasteStep(must(CLASSICS[0]), [], [], 'en', TASTE_EFFECTS_TABLE, parentOf, 'Taste'),
     ).toBeUndefined();
+  });
+
+  test('the levers are the ones the taste text turns: the tacos add no fat, the pizza adds sugar', () => {
+    // The step lists the lines that bring a lever; a lever the text never turns pulls in lines the
+    // cook is not told to change (lard and oil in the tacos).
+    const taco = frameOf('tacos');
+    const cooked = asChosen(taco);
+    const shown = dishView(cooked, 4, 'en', nameOf);
+    if (!shown.ok) throw new Error(shown.code);
+    const step = must(
+      tasteStep(cooked, shown.view.components, [], 'en', TASTE_EFFECTS_TABLE, parentOf, 'Taste'),
+    );
+    const used = step.lines.map((l) => l.ingredient);
+    expect(used).not.toContain('fdc-171401');
+    // Control: the salt and the jalapeño the text adds are still there.
+    expect(used).toContain('fdc-173468');
+    expect(used.some((id) => nameOf(id ?? '').startsWith('Peppers, jalapeno'))).toBe(true);
+    expect(taco.framework?.taste?.levers).toEqual(['salty', 'sour', 'hot']);
+    expect(frameOf('pizza-margherita').framework?.taste?.levers).toEqual(['salty', 'sweet', 'fat']);
   });
 
   test('a combination fills each slot with a choice; a slot it does not name keeps the shipped filling', () => {

@@ -646,9 +646,11 @@ The build (`frame-texts.mjs`, called by `compose-frames.mjs`) puts them
 into the composed base as `framework`, by slot index and component id
 (`classic.schema.json`), and **refuses**, with every reason: a combination
 naming a filling its slot lacks, a role that no slot or two slots have, a
-slot without a choice, nothing, or what another combination chooses;
+slot without a choice, nothing, or the fillings of another combination
+(a slot it does not name counts with its first filling);
 fewer than two or more than three combinations; a technique that does not
-exist; a lever that is no taste effect or comes twice; a question with
+exist; a lever that is no taste effect or comes twice, more than four
+levers; a question with
 neither a source nor the judgement mark, or with both; more than four
 questions; a text missing in one language (`test/frame-texts.test.ts`).
 The texts are the project's own, written by an AI model and read once

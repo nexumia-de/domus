@@ -55,7 +55,7 @@
     }
   ],
   "taste": {
-    "levers": ["salty", "sour", "hot", "fat"],
+    "levers": ["salty", "sour", "hot"],
     "text": {
       "en": "Taste a filled taco. If it tastes flat, add salt a pinch (about 0.5 g) at a time to the salsa; if it tastes heavy, squeeze over 1 teaspoon of lime juice. Add 1/2 teaspoon of chopped jalapeño per taco for more heat.",
       "de": "Einen gefüllten Taco probieren. Schmeckt er flach, der Salsa jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt er schwer, 1 Teelöffel Limettensaft darüberträufeln. Für mehr Schärfe ½ Teelöffel gehackte Jalapeño pro Taco zugeben."

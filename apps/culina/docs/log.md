@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (review of pull request 154, issue 71)
+
+- **Update**: the build refuses two combinations that give the same fillings although they name different slots (a slot not named counts with its first filling); before, only the named picks were compared, and the screen would have pressed both. More than four levers is refused too, as the format said (`frame-texts.mjs`, `classic.schema.json`). The pizza's levers are salty, sweet and fat (its text adds salt, sugar and oil, not acid), the tacos' salty, sour and hot (its text adds no fat, and `fat` put the lard, the oil, the chicken and the avocado into "Taste and adjust"). Tests in `test/frame-texts.test.ts`. Screenshots `frame-*` and `framework-*` retaken with main's navigation.
+
 ## 2026-12-07 (what a frame says, issue 71)
 
 - **Built** ([format](classic-format.md#what-a-frame-says), [behaviour](behaviour.md#what-a-frame-says), [frameworks](decisions/frameworks.md) point 2): a frame file says per slot why it is there and its technique (`why`), the last step "Taste and adjust" with its levers (`taste`), two or three named combinations (`combinations`, a frame with a choice only) and up to four questions, each marked as the app's judgement or sourced (`questions`). The build (`frame-texts.mjs`) carries them into the base as `framework` (`classic.schema.json`, `ClassicFramework` of the engine) and refuses a combination naming a filling its slot lacks, a technique that does not exist and a question without a source or judgement mark, each with its reason.

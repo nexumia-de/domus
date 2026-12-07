@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-07: review of pull request 154 (Culina: what a frame says, issue 71)
+
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 71 and the rules; main merged in (conflicts only in the two logs); `check:culina`; `npm run e2e -w @culina/app`; the screenshots retaken and looked at (360 px light, dark and German, 1000 px); every frame's taste text, combinations and questions read against the recipe files they speak of (amounts, times, temperatures, the levers).
+- **Findings, fixed**: two combinations that name different slots but give the same fillings (one names the shipped filling of a slot, the other leaves it out) passed the build and would both be pressed; test "two combinations that fill every slot the same" fails on ede7118e and passes after, the older "same choice twice" case passes before and after. The format allowed at most four levers, the build and the schema none; test in "a lever ... five". The pizza's levers named sour although its text adds sugar, and the tacos' named fat although its text adds none, which listed lard, oil, chicken and avocado under "Taste and adjust"; test "the levers are the ones the taste text turns" fails on ede7118e.
+- **Findings, left**: none in the code; the German title "Getreidesalat" breaks inside the word at 360 px (issue 152, not this pull request).
+- **Not verified by anyone**: as in the entry below; the reviewer cooked nothing either.
+
 ## 2026-12-07: what a frame says (Culina, issue 71)
 
 - **Written by**: the lead (Claude Code, Opus 5.5) wrote the format, the build's checks (`frame-texts.mjs`), the schema, the views and the screen, the tests and the docs. A second agent (Claude Code, Sonnet 5.5) wrote the texts of the fourteen frames (`why`, `taste`, `combinations`, `questions` in `data/frames/*.json`) from the recipe files, in English and German, given the format and the wording rule.

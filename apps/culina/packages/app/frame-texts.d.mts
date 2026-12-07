@@ -2,3 +2,5 @@
 export const LEVERS: readonly string[];
 /** At most this many questions per frame. */
 export const MAX_QUESTIONS: number;
+/** At most this many levers per frame. */
+export const MAX_LEVERS: number;
