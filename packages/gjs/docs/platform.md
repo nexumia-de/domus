@@ -137,7 +137,12 @@ Household app in a browser: the native apps make no invitation link.
 
 The owner could not scroll a list of text fields on Phosh (Emptio's
 categories, an entry's fields, the join and create rows of the
-preferences). GTK's text widget takes the keyboard focus the moment a
+preferences). With `editOnTap` below, the owner still could not scroll
+Emptio's categories on the phone in 0.3.0
+([issue 162](https://github.com/nexumia-de/domus/issues/162)); why was
+not found, as no phone was used. Emptio's categories have no text field
+in the list since: a row shows the name, and only its pencil puts a
+field in its place (Emptio's [native app](../../../apps/emptio/docs/native-linux.md)). GTK's text widget takes the keyboard focus the moment a
 finger touches it (GTK 4.14 `gtk/gtktext.c`,
 `gtk_text_click_gesture_pressed`: `gtk_widget_grab_focus`, then the
 touch is claimed), and libadwaita's entry row does the same for a touch
@@ -160,27 +165,26 @@ the **release** of a tap that did not become a scroll (the scrolled
 window claims a drag past the threshold and cancels the tap), unless the
 tap was on a button or switch of the row; the cursor is put at the end
 of the text. A focused field behaves as GTK's own. Every `AdwEntryRow`
-and `AdwPasswordEntryRow` of the native apps is made through it.
+and `AdwPasswordEntryRow` of the native apps is made through it, except
+the fields Emptio's categories open by their pencil (focused on purpose).
 
 Not treated, because no drag in a scrolling area can start on them: the
 add field of Emptio's list (`list-page.ts`) and the search fields of
 Mixtura's drinks and bottles and Culina's stock are in the bottom bar of
 their page (`AdwToolbarView`), outside the scrolled window.
 
-What proves it: Emptio's interaction check, step 13, at 360 × 720. A
-touch drag starts on a category name; then a key and Enter are pressed,
-and the check reads that no category was renamed. That check, "the drag
-focused no field", is the proof of the fix: on the code before, it
-fails, because the touch focused the field under the finger. The scroll
-distance is a control, not the proof: in Broadway the list moved before
-the fix too (the scrolled window claims the drag after the focus was
-taken), and Broadway has no on-screen keyboard, so the keyboard coming
-up and the window shrinking, which is what stopped the owner, are not
-reproduced here. The control asks for at least 100 px (a row is 55 px)
-for a drag of 350 px; the list moved 216 to 486 px in the runs (kinetic scrolling carries it on). Step 13b
-clicks an unfocused name with the mouse at 1000 × 700 and reads that the
-text typed lands where it was clicked, not at the end. No phone was
-used.
+What proved it until issue 162: Emptio's interaction check, step 13, at
+360 × 720. A touch drag started on a category name; then a key and Enter
+were pressed, and the check read that no category was renamed. On the
+code before `editOnTap` it failed, because the touch focused the field
+under the finger. The scroll distance was a control: in Broadway the list
+moved before the fix too, and Broadway has no on-screen keyboard, so the
+keyboard coming up and the window shrinking, which is what stopped the
+owner, are not reproduced here. Since issue 162 the categories have no
+fields, so no check drives `editOnTap` by touch any more; the entry page
+and the preferences rely on it unchecked, and the owner's 0.3.0 report
+says it was not enough on the phone ([issue 164](https://github.com/nexumia-de/domus/issues/164)).
+No phone was used.
 
 # What the checks prove
 
