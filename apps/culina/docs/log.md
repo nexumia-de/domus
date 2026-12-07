@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (wrangler 4.171.0, pull request 149)
+
+- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.171.0, the version `tools/wrangler/package.json` pins; it still said 4.158.0 after three Dependabot bumps. Licence unchanged (MIT OR Apache-2.0). `wrangler@4.171.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs as 4.168.0 does; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
 ## 2026-12-06 (review of pull request 141, issue 68)
 
 - **Changed in review**: the build also refuses a slot with `options` and a plain `ingredient` or `amount`, which it used to drop without a word (`compose-frames.mjs`, `test/frame-options.test.ts`); the grain salad's note says "pearl barley" as its line does; a changelog fragment for the native app (`packages/linux/changelog.d/grain-salad-68.feature.md`).

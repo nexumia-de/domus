@@ -111,9 +111,10 @@ version pinned in `tools/wrangler/package.json` (the same as Mixtura's).
 
 | Package    | Version | Licence           | Use                                                                                                                |
 | ---------- | ------- | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `wrangler` | 4.158.0 | MIT OR Apache-2.0 | Uploads `packages/app/dist` to Cloudflare Workers static assets ([deployment](deployment.md)); nothing of it ships |
+| `wrangler` | 4.171.0 | MIT OR Apache-2.0 | Uploads `packages/app/dist` to Cloudflare Workers static assets ([deployment](deployment.md)); nothing of it ships |
 
-Licence read on 2026-11-18 from `wrangler/package.json` in the npx cache.
+Licence read on 2026-11-18 from `wrangler/package.json` in the npx cache,
+again for 4.171.0 on 2026-12-07.
 It is a tool that runs in CI, not linked into the app.
 
 ## GitHub Actions
