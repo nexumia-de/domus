@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (import preview wait, issue 85)
+
+- **Fix of browser checks** (`e2e/versions.mjs`, `e2e/editor.mjs`, new `e2e/import-file.mjs`; the app was not changed): both set the export file on the hidden input of a fresh profile right after the Data screen was drawn. The store of a fresh profile opens after that (seed, database, settings), and `chooseFile` drops a file while there is no store, so under load the preview never came ("waiting for getByTestId('import-preview')", 30 s). A person cannot choose a file then: Import File stays disabled until the store is open. Both now import as a person does, through `importFile` (Import File, then the file chooser), and the click waits for the button. Test: with `seed/seed.json` delayed 3 s in the fresh profile, `versions.mjs 360 720` and `editor.mjs 1200 800` fail with that timeout on `main` (`66c8fbb5`) and pass now; without the delay both pass before and after. `exchange.mjs` already waited for Import File and is unchanged. Not proved: the CI runners under their own load.
+
 ## 2026-12-07 (issue 50)
 
 - **Update**: the navigation is the frame's (`createNav`, `nav.css`): the rail from 720 px (was 840 px, design D3), the list beside the detail still from 840 px; the bar is 64 px high (was 56 px). The settings' choices are the frame's `segmented` buttons, the theme its `displaySettings` with the shared words ("Theme": Follow device / Light / Dark, was "Appearance": Follow System); `.segmented` is gone for `.fr-segmented` (also the Stock views and the batch mode). `--header-h` is the frame's. Checks: `e2e/breakpoint.mjs` at 719, 720, 839 and 840 px; the other browser checks with the new class names.
