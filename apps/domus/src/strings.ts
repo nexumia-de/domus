@@ -57,6 +57,9 @@ export const stringsEn = {
       'A space is a group of people and what they share, for example a household: every device that knows the space’s secret keeps the same data in step. The data goes through a storage you choose, encrypted, and nothing leaves this device until you create or join a space.',
     spacesLabel: 'Spaces on this device',
     create: 'Create a space',
+    connectLocal: (name: string) => `Connect “${name}” to a storage`,
+    createHint: (name: string) =>
+      `A new space starts empty; what the apps keep in “${name}” stays there.`,
     join: 'Join with a link',
     joinTitle: 'Join with a link',
     joinLabel: 'Invite link',

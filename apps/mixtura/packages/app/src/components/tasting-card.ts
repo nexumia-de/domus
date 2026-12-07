@@ -1,7 +1,7 @@
 // The tasting notes of a version: who wrote what, and the field for this person's own note
 // (docs/tasting.md). Used on the spec screen, on one version and, as a list, in the history.
 import { h } from '../dom';
-import { householdHref } from '../household';
+import { householdHref } from '@nexumia-de/hospes';
 import { strings } from '../strings';
 import type { TastingLine } from '../tasting/state';
 import { TASTING_MAX } from '../tasting/source';

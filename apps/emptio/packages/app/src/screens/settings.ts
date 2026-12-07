@@ -2,10 +2,9 @@
 // KitchenOwl list of the shown space, language and theme (the frame's
 // pieces), what the app is, and reporting a problem.
 import { STARTING_CATEGORIES_SOURCE } from '@emptio/engine';
-import { feedbackDe, feedbackEn } from '@nexumia-de/hospes';
+import { feedbackDe, feedbackEn, householdHref } from '@nexumia-de/hospes';
 import { displayDe, displayEn, displaySettings, openReportDialog } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
-import { householdHref } from '../env';
 import { statusText } from '../list/status';
 import { KEYS, applyTheme, langChoiceOf, themeOf } from '../prefs';
 import { hashFor } from '../router';

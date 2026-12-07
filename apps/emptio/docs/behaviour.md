@@ -38,7 +38,10 @@ the list, bottom = the input.**
 - **Sync icon**: one icon for the state (on this device only, not
   synced yet, syncing, synced, error, offline) with the status in words
   as its accessible name and tooltip; a tap says the details in a toast
-  ("Synced 2 min ago"). Only on an error a slim banner under the header
+  ("Synced 2 min ago") with **Sync now**; on this device only the toast
+  offers **Set up sync** instead, which opens Household's Connect a
+  storage for the space (issue 97;
+  [screenshot](screenshots/sync-toast-device-only-360x720.png)). Only on an error a slim banner under the header
   says "Sync failed." with Retry. Offline is not an error.
 - **Toast**: what was done last is a short message at the lower edge of
   the content, above the add field, in the theme's tokens (`--surface-2`,

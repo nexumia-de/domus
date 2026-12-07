@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (set up sync, issue 97)
+
+- **Update** (issue 97, [behaviour](behaviour.md)): the sync icon's toast on this device only offers **Set up sync** (German: Abgleich einrichten), which opens Household's Connect a storage of the used space; before it had no action. The two links to Household use the host package's `householdHref`. Browser check: `e2e/stock.mjs` (the one action and its target, 360 px, English). Chromium only; no device.
+
 ## 2026-12-07 (issue 139)
 
 - **Fixed** ([behaviour](behaviour.md#editor)): a prefill ("Make it a dish", "Save as dish", "Make a recipe from this ratio") replaced an unfinished new dish or component draft without a word. It still opens at once, but when the kept draft holds anything (`unfinishedDraft` in `src/editor/prefill.ts`: not equal to the empty form), a toast "Replaced the unfinished dish …" offers Undo, which ends the prefilled form's draft session, puts the old draft back and shows it (`src/screens/editor/replaced-draft.ts`). Undo, not a question, as the design's rule for acting at once. The issue proposed a second draft key or a question; a second key would need a way to reach the second new dish, which the app does not have.

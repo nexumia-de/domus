@@ -1,12 +1,11 @@
 // Settings and About (built by #17), with Report a Problem. Choosing a value applies at once.
 
 import { ALCOHOL_PRESETS, type AlcoholPreset } from '@mixtura/engine';
-import { feedbackEn } from '@nexumia-de/hospes';
+import { feedbackEn, householdHref } from '@nexumia-de/hospes';
 import { displayEn, displaySettings, openReportDialog, segmented } from '@nexumia-de/hospes/frame';
 import { type Theme, type Units } from '../../app-state';
 import { type YesNo } from '../../store';
 import { h, icon } from '../../dom';
-import { householdHref } from '../../household';
 import { type Screen, type ScreenContext } from '../../screen';
 import { strings } from '../../strings';
 import { saveShortcuts } from '../../shortcuts-pref';

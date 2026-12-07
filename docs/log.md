@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (set up sync, issue 97)
+
+- **Update**: [design](design.md#frame): the sync icon's toast of a space on this device only offers Set up sync (Household's Connect a storage for the space), never Sync now, in every web app; Household's Home offers Connect “Home” to a storage first while no space has a storage. [Frame](../packages/host/docs/frame.md), the logs of [Household](../apps/domus/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md). The native apps have no Household to open and are unchanged.
+
 ## 2026-12-07 (issue 50)
 
 - **Update**: shared navigation and settings pieces (steps 4 and 7 of the [shared shell](decisions/shared-shell.md)): the frame's navigation (bar below 720 px, rail from 720 px, the current entry in the accent, bold, with a filled pill) in Mixtura and Culina; the language and theme as the frame's segmented buttons with one wording (Follow device / Light / Dark, Wie das Gerät / Hell / Dunkel) in all four web apps; one `--header-h` (56 px) set by the frame. D2 and D3 of [design](design.md), decided by the owner, are recorded there and the three rows of the differences are gone. [Frame](../packages/host/docs/frame.md), the logs of [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Household](../apps/domus/docs/log.md). The native apps keep GNOME's "Follow System" (`packages/gjs/src/texts.ts`).

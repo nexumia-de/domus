@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (set up sync, issue 97)
+
+- **Update**: [frame](frame.md): `createSyncIndicator` takes `setUp` (`{ label, href }`), `syncNow` and `go`, and calls `say(text, action)`: the details of a space on this device only offer Set up sync, which opens Household's Connect a storage of the space, never Sync now; other states offer the app's `syncNow` if given. New exports: `detailsAction` (`DetailsAction`), `syncEn`, `syncDe` (`SyncTexts`) from `./frame`; `householdHref` (`HouseholdPage`) from the main entry, which replaces Emptio's (`env.ts`) and Mixtura's (`household.ts`) copies and Culina's two inline addresses. **Changed**: `say` gets a second argument; an app that ignored it showed no action before and still does. Tests: `test/frame.test.ts` › `detailsAction` (2), `test/household.test.ts` (1); the toast's action and its target in Emptio's, Mixtura's and Culina's browser checks (Chromium only; no device).
+
 ## 2026-12-07 (navigation and settings, issue 50)
 
 - **Update**: [frame](frame.md): new exports `createNav` (`FrameNav`, `NavEntry`), `segmented` (`ChoiceOption`, `SegmentedOptions`), `displaySettings` (`DisplaySettingsOptions`), `displayEn`, `displayDe`, `THEME_CHOICES`, `LANG_CHOICES` (`DisplayTexts`, `ThemeChoice`, `LangChoice`), and the stylesheet `@nexumia-de/hospes/nav.css` (new export). `frame.css` gains `.fr-segmented` (moved from Mixtura's `.segmented`) and sets `--header-h: 56px` on `:root`, so an app no longer sets it (Emptio had 52 px); `nav.css` sets `--rail-w: 88px`. A tap on the pressed button of `segmented` calls no `pick` (found in review: Household reloaded the page on a tap on the chosen language; check in `apps/domus/e2e/scenario.mjs`). Other exports unchanged. Test: `test/display-texts.test.ts` (2, the words); the DOM is checked in the apps' browser checks (Chromium only).

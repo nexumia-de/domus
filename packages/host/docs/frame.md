@@ -21,11 +21,21 @@ pieces that were the same in every app.
   `headerLink` and `headerButton` make icon-only actions (44 px, tooltip
   and accessible name; an icon the app drew gets the frame's icon class;
   an optional last argument adds attributes).
-- `createSyncIndicator({ words, now, bannerText, retryLabel, say, retry })`:
+- `createSyncIndicator({ words, now, bannerText, retryLabel, say, retry, setUp?, syncNow?, go? })`:
   a small icon button for the state of the shown space, whose tap says
-  the details (`statusText`) through `say`, and a slim banner with Retry
-  that is shown only on an error (`syncDisplay`: offline is not an
-  error). `worstStatus(statuses)` picks the one status to show when an app
+  the details (`statusText`) through `say(text, action)`, and a slim
+  banner with Retry that is shown only on an error (`syncDisplay`:
+  offline is not an error). The toast's action (`detailsAction`): a
+  space on this device only has nothing to sync with, so it offers
+  `setUp` (label `syncEn.setUp` / `syncDe.setUp`, "Set up sync" /
+  "Abgleich einrichten"), which opens `setUp.href()`, the app's
+  `householdHref(id, 'connect')` of the shown space (issue 97; nothing
+  when the app names none); never Sync now. Every other state offers
+  the app's `syncNow`, if it gives one (Emptio does). `go` opens the
+  address (`location.assign` by default).
+- `householdHref(spaceId?, page?)` (main entry): `../`, a space
+  `../#/spaces/<id>`, or its Connect a storage `…/connect`, the routes
+  of Household one folder above every app. `worstStatus(statuses)` picks the one status to show when an app
   counts several spaces (Mixtura's stock): failed, syncing, never, in
   step, device only.
 - The title wraps to at most four lines and then ends in an ellipsis

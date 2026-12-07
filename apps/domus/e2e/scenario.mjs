@@ -714,7 +714,34 @@ export async function deviceOnly(browser, run) {
     (await card.locator('[data-testid=status]').count()) === 0,
     'home: no sync state and no failure',
   );
+  // Issue 97: the card says what its page offers and opens like an app's card; connecting the
+  // space comes first, and Create a space says that a new space starts empty.
+  ok(
+    (await card.locator('[data-testid=card-action]').innerText()) === t.space.connect &&
+      (await card.evaluate((node) => getComputedStyle(node, '::after').content)) !== 'none',
+    `home: the card says "${t.storage.deviceOnly} · ${t.space.connect}" with a chevron`,
+  );
+  const connectLocal = d.locator('[data-testid=connect-local]');
+  const create = d.locator('[data-testid=create-space]');
+  ok(
+    (await connectLocal.innerText()) === t.home.connectLocal('Pantry') &&
+      (await connectLocal.getAttribute('class')).split(' ').includes('primary') &&
+      (await connectLocal.getAttribute('href')) === `#/spaces/${id}/connect` &&
+      !(await create.getAttribute('class')).split(' ').includes('primary') &&
+      (await d.locator('[data-testid=create-hint]').innerText()) === t.home.createHint('Pantry') &&
+      (await d.locator('.sync .button.primary').count()) === 1,
+    `home: the one filled button is "${t.home.connectLocal('Pantry')}"; "${t.home.create}" is outlined, with a hint`,
+  );
   await looked(d, 'home');
+  await connectLocal.click();
+  await d.waitForSelector('[data-testid=type-github]');
+  ok(
+    (await d.locator('h1').innerText()) === t.connect.title &&
+      (await d.locator('[data-testid=connect-intro]').innerText()) === t.connect.intro('Pantry'),
+    'home: the filled button opens Connect a storage for the space',
+  );
+  await d.goto(`${origin}/`);
+  await d.waitForSelector('[data-testid=space-card]');
 
   await card.click();
   await waitTitle(d, 'Pantry');
@@ -852,6 +879,17 @@ export async function deviceOnly(browser, run) {
     'connect: the token is not in the address, storage, page text or fields',
   );
   await looked(d, 'space-connected');
+  await d.goto(`${origin}/`);
+  await d.waitForSelector('[data-testid=space-card] [data-testid=status]');
+  ok(
+    (await d.locator('[data-testid=connect-local]').count()) === 0 &&
+      (await d.locator('[data-testid=create-hint]').count()) === 0 &&
+      (await d.locator('[data-testid=card-action]').count()) === 0 &&
+      (await d.locator('[data-testid=create-space]').getAttribute('class'))
+        .split(' ')
+        .includes('primary'),
+    `home: with a storage the space's card shows its state, and "${t.home.create}" is the filled button again`,
+  );
   await d.goto(`${origin}/#/spaces/${id}/connect`);
   await atSpace(d, id);
   await d.waitForSelector('[data-testid=sync-now]');

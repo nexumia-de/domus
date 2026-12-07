@@ -75,8 +75,9 @@
   cursor: pointer;
 }
 
-/* An app's card: its icon, the name and one line, and a chevron that says it opens. */
-.apps a {
+/* An app's card and a space's card: the words, and a chevron that says the card opens. */
+.apps a,
+.space-card {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
@@ -88,12 +89,14 @@
   height: 2.5rem;
 }
 
-.app-text {
+.app-text,
+.card-text {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.apps a::after {
+.apps a::after,
+.space-card::after {
   flex: none;
   width: 0.5rem;
   height: 0.5rem;

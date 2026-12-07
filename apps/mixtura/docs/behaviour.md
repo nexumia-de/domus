@@ -94,7 +94,9 @@ by the tests of the repository.
   a back arrow on a pushed screen, the page's own action (Share on a
   drink of your own, New Drink on the lists), a small **sync icon** and
   **Settings**. The sync icon shows the worst state of the spaces that
-  count on Stock; a tap says the details in a toast; a slim banner with
+  count on Stock; a tap says the details in a toast (on this device only
+  with **Set up sync**, which opens Household's Connect a storage for the
+  first ticked space on this device only, issue 97); a slim banner with
   Retry appears only on a real error (offline is not one). The body
   starts with content, never repeats the title. **Settings** is a
   pushed page (Back returns to where it was opened; the bar is hidden
