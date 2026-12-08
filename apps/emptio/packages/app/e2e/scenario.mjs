@@ -134,15 +134,22 @@ export async function listStage(run, { page }) {
         document.activeElement.value === '',
     ),
   );
-  await add(page, t, 'MILK');
-  await ok(run, 'adding the same name in another spelling raises the one entry', async () => {
-    const list = await rows(page);
-    return (
-      list.filter((r) => r.name.toLowerCase() === 'milk').length === 1 &&
-      list.length === 2 &&
-      (await text(page, '.fr-toast')).includes(t.list.raised('MILK'))
-    );
-  });
+  // The toast names the entry as it is on the list, not as typed (issue 103).
+  await add(page, t, 'MILK', { toast: t.list.raised('Milk') });
+  await ok(
+    run,
+    'adding the same name in another spelling raises the one entry, and the toast names it as listed',
+    async () => {
+      const list = await rows(page);
+      const milk = list.filter((r) => r.name.toLowerCase() === 'milk');
+      return (
+        milk.length === 1 &&
+        list.length === 2 &&
+        (await text(page, '.fr-toast')).includes(t.list.raised(milk[0].name)) &&
+        milk[0].name !== 'MILK'
+      );
+    },
+  );
 
   // Ticking and a reload.
   await rowOf(page, 'Bread').locator('.tick').check();

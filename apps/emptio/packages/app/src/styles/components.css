@@ -263,6 +263,11 @@ button.danger {
   gap: var(--sp-2);
 }
 
+/* The urgency on the entry screen: the same gap below as a field (issue 103). */
+.entry-form .chips {
+  margin-bottom: var(--sp-3);
+}
+
 .chips legend:not(.visually-hidden) {
   float: left;
   width: 100%;
@@ -309,8 +314,6 @@ button.danger {
 .category-title {
   color: var(--text-muted);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .entries {
@@ -422,19 +425,65 @@ button.danger {
 
 .category {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--sp-2);
-  padding: var(--sp-2) 0;
+  padding: var(--sp-1) 0;
   border-bottom: 1px solid var(--divider);
 }
 
-.category-hidden .category-name {
+/* The name is the row's button: a tap renames (issue 103). The pencil says so. */
+.category-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.category-name:hover {
+  background: var(--surface-2);
+}
+
+.category-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-name .tag {
+  margin-left: 0;
+}
+
+.category-name svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
   color: var(--text-muted);
 }
 
-.category-actions,
+.category-hidden .category-label {
+  color: var(--text-muted);
+}
+
+.category > .switch,
+.category > .danger {
+  flex: none;
+}
+
+.category-none {
+  flex: none;
+  width: 56px;
+}
+
 .category-rename {
   display: flex;
   flex-wrap: wrap;

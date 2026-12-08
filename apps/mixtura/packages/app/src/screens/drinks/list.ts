@@ -195,7 +195,8 @@ export function drinksListPane(
                   drink,
                   specHash(drink.spec.lineageId, filters, sort),
                   drink.spec.lineageId === selected,
-                  derived?.states.get(drink.spec.id),
+                  // With "Makeable now" on, every row would say it: none says it.
+                  filters.makeable === 'yes' ? undefined : derived?.states.get(drink.spec.id),
                   filters.alcohol === undefined ? undefined : alcoholOf(model, drink, thresholds),
                   drink === tabStop,
                 ),

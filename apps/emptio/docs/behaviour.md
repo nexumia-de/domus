@@ -123,7 +123,8 @@ Name, amount, note, how pressing and category; Save returns to the
 list. An entry whose category was removed reads as Other and keeps its
 category until another is chosen. "Remove from the list" acts at once
 and offers Undo. Below the form: why the entry is on the list and when
-it was bought. A change that arrives by sync while the form is open does
+it was bought, the day in words: "today", otherwise "1 Dec 2026" ("1. Dez.
+2026"), the device's local day (`list/day.ts`; was the ISO date). A change that arrives by sync while the form is open does
 not replace what is typed; an entry that went away is said.
 
 # Categories
@@ -131,13 +132,18 @@ not replace what is typed; an entry that went away is said.
 The starting categories ([categories](categories.md)) in their order,
 the household's own before Other, hidden ones last. A starting category
 can be renamed and hidden (Other cannot be hidden), an own one renamed
-and removed. A starting category that is as shipped again has no record.
+and removed. On the web a tap on the row (its name and a pencil) renames,
+a switch at the end shows or hides a starting category ("Fruit &
+vegetables shown" to a screen reader), an own one has **Remove** there
+instead: one control column, so long and short names give rows of one
+height (as the native page, which keeps its pencil button). A starting category that is as shipped again has no record.
 Entries of a hidden or removed category are listed under Other.
 
 # Settings
 
 Which space's list is shown (the title of the page is in the header, the back arrow leads to the list), with the sync status of each space and a
-link to it in the Household app; under Display the language (Follow device,
+link to it in the Household app ("Home in Household"; the plain "Open
+Household" only when no space is listed, so one app is not linked twice); under Display the language (Follow device,
 English, Deutsch; a change reloads the page) and the theme (Follow device,
 Light, Dark), the frame's segmented buttons with the words every app uses
 (`displaySettings`); what the app is; Categories (a link to the page below). Radio buttons and check boxes take the app's accent (`accent-color`). A choice that cannot be kept (no storage in the browser) is said.

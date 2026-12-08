@@ -77,7 +77,8 @@ export function drinksPage(ui: Ui, menu: any): Page {
 
   const view = new Adw.ToolbarView({ content: stack });
   view.add_top_bar(header);
-  view.add_bottom_bar(bar);
+  // As wide as the content above it on a desktop; the bar itself still spans the window (issue 103).
+  view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
   const page = new Adw.NavigationPage({ title: t.appName, tag: 'drinks', child: view });
 
   const openBottles = (): void => ui.push(bottlesPage(ui));

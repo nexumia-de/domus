@@ -4,3 +4,5 @@
 export const SORT_ICON = 'M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4';
 /** An open ring with an arrow head: the sign that follows a pull down to sync (pull.ts). */
 export const PULL_ICON = 'M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5';
+/** A pencil: a tap on the row edits its name (the categories). */
+export const PENCIL_ICON = 'M4 20h4L19 9l-4-4L4 16v4M13 7l4 4';
