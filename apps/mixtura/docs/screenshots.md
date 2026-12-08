@@ -53,6 +53,7 @@ Bottom bar at 360 px, rail from 720 px, the update banner and the theme setting.
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `app-templates`       | <a href="screenshots/app-templates-360x720.png"><img src="screenshots/app-templates-360x720.png" alt="app-templates at 360x720" width="180"></a>                   | <a href="screenshots/app-templates-1200x800.png"><img src="screenshots/app-templates-1200x800.png" alt="app-templates at 1200x800" width="400"></a>                   |
 | `app-template-detail` | <a href="screenshots/app-template-detail-360x720.png"><img src="screenshots/app-template-detail-360x720.png" alt="app-template-detail at 360x720" width="180"></a> | <a href="screenshots/app-template-detail-1200x800.png"><img src="screenshots/app-template-detail-1200x800.png" alt="app-template-detail at 1200x800" width="400"></a> |
+| `app-template-source` | <a href="screenshots/app-template-source-360x720.png"><img src="screenshots/app-template-source-360x720.png" alt="app-template-source at 360x720" width="180"></a> | <a href="screenshots/app-template-source-1200x800.png"><img src="screenshots/app-template-source-1200x800.png" alt="app-template-source at 1200x800" width="400"></a> |
 
 ## Drinks list and filters
 

@@ -9,7 +9,7 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "tea, tisane or a non-alcoholic distillate"
+      "note": "2 oz (60 ml) tea, tisane or a non-alcoholic distillate"
     },
     {
       "id": "bitter",
@@ -17,18 +17,19 @@
       "minParts": 0.25,
       "maxParts": 2,
       "optional": true,
-      "note": "non-alcoholic aperitif: the spritz; the band is chosen, not sourced"
+      "note": "a non-alcoholic aperitif, which makes it a spritz. Band chosen here, not from a source."
     },
     {
       "id": "mixer",
       "role": "lengthener",
       "minParts": 4,
       "maxParts": 6,
-      "note": "soda, tonic, ginger beer; a ferment adds ethanol"
+      "note": "4 to 6 oz (120 to 180 ml) soda, tonic or ginger beer; a fermented one such as kombucha adds alcohol"
     }
   ],
   "slotEvidence": "assumption",
   "method": "build",
+  "ratioSource": "as the Highball, Cocktail Codex, ch. 5",
   "usual": {
     "sugar": {
       "min": 0,

@@ -35,6 +35,11 @@
     },
     "method": { "$ref": "urn:mixtura:common#/$defs/id" },
     "glass": { "$ref": "urn:mixtura:common#/$defs/id" },
+    "ratioSource": {
+      "description": "Where the slot ratios come from, in a few words for the template page (\"Cocktail Codex, ch. 3 (Daiquiri)\"); the full citation is in source.",
+      "type": "string",
+      "minLength": 1
+    },
     "usual": {
       "description": "Usual ranges of the finished, diluted drink.",
       "type": "object",

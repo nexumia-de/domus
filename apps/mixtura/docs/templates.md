@@ -90,7 +90,9 @@ returns `assumption` with every range. The schema was not extended.
 The `source.note` is a note for maintainers and is not shown in the app:
 the template page says in one sentence how well the slot bands and the
 usual ranges are known, from `slotEvidence` and `usual.evidence`
-([template detail](screens-browse.md#template-detail), #96).
+([template detail](screens-browse.md#template-detail), #96), and names
+where the ratios come from in one short line, `ratioSource`
+([slot notes](#slot-notes-and-the-source-line), #158).
 Reading the table: the book states only the nominal ratios. Every band
 (÷ 2 to × 2 around the nominal, the edges below, the optional slots), every
 usual range (computed, [balance](balance.md#usual-ranges-per-template))
@@ -333,6 +335,43 @@ read 0.00 to 0.67 parts of the base, so the accent band is 0.001 – 1. A
 second line of the same role (a second sweetener) adds to the first
 slot of that role and needs no `sweet-2` slot; a second modifier goes to
 the next empty modifier slot where the template has one.
+
+## Slot notes and the source line
+
+Since #158 a slot's `note` is written for the person reading the
+template page: what goes in the slot and a nominal amount against 2 oz
+(60 ml) of base, and "Band chosen here, not from a source." as a sentence
+of its own where the band is chosen. A test keeps roles, lines, the seed
+and matching words out of the notes. The reasons behind the edges and
+how matching treats a slot stay here:
+
+- **Highball sour 0.05 – 0.37**: the upper edge is just below the
+  Daiquiri's sour minimum (0.38), so a drink with a full sour part and a
+  mixer goes to the Daiquiri, as the book files the Collins
+  ([two templates fit](#seed-measurement)).
+- **Flip cream 0.5 – 3**: cream has role `texture`, like the egg (in the
+  ingredient tree). 1 oz against 1½ to 2 oz of base is 0.5 to 1.33
+  parts; the upper edge 3 is the egg slot's, so that a batch Eggnog (1 l
+  cream to 720 ml spirit, 2.78 parts) fits.
+- **Flip accent**: added so that the seed Eggnog (a pinch of salt) has a
+  slot.
+- **Accent slots**: a counted line without a known volume (leaves,
+  sprigs) fills the slot and adds no ratio; a measured one (dashes, ml)
+  is compared with the band (above).
+- **Daiquiri modifier**: a second syrup (orgeat in a Mai Tai) has role
+  `sweet` and adds into the sweet slot; the modifier slot takes a liqueur
+  (above).
+- **Old-Fashioned sugar**: solid sugar in grams has no volume and is not
+  compared with the band ([Matching](#matching), step 3).
+- **Martini modifier and bitter slots, Sidecar edges**: the IBA readings
+  and the "twice the nominal" rule are in the [Evidence](#evidence) table.
+
+`ratioSource` is shown under method and glass as "Ratios from Cocktail
+Codex, ch. 3 (Daiquiri)"; the full citation stays in `source.name`. The
+three non-alcoholic variants take their parent's ratios ("as the
+Daiquiri, Cocktail Codex, ch. 3"); `low-stirred` says "after the Martini"
+because its modifier band (0.5 – 2) is not the Martini's (0.25 – 2) and
+its bitter band is chosen here.
 
 # Ratios
 

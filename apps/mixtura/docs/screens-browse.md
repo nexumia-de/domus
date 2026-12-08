@@ -56,8 +56,11 @@ URL `#/templates/<id>`; pushed on Templates.
   note under them in the small size (optional slots start with "optional"
   and say that their band is chosen here, not from a source); on a card at
   least 480 px wide the rows line up as three columns, note beside the
-  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). Then method
-  and glass; the **usual ranges** (ABV, sugar, acid after dilution) drawn
+  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). The notes
+  say what goes in the slot and a nominal amount, for people
+  ([#158](https://github.com/nexumia-de/domus/issues/158)). Then method,
+  glass and "Ratios from" with the short source of the ratios
+  ("Cocktail Codex, ch. 3 (Daiquiri)"); the **usual ranges** (ABV, sugar, acid after dilution) drawn
   as bands with the numbers and one sentence on their basis for people
   ("The slot bands and the usual ranges are the app's assumption, not yet
   checked against a source."), built from the evidence fields; the

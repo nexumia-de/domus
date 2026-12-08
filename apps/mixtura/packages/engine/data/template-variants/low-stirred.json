@@ -9,14 +9,15 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "fortified or aromatised wine at its label ABV; set the line role to base"
+      "note": "2 oz (60 ml) sherry, vermouth or another fortified or aromatised wine; choose Base for it in the editor"
     },
     {
       "id": "modifier",
       "role": "modifier",
       "minParts": 0.5,
       "maxParts": 2,
-      "optional": true
+      "optional": true,
+      "note": "1 oz (30 ml) vermouth or another fortified wine"
     },
     {
       "id": "bitter",
@@ -24,10 +25,11 @@
       "minParts": 0.03,
       "maxParts": 2,
       "optional": true,
-      "note": "the lower end lets two dashes of bitters fit; the band is chosen, not sourced"
+      "note": "a few dashes of bitters or a bitter liqueur. Band chosen here, not from a source."
     }
   ],
   "slotEvidence": "assumption",
   "method": "stir",
+  "ratioSource": "after the Martini, Cocktail Codex, ch. 2",
   "notes": "A Martini whose base is a fortified or aromatised wine, so the drink has some alcohol and shows its computed ABV. It has no usual ranges: no source for them was read."
 }

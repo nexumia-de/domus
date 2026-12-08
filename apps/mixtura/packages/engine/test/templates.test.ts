@@ -10,6 +10,7 @@ import {
   checkRange,
   matchSpec,
   ROOT_TEMPLATES,
+  VARIANT_TEMPLATES,
   type Figure,
   type Ingredient,
   type MatchLine,
@@ -74,6 +75,22 @@ describe('the six root templates', () => {
       expect(t.slotEvidence).toBe('assumption');
       expect(t.usual?.evidence).toBe('assumption');
       expect(t.source?.note).toContain('Assumption, unverified');
+    }
+  });
+
+  // The slot notes are read on the template page (#158): what goes in the slot
+  // and a nominal amount. How matching treats a slot is in docs/templates.md.
+  test('every template names the source of its ratios and its slot notes are written for people', () => {
+    const jargon = /\b(roles?|lines?|seed|ingredient tree|edge|matching|matches)\b/i;
+    for (const t of [...ROOT_TEMPLATES, ...VARIANT_TEMPLATES]) {
+      expect(t.ratioSource, t.id).toMatch(/Cocktail Codex, ch\. [1-6]/);
+      for (const s of t.slots) {
+        expect(s.note, `${t.id}/${s.id}`).toBeTruthy();
+        expect(s.note, `${t.id}/${s.id}`).not.toMatch(jargon);
+        // "Band chosen here, not from a source." stands as its own sentence.
+        if (/chosen/i.test(s.note!))
+          expect(s.note, `${t.id}/${s.id}`).toMatch(/\. Band chosen here, not from a source\.$/);
+      }
     }
   });
 
