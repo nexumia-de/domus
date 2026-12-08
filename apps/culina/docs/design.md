@@ -303,7 +303,7 @@ lines show their unit as a fixed muted "%", with the grams they come to in
 of the number fields and a quiet sentence **at that field** (`.hint.field-error`, the left
 bar of the hint style, announced as an alert), never an alarm colour. Save and
 Discard are a bar that sticks above the bottom navigation (`.editor-bar`, `--surface`, a `--border`
-line on top, side by side at 360 px). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
+line on top, side by side at 360 px; a `.btn` label breaks only between words, `overflow-wrap: break-word` over the body's `anywhere`). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
 bottom navigation on a phone); it ends by itself after 5 s (8 s with Undo) and when
 the user goes to another screen, and the page keeps room under its last row while it shows
 ([behaviour](behaviour.md#toast-and-undo)). No new token.

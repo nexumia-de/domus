@@ -18,6 +18,9 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  /* A label breaks between words; the body's "anywhere" let a row squeeze "Speichern" into
+     "Speicher" / "n". A word wider than the whole line still breaks rather than overflow. */
+  overflow-wrap: break-word;
 }
 
 .btn.primary {
