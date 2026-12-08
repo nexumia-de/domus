@@ -106,6 +106,25 @@ test('what changes, by example: raw tomatoes, yogurt and onions as the panel rat
   expect(HINT_CANDIDATES).not.toContain('fdc-174210');
 });
 
+test('a row cooked with something added stays out: the panel’s brown shrimp were boiled in brine', () => {
+  // The catalogue's shrimp are raw; the panel's (food code 348) were sold boiled in salted water
+  // and rate salty 33, so the shrimp keep the judgement.
+  expect(MEASURED_ROWS.map((row) => row.foodCode)).not.toContain('348');
+  expect(MEASURED_IDS.has('fdc-174210')).toBe(false);
+  expect(TASTE_EFFECTS_TABLE.get('fdc-174210')).toBe(JUDGED_TABLE.get('fdc-174210'));
+});
+
+test('23 of the 42 measured foods change in one of the five tastes, 19 keep them', () => {
+  const changed = MEASURED_ROWS.filter((row) =>
+    MEASURED_TASTES.some(
+      (taste) =>
+        TASTE_EFFECTS_TABLE.get(row.id)?.effects[taste] !==
+        JUDGED_TABLE.get(row.id)?.effects[taste],
+    ),
+  );
+  expect([MEASURED_ROWS.length, changed.length]).toEqual([42, 23]);
+});
+
 const pairingData = readPairings(read('../data/flavour-pairings.json'));
 const linkMap = readLinks(read('../data/flavour-links.json'));
 if (!pairingData || !linkMap) throw new Error('the shipped pairing files cannot be read');

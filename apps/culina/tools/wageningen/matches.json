@@ -1,5 +1,5 @@
 {
-  "about": "Which rows of the Wageningen taste database stand for which entry of Culina's taste-effect table (docs/taste-effects.md#measured-values). The project's own choice, AGPL-3.0-or-later; build.mjs writes packages/app/data/taste-measured.json from it. A row is matched only where it is the food the entry names, in the plainest form measured: raw where measured raw, otherwise cooked with nothing added (the panel's meat was fried in margarine and is left out). A group entry is matched only where the foods below it taste alike; `why` says what is not the same.",
+  "about": "Which rows of the Wageningen taste database stand for which entry of Culina's taste-effect table (docs/taste-effects.md#measured-values). The project's own choice, AGPL-3.0-or-later; build.mjs writes packages/app/data/taste-measured.json from it. A row is matched only where it is the food the entry names, in the plainest form measured: raw where measured raw, otherwise cooked with nothing added (the panel's meat was fried in margarine and is left out, and its brown shrimp, sold boiled in brine, are not the catalogue's raw shrimp). A group entry is matched only where the foods below it taste alike; `why` says what is not the same.",
   "fetched": "2026-12-08",
   "matches": [
     { "foodCode": "71", "id": "fdc-170393", "why": "Raw carrots." },
@@ -94,7 +94,6 @@
       "id": "fdc-168277",
       "why": "Smoked bacon cubes, fried without added fat."
     },
-    { "foodCode": "348", "id": "fdc-174210", "why": "Peeled brown shrimp, cooked as sold." },
     {
       "foodCode": "658",
       "id": "fdc-group-rice",

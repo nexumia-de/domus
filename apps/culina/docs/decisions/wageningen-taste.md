@@ -1,7 +1,7 @@
 ---
 type: Decision Record
 title: Measured tastes from the Wageningen taste database
-description: Decided by the owner on 2026-12-04 in issue 112, option (a). The taste-effect table takes the measured sweet, sour, bitter, umami and salt values of the Wageningen taste database for the foods it covers, in a data file of its own under the dataset's licence, CC BY-SA 4.0, with attribution and the changes noted. Built on 2026-12-08 - 43 foods, the engine rule (bounds 13 and 33), the line in "What it may still need".
+description: Decided by the owner on 2026-12-04 in issue 112, option (a). The taste-effect table takes the measured sweet, sour, bitter, umami and salt values of the Wageningen taste database for the foods it covers, in a data file of its own under the dataset's licence, CC BY-SA 4.0, with attribution and the changes noted. Built on 2026-12-08 - 42 foods, the engine rule (bounds 13 and 33), the line in "What it may still need".
 tags: [decision, taste, data, licences, wageningen, measured]
 generated: { by: claude-code/opus-5.5, at: 2026-12-08 }
 sources:
@@ -52,7 +52,7 @@ issue.
 
 ## Built (2026-12-08)
 
-- 43 of the 627 rows, each matched to an entry of the table by the
+- 42 of the 627 rows, each matched to an entry of the table by the
   project's rule (`tools/wageningen/matches.json`: the same food, raw
   where measured raw, otherwise cooked with nothing added; a group only
   where the foods below it taste alike). The details and what nobody

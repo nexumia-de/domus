@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Taste effects
-description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 337 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; for 43 foods the five basic tastes measured by the Wageningen taste panel instead (data/taste-measured.json, CC BY-SA 4.0); its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
+description: The table that says which taste, texture and look effects an ingredient brings to a pan (data/taste-effects.json, 337 entries, two levels), written by an AI model, read once more by another agent and marked in the app as its judgement; for 42 foods the five basic tastes measured by the Wageningen taste panel instead (data/taste-measured.json, CC BY-SA 4.0); its format, the engine's rules (presence only, the nearest entry above, hints for sour, salty, savoury and fresh), the section "What it may still need" in the dish editor, what was decided while building and what nobody verified.
 tags: [taste, data, judgement, pairing, engine, daily-helper]
 generated: { by: claude-code/sonnet-5.5, at: 2026-12-02 }
 sources:
@@ -38,7 +38,7 @@ on every option of a framework slot[^frameworks]. Built for issue 21[^issue].
 
 ## Basis: a judgement, from no source
 
-Except the five basic tastes of 43 foods, which a panel measured
+Except the five basic tastes of 42 foods, which a panel measured
 ([below](#measured-values)).
 
 - **Written by an AI model** from general cooking knowledge on
@@ -122,7 +122,7 @@ of sugar, 0.5 g/l of citric acid), 33.3 (R2) and 56.7 or 66.7 (R3).
 **The file.** `packages/app/data/taste-measured.json`, CC BY-SA 4.0 (the
 dataset's licence, as share-alike asks of an adaptation), apart from the
 project's own table. It names the dataset, creators, DOI, version, file
-and fetch date, carries the attribution and says what was changed: 43 of
+and fetch date, carries the attribution and says what was changed: 42 of
 the 627 rows kept, each matched to a catalogue id; of each row the food
 code, brand, English description, preparation, serving and the six
 means; everything else left out; no value changed. Built by
@@ -135,7 +135,9 @@ reason. Schema: `taste-measured.schema.json`; test:
 **Which rows.** A row is matched only to an entry of the table, and only
 where it is the food the entry names: raw where the panel had it raw,
 otherwise cooked with nothing added (boiled, blanched, heated; the meat
-was fried in 15 % margarine, which adds salt, and is left out). A group
+was fried in 15 % margarine, which adds salt, and is left out, as are
+the Dutch brown shrimp, sold boiled in brine, for the catalogue's raw
+shrimp). A group
 entry is matched only where its foods taste alike (Tomatoes: raw red
 tomatoes; Mushrooms: boiled white mushrooms; Rice: white rice, brown
 measured alike). Reference and control foods, which the panel rated on
@@ -163,8 +165,8 @@ are below the bound for bitter; apples, strawberries, oranges and
 buttermilk are sour high; bananas, tangerines, pears, grapes and
 strawberries sweet low, not high; olives salty low and umami low, not
 bitter; mayonnaise sour high and salty low; ketchup salty low and sweet
-low; eggs no umami; bacon and shrimp umami low, shrimp salty high;
-raisins lose sour, pumpkin sweet. 19 of the 43 are unchanged in these five tastes
+low; eggs no umami; bacon umami low;
+raisins lose sour, pumpkin sweet. 19 of the 42 are unchanged in these five tastes
 (carrots, cucumber, yogurt, cream cheese, honey, rice, pasta ...).
 
 **In the app.** The section names the foods of the pan and of the offers
@@ -291,7 +293,7 @@ By best practice, for the owner to overrule:
 - **No effect or level against a cook, a cookbook or a kitchen**: the
   table is one model's general knowledge, read once more by another run of
   the same kind of model.
-  The measured tastes of 43 foods are a panel's, not a cook's
+  The measured tastes of 42 foods are a panel's, not a cook's
   ([above](#measured-values)).
 - That a group's effects suit every food below it: a group entry covers its
   children unless one has its own entry (the second reading doubted

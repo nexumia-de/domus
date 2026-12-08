@@ -15,7 +15,7 @@
   "licence": "CC-BY-SA-4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "attribution": "Mars M, de Graaf C, Teo PS, van Langeveld A. Taste, Fat and Texture Database - taste values Dutch Foods, version 1.0. Wageningen University & Research, DANS Data Station Life Sciences, 2020. doi:10.17026/dans-xst-ughm. Licence CC BY-SA 4.0.",
-  "changes": "An adaptation of the dataset, under the same licence: 43 of its 627 rows, chosen and matched to an ingredient of Culina's catalogue by the project (id and name added). Of each row kept: food code, brand, English description, preparation, serving and the panel's means of sweet, sour, bitter, umami, salt and fat. Left out: the Dutch descriptions, NEVO and food group codes, dates, numbers of panellists, standard deviations and errors, and all other rows. No value was changed.",
+  "changes": "An adaptation of the dataset, under the same licence: 42 of its 627 rows, chosen and matched to an ingredient of Culina's catalogue by the project (id and name added). Of each row kept: food code, brand, English description, preparation, serving and the panel's means of sweet, sour, bitter, umami, salt and fat. Left out: the Dutch descriptions, NEVO and food group codes, dates, numbers of panellists, standard deviations and errors, and all other rows. No value was changed.",
   "scale": "Each mean is the trained panel's rating on a line scale from 0 (not intense at all) to 100 (extremely intense), relative to other foods, not an amount of anything.",
   "entries": [
     {
@@ -675,22 +675,6 @@
         "umami": 15,
         "salt": 67,
         "fat": 61
-      }
-    },
-    {
-      "id": "fdc-174210",
-      "name": "Crustaceans, shrimp, mixed species",
-      "foodCode": "348",
-      "brand": "AH Hollandse garnalen",
-      "product": "Shrimps Dutch peeled boiled",
-      "served": "Served at room temperature  (22 °C)",
-      "means": {
-        "sweet": 8,
-        "sour": 4,
-        "bitter": 1,
-        "umami": 31,
-        "salt": 33,
-        "fat": 31
       }
     },
     {
