@@ -18,9 +18,6 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  /* A label breaks between words; the body's "anywhere" let a row squeeze "Speichern" into
-     "Speicher" / "n". A word wider than the whole line still breaks rather than overflow. */
-  overflow-wrap: break-word;
 }
 
 .btn.primary {
@@ -247,6 +244,10 @@
 /* Save and Discard side by side at 360 px; a third button (Delete) wraps below them. */
 .editor-bar .btn {
   padding-inline: var(--sp-3);
+  /* The labels break between words only: the body's "anywhere" let the row squeeze "Speichern"
+     into "Speicher" / "n". Not for every .btn: its label is an anonymous flex item, so a word
+     wider than the button would then overflow it instead of breaking (a long name in Swap). */
+  overflow-wrap: break-word;
 }
 
 .editor-bar .actions:has(> :nth-child(3)) {
