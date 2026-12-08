@@ -94,6 +94,20 @@ describe('the six root templates', () => {
     }
   });
 
+  // An optional slot's band has no source in the book, so its note says so
+  // (docs/templates.md#evidence). The Martini's two optional slots are the
+  // exceptions the Evidence table sources: the second modifier takes the first
+  // one's band, the bitter slot's lower edge is the IBA Manhattan's dash.
+  test('the note of an optional slot says that its band is chosen here', () => {
+    const sourced = new Set(['martini/fortified-2', 'martini/bittersweet']);
+    for (const t of [...ROOT_TEMPLATES, ...VARIANT_TEMPLATES]) {
+      for (const s of t.slots) {
+        if (s.optional !== true || sourced.has(`${t.id}/${s.id}`)) continue;
+        expect(s.note, `${t.id}/${s.id}`).toMatch(/\. Band chosen here, not from a source\.$/);
+      }
+    }
+  });
+
   test('the usual ranges are the rows of the table in docs/balance.md', () => {
     const doc = readFileSync(`${root}../../docs/balance.md`, 'utf8');
     const rows = doc

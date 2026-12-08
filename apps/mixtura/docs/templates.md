@@ -113,7 +113,7 @@ edge is a chosen round number below an observed value.
 | Martini second modifier slot, 0.25 – 2 (optional)               | structure: Manhattan with equal parts sweet and dry vermouth (named on Wikipedia[^wiki-iba]; the IBA Manhattan page prints no such variant); band as the first modifier slot                                                                                                                                                                                                                                  | assumption                       |
 | Daiquiri sweet and Sidecar liqueur slots, 0.25 – 1.5            | lower edge 0.25 = Embury's 1 part sweet to 8 parts base (2 x 1 / 8)[^wiki-embury]; sour 0.5 (2 x 2 / 8) was already inside 0.38 – 1.5; upper edge unchanged                                                                                                                                                                                                                                                   | secondary lower edge             |
 | Sidecar acid and liqueur upper edges 2.0 and 2.67               | twice the book's nominal (1.0 and 1.33), by the band rule below; lower edges 0.38 and 0.25 unchanged                                                                                                                                                                                                                                                                                                          | assumption                       |
-| Optional slots of the six templates                             | **chosen here**, each slot's `note` says so; the book files the drinks under the template but gives no ratio for them                                                                                                                                                                                                                                                                                         | assumption                       |
+| Optional slots of the six templates                             | **chosen here**, each slot's `note` says so (a test checks it), except the Martini's second modifier and bitter slots (rows of their own); the book files the drinks under the template but gives no ratio for them                                                                                                                                                                                           | assumption                       |
 | Band around a nominal ratio: ÷ 2 to × 2                         | **chosen here** so that the classic riffs fit; rounded to two decimals; not from any source                                                                                                                                                                                                                                                                                                                   | assumption                       |
 | Martini bitter slot, 0.02 – 2 (optional)                        | upper edge 2: **chosen here** so that Boulevardier fits (Negroni family). Lower edge 0.02 so that dashes of aromatic bitters fit: IBA Manhattan 50 ml whiskey, 20 ml vermouth, 1 dash (0.92 ml, [units](units.md)) is 0.037 parts[^iba] (read at iba-world.com); Embury names bitters among the modifying agents of the aromatic type[^wiki-embury]; the edge 0.02 is a round number below 0.037 (assumption) | assumption                       |
 
@@ -460,12 +460,12 @@ from the ABV after dilution by `classifyAlcohol`
 ([non-alcoholic](non-alcoholic.md#as-built-36)); it is never stored on a
 drink.
 
-| Variant       | Parent   | Class | Differs from the parent                                                                      |
-| ------------- | -------- | ----- | -------------------------------------------------------------------------------------------- |
-| `na-sour`     | Daiquiri | none  | name and note only: tea, tisane or a distillate as `base`, verjus or acid solution as `sour` |
-| `na-highball` | Highball | none  | an optional `bitter` slot, 0.25 - 2 parts (chosen): the spritz with a non-alcoholic aperitif |
-| `na-foamed`   | Flip     | none  | aquafaba as `texture`                                                                        |
-| `low-stirred` | Martini  | low   | `modifier` optional, `bitter` optional with band 0.03 - 2 (chosen)                           |
+| Variant       | Parent   | Class | Differs from the parent                                                                       |
+| ------------- | -------- | ----- | --------------------------------------------------------------------------------------------- |
+| `na-sour`     | Daiquiri | none  | name and note only: tea, tisane or a distillate as `base`, verjus or acid solution as `sour`  |
+| `na-highball` | Highball | none  | an optional `bitter` slot, 0.25 - 2 parts (chosen): the spritz with a non-alcoholic aperitif  |
+| `na-foamed`   | Flip     | none  | aquafaba as `texture`                                                                         |
+| `low-stirred` | Martini  | low   | `modifier` optional with band 0.5 - 2 (chosen), `bitter` optional with band 0.03 - 2 (chosen) |
 
 **Why variants, and why selected by class.** A match uses roles and
 ratios, and ethanol is neither: a tea in the `base` slot of a sour fits the
