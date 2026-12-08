@@ -12,7 +12,12 @@
 // cursor follows a tap, a drag selects). A mouse or a pen keeps GTK's own behaviour throughout
 // (a click puts the cursor where it is, a press and drag selects, the context menu), and the
 // keyboard (Tab) reaches the field as before.
+//
+// A touch that lands while the list still moves (kinetic scrolling after a flick) only stops the
+// list: GTK stops the scrolling and still passes the touch on as a tap, so the field under the
+// finger was focused, and the list jumped back to it on a phone (issue 164).
 import Gdk from 'gi://Gdk?version=4.0';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk?version=4.0';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -31,6 +36,39 @@ const inControl = (widget: any, row: any): boolean => {
     }
   }
   return false;
+};
+
+/** A list counts as still moving for this long after its last scroll step (µs). */
+const MOVING_US = 150_000;
+/** When each watched adjustment last moved, in GLib's monotonic time (µs). */
+const movedAt = new WeakMap<object, number>();
+
+const scrolledWindows = (widget: any): any[] => {
+  const found: any[] = [];
+  for (let at = widget.get_ancestor(Gtk.ScrolledWindow); at !== null;) {
+    found.push(at);
+    const parent = at.get_parent();
+    at = parent === null ? null : parent.get_ancestor(Gtk.ScrolledWindow);
+  }
+  return found;
+};
+
+const adjustments = (widget: any): any[] =>
+  scrolledWindows(widget).flatMap((sw) => [sw.get_vadjustment(), sw.get_hadjustment()]);
+
+/** Records when the lists around `widget` scroll; once per adjustment. */
+const watchScrolling = (widget: any): void => {
+  for (const adjustment of adjustments(widget)) {
+    if (movedAt.has(adjustment)) continue;
+    movedAt.set(adjustment, 0);
+    adjustment.connect('value-changed', () => movedAt.set(adjustment, GLib.get_monotonic_time()));
+  }
+};
+
+/** Whether a list around `widget` scrolled within the last `MOVING_US`. */
+const isScrolling = (widget: any): boolean => {
+  const now = GLib.get_monotonic_time();
+  return adjustments(widget).some((adjustment) => now - (movedAt.get(adjustment) ?? 0) < MOVING_US);
 };
 
 /**
@@ -53,16 +91,25 @@ export function editOnTap<T>(row: T): T {
       own.push([controller, controller.get_propagation_phase()]);
     }
   }
+  // The list box around the row focuses it on the release of a tap when the row's own
+  // focus-on-click is on (gtk/gtklistbox.c, click_gesture_released), and the row passes the
+  // focus to its text: a tap that stopped a moving list focused the field that way.
+  const rowFocusOnClick = widget.get_focus_on_click();
   // Before any widget of the row sees a press, it is known whether a finger made it: for a
-  // touch, both focus-on-press handlers are switched off (unfocused, GtkText's press handler
-  // then returns before it focuses or claims the touch); for a mouse or a pen they are on.
+  // touch, the focus-on-press handlers and the list box's focus on release are switched off
+  // (unfocused, GtkText's press handler then returns before it focuses or claims the touch);
+  // for a mouse or a pen they are on.
   let touch = false;
+  let stopsList = false;
+  widget.connect('map', () => watchScrolling(widget));
   const look = new Gtk.EventControllerLegacy({ propagation_phase: Gtk.PropagationPhase.CAPTURE });
   look.connect('event', (_controller: unknown, event: any) => {
     const type = event.get_event_type();
     if (type !== Gdk.EventType.TOUCH_BEGIN && type !== Gdk.EventType.BUTTON_PRESS) return false;
     touch = type === Gdk.EventType.TOUCH_BEGIN;
+    stopsList = touch && isScrolling(widget);
     for (const text of texts) text.set_focus_on_click(!touch);
+    widget.set_focus_on_click(touch ? false : rowFocusOnClick);
     for (const [controller, phase] of own) {
       controller.set_propagation_phase(touch ? Gtk.PropagationPhase.NONE : phase);
     }
@@ -70,10 +117,11 @@ export function editOnTap<T>(row: T): T {
   });
   widget.add_controller(look);
   // A tap focuses the field. A drag beyond the threshold is claimed by the scrolled window,
-  // which cancels this gesture, so no "released" follows.
+  // which cancels this gesture, so no "released" follows. A tap that stopped a moving list
+  // focuses nothing.
   const tap = new Gtk.GestureClick();
   tap.connect('released', (_gesture: unknown, _presses: number, x: number, y: number) => {
-    if (!touch || texts.length === 0 || texts.some((text) => text.has_focus)) return;
+    if (!touch || stopsList || texts.length === 0 || texts.some((text) => text.has_focus)) return;
     const picked = widget.pick(x, y, Gtk.PickFlags.DEFAULT);
     if (picked !== null && inControl(picked, widget)) return;
     widget.grab_focus_without_selecting();

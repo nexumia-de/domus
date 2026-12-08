@@ -60,12 +60,26 @@ is pushed, so swiping back works.
   the on-screen keyboard does not cover the page and a stray key changes
   nothing; Name takes the focus when it is tapped; Remove at the end of the page, acting at once with a toast
   offering Undo.
-- **Categories**: the name edited in place, a switch for a starting
-  category, a remove button for an own one, a row to add one. Every row
-  is a text field, and a field takes the focus on a tap only, so a drag
-  that starts on one scrolls the list
-  ([why](../../../packages/gjs/docs/platform.md#text-fields-in-a-scrolling-list));
-  the same holds for every text field of the app.
+- **Categories**: plain rows (the name; "Hidden" under a hidden starting
+  category) with a switch for a starting category, a remove button for an
+  own one, and a pencil, the last control of every row. Only the pencil
+  puts a text field (`AdwEntryRow`) in the row's place, with the cursor at
+  the end; Enter or its apply button renames, Escape or the focus leaving
+  it closes it unchanged (another window or app in front is no leaving:
+  the field stays open with what was typed). **Add Category** at the end opens a field the
+  same way (`src/ui/edit-in-place.ts`). So no row of the list is a text
+  field and a drag that starts anywhere on it scrolls: with a field in
+  every row (`editOnTap`), the owner still could not scroll the list on
+  Phosh in 0.3.0 ([issue 162](https://github.com/nexumia-de/domus/issues/162),
+  [why](../../../packages/gjs/docs/platform.md#text-fields-in-a-scrolling-list)).
+  The rows are made again after every change; the list keeps its scroll
+  position and the focus stays on the same control of the same category
+  (of a removed one, on the row that takes its place; after an add, on
+  **Add Category**). A focused row removed without a successor would leave
+  the window without focus, and the next key would scroll it to the top.
+  The other text fields of the app take the focus on a tap only
+  (`editOnTap`), and a touch that stops a flicked page focuses none
+  ([issue 164](https://github.com/nexumia-de/domus/issues/164)).
 - **Preferences**: style (Follow System, Light, Dark), the spaces with their status, which one is shown, **Leave** per space
   (asks first; [what it does](../../../packages/gjs/docs/platform.md#spaces-in-the-preferences))
   and **Create a Space** (a GitHub repository with a token, or a WebDAV
@@ -88,13 +102,13 @@ Household app), the language choice (it follows the device).
 
 # Build, run, checks
 
-| Command                             | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build -w @emptio/linux`    | esbuild (the shared build of `packages/gjs`) makes one module, `dist/de.nexumia.Emptio.js`; `gi://` stays imported. The GitHub address is compiled in                                                                                                                                                                                                                                                                                                                                                         |
-| `gjs -m dist/de.nexumia.Emptio.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `EMPTIO_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                                                                                                                                                                                                                                         |
-| `npm test -w @emptio/linux`         | The native texts (German has what English has). The Web Crypto subset and joining by link are tested in `packages/gjs`                                                                                                                                                                                                                                                                                                                                                                                        |
-| `npm run smoke -w @emptio/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles against the fake GitHub on localhost                                                                                                                                                                                                                                                                                                                                                          |
-| `npm run interact -w @emptio/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step; step 13 drags the categories by touch at 360 × 720 (the proof of the scroll fix is that the drag focused no field; the scroll distance is a control), step 13b clicks a field with the mouse at 1000 × 700, step 13c ticks an entry of a scrolled list and checks that the list stays where it was, then the shared steps create a space against the fake GitHub, leave it, and leave the last space |
+| Command                             | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build -w @emptio/linux`    | esbuild (the shared build of `packages/gjs`) makes one module, `dist/de.nexumia.Emptio.js`; `gi://` stays imported. The GitHub address is compiled in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `gjs -m dist/de.nexumia.Emptio.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `EMPTIO_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `npm test -w @emptio/linux`         | The native texts (German has what English has). The Web Crypto subset and joining by link are tested in `packages/gjs`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `npm run smoke -w @emptio/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles against the fake GitHub on localhost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `npm run interact -w @emptio/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step; step 13 drags and taps the categories by touch at 360 × 720 (the proof of issue 162 is that a tap on a name opens no field; then the pencil renames, Escape cancels, the list stays where it was scrolled to; the scroll distance is a control), step 13b does the same with the mouse at 1000 × 700, plus a second pencil closing the first field, the focus after a remove and after Add Category (the list keeps its place), and another window in front, which closes no field, step 13c ticks an entry of a scrolled list and checks that the list stays where it was, then the shared steps create a space against the fake GitHub, leave it, and leave the last space |
 
 The smoke check and the Broadway session are the shared ones
 (`packages/gjs/tooling`), given Emptio's collection `list` and app id.
@@ -161,10 +175,12 @@ python3 ../../../../phosh-toolkit/scripts/release.py --root . screenshots --out 
   Broadway (step 13, creating and leaving a space), with events made in
   the page, not by a finger on a phone. The scroll defect the owner saw
   on Phosh was not seen there: in Broadway the categories scrolled
-  before the fix too, and Broadway has no on-screen keyboard. The proof
-  of the fix is the check "the drag focused no field", which fails on
-  the code before: the field under the finger took the focus, which on
-  Phosh brings up the keyboard; the scroll distance is only a control
+  before either fix too, and Broadway has no on-screen keyboard. The
+  first fix (`editOnTap`, the check "the drag focused no field") did not
+  help the owner on the phone in 0.3.0 (issue 162); the categories now
+  have no text field until a pencil is tapped, proved by "a tap on a
+  category name opens no field", which fails on the code before. That
+  the list now scrolls on Phosh is not seen on a phone
   ([why](../../../packages/gjs/docs/platform.md#text-fields-in-a-scrolling-list)).
 - Creating a space was driven against the fake GitHub only; a WebDAV
   space is created in Node tests only.
