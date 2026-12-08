@@ -423,10 +423,20 @@ button.danger {
 
 /* Categories and settings */
 
+/* One grid for all rows (subgrid): the controls share one column as wide as the widest of them
+   (an own category's Remove), so every pencil stands in one column too (issue 103). */
+.categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+}
+
 .category {
-  display: flex;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: var(--sp-2);
   padding: var(--sp-1) 0;
   border-bottom: 1px solid var(--divider);
 }
@@ -474,33 +484,34 @@ button.danger {
   color: var(--text-muted);
 }
 
-.category > .switch,
-.category > .danger {
-  flex: none;
+.category > .switch {
+  justify-self: end;
 }
 
-.category-none {
-  flex: none;
-  width: 56px;
+/* An own category's Remove: a bin, a finger's width, in the switches' column. */
+.category-remove {
+  display: inline-grid;
+  justify-self: end;
+  place-items: center;
+  width: var(--target);
+  padding: 0;
+}
+
+.category-remove svg {
+  width: 20px;
+  height: 20px;
 }
 
 .category-rename {
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
   gap: var(--sp-2);
-}
-
-.category-rename {
-  width: 100%;
 }
 
 .category-rename .field {
   flex: 1;
   min-width: 10rem;
-}
-
-.categories {
-  margin-bottom: var(--sp-5);
 }
 
 .tag {

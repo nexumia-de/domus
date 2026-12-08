@@ -257,6 +257,15 @@ expect(
   (await page.locator('.list-rows .row-status').count()) === 0,
   'with Makeable now on, no row repeats "Makeable"',
 );
+await page.goto(`${site.url}#/drinks?makeable=substitute`);
+await page.locator('.list-rows li').first().waitFor();
+const substituteRows = await page.locator('.list-rows li').count();
+expect(
+  substituteRows > 0 && (await page.locator('.list-rows .row-status').count()) === 0,
+  `with "With a substitute" on, no row repeats it (${substituteRows} rows)`,
+);
+await page.goto(`${site.url}#/drinks?makeable=yes`);
+await page.locator('.list-rows li').first().waitFor();
 await docShot('drinks-makeable');
 await shot('drinks-makeable');
 await noOverflow('on the makeable list');

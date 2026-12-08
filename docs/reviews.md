@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-08: review of pull request 175 (design polish in Mixtura, Emptio, Household and the native apps, issue 103)
+
+- **Written by**: one agent (Claude Code): Mixtura's muted row status, Emptio's Categories (row tap renames, a switch, focus kept), sentence-case headings, the shorter "already on the list" toast, `list/day.ts` ("today", "1 Dec 2026"), one Household link in Settings, Household's card gap and empty-address sentence, the clamped native bottom bars, Culina's dish header and one amount column, the empty Cook page without its second button; the checks, screenshots and docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 103 and the rules; `npm run check` (all parts); `npm run e2e` for `emptio` and `mixtura`; `npm run smoke` for the three native apps; `npm run interact -w @emptio/linux` (45 ok) and `-w @culina/linux` (the three FAILs of issue 130, as on `main`); every screenshot of the pull request looked at, and own ones of Emptio's Categories with an own category at 360 light and 1200 dark.
+- **Findings, fixed**: (1) Emptio Categories: an own category's **Remove** (a word, about 100 px) pushed its pencil out of the column the switches make, so the rows were ragged again with an own category; one grid for all rows plus a bin as narrow as a switch (as the native page). (2) Mixtura: with **With a substitute** on, every row still repeated "With substitute". Each has a new check that fails on c660dc29 and passes after (see the [Emptio](../apps/emptio/docs/log.md) and [Mixtura](../apps/mixtura/docs/log.md) logs).
+- **Findings, left**: the native dish header is checked by screenshots only (the interaction run cannot open a dish, issue 130); the docs screenshot `app-drinks-stock-*` shows the search field's focus ring, a style older than this pull request.
+- **Not verified by anyone**: a phone, a screen reader, browsers other than Chromium, the ICU data of the GNOME runtime for "1. Dez. 2026".
+
 ## 2026-12-07: review of pull request 170 (native apps: a touch that stops a moving list no longer focuses a field, issue 164)
 
 - **Written by**: one agent (Claude Code): `editOnTap` in `packages/gjs/src/rows.ts` (scroll steps watched per adjustment, a touch within 150 ms of one focuses nothing, the row's `focus-on-click` off for a touch), the check `npm run interact -w @nexumia-de/gjs` (`tooling/interact-rows.mjs`, `src/rows-check.ts`), `Session.touch`'s `restMs`, the tries on headless mutter, the docs and the changelog fragments.

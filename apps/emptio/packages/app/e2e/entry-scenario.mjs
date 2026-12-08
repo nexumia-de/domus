@@ -122,6 +122,16 @@ export async function categoriesStage(run, { page }) {
       .evaluateAll((rows) => rows.map((r) => Math.round(r.getBoundingClientRect().height)));
     return Math.max(...heights) === Math.min(...heights);
   });
+  await ok(
+    run,
+    'categories: with an own category (Remove), every pencil stands in one column',
+    async () => {
+      const lefts = await page
+        .locator('.categories .category-name svg')
+        .evaluateAll((icons) => icons.map((i) => Math.round(i.getBoundingClientRect().left)));
+      return lefts.length > 2 && new Set(lefts).size === 1;
+    },
+  );
   await button(row(name('bakery')), t.categories.renameOf(name('bakery'))).click();
   await page.getByLabel(t.categories.nameOf(name('bakery')), { exact: true }).fill('Bakes');
   await page.getByLabel(t.categories.nameOf(name('bakery')), { exact: true }).press('Enter');
@@ -181,7 +191,7 @@ export async function categoriesStage(run, { page }) {
 
   await goTo(page, '#/settings', t.settings.title);
   await goTo(page, '#/categories', t.categories.title);
-  await button(row('Corner shop'), t.categories.remove).click();
+  await button(row('Corner shop'), t.categories.removeOf('Corner shop')).click();
   await said(page, t.categories.removed('Corner shop'));
   await ok(
     run,

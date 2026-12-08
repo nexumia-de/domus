@@ -3,7 +3,7 @@
 import { OTHER_CATEGORY } from '@nexumia-de/list';
 import { drawIcon } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
-import { PENCIL_ICON } from '../icons';
+import { PENCIL_ICON, TRASH_ICON } from '../icons';
 import { addCategory, removeCategory, renameCategory, setCategoryHidden } from '../list/actions';
 import { categoriesOf, type Category } from '../list/categories';
 import type { Ctx, Screen } from './context';
@@ -58,8 +58,8 @@ export function categoriesScreen(ctx: Ctx): Screen {
       return h('li', { class: 'category' }, form);
     }
     // A tap on the row renames; a switch shows or hides a starting category, an own one has
-    // Remove; the last one has neither. As the native page: one control column, no ragged rows
-    // (issue 103).
+    // Remove (a bin); the last one has neither. As the native page: one control column, no ragged
+    // rows (issue 103).
     const name = h(
       'button',
       {
@@ -82,24 +82,36 @@ export function categoriesScreen(ctx: Ctx): Screen {
       { class: category.hidden ? 'category category-hidden' : 'category' },
       name,
       category.id === OTHER_CATEGORY
-        ? // As wide as a switch, so that its pencil stands in the column of the others.
-          h('span', { class: 'category-none', 'aria-hidden': 'true' })
+        ? null
         : category.starting
           ? shownSwitch(category)
-          : button(
-              t.categories.remove,
-              () =>
-                void app
-                  .act((deps, spaceId) =>
-                    removeCategory(deps, spaceId, category.id).then(() => true),
-                  )
-                  .then((done) => {
-                    if (done === undefined) return ctx.say(t.failure.write);
-                    ctx.say(t.categories.removed(category.name));
-                  }),
-              { class: 'danger', 'data-category': category.id, 'data-part': 'remove' },
-            ),
+          : removeButton(category),
     );
+  }
+
+  /** An own category's Remove: a bin as narrow as a switch, so the names keep their width. */
+  function removeButton(category: Category): HTMLElement {
+    const remove = h(
+      'button',
+      {
+        type: 'button',
+        class: 'danger category-remove',
+        title: t.categories.remove,
+        'aria-label': t.categories.removeOf(category.name),
+        'data-category': category.id,
+        'data-part': 'remove',
+      },
+      drawIcon(TRASH_ICON),
+    );
+    remove.addEventListener('click', () => {
+      void app
+        .act((deps, spaceId) => removeCategory(deps, spaceId, category.id).then(() => true))
+        .then((done) => {
+          if (done === undefined) return ctx.say(t.failure.write);
+          ctx.say(t.categories.removed(category.name));
+        });
+    });
+    return remove;
   }
 
   function shownSwitch(category: Category): HTMLElement {

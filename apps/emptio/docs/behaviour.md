@@ -135,8 +135,10 @@ can be renamed and hidden (Other cannot be hidden), an own one renamed
 and removed. On the web a tap on the row (its name and a pencil) renames,
 a switch at the end shows or hides a starting category ("Fruit &
 vegetables shown" to a screen reader), an own one has **Remove** there
-instead: one control column, so long and short names give rows of one
-height (as the native page, which keeps its pencil button). A starting category that is as shipped again has no record.
+instead, a bin as narrow as a switch (named "Remove Corner shop", tooltip
+Remove): one control column (one grid for all rows), so long and short
+names give rows of one height and every pencil stands in one column (as
+the native page, which keeps its pencil button and has the same bin). A starting category that is as shipped again has no record.
 Entries of a hidden or removed category are listed under Other.
 
 # Settings

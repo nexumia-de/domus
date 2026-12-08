@@ -72,6 +72,7 @@ export const stringsDe: Strings = {
     nameOf: (name) => `Name von ${name}`,
     renameOf: (name) => `${name} umbenennen`,
     shownOf: (name) => `${name} angezeigt`,
+    removeOf: (name) => `${name} entfernen`,
     addLabel: 'Neue Kategorie',
     add: 'Hinzufügen',
     unnamed: 'Kategorie ohne Namen',

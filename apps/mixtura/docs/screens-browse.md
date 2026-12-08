@@ -96,7 +96,7 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   muted status (text, no border or fill: it cannot be tapped):
   **Makeable** with a check in the accent, or "Missing X" (one missing
   ingredient named; "Missing 3" when more). With the filter "Makeable
-  now" on, no row says it. Sorted by name; the sort
+  now" or "With a substitute" on, no row says it. Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.

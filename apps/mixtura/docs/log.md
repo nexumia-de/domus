@@ -3,6 +3,7 @@
 ## 2026-12-08 (design polish, issue 103)
 
 - **Update** ([issue 103](https://github.com/nexumia-de/domus/issues/103), [browse screens](screens-browse.md)): a drink row's availability is a muted status (`.row-status`: small muted text with its sign, no border or fill; the check of **Makeable** in the accent), no longer drawn like a button (`tag tag--strong` with the accent fill), since it cannot be tapped; with the filter **Makeable now** on, no row says it (`screens/drinks/list.ts`). Browser check `e2e/stock.mjs`: "with Makeable now on, no row repeats \"Makeable\"" (counts `.row-status`, which `main` does not have, so it proves nothing there; not run on `main`); the row checks read `.row-status` (was `.tag`). Screenshots `screenshots/app-drinks-stock-*.png` (new: a search with makeable and missing rows), `app-drinks-makeable-*`, `app-drinks-missing-one-*`.
+- **Fix** (review of pull request 175): with the filter **With a substitute** on, every row still said "With substitute"; it now hides the status like **Makeable now** (**Missing one** keeps it, it names what is missing). Check `e2e/stock.mjs` "with \"With a substitute\" on, no row repeats it": fails on c660dc29 (4 rows), passes after.
 - **Update** (native app): the bottom bars of the drinks and the Bottles page are clamped to 600 px like the list; at 1000 px the search field was 830 px wide under a 580 px list. `npm run interact -w @mixtura/linux` passes unchanged; screenshot `screenshots/native-drinks-1000x700.png` (Broadway). No phone.
 
 ## 2026-12-07 (native app, issue 98)

@@ -68,6 +68,7 @@ export const stringsEn = {
     nameOf: (name: string) => `Name of ${name}`,
     renameOf: (name: string) => `Rename ${name}`,
     shownOf: (name: string) => `${name} shown`,
+    removeOf: (name: string) => `Remove ${name}`,
     addLabel: 'New category',
     add: 'Add',
     unnamed: 'Unnamed category',
