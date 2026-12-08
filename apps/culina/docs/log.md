@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-08 (native app, design polish, issue 103)
+
+- **Update** ([issue 103](https://github.com/nexumia-de/domus/issues/103), [native app](native-linux.md)): the dish page's header shows the course and meat line only while the page's own title is in view, and the name once it has scrolled away (`compute_bounds` of the title on each scroll); before, the header repeated the name cut off ("Burgers with colesla…") right above it in full. All ingredient groups of a dish share one size group, so the amount column is as wide in every group (it differed per group: 144 px and 110 px from the left at 360 px for the burgers). With nothing ticked, the Cook list's status page no longer has its own **Tick what is there**: the bar's **What is there** right below is the one button. `npm run interact -w @culina/linux`: the empty-stock step now opens the stock through the bar (passes); "a dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" fail as on `main` (stale coordinates, issue 130). Screenshots `screenshots/native-dish-top-360x720.png`, `native-dish-scrolled-360x720.png`, `native-dish-top-360x720-dark-de.png`, `native-cook-nothing-ticked-360x720.png` (Broadway, libadwaita 1.7); the header title is checked by these screenshots only, not by a script. Still open: an amount that wraps ("¼ tsp (0.6 ml)") gets a narrower cell than the others of the column (also on `main`), [issue 174](https://github.com/nexumia-de/domus/issues/174). No phone.
+
 ## 2026-12-07 (native app, issue 98)
 
 - **Update** (issue 98): the accent's lines come from the shared `accentCss` and `window.set_focus(null)` from the shared `keepFocusOff`, which also unfocuses after a pushed page. No visible change: the What is there page looks the same before and after at 360 × 720 (Broadway), and no pushed page of Culina starts with a text field.

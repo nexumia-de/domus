@@ -43,10 +43,7 @@ export function categoriesPage(ui: Ui): Page {
       valign: Gtk.Align.CENTER,
       tooltip_text: category.hidden ? t.categories.show : t.categories.hide,
     });
-    shown.update_property(
-      [Gtk.AccessibleProperty.LABEL],
-      [`${category.name}: ${t.categories.show}`],
-    );
+    shown.update_property([Gtk.AccessibleProperty.LABEL], [t.categories.shownOf(category.name)]);
     shown.connect('notify::active', () => {
       const hidden = !shown.get_active();
       void app

@@ -195,7 +195,11 @@ export function drinksListPane(
                   drink,
                   specHash(drink.spec.lineageId, filters, sort),
                   drink.spec.lineageId === selected,
-                  derived?.states.get(drink.spec.id),
+                  // With "Makeable now" or "With a substitute" on, every row would say the
+                  // same: none says it. "Missing one" stays, it names what is missing.
+                  filters.makeable === 'yes' || filters.makeable === 'substitute'
+                    ? undefined
+                    : derived?.states.get(drink.spec.id),
                   filters.alcohol === undefined ? undefined : alcoholOf(model, drink, thresholds),
                   drink === tabStop,
                 ),

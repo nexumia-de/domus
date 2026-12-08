@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-08 (design polish, issue 103)
+
+- **Update**: the small things of the design review of 2026-12-01 in Mixtura, Emptio, Household and the native apps ([issue 103](https://github.com/nexumia-de/domus/issues/103)): details in the logs of [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Culina](../apps/culina/docs/log.md) and [Household](../apps/domus/docs/log.md).
+
 ## 2026-12-07 (issue 99)
 
 - **Update**: Household is on the shared frame (step 12 of the [shared shell](decisions/shared-shell.md)): the frame's header with title, back and the gear, a Settings page with language, theme, About and Report a problem; no footer. [Household's log](../apps/domus/docs/log.md).
