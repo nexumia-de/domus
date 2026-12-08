@@ -1,0 +1,105 @@
+{
+  "about": "Which rows of the Wageningen taste database stand for which entry of Culina's taste-effect table (docs/taste-effects.md#measured-values). The project's own choice, AGPL-3.0-or-later; build.mjs writes packages/app/data/taste-measured.json from it. A row is matched only where it is the food the entry names, in the plainest form measured: raw where measured raw, otherwise cooked with nothing added (the panel's meat was fried in margarine and is left out). A group entry is matched only where the foods below it taste alike; `why` says what is not the same.",
+  "fetched": "2026-12-08",
+  "matches": [
+    { "foodCode": "71", "id": "fdc-170393", "why": "Raw carrots." },
+    {
+      "foodCode": "273410",
+      "id": "fdc-group-tomatoes",
+      "why": "Raw red tomatoes, the common member of the group; green tomatoes were not measured."
+    },
+    { "foodCode": "27", "id": "fdc-169225", "why": "Raw cucumber without skin." },
+    {
+      "foodCode": "46",
+      "id": "fdc-group-lettuce",
+      "why": "Raw butterhead lettuce; the group's red leaf, green leaf and romaine were not measured."
+    },
+    { "foodCode": "7", "id": "fdc-168412", "why": "Raw endive (andijvie)." },
+    {
+      "foodCode": "68",
+      "id": "fdc-170404",
+      "why": "Witloof, boiled 4 minutes: not measured raw."
+    },
+    { "foodCode": "16", "id": "fdc-168421", "why": "Curly kale, boiled: not measured raw." },
+    {
+      "foodCode": "20",
+      "id": "fdc-group-mushrooms",
+      "why": "White mushrooms, boiled: the common member of the group; chanterelle and morel were not measured."
+    },
+    { "foodCode": "26", "id": "fdc-170400", "why": "Celeriac, boiled: not measured raw." },
+    { "foodCode": "55", "id": "fdc-170383", "why": "Brussels sprouts, boiled: not measured raw." },
+    {
+      "foodCode": "54",
+      "id": "fdc-169975",
+      "why": "Pointed (oxheart) cabbage, boiled, a white cabbage: not measured raw."
+    },
+    {
+      "foodCode": "59",
+      "id": "fdc-169957",
+      "why": "Mung bean sprouts (taugé), scalded: not measured raw."
+    },
+    { "foodCode": "146", "id": "fdc-168462", "why": "Frozen spinach, heated: not measured raw." },
+    { "foodCode": "953", "id": "fdc-group-peas", "why": "Frozen green peas, boiled." },
+    { "foodCode": "14100", "id": "fdc-169986", "why": "Raw cauliflower." },
+    { "foodCode": "56210", "id": "fdc-169246", "why": "Raw leek." },
+    { "foodCode": "631000", "id": "fdc-170000", "why": "Raw onions." },
+    { "foodCode": "81002", "id": "fdc-168448", "why": "Pumpkin, blanched 2 minutes, served cold." },
+    { "foodCode": "951100", "id": "fdc-169961", "why": "Green beans, boiled: not measured raw." },
+    { "foodCode": "92040", "id": "fdc-170379", "why": "Raw broccoli." },
+    {
+      "foodCode": "2325",
+      "id": "fdc-170028",
+      "why": "Potatoes boiled in their skins: not measured raw."
+    },
+    { "foodCode": "875", "id": "fdc-group-apples", "why": "Apples with skin (Elstar)." },
+    { "foodCode": "148", "id": "fdc-167762", "why": "Raw strawberries." },
+    { "foodCode": "150", "id": "fdc-group-pineapple", "why": "Fresh pineapple pieces." },
+    { "foodCode": "151", "id": "fdc-173944", "why": "Bananas." },
+    {
+      "foodCode": "165",
+      "id": "fdc-169105",
+      "why": "Mandarins, which the catalogue calls tangerines."
+    },
+    { "foodCode": "2748", "id": "fdc-169118", "why": "Pears with skin." },
+    { "foodCode": "171", "id": "fdc-group-oranges", "why": "Oranges (hand oranges)." },
+    { "foodCode": "1056", "id": "fdc-168153", "why": "Green kiwifruit." },
+    { "foodCode": "33", "id": "fdc-168165", "why": "Dark raisins, dried." },
+    {
+      "foodCode": "16010",
+      "id": "fdc-group-grapes",
+      "why": "Green grapes with skin; red grapes measured alike (food code 16020)."
+    },
+    { "foodCode": "137", "id": "fdc-169094", "why": "Black olives from a tin or jar." },
+    { "foodCode": "443", "id": "fdc-169640", "why": "Flower honey." },
+    {
+      "foodCode": "278",
+      "id": "fdc-group-yogurt",
+      "why": "Plain full-fat yogurt; Greek yogurt below the group was not measured."
+    },
+    { "foodCode": "289", "id": "fdc-group-milk-buttermilk-fluid", "why": "Buttermilk." },
+    { "foodCode": "719", "id": "fdc-173418", "why": "Plain fresh cream cheese (Mon Chou)." },
+    {
+      "foodCode": "451",
+      "id": "fdc-group-mayonnaise",
+      "why": "Mayonnaise; the reduced-fat and tofu kinds below the group were not measured."
+    },
+    { "foodCode": "462", "id": "fdc-168556", "why": "Tomato ketchup." },
+    {
+      "foodCode": "84",
+      "id": "fdc-group-egg",
+      "why": "Whole hen's eggs, boiled; white and yolk apart were not measured."
+    },
+    {
+      "foodCode": "3025",
+      "id": "fdc-168277",
+      "why": "Smoked bacon cubes, fried without added fat."
+    },
+    { "foodCode": "348", "id": "fdc-174210", "why": "Peeled brown shrimp, cooked as sold." },
+    {
+      "foodCode": "658",
+      "id": "fdc-group-rice",
+      "why": "White rice, boiled; brown rice measured alike (food code 1014)."
+    },
+    { "foodCode": "659", "id": "fdc-group-pasta", "why": "Plain pasta (macaroni), boiled." }
+  ]
+}

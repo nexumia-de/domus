@@ -360,7 +360,7 @@ Levels are the app's own ([data model](data-model.md#technique)): `authority` (a
 | Davidis 1849                                                | Yes, Deutsches Textarchiv                                                                                  | See [davidis-1849.md](davidis-1849.md)                                                                                                                               | No technique row: historical tradition, German classics                                                                                                        | tradition                       | Already in use                                                                                                             |
 | Rumohr, _Geist der Kochkunst_ (1822)                        | Yes, scans on `archive.org` (`bub_gb_NvtUAAAAcAAJ` Cotta 1822, public domain mark; `10923058bsb` BSB 1822) | Public Domain Mark on the Google scan; **Projekt Gutenberg-DE: private use only** ([terms](https://projekt-gutenberg.org/nutzungsbedingungen/))                      | Searing, browning (frying); Braising, poaching, steaming, blanching (boiling, braising); meat stock, sauces, jelly (no row); chapter list read on Gutenberg-DE | tradition                       | Use the archive.org scans; the BSB OCR is readable, the Google OCR of the Fraktur is not. Do not copy from Gutenberg-DE    |
 | BZfE (German consumer centre)                               | Yes, `www.bzfe.de`                                                                                         | Texts CC BY-NC-ND 4.0 "soweit nicht anders gekennzeichnet" (page footer, linked to the deed); © material excluded ([licences](https://www.bzfe.de/service/lizenzen)) | No row: shelf life, storage, how-to pages for produce, in German. **Not** food science (no mechanisms)                                                         | authority / tradition           | Citing is fine; ND means no adapted copies. The food-science gap in German stays open                                      |
-| Wageningen taste database                                   | Yes, **public** (the project page of the issue 404s)                                                       | **CC BY-SA 4.0**, five public files ([record](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-xst-ughm))                           | Balancing a dish, correcting seasoning: measured sweet, sour, bitter, salt, umami and fat values for 627 foods (the taste-effect table of issue 21)            | studied                         | See "Wageningen" below; a licence question for the owner                                                                   |
+| Wageningen taste database                                   | Yes, **public** (the project page of the issue 404s)                                                       | **CC BY-SA 4.0**, five public files ([record](https://lifesciences.datastations.nl/dataset.xhtml?persistentId=doi:10.17026/dans-xst-ughm))                           | Balancing a dish, correcting seasoning: measured sweet, sour, bitter, salt, umami and fat values for 627 foods (the taste-effect table of issue 21)            | studied                         | Used for 43 foods since 2026-12-08 ([decision](decisions/wageningen-taste.md))                                             |
 
 ### What was read, and what it says
 
@@ -384,13 +384,15 @@ Levels are the app's own ([data model](data-model.md#technique)): `authority` (a
 | Classic technique                   | Escoffier 1903 as a full OCR text, Rumohr 1822 as scans: both public domain, tradition level. They back roux, stocks, sauces, frying and boiling, not mechanisms.                          |
 | Historical tradition                | Davidis (done, issue 31), Rumohr (scans only; do not use Gutenberg-DE).                                                                                                                    |
 | Food science, German                | **Still open.** BZfE is consumer guidance. No free German source for the "why" was found; a book (Belitz, Vilgis) remains the only way ([open question 7](#open-questions-for-the-owner)). |
-| Measured taste values (issue 21)    | **Found**: the Wageningen database, public, CC BY-SA 4.0. Not used yet; see below.                                                                                                         |
+| Measured taste values (issue 21)    | **Found**: the Wageningen database, public, CC BY-SA 4.0. Used since 2026-12-08; see below.                                                                                                |
 
 ### Wageningen taste database and the share-alike term
 
 The note of 2026-11-27 in issue 32 said no public download was found. There is one. It could replace rows of the AI-written taste-effect table of issue 21 with measured values, for the foods it has (627, Dutch market).
 
 The licence is CC BY-SA 4.0, and Culina's data are otherwise CC BY-NC-SA 4.0 ([decision](decisions/sources-licence.md)). CC BY-SA 4.0 does not list CC BY-NC-SA as a compatible licence, so an adapted table (a derived file that contains its values) would have to carry CC BY-SA 4.0 for those rows, with attribution and a note of the changes. Whether that fits the repository's licence is for the owner (judgement, not legal advice); it is asked in [issue 112](https://github.com/nexumia-de/domus/issues/112). Nothing was taken into the data in this change.
+
+**Update 2026-12-08:** the owner chose (a) in issue 112: the values are used, in a file of their own under CC BY-SA 4.0 with attribution and changes ([decision](decisions/wageningen-taste.md)). The explanation PDF was read for it (scale and reference solutions); what was built: [measured values](taste-effects.md#measured-values).
 
 ### Hosts, for the owner
 
@@ -413,6 +415,6 @@ www.zeno.org
 
 - The BfR figure for core temperatures, and its leaflets.
 - The live FSIS page and its terms of reuse (the copy of 2024 may be out of date).
-- The Baldwin paper's pages (full text unreachable); the Wageningen codebook and explanation PDF; the scale of the panel values.
+- The Baldwin paper's pages (full text unreachable); the Wageningen codebook (the explanation PDF and the scale were read on 2026-12-08, [measured values](taste-effects.md#measured-values)).
 - Who else holds rights in Escoffier 1903 (Gilbert, Fétu), and the exact edition of the Rumohr scans (the Google scan is the first edition of 1822 by title page of the catalogue record only).
 - Whether the German Wikibooks pages carry older licences in their history (the site-wide licence is read, not each page).

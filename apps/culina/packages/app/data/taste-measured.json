@@ -1,0 +1,731 @@
+{
+  "format": "culina-taste-measured",
+  "formatVersion": 1,
+  "dataset": {
+    "name": "Taste, Fat and Texture Database - taste values Dutch Foods",
+    "creators": "Monica Mars, Kees de Graaf, Pey Sze Teo, Astrid van Langeveld",
+    "publisher": "Wageningen University & Research; DANS Data Station Life Sciences",
+    "version": "1.0",
+    "doi": "10.17026/dans-xst-ughm",
+    "url": "https://doi.org/10.17026/dans-xst-ughm",
+    "file": "20170202 Sensory database v004.tab",
+    "licence": "CC-BY-SA-4.0",
+    "fetched": "2026-12-08"
+  },
+  "licence": "CC-BY-SA-4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Mars M, de Graaf C, Teo PS, van Langeveld A. Taste, Fat and Texture Database - taste values Dutch Foods, version 1.0. Wageningen University & Research, DANS Data Station Life Sciences, 2020. doi:10.17026/dans-xst-ughm. Licence CC BY-SA 4.0.",
+  "changes": "An adaptation of the dataset, under the same licence: 43 of its 627 rows, chosen and matched to an ingredient of Culina's catalogue by the project (id and name added). Of each row kept: food code, brand, English description, preparation, serving and the panel's means of sweet, sour, bitter, umami, salt and fat. Left out: the Dutch descriptions, NEVO and food group codes, dates, numbers of panellists, standard deviations and errors, and all other rows. No value was changed.",
+  "scale": "Each mean is the trained panel's rating on a line scale from 0 (not intense at all) to 100 (extremely intense), relative to other foods, not an amount of anything.",
+  "entries": [
+    {
+      "id": "fdc-170393",
+      "name": "Carrots",
+      "foodCode": "71",
+      "brand": "AH Parijze worteltjes",
+      "product": "Carrots raw average",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 15,
+        "sour": 4,
+        "bitter": 2,
+        "umami": 2,
+        "salt": 2,
+        "fat": 4
+      }
+    },
+    {
+      "id": "fdc-group-tomatoes",
+      "name": "Tomatoes",
+      "foodCode": "273410",
+      "brand": "AH tomaten; medium size",
+      "product": "Tomato average raw",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 10,
+        "sour": 19,
+        "bitter": 3,
+        "umami": 12,
+        "salt": 3,
+        "fat": 10
+      }
+    },
+    {
+      "id": "fdc-169225",
+      "name": "Cucumber, peeled",
+      "foodCode": "27",
+      "brand": "Komkommer zonder schil",
+      "product": "Cucumber wo skin raw",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 7,
+        "sour": 2,
+        "bitter": 2,
+        "umami": 1,
+        "salt": 1,
+        "fat": 2
+      }
+    },
+    {
+      "id": "fdc-group-lettuce",
+      "name": "Lettuce",
+      "foodCode": "46",
+      "brand": "AH Botersla",
+      "product": "Lettuce head raw",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 5,
+        "sour": 3,
+        "bitter": 9,
+        "umami": 1,
+        "salt": 1,
+        "fat": 2
+      }
+    },
+    {
+      "id": "fdc-168412",
+      "name": "Endive",
+      "foodCode": "7",
+      "brand": "AH Andijvie gesneden",
+      "product": "Endive raw",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 4,
+        "sour": 1,
+        "bitter": 10,
+        "umami": 1,
+        "salt": 1,
+        "fat": 2
+      }
+    },
+    {
+      "id": "fdc-170404",
+      "name": "Chicory, witloof",
+      "foodCode": "68",
+      "brand": "AH witlof",
+      "product": "Chicory boiled",
+      "preparation": "boil 2cm strips for 4 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 5,
+        "sour": 1,
+        "bitter": 11,
+        "umami": 1,
+        "salt": 2,
+        "fat": 7
+      }
+    },
+    {
+      "id": "fdc-168421",
+      "name": "Kale",
+      "foodCode": "16",
+      "brand": "AH Boerenkool gesneden",
+      "product": "Kale curly boiled",
+      "preparation": "boil for 25 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 3,
+        "sour": 1,
+        "bitter": 7,
+        "umami": 2,
+        "salt": 2,
+        "fat": 4
+      }
+    },
+    {
+      "id": "fdc-group-mushrooms",
+      "name": "Mushrooms",
+      "foodCode": "20",
+      "brand": "AH Champignons fijn",
+      "product": "Mushrooms boiled",
+      "preparation": "boil for 7 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 7,
+        "sour": 3,
+        "bitter": 2,
+        "umami": 18,
+        "salt": 5,
+        "fat": 18
+      }
+    },
+    {
+      "id": "fdc-170400",
+      "name": "Celeriac",
+      "foodCode": "26",
+      "brand": "AH Knolselderij",
+      "product": "Celeriac boiled",
+      "preparation": "boil 1.5cm cubes for 15 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 12,
+        "sour": 3,
+        "bitter": 3,
+        "umami": 3,
+        "salt": 3,
+        "fat": 11
+      }
+    },
+    {
+      "id": "fdc-170383",
+      "name": "Brussels sprouts",
+      "foodCode": "55",
+      "brand": "AH Geschoonde spruitjes",
+      "product": "Brussel sprouts boiled",
+      "preparation": "boil for 12 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 8,
+        "sour": 2,
+        "bitter": 19,
+        "umami": 9,
+        "salt": 5,
+        "fat": 7
+      }
+    },
+    {
+      "id": "fdc-169975",
+      "name": "Cabbage",
+      "foodCode": "54",
+      "brand": "AH Spitskool gesneden",
+      "product": "Cabbage oxheart boiled",
+      "preparation": "boil for 10 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 3,
+        "sour": 3,
+        "bitter": 6,
+        "umami": 1,
+        "salt": 1,
+        "fat": 6
+      }
+    },
+    {
+      "id": "fdc-169957",
+      "name": "Mung beans, mature seeds, sprouted",
+      "foodCode": "59",
+      "brand": "AH Taugé voordeel",
+      "product": "Bean sprouts boiled",
+      "preparation": "pour with boiling water",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 8,
+        "sour": 6,
+        "bitter": 11,
+        "umami": 3,
+        "salt": 2,
+        "fat": 6
+      }
+    },
+    {
+      "id": "fdc-168462",
+      "name": "Spinach",
+      "foodCode": "146",
+      "brand": "AH Spinazie",
+      "product": "Spinach frozen boiled",
+      "preparation": "7 minutes heating in a pan",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 7,
+        "sour": 4,
+        "bitter": 8,
+        "umami": 3,
+        "salt": 4,
+        "fat": 7
+      }
+    },
+    {
+      "id": "fdc-group-peas",
+      "name": "Peas",
+      "foodCode": "953",
+      "brand": "AH BASIC Tuinerwten",
+      "product": "Peas frozen boiled",
+      "preparation": "boil for 5 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 15,
+        "sour": 2,
+        "bitter": 1,
+        "umami": 5,
+        "salt": 4,
+        "fat": 8
+      }
+    },
+    {
+      "id": "fdc-169986",
+      "name": "Cauliflower",
+      "foodCode": "14100",
+      "brand": "Bloemkool , Bakker Barendrecht",
+      "product": "Cauliflower raw",
+      "preparation": "see van Stokkom et al., 2016 'Taste intensities of ten vegetables commonly consumed in the Netherlands'",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 8,
+        "sour": 4,
+        "bitter": 4,
+        "umami": 3,
+        "salt": 2,
+        "fat": 4
+      }
+    },
+    {
+      "id": "fdc-169246",
+      "name": "Leeks",
+      "foodCode": "56210",
+      "brand": "Prei , Bakker Barendrecht",
+      "product": "Leek raw",
+      "preparation": "see van Stokkom et al., 2016 'Taste intensities of ten vegetables commonly consumed in the Netherlands'",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 5,
+        "sour": 4,
+        "bitter": 17,
+        "umami": 2,
+        "salt": 2,
+        "fat": 3
+      }
+    },
+    {
+      "id": "fdc-170000",
+      "name": "Onions",
+      "foodCode": "631000",
+      "brand": "Ui , Bakker Barendrecht",
+      "product": "Onions raw",
+      "preparation": "see van Stokkom et al., 2016 'Taste intensities of ten vegetables commonly consumed in the Netherlands'",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 9,
+        "sour": 8,
+        "bitter": 31,
+        "umami": 3,
+        "salt": 3,
+        "fat": 3
+      }
+    },
+    {
+      "id": "fdc-168448",
+      "name": "Pumpkin",
+      "foodCode": "81002",
+      "brand": "AH Pompoen stukjes",
+      "product": "Pumpkin, blanched",
+      "preparation": "Blanched for 2 minutes",
+      "served": "Served at refrigerator temperature (4-7 °C)",
+      "means": {
+        "sweet": 10,
+        "sour": 3,
+        "bitter": 2,
+        "umami": 6,
+        "salt": 2,
+        "fat": 6
+      }
+    },
+    {
+      "id": "fdc-169961",
+      "name": "Beans, snap, green",
+      "foodCode": "951100",
+      "brand": "AH sperziebonen",
+      "product": "Beans French boiled",
+      "preparation": "boil for 12 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 9,
+        "sour": 3,
+        "bitter": 2,
+        "umami": 4,
+        "salt": 4,
+        "fat": 9
+      }
+    },
+    {
+      "id": "fdc-170379",
+      "name": "Broccoli",
+      "foodCode": "92040",
+      "brand": "Broccoli, Bakker Barendrecht",
+      "product": "Broccoli raw",
+      "preparation": "see van Stokkom et al., 2016 'Taste intensities of ten vegetables commonly consumed in the Netherlands'",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 7,
+        "sour": 7,
+        "bitter": 10,
+        "umami": 6,
+        "salt": 3,
+        "fat": 1
+      }
+    },
+    {
+      "id": "fdc-170028",
+      "name": "Potatoes, white, flesh and skin",
+      "foodCode": "2325",
+      "brand": "AH Vastkokende aardappelen",
+      "product": "Potatoes boiled with skin av",
+      "preparation": "boil for 20 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 6,
+        "sour": 2,
+        "bitter": 1,
+        "umami": 8,
+        "salt": 6,
+        "fat": 9
+      }
+    },
+    {
+      "id": "fdc-group-apples",
+      "name": "Apples",
+      "foodCode": "875",
+      "brand": "Albert Heijn; elstar",
+      "product": "Apple with skin average",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 22,
+        "sour": 40,
+        "bitter": 1,
+        "umami": 1,
+        "salt": 1,
+        "fat": 3
+      }
+    },
+    {
+      "id": "fdc-167762",
+      "name": "Strawberries",
+      "foodCode": "148",
+      "brand": "AH aardbeien",
+      "product": "Strawberries",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 18,
+        "sour": 34,
+        "bitter": 1,
+        "umami": 0,
+        "salt": 1,
+        "fat": 8
+      }
+    },
+    {
+      "id": "fdc-group-pineapple",
+      "name": "Pineapple",
+      "foodCode": "150",
+      "brand": "AH Verse ananasstukjes",
+      "product": "Pineapple",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 34,
+        "sour": 34,
+        "bitter": 1,
+        "umami": 0,
+        "salt": 2,
+        "fat": 5
+      }
+    },
+    {
+      "id": "fdc-173944",
+      "name": "Bananas",
+      "foodCode": "151",
+      "brand": "Albert Heijn; Chiquita",
+      "product": "Banana",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 29,
+        "sour": 2,
+        "bitter": 1,
+        "umami": 1,
+        "salt": 1,
+        "fat": 24
+      }
+    },
+    {
+      "id": "fdc-169105",
+      "name": "Tangerines",
+      "foodCode": "165",
+      "brand": "Albert Heijn; manderine, normal small size",
+      "product": "Manderins",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 26,
+        "sour": 31,
+        "bitter": 3,
+        "umami": 1,
+        "salt": 1,
+        "fat": 4
+      }
+    },
+    {
+      "id": "fdc-169118",
+      "name": "Pears",
+      "foodCode": "2748",
+      "brand": "Peer m schil (PLUS)",
+      "product": "Pear with skin",
+      "preparation": "stored at room temperature for 4 days before serving",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 30,
+        "sour": 6,
+        "bitter": 1,
+        "umami": 1,
+        "salt": 1,
+        "fat": 10
+      }
+    },
+    {
+      "id": "fdc-group-oranges",
+      "name": "Oranges",
+      "foodCode": "171",
+      "brand": "Albert Heijn handsinaasappel",
+      "product": "Orange",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 19,
+        "sour": 47,
+        "bitter": 8,
+        "umami": 0,
+        "salt": 1,
+        "fat": 3
+      }
+    },
+    {
+      "id": "fdc-168153",
+      "name": "Kiwifruit, green",
+      "foodCode": "1056",
+      "brand": "Zespri; Green",
+      "product": "Kiwi fruit",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 19,
+        "sour": 51,
+        "bitter": 4,
+        "umami": 0,
+        "salt": 1,
+        "fat": 7
+      }
+    },
+    {
+      "id": "fdc-168165",
+      "name": "Raisins, dark, seedless",
+      "foodCode": "33",
+      "brand": "AH Rozijnen (bruin)",
+      "product": "Raisins dried",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 51,
+        "sour": 11,
+        "bitter": 0,
+        "umami": 1,
+        "salt": 2,
+        "fat": 13
+      }
+    },
+    {
+      "id": "fdc-group-grapes",
+      "name": "Grapes",
+      "foodCode": "16010",
+      "brand": "Albert Heijn; Green grapes",
+      "product": "Grapes with skin average",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 30,
+        "sour": 25,
+        "bitter": 2,
+        "umami": 0,
+        "salt": 1,
+        "fat": 5
+      }
+    },
+    {
+      "id": "fdc-169094",
+      "name": "Olives, ripe, canned",
+      "foodCode": "137",
+      "brand": "Carbonell Zwarte olijven zonder pit",
+      "product": "Olives tinned/glass",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 4,
+        "sour": 6,
+        "bitter": 4,
+        "umami": 18,
+        "salt": 31,
+        "fat": 19
+      }
+    },
+    {
+      "id": "fdc-169640",
+      "name": "Honey",
+      "foodCode": "443",
+      "brand": "AH BASIC Bloemenhoning",
+      "product": "Honey",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 76,
+        "sour": 1,
+        "bitter": 3,
+        "umami": 0,
+        "salt": 4,
+        "fat": 29
+      }
+    },
+    {
+      "id": "fdc-group-yogurt",
+      "name": "Yogurt",
+      "foodCode": "278",
+      "brand": "Albert Heijn, yoghurt, volle",
+      "product": "Yoghurt full fat",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 2,
+        "sour": 71,
+        "bitter": 2,
+        "umami": 1,
+        "salt": 3,
+        "fat": 28
+      }
+    },
+    {
+      "id": "fdc-group-milk-buttermilk-fluid",
+      "name": "Milk, buttermilk, fluid",
+      "foodCode": "289",
+      "brand": "Albert Heijn, karnemelk",
+      "product": "Buttermilk",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 6,
+        "sour": 37,
+        "bitter": 1,
+        "umami": 2,
+        "salt": 5,
+        "fat": 24
+      }
+    },
+    {
+      "id": "fdc-173418",
+      "name": "Cheese, cream",
+      "foodCode": "719",
+      "brand": "Mon Chou Verse roomkaas",
+      "product": "Cheese cream soft Mon Chou",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 7,
+        "sour": 15,
+        "bitter": 1,
+        "umami": 4,
+        "salt": 21,
+        "fat": 79
+      }
+    },
+    {
+      "id": "fdc-group-mayonnaise",
+      "name": "Mayonnaise",
+      "foodCode": "451",
+      "brand": "Remia mayonaise",
+      "product": "Mayonnaise",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 10,
+        "sour": 33,
+        "bitter": 1,
+        "umami": 8,
+        "salt": 25,
+        "fat": 76
+      }
+    },
+    {
+      "id": "fdc-168556",
+      "name": "Catsup",
+      "foodCode": "462",
+      "brand": "Heinz Tomato ketchup",
+      "product": "Ketchup tomato",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 28,
+        "sour": 42,
+        "bitter": 1,
+        "umami": 22,
+        "salt": 29,
+        "fat": 27
+      }
+    },
+    {
+      "id": "fdc-group-egg",
+      "name": "Egg",
+      "foodCode": "84",
+      "brand": "Albert Heijn; medium; free-range",
+      "product": "Eggs chicken boiled average",
+      "preparation": "egg boiler set for 8 minutes",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 5,
+        "sour": 2,
+        "bitter": 1,
+        "umami": 8,
+        "salt": 10,
+        "fat": 26
+      }
+    },
+    {
+      "id": "fdc-168277",
+      "name": "Pork, cured, bacon, unprepared",
+      "foodCode": "3025",
+      "brand": "AH Gerookte spekblokjes",
+      "product": "Bacon lean smoked raw",
+      "preparation": "fry without added fat for 6 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 6,
+        "sour": 6,
+        "bitter": 0,
+        "umami": 15,
+        "salt": 67,
+        "fat": 61
+      }
+    },
+    {
+      "id": "fdc-174210",
+      "name": "Crustaceans, shrimp, mixed species",
+      "foodCode": "348",
+      "brand": "AH Hollandse garnalen",
+      "product": "Shrimps Dutch peeled boiled",
+      "served": "Served at room temperature  (22 °C)",
+      "means": {
+        "sweet": 8,
+        "sour": 4,
+        "bitter": 1,
+        "umami": 31,
+        "salt": 33,
+        "fat": 31
+      }
+    },
+    {
+      "id": "fdc-group-rice",
+      "name": "Rice",
+      "foodCode": "658",
+      "brand": "Lassie toverrijst",
+      "product": "Rice white boiled",
+      "preparation": "rice cooker, 60% water",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 3,
+        "sour": 2,
+        "bitter": 2,
+        "umami": 4,
+        "salt": 2,
+        "fat": 5
+      }
+    },
+    {
+      "id": "fdc-group-pasta",
+      "name": "Pasta",
+      "foodCode": "659",
+      "brand": "Honig macaroni natural",
+      "product": "Pasta plain average boiled",
+      "preparation": "boil for 8 minutes",
+      "served": "Served hot (>65 °C)",
+      "means": {
+        "sweet": 3,
+        "sour": 2,
+        "bitter": 1,
+        "umami": 1,
+        "salt": 3,
+        "fat": 16
+      }
+    }
+  ]
+}

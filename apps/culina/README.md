@@ -29,6 +29,11 @@ general model.
 ## Licence
 
 AGPL-3.0-or-later, see [LICENSE](../../LICENSE).
+Two data files carry the licence of the data they are derived from and
+name source, attribution and changes inside:
+`packages/app/data/flavour-pairings.json` (FlavorDB, CC BY-NC-SA 3.0) and
+`packages/app/data/taste-measured.json` (Wageningen taste database,
+CC BY-SA 4.0).
 
 ## Support
 
