@@ -150,6 +150,7 @@ export const stringsEn = {
       test: 'Test connection',
       testing: 'Testing…',
       connected: 'Connected. The storage answered and this page can read the answer.',
+      noAddress: 'Enter the folder’s address first.',
       badAddress:
         'The address has to start with https:// and must not contain a user name or password.',
     },

@@ -38,8 +38,16 @@ export const rows = (page) =>
 export const rowOf = (page, name) =>
   page.locator('.entry', { has: page.locator('.entry-name', { hasText: name }) });
 
-/** Adds an entry on the list screen by Enter or by the button. */
-export async function add(page, t, name, { amount, priority, button = false } = {}) {
+/**
+ * Adds an entry on the list screen by Enter or by the button; waits for the toast that says
+ * `toast` (by default the name).
+ */
+export async function add(
+  page,
+  t,
+  name,
+  { amount, priority, button = false, toast = name.trim() } = {},
+) {
   const form = page.locator('.add-form');
   // Priority and amount show once there is a name.
   const field = form.getByLabel(t.list.addLabel, { exact: true });
@@ -48,7 +56,7 @@ export async function add(page, t, name, { amount, priority, button = false } = 
   if (amount) await form.getByLabel(t.list.amountLabel, { exact: true }).fill(amount);
   if (button) await form.getByRole('button', { name: t.list.add, exact: true }).click();
   else await field.press('Enter');
-  await said(page, name.trim());
+  await said(page, toast);
 }
 
 /** Shows every urgency on the list (the default hides Sometime). */
