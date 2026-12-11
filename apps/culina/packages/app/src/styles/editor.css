@@ -26,6 +26,17 @@
   color: var(--on-accent);
 }
 
+/* Erasing what Undo cannot bring back, and nothing else (root docs/design.md, D5). */
+.btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn.danger.primary {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
 .btn[disabled] {
   opacity: var(--dim);
   cursor: default;

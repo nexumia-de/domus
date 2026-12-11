@@ -66,10 +66,15 @@ water"). The names and the role words are the user's language (the shipped ratio
 notes in `strings.ratios.seed`, the role words in `strings.roles`, so German shows "Brotteig, Verhältnis" and
 "Mehl : Wasser"); a ratio of the user's own is shown as typed. The search finds a ratio by the name shown.
 No match: one quiet line. Ratios are grouped by family (the root
-of the lineage, named after the root, root first, then variations in seed
-order); **a family of one member has no heading**, since it would repeat
-the row's name. The seed has two families with headings, "Bread dough,
-ratio" and "Roux"; the other templates are single rows. The search text stays when
+of the lineage, root first, then variations in seed order). **A heading
+never repeats a row**: a family of one member has none, and a shipped
+family is headed by what it makes (`strings.ratios.families`, by the id
+of the root), not by its first row. The seed has two families with
+headings, "Bread dough" (rows "Bread dough, ratio" and "Bread dough,
+baker's percentages") and "Roux" (rows "Roux with clarified butter" and
+"Roux with whole butter"; the root was named "Roux" until issue 56); the
+other templates are single rows. A family without a name of its own
+(none today) would be headed by its root's name. The search text stays when
 a card opens and when the user comes back. **Test:**
 `test/ratios-view.test.ts`, `e2e/ratios.mjs`.
 
@@ -3583,7 +3588,9 @@ reminder)?" (only what is there; nothing there gives one quiet sentence). When a
 quiet lines say "The stock of “Home” stays: it is shared with the household's other apps." and
 "To remove it from this device, remove the space in the Household app.", with a link to the space
 there (`../#/spaces/<id>`). Then "Export first" (the export as above; the question stays open),
-"Erase everything" and "Cancel". There is no Undo, hence the export offered first.
+"Erase everything" and "Cancel". There is no Undo, hence the export offered first. The button and
+"Erase everything" are the only ones drawn in `--danger` (outlined, then filled; issue 56,
+[design](design.md#danger-erasing-only)).
 
 The erase empties every object store of Culina's database `culina` except `meta` in one
 transaction (every record and version, the skill state, drafts, old stock items, the migration
@@ -3608,8 +3615,9 @@ markers would come back from the storage, which may be what "this device only" w
 `src/screens/settings-data.ts`. **Test:** `test/backup-erase.test.ts` (counts; every row of the
 own database, drafts and `culina.` keys gone, other apps' keys and the stock of the space and the
 space itself kept; the next start is empty), `e2e/erase-device.mjs` (run from
-`e2e/export-import.mjs`: question with counts, Export first, Cancel, erase, reload at `#/cook`,
-default theme, stock untouched). Not proved: fake-indexeddb and a memory store for `domus` in the
+`e2e/export-import.mjs`: the button's computed colour is `--danger` and Export's is not, question
+with counts, Export first, Cancel, erase, reload at `#/cook`, default theme, stock untouched),
+`test/danger-only-erase.test.ts` (no other class or rule uses `--danger`). Not proved: fake-indexeddb and a memory store for `domus` in the
 unit test; one tab; Chromium only; the German texts were not seen in a browser.
 
 ## Backup reminder

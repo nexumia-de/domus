@@ -13,6 +13,13 @@ const seed = (id: string) => strings.ratios.seed[id];
 export const templateName = (template: Pick<RatioTemplate, 'id' | 'name'>): string =>
   seed(template.id)?.name ?? template.name;
 
+/**
+ * The heading of a family in the list, by its root: a shipped family's own name ("Bread dough"),
+ * otherwise the root's name.
+ */
+export const familyName = (root: Pick<RatioTemplate, 'id' | 'name'>): string =>
+  strings.ratios.families[root.id] ?? templateName(root);
+
 /** The note of a template, when it has one worth showing; a shipped one is in the strings. */
 export const templateNote = (template: Pick<RatioTemplate, 'id' | 'note'>): string | undefined =>
   seed(template.id) === undefined ? template.note : seed(template.id)?.note;
