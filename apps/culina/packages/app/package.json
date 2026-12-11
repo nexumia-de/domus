@@ -22,7 +22,7 @@
     "screenshots": "node e2e/screenshots.mjs"
   },
   "devDependencies": {
-    "fake-indexeddb": "6.2.8"
+    "fake-indexeddb": "6.2.9"
   },
   "exports": {
     "./core": "./src/core.ts",
