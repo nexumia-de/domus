@@ -9,7 +9,7 @@ import { button, buttonRow, linkButton, notice, uid } from './parts';
 export function inviteScreen(ctx: Ctx, id: string): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.invite.title));
+  ctx.head({ title: t.invite.title, back: { href: hashFor.space(id) } });
   const body = h('div');
   page.append(body);
 
@@ -115,7 +115,6 @@ export function inviteScreen(ctx: Ctx, id: string): HTMLElement {
         h('h2', {}, t.invite.alwaysTitle),
         h('p', {}, t.invite.always),
       ),
-      buttonRow(linkButton(t.invite.backToSpace, hashFor.space(id), { quiet: true })),
     );
     draw();
   })();

@@ -68,8 +68,8 @@ lives at another address.
 'none'` added, into `dist/_headers`. The meta tag stays, so the app is
   protected on any other host too. The build test fails if the two differ.
 - `tools/wrangler/package.json`: the one place that pins the wrangler version
-  (`4.158.0`, the version of the owner's other web app; Previews need 4.135.0
-  or later[^cf-previews]). The job reads it; Dependabot updates it weekly;
+  (first `4.158.0`, the version of the owner's other web app, now as in
+  [dependencies](dependencies.md); Previews need 4.135.0 or later[^cf-previews]). The job reads it; Dependabot updates it weekly;
   nothing installs it in the workspace.
 - `.github/workflows/ci.yml`, job `deploy-cloudflare`.
 

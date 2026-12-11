@@ -12,7 +12,14 @@
   "slots": [
     {
       "role": "main",
-      "parts": ["risotto-bianco"]
+      "parts": ["risotto-bianco"],
+      "why": {
+        "text": {
+          "en": "It is the whole dish: creamy rice, cooked slowly with broth, wine and Parmesan.",
+          "de": "Es ist das ganze Gericht: cremiger Reis, langsam mit Brühe, Wein und Parmesan gegart."
+        },
+        "technique": "risotto"
+      }
     },
     {
       "role": "garnish",
@@ -21,7 +28,55 @@
         "value": 10,
         "unit": "g"
       },
-      "optional": true
+      "optional": true,
+      "why": {
+        "text": {
+          "en": "It brings a fresh green note against the rich rice.",
+          "de": "Sie bringt eine frische grüne Note gegen den reichhaltigen Reis."
+        }
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "fat"],
+    "text": {
+      "en": "Taste a spoon at the end, off the heat. If it tastes flat, add a pinch of salt (about 0.5 g) or 1 tablespoon of grated Parmesan; if it tastes heavy, add 1 teaspoon of lemon juice or wine. If it is stiffer than you like, loosen it with 2 tablespoons of hot broth.",
+      "de": "Am Ende, vom Herd genommen, einen Löffel probieren. Schmeckt es flach, eine Prise Salz (etwa 0,5 g) oder 1 Esslöffel geriebenen Parmesan zugeben; schmeckt es schwer, 1 Teelöffel Zitronensaft oder Wein zugeben. Ist es fester als gewünscht, mit 2 Esslöffeln heißer Brühe lockern."
+    }
+  },
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make it ahead?",
+        "de": "Kann ich es vorbereiten?"
+      },
+      "answer": {
+        "en": "It is best at once. You can cook it for 12 minutes, spread it on a tray, cool it within 1 hour, keep it in the fridge up to 1 day, and finish it with hot broth just before serving.",
+        "de": "Es schmeckt am besten sofort. Man kann es 12 Minuten garen, auf einem Blech ausbreiten, innerhalb von 1 Stunde abkühlen, bis zu 1 Tag kalt stellen und kurz vor dem Servieren mit heißer Brühe fertig garen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I keep the leftovers?",
+        "de": "Kann ich Reste aufheben?"
+      },
+      "answer": {
+        "en": "Cool them within 1 hour and keep them 1 day in the fridge. Heat them with 3 tablespoons of broth until steaming, or shape them into cakes and fry them.",
+        "de": "Innerhalb von 1 Stunde abkühlen und 1 Tag im Kühlschrank aufbewahren. Mit 3 Esslöffeln Brühe erhitzen, bis sie dampfen, oder zu Küchlein formen und braten."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Which rice does it need?",
+        "de": "Welchen Reis braucht es?"
+      },
+      "answer": {
+        "en": "Use a round rice such as Arborio or Carnaroli: 80 g per person. Do not rinse it, because the starch makes the creaminess.",
+        "de": "Einen Rundkornreis wie Arborio oder Carnaroli verwenden: 80 g pro Person. Nicht waschen, denn die Stärke sorgt für die Cremigkeit."
+      },
+      "judgement": true
     }
   ],
   "note": {

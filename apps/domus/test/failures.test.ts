@@ -100,8 +100,6 @@ test('German texts are not left in English', () => {
   // Names, codes and shared words that are the same in both languages.
   expect(same.map(([path]) => path).sort()).toEqual(
     [
-      '.display.langDe',
-      '.display.langEn',
       '.fields.tokenLabel',
       '.home.apps.0.href',
       '.home.apps.0.name',

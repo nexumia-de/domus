@@ -166,12 +166,6 @@ export const classicsStringsDe: typeof classicsStrings = {
   keepProblem: 'Das Gericht ließ sich diesmal nicht übernehmen. Das Rezept ist unverändert.',
   backToRecipe: 'Zurück zum Rezept',
   // Settings
-  contentLegend: 'Sprache',
-  contentDevice: 'Wie das Gerät',
-  contentEn: 'English',
-  contentDe: 'Deutsch',
-  contentNotSaved:
-    'Die Auswahl ließ sich auf diesem Gerät nicht speichern, deshalb gilt sie nicht.',
   skillsHeading: 'Techniken, die du als gelernt markiert hast',
   skillsNone: 'Noch keine. Markiere beim Kochen eine Technik mit „Das kenne ich“.',
   skillsListLabel: 'Gelernte Techniken',
@@ -199,6 +193,16 @@ export const classicsStringsDe: typeof classicsStrings = {
     dishesNoneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
     filterOn: (choices: string): string =>
       `Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: ${choices}.`,
+  },
+  framework: {
+    whyHeading: 'Was jeder Teil beiträgt',
+    whyTechnique: 'Technik:',
+    tasteStep: 'Abschmecken',
+    combinationsLabel: 'Kombinationen, die passen',
+    questionsHeading: 'Fragen',
+    judgement:
+      'Eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
+    sourced: (source: string): string => `Quelle: ${source}`,
   },
 };
 

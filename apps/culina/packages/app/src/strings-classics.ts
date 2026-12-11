@@ -170,11 +170,6 @@ export const classicsStrings = {
   keepProblem: 'The dish could not be kept this time. The recipe is unchanged.',
   backToRecipe: 'Back to the recipe',
   // Settings
-  contentLegend: 'Language',
-  contentDevice: 'Follow device',
-  contentEn: 'English',
-  contentDe: 'Deutsch',
-  contentNotSaved: 'The choice could not be saved on this device, so it does not apply.',
   skillsHeading: 'Skills you marked as learned',
   skillsNone: 'None yet. Mark a technique with “I know this” while cooking.',
   skillsListLabel: 'Learned skills',
@@ -203,6 +198,23 @@ export const classicsStrings = {
     /** @param choices - The active choices of the one dish filter by name, joined. */
     filterOn: (choices: string): string =>
       `Only dishes like your choice under "What you feel like": ${choices}.`,
+  },
+  /** What a framework says on a frame's dish screen (docs/behaviour.md#what-a-frame-says). */
+  framework: {
+    /** Heading of the parts and why each is there. */
+    whyHeading: 'What each part brings',
+    /** Before the technique of a part, as a link to its page. */
+    whyTechnique: 'Technique:',
+    /** The last step of a frame, after the steps of its parts. */
+    tasteStep: 'Taste and adjust',
+    /** Above the named combinations, inside "Choose what goes in". */
+    combinationsLabel: 'Combinations that work',
+    /** Heading of the questions. */
+    questionsHeading: 'Questions',
+    /** Under an answer that is the app's judgement. */
+    judgement: 'A judgement of this app, written by an AI model. Nobody has cooked it.',
+    /** Under an answer from a source. */
+    sourced: (source: string): string => `Source: ${source}`,
   },
 };
 

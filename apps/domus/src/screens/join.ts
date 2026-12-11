@@ -15,7 +15,7 @@ import { busy, buttonRow, linkButton, notice } from './parts';
 export function joinScreen(ctx: Ctx, fragment: string): HTMLElement {
   const { t } = ctx;
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.join.title));
+  ctx.head({ title: t.join.title, back: { href: hashFor.home } });
   const body = h('div');
   page.append(body);
   const parsed = parseInviteText(fragment);
@@ -23,7 +23,7 @@ export function joinScreen(ctx: Ctx, fragment: string): HTMLElement {
     body.append(
       h('h2', {}, t.join.problemTitle),
       notice('error', t.join.errors[parsed.error]),
-      buttonRow(linkButton(t.common.back, hashFor.home, { primary: true })),
+      buttonRow(linkButton(t.space.home, hashFor.home, { primary: true })),
     );
     return page;
   }
@@ -86,10 +86,7 @@ export function joinScreen(ctx: Ctx, fragment: string): HTMLElement {
     } else {
       element.append(h('p', {}, t.join.accessIncluded));
     }
-    element.append(
-      message,
-      buttonRow(linkButton(t.common.back, hashFor.home, { quiet: true }), join),
-    );
+    element.append(message, buttonRow(join));
 
     element.addEventListener('submit', (event) => {
       event.preventDefault();

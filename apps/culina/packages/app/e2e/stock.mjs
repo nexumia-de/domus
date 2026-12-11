@@ -392,6 +392,18 @@ const shared = async (browser, origin) => {
       (await page.locator('header .fr-sync').getAttribute('aria-label')) === 'On this device only',
     `${label}: the stock screen names the space; the sync icon in the header says how it is kept`,
   );
+  // On this device only the details offer setting sync up in Household, never Sync now (issue 97).
+  await page.locator('header .fr-sync').click();
+  const toastActions = page.locator('.fr-toast .fr-toast-action');
+  await toastActions.first().waitFor();
+  check(
+    (await toastActions.allInnerTexts()).join('|') === 'Set up sync',
+    `${label}: a tap on the sync icon of a space on this device only offers "Set up sync" and nothing else`,
+  );
+  await toastActions.first().click();
+  await page.waitForURL(/\/#\/spaces\/[0-9a-f]{32}\/connect$/);
+  check(true, `${label}: "Set up sync" opens Connect a storage of the space in Household`);
+  await openAt(page, origin, 'stock');
   // Another app writes the stock while the gear has the focus: the screen and its header are drawn
   // again (the page comes to the front), and the gear keeps the focus.
   await page.evaluate(() => {

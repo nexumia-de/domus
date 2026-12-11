@@ -55,6 +55,14 @@
       "uniqueItems": true
     },
     "source": { "$ref": "urn:mixtura:common#/$defs/source" },
+    "valueSources": {
+      "description": "Where a single property value of this record comes from when it is not the record's source (for example a value Mixtura added to a converted ingredient).",
+      "type": "object",
+      "propertyNames": {
+        "enum": ["role", "abv", "sugar", "acid", "shelfLifeDays", "substitutionClass"]
+      },
+      "additionalProperties": { "$ref": "urn:mixtura:common#/$defs/source" }
+    },
     "notes": { "type": "string" }
   },
   "required": ["id", "name", "level"],

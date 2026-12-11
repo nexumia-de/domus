@@ -65,7 +65,7 @@ const targets = async (where) => {
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
       // Text links inside running text and the list pane's rows are not swap controls.
-      if (el.closest('.pane.list') || el.closest('.nav')) continue;
+      if (el.closest('.pane.list') || el.closest('.fr-nav')) continue;
       if (box.height < 43.5 || box.width < 43.5) {
         bad.push(`${el.tagName} ${el.textContent.trim().slice(0, 20)} ${box.width}x${box.height}`);
       }
@@ -390,8 +390,8 @@ expect(
 await open('#/drinks/daiquiri?swap=2::25ml');
 await page.locator('.swap-banner').waitFor();
 expect(
-  (await page.locator('[data-was]').count()) === 2,
-  'the saved ABV and sugar are dotted ticks (acid is unknown in the seed)',
+  (await page.locator('[data-was]').count()) === 3,
+  'the saved ABV, sugar and acid are dotted ticks',
 );
 expect(
   (await page.locator('[data-template-change]').count()) === 0,
@@ -418,7 +418,12 @@ expect(
   (await page.locator('[data-template-change]').count()) === 0,
   'and says nothing about templates',
 );
-expect((await change('acid')) === 'Was No figure → now No figure', 'unknown acid stays unknown');
+expect(
+  (await page.locator('[data-change="acid"]').count()) === 0 &&
+    (await page.locator('[data-figures-note]').innerText()) ===
+      'Acid is not known for these ingredients.',
+  'no line has an acid value: one line instead of "Was No figure → now No figure" (issue 101)',
+);
 await shot('no-template');
 await line(1).click();
 await sheet().waitFor();

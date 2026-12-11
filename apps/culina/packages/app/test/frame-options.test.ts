@@ -7,7 +7,12 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { chooseAlternative, slotAlternatives, withoutAlternatives } from '@culina/engine';
+import {
+  TECHNIQUES,
+  chooseAlternative,
+  slotAlternatives,
+  withoutAlternatives,
+} from '@culina/engine';
 import type { Classic } from '@culina/engine';
 import { composeFrame, composeFrames, slotGrams } from '../compose-frames.mjs';
 import type { FrameFile } from '../compose-frames.mjs';
@@ -27,6 +32,7 @@ const catalogue = new Map(records.map((r) => [r.id, r]));
 const lookup = (id: string): IngredientRecord | undefined => catalogue.get(id);
 const below = belowOf(records);
 const recipes = new Map(CLASSICS.map((c) => [c.id, c]));
+const techniques = new Set(TECHNIQUES.map((t) => t.id));
 const grainSalad = read('../data/frames/grain-salad.json') as FrameFile;
 const BARLEY = 'fdc-170284';
 const BULGUR = 'fdc-170688';
@@ -36,12 +42,12 @@ const CHICKEN = 'fdc-group-chicken';
 const SALMON = 'fdc-173686';
 
 const build = (frame: FrameFile): Classic => {
-  const result = composeFrame(frame, recipes, catalogue);
+  const result = composeFrame(frame, recipes, catalogue, techniques);
   if (!result.ok) throw new Error(result.problems.join('; '));
   return result.classic as Classic;
 };
 const problemsOf = (frame: FrameFile): string[] => {
-  const result = composeFrame(frame, recipes, catalogue);
+  const result = composeFrame(frame, recipes, catalogue, techniques);
   return result.ok ? [] : result.problems;
 };
 /** The grams of every option component, by component id. */
@@ -51,8 +57,10 @@ const gramsOf = (classic: Classic): Record<string, number> =>
       c.from === undefined ? [[c.id, c.lines[0]?.amount?.value ?? NaN]] : [],
     ),
   );
+// Other slots than the salad's: its combinations name its roles, so they are left out.
 const withSlots = (slots: FrameFile['slots'], rest: Partial<FrameFile> = {}): FrameFile => ({
   ...grainSalad,
+  combinations: undefined,
   slots,
   ...rest,
 });
@@ -260,7 +268,8 @@ describe('the build refuses what it cannot derive, each with its reason', () => 
 
 describe('a frame of recipe parts only builds as before', () => {
   // sha256 over JSON.stringify of each base, first 16 hex digits, made with the build of
-  // 2026-12-03 (before this change) from the same recipes and frame files.
+  // 2026-12-03 (before this change) from the same recipes and frame files. Since issue 71 the
+  // texts around the slots (`framework`) are added; everything else stays these bytes.
   const BEFORE: Record<string, string> = {
     'burger-plate': '355246f5676a2a56',
     burrito: '51c3299058cefef7',
@@ -279,12 +288,13 @@ describe('a frame of recipe parts only builds as before', () => {
 
   test('the thirteen frames of 2026-12-03 are the same bytes', () => {
     const hashes = Object.fromEntries(
-      (frameContent() as { id: string }[])
+      (frameContent() as { id: string; framework?: unknown }[])
         .filter((f) => f.id !== 'grain-salad')
-        .map((f) => [
-          f.id,
-          createHash('sha256').update(JSON.stringify(f)).digest('hex').slice(0, 16),
-        ]),
+        .map((base) => {
+          const f = { ...base };
+          delete f.framework;
+          return [f.id, createHash('sha256').update(JSON.stringify(f)).digest('hex').slice(0, 16)];
+        }),
     );
     expect(hashes).toEqual(BEFORE);
   });

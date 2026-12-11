@@ -7,21 +7,22 @@
       "id": "spirit",
       "role": "base",
       "minParts": 2,
-      "maxParts": 2
+      "maxParts": 2,
+      "note": "2 oz (60 ml) Cognac or another spirit"
     },
     {
       "id": "acid",
       "role": "sour",
       "minParts": 0.38,
       "maxParts": 2.0,
-      "note": "1 oz citrus juice (1.0 parts at the book's ratio); lower edge 0.38 as before, upper edge twice the nominal"
+      "note": "1 oz (30 ml) lemon or lime juice"
     },
     {
       "id": "liqueur",
       "role": "modifier",
       "minParts": 0.25,
       "maxParts": 2.67,
-      "note": "1 oz orange liqueur (1.33 parts at the book's ratio, 1 1/2 oz base : 1 oz liqueur : 3/4 oz juice); lower edge 0.25 as in Embury's 8 : 2 : 1 sour, upper edge twice the nominal"
+      "note": "1 1/3 oz (40 ml) orange liqueur; down to 1/4 oz for a drier sour (Embury's 8 : 2 : 1)"
     },
     {
       "id": "sugar",
@@ -29,7 +30,7 @@
       "minParts": 0.05,
       "maxParts": 0.75,
       "optional": true,
-      "note": "the teaspoon of simple syrup of the book's root recipe, or a larger dash of syrup; Band chosen here, not from a source."
+      "note": "a teaspoon of simple syrup, or a little more. Band chosen here, not from a source."
     },
     {
       "id": "liqueur-2",
@@ -37,7 +38,7 @@
       "minParts": 0.25,
       "maxParts": 2.67,
       "optional": true,
-      "note": "a second liqueur or fortified wine (equal-parts sours such as Corpse Reviver No. 2, Last Word); Band chosen here, not from a source."
+      "note": "a second liqueur or fortified wine, as in equal-parts sours such as the Corpse Reviver No. 2 or the Last Word. Band chosen here, not from a source."
     },
     {
       "id": "bitters",
@@ -45,7 +46,7 @@
       "minParts": 0.02,
       "maxParts": 0.25,
       "optional": true,
-      "note": "dashes of bitters; Band chosen here, not from a source."
+      "note": "a few dashes of bitters. Band chosen here, not from a source."
     },
     {
       "id": "mixer",
@@ -53,7 +54,7 @@
       "minParts": 0.5,
       "maxParts": 6,
       "optional": true,
-      "note": "juice or soda that lengthens the sour (Cosmopolitan: cranberry juice; the book files it under the Sidecar). Band chosen here, not from a source."
+      "note": "juice or soda that makes the sour long, as the cranberry juice of a Cosmopolitan. Band chosen here, not from a source."
     },
     {
       "id": "accent",
@@ -61,11 +62,12 @@
       "minParts": 0.001,
       "maxParts": 1,
       "optional": true,
-      "note": "seasoning or garnish that is muddled or added (mint, a fruit slice, a brine, drops of a salt solution); a counted line without a known volume (leaves, sprigs) fills the slot and adds no ratio, a measured one (dashes, ml) is compared with the band; Band chosen here, not from a source."
+      "note": "a seasoning or garnish, muddled or added: mint, a slice of fruit, a brine, drops of a salt solution. Band chosen here, not from a source."
     }
   ],
   "slotEvidence": "assumption",
   "method": "shake",
+  "ratioSource": "Cocktail Codex, ch. 4 (Sidecar)",
   "usual": {
     "abv": {
       "min": 23.7,

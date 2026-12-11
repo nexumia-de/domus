@@ -17,17 +17,14 @@ export const stringsDe: Strings = {
     show: 'Zeigen',
     hide: 'Verbergen',
   },
-  display: {
-    legend: 'Darstellung',
-    language: 'Sprache',
-    langDevice: 'Wie das Gerät',
-    langEn: 'English',
-    langDe: 'Deutsch',
-    theme: 'Farbschema',
-    themeSystem: 'Wie das Gerät',
-    themeLight: 'Hell',
-    themeDark: 'Dunkel',
-    notSaved: 'Die Wahl konnte auf diesem Gerät nicht gespeichert werden.',
+  nav: { settings: 'Einstellungen' },
+  settings: {
+    title: 'Einstellungen',
+    display: 'Darstellung',
+    about: 'Über die App',
+    aboutText:
+      'Haushalt richtet den Abgleich einmal für alle Apps dieser Adresse ein: Räume, Speicher und Einladungen. Die App sendet nichts, bis ein Raum einen Speicher hat, den du gewählt hast.',
+    licence: 'Freie Software unter der Lizenz AGPL-3.0-or-later.',
   },
   time: {
     justNow: 'gerade eben',
@@ -50,6 +47,9 @@ export const stringsDe: Strings = {
       'Ein Raum ist eine Gruppe von Menschen und das, was sie teilen, zum Beispiel ein Haushalt: Jedes Gerät, das das Geheimnis des Raums kennt, hält dieselben Daten gleich. Die Daten laufen verschlüsselt über einen Speicher deiner Wahl, und nichts verlässt dieses Gerät, bis du einen Raum anlegst oder beitrittst.',
     spacesLabel: 'Räume auf diesem Gerät',
     create: 'Raum anlegen',
+    connectLocal: (name) => `„${name}“ mit einem Speicher verbinden`,
+    createHint: (name) =>
+      `Ein neuer Raum beginnt leer; was die Apps in „${name}“ ablegen, bleibt dort.`,
     join: 'Mit einem Link beitreten',
     joinTitle: 'Mit einem Link beitreten',
     joinLabel: 'Einladungslink',
@@ -133,6 +133,7 @@ export const stringsDe: Strings = {
       test: 'Verbindung testen',
       testing: 'Testet …',
       connected: 'Verbunden. Der Speicher hat geantwortet und diese Seite kann die Antwort lesen.',
+      noAddress: 'Zuerst die Adresse des Ordners eingeben.',
       badAddress:
         'Die Adresse muss mit https:// beginnen und darf weder Benutzername noch Passwort enthalten.',
     },
@@ -264,7 +265,6 @@ export const stringsDe: Strings = {
     qrLabel: 'QR-Code des Einladungslinks',
     qrTooLong: 'Der Link ist für einen QR-Code zu lang. Schicke stattdessen den Link.',
     qrNote: 'Auf diesem Gerät gezeichnet; der Link wird nirgends hingeschickt.',
-    backToSpace: 'Zurück zum Raum',
   },
   join: {
     title: 'Einem Raum beitreten',

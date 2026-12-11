@@ -18,6 +18,7 @@ export {
 } from './list/actions';
 export type { EntryEdit, ListDeps, NewEntry } from './list/actions';
 export { categoriesOf, orderOf } from './list/categories';
+export { dayText } from './list/day';
 export { appName, originText } from './list/origin';
 export type { Category } from './list/categories';
 export { CATEGORIES, COLLECTIONS } from './list/model';

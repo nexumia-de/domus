@@ -29,6 +29,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces its running checks; runs on
+# main and on tags are never cancelled (they deploy and release).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   # Decides which parts run. A path that belongs to no part (root config,
   # scripts, workflows, anything unknown) runs all of them, so a mistake
@@ -36,6 +42,7 @@ jobs:
   changes:
     name: changes
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       model: ${{ steps.paths.outputs.model }}
       host: ${{ steps.paths.outputs.host }}
@@ -96,6 +103,7 @@ jobs:
   root-checks:
     name: root-checks
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -111,6 +119,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.model == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -125,6 +134,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.host == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -141,6 +151,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.list == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -158,6 +169,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.gjs == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -175,6 +187,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.model == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -189,6 +202,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.mixtura == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -205,28 +219,18 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
+  # Three jobs share the scripts (apps/mixtura/packages/app/e2e/run.mjs):
+  # in one job they took over 9 minutes, the longest job of a run.
   mixtura-e2e:
-    name: mixtura-e2e
+    name: mixtura-e2e (${{ matrix.shard }}/3)
     needs: changes
     if: needs.changes.outputs.mixtura == 'true'
     runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e -w mixtura
-
-  # The same scripts on a slow device: CPU slowed 4 times, animation frames
-  # delayed by 100 ms (apps/mixtura/docs/development.md#slow-device-pass). Not a required check.
-  mixtura-e2e-slow:
-    name: mixtura-e2e-slow
-    needs: changes
-    if: needs.changes.outputs.mixtura == 'true'
-    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -236,13 +240,37 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build -w mixtura
-      - run: npm run e2e:slow -w @mixtura/app
+      - run: npm run e2e -w @mixtura/app -- --shard=${{ matrix.shard }}/3
+
+  # The same scripts on a slow device: CPU slowed 4 times, animation frames
+  # delayed by 100 ms (apps/mixtura/docs/development.md#slow-device-pass). Not a required check.
+  mixtura-e2e-slow:
+    name: mixtura-e2e-slow (${{ matrix.shard }}/3)
+    needs: changes
+    if: needs.changes.outputs.mixtura == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build -w mixtura
+      - run: npm run e2e:slow -w @mixtura/app -- --shard=${{ matrix.shard }}/3
 
   culina-check:
     name: culina-check
     needs: changes
     if: needs.changes.outputs.culina == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -252,10 +280,14 @@ jobs:
       - run: npm ci
       - run: npm run check:culina
 
+  # Starts with culina-check, not after it: the two together are the
+  # longest path of a Culina pull request.
   culina-e2e:
     name: culina-e2e
-    needs: culina-check
+    needs: changes
+    if: needs.changes.outputs.culina == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -271,6 +303,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.emptio == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -284,8 +317,10 @@ jobs:
   # list, offline, and two devices sharing a space.
   emptio-e2e:
     name: emptio-e2e
-    needs: emptio-check
+    needs: changes
+    if: needs.changes.outputs.emptio == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -305,6 +340,7 @@ jobs:
     needs: emptio-check
     if: needs.changes.outputs.emptio == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
@@ -377,6 +413,7 @@ jobs:
     needs: mixtura-check
     if: needs.changes.outputs.mixtura == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
@@ -449,6 +486,7 @@ jobs:
     needs: culina-check
     if: needs.changes.outputs.culina == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
@@ -519,6 +557,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.domus == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -532,8 +571,10 @@ jobs:
   # invite and join on two devices, every failure in words, 320 to 1200 px.
   domus-e2e:
     name: domus-e2e
-    needs: domus-check
+    needs: changes
+    if: needs.changes.outputs.domus == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -552,6 +593,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.mixtura == 'true' || needs.changes.outputs.culina == 'true' || needs.changes.outputs.emptio == 'true' || needs.changes.outputs.domus == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

@@ -613,9 +613,50 @@ A frame with such a slot is a framework: its `check.note` and the source
 section say that its shares, amounts and options are the project's own,
 written by an AI model and read a second time by another agent, and list
 the recipes it takes. Every option needs a kitchen name
-(`test/kitchen-names.test.ts`). A frame has no steps of its own yet: the
-grain salad's last step (fold it together) belongs to its salt slot, and
-its "taste and adjust" is issue 71.
+(`test/kitchen-names.test.ts`). A frame has no steps of its own: the
+grain salad's folding step belongs to its salt slot; "Taste and adjust"
+comes after every part's steps ([below](#what-a-frame-says)).
+
+## What a frame says
+
+Since 2026-12-07 ([frameworks](decisions/frameworks.md), point 2, issue
+71). Around its slots a frame file says, in both languages:
+
+- **`why`** on each slot: `text`, one sentence on what the slot brings
+  ("the body of the salad: a chewy grain that carries the dressing"), and
+  `technique` (optional), the id of a technique file that the slot's work
+  uses, best one its steps name; none where none fits (salt, a raw herb).
+- **`taste`**: the last step "Taste and adjust". `levers`, one to four
+  taste effects of the [taste-effect table](taste-effects.md) (`sour`,
+  `salty`, `sweet`, `bitter`, `umami`, `hot`, `fresh`, `fat`) that a cook
+  turns at the end of this dish, and `text`, what to taste and what to add,
+  **every addition with a number** ("a pinch of salt, about 0.5 g, at a
+  time"; [every amount](decisions/frameworks.md#what-follows-agent)).
+- **`combinations`** (only on a frame with a choice): two or three named
+  fillings, `name` and `choose`, which maps the `role` of a slot with a
+  choice to one of that slot's own `parts` (a recipe id) or `options` (a
+  catalogue id). A slot it does not name keeps its first filling. The name
+  says the character ("Fresh and Mediterranean"), not the parts.
+- **`questions`**: one to four, each `question` and `answer`, and either
+  `"judgement": true` (the app's judgement, written by an AI model; a
+  model's memory is never a source) or a `source` (`title`, `place`,
+  `sentence`, optional `url` and `licence`), as a technique's.
+
+The build (`frame-texts.mjs`, called by `compose-frames.mjs`) puts them
+into the composed base as `framework`, by slot index and component id
+(`classic.schema.json`), and **refuses**, with every reason: a combination
+naming a filling its slot lacks, a role that no slot or two slots have, a
+slot without a choice, nothing, or the fillings of another combination
+(a slot it does not name counts with its first filling);
+fewer than two or more than three combinations; a technique that does not
+exist; a lever that is no taste effect or comes twice, more than four
+levers; a question with
+neither a source nor the judgement mark, or with both; more than four
+questions; a text missing in one language (`test/frame-texts.test.ts`).
+The texts are the project's own, written by an AI model and read once
+more by another agent ([own recipes](decisions/own-recipes.md)); nothing
+is taken from Cook Well or another source. What the screen does with them:
+[behaviour](behaviour.md#what-a-frame-says).
 
 # Validating one file
 

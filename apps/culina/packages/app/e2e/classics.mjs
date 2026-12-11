@@ -517,7 +517,7 @@ const flow = async (browser, origin, width) => {
 
   // The one language setting: a change reloads the app, so its own texts follow it too.
   await openWith(page, origin, 'settings');
-  await page.getByLabel('Deutsch').click();
+  await page.locator('[data-focus="lang-de"]').click();
   await page.waitForFunction(() => document.documentElement.lang === 'de');
   check(
     (await page.evaluate(() => localStorage.getItem('culina.lang'))) === 'de',
@@ -544,7 +544,7 @@ const flow = async (browser, origin, width) => {
     `${label}: the handling rule follows the content language`,
   );
   await openWith(page, origin, 'settings');
-  await page.getByLabel('Wie das Gerät').click();
+  await page.locator('[data-focus="lang-device"]').click();
   await page.waitForFunction(() => document.documentElement.lang === 'en');
   await openWith(page, origin, `classics/it`);
   check(

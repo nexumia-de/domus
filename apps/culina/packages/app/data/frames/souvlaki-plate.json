@@ -12,19 +12,107 @@
   "slots": [
     {
       "role": "main",
-      "parts": ["souvlaki-kotopoulo"]
+      "parts": ["souvlaki-kotopoulo"],
+      "why": {
+        "text": {
+          "en": "It is the centre: marinated chicken with a lemony, browned crust.",
+          "de": "Es ist die Mitte: marinierte Hähnchenstücke mit zitroniger, gebräunter Kruste."
+        },
+        "technique": "marinate"
+      }
     },
     {
       "role": "starch",
-      "parts": ["patates-lemonates"]
+      "parts": ["patates-lemonates"],
+      "why": {
+        "text": {
+          "en": "It brings a soft, filling base with crisp edges and a lemony bite.",
+          "de": "Sie bringen eine weiche, sättigende Grundlage mit knusprigen Kanten und Zitronenaroma."
+        }
+      }
     },
     {
       "role": "sauce",
-      "parts": ["tzatziki", "ladolemono"]
+      "parts": ["tzatziki", "ladolemono"],
+      "why": {
+        "text": {
+          "en": "It brings cool creaminess or sharp lemon against the grilled meat.",
+          "de": "Sie bringt kühle Cremigkeit oder scharfe Zitrone gegen das gegrillte Fleisch."
+        }
+      }
     },
     {
       "role": "side",
-      "parts": ["horiatiki"]
+      "parts": ["horiatiki"],
+      "why": {
+        "text": {
+          "en": "It brings fresh crunch, salt and feta against the grilled meat.",
+          "de": "Er bringt frischen Biss, Salz und Feta gegen das gegrillte Fleisch."
+        },
+        "technique": "knife-cuts"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour"],
+    "text": {
+      "en": "Taste the sauce and the salad just before serving. If the salad tastes flat, add 1 teaspoon of lemon juice or a pinch of salt (about 0.5 g); if the tzatziki tastes sharp, stir in 1 tablespoon of yogurt. Squeeze 1 teaspoon of lemon over the skewers.",
+      "de": "Sauce und Salat kurz vor dem Servieren probieren. Schmeckt der Salat flach, 1 Teelöffel Zitronensaft oder eine Prise Salz (etwa 0,5 g) zugeben; ist der Tzatziki sehr sauer, 1 Esslöffel Joghurt unterrühren. 1 Teelöffel Zitrone über die Spieße träufeln."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Cool and creamy",
+        "de": "Kühl und cremig"
+      },
+      "choose": {
+        "sauce": "tzatziki"
+      }
+    },
+    {
+      "name": {
+        "en": "Bright and lemony",
+        "de": "Frisch und zitronig"
+      },
+      "choose": {
+        "sauce": "ladolemono"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "How long should the chicken marinate?",
+        "de": "Wie lange soll das Hähnchen marinieren?"
+      },
+      "answer": {
+        "en": "1 to 2 hours in the fridge, and up to 12 hours. Longer than 12 hours makes the meat soft and mealy from the lemon.",
+        "de": "1 bis 2 Stunden im Kühlschrank, bis zu 12 Stunden sind möglich. Länger als 12 Stunden macht das Fleisch durch die Zitrone weich und mehlig."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I make the tzatziki ahead?",
+        "de": "Kann ich den Tzatziki vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes, 1 day ahead; it tastes better after 1 hour. Keep it 2 days in the fridge, and stir it before serving.",
+        "de": "Ja, 1 Tag vorher; nach 1 Stunde schmeckt er besser. Er hält sich 2 Tage im Kühlschrank; vor dem Servieren umrühren."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What if I have no grill?",
+        "de": "Was, wenn ich keinen Grill habe?"
+      },
+      "answer": {
+        "en": "Cook the skewers in a hot grill pan or under the oven grill for 10 to 12 minutes, turned every few minutes. The chicken is done at 74 °C in the middle.",
+        "de": "Die Spieße in einer heißen Grillpfanne oder unter dem Backofengrill 10 bis 12 Minuten garen, alle paar Minuten gewendet. Das Hähnchen ist bei 74 °C in der Mitte gar."
+      },
+      "judgement": true
     }
   ],
   "note": {

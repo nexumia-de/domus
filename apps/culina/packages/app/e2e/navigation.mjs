@@ -80,10 +80,10 @@ const bar = async (browser, origin, lang, width) => {
   ]) {
     await go(page, origin, route, title);
     const links = await page.evaluate(() =>
-      [...document.querySelectorAll('.nav-link')]
+      [...document.querySelectorAll('.fr-nav-link')]
         .filter((a) => a.getBoundingClientRect().width > 0)
         .map((a) => {
-          const text = a.querySelector('.nav-label');
+          const text = a.querySelector('.fr-nav-label');
           const box = a.getBoundingClientRect();
           const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 16;
           return {
@@ -116,7 +116,7 @@ const bar = async (browser, origin, lang, width) => {
     check(o.scroll <= 0, `${label} #/${route}: no horizontal scroll (${o.scroll})`);
   }
   // Only three entries on a phone: Settings is the gear.
-  const visible = await page.locator('.nav-link:visible').count();
+  const visible = await page.locator('.fr-nav-link:visible').count();
   check(visible === 3, `${label}: the bar has three entries on a phone (${visible})`);
   check(problems.length === 0, `${label}: no console errors ${problems.join('; ')}`);
   await context.close();
@@ -180,7 +180,7 @@ const parts = async (browser, origin, lang, width) => {
   const { context, page } = await open(browser, origin, lang, width);
   const current = () =>
     page
-      .locator('nav .nav-link[aria-current="page"]:visible')
+      .locator('nav .fr-nav-link[aria-current="page"]:visible')
       .evaluateAll((n) => n.map((x) => x.textContent));
   const tabs = () => page.locator('.section-tabs').first().getByRole('link').allTextContents();
   const marked = () => page.locator('.section-tabs [aria-current="page"]').allTextContents();
@@ -262,7 +262,7 @@ const opened = async (browser, origin, lang) => {
   const current = async () =>
     (
       await page
-        .locator('nav .nav-link[aria-current="page"]:visible')
+        .locator('nav .fr-nav-link[aria-current="page"]:visible')
         .evaluateAll((n) => n.map((x) => x.textContent))
     ).join();
   const marks = async (prefix, want, name) => {
@@ -271,7 +271,7 @@ const opened = async (browser, origin, lang) => {
       (p) =>
         location.hash.startsWith(p) &&
         history.state?.culinaScreen !== undefined &&
-        document.querySelector('nav .nav-link[aria-current="page"]') !== null,
+        document.querySelector('nav .fr-nav-link[aria-current="page"]') !== null,
       prefix,
     );
     const got = await current();
@@ -342,12 +342,12 @@ const opened = async (browser, origin, lang) => {
     await page.waitForFunction((hash) => location.hash === hash, dishHash);
     await marks(prefix, want, `${name}, back from the cooking mode`);
     // Another destination, then the browser's back to the dish: it still marks where it came from.
-    await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${other}$`) }).click();
+    await page.locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${other}$`) }).click();
     await page.waitForFunction((hash) => location.hash !== hash, dishHash);
     await page.waitForFunction(
       (text) =>
-        document.querySelector('nav .nav-link[aria-current="page"]:not([hidden])')?.textContent ===
-        text,
+        document.querySelector('nav .fr-nav-link[aria-current="page"]:not([hidden])')
+          ?.textContent === text,
       other,
     );
     await page.goBack();
@@ -362,11 +362,13 @@ const opened = async (browser, origin, lang) => {
     await page.goto('about:blank');
     await page.goto(`${origin}/${query}#/${hash}`);
     await marks(prefix, want, `by address ${hash}`);
-    await page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${L.names[2]}$`) }).click();
+    await page
+      .locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${L.names[2]}$`) })
+      .click();
     await page.waitForFunction(
       (text) =>
-        document.querySelector('nav .nav-link[aria-current="page"]:not([hidden])')?.textContent ===
-        text,
+        document.querySelector('nav .fr-nav-link[aria-current="page"]:not([hidden])')
+          ?.textContent === text,
       L.names[2],
     );
     await page.goBack();
@@ -380,7 +382,8 @@ const taps = async (browser, origin, lang) => {
   const L = LANGS[lang];
   const label = `${lang} taps`;
   const { context, page } = await open(browser, origin, lang, 360);
-  const nav = (name) => page.locator('nav .nav-link:visible', { hasText: new RegExp(`^${name}$`) });
+  const nav = (name) =>
+    page.locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${name}$`) });
   const tab = (name) => page.locator('.section-tab', { hasText: new RegExp(`^${name}$`) });
   const stock = () => page.locator('main a', { hasText: new RegExp(`^${L.stockLink}$`) });
   const [cook, notebook, ratios] = L.names;
@@ -416,34 +419,28 @@ const taps = async (browser, origin, lang) => {
   await context.close();
 };
 
-/** From 720 px: the same three destinations in the side rail, Settings at its bottom, no gear. */
+/** From 720 px: the same three destinations in the frame's rail; Settings stays the gear in the header. */
 const rail = async (browser, origin, lang) => {
   const L = LANGS[lang];
   const label = `${lang} 1000px`;
   const { context, page } = await open(browser, origin, lang, 1000, 700);
   await go(page, origin, 'cook', L.titles.cook);
-  const names = await page.locator('.nav-link:visible .nav-label').allTextContents();
-  check(
-    names.join() === [...L.names, L.settings].join(),
-    `${label}: the rail has ${L.names.join(', ')} and ${L.settings} last (${names})`,
-  );
-  check(
-    (await page.locator('header .settings-link:visible').count()) === 0,
-    `${label}: no gear in the header`,
-  );
-  const last = await page.locator('.nav-link:visible').last().boundingBox();
+  const names = await page.locator('.fr-nav-link:visible .fr-nav-label').allTextContents();
+  check(names.join() === L.names.join(), `${label}: the rail has ${L.names.join(', ')} (${names})`);
   const navBox = await page.locator('.app-nav').boundingBox();
   check(
-    last !== null && navBox !== null && last.y + last.height > navBox.y + navBox.height - 24,
-    `${label}: Settings is at the bottom of the rail (${JSON.stringify([last, navBox])})`,
+    navBox !== null && navBox.x === 0 && navBox.width >= 88 && navBox.width < 160,
+    `${label}: the rail is the frame's, at least 88 px at the left edge (${JSON.stringify(navBox)})`,
+  );
+  check(
+    (await page.locator('header .settings-link:visible').count()) === 1,
+    `${label}: the gear is in the header`,
   );
   await go(page, origin, 'settings', L.titles.settings);
-  const marked = await page
-    .locator('.nav-link[aria-current="page"]:visible .nav-label')
-    .allTextContents();
   check(
-    marked.join() === L.settings,
-    `${label}: Settings in the rail is marked on its screen (${marked})`,
+    (await page.locator('.fr-nav-link[aria-current="page"]').count()) === 0 &&
+      (await page.locator('header .settings-link').getAttribute('aria-current')) === 'page',
+    `${label}: on Settings the gear is marked, no entry of the rail`,
   );
   await context.close();
 };

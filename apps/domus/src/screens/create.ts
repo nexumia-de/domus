@@ -34,7 +34,6 @@ export function createScreen(ctx: Ctx): HTMLElement {
   const state = { name: t.create.name.suggestion };
   const access = newStorageState();
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.create.title));
   const body = h('div', { class: 'wizard' });
   page.append(body);
 
@@ -47,7 +46,8 @@ export function createScreen(ctx: Ctx): HTMLElement {
     steps: () => steps,
     leave: () => ctx.go(hashFor.home),
   });
-  const { goTo, header, backButton } = wizard;
+  const { goTo, header } = wizard;
+  ctx.head({ title: t.create.title, back: { run: wizard.goBack } });
 
   // 1. Name
   const nameStep = (): HTMLElement[] => {
@@ -59,7 +59,7 @@ export function createScreen(ctx: Ctx): HTMLElement {
       { type: 'submit', class: 'button primary', 'data-testid': 'next' },
       t.common.continue,
     );
-    form.append(field.element, message, buttonRow(backButton(), next));
+    form.append(field.element, message, buttonRow(next));
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const name = cleanName(field.input.value);
@@ -115,13 +115,7 @@ export function createScreen(ctx: Ctx): HTMLElement {
       h('dt', {}, f.storageLine),
       h('dd', { 'data-testid': 'summary-storage' }, storageWords(t, storage)),
     );
-    return [
-      ...header(f.heading),
-      h('p', {}, f.explain),
-      summary,
-      message,
-      buttonRow(backButton(), create),
-    ];
+    return [...header(f.heading), h('p', {}, f.explain), summary, message, buttonRow(create)];
   };
 
   const steps: Record<Step, () => HTMLElement[]> = {

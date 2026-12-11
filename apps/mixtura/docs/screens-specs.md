@@ -29,9 +29,13 @@ Built by [#25](https://github.com/nexumia-de/mixtura/issues/25). URL
   Template (a picker, optional; choosing one adds its required slots as
   empty lines with their role, never optional slots, never overwrites typed lines), **Ingredients**
   (one card per line: ingredient field with the role tag, amount field,
-  unit picker, a line menu), Add Ingredient, Method, Glass, Garnish,
-  Notes, Status (Draft, On menu, Retired). On desktop the ingredients
-  are the left column and the rest the right. A **compact balance bar**
+  unit picker, a line menu), Add Ingredient, Method, Glass, the
+  balance panel, Garnish, Notes, Status (Draft, On menu, Retired). On
+  desktop the ingredients are the left column and the rest the right,
+  Method and Glass above the balance (the figures after dilution need
+  the method). Until a line has an amount the panel is one line, "Add
+  ingredients and a method to see the balance.", and the compact bar is
+  hidden (issue 101). A **compact balance bar**
   above the bottom bar shows ABV, sugar and acid with their position
   words and updates on each change; tapping it opens the full panel as a
   sheet.
@@ -70,7 +74,8 @@ Code: `packages/app/src/screens/editor/` (pure modules `amount-entry`,
 `view-model`, `save`; the session and its actions `session`, `actions`,
 `sheet-actions`, `commit`; the page `page`, `page-fields`, `index`) and the
 components `line-row`, `amount-input`, `reorder`, `ingredient-picker`,
-`ingredient-form-sheet`. Screenshots: [new drink](screenshots/editor-daiquiri-360x720.png),
+`ingredient-form-sheet`. Screenshots: [new drink, empty](screenshots/editor-new-360x720.png),
+[new drink](screenshots/editor-daiquiri-360x720.png),
 [error](screenshots/editor-error-360x720.png),
 [restored draft](screenshots/editor-restored-360x720.png),
 [ingredient form](screenshots/editor-ingredient-form-360x720.png),

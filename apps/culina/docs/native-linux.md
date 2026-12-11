@@ -84,7 +84,10 @@ dishes, ingredients and notes come in both languages from the data.
   [a choice of filling](#a-choice-of-filling)), the method, and **Source** (author, title,
   year, place, licence where there is one, the link, the persons the
   source states or the number we took, how it was checked, and the remarks
-  on the source). **Cook step by step** is in the bottom bar. Under the name,
+  on the source). **Cook step by step** is in the bottom bar. The header
+  keeps the subtitle (course, with or without meat) and shows the name
+  only once the page's own title has scrolled out of view: before, it
+  repeated the name cut off at 360 px right above it in full (issue 103). Under the name,
   since 2026-12-04, the quiet line **In season now: Asparagus, Peas**
   with "The app's judgement, for Germany." under it
   ([the web app's rules](behaviour.md#in-season): the season table, the
@@ -114,7 +117,8 @@ dishes, ingredients and notes come in both languages from the data.
 - **About** with the support link and a legal section for the data.
 
 The accent colour is Beet (`#a02b45`, white on it) set in the app's one
-stylesheet ([design](design.md)); every control a finger taps is at least
+stylesheet with the shared `accentCss` ([design](design.md),
+[platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
 44 px.
 
 ## Cook's list
@@ -127,8 +131,9 @@ nothing of it is judged here:
   stock covers today: the web app's `readyKeysOf`, the engine's
   `classicsMakeable` at threshold 0, the same question as the web app's
   switch and its random pick. With nothing ticked, the list gives way to
-  "Nothing is ticked yet …" and **Tick what is there**, which opens the
-  stock. The finder's own choices of the old page ("lacking at most",
+  "Nothing is ticked yet …"; the way to the stock is the bottom bar's
+  **What is there** right below (until issue 103 the status page had a
+  second button, **Tick what is there**, for the same page). The finder's own choices of the old page ("lacking at most",
   the nearest dishes) are not on Cook, as in the web app.
 - **Use up first** puts the dishes that use a stock item with a use-by
   date first, in the engine's one ranking (the web app's `useUpFrom`:
@@ -283,7 +288,9 @@ tested in Node; `src/ui/dish-filter.ts` is the row.
 ## The ingredient list
 
 All names stand in one column: the amount is a cell of its own in bold,
-as wide as the longest amount of the list (a size group), and **a line
+as wide as the longest amount of the list (a size group; on the dish
+page one size group for all its lists, so the column is as wide in every
+ingredient group, issue 103), and **a line
 without an amount keeps an empty amount cell**. The web app draws such a
 line as its name alone from the left edge
 ([design](design.md#classics-screens), `.recipe-line-bare`). The owner's
@@ -333,6 +340,11 @@ On purpose, for the first release:
   one ingredient" ("What uses <ingredient>").
 - The search by name above Cook's list (the web app has one; the filter
   and the switch are here).
+- What a frame says (since 2026-12-07 in the web app,
+  [behaviour](behaviour.md#what-a-frame-says)): the combinations, why each
+  part is there, the step "Taste and adjust" and the questions; the data
+  is in the shipped `classics.json`, the screens are issue
+  [153](https://github.com/nexumia-de/domus/issues/153).
 - The Notebook (own and shipped components and dishes for editing), and
   with it shipped components in a list.
 - The choice of language (the device decides), a combined view of several

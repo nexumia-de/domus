@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Design of the household apps
-description: What Household, Mixtura, Culina and Emptio share in look and use - the principle, the tokens and the four accents, type and spacing, layout, the frame, controls, copy, icons - where the apps still differ (review of 2026-11-28, with issues), the questions for the owner, and the checklist for a screen.
+description: What Household, Mixtura, Culina and Emptio share in look and use - the principle, the tokens and the four accents, type and spacing, layout with its one breakpoint, the frame with its navigation and settings pieces, controls, copy, icons - where the apps still differ (review of 2026-11-28, with issues), the questions for the owner, and the checklist for a screen.
 tags: [design, ui, accessibility, tokens, frame, copy, icons]
 generated: { by: openhands, at: 2026-11-28 }
 sources:
@@ -53,8 +53,10 @@ script).
 `--accent`, `--on-accent`, `--accent-soft`, `--focus`, `--error-bg`,
 `--error-text`, `--danger` (where something can be erased), `--font`,
 `--fs-xs` to `--fs-xl`, `--sp-1` to `--sp-6`, `--radius`, `--radius-sm`,
-`--target`, `--header-h`, `--focus-width`, `--focus-offset`. An app adds
-names for what only it has (`--now` in Emptio, `--dim` in Culina).
+`--target`, `--focus-width`, `--focus-offset`. The frame sets
+`--header-h` (56 px) and `--rail-w` (88 px) itself, so they are the same
+everywhere. An app adds names for what only it has (`--now` in Emptio,
+`--dim` in Culina).
 
 ## Neutrals
 
@@ -114,10 +116,14 @@ Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16, `--sp-5` 24,
 
 - **360 × 720 first**; 320 px must not break: no horizontal scroll, text
   wraps rather than being cut, also at 200 % text.
-- **Two layouts.** Below the breakpoint one pane, with a bottom
-  navigation where an app has several destinations. Above it a rail or
-  side column; a list and its detail side by side where the app has a
-  list (Mixtura); otherwise the content centred, at most `--content-w`.
+- **Two layouts, one breakpoint at 720 px** (D3). Below it one pane,
+  with the frame's bottom navigation where an app has several
+  destinations. From 720 px the frame's rail (at least 88 px, `--rail-w`, wider where
+  a word needs it) on the
+  left; a list and its detail side by side where the app has a list
+  (Culina from 720 px, Mixtura from 840 px, because its list, detail and
+  rail need 88 + 380 + 360 px); otherwise the content centred, at most
+  `--content-w`.
 - **Thumb reach.** The most used action of a screen sits at the bottom:
   Emptio's add field, Mixtura's spec actions, Culina's Back and Next
   while cooking. A screen shows the navigation bar or an action bar
@@ -135,16 +141,28 @@ banner only for an error. An app brings its pages, navigation entries,
 texts and accent and builds no header, navigation, settings page, sync
 display, toast or banner of its own.
 
+- **The navigation** is the frame's (`createNav`, `nav.css`): a bar
+  at the bottom below 720 px, a rail from 720 px, icon over word in
+  both. Settings is not an entry: it is the gear in the header at every
+  width.
 - **The current destination** is shown by the accent, bold text and a
-  shape (a pill or a bar), plus `aria-current="page"`; never by colour
-  alone. A page reached from a destination keeps that destination
-  current.
+  filled pill behind the icon, plus `aria-current="page"`; never by
+  colour alone. A page reached from a destination keeps that destination
+  current; on Settings the gear is marked.
+- **One header height**: `--header-h` is 56 px, set by the frame's
+  `frame.css`, not by an app.
+- **The settings page** is the app's, built from the frame's pieces:
+  `displaySettings` (the language, where an app has two, and the theme,
+  with the shared words) and `openReportDialog` (Report a problem); each
+  app adds its own sections (its data, export and erase).
 - **A toast leaves room**: the page keeps space under its last row while
   a toast shows, so it covers nothing. The frame's toaster sets
   `--toast-space`; what scrolls adds it to its bottom padding.
 - **The sync icon "on this device only"** is a screen with a slash (not
   shared), never a phone; from 720 px the words "On this device only"
-  stand beside it.
+  stand beside it. Its toast offers **Set up sync** (Household's Connect
+  a storage for the space), never Sync now: there is nothing to sync
+  with (issue 97).
 - **A heading that gets focus on a change of page** (for screen
   readers) shows no focus ring; every control does.
 
@@ -154,15 +172,18 @@ display, toast or banner of its own.
   44 px high. What is not tappable (tags) does not look tappable.
 - **Visible focus**: `--focus-width` (3 px) in `--focus` with
   `--focus-offset` (2 px), never removed from a control.
-- **A choice of a few** (theme, units) is one kind of control in every
-  app; which kind is an [open question](#questions-for-the-owner).
+- **A choice of a few** (D2) is the frame's segmented buttons
+  (`segmented`) for two to four short choices: the theme, the language,
+  Mixtura's units. Beyond four, or for long labels, radio rows (Emptio's
+  shown list). A select only from five choices on.
 - **Selected is one look.** A selected tab, chip or segment looks the
   same whatever it means; a meaning of its own (Emptio's "Now") is a
   dot or a word beside it, never the fill of the control.
 - **Erasing** something that Undo cannot bring back (all data of an app
   on this device) says what goes and is drawn in `--danger`; everything
-  else acts at once with Undo. Culina has no alarm colour by its own
-  rule; see D5.
+  else acts at once with Undo. In Culina that is "Erase everything on
+  this device" and nothing else: its rule "no alarm colour" stays for
+  amounts, ratios and stock (D5, decided below).
 - **Icon-only buttons** have an accessible name and a tooltip; icons
   are `aria-hidden`. An icon whose meaning is not common (the sync state)
   is explained where it is first met; an entry with no common sign (Emptio's
@@ -207,25 +228,32 @@ issues are sub-issues of [#48](https://github.com/nexumia-de/domus/issues/48),
 which also lists what was found in one app only. A row goes when its issue
 is closed.
 
-| Difference                                                                                                                                 | Apps                    | Issue                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------- |
-| Settings are segmented buttons, radio groups or selects; the theme is "Follow device", "Follow System", "Follow system" or "As the device" | all                     | [#50](https://github.com/nexumia-de/domus/issues/50) |
-| The current destination is a pill (Mixtura) or a bar with a tinted cell (Culina); the header is 56 px or 52 px (Emptio)                    | Mixtura, Culina, Emptio | [#50](https://github.com/nexumia-de/domus/issues/50) |
-| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere                           | all                     | [#51](https://github.com/nexumia-de/domus/issues/51) |
-| Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                                          | Culina                  | [#56](https://github.com/nexumia-de/domus/issues/56) |
-| Breakpoint 840 px (Mixtura) and 720 px (Culina, Emptio)                                                                                    | Mixtura, Culina, Emptio | D3 below                                             |
+| Difference                                                                                                       | Apps | Issue                                                |
+| ---------------------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------------- |
+| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere | all  | [#51](https://github.com/nexumia-de/domus/issues/51) |
 
 # Questions for the owner
 
 Each has the agent's proposal; nothing is decided until the owner says so.
+D2 (the control for a choice of a few) and D3 (one breakpoint) were
+decided by the owner on 2026-12-04 in
+[#50](https://github.com/nexumia-de/domus/issues/50#issuecomment-7421872324),
+as proposed: segmented buttons for two to four short choices, radio
+rows beyond that or for long labels, no select for fewer than five; 720
+px for all, Mixtura's two panes from 840 px. They are under
+[Layout](#layout) and [Controls](#controls).
 
 | #   | Question                                                                                    | Proposal                                                                                                                                                                                                                                                                              |
 | --- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | D1  | Capitalisation of titles and buttons ([#51](https://github.com/nexumia-de/domus/issues/51)) | Sentence case in the web apps ("Try a swap", "Report a problem…"): three of four apps use it, Android's guidelines ask for it, German has no header case. Mixtura's copy rule changes with it; the native apps keep GNOME's header capitalisation, which their toolkit rules ask for. |
-| D2  | The control for a choice of a few                                                           | Segmented buttons for two to four short choices (Mixtura), radio rows beyond that or for long labels (Culina); no select for fewer than five.                                                                                                                                         |
-| D3  | One breakpoint                                                                              | 720 px for all; Mixtura's two panes need 88 + 380 + 360 px and fit from 840 px, so Mixtura keeps 840 for its panes only.                                                                                                                                                              |
 | D4  | Emptio's green-tinted neutrals                                                              | Keep: the tint is slight and tells the list apart; the accent table above is what the apps share.                                                                                                                                                                                     |
-| D5  | A danger colour in Culina                                                                   | Add `--danger` for "Erase everything on this device" only, as Emptio and Household have it; the rule "no alarm colour" stays for amounts, ratios and stock.                                                                                                                           |
+
+Decided by the owner:
+
+- **D5, a danger colour in Culina** ([#56](https://github.com/nexumia-de/domus/issues/56),
+  2026-12-04): yes, `--danger` for "Erase everything on this device" only,
+  as Emptio and Household have it; the rule "no alarm colour" stays for
+  amounts, ratios and stock.
 
 # Checklist for a screen
 

@@ -136,7 +136,8 @@ test('what brings no effect is listed with its reason, and stops the walk for wh
 
 test('the shipped table: mushrooms bring umami, lemon juice sour, soy sauce salt, parsley freshness', () => {
   const effects = (id: string) => tasteOf(id, TASTE_EFFECTS_TABLE, parentOf)?.effects;
-  expect(effects('fdc-group-mushrooms')).toMatchObject({ umami: 'high' });
+  // Measured: the panel rated boiled white mushrooms 18 for umami, low (taste-measured.test.ts).
+  expect(effects('fdc-group-mushrooms')).toMatchObject({ umami: 'low' });
   expect(effects('fdc-167747')).toMatchObject({ sour: 'high' });
   expect(effects('fdc-174277')).toMatchObject({ salty: 'high', umami: 'high' });
   expect(effects('fdc-170416')).toMatchObject({ fresh: 'high' });
@@ -156,8 +157,9 @@ test('the doubts of the second reading are settled: ham is salty, ricotta is not
   expect(effects('fdc-170851')).toMatchObject({ creamy: 'high' });
   expect(effects('fdc-172207')?.salty).not.toBe('high');
   expect(effects('fdc-172207')).toMatchObject({ creamy: 'high', sour: 'low' });
-  // Cultured buttermilk is sour, unlike the Milk group; red cabbage brings colour.
-  expect(effects('fdc-170874')).toMatchObject({ sour: 'low' });
+  // Cultured buttermilk is sour, unlike the Milk group (measured 37: high); red cabbage brings
+  // colour.
+  expect(effects('fdc-170874')).toMatchObject({ sour: 'high' });
   expect(effects('fdc-169977')).toMatchObject({ colour: 'high' });
 });
 
@@ -181,7 +183,8 @@ test("the owner's pan: nothing sour, nothing salty named, nothing fresh; umami, 
     parentOf,
   );
   expect(found.unknown).toEqual([]);
-  expect(found.covered).toMatchObject({ umami: 'high', sweet: 'low', fat: 'high' });
+  // Umami from the mushrooms, which the panel rated 18 (low); onions bring none of it measured.
+  expect(found.covered).toMatchObject({ umami: 'low', sweet: 'low', fat: 'high' });
   for (const effect of HINT_EFFECTS.filter((e) => e !== 'umami'))
     expect(found.missing, effect).toContain(effect);
   const view = tasteView(owners, loaded, names, AFFINITIES);
@@ -209,7 +212,11 @@ test('control: a pan with something sour, salty, savoury and fresh gets no hint'
     ['fdc-170416', 'Parsley'],
     ['fdc-group-mushrooms', 'Mushrooms'],
   );
-  expect(tasteView(covered, loaded, names, AFFINITIES)).toEqual({ needs: [], unknown: [] });
+  expect(tasteView(covered, loaded, names, AFFINITIES)).toEqual({
+    needs: [],
+    unknown: [],
+    measured: ['Tomatoes', 'Mushrooms'],
+  });
   // And the same without the soy sauce: salty is missing and nothing else.
   const without = tasteView(
     covered.filter((l) => l.ingredient !== 'fdc-174277'),

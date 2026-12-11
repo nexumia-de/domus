@@ -1,5 +1,22 @@
 # Log
 
+## 2026-12-08 (design polish, issue 103)
+
+- **Update** ([issue 103](https://github.com/nexumia-de/domus/issues/103), [Create a space](screens.md#create-a-space)): the GitHub and WebDAV cards of step 2 are in a grid with the gap of the other choices (they touched); an empty WebDAV address says "Enter the folder’s address first." instead of the https rule. `e2e/scenario.mjs`: "the two storage cards have a gap of at least 8 px" and "an empty address asks for the address, not for https", both passing after the change (not run on `main`). Screenshots `screenshots/create-storage-360x720-dark-de.png` (redone), `create-webdav-empty-360x720-dark-de.png`. Chromium only.
+
+## 2026-12-07 (issue 99)
+
+- **Update** ([the frame](screens.md#the-frame), [Settings](screens.md#settings)): every page is on the shared frame: the frame's header (sticky) with the page's title as the one `h1`, the back arrow on every page but Home (in Create a space and Connect a storage the step before, from the first step Home or the space), and the gear to the new Settings page `#/settings` with language, theme, About and Report a problem. The footer with language and theme, Report a problem on Home, the hidden `h1` of Home and the Back buttons in the body (wizard steps, Join, Change access, Invite's Back to the space) are gone. Screens say their title and way back through `ctx.head` (`screens/context.ts`); `screens/display.ts` became `screens/settings.ts`. Checks: `test/small.test.ts` (the settings route); `e2e/scenario.mjs` checks on every screen it looks at that the header holds the one `h1`, back on every page but Home, the gear, and no language or theme outside Settings; at 320 px the gear opens Settings (marked current, with Report a problem), the language and theme checks moved there, back on Settings and on the first wizard step goes home. These checks fail on 6bf1f5e5 (no header). Chromium at 320, 360 and 1200 px, English and German; no device, no screen reader. Screenshots of Home redone.
+- **Fix** (review, [the frame](screens.md#the-frame)): what the keyboard moves to is scrolled out from under the sticky header (`scroll-padding-top`); before, an element under the header but still in the window took the focus hidden. Test: "Shift+Tab up is not hidden under the header" in `e2e/scenario.mjs`, failing on 2d13c61a.
+
+## 2026-12-07 (issue 97)
+
+- **Update** ([Home](screens.md#home)): with a space on this device only and none with a storage, the filled button is **Connect “Home” to a storage** (opens `#/spaces/<id>/connect`), **Create a space** is outlined with one sentence that a new space starts empty; the card of such a space reads “On this device only · Connect a storage”, and every space card has the chevron of the app cards. `spaceToConnect` in `src/logic/home-offer.ts`. Tests: `test/small.test.ts` › “what Home offers first (issue 97)” (the offer, and that the apps' `householdHref(id, 'connect')` is this router's connect route); browser checks in `e2e/scenario.mjs` (device only: the card, the one filled button, its target, the hint; after connecting the ordinary Home again), 360 × 720 and 1200 × 800, English and German. Chromium only; no device, no person.
+
+## 2026-12-07 (issue 50)
+
+- **Update**: the language and the theme in the footer are the frame's `displaySettings` (segmented buttons with the words of every app, were two selects); the app now loads `frame.css`. Check: `e2e/scenario.mjs` (narrow: the words, Dark kept after a reload, Follow device). The frame's header is issue 99.
+
 ## 2026-12-03 (icon, issue 53)
 
 - **Update**: `src/icon.svg` (the page's icon) is a white house on Blue in the family's rounded square, no longer an outline on cream ([design](../../../docs/design.md#icons)). No manifest, so no PNGs or maskable variant. Looked at in Chromium; no device.

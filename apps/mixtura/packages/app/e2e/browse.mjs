@@ -330,8 +330,8 @@ for (const want of [
   'Built-in',
   'Assumed range 17.6\u201319.0 %',
   '22.5 ml',
-  'No figure',
-  'no acid value',
+  'Assumed range 0.75\u20130.82 %',
+  'Sugar to acid',
   'Volume after dilution 131 ml',
   'Ranges come from a model and are not yet checked against a source.',
   'Method',
@@ -339,6 +339,8 @@ for (const want of [
 ]) {
   expect(body.includes(want), `the Daiquiri spec says "${want}"`);
 }
+// Issue 101: lime juice, rum and simple syrup have acid values, so every figure is known.
+expect(!body.includes('No figure'), 'the Daiquiri has an acid figure, no "No figure"');
 expect(
   !/\b(good|bad|wrong|balanced|perfect)\b/i.test(await page.locator('.balance').innerText()),
   'no verdict word',
@@ -386,6 +388,20 @@ expect((await page.locator('.balance .band').count()) === 0, 'no band without a 
 await docShot('spec-no-template');
 await noOverflow('on a spec without a template');
 
+// ---- Issue 101: no line has an acid value (sherry, vermouth, bitters) ----
+await page.goto(`${site.url}#/drinks/adonis`);
+await page.locator('.balance').waitFor();
+const noAcid = await page.locator('.balance').innerText();
+expect(
+  noAcid.includes('Acid is not known for these ingredients.') &&
+    !noAcid.includes('No figure') &&
+    !noAcid.includes('Sugar to acid'),
+  'without an acid value on any line, acid is one sentence and no "No figure" row',
+);
+await page.locator('[data-figures-note]').scrollIntoViewIfNeeded();
+await docShot('spec-acid-unknown');
+await noOverflow('on a spec without an acid value');
+
 // ---- Templates ----
 await page.goto(`${site.url}#/templates`);
 await page.locator('.list-rows li').first().waitFor();
@@ -415,6 +431,15 @@ expect(
   'the template shows its usual ranges',
 );
 await docShot('template-detail');
+// The end of the slots card: method and the source of the ratios (issue 158).
+await page.locator('.slots-card .meta').scrollIntoViewIfNeeded();
+expect(
+  (await page.locator('.slots-card .meta').innerText()).includes(
+    'Cocktail Codex, ch. 3 (Daiquiri)',
+  ),
+  'the template names the source of its ratios',
+);
+await docShot('template-source');
 await noOverflow('on a template');
 await targets('on a template');
 await page.locator('.spec .list-rows li a').nth(2).click();

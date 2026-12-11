@@ -9,9 +9,10 @@
 // list beside the dish page follows "Cooked today" and "Clear the date" at once, the focus staying
 // on the status line and the page not scrolling. With no dish marked, "Not cooked for long" says
 // that the list is by name.
+// With the focus on "Cooked today" the page's redraw once the catalogue is read leaves it there.
 // What it does not prove: a real device's clock (the clock is injected), a screen reader, two tabs,
 // the export (test/backup-cooked.test.ts).
-import { check, watch } from './harness.mjs';
+import { check, inSheet, watch } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -106,13 +107,13 @@ export const dishCooked = async (browser, server) => {
       (await page.locator('.cook-no-days').count()) === 0,
       `${label}: by name no sentence about the days (control)`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.notCooked });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.notCooked }));
     await page.locator('.cook-no-days').waitFor();
     check(
       (await page.locator('.cook-no-days').innerText()).trim() === t.noDays,
       `${label}: with no dish marked the order says ${t.noDays}`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.byName }));
 
     // Since issue 43 a shipped dish cooked to its end keeps its day too (by its id).
     await go(page, at(origin, NOV2, 'classic/pot-au-feu/cook'));
@@ -232,7 +233,7 @@ export const dishCooked = async (browser, server) => {
       (await page.locator('.dish-group').count()) > 1,
       `${label}: by name the list stands in groups`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.notCooked });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.notCooked }));
     await page.waitForFunction(() => document.querySelectorAll('.dish-group').length === 0);
     const names = await page.locator('.dish-rows .entry-name').allInnerTexts();
     check(
@@ -253,20 +254,60 @@ export const dishCooked = async (browser, server) => {
     await go(page, at(origin, NOV24, 'cook'));
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
-      (await page.getByLabel(t.order).inputValue()) === 'not-cooked',
+      (await page.getByLabel(t.order, { exact: true }).inputValue()) === 'not-cooked',
       `${label}: the order is kept on this device`,
     );
     check(
       (await page.locator('.cook-no-days').count()) === 0,
       `${label}: with a dish marked the sentence is gone`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await inSheet(page, () => page.locator('.cook-order').selectOption({ label: t.byName }));
     await page.locator('.dish-group').first().waitFor();
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();
   }
   await beside(browser, server);
   await midnight(browser, server);
+  await focusThroughRedraw(browser, server);
+};
+
+/**
+ * Since issue 102 the cooked section stands after the method, among what the page draws again once
+ * the catalogue is there: the focus on "Cooked today" stays through that redraw. The catalogue is
+ * held back until the button has the focus.
+ */
+const focusThroughRedraw = async (browser, server) => {
+  const t = TEXT.en;
+  const label = '360px day a dish was cooked, the focus through a redraw';
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 720 },
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    serviceWorkers: 'block',
+  });
+  const problems = watch(context, server.origin);
+  const page = await context.newPage();
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route('**/catalogue.json', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await go(page, at(server.origin, NOV24, 'classic/gratin-dauphinois'));
+  const today = page.getByRole('button', { name: t.today });
+  await today.focus();
+  // The ingredients drawn before the catalogue: they go with the redraw.
+  await page.evaluate(() => {
+    window.e2eBefore = document.querySelector('.dish-results > *');
+  });
+  release();
+  await page.waitForFunction(() => window.e2eBefore?.isConnected === false);
+  check(
+    await page.evaluate(() => document.activeElement?.classList.contains('dish-cooked-today')),
+    `${label}: the focus stays on "Cooked today" (${await page.evaluate(() => document.activeElement?.className)})`,
+  );
+  check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
+  await context.close();
 };
 
 /** From 720 px the Notebook's list stands beside the dish page: its row follows set and clear. */
@@ -294,6 +335,9 @@ const beside = async (browser, server) => {
   );
   const scroll = () =>
     page.evaluate(() => [window.scrollY, document.querySelector('.dishes-pane')?.scrollTop]);
+  // The button stands after the method (issue 102): brought into view first, so that only a scroll
+  // by the app would count.
+  await page.getByRole('button', { name: t.today }).scrollIntoViewIfNeeded();
   const before = await scroll();
   await page.getByRole('button', { name: t.today }).click();
   await page.waitForFunction(

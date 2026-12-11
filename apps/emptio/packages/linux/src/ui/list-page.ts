@@ -90,7 +90,11 @@ export function listPage(ui: Ui, menu: any): Page {
       .then((done) => {
         if (done === undefined) return ui.toast(t.failure.write);
         if (done === null) return;
-        if (done.joined) ui.toast(t.list.raised(text.trim()));
+        // Named as the entry on the list is ("Milk"), not as typed ("milk").
+        if (done.joined) {
+          const there = app.state().entries.find((e) => e.id === done.id)?.name ?? text.trim();
+          ui.toast(t.list.raised(there));
+        }
         name.set_text('');
         pressing.set_selected(PRIORITIES.indexOf(DEFAULT_PRIORITY));
       });
@@ -100,7 +104,8 @@ export function listPage(ui: Ui, menu: any): Page {
 
   const view = new Adw.ToolbarView({ content: stack });
   view.add_top_bar(header);
-  view.add_bottom_bar(bar);
+  // As wide as the content above it on a desktop; the bar itself still spans the window (issue 103).
+  view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
   const page = new Adw.NavigationPage({ title: t.appName, tag: 'list', child: view });
 
   /** The check button of every entry shown, to give the focus back after the rows are made again. */

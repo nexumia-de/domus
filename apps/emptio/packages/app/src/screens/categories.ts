@@ -1,6 +1,9 @@
-// The categories of the shown space: hide, rename, add and remove.
+// The categories of the shown space: rename (a tap on the row), show or hide (a switch), add
+// and remove.
 import { OTHER_CATEGORY } from '@nexumia-de/list';
+import { drawIcon } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
+import { PENCIL_ICON, TRASH_ICON } from '../icons';
 import { addCategory, removeCategory, renameCategory, setCategoryHidden } from '../list/actions';
 import { categoriesOf, type Category } from '../list/categories';
 import type { Ctx, Screen } from './context';
@@ -31,73 +34,127 @@ export function categoriesScreen(ctx: Ctx): Screen {
         h('button', { type: 'submit', class: 'primary' }, t.categories.save),
         button(t.categories.cancel, () => {
           renaming = undefined;
+          refocus = { id: category.id, part: 'name' };
           draw();
         }),
       );
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         renaming = undefined;
+        refocus = { id: category.id, part: 'name' };
         void app
           .act((deps, spaceId) =>
             renameCategory(deps, spaceId, category.id, input.value, category.starting).then(
               () => true,
             ),
           )
-          .then(failed);
+          .then((done) => {
+            failed(done);
+            // An unchanged name changes nothing, so no update draws the row again.
+            draw();
+          });
       });
       queueMicrotask(() => input.focus());
       return h('li', { class: 'category' }, form);
     }
+    // A tap on the row renames; a switch shows or hides a starting category, an own one has
+    // Remove (a bin); the last one has neither. As the native page: one control column, no ragged
+    // rows (issue 103).
+    const name = h(
+      'button',
+      {
+        type: 'button',
+        class: 'category-name',
+        'aria-label': t.categories.renameOf(category.name),
+        'data-category': category.id,
+        'data-part': 'name',
+      },
+      h('span', { class: 'category-label' }, category.name),
+      category.hidden ? h('span', { class: 'tag' }, t.categories.hidden) : null,
+      drawIcon(PENCIL_ICON),
+    );
+    name.addEventListener('click', () => {
+      renaming = category.id;
+      draw();
+    });
     return h(
       'li',
       { class: category.hidden ? 'category category-hidden' : 'category' },
-      h(
-        'span',
-        { class: 'category-name' },
-        category.name,
-        category.hidden ? h('span', { class: 'tag' }, t.categories.hidden) : null,
-      ),
-      h(
-        'span',
-        { class: 'category-actions' },
-        button(t.categories.rename, () => {
-          renaming = category.id;
-          draw();
-        }),
-        category.id === OTHER_CATEGORY
-          ? null
-          : category.starting
-            ? button(
-                category.hidden ? t.categories.show : t.categories.hide,
-                () =>
-                  void app
-                    .act((deps, spaceId) =>
-                      setCategoryHidden(deps, spaceId, category.id, !category.hidden).then(
-                        () => true,
-                      ),
-                    )
-                    .then(failed),
-              )
-            : button(
-                t.categories.remove,
-                () =>
-                  void app
-                    .act((deps, spaceId) =>
-                      removeCategory(deps, spaceId, category.id).then(() => true),
-                    )
-                    .then((done) => {
-                      if (done === undefined) return ctx.say(t.failure.write);
-                      ctx.say(t.categories.removed(category.name));
-                    }),
-                { class: 'danger' },
-              ),
-      ),
+      name,
+      category.id === OTHER_CATEGORY
+        ? null
+        : category.starting
+          ? shownSwitch(category)
+          : removeButton(category),
     );
   }
 
+  /** An own category's Remove: a bin as narrow as a switch, so the names keep their width. */
+  function removeButton(category: Category): HTMLElement {
+    const remove = h(
+      'button',
+      {
+        type: 'button',
+        class: 'danger category-remove',
+        title: t.categories.remove,
+        'aria-label': t.categories.removeOf(category.name),
+        'data-category': category.id,
+        'data-part': 'remove',
+      },
+      drawIcon(TRASH_ICON),
+    );
+    remove.addEventListener('click', () => {
+      void app
+        .act((deps, spaceId) => removeCategory(deps, spaceId, category.id).then(() => true))
+        .then((done) => {
+          if (done === undefined) return ctx.say(t.failure.write);
+          ctx.say(t.categories.removed(category.name));
+        });
+    });
+    return remove;
+  }
+
+  function shownSwitch(category: Category): HTMLElement {
+    const shown = h('input', {
+      type: 'checkbox',
+      role: 'switch',
+      class: 'switch',
+      checked: !category.hidden,
+      'aria-label': t.categories.shownOf(category.name),
+      'data-category': category.id,
+      'data-part': 'shown',
+    });
+    shown.addEventListener('change', () => {
+      void app
+        .act((deps, spaceId) =>
+          setCategoryHidden(deps, spaceId, category.id, !shown.checked).then(() => true),
+        )
+        .then(failed);
+    });
+    return shown;
+  }
+
+  /** The control that gets the focus after the next redraw, by category and part. */
+  let refocus: { id: string; part: string } | undefined;
+
   function draw(): void {
+    // The rows are made again: the focus goes back to the same control of the same category.
+    const active = document.activeElement;
+    const was = active instanceof HTMLElement && list.contains(active) ? active.dataset : undefined;
+    const keep =
+      refocus ??
+      (was?.category !== undefined && was.part !== undefined
+        ? { id: was.category, part: was.part }
+        : undefined);
+    refocus = undefined;
     const categories = categoriesOf(app.state().changes, ctx.lang, t.categories.unnamed);
     list.replaceChildren(...categories.map(row));
+    if (keep === undefined) return;
+    list
+      .querySelector<HTMLElement>(
+        `[data-category="${CSS.escape(keep.id)}"][data-part="${keep.part}"]`,
+      )
+      ?.focus();
   }
 
   const name = h('input', {

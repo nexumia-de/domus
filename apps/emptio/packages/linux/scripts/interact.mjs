@@ -14,7 +14,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import {
   heightOf,
-  isBlue,
+  isNear,
   difference,
   isRed,
   pixelAt,
@@ -42,13 +42,22 @@ const TICK_BREAD = [43, 125];
 const TICK_BREAD_BOUGHT = [43, 570];
 const REMOVE = [180, 416];
 const SAVE = [180, 686];
+const NAME = [180, 90];
 const UNDO = [268, 672];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
 const TICK_LONG = [43, 193];
-const FIRST_SWITCH = [311, 148];
-// The first category name at 1000x700, two letters into "Fruit & vegetables".
-const WIDE_FIRST_NAME = [243, 139];
+const FIRST_SWITCH = [262, 148];
+// The pencils of the categories at 360x720 are one column at the right.
+const PENCIL_X = 315;
+// The first category at 1000x700: its name, its pencil; the row that adds one, at the end.
+const WIDE_FIRST_NAME = [243, 130];
+const WIDE_FIRST_PENCIL = [750, 130];
+const WIDE_SECOND_PENCIL = [750, 189];
+const WIDE_ADD = [500, 653];
+// Scrolled to the end at 1000x700: the remove button of "Garden"; the header bar.
+const WIDE_GARDEN_REMOVE = [672, 525];
+const WIDE_HEADER = [300, 22];
 // The preferences (a bottom sheet at 360x720), the page Create a Space and the confirmation.
 const SPACES_AT = {
   createRow: [180, 410],
@@ -101,13 +110,48 @@ async function onList(s, name) {
   await s.shot(file);
   return file;
 }
-/** The list page shows the add bar; the entry page a blue Save button at that place. */
-const isListPage = async (s) => !isBlue(await pixelAt(s, ...FIELD));
+/** Emptio's accent (root docs/design.md); libadwaita's blue would fail every check of it. */
+const isAccent = isNear('#1f6b4a');
+/** The list page shows the add bar; the entry page a Save button in the accent at that place. */
+const isListPage = async (s) => !isAccent(await pixelAt(s, ...FIELD));
 
 async function addTyped(s, text) {
   await s.click(...FIELD);
   await s.type(text);
   await s.press('Enter');
+  await sleep(500);
+}
+
+/**
+ * Shows another app's window on the session's Broadway display for a moment, so the app's window
+ * is no longer the active one (as when a person switches to another app), then clicks the app's
+ * header bar to make it active again.
+ */
+async function coverWindow(s) {
+  const code = [
+    "imports.gi.versions.Gtk = '4.0';",
+    'const { Gtk, GLib } = imports.gi;',
+    'Gtk.init();',
+    'const loop = GLib.MainLoop.new(null, false);',
+    "const w = new Gtk.Window({ title: 'other', child: new Gtk.Entry() });",
+    'w.present();',
+    'GLib.timeout_add(0, 1500, () => { w.destroy(); loop.quit(); return false; });',
+    'loop.run();',
+  ].join('\n');
+  const other = spawnSync('gjs', ['-c', code], {
+    env: {
+      ...process.env,
+      GDK_BACKEND: 'broadway',
+      BROADWAY_DISPLAY: `:${Number(new URL(s.page.url()).port) - 8080}`,
+      XDG_RUNTIME_DIR: join(s.work, 'run'),
+      DBUS_SESSION_BUS_ADDRESS: s.bus,
+    },
+    encoding: 'utf8',
+    timeout: 15000,
+  });
+  if (other.status !== 0) throw new Error(`the other window: ${other.stderr.slice(-400)}`);
+  await sleep(500);
+  await s.click(...WIDE_HEADER);
   await sleep(500);
 }
 
@@ -127,7 +171,7 @@ async function main() {
     try {
       await s.start();
       await onList(s, '01-start');
-      await measure(s, 'add button', 322, 696, isBlue);
+      await measure(s, 'add button', 322, 696, isAccent);
       await s.press('x');
       await s.click(...ADD);
       await sleep(500);
@@ -204,8 +248,20 @@ async function main() {
       const pushed = !(await isListPage(s));
       await s.shot(shotName('05-entry-page'));
       check(pushed, 'tapping a row pushes the entry page');
-      await measure(s, 'Save button', 40, 696, isBlue);
+      await measure(s, 'Save button', 40, 696, isAccent);
       await measure(s, 'Remove button', 100, 416, isRed);
+      // No field has the focus when the page opens: a stray key changes nothing, so Save keeps
+      // the name (with Name focused and selected, as before, the name became "x").
+      await s.type('x');
+      await s.click(...SAVE);
+      await sleep(500);
+      check(
+        named(dir, 'Toilet paper')?.value?.name === 'Toilet paper',
+        'a key on the opened entry page goes into no field',
+        JSON.stringify(live(dir).map((r) => r.value.name)),
+      );
+      await s.click(...ROW.toilet);
+      await s.click(...NAME);
       await s.page.keyboard.press('Control+a');
       await s.type('Loo roll');
       await s.click(...SAVE);
@@ -335,12 +391,12 @@ async function main() {
     }
   }
 
-  // 13: a list of fields at 360x720, by touch. Every row of the categories is a text field; the
-  // finger starts on a category name, below the fold are more categories. The proof of the fix
-  // is the second check, "the drag focused no field": on the code before it, the touch focused
-  // the field under the finger (on Phosh that brings up the on-screen keyboard, which Broadway
-  // has not; the owner could not scroll there). The scroll distance is a control: in Broadway
-  // the list moved before the fix too.
+  // 13: the categories at 360x720, by touch (issue 162). The rows are no text fields: the owner
+  // could not scroll them on Phosh while every row was one (a drag that starts on a field can
+  // focus it, the on-screen keyboard comes up and the list scrolls back). Only a row's pencil
+  // puts a field in its place. The proof is "a tap on a name opens no field": on the code before,
+  // a tap focused the name and what was typed renamed it. The drag is a control: in Broadway the
+  // list moved before the fix too, and Broadway has no on-screen keyboard.
   {
     const sdir = seed('scroll');
     const s = forAScreen(360, 720, sdir, gjsFile);
@@ -351,6 +407,8 @@ async function main() {
       const before = shotName('13-categories-top') ?? join(root, 'scroll-before.png');
       await s.shot(before);
       const categories = () => JSON.stringify(read(sdir, '.list-categories.json'));
+      const names = () =>
+        read(sdir, '.list-categories.json').map((r) => String(r.value?.name ?? ''));
       const kept = categories();
       await s.touch(120, 560, 120, 210);
       await sleep(1500); // the kinetic scrolling comes to rest
@@ -358,15 +416,13 @@ async function main() {
       await s.shot(after);
       const moved = await scrolledBy(s, before, after);
       say('info', `step 13: the list moved ${moved.dy} px for a drag of 350 px`);
-      // The finger moves 350 px; the list moved 216 to 486 px in the runs of 2026-11-22 (on the
-      // code before and after the fix), less when GTK starts the drag late. 100 px is the lower
-      // bound: more than a row (55 px), so a row below the fold came into view.
+      // The finger moves 350 px; the list moved 192 to 510 px in the runs (kinetic scrolling
+      // carries it on), less when GTK starts the drag late. 100 px is more than a row (59 px).
       check(
         moved.dy >= 100 && moved.rest < 0.05,
         'control: a touch drag that starts on a category name scrolls the list up by more than a row',
         `moved ${moved.dy} px, ${(moved.rest * 100).toFixed(1)} % of the band differ`,
       );
-      // The proof: a drag is no tap, so no field took the focus and what is typed now goes nowhere.
       await s.type('x');
       await s.press('Enter');
       await sleep(500);
@@ -374,19 +430,41 @@ async function main() {
         categories() === kept,
         'the drag focused no field: typing and Enter afterwards rename no category',
       );
-      await s.shot(shotName('13-categories-after-typing'));
-      // A tap on a name still edits it (a control: it held before the fix too).
+      // The proof: a tap on a name, then a key and Enter.
       await s.touch(120, 400);
-      await s.type('Z');
+      await s.type('y');
       await s.press('Enter');
       await sleep(500);
-      const renamed = read(sdir, '.list-categories.json').filter((r) =>
-        String(r.value?.name ?? '').includes('Z'),
-      );
+      await s.shot(shotName('13-categories-after-typing'));
+      check(categories() === kept, 'a tap on a category name opens no field: nothing is renamed');
+      // The pencil of the same row opens its field with the cursor at the end; Escape closes it.
+      const atRest = join(root, 'pencil-before.png');
+      await s.shot(atRest);
+      await s.touch(PENCIL_X, 400);
+      await sleep(500);
+      await s.shot(shotName('13-categories-pencil'));
+      await s.type('W');
+      await s.press('Escape');
+      await sleep(500);
+      check(categories() === kept, 'Escape closes the field of a pencil without renaming');
+      await s.touch(PENCIL_X, 400);
+      await sleep(500);
+      await s.type('Z');
+      await s.press('Enter');
+      await sleep(1000);
+      const renamed = names().filter((name) => name.includes('Z'));
       check(
-        renamed.length === 1,
-        'a tap on a category name focuses it: typing and Enter rename that category',
-        categories(),
+        renamed.length === 1 && renamed[0].endsWith('Z'),
+        'the pencil opens the name: typing and Enter rename that category',
+        JSON.stringify(names()),
+      );
+      const done = shotName('13-categories-renamed') ?? join(root, 'pencil-after.png');
+      await s.shot(done);
+      const stayed = await scrolledBy(s, atRest, done, { top: 60, bottom: 360 });
+      check(
+        stayed.dy === 0 && stayed.rest < 0.05,
+        'renaming keeps the list where it was scrolled to',
+        `the rows above moved ${stayed.dy} px, ${(stayed.rest * 100).toFixed(1)} % differ`,
       );
     } finally {
       await s.stop();
@@ -431,9 +509,8 @@ async function main() {
     }
   }
 
-  // 13b: with a mouse at 1000x700 a field works as GTK's own: a click on an unfocused name
-  // focuses it and puts the cursor where it was clicked (editOnTap defers the focus for touch
-  // only).
+  // 13b: with a mouse at 1000x700. A click on a name opens no field either; the pencil does,
+  // and the row at the end adds a category.
   {
     const mdir = seed('mouse');
     const s = forAScreen(1000, 700, mdir, gjsFile);
@@ -442,17 +519,108 @@ async function main() {
       s.activate('categories');
       await s.page.waitForTimeout(1000);
       await s.shot(shotName('13b-categories-wide'));
+      const names = () =>
+        read(mdir, '.list-categories.json').map((r) => String(r.value?.name ?? ''));
+      const kept = JSON.stringify(names());
       await s.click(...WIDE_FIRST_NAME);
+      await s.type('P');
+      await s.press('Enter');
+      await sleep(500);
+      check(JSON.stringify(names()) === kept, 'a mouse click on a category name opens no field');
+      await s.click(...WIDE_FIRST_PENCIL);
+      await sleep(500);
       await s.type('Q');
       await s.press('Enter');
       await sleep(500);
-      await s.shot(shotName('13b-clicked-and-typed'));
-      const names = read(mdir, '.list-categories.json').map((r) => String(r.value?.name ?? ''));
-      const typed = names.find((name) => name.includes('Q'));
+      await s.shot(shotName('13b-pencil-and-typed'));
       check(
-        typed !== undefined && !typed.endsWith('Q'),
-        'a mouse click on an unfocused category name focuses it with the cursor where it was clicked',
-        JSON.stringify(names),
+        names().some((name) => name === 'Fruit & vegetablesQ'),
+        'a click on the first pencil opens its name with the cursor at the end: typing and Enter rename it',
+        JSON.stringify(names()),
+      );
+      // A field closes when the focus leaves it: the second pencil, opened while the first field
+      // is open and typed in, renames only the second category.
+      await s.click(...WIDE_FIRST_PENCIL);
+      await sleep(500);
+      await s.type('R');
+      await s.click(...WIDE_SECOND_PENCIL);
+      await sleep(500);
+      await s.type('S');
+      await s.press('Enter');
+      await sleep(500);
+      await s.shot(shotName('13b-second-pencil'));
+      check(
+        names().includes('Bread & bakeryS') && names().includes('Fruit & vegetablesQ'),
+        'the focus leaving a field closes it unapplied: another pencil renames only its own category',
+        JSON.stringify(names()),
+      );
+      const toEnd = async () => {
+        await s.page.mouse.move(500, 400);
+        for (let i = 0; i < 10; i++) await s.page.mouse.wheel(0, 400);
+        await s.page.waitForTimeout(800);
+      };
+      // A removed category's row hands the focus to the row that takes its place ("Other", whose
+      // only control is its pencil): Enter opens that name.
+      await toEnd();
+      await s.click(...WIDE_GARDEN_REMOVE);
+      await sleep(1000);
+      await s.press('Enter');
+      await sleep(500);
+      await s.type('T');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        !names().includes('Garden') && names().includes('OtherT'),
+        'removing a category hands the focus to the next row: Enter opens its pencil',
+        JSON.stringify(names()),
+      );
+      await toEnd();
+      const atEnd = join(root, 'add-before.png');
+      await s.shot(atEnd);
+      await s.click(...WIDE_ADD);
+      await sleep(500);
+      await s.shot(shotName('13b-add-open'));
+      await s.type('Garage');
+      await s.press('Enter');
+      await sleep(1000);
+      const added = shotName('13b-added') ?? join(root, 'add-after.png');
+      await s.shot(added);
+      check(
+        names().includes('Garage'),
+        'the add row opens a field: typing and Enter add a category',
+      );
+      const stayed = await scrolledBy(s, atEnd, added, { top: 60, bottom: 400, width: 900 });
+      check(
+        stayed.dy === 0 && stayed.rest < 0.05,
+        'adding a category keeps the list where it was scrolled to',
+        `the rows above moved ${stayed.dy} px, ${(stayed.rest * 100).toFixed(1)} % differ`,
+      );
+      await s.press('Enter');
+      await sleep(500);
+      await s.type('Shed');
+      await s.press('Enter');
+      await sleep(1000);
+      check(
+        names().includes('Shed'),
+        'after adding, the focus is on the add row: Enter opens another field',
+        JSON.stringify(names()),
+      );
+      // Another window in front is no leaving: the field stays open with what was typed.
+      await s.page.mouse.move(500, 400);
+      for (let i = 0; i < 10; i++) await s.page.mouse.wheel(0, -400);
+      await s.page.waitForTimeout(800);
+      await s.click(...WIDE_FIRST_PENCIL);
+      await sleep(500);
+      await s.type('V');
+      await coverWindow(s);
+      await s.shot(shotName('13b-after-other-window'));
+      await s.type('X');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        names().includes('Fruit & vegetablesQVX'),
+        'another window in front closes no field: what was typed before and after is applied',
+        JSON.stringify(names()),
       );
     } finally {
       await s.stop();

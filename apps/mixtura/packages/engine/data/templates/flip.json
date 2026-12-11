@@ -7,21 +7,21 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "spirit or fortified wine"
+      "note": "2 oz (60 ml) spirit or fortified wine"
     },
     {
       "id": "sugar",
       "role": "sweet",
       "minParts": 0.25,
       "maxParts": 1,
-      "note": "1/2 oz syrup"
+      "note": "1/2 oz (15 ml) syrup"
     },
     {
       "id": "egg",
       "role": "texture",
       "minParts": 0.75,
       "maxParts": 3,
-      "note": "whole egg, 45 ml"
+      "note": "one whole egg, about 1 1/2 oz (45 ml)"
     },
     {
       "id": "liqueur",
@@ -29,7 +29,7 @@
       "minParts": 0.1,
       "maxParts": 1,
       "optional": true,
-      "note": "a liqueur beside the syrup; Band chosen here, not from a source."
+      "note": "a little liqueur beside the syrup. Band chosen here, not from a source."
     },
     {
       "id": "cream",
@@ -37,7 +37,7 @@
       "minParts": 0.5,
       "maxParts": 3,
       "optional": true,
-      "note": "cream, milk or coconut cream, role texture like the egg (ingredient tree); 1 oz against 1 1/2 to 2 oz of base is 0.5 to 1.33 parts; upper edge 3 as the egg slot so that a batch Eggnog (1 l cream to 720 ml spirit, 2.78 parts) fits. Band chosen here, not from a source."
+      "note": "cream, milk or coconut cream, about 1 oz (30 ml); up to 3 oz in an Eggnog with more cream than spirit. Band chosen here, not from a source."
     },
     {
       "id": "accent",
@@ -45,11 +45,12 @@
       "minParts": 0.001,
       "maxParts": 1,
       "optional": true,
-      "note": "a pinch of salt or grated nutmeg on a Flip or Eggnog; a counted line without a known volume fills the slot and adds no ratio; added so that the seed Eggnog (salt) has a slot. Band chosen here, not from a source."
+      "note": "a pinch of salt or grated nutmeg, as on a Flip or Eggnog. Band chosen here, not from a source."
     }
   ],
   "slotEvidence": "assumption",
   "method": "shake",
+  "ratioSource": "Cocktail Codex, ch. 6 (Flip)",
   "usual": {
     "abv": {
       "min": 15.4,

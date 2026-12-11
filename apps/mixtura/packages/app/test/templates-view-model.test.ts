@@ -49,11 +49,17 @@ test('search filters the overview by name, without case or accents', () => {
 
 test('the detail has slots, ranges as bands and the basis of the ranges', () => {
   const vm = templateVM(seed, seed.templateById.get('daiquiri') as Template);
-  expect(vm.slots[0]).toEqual({ role: 'Base', parts: '2', optional: false, note: undefined });
+  expect(vm.slots[0]).toEqual({
+    role: 'Base',
+    parts: '2 parts',
+    optional: false,
+    note: '2 oz (60 ml) rum or another spirit',
+  });
+  // Ranges are written with an en dash, as the usual ranges below them (#96).
   expect(vm.slots[1]).toMatchObject({
     role: 'Sour',
-    parts: '0.38 to 1.5',
-    note: '3/4 oz citrus juice',
+    parts: '0.38\u20131.5 parts',
+    note: '3/4 oz (22.5 ml) lime or lemon juice',
   });
   expect(vm.ranges.map((r) => r.text)).toEqual([
     'Usual range 17.6–19.0 %',
@@ -61,13 +67,65 @@ test('the detail has slots, ranges as bands and the basis of the ranges', () => 
     'Usual range 0.75–0.82 %',
   ]);
   expect(vm.ranges[0]?.track.bandLeft).toBeCloseTo(33.3, 1);
-  expect(vm.basis[0]).toContain('assumption, unverified');
-  expect(vm.basis.join(' ')).toContain('not yet checked against a source');
   expect(vm.meta[0]).toEqual({ label: 'Method', value: 'Shake' });
+  // Every ratio names its source: a short line, not the research note (#158).
+  expect(vm.meta.at(-1)).toEqual({
+    label: 'Ratios from',
+    value: 'Cocktail Codex, ch. 3 (Daiquiri)',
+  });
   expect(templateVM(seed, seed.templateById.get('sidecar') as Template).parent).toEqual({
     id: 'daiquiri',
     name: 'Daiquiri',
   });
+});
+
+test('the basis is one sentence for people, without the research note (#96)', () => {
+  const daiquiri = seed.templateById.get('daiquiri') as Template;
+  expect(templateVM(seed, daiquiri).basis).toEqual([
+    'The slot bands and the usual ranges are the app\u2019s assumption, not yet checked against a source.',
+  ]);
+  const split: Template = {
+    ...daiquiri,
+    slotEvidence: 'verified',
+    usual: { ...daiquiri.usual, evidence: 'secondary' },
+  };
+  expect(templateVM(seed, split).basis).toEqual([
+    'The usual ranges come from a secondary source, not yet checked against the original.',
+    'The slot bands are checked against a source.',
+  ]);
+  const unstated: Template = { ...daiquiri, usual: { ...daiquiri.usual, evidence: undefined } };
+  delete unstated.slotEvidence;
+  expect(templateVM(seed, unstated).basis).toEqual(['The usual ranges have no stated basis.']);
+});
+
+test('a single number of parts is singular only for one part', () => {
+  const one: Template = {
+    ...(seed.templateById.get('daiquiri') as Template),
+    slots: [{ id: 'spirit', role: 'base', minParts: 1, maxParts: 1 }],
+  };
+  expect(templateVM(seed, one).slots[0]?.parts).toBe('1 part');
+  // The accent slot starts at 0.001 parts, which two decimals would round to 0.
+  const accent = templateVM(seed, seed.templateById.get('daiquiri') as Template).slots.at(-1);
+  expect(accent).toMatchObject({ role: 'Accent', parts: '0.001\u20131 parts' });
+});
+
+test('no text on a seed template page carries a field name or a docs path (#96)', () => {
+  // camelCase, a dotted field path (a web address such as iba-world.com is fine), a docs path.
+  const code = /\b[a-z]+[A-Z]\w*\b|\b[a-z]+\.(?!com\b|org\b)[a-z]+\b|docs\/|\bschema\b/;
+  for (const template of seed.templates) {
+    const vm = templateVM(seed, template);
+    const texts = [
+      ...vm.slots.flatMap((s) => [s.role, s.parts, s.note ?? '']),
+      ...vm.meta.map((m) => m.value),
+      ...vm.ranges.flatMap((r) => [r.name, r.text, r.label]),
+      ...vm.basis,
+      vm.notes ?? '',
+    ];
+    expect(
+      texts.filter((t) => code.test(t)),
+      template.id,
+    ).toEqual([]);
+  }
 });
 
 test('a template without usual ranges shows none and no unverified line', () => {

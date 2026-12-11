@@ -58,13 +58,16 @@ export async function settingsStage(run, { page }) {
       (await page.locator('.choice-name').innerText()) === t.space.home &&
       (await page.locator('.choice-status').innerText()) === t.status.deviceOnly,
   );
-  await ok(run, 'settings: the link to the Household app points at ../', async () => {
-    const link = page.getByRole('link', { name: t.settings.household, exact: true });
-    return (
-      (await link.getAttribute('href')) === '../' &&
-      (await link.evaluate((a) => a.href)) === `${server.origin}/`
-    );
-  });
+  await ok(
+    run,
+    'settings: one link to Household, the space\'s own, not also "Open Household"',
+    async () =>
+      (await page.getByRole('link', { name: t.settings.household, exact: true }).count()) === 0 &&
+      (await page.locator('.choice-link').count()) === 1 &&
+      (await page.locator('.choice-link').evaluate((a) => a.href)).startsWith(
+        `${server.origin}/#/spaces/`,
+      ),
+  );
   await ok(
     run,
     'settings: Categories is a section with a link to the categories page',
@@ -159,7 +162,17 @@ export async function settingsStage(run, { page }) {
   await auto.click();
 
   const root = page.locator('html');
-  await page.locator('#theme').selectOption('dark');
+  // Language and theme are the frame's segmented buttons (design D2).
+  const choice = (name, value) => page.locator(`.fr-segmented [data-focus="${name}-${value}"]`);
+  await ok(
+    run,
+    'settings: the theme reads the shared words, the kept one pressed',
+    async () =>
+      (await page.locator('.fr-segmented').last().locator('button').allInnerTexts()).join(' / ') ===
+        (run.lang === 'de' ? 'Wie das Gerät / Hell / Dunkel' : 'Follow device / Light / Dark') &&
+      (await choice('theme', 'system').getAttribute('aria-pressed')) === 'true',
+  );
+  await choice('theme', 'dark').click();
   await ok(
     run,
     'settings: the theme choice sets data-theme on the root element',
@@ -172,23 +185,23 @@ export async function settingsStage(run, { page }) {
     'settings: the theme survives a reload (and is still the selected option)',
     async () =>
       (await root.getAttribute('data-theme')) === 'dark' &&
-      (await page.locator('#theme').inputValue()) === 'dark',
+      (await choice('theme', 'dark').getAttribute('aria-pressed')) === 'true',
   );
-  await page.locator('#theme').selectOption('light');
+  await choice('theme', 'light').click();
   await ok(
     run,
     'settings: another theme replaces it',
     async () => (await root.getAttribute('data-theme')) === 'light',
   );
-  await page.locator('#theme').selectOption('system');
+  await choice('theme', 'system').click();
   await ok(
     run,
-    'settings: "as the device" removes data-theme',
+    'settings: "Follow device" removes data-theme',
     async () => (await root.getAttribute('data-theme')) === null,
   );
 
   const reloaded = page.waitForEvent('load');
-  await page.locator('#lang').selectOption(other.code);
+  await choice('lang', other.code).click();
   await reloaded;
   await page.waitForFunction((l) => document.documentElement.lang === l, other.code);
   await page.waitForSelector('.choice');
@@ -199,7 +212,7 @@ export async function settingsStage(run, { page }) {
       (await page.locator('h1').innerText()) === other.t.settings.title &&
       (await page.locator('.choice-name').innerText()) === t.space.home,
   );
-  await page.locator('#lang').selectOption('device');
+  await page.locator('.fr-segmented [data-focus="lang-device"]').click();
   await page.waitForFunction((l) => document.documentElement.lang === l, run.lang);
   await ok(
     run,

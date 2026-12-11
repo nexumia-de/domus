@@ -67,12 +67,13 @@ function metric(figure: FigureVM): HTMLElement {
 }
 
 export function balancePanel(vm: BalanceVM): HTMLElement {
-  if (vm.failure) {
+  const line = vm.failure ?? vm.empty;
+  if (line) {
     return h(
       'section',
-      { class: 'card', 'aria-labelledby': 'balance-title' },
+      { class: 'card', 'aria-labelledby': 'balance-title', ...(vm.empty && { 'data-empty': '' }) },
       h('h2', { id: 'balance-title' }, vm.title),
-      h('p', { class: 'note' }, vm.failure),
+      h('p', { class: 'note' }, line),
     );
   }
   return h(
@@ -80,6 +81,7 @@ export function balancePanel(vm: BalanceVM): HTMLElement {
     { class: 'card balance', 'aria-labelledby': 'balance-title' },
     h('h2', { id: 'balance-title' }, vm.title),
     ...vm.figures.map(metric),
+    vm.figuresNote && h('p', { class: 'note', 'data-figures-note': '' }, vm.figuresNote),
     vm.volume &&
       h(
         'div',

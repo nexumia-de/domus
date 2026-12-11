@@ -14,44 +14,30 @@ import { specHash } from '../drinks/url';
 import { status } from '../status';
 import { templateVM, type RangeVM, type TemplateVM } from './view-model';
 
+/**
+ * One row per slot: role and parts on the first line, the note under them. On
+ * a wide card the rows line up as columns (styles/browse.css, Template slots).
+ */
 function slots(vm: TemplateVM): HTMLElement {
   return h(
     'section',
-    { class: 'card', 'aria-labelledby': 'slots-title' },
+    { class: 'card slots-card', 'aria-labelledby': 'slots-title' },
     h('h2', { id: 'slots-title' }, strings.templates.slots),
     h(
-      'table',
+      'ul',
       { class: 'slots' },
-      h(
-        'thead',
-        {},
-        h(
-          'tr',
-          {},
-          h('th', { scope: 'col' }, strings.templates.slotRole),
-          h('th', { scope: 'col' }, strings.templates.slotParts),
-          h('th', { scope: 'col' }, ''),
-        ),
-      ),
-      h(
-        'tbody',
-        {},
-        ...vm.slots.map((slot) =>
-          h(
-            'tr',
-            {},
-            h('td', {}, h('span', { class: 'tag' }, slot.role)),
-            h('td', { class: 'num' }, slot.parts),
-            h(
-              'td',
-              { class: 'slot-note' },
-              [slot.optional ? strings.templates.optional : '', slot.note ?? '']
-                .filter(Boolean)
-                .join(', '),
-            ),
-          ),
-        ),
-      ),
+      ...vm.slots.map((slot) => {
+        const note = [slot.optional ? strings.templates.optional : '', slot.note ?? '']
+          .filter(Boolean)
+          .join(', ');
+        return h(
+          'li',
+          { class: 'slot' },
+          h('span', { class: 'tag slot-role' }, slot.role),
+          h('span', { class: 'num slot-parts' }, slot.parts),
+          note ? h('span', { class: 'slot-note' }, note) : null,
+        );
+      }),
     ),
     specMeta(vm.meta),
   );

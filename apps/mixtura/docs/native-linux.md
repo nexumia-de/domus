@@ -64,15 +64,24 @@ language); the drinks' and ingredients' names are the built-in data's own
   only what the bottles at hand allow, in three groups (can make, with a
   substitute, missing one ingredient). Without that button each row says
   what it needs ("Can make", "With a substitute", "Missing 2"). The
-  search, the filter button and the button to the bottles are in a bottom
-  bar within reach of the thumb. 60 rows per group at first, then "Show
+  search, the toggle **Can make** and the button **Bottles** are in a
+  bottom bar within reach of the thumb; both say what they do in words,
+  since a tooltip does not show on touch, and the search takes the width
+  left. Both are drawn raised, so they look alike while the toggle is
+  off; on, it is darker and shows a tick (a tick on an off toggle reads
+  as on). At 360 px in German the search's placeholder is cut to
+  "Drinks suc…" while the tick shows. 60 rows per group at first, then "Show
   more". Space name and sync status are the header's subtitle.
 - **Drink**: whether the bottles at hand allow it, its ingredients with
   amounts in the chosen units (substitutes, "optional" and notes in the
   subtitle), method, glass, garnish and notes, and the balance as the
   engine's numbers: alcohol by volume after dilution (undiluted without a
   method), sugar per 100 ml, acid, volume. An unknown figure says "No
-  figure"; lines the figures do not count are named. No verdict.
+  figure"; when no line has an acid value the acid row is left out for
+  the caption "Acid is not known for these ingredients." (German "Die
+  Säure dieser Zutaten ist nicht bekannt.", issue 101, `noLineHas` of
+  `@mixtura/app/core`); lines the figures do not count are named. No
+  verdict.
 - **Bottles**: one group per kind of ingredient with a switch per
   ingredient and "n of m at hand"; a search shows the matching
   ingredients as one list. A switch writes the stock record of the shown
@@ -89,8 +98,9 @@ language); the drinks' and ingredients' names are the built-in data's own
 - **About** with the support link and the notice of Bar Assistant's
   data (MIT) as a legal section.
 
-The accent colour is the web app's brown (`#9a4a12`, white on it),
-set in the app's one stylesheet; every control a finger taps is at least
+The accent colour is the web app's Copper (`#9a4a12`, white on it),
+set in the app's one stylesheet with the shared `accentCss`
+([platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
 44 px.
 
 Not in the native app, on purpose for the first release: the drinks

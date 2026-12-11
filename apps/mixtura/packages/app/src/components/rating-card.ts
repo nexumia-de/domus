@@ -2,7 +2,7 @@
 // the person this device is (docs/ratings.md). Pressing the chosen one again clears it.
 import * as glyph from './glyphs';
 import { h } from '../dom';
-import { householdHref } from '../household';
+import { householdHref } from '@nexumia-de/hospes';
 import { RATINGS, type Rating } from '../ratings/source';
 import { strings } from '../strings';
 

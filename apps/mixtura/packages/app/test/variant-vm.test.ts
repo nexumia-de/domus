@@ -56,7 +56,7 @@ describe('variant suggestions', () => {
     expect(item.button).toBe('Start a Riff as Non-Alcoholic Sour');
     expect(item.href).toBe('#/drinks/u-sour/riff?variant=na-sour');
     expect(item.changes[0]).toBe(
-      'Replaces Rum with a base of your choice: tea, tisane or a non-alcoholic distillate in place of the spirit.',
+      'Replaces Rum with a base of your choice: 2 oz (60 ml) tea, tisane or a non-alcoholic distillate.',
     );
     expect(item.changes[1]).toBe('Carries over Lime Juice and Simple Syrup.');
     expect(item.evidence).toBe('Slot ratios of the variant: assumption.');

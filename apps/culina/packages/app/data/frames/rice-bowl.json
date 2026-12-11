@@ -12,23 +12,138 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["gohan", "khao-suai"]
+      "parts": ["gohan", "khao-suai"],
+      "why": {
+        "text": {
+          "en": "It is the quiet base that takes up the sauce and balances every part.",
+          "de": "Er ist die ruhige Grundlage, die die Sauce aufnimmt und jeden Teil ausgleicht."
+        },
+        "technique": "cook-rice"
+      }
     },
     {
       "role": "main",
-      "parts": ["tofu-suteki", "sake-no-shioyaki", "chao-shi-cai"]
+      "parts": ["tofu-suteki", "sake-no-shioyaki", "chao-shi-cai"],
+      "why": {
+        "text": {
+          "en": "It is the filling centre of the bowl, savoury and mostly browned.",
+          "de": "Es ist die sättigende Mitte der Schüssel, herzhaft und meist gebräunt."
+        }
+      }
     },
     {
       "role": "side",
-      "parts": ["horenso-no-goma-ae", "edamame"]
+      "parts": ["horenso-no-goma-ae", "edamame"],
+      "why": {
+        "text": {
+          "en": "It brings greens and a soft, nutty or fresh bite.",
+          "de": "Sie bringt Grünes und einen weichen, nussigen oder frischen Biss."
+        },
+        "technique": "blanch"
+      }
     },
     {
       "role": "acid",
-      "parts": ["kyuri-no-sunomono", "pai-huanggua"]
+      "parts": ["kyuri-no-sunomono", "pai-huanggua"],
+      "why": {
+        "text": {
+          "en": "It brings cool acid and crunch against the warm parts.",
+          "de": "Sie bringt kühle Säure und Biss gegen die warmen Teile."
+        },
+        "technique": "knife-cuts"
+      }
     },
     {
       "role": "sauce",
-      "parts": ["teriyaki-no-tare", "nam-chim-satay"]
+      "parts": ["teriyaki-no-tare", "nam-chim-satay"],
+      "why": {
+        "text": {
+          "en": "It brings salt, sweetness and richness that tie the bowl together.",
+          "de": "Sie bringt Salz, Süße und Fülle, die die Schüssel verbinden."
+        },
+        "technique": "reduce"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour"],
+    "text": {
+      "en": "Taste a bite with rice, main and a little sauce. If it tastes flat, add 1 teaspoon of sauce at a time; if it tastes heavy, add 1 teaspoon of vinegar to the salad. The salted salmon and the stir-fry need only 1 teaspoon of sauce per bowl.",
+      "de": "Einen Bissen mit Reis, Hauptteil und etwas Sauce probieren. Schmeckt er flach, jeweils 1 Teelöffel Sauce zugeben; schmeckt er schwer, 1 Teelöffel Essig an den Salat geben. Lachs und Pfannengericht sind schon gewürzt und brauchen nur 1 Teelöffel Sauce pro Schüssel."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Mild and Japanese",
+        "de": "Mild und japanisch"
+      },
+      "choose": {
+        "starch": "gohan",
+        "main": "tofu-suteki",
+        "side": "horenso-no-goma-ae",
+        "acid": "kyuri-no-sunomono",
+        "sauce": "teriyaki-no-tare"
+      }
+    },
+    {
+      "name": {
+        "en": "Peanut sauce and jasmine rice",
+        "de": "Erdnusssauce und Jasminreis"
+      },
+      "choose": {
+        "starch": "khao-suai",
+        "main": "tofu-suteki",
+        "side": "edamame",
+        "acid": "pai-huanggua",
+        "sauce": "nam-chim-satay"
+      }
+    },
+    {
+      "name": {
+        "en": "Stir-fry and cool cucumber",
+        "de": "Pfannengericht und kühle Gurke"
+      },
+      "choose": {
+        "main": "chao-shi-cai",
+        "side": "edamame",
+        "acid": "kyuri-no-sunomono"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I prepare the parts ahead?",
+        "de": "Kann ich die Teile vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. Salad, spinach, edamame and sauce keep 2 days in the fridge, closed. Cook the rice and the main just before serving; the rice must cool within 1 hour if there are leftovers and is eaten within 1 day.",
+        "de": "Ja. Salat, Spinat, Edamame und Sauce halten sich 2 Tage im Kühlschrank, gut verschlossen. Reis und Hauptteil kurz vor dem Essen garen; Reste vom Reis innerhalb von 1 Stunde abkühlen und innerhalb von 1 Tag essen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What can stand in for a part?",
+        "de": "Was kann einen Teil ersetzen?"
+      },
+      "answer": {
+        "en": "Each place takes any of the offered parts, so use what you have: spinach for edamame, tofu for salmon. Keep one fresh part and one warm part in every bowl.",
+        "de": "Jeder Platz nimmt jeden der angebotenen Teile, man kann also nehmen, was da ist: Spinat statt Edamame, Tofu statt Lachs. In jeder Schüssel einen frischen und einen warmen Teil lassen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I take it to work?",
+        "de": "Kann ich es mitnehmen?"
+      },
+      "answer": {
+        "en": "Yes. Keep the sauce and the salad in separate small boxes, cool the rice within 1 hour, keep everything chilled and eat it the same day. Heat the rice and the main until steaming hot.",
+        "de": "Ja. Sauce und Salat in getrennten kleinen Dosen mitnehmen, den Reis innerhalb von 1 Stunde abkühlen, alles gekühlt halten und am selben Tag essen. Reis und Hauptteil erhitzen, bis sie dampfend heiß sind."
+      },
+      "judgement": true
     }
   ],
   "note": {

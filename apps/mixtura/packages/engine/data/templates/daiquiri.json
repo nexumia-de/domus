@@ -6,21 +6,22 @@
       "id": "spirit",
       "role": "base",
       "minParts": 2,
-      "maxParts": 2
+      "maxParts": 2,
+      "note": "2 oz (60 ml) rum or another spirit"
     },
     {
       "id": "acid",
       "role": "sour",
       "minParts": 0.38,
       "maxParts": 1.5,
-      "note": "3/4 oz citrus juice"
+      "note": "3/4 oz (22.5 ml) lime or lemon juice"
     },
     {
       "id": "sweet",
       "role": "sweet",
       "minParts": 0.25,
       "maxParts": 1.5,
-      "note": "3/4 oz syrup; down to 0.25 parts for Embury's 8 : 2 : 1 sour"
+      "note": "3/4 oz (22.5 ml) simple syrup; down to 1/4 oz for a drier sour (Embury's 8 : 2 : 1)"
     },
     {
       "id": "liqueur",
@@ -28,7 +29,7 @@
       "minParts": 0.1,
       "maxParts": 1.5,
       "optional": true,
-      "note": "a little liqueur or a second syrup-like modifier beside the sweet slot (Mai Tai style sours; a second line of role sweet adds into the sweet slot instead). Band chosen here, not from a source."
+      "note": "a little liqueur beside the syrup, as in a Mai Tai. Band chosen here, not from a source."
     },
     {
       "id": "mixer",
@@ -36,7 +37,7 @@
       "minParts": 0.5,
       "maxParts": 6,
       "optional": true,
-      "note": "soda, ginger beer or sparkling wine that lengthens the sour (Collins, Fizz, Mule, French 75); Band chosen here, not from a source."
+      "note": "soda, ginger beer or sparkling wine that makes the sour long, as in a Collins, Fizz, Mule or French 75. Band chosen here, not from a source."
     },
     {
       "id": "bitters",
@@ -44,7 +45,7 @@
       "minParts": 0.02,
       "maxParts": 0.25,
       "optional": true,
-      "note": "dashes of bitters; Band chosen here, not from a source."
+      "note": "a few dashes of bitters. Band chosen here, not from a source."
     },
     {
       "id": "accent",
@@ -52,11 +53,12 @@
       "minParts": 0.001,
       "maxParts": 1,
       "optional": true,
-      "note": "seasoning or garnish that is muddled or added (mint, a fruit slice, a brine, drops of a salt solution); a counted line without a known volume (leaves, sprigs) fills the slot and adds no ratio, a measured one (dashes, ml) is compared with the band; Band chosen here, not from a source."
+      "note": "a seasoning or garnish, muddled or added: mint, a slice of fruit, a brine, drops of a salt solution. Band chosen here, not from a source."
     }
   ],
   "slotEvidence": "assumption",
   "method": "shake",
+  "ratioSource": "Cocktail Codex, ch. 3 (Daiquiri)",
   "usual": {
     "abv": {
       "min": 17.6,

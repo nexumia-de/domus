@@ -33,17 +33,14 @@ export const stringsEn = {
     show: 'Show',
     hide: 'Hide',
   },
-  display: {
-    legend: 'Display',
-    language: 'Language',
-    langDevice: 'Follow device',
-    langEn: 'English',
-    langDe: 'Deutsch',
-    theme: 'Theme',
-    themeSystem: 'Follow device',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-    notSaved: 'The choice could not be kept on this device.',
+  nav: { settings: 'Settings' },
+  settings: {
+    title: 'Settings',
+    display: 'Display',
+    about: 'About',
+    aboutText:
+      'Household sets up sync once for all apps on this address: spaces, storages and invites. It sends nothing anywhere until a space has a storage you chose.',
+    licence: 'Free software under the AGPL-3.0-or-later licence.',
   },
   time: {
     justNow: 'just now',
@@ -66,6 +63,9 @@ export const stringsEn = {
       'A space is a group of people and what they share, for example a household: every device that knows the space’s secret keeps the same data in step. The data goes through a storage you choose, encrypted, and nothing leaves this device until you create or join a space.',
     spacesLabel: 'Spaces on this device',
     create: 'Create a space',
+    connectLocal: (name: string) => `Connect “${name}” to a storage`,
+    createHint: (name: string) =>
+      `A new space starts empty; what the apps keep in “${name}” stays there.`,
     join: 'Join with a link',
     joinTitle: 'Join with a link',
     joinLabel: 'Invite link',
@@ -150,6 +150,7 @@ export const stringsEn = {
       test: 'Test connection',
       testing: 'Testing…',
       connected: 'Connected. The storage answered and this page can read the answer.',
+      noAddress: 'Enter the folder’s address first.',
       badAddress:
         'The address has to start with https:// and must not contain a user name or password.',
     },
@@ -279,7 +280,6 @@ export const stringsEn = {
     qrLabel: 'QR code of the invite link',
     qrTooLong: 'The link is too long for a QR code. Send the link instead.',
     qrNote: 'Drawn on this device; the link is not sent anywhere.',
-    backToSpace: 'Back to the space',
   },
   join: {
     title: 'Join a space',

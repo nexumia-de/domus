@@ -3,8 +3,7 @@ import { check, watch } from './harness.mjs';
 
 // The stock screens are shown under the Cook entry, the components and dishes under the Notebook;
 // the old addresses of the start screen and the classics land on Cook, the one list of dishes
-// (docs/decisions/cook-screen.md); Settings is the gear in the header on a phone and the last entry
-// of the rail from 720 px.
+// (docs/decisions/cook-screen.md); Settings is the gear in the header at every width.
 const ROUTES = ['start', 'classics', 'ratios', 'components', 'dishes', 'cook', 'stock', 'settings'];
 const NAMES = {
   start: 'Cook',
@@ -81,10 +80,10 @@ const shellAt = async (browser, origin, width, height) => {
       small.length === 0,
       `${width}px #/${route}: targets at least 44 x 44 (${m.targets.length} checked)${small.length ? ' ' + JSON.stringify(small) : ''}`,
     );
-    // The one visible entry marked: Settings is the gear on a phone and the rail's last entry beside it.
+    // The one visible entry marked: Settings is the gear in the header at every width.
     const current = await page
       .locator(
-        '.nav-link[aria-current="page"]:visible, .settings-link[aria-current="page"]:visible',
+        '.fr-nav-link[aria-current="page"]:visible, .settings-link[aria-current="page"]:visible',
       )
       .evaluateAll((nodes) =>
         nodes.map((n) => (n.getAttribute('aria-label') ?? n.textContent).trim()),
@@ -139,9 +138,9 @@ const shellAt = async (browser, origin, width, height) => {
     ring.style !== 'none' && ring.width >= 3,
     `${width}px: visible focus ring on "${ring.text}"`,
   );
-  // Phone: skip link, the gear, then Cook and the Notebook; from 720 px the gear is not there.
+  // Skip link, the gear (in the header at every width), then Cook and the Notebook.
   await page.keyboard.press('Tab');
-  if (phone) await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
   const focused = await page.evaluate(
@@ -174,12 +173,15 @@ const theme = async (browser, origin) => {
   const attr = () => page.evaluate(() => document.documentElement.getAttribute('data-theme'));
   await page.goto(`${origin}/?no-sw#/settings`);
   await page.getByRole('heading', { level: 1, name: 'Settings' }).waitFor();
+  // The frame's segmented buttons with the words every app uses (design D2, copy).
+  const choice = (value) => page.locator(`.fr-segmented [data-focus="theme-${value}"]`);
   check(
-    await page.getByRole('radio', { name: 'Follow system' }).isChecked(),
-    'theme: Follow system is the default',
+    (await choice('system').innerText()) === 'Follow device' &&
+      (await choice('system').getAttribute('aria-pressed')) === 'true',
+    'theme: Follow device is the default',
   );
   const light = await bg();
-  await page.getByText('Dark', { exact: true }).click();
+  await choice('dark').click();
   const dark = await bg();
   check(
     (await attr()) === 'dark' && dark !== light,
@@ -188,17 +190,17 @@ const theme = async (browser, origin) => {
   await page.reload();
   check((await attr()) === 'dark' && (await bg()) === dark, 'theme: Dark survives a reload');
   check(
-    await page.getByRole('radio', { name: 'Dark' }).isChecked(),
-    'theme: the radio shows the kept choice',
+    (await choice('dark').getAttribute('aria-pressed')) === 'true',
+    'theme: the pressed button shows the kept choice',
   );
-  await page.getByText('Follow system', { exact: true }).click();
+  await choice('system').click();
   check(
     (await attr()) === null && (await bg()) === light,
-    'theme: Follow system removes data-theme (system is light)',
+    'theme: Follow device removes data-theme (system is light)',
   );
   await page.emulateMedia({ colorScheme: 'dark' });
-  check((await bg()) === dark, 'theme: Follow system follows a dark system');
-  await page.getByText('Light', { exact: true }).click();
+  check((await bg()) === dark, 'theme: Follow device follows a dark system');
+  await choice('light').click();
   check((await bg()) === light, 'theme: Light overrides a dark system');
   check(problems.length === 0, 'theme: no console errors or foreign requests');
   await context.close();

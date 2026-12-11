@@ -67,6 +67,21 @@ export async function listStage(run, { page }) {
     await said(page, t.status.deviceOnly);
     return true;
   });
+  const setUp = (run.lang === 'de' ? run.texts.syncDe : run.texts.syncEn).setUp;
+  await ok(
+    run,
+    `header sync icon: on this device only the toast offers "${setUp}", never "${t.settings.syncNow}" (issue 97)`,
+    async () => {
+      const actions = await page.locator('.fr-toast .fr-toast-action').allInnerTexts();
+      return actions.length === 1 && actions[0] === setUp;
+    },
+  );
+  await ok(run, `header sync icon: "${setUp}" opens Connect a storage in Household`, async () => {
+    await page.locator('.fr-toast .fr-toast-action').click();
+    await page.waitForURL(/\/#\/spaces\/[0-9a-f]{32}\/connect$/);
+    await openApp(page, server.origin);
+    return true;
+  });
   await ok(run, "first start: no request left the page's own origin", () => outside.length === 0);
   await ok(run, 'list: no small tap target, no overflow (empty)', async () => {
     const a = await tapAudit(page);
@@ -119,15 +134,22 @@ export async function listStage(run, { page }) {
         document.activeElement.value === '',
     ),
   );
-  await add(page, t, 'MILK');
-  await ok(run, 'adding the same name in another spelling raises the one entry', async () => {
-    const list = await rows(page);
-    return (
-      list.filter((r) => r.name.toLowerCase() === 'milk').length === 1 &&
-      list.length === 2 &&
-      (await text(page, '.fr-toast')).includes(t.list.raised('MILK'))
-    );
-  });
+  // The toast names the entry as it is on the list, not as typed (issue 103).
+  await add(page, t, 'MILK', { toast: t.list.raised('Milk') });
+  await ok(
+    run,
+    'adding the same name in another spelling raises the one entry, and the toast names it as listed',
+    async () => {
+      const list = await rows(page);
+      const milk = list.filter((r) => r.name.toLowerCase() === 'milk');
+      return (
+        milk.length === 1 &&
+        list.length === 2 &&
+        (await text(page, '.fr-toast')).includes(t.list.raised(milk[0].name)) &&
+        milk[0].name !== 'MILK'
+      );
+    },
+  );
 
   // Ticking and a reload.
   await rowOf(page, 'Bread').locator('.tick').check();

@@ -40,3 +40,19 @@ export function worstStatus(statuses: readonly (SyncStatus | undefined)[]): Sync
   }
   return worst;
 }
+
+/** What the toast with the details offers beside the words. */
+export type DetailsAction = 'set-up' | 'sync-now' | 'none';
+
+/**
+ * A space on this device only has nothing to sync with: its details offer setting sync up (when
+ * the app names the space), never Sync now. Every other state offers the app's Sync now, if it
+ * has one.
+ */
+export function detailsAction(
+  state: SyncDisplay,
+  offers: { setUp: boolean; syncNow: boolean },
+): DetailsAction {
+  if (state === 'local') return offers.setUp ? 'set-up' : 'none';
+  return offers.syncNow ? 'sync-now' : 'none';
+}

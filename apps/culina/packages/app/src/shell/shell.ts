@@ -145,13 +145,14 @@ export const mountShell = (root: HTMLElement): Shell => {
   } catch {
     // Not offered: the place is then noted after the browser's own scroll.
   }
-  // The real height of the bottom bar (German labels take two lines): what sticks above it, and the
-  // toast, sit on top of it, not behind it.
-  const measureNav = (): void =>
-    document.documentElement.style.setProperty(
-      '--nav-real-h',
-      `${nav.element.getBoundingClientRect().height}px`,
-    );
+  // The real height of the bottom bar: what sticks above it, and the toast, sit on top of it, not
+  // behind it.
+  const measureNav = (): void => {
+    const box = nav.element.getBoundingClientRect();
+    document.documentElement.style.setProperty('--nav-real-h', `${box.height}px`);
+    // The rail's width from 720 px: it grows where a word needs it; the toast stands beside it.
+    document.documentElement.style.setProperty('--nav-real-w', `${box.width}px`);
+  };
   measureNav();
   if (typeof ResizeObserver === 'function') new ResizeObserver(measureNav).observe(nav.element);
   let shown: { route: Route; param: string | undefined; action: Action | undefined } | undefined;
@@ -175,7 +176,8 @@ export const mountShell = (root: HTMLElement): Shell => {
    * A screen draws parts of itself again once the catalogue is read, just after it is shown (the
    * dish screen, Cook's list); the link given the focus on the way back may go with them, and the
    * focus to the page. For a second, or until the next key or tap, the link of the same address
-   * that is drawn in its place takes the focus back.
+   * that is drawn in its place takes the focus back; a button (no address) is found again by its
+   * words (the dish's "Instead", issue 102).
    */
   let stopKeeping: (() => void) | undefined;
   const keepFocus = (first: HTMLElement): void => {
@@ -183,7 +185,16 @@ export const mountShell = (root: HTMLElement): Shell => {
     if (typeof MutationObserver !== 'function') return;
     let link = first;
     const href = link.getAttribute('href');
+    // A button's words: its text and its aria-label. An icon button without either is not
+    // looked for, or the nearest other icon button would take the focus.
+    const wordsOf = (node: Element): string =>
+      `${node.getAttribute('aria-label') ?? ''}\n${node.textContent?.trim() ?? ''}`;
+    const words = wordsOf(first);
     const top = pageTop(link);
+    const alike = (node: Element): boolean =>
+      href === null
+        ? words !== '\n' && node.tagName === first.tagName && wordsOf(node) === words
+        : node.getAttribute('href') === href;
     const observer = new MutationObserver(() => {
       const active = document.activeElement;
       if (active === link) return;
@@ -192,8 +203,8 @@ export const mountShell = (root: HTMLElement): Shell => {
       // Moved or drawn anew: the same element, or the link of the same address nearest its place.
       const again = link.isConnected
         ? link
-        : [...main.querySelectorAll('a[href]')]
-            .filter((a) => a.getAttribute('href') === href && a.getClientRects().length > 0)
+        : [...main.querySelectorAll(FOCUSABLE)]
+            .filter((a) => alike(a) && a.getClientRects().length > 0)
             .sort((a, b) => Math.abs(pageTop(a) - top) - Math.abs(pageTop(b) - top))[0];
       if (!(again instanceof HTMLElement)) return;
       link = again;
@@ -302,7 +313,7 @@ export const mountShell = (root: HTMLElement): Shell => {
       // The default is noted too: back to a dish opened by address from another destination must
       // not take that one.
       if (dish && marked !== undefined) markNavFrom(marked);
-      nav.setCurrent(route, marked);
+      nav.setCurrent(marked);
       // After the screen is drawn: a dish screen marks its entry first (list-return.ts).
       entry = markEntry();
       if (place !== undefined) {

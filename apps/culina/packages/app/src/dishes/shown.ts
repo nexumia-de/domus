@@ -9,11 +9,14 @@ import type { Lookup } from '../characters/classes';
 import type { NounOf } from '../classics/amounts';
 import { cookView, type StepView } from '../classics/cook-view';
 import { dishView } from '../classics/dish-view';
+import { tasteStep } from '../classics/framework-view';
 import type { ComponentView, DishView, LineView, NameOf } from '../classics/dish-view';
 import { nutritionView, ownNutritionView } from '../classics/nutrition-view';
 import type { NutritionViewResult } from '../classics/nutrition-view';
 import { dishParts, partSteps, type DishCookOptions } from '../components/steps-view';
 import type { DishRecord, Notebook } from '../records';
+import { strings } from '../strings';
+import { TASTE_EFFECTS_TABLE } from '../taste/table';
 import { dishRaw, expandSlot, type DishRaw } from './raw';
 import { slotRows, type SlotRow } from './slots';
 
@@ -95,6 +98,17 @@ export function shownOfClassic(classic: Classic, portions: number, ctx: ShownCon
   );
   const entry = entryOfClassic(classic, ctx.lookup, ctx.lang);
   const { view } = shown;
+  const cooked = steps.ok ? steps.steps : [];
+  // A frame ends with "Taste and adjust", after the steps of its parts (classics/framework-view.ts).
+  const taste = tasteStep(
+    classic,
+    view.components,
+    cooked,
+    ctx.lang,
+    TASTE_EFFECTS_TABLE,
+    (id) => ctx.lookup(id)?.parentId,
+    strings.classics.framework.tasteStep,
+  );
   return {
     ok: true,
     dish: {
@@ -109,7 +123,7 @@ export function shownOfClassic(classic: Classic, portions: number, ctx: ShownCon
       portions: view.portions,
       components: view.components,
       slots: view.slots,
-      steps: steps.ok ? steps.steps : [],
+      steps: taste === undefined ? cooked : [...cooked, taste],
       nutrition: nutritionView(classic, portions, ctx.lang, ctx.nameOf, ctx.lookup),
       source: view,
       entry,

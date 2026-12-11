@@ -7,7 +7,7 @@
 // notebook stands under "Put together", a kept dish that is no frame in its course, and a kept pizza
 // stays beside the shipped one under the filter "Cheesy". Chromium at 360 px; no
 // screen reader, no real phone, no own dish without a course (test/browse-groups.test.ts has it).
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, inSheet, openSheet, watch } from './harness.mjs';
 import { formReady, layout, open } from './editor-helpers.mjs';
 
 const headings = (page) => page.locator('.dish-group-heading').allInnerTexts();
@@ -15,8 +15,7 @@ const hashOf = (page) => new URL(page.url()).hash;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const tidy = (texts) => texts.map((t) => t.replace(/\s+/g, ' ').trim());
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
+  await openSheet(page);
 };
 
 const TEXT = {
@@ -149,6 +148,7 @@ const oneLanguage = async (browser, server, lang) => {
   // The place in the list on the way back is e2e/list-place.mjs's.
   await openFilter(page);
   await page.getByLabel(t.course, { exact: true }).selectOption({ label: t.mainOption });
+  await closeSheet(page);
   const row = page.locator('.dish-group').nth(1).locator('.dish-row').first();
   const name = await row.locator('.entry-name').innerText();
   await row.click();
@@ -161,7 +161,9 @@ const oneLanguage = async (browser, server, lang) => {
       (await page.getByLabel(t.course, { exact: true }).inputValue()) === 'main',
     `${label}: back from ${name}, Cook in the same two groups under the same filter`,
   );
-  await page.getByLabel(t.course, { exact: true }).selectOption({ label: t.anyCourse });
+  await inSheet(page, () =>
+    page.getByLabel(t.course, { exact: true }).selectOption({ label: t.anyCourse }),
+  );
   check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
   await context.close();
 };

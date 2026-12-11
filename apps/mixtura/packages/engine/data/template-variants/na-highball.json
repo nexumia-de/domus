@@ -9,7 +9,7 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "tea, tisane or a non-alcoholic distillate"
+      "note": "2 oz (60 ml) tea, tisane or a non-alcoholic distillate"
     },
     {
       "id": "bitter",
@@ -17,18 +17,19 @@
       "minParts": 0.25,
       "maxParts": 2,
       "optional": true,
-      "note": "non-alcoholic aperitif: the spritz; the band is chosen, not sourced"
+      "note": "a non-alcoholic aperitif, which makes it a spritz. Band chosen here, not from a source."
     },
     {
       "id": "mixer",
       "role": "lengthener",
       "minParts": 4,
       "maxParts": 6,
-      "note": "soda, tonic, ginger beer; a ferment adds ethanol"
+      "note": "4 to 6 oz (120 to 180 ml) soda, tonic or ginger beer; a fermented one such as kombucha adds alcohol"
     }
   ],
   "slotEvidence": "assumption",
   "method": "build",
+  "ratioSource": "as the Highball, Cocktail Codex, ch. 5",
   "usual": {
     "sugar": {
       "min": 0,
@@ -45,5 +46,5 @@
     "licence": "AGPL-3.0-or-later",
     "note": "Assumption, unverified: no source says that these ratios or ranges fit a drink without ethanol; see docs/templates.md#variants-by-alcohol-class."
   },
-  "notes": "Highball with an optional bitter slot, so that a spritz (aperitif plus lengthener) and a shrub drink (the shrub as base) match without a template of their own. No ABV range. A ferment as lengthener raises the ABV (kombucha 0 to 3.62 % observed, docs/non-alcoholic.md), so such a drink is classified by its computed ABV."
+  "notes": "The Highball without alcohol. The optional bitter slot takes a non-alcoholic aperitif, which makes a spritz; a shrub drink puts the shrub in the base slot. It has no ABV range. A ferment such as kombucha as lengthener adds some alcohol, so such a drink is placed by its computed ABV."
 }

@@ -19,7 +19,7 @@ const context = await browser.newContext({ viewport: { width, height } });
 const page = await context.newPage();
 
 await page.goto(site.url, { waitUntil: 'load' });
-await page.locator('nav.nav').waitFor();
+await page.locator('nav.fr-nav').waitFor();
 await page.evaluate(() => navigator.serviceWorker.ready);
 await page.reload({ waitUntil: 'load' });
 await page.waitForFunction(() => navigator.serviceWorker.controller !== null);

@@ -20,12 +20,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-h1 {
-  margin: 0 0 var(--sp-3);
-  font-size: var(--fs-xl);
-  line-height: 1.25;
-}
-
 h2 {
   margin: var(--sp-5) 0 var(--sp-2);
   font-size: var(--fs-lg);
@@ -51,7 +45,6 @@ hr {
   border-top: 1px solid var(--divider);
 }
 
-h1:focus,
 h2:focus,
 main:focus {
   outline: none;
@@ -60,18 +53,6 @@ main:focus {
 :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
-}
-
-/* For assistive technology and the outline only: on the page, not on the screen. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .skip-link {

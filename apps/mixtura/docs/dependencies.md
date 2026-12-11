@@ -62,9 +62,10 @@ pinned; Dependabot updates it).
 
 | Package    | Version | Licence           | Use                                                                                                                                             |
 | ---------- | ------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wrangler` | 4.158.0 | MIT OR Apache-2.0 | Deploys `packages/app/dist` to Cloudflare Workers static assets (`wrangler.jsonc`, [deployment](deployment.md)); nothing of it ships in the app |
+| `wrangler` | 4.171.0 | MIT OR Apache-2.0 | Deploys `packages/app/dist` to Cloudflare Workers static assets (`wrangler.jsonc`, [deployment](deployment.md)); nothing of it ships in the app |
 
-Licence read from `package.json` of the published 4.158.0 package
+Licence read from `package.json` of the published 4.158.0 package, read
+again for 4.171.0 on 2026-12-07
 (`"license": "MIT OR Apache-2.0"`); the package has no licence file, the texts
 are `LICENSE-MIT` and `LICENSE-APACHE` in the root of `cloudflare/workers-sdk`
 (read on `main`). It is a tool that runs in CI and ships no code into the

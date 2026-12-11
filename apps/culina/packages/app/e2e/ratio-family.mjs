@@ -35,7 +35,7 @@ export const family = async (browser, origin) => {
   const problems = watch(context, origin);
   const page = await context.newPage();
   await page.goto(`${origin}/?no-sw#/ratios/roux`);
-  await heading(page, 'Roux');
+  await heading(page, 'Roux with clarified butter');
 
   // roux -> roux-whole-butter -> back
   check(
@@ -58,8 +58,9 @@ export const family = async (browser, origin) => {
   );
   check(
     (await page.locator('.family h3').allTextContents()).join() === 'Variation of' &&
-      (await page.locator('.family .family-link').allTextContents()).join() === 'Roux',
-    `${label}: the variation card shows "Variation of Roux"`,
+      (await page.locator('.family .family-link').allTextContents()).join() ===
+        'Roux with clarified butter',
+    `${label}: the variation card shows "Variation of Roux with clarified butter"`,
   );
   await page.locator('.calc input.field').fill('500');
   check(
@@ -72,7 +73,7 @@ export const family = async (browser, origin) => {
     `${label}: the variation shows its source as author, title and page, no repository path`,
   );
   await page.goBack();
-  await heading(page, 'Roux');
+  await heading(page, 'Roux with clarified butter');
   check(page.url().endsWith('#/ratios/roux'), `${label}: back returns to roux`);
 
   // bread-dough-ratio -> bread-dough-bakers-percent
@@ -104,7 +105,7 @@ export const family = async (browser, origin) => {
   await heading(page, 'Bread dough, ratio');
   check(page.url().endsWith('#/ratios/bread-dough-ratio'), `${label}: back returns to the root`);
 
-  // The list shows each family under its root
+  // The list shows each family under its own name, root first
   await page.goto(`${origin}/?no-sw#/ratios`);
   await heading(page, 'Ratios');
   const groups = await page.evaluate(() =>
@@ -119,11 +120,11 @@ export const family = async (browser, origin) => {
   check(
     same(groups, [
       [
-        'Bread dough, ratio',
+        'Bread dough',
         ['Bread dough, ratio', "Bread dough, baker's percentages"],
         '100 : 60 : 3 : 2',
       ],
-      ['Roux', ['Roux', 'Roux with whole butter'], '1 : 1'],
+      ['Roux', ['Roux with clarified butter', 'Roux with whole butter'], '1 : 1'],
     ]),
     `${label}: list groups variations under the root, short ratio from the resolved parts ${JSON.stringify(groups)}`,
   );

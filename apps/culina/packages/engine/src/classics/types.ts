@@ -139,6 +139,36 @@ export type ClassicSource = CitedSource | OwnSource;
  */
 export type ClassicKind = 'base' | 'dish';
 
+/** Where a question's answer was read: a work, the place in it and the sentence it rests on. */
+export interface QuestionSource {
+  title: string;
+  place: string;
+  url?: string;
+  licence?: string;
+  sentence: string;
+}
+
+/**
+ * What a frame says around its slots (docs/classic-format.md, What a frame says): composed by the
+ * build from the frame file, by slot index and component id.
+ */
+export interface ClassicFramework {
+  /** Per slot (index into `slots`): what it brings and the technique its work uses. */
+  why?: readonly { slot: number; text: I18nText; technique?: string }[];
+  /** The last step "Taste and adjust": the levers (taste effects) and what to do, with amounts. */
+  taste?: { levers: readonly string[]; text: I18nText };
+  /** Named fillings: per slot index the component that fills it; other slots keep the shipped one. */
+  combinations?: readonly {
+    name: I18nText;
+    choose: readonly { slot: number; component: string }[];
+  }[];
+  /** Questions with answers, each the app's judgement or from a named source. */
+  questions?: readonly (
+    | { question: I18nText; answer: I18nText; judgement: true; source?: undefined }
+    | { question: I18nText; answer: I18nText; source: QuestionSource; judgement?: undefined }
+  )[];
+}
+
 export interface Classic {
   id: string;
   kind?: ClassicKind;
@@ -160,4 +190,6 @@ export interface Classic {
   settled: readonly Settled[];
   check: { method: 'page-image' | 'second-edition' | 'second-reader'; note: string };
   note?: I18nText;
+  /** A frame only: why each slot is there, taste and adjust, combinations, questions. */
+  framework?: ClassicFramework;
 }

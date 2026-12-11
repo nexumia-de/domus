@@ -13,12 +13,14 @@ import {
   testGithub,
 } from '@nexumia-de/hospes';
 import {
+  accentCss,
   addStyle,
   applyStyle,
   filePrefs,
   gioFiles,
   type CreateDeps,
   installWebPlatform,
+  keepFocusOff,
   randomBytes,
   installReport,
   reportIssueUrl,
@@ -56,9 +58,12 @@ const application = new Adw.Application({
   flags: Gio.ApplicationFlags.DEFAULT_FLAGS,
 });
 
-// The app's whole stylesheet: controls a finger taps are at least 44 px (the toolkit's
-// rule); libadwaita draws buttons and fields lower than that.
-const STYLE = '.emptio-target { min-height: 44px; min-width: 44px; }';
+// The app's whole stylesheet: its own accent colour (Green, the same as the web app's, white on
+// it) and controls a finger taps at least 44 px (the toolkit's rules); libadwaita draws
+// buttons and fields lower than that.
+const STYLE = `${accentCss('#1f6b4a')}
+.emptio-target { min-height: 44px; min-width: 44px; }
+`;
 
 application.connect('activate', () => {
   const open = application.get_active_window();
@@ -187,8 +192,9 @@ application.connect('activate', () => {
     return false;
   });
   window.present();
-  // No text field has the focus when the window opens, so no keyboard covers the list.
-  window.set_focus(null);
+  // No text field has the focus when the window opens or a page is pushed, so no keyboard
+  // covers the page.
+  keepFocusOff(window, nav);
   void app.load();
 });
 
