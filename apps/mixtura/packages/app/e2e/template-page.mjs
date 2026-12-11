@@ -1,7 +1,8 @@
 /* global document, getComputedStyle -- in functions the page runs */
 // The template page at 320 and 360 px and at desktop size (issue 96): on every
 // template the parts of a slot stay on one line inside the card, and no text
-// above the list of drinks carries a field name or a docs path.
+// above the list of drinks carries a field name or a docs path; every page
+// names the source of its ratios (issue 158).
 //
 //   node e2e/template-page.mjs
 import { launch } from './browser.mjs';
@@ -32,6 +33,11 @@ const findings = () => {
     const hit = card.innerText.match(code);
     if (hit) out.push(`code in the text: "${hit[0]}"`);
   }
+  const ratios = [...document.querySelectorAll('.slots-card .meta dt')].find(
+    (dt) => dt.textContent === 'Ratios from',
+  );
+  if (!/Cocktail Codex, ch\. [1-6]/.test(ratios?.nextElementSibling?.textContent ?? ''))
+    out.push('no source of the ratios');
   return out;
 };
 
@@ -62,7 +68,7 @@ if (problems.length > 0) console.log(problems.join('\n'));
 expect(pages >= 3 * 10, `all ten templates at ${sizes.length} sizes (${pages} pages)`);
 expect(
   problems.length === 0,
-  'the parts of every slot stay on one line and no template text reads as code',
+  'the parts of every slot stay on one line, no template text reads as code and every page names the source of its ratios',
 );
 await browser.close();
 await site.close();

@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-08: review of pull request 176 (Mixtura: template slot notes for people, and the page names its source, issue 158)
+
+- **Written by**: one agent (Claude Code): the slot notes of the six templates and four variants, the template field `ratioSource` (schema, type, data model) shown as "Ratios from", the moved reasons in `apps/mixtura/docs/templates.md`, the engine test, the e2e checks in `template-page.mjs` and `browse.mjs`, the variant vectors, the screenshots and docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 158 and the rules; every new nominal amount against its slot's band (2 oz of base = 2 parts) and against the nominal specs of the Evidence table; that every removed reason is in `templates.md`; `npm run check:mixtura`; `e2e/template-page.mjs` (30 pages) and `e2e/browse.mjs` at 360 × 720; the screenshots `app-template-detail-*` and `app-template-source-*` looked at.
+- **Findings, fixed**: `low-stirred`'s optional modifier slot got a new note without "Band chosen here, not from a source.", although its band 0.5 – 2 is not the Martini's and has no source. New test "the note of an optional slot says that its band is chosen here" fails on a051afa4 and passes after (see the [Mixtura log](../apps/mixtura/docs/log.md)).
+- **Findings, left**: a variant suggestion now quotes "2 oz (60 ml)" for the new base even when the drink's own base is another amount (named in the pull request).
+- **Not verified by anyone**: a bartender reading the notes, a phone, a screen reader, German (the web app is English only).
+
 ## 2026-12-07: review of pull request 154 (Culina: what a frame says, issue 71)
 
 - **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of the pull request: the diff against issue 71 and the rules; main merged in (conflicts only in the two logs); `check:culina`; `npm run e2e -w @culina/app`; the screenshots retaken and looked at (360 px light, dark and German, 1000 px); every frame's taste text, combinations and questions read against the recipe files they speak of (amounts, times, temperatures, the levers).

@@ -111,6 +111,10 @@ export function templateVM(model: BrowseModel, template: Template): TemplateVM {
     const glass = model.vocabulary.glasses.find((g) => g.id === template.glass)?.name;
     meta.push({ label: strings.templates.glass, value: glass ?? template.glass });
   }
+  // Every ratio names its source: the short line, not the full citation of `source` (#158).
+  if (template.ratioSource) {
+    meta.push({ label: strings.templates.ratioSource, value: template.ratioSource });
+  }
   const ranges: RangeVM[] = [];
   for (const spec of RANGES) {
     const range = template.usual?.[spec.key];

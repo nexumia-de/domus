@@ -14,6 +14,8 @@ export interface Template extends General.Template<Role> {
   /** Variant for drinks of this alcohol class; needs `parentId` (docs/templates.md#variants-by-alcohol-class). */
   alcohol?: 'none' | 'low';
   glass?: Id;
+  /** Where the slot ratios come from, in a few words for the template page; the full citation is `source`. */
+  ratioSource?: string;
   usual?: { abv?: Range; sugar?: Range; acid?: Range; evidence?: TemplateEvidence };
 }
 
