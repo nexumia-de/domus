@@ -47,7 +47,6 @@ export const stockStrings = {
   staplesGoneAgain: (name: string): string => `${name} is gone again.`,
   staplesBackAgain: (name: string): string => `${name} is there again.`,
   otherHeading: 'Other things',
-  staplesOfferText: 'Set up once what you always have, so ideas only ask for the fresh things.',
   staplesOfferGo: 'Set up your staples',
   staplesOfferLater: 'Not now',
   undo: 'Undo',

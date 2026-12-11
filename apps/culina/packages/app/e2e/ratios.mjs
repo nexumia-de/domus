@@ -44,8 +44,8 @@ const phone = async (browser, origin, label) => {
   );
   const heads = await page.locator('.family-group h2').allTextContents();
   check(
-    heads.join('|') === 'Bread dough, ratio|Roux',
-    `${label}: only the two families of the seed have a heading, named after the root (${heads.join('|')})`,
+    heads.join('|') === 'Bread dough|Roux',
+    `${label}: only the two families of the seed have a heading, named after what they make (${heads.join('|')})`,
   );
   check(
     (await page.locator('.family-group').count()) === seed.length - 2,

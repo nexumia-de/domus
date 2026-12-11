@@ -9,24 +9,26 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "tea, tisane or a non-alcoholic distillate"
+      "note": "2 oz (60 ml) tea, tisane or a non-alcoholic distillate"
     },
     {
       "id": "sweet",
       "role": "sweet",
       "minParts": 0.25,
-      "maxParts": 1
+      "maxParts": 1,
+      "note": "1/2 oz (15 ml) syrup"
     },
     {
       "id": "foam",
       "role": "texture",
       "minParts": 0.75,
       "maxParts": 3,
-      "note": "aquafaba in place of the egg"
+      "note": "aquafaba in place of the egg, about 1 1/2 oz (45 ml)"
     }
   ],
   "slotEvidence": "assumption",
   "method": "shake",
+  "ratioSource": "as the Flip, Cocktail Codex, ch. 6",
   "usual": {
     "sugar": {
       "min": 5.9,

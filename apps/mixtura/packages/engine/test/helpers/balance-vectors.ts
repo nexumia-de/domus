@@ -24,6 +24,7 @@ export interface Flags {
   dilution_unavailable?: string;
   estimated?: boolean;
   estimated_ids?: string[];
+  measured_ids?: string[];
   excluded_ids?: string[];
   excluded_reasons?: string[];
   dilution?: Record<string, unknown>;

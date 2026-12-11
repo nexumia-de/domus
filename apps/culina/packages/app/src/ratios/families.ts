@@ -1,11 +1,11 @@
 // Families of ratio templates: grouping by the root of the lineage, and the relatives of one template.
 import { resolveTemplate, templateAncestors, templateChildren } from '@culina/engine';
 import type { RatioTemplate } from '@culina/engine';
-import { templateName } from './names';
+import { familyName } from './names';
 
 export interface Family {
   rootId: string;
-  /** The root's name. */
+  /** The family's own name for a shipped family, otherwise the root's name. */
   name: string;
   /** The root first, then its variations in the order of the input. */
   members: RatioTemplate[];
@@ -27,7 +27,7 @@ export const groupFamilies = (templates: readonly RatioTemplate[]): Family[] => 
   }
   return [...groups].map(([rootId, members]) => ({
     rootId,
-    name: templateName(byId.get(rootId) ?? members[0] ?? { id: rootId, name: rootId }),
+    name: familyName(byId.get(rootId) ?? members[0] ?? { id: rootId, name: rootId }),
     members: [...members.filter((m) => m.id === rootId), ...members.filter((m) => m.id !== rootId)],
   }));
 };

@@ -60,7 +60,8 @@
         "basis": "assumption",
         "evidence": "assumption"
       },
-      "excluded_ids": ["soda"]
+      "excluded_ids": ["soda"],
+      "measured_ids": ["whiskey"]
     }
   },
   "tolerance": 0.0001,

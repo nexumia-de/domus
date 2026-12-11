@@ -77,7 +77,11 @@ language); the drinks' and ingredients' names are the built-in data's own
   subtitle), method, glass, garnish and notes, and the balance as the
   engine's numbers: alcohol by volume after dilution (undiluted without a
   method), sugar per 100 ml, acid, volume. An unknown figure says "No
-  figure"; lines the figures do not count are named. No verdict.
+  figure"; when no line has an acid value the acid row is left out for
+  the caption "Acid is not known for these ingredients." (German "Die
+  Säure dieser Zutaten ist nicht bekannt.", issue 101, `noLineHas` of
+  `@mixtura/app/core`); lines the figures do not count are named. No
+  verdict.
 - **Bottles**: one group per kind of ingredient with a switch per
   ingredient and "n of m in stock"; a search shows the matching
   ingredients as one list. A switch writes the stock record of the shown

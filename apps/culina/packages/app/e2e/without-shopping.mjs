@@ -6,7 +6,7 @@
 // directory) keeps a picture of each state. Not proved here: a frame that gets another filling
 // (test/without-shopping.test.ts; no shipped frame is covered by the preselection), the random
 // pick, a real phone, a synced storage, the wording by a native reader.
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, openSheet, watch } from './harness.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { stockItems, stockRecords } from './stock-helpers.mjs';
 
@@ -61,8 +61,7 @@ const load = async (page, origin, hash) => {
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
+  await openSheet(page);
 };
 const fits = async (page, label) => {
   const o = await overflow(page);
@@ -114,8 +113,10 @@ const run = async (browser, origin, lang, shots) => {
   await page.getByText(t.none).waitFor();
   check((await keys(page)).length === 0, `${label}: with no staples no dish is found (control)`);
   check(
-    (await page.locator('.dish-filter-summary-choices').innerText()) === t.choice,
-    `${label}: the folded filter names the choice`,
+    (await page.locator('.filter-chip-noShopping .filter-chip-name').innerText()).startsWith(
+      t.choice,
+    ),
+    `${label}: the choice stands as a chip under the search`,
   );
   await page.locator('.dish-filter-staples').scrollIntoViewIfNeeded();
   await fits(page, `${label}: the choice with no staples`);
@@ -153,6 +154,7 @@ const run = async (browser, origin, lang, shots) => {
   await shot('found');
 
   // A dish opened and the way back: the same list. Then the choice let go: every dish again.
+  await closeSheet(page);
   await page.locator('.dish-rows li[data-key="shipped:gohan"] a').click();
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.goBack();

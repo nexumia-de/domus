@@ -56,8 +56,11 @@ URL `#/templates/<id>`; pushed on Templates.
   note under them in the small size (optional slots start with "optional"
   and say that their band is chosen here, not from a source); on a card at
   least 480 px wide the rows line up as three columns, note beside the
-  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). Then method
-  and glass; the **usual ranges** (ABV, sugar, acid after dilution) drawn
+  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). The notes
+  say what goes in the slot and a nominal amount, for people
+  ([#158](https://github.com/nexumia-de/domus/issues/158)). Then method,
+  glass and "Ratios from" with the short source of the ratios
+  ("Cocktail Codex, ch. 3 (Daiquiri)"); the **usual ranges** (ABV, sugar, acid after dilution) drawn
   as bands with the numbers and one sentence on their basis for people
   ("The slot bands and the usual ranges are the app's assumption, not yet
   checked against a source."), built from the evidence fields; the
@@ -93,8 +96,10 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   Filters button with the count of active filters; active filters as
   chips below (each removable with one tap); the list. Row: name,
   template and ABV after dilution on the second line, and at the end a
-  tag: **Can make** with a check, or "Missing X" (one missing
-  ingredient named; "Missing 3" when more). Sorted by name; the sort
+  muted status (text, no border or fill: it cannot be tapped):
+  **Can make** with a check in the accent, or "Missing X" (one missing
+  ingredient named; "Missing 3" when more). With the filter "Can make
+  now" or "With a substitute" on, no row says it. Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.
@@ -237,9 +242,15 @@ What the first build does and where it differs from the text above;
 the real seed data (296 ingredients, 635 drinks, 107 of them with a
 template) forced some of it.
 
-- **Seed honesty.** Acid is unknown for every seed drink, so the acid
-  block and the sugar-to-acid line show "No figure" and name the
-  ingredients without a value; 528 drinks match no template, so "No
+- **Seed honesty.** Acid is known only where an ingredient has a value
+  ([own property values](seed-data.md#own-property-values), issue 101:
+  lemon, lime, orange and grapefruit juice read from a source; spirits
+  and simple syrup assumed 0). A figure without a value on some lines
+  shows "No figure" and names only those lines, for sugar to acid per
+  value ("Cointreau and Cranberry juice have no acid value"); when no
+  line has an acid value the acid block and the sugar-to-acid line are
+  left out for one line "Acid is not known for these ingredients."
+  ([screenshot](screenshots/app-spec-acid-unknown-360x720.png)); 528 drinks match no template, so "No
   template" is a normal state: the values are shown, no band, no position
   word, the note "This drink fits none of the templates. That is a normal
   state." Nineteen drinks have no method the model knows (none, layer, muddle, and others):

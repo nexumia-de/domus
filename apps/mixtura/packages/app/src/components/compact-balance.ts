@@ -18,6 +18,8 @@ export function compactBar(items: readonly CompactItem[]): HTMLElement {
       role: 'status',
       'aria-label': swapStrings.compact,
       'data-compact': '',
+      // A drink without amounts has no figures: the panel says so, the bar stays away.
+      hidden: items.length === 0,
     },
     ...items.map((item) => {
       const icon = item.positionShort ? ICON[item.positionShort as keyof typeof ICON] : undefined;

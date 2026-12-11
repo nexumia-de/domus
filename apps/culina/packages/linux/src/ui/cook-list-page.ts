@@ -170,20 +170,14 @@ export function cookListPage(ui: Ui, menu: any): Page {
     if (noDates) note.append(text(s.cook.useUpNoDates, 'dim-label'));
     note.set_visible(noDates);
     if (cook.noStock) {
-      // "Only with what I have" with nothing ticked: the way to tick, not an empty list.
-      // Compact, so that the way to tick stays on a phone's first screen under the choices.
+      // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.
+      // The way to tick is the bar's "Stock" right below; a second button for it here
+      // was one too many (issue 103).
       const none = new Adw.StatusPage({
         title: s.cook.emptyNothingTicked,
         icon_name: 'edit-find-symbolic',
         css_classes: ['compact'],
       });
-      const tick = new Gtk.Button({
-        label: s.cook.tickLink,
-        halign: Gtk.Align.CENTER,
-        css_classes: ['pill', 'culina-target'],
-      });
-      tick.connect('clicked', openStock);
-      none.set_child(tick);
       results.append(none);
       return;
     }

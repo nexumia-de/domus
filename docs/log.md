@@ -5,6 +5,14 @@
 - **Creation**: [words](design.md#words), the glossary of what several apps show: space / Raum, storage / Speicher, stock / Vorrat, in stock / im Vorrat, can make / machbar, each with the spellings it replaces, and `npm run words` (`scripts/check-words.mjs`, in `npm run check` and CI's `root-checks`), which reads that table and fails when a string file still uses one ([development](development.md#words)). The texts follow it: German "Space" is "Raum" in Emptio (web and native), Culina (web and native), Mixtura's native app and the shared native pieces (`packages/gjs`); Culina's stock is "Stock" (was "What is there") on the web and natively; Mixtura says "Can make" (was "Makeable") and "in stock" (was "at hand", natively also "im Vorrat" for "im Haus"). The logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
 - **Update** (review): the check also reads the strings inside a template literal's `${…}` (a plural in a ternary, a nested template), pinned by `scripts/check-words.test.mjs`, which `npm run words` runs first ([review](reviews.md#2026-12-07-review-of-pull-request-166-one-word-for-one-thing-space-and-stock-issue-100)).
 
+## 2026-12-07
+
+- **Update**: `actions/setup-node` 7.2.0 (pull request 148). Dependabot's `github-actions` entry also watches the composite actions in `.github/actions/` (`directories`), whose `setup-node` pin it had left at 7.1.0.
+
+## 2026-12-08 (design polish, issue 103)
+
+- **Update**: the small things of the design review of 2026-12-01 in Mixtura, Emptio, Household and the native apps ([issue 103](https://github.com/nexumia-de/domus/issues/103)): details in the logs of [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Culina](../apps/culina/docs/log.md) and [Household](../apps/domus/docs/log.md).
+
 ## 2026-12-07 (issue 99)
 
 - **Update**: Household is on the shared frame (step 12 of the [shared shell](decisions/shared-shell.md)): the frame's header with title, back and the gear, a Settings page with language, theme, About and Report a problem; no footer. [Household's log](../apps/domus/docs/log.md).
@@ -20,6 +28,7 @@
 
 ## 2026-12-06
 
+- **Update**: the owner chose (a) for D5: Culina draws "Erase everything on this device" in `--danger`, and nothing else; the question moved to "Decided by the owner" and the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md).
 - **Update**: CI is faster (`.github/workflows/ci.yml`). Mixtura's browser scripts and its slow-device pass run in three jobs each instead of one (9.4 and 8.2 minutes were the longest jobs of a run on `main`); `culina-e2e`, `emptio-e2e` and `domus-e2e` start together with their app's check instead of after it, which was the longest path of a Culina pull request; a newer push to a pull request cancels its running checks; every job has a time limit of 30 minutes (one run had hung for six hours).
 - **Update**: the toolkit's reusable release workflow (`.github/workflows/release.yml`, the three native apps) is pinned to v0.10.0 (`3cf8d3f`, before v0.8.1), the tag the app repositories use now.
 - **Update**: Culina's web app is on the shared frame (issue 49, step 3 of the [shared shell](decisions/shared-shell.md)): header with the page's title, back in the header, the frame's toast and sync icon; the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md), [frame](../packages/host/docs/frame.md).

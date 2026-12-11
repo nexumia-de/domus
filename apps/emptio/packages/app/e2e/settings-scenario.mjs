@@ -58,13 +58,16 @@ export async function settingsStage(run, { page }) {
       (await page.locator('.choice-name').innerText()) === t.space.home &&
       (await page.locator('.choice-status').innerText()) === t.status.deviceOnly,
   );
-  await ok(run, 'settings: the link to the Household app points at ../', async () => {
-    const link = page.getByRole('link', { name: t.settings.household, exact: true });
-    return (
-      (await link.getAttribute('href')) === '../' &&
-      (await link.evaluate((a) => a.href)) === `${server.origin}/`
-    );
-  });
+  await ok(
+    run,
+    'settings: one link to Household, the space\'s own, not also "Open Household"',
+    async () =>
+      (await page.getByRole('link', { name: t.settings.household, exact: true }).count()) === 0 &&
+      (await page.locator('.choice-link').count()) === 1 &&
+      (await page.locator('.choice-link').evaluate((a) => a.href)).startsWith(
+        `${server.origin}/#/spaces/`,
+      ),
+  );
   await ok(
     run,
     'settings: Categories is a section with a link to the categories page',

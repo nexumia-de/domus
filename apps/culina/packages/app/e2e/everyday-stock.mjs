@@ -8,7 +8,7 @@
 // console error. The egg group counting for the egg, the ratio cards' German names and the role
 // words' capitals are the finder's reasons, kept in test/finder-everyday-stock.test.ts. Not proved
 // here: a real phone, amounts in stock, desktop width.
-import { check, watch } from './harness.mjs';
+import { check, inSheet, watch } from './harness.mjs';
 import { FORBIDDEN, overflow, smallTargets } from './measure.mjs';
 import { stockItems, waitStock } from './stock-helpers.mjs';
 
@@ -102,7 +102,7 @@ export const everydayStock = async (browser, server) => {
   await page.goto(`${origin}/${query}#/cook`);
   await page.getByRole('heading', { level: 1, name: 'Kochen' }).waitFor();
   await page.locator('.dish-row').first().waitFor();
-  await page.getByLabel('Nur mit dem, was da ist').check();
+  await inSheet(page, () => page.getByLabel('Nur mit dem, was da ist').check());
   await page.locator('.dish-row-shipped').first().waitFor();
   const shipped = await page.locator('.dish-row-shipped').count();
   const every = await page.evaluate(

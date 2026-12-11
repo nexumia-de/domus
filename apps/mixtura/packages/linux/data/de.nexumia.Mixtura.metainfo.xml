@@ -39,14 +39,21 @@
   <screenshots>
     <screenshot type="default">
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.0/drinks-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.1/drinks-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.0/drinks-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.1/drinks-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.1" date="2026-12-07">
+      <description>
+        <ul>
+          <li>The buttons next to the search say what they do: "Can make" and "Bottles".</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-11-28">
       <description>
         <ul>

@@ -30,7 +30,7 @@ const check = (good, text, detail = '') => {
 const BAR_BUTTON = [180, 681];
 const BACK_ARROW = [23, 22];
 // Cook: the filter row, the switch "Only with what I have", the order row and its popover's
-// "Use up first", the first dish below the count, and "Tick what you have" with nothing ticked.
+// "Use up first" and the first dish below the count.
 const FILTER_ROW = [180, 85];
 const HAVE_SWITCH = [311, 140];
 const ORDER_ROW = [180, 194];
@@ -39,7 +39,6 @@ const FIRST_DISH = [180, 325];
 // The burgers, the first row of the "Put together" group with the switch off (as of 2026-12-04;
 // FIRST_DISH above is from the flat list and stale, docs/native-linux.md).
 const BURGERS = [180, 365];
-const TICK_WHAT = [180, 529];
 const PLUS = [312, 150];
 const COOK_BACK = [57, 675];
 const COOK_NEXT = [240, 675];
@@ -263,10 +262,11 @@ async function main() {
         (await changedSince(s, start, '21-empty-have')) > 0.1,
         'without stock the switch shows an explanation, not an empty list',
       );
-      await s.click(...TICK_WHAT);
+      // The bar's "Stock" is the one way to tick from here (issue 103).
+      await s.click(...BAR_BUTTON);
       check(
         (await changedSince(s, explained, '22-empty-tick-what')) > 0.1,
-        'Tick what you have opens the stock',
+        'with nothing ticked, Stock in the bar opens the stock',
       );
       check(records(empty).length === 0, 'looking writes no record');
     } finally {

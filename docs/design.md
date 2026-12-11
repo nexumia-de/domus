@@ -181,8 +181,9 @@ display, toast or banner of its own.
   dot or a word beside it, never the fill of the control.
 - **Erasing** something that Undo cannot bring back (all data of an app
   on this device) says what goes and is drawn in `--danger`; everything
-  else acts at once with Undo. Culina has no alarm colour by its own
-  rule; see D5.
+  else acts at once with Undo. In Culina that is "Erase everything on
+  this device" and nothing else: its rule "no alarm colour" stays for
+  amounts, ratios and stock (D5, decided below).
 - **Icon-only buttons** have an accessible name and a tooltip; icons
   are `aria-hidden`. An icon whose meaning is not common (the sync state)
   is explained where it is first met; an entry with no common sign (Emptio's
@@ -250,10 +251,9 @@ issues are sub-issues of [#48](https://github.com/nexumia-de/domus/issues/48),
 which also lists what was found in one app only. A row goes when its issue
 is closed.
 
-| Difference                                                                                                       | Apps   | Issue                                                |
-| ---------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------- |
-| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere | all    | [#51](https://github.com/nexumia-de/domus/issues/51) |
-| Erasing is drawn in `--danger` in Emptio and Household, like any button in Culina                                | Culina | [#56](https://github.com/nexumia-de/domus/issues/56) |
+| Difference                                                                                                       | Apps | Issue                                                |
+| ---------------------------------------------------------------------------------------------------------------- | ---- | ---------------------------------------------------- |
+| Header case for titles and buttons in Mixtura ("Try a Swap") and in "Report a Problem…", sentence case elsewhere | all  | [#51](https://github.com/nexumia-de/domus/issues/51) |
 
 # Questions for the owner
 
@@ -270,7 +270,13 @@ px for all, Mixtura's two panes from 840 px. They are under
 | --- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | D1  | Capitalisation of titles and buttons ([#51](https://github.com/nexumia-de/domus/issues/51)) | Sentence case in the web apps ("Try a swap", "Report a problem…"): three of four apps use it, Android's guidelines ask for it, German has no header case. Mixtura's copy rule changes with it; the native apps keep GNOME's header capitalisation, which their toolkit rules ask for. |
 | D4  | Emptio's green-tinted neutrals                                                              | Keep: the tint is slight and tells the list apart; the accent table above is what the apps share.                                                                                                                                                                                     |
-| D5  | A danger colour in Culina                                                                   | Add `--danger` for "Erase everything on this device" only, as Emptio and Household have it; the rule "no alarm colour" stays for amounts, ratios and stock.                                                                                                                           |
+
+Decided by the owner:
+
+- **D5, a danger colour in Culina** ([#56](https://github.com/nexumia-de/domus/issues/56),
+  2026-12-04): yes, `--danger` for "Erase everything on this device" only,
+  as Emptio and Household have it; the rule "no alarm colour" stays for
+  amounts, ratios and stock.
 
 # Checklist for a screen
 

@@ -5,6 +5,7 @@ import Gtk from 'gi://Gtk?version=4.0';
 import { PRIORITIES } from '@nexumia-de/list';
 import {
   categoriesOf,
+  dayText,
   editEntry,
   originText,
   removeEntries,
@@ -47,12 +48,17 @@ export function entryPage(ui: Ui, id: string): Page {
   const fields = new Adw.PreferencesGroup();
   for (const line of [name, amount, note, pressing, category]) fields.add(line);
 
-  const day = (time: string): string => time.slice(0, 10);
+  /** A day in words: undefined for today. */
+  const when = (at: string): string | undefined => dayText(at, ui.now(), ui.lang);
   // The app a recipe came from by its visible name, as the web entry screen says it.
-  const origins = entry.origins.map((origin) => originText(origin, entry.addedAt, t)).join(' ');
+  const origins = entry.origins
+    .map((origin) => originText(origin, entry.addedAt, t, when))
+    .join(' ');
   const why = new Gtk.Label({
     label:
-      entry.bought === undefined ? origins : `${origins} ${t.entry.boughtOn(day(entry.bought.at))}`,
+      entry.bought === undefined
+        ? origins
+        : `${origins} ${t.entry.boughtOn(when(entry.bought.at))}`,
     wrap: true,
     xalign: 0,
     css_classes: ['dim-label', 'caption'],
@@ -125,7 +131,8 @@ export function entryPage(ui: Ui, id: string): Page {
   });
   const bar = new Gtk.Box({ css_classes: ['toolbar'] });
   bar.append(save);
-  view.add_bottom_bar(bar);
+  // As wide as the content above it on a desktop; the bar itself still spans the window (issue 103).
+  view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
 
   return {
     page,

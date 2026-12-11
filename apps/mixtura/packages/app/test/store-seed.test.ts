@@ -13,7 +13,7 @@ test('the fixture seed validates against the schemas', () => {
 
 test('the assembled seed (what the build ships) has the expected shape and validates', () => {
   const real = parseSeed(JSON.parse(JSON.stringify(assembleSeed())));
-  expect(real.seedVersion).toMatch(/^bar-assistant-[0-9a-f]{7}\+mixtura-2$/);
+  expect(real.seedVersion).toMatch(/^bar-assistant-[0-9a-f]{7}\+mixtura-3$/);
   expect(real.ingredients).toHaveLength(319);
   expect(real.specs).toHaveLength(639);
   expect(real.specs.filter((s) => s.templateId)).toHaveLength(319);
@@ -33,6 +33,12 @@ test('the assembled seed (what the build ships) has the expected shape and valid
   );
   expect(real.vocabulary.methods.length).toBeGreaterThan(3);
   expect(real.attribution?.notice).toContain('Bar Assistant');
+  expect(real.attribution?.notice).toContain('Penniston');
+  const lime = real.ingredients.find((i) => i.id === 'lime-juice');
+  expect(lime).toMatchObject({
+    acid: 4.58,
+    valueSources: { acid: { licence: 'AGPL-3.0-or-later' } },
+  });
   for (const i of real.ingredients) validateEntity('ingredient', i);
   for (const t of real.templates) validateEntity('template', t);
   for (const s of real.specs) validateEntity('spec', s);

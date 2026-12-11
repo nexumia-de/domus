@@ -19,6 +19,7 @@ Plain Node scripts in `tooling/`, exported by the package
 | `seed.mjs`            | `runSeed`: bundles an app's recorded-data script for Node and runs it with the caller's arguments                                                                                                                                                 | the script                                           |
 | `interact-lib.mjs`    | `Session`: a Broadway display (`gtk4-broadwayd`), a private D-Bus session, the app and Chromium through Playwright; clicks by coordinates, typing, screenshots, activating `app.*` actions                                                        | app id, data folder variable, bundle, size, language |
 | `interact-pixels.mjs` | Pixel helpers: a pixel's colour, the height of a coloured run, the share of pixels that differ between two screenshots                                                                                                                            | -                                                    |
+| `interact-rows.mjs`   | The package's own check of `editOnTap` by touch (`npm run interact -w @nexumia-de/gjs`): bundles `src/rows-check.ts`, a window of 30 text fields, and reads its printed scroll position and focus                                                 | - (no app)                                           |
 
 The compile-time constants of an app (`__APP_ID__`, `__VERSION__`,
 `__GITHUB_API__`, and the app's data such as Mixtura's seed) are
@@ -51,7 +52,9 @@ Chromium sends the moves of a touch to the element where it started, and
 Broadway replaces that element when GTK redraws the spot under the
 finger (a row that shows it is pressed), so a drag sent through CDP
 stopped reaching GTK after a few pixels. The first finger is the one GTK
-treats as the pointer, as on a phone. A touch after the double click
+treats as the pointer, as on a phone. `restMs` (900 by default) is the
+wait after the finger leaves; a short one lets the next touch land while
+a flicked list still moves. A touch after the double click
 that maximizes the window is not eaten; a CDP touch was, by Broadway's
 move-resize handling.
 
@@ -65,4 +68,14 @@ leave it, leave the last space (the app makes a new one on this device), and rea
 files after each step; the coordinates are the app's.
 
 Not driven: swipe back, the on-screen keyboard, a real compositor.
-Broadway is not Phosh.
+Broadway is not Phosh. For issue 164 the touches of `editOnTap` were
+also tried by hand on a real Wayland compositor, mutter 48 headless
+(`mutter --headless --wayland --no-x11 --virtual-monitor 360x720`, with
+PipeWire running and Mesa's software renderer), sending touches through
+`org.gnome.Mutter.RemoteDesktop`: a remote-desktop session, a
+screen-cast session tied to it that records the monitor (absolute
+touches name that stream), then `NotifyTouchDown`/`Motion`/`Up`. The
+first touch of the new virtual touchscreen is lost, so send one on the
+header first. Not a check of the repository: it needs those packages
+and is not Phosh either
+([what it showed](platform.md#text-fields-in-a-scrolling-list)).

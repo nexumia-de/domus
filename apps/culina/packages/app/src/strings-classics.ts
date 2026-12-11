@@ -199,6 +199,23 @@ export const classicsStrings = {
     filterOn: (choices: string): string =>
       `Only dishes like your choice under "What you feel like": ${choices}.`,
   },
+  /** What a framework says on a frame's dish screen (docs/behaviour.md#what-a-frame-says). */
+  framework: {
+    /** Heading of the parts and why each is there. */
+    whyHeading: 'What each part brings',
+    /** Before the technique of a part, as a link to its page. */
+    whyTechnique: 'Technique:',
+    /** The last step of a frame, after the steps of its parts. */
+    tasteStep: 'Taste and adjust',
+    /** Above the named combinations, inside "Choose what goes in". */
+    combinationsLabel: 'Combinations that work',
+    /** Heading of the questions. */
+    questionsHeading: 'Questions',
+    /** Under an answer that is the app's judgement. */
+    judgement: 'A judgement of this app, written by an AI model. Nobody has cooked it.',
+    /** Under an answer from a source. */
+    sourced: (source: string): string => `Source: ${source}`,
+  },
 };
 
 // Texts of the "Goes with" section of a dish: ingredients that share flavour molecules with

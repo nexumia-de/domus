@@ -65,6 +65,8 @@ Light over a dark system).
 | `--focus`       | `#1D1A17` | `#F3EFEA` | Focus ring                               |
 | `--error-bg`    | `#F9DCD6` | `#4A1F1A` | The frame's banner for a failed sync     |
 | `--error-text`  | `#7A1C10` | `#FFB4A8` | Text and icon of it                      |
+| `--danger`      | `#A5282C` | `#F08F92` | Erasing everything on this device only   |
+| `--on-danger`   | `#FFFFFF` | `#3A0A0C` | Text on `--danger`                       |
 
 ## Accent: Beet
 
@@ -78,6 +80,18 @@ in the three blocks of `tokens.css` and the two `theme-color` metas,
 `manifest.webmanifest` and the SVG icons (the build does not copy the
 accent to them; `test/manifest.test.ts` checks the metas and the
 manifest against `--bg`).
+
+## Danger: erasing only
+
+`--danger` (the same values as Emptio and Household) draws one thing:
+**Erase everything on this device** in Settings, which Undo cannot bring
+back. The button is outlined in it (`.btn.danger`), the confirmation
+"Erase everything" is filled with it (`.btn.danger.primary`); "Export
+everything" and every other button stay neutral. Amounts, ratios and
+stock keep no alarm colour. The owner chose this on issue 56 (question D5
+of the [root design](../../../docs/design.md#questions-for-the-owner)).
+`test/danger-only-erase.test.ts` fails when another class or rule uses
+it; `e2e/erase-device.mjs` checks the computed colour of the button.
 
 ## Contrast
 
@@ -105,6 +119,9 @@ the computed value.
 | `--border` on `--surface`         | 4.01  | 4.48  | 3      |
 | `--error-text` on `--error-bg`    | 8.11  | 8.22  | 4.5    |
 | `--error-text` on `--surface`     | 10.49 | 9.97  | 3      |
+| `--danger` on `--bg`              | 6.78  | 7.99  | 4.5    |
+| `--danger` on `--surface`         | 7.14  | 7.31  | 4.5    |
+| `--on-danger` on `--danger`       | 7.14  | 7.37  | 4.5    |
 | `--focus` on `--bg`               | 16.45 | 16.19 | 3      |
 | `--focus` on `--surface`          | 17.32 | 14.81 | 3      |
 | `--focus` on `--accent-soft`      | 14.17 | 13.44 | 3      |
@@ -217,7 +234,7 @@ source at the foot) and the quiet Keep button of the dish screen.
 The Notebook's Dishes use the same pane (`src/screens/notebook-list.ts`): own
 dishes, then the shipped ones by name, the search and **From**; under the title
 "Add a dish" and "Put a dish together at random". It has none of Cook's
-controls (the folded filter, the switch, the order), so the two screens do not
+controls (the Filter button and its sheet), so the two screens do not
 look alike: Cook is for choosing what to cook, the Notebook for keeping and
 changing.
 
@@ -225,14 +242,29 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top: the h1 and a quiet 44 px button "Stock" (the
-stock) on one line, wrapping under it when the line is too narrow; the search;
-the tick "Only with what I have" (the 44 px tick of the filter); the select
-"Order" (by name, Use up first; 44 px, in the `.cook-filters` grid); the
-folded dish filter; the count and the rows of the one list, whose quiet line
-adds "uses the Leek with 1 day left" in the order Use up first; then "Start
-from one ingredient", closed. At 360 x 720 the first row is above the bar
-with the filter folded. **What uses <ingredient>** keeps the finder's look:
+and no views at the top (issue 102): the h1 in the frame's header; one row
+with "Cooking now" and a quiet 44 px button "Stock" (the stock); the
+one-time staples offer as one line (a quiet "Set up your staples" on
+`--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
+with the search field (its label read, not shown: the placeholder says it)
+and the **Filter** button (a line icon, the word and, while choices are
+active, their number in an `--accent` pill); under it the active choices as
+chips (`.filter-chips`, the look of the pan's chips in Cooking now: a pill
+with the name and a ×, 44 px high, a tap drops the choice; an order other
+than by name is a chip too); the count and the rows of the one list, whose
+quiet line adds "uses the Leek with 1 day left" in the order Use up first;
+then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
+modal `<dialog>`: from the bottom at full width on a phone, a centred panel
+of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
+`--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
+with what I have" (with nothing ticked, a quiet line under it says why no
+dish is shown), the select "Order" and the dish filter's selects and
+ticks; only this body scrolls; at its foot "Show all" (while a choice or a
+search is active; as wide as its words) and "Show <n> dishes" (primary,
+the rest of the row), which closes it. The list behind
+it follows every change at once. At 360 x 720 the first dish (an idea, else
+the first row) starts in the upper half of the screen, the staples offer
+still showing (`e2e/dish-browse.mjs`). **What uses <ingredient>** keeps the finder's look:
 the date, the two selects of the finder (44 px, one grid), then two groups
 under an h2 each, "Dishes" and "Components and ratios", in the `.rows`
 style: name, a quiet origin or kind word and status as text, then the reason
@@ -243,8 +275,10 @@ first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
 on top, [behaviour](behaviour.md#todays-ideas)).
 
 **Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
-link of one button's height on its own row under Cook's title row (the name
-and a muted line), and on its screen the title and the back arrow in the
+link under the title, the first in its row and as wide as the row leaves
+beside "Stock" (the name and a muted line; owner's answer A on issue
+19 kept it its own link, issue 102 put "Stock" beside it), and on its
+screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line
 saying so), the buttons "Save as dish" (primary) and "Start over", the
@@ -254,10 +288,7 @@ quiet text names the effects nothing brings yet, then the
 search field, the list under "What fits": `.rows` with one button per
 ingredient, the name and the band in words in one line, then muted lines for
 what it goes with, "✓ Proven together with …" and when it goes in. The band
-is words, not colour. `styles/cook.css`. Cook's first result is on the
-first screen at 360 x 720 once the staples offer is answered; while the
-offer shows, the entry pushes it below the bar (owner's answer A on issue
-19).
+is words, not colour. `styles/cook.css`.
 Screenshots: `docs/screenshots/cooking-now-*` (the owner's pan; `-list` the
 ranked list with its stage lines).
 
@@ -276,10 +307,16 @@ sticks above the bottom navigation** (`.cook-buttons`: `--surface`, a `--border`
 two-line German labels); the technique note is a box with
 `--accent-soft` and a `--border` outline, its "why" behind a 44 px summary; a handling note is the same box under it, no louder. "Instead" is a quiet 44 px button in the second column of a line; its panel spans the line and holds one outlined card per replacement. The
 dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside Cook's list (`.split`, `.cook-pane`), as an own dish beside the Notebook's; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
-dish screen runs name, portions, ingredients, "Cook step by step", method, and
+dish screen runs name, portions, ingredients, method, the day it was last
+cooked with "Cooked today" and the verdict, and
 then Nutrition per portion and Source, each a closed `<details>`
 (`.foot-block`, 44 px summary) so that the ingredients are on the first screen
-at 360 x 720; Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
+at 360 x 720. **"Cook step by step"**, the page's main action, stands in a bar
+that sticks above the bottom navigation like Cooking's Back and Next
+(`.dish-cook-bar`: `--surface`, a `--border` line on top, a primary button of
+56 px across the width; from 720 px at the foot of the dish's column), so that
+it is on every screen of the page (issue 102); a dish without steps has no
+bar. Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
 plain list. What was left out of the nutrition is a second `<details>` inside it. The whole recipe is a `<details>` too. Nutrition is a two-column list (names left, numbers right, bold, a `--divider` line between rows) in plain text colour: no colour, bar or icon carries a meaning. Tokens only, in
 `styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`.
 
@@ -303,7 +340,7 @@ lines show their unit as a fixed muted "%", with the grams they come to in
 of the number fields and a quiet sentence **at that field** (`.hint.field-error`, the left
 bar of the hint style, announced as an alert), never an alarm colour. Save and
 Discard are a bar that sticks above the bottom navigation (`.editor-bar`, `--surface`, a `--border`
-line on top, side by side at 360 px). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
+line on top, side by side at 360 px; its labels break only between words, `.editor-bar .btn` has `overflow-wrap: break-word` over the body's `anywhere`; not every `.btn`, whose label is an anonymous flex item that a too-long word would overflow). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
 bottom navigation on a phone); it ends by itself after 5 s (8 s with Undo) and when
 the user goes to another screen, and the page keeps room under its last row while it shows
 ([behaviour](behaviour.md#toast-and-undo)). No new token.
@@ -393,6 +430,8 @@ Made by `npm run screenshots -w @culina/app` (Chromium, scale 2).
 | Ratios, 360 x 720 light      | ![Ratios, light](screenshots/ratios-360x720-light.png)                          |
 | Ratios, 360 x 720 dark       | ![Ratios, dark](screenshots/ratios-360x720-dark.png)                            |
 | Settings, 360 x 720          | ![Settings](screenshots/settings-360x720-light.png)                             |
+| Erase question, light        | ![Erase question, light](screenshots/settings-erase-360x720-light.png)          |
+| Erase question, dark         | ![Erase question, dark](screenshots/settings-erase-360x720-dark.png)            |
 | Ratios, 1000 x 700           | ![Ratios, desktop](screenshots/ratios-1000x700-light.png)                       |
 | Ratio list, 360 x 720        | ![Ratio list](screenshots/ratio-list-360x720-light.png)                         |
 | Ratio card, 360 light        | ![Ratio card, light](screenshots/ratio-card-360x720-light.png)                  |

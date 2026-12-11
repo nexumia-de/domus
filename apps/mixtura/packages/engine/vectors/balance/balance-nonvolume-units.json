@@ -87,7 +87,8 @@
         "evidence": "secondary"
       },
       "estimated": true,
-      "estimated_ids": ["syrup", "bitters"]
+      "estimated_ids": ["syrup", "bitters"],
+      "measured_ids": ["whiskey", "syrup", "bitters"]
     }
   },
   "tolerance": 0.0001,

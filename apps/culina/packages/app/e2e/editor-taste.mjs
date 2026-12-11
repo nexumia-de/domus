@@ -2,7 +2,8 @@
 // data, at 360 px, in English and German: nothing for an empty dish; the owner's pan (carrots,
 // mushrooms, onions, coconut oil) says nothing sour, nothing salty and nothing fresh, and not that
 // anything savoury is missing, each as a hint of three ingredients at most with what they go with;
-// it says whose judgement it is and that it counts presence only; no wording says wrong or should;
+// it says which foods a panel measured (with the dataset and its licence), whose judgement the rest
+// is and that it counts presence only; no wording says wrong or should;
 // a pan with something sour, salty, savoury and fresh gets no hint; with "Without meat and fish"
 // kept on the device no meat or fish is suggested, and it says so. Not "Cooking now" (issue 19 is
 // not merged). What a cook thinks of the hints is not judged here.
@@ -23,7 +24,8 @@ const PANS = {
       'Nothing fresh yet. If it tastes heavy or dull, try',
     ],
     covered_line: 'Something sour, salty, savoury and fresh is already in it.',
-    basis: 'A judgement of this app, written by an AI model',
+    measured: 'Sweet, sour, bitter, savoury and salty of',
+    basis: 'Everything else is a judgement of this app, written by an AI model',
     presence: 'not how much of it is in the pan',
     filter: 'only ingredients without meat and fish are suggested',
   },
@@ -40,7 +42,8 @@ const PANS = {
       'Noch nichts Frisches. Wenn es schwer oder dumpf schmeckt, probiere',
     ],
     covered_line: 'Etwas Saures, Salziges, Herzhaftes und Frisches ist schon drin.',
-    basis: 'Eine Einschätzung dieser App, von einem KI-Modell geschrieben',
+    measured: 'Süß, sauer, bitter, herzhaft und salzig bei',
+    basis: 'Alles andere ist eine Einschätzung dieser App, von einem KI-Modell geschrieben',
     presence: 'nicht wie viel davon in der Pfanne ist',
     filter: 'nur Zutaten ohne Fleisch und Fisch vorgeschlagen',
   },
@@ -98,6 +101,13 @@ export const editorTaste = async (browser, server) => {
     check(
       text.includes(p.basis) && text.includes(p.presence) && !text.includes(p.filter),
       `${label}: it says whose judgement it is and that it counts presence; no filter line without the filter`,
+    );
+    const measured = (await section.locator('.taste-needs-measured').innerText()).trim();
+    check(
+      measured.startsWith(p.measured) &&
+        measured.includes('Wageningen') &&
+        measured.includes('CC BY-SA 4.0'),
+      `${label}: it names the foods a panel measured, with the dataset and its licence (${measured})`,
     );
     check(
       !/\b(wrong|falsch|should|sollte|must|muss)\b/i.test(text),

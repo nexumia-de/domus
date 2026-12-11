@@ -1,0 +1,1 @@
+A dish page names the dish in the header only once its own title has scrolled away, and the amounts of every ingredient group stand in one column. With nothing ticked, the Cook list no longer shows a second button next to "Stock" in the bar.

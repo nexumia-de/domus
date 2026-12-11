@@ -8,7 +8,7 @@
 // the roll per role with a character chosen: the components here are made of ingredients the user
 // typed, which have no character, so the browser sees only the honest "none" of that roll; the
 // narrowing itself is proved with catalogue ingredients in the unit test.
-import { check, until, watch } from './harness.mjs';
+import { check, inSheet, until, watch } from './harness.mjs';
 import {
   addNewIngredient,
   draftName,
@@ -615,10 +615,8 @@ const surprise = async (page, origin) => {
   // The one list with the filter is Cook (docs/decisions/cook-screen.md), reached in the app.
   await page.getByRole('navigation').getByRole('link', { name: 'Cook', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
-  // The list folds its filter behind a summary line; open it when it is closed.
-  const fold = page.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
-  await page.getByLabel('What it is like', { exact: true }).selectOption('');
+  // The filter is in the sheet behind the Filter button.
+  await inSheet(page, () => page.getByLabel('What it is like', { exact: true }).selectOption(''));
   await page.evaluate(() => (location.hash = '#/dishes/random'));
   await page.getByRole('heading', { level: 1, name: 'Random pick' }).waitFor();
   check(

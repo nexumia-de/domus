@@ -18,5 +18,6 @@ export type { StockData } from './stock/source';
 export { OTHER_ID, buildStockTree, countPresent, viewRows } from './screens/stock/tree-model';
 export type { Row, StockNode, View, ViewOptions } from './screens/stock/tree-model';
 export { amountText, fixed } from './screens/spec/format';
+export { noLineHas } from './screens/spec/no-value';
 export type { Space, Stock, StockFields, StockRecord } from './store';
 export { drinkCounts } from './stock/derived';

@@ -51,8 +51,6 @@ export const stockStringsDe: typeof stockStrings = {
   staplesGoneAgain: (name: string): string => `${name} ist wieder alle.`,
   staplesBackAgain: (name: string): string => `${name} ist wieder da.`,
   otherHeading: 'Anderes',
-  staplesOfferText:
-    'Richte einmal ein, was du immer da hast, dann fragen Ideen nur nach den frischen Sachen.',
   staplesOfferGo: 'Grundvorrat einrichten',
   staplesOfferLater: 'Jetzt nicht',
   undo: 'Rückgängig',

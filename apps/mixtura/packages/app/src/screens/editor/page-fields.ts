@@ -75,6 +75,23 @@ export function templateField(ctx: Ctx, vm: EditorVM): HTMLElement {
   );
 }
 
+/** Method and glass, above the balance: the figures after dilution need the method. */
+export function methodFields(ctx: Ctx, vm: EditorVM): HTMLElement[] {
+  const d = ctx.session.draft;
+  return [
+    field(
+      'method',
+      t.method,
+      select('method', d.method, vm.methods, t.noMethod, (v) => setField(ctx, 'method', v)),
+    ),
+    field(
+      'glass',
+      t.glass,
+      select('glass', d.glass, vm.glasses, t.noGlass, (v) => setField(ctx, 'glass', v)),
+    ),
+  ];
+}
+
 export function detailFields(ctx: Ctx, vm: EditorVM): HTMLElement[] {
   const d = ctx.session.draft;
   const text = (id: 'garnish' | 'notes', area: boolean): HTMLElement => {
@@ -101,16 +118,6 @@ export function detailFields(ctx: Ctx, vm: EditorVM): HTMLElement[] {
     });
   };
   return [
-    field(
-      'method',
-      t.method,
-      select('method', d.method, vm.methods, t.noMethod, (v) => setField(ctx, 'method', v)),
-    ),
-    field(
-      'glass',
-      t.glass,
-      select('glass', d.glass, vm.glasses, t.noGlass, (v) => setField(ctx, 'glass', v)),
-    ),
     field('garnish', t.garnish, text('garnish', false)),
     h('datalist', { id: 'garnish-list' }, ...vm.garnishes.map((g) => h('option', { value: g }))),
     field('notes', t.notes, text('notes', true)),
