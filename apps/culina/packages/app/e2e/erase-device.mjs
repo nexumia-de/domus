@@ -38,6 +38,27 @@ export const eraseDevice = async (browser, server) => {
   check(Object.keys(stockBefore).length === 1, `${label}: one stock record in the space`);
 
   await openAt(page, origin, 'settings');
+  // Erasing is the one place with the danger colour (root docs/design.md, D5); Export is not.
+  const colours = await page.evaluate(() => {
+    const danger = getComputedStyle(document.documentElement).getPropertyValue('--danger').trim();
+    const probe = document.createElement('span');
+    probe.style.color = danger;
+    document.body.append(probe);
+    const want = getComputedStyle(probe).color;
+    probe.remove();
+    const of = (name) =>
+      [...document.querySelectorAll('button')].find((b) => b.textContent === name);
+    const erase = getComputedStyle(of('Erase everything on this device'));
+    return {
+      want,
+      erase: [erase.color, erase.borderTopColor],
+      exportColour: getComputedStyle(of('Export everything')).color,
+    };
+  });
+  check(
+    colours.erase.every((c) => c === colours.want) && colours.exportColour !== colours.want,
+    `${label}: the erase button is drawn in --danger, Export is not (${JSON.stringify(colours)})`,
+  );
   await page.getByRole('button', { name: 'Erase everything on this device' }).click();
   const ask = page.locator('.erase-what');
   await ask.waitFor();

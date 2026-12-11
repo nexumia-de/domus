@@ -1,5 +1,5 @@
 // Texts of "What it may still need" in the dish editor: for a taste effect nothing brings, a hint of
-// the kind "if it tastes flat, try …", and whose judgement the table is. Wording never says that a
+// the kind "if it tastes flat, try …", whose judgement the table is and whose measurement. Wording never says that a
 // dish is wrong or that something must be added: it is a hint of this app, from a table written by
 // an AI model. The effects of the table are in docs/taste-effects.md.
 import type { HintEffect } from '@culina/engine';
@@ -37,6 +37,12 @@ export const tasteStrings = {
   or: 'or',
   unknown: (names: string): string => `Not in the table, so not counted: ${names}.`,
   basis: 'A judgement of this app, written by an AI model. Nobody has cooked it.',
+  /** The panel's line, when a food named in the section has measured tastes; `names` "a, b". */
+  measured: (names: string): string =>
+    `Sweet, sour, bitter, savoury and salty of ${names}: measured by a trained taste panel (Wageningen University, Taste, Fat and Texture Database, CC BY-SA 4.0).`,
+  /** The basis after the panel's line. */
+  basisRest:
+    'Everything else is a judgement of this app, written by an AI model. Nobody has cooked it.',
   presence: 'It knows what an ingredient brings, not how much of it is in the pan.',
   filter: 'With “Without meat and fish” set, only ingredients without meat and fish are suggested.',
   filterLeftOut: 'An ingredient the catalogue cannot place is left out.',

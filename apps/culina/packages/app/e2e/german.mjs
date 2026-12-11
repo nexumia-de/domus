@@ -2,7 +2,7 @@
 // shell, every main screen and the classics flow are walked in German with the usual checks (no
 // horizontal scroll, targets of at least 44 x 44, nothing cut off in the navigation, no console
 // error). A second visit follows the browser locale `de` with the setting on Follow device.
-import { check, watch } from './harness.mjs';
+import { check, inSheet, watch } from './harness.mjs';
 import { brokenWords, overflow, smallTargets } from './measure.mjs';
 import { openWith, PAN, TECHNIQUE } from './classics-fixture.mjs';
 
@@ -148,13 +148,15 @@ const classicsFlow = async (page, origin, label) => {
       (await page.getByRole('link', { name: 'Vorrat', exact: true }).count()) === 1,
     `${label}: the switch, the order and the way to the stock are in German`,
   );
-  await page.getByLabel('Reihenfolge', { exact: true }).selectOption('use-up');
-  await page.getByLabel('Nur mit dem, was da ist').check();
+  await inSheet(page, async () => {
+    await page.getByLabel('Reihenfolge', { exact: true }).selectOption('use-up');
+    await page.getByLabel('Nur mit dem, was da ist').check();
+  });
   const judged = [
     (await page.locator('.dish-list').innerText()) +
       (await page.locator('.cook-list-note').innerText()),
   ];
-  await page.getByLabel('Nur mit dem, was da ist').uncheck();
+  await inSheet(page, () => page.getByLabel('Nur mit dem, was da ist').uncheck());
   judged.push(
     (await page.locator('.dish-list').innerText()) +
       (await page.locator('.cook-list-note').innerText()),
@@ -163,7 +165,7 @@ const classicsFlow = async (page, origin, label) => {
     judged.every((text) => !/wrong|too much|falsch|zu viel|error/i.test(text)),
     `${label}: Cook's rows and notes do not judge (falsch, zu viel)`,
   );
-  await page.getByLabel('Reihenfolge', { exact: true }).selectOption('name');
+  await inSheet(page, () => page.getByLabel('Reihenfolge', { exact: true }).selectOption('name'));
   await layout(page, `${label} cook`);
   await openWith(page, origin, 'classics/de');
   await heading(page, 'Kochen').waitFor();

@@ -72,7 +72,7 @@ const eraseList = (counts: EraseCounts): string[] => [
  */
 const eraseBlock = (canWrite: boolean, exportNow: () => void, status: HTMLElement): HTMLElement => {
   const box = el('div', 'erase-block');
-  const open = button(text.eraseButton);
+  const open = button(text.eraseButton, 'btn danger');
   open.disabled = !canWrite;
   const ask = el('div', 'confirm-row erase-ask');
   const close = (): void => {
@@ -106,7 +106,7 @@ const eraseBlock = (canWrite: boolean, exportNow: () => void, status: HTMLElemen
       }
       const first = button(text.eraseExportFirst);
       first.addEventListener('click', exportNow);
-      const yes = button(text.eraseConfirm, 'btn primary');
+      const yes = button(text.eraseConfirm, 'btn danger primary');
       yes.addEventListener('click', () => {
         yes.disabled = true;
         void eraseEverything().then((erased) => {

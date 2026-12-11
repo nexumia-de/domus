@@ -37,7 +37,7 @@ const FIXTURE = [
   child('custard-vanilla', 'Vanilla custard', 'custard'),
 ];
 
-test('families are named after the root, roots first, then variations in input order', () => {
+test('a family without a name of its own is named after the root, roots first, then variations in input order', () => {
   const families = groupFamilies(FIXTURE);
   expect(families.map((f) => [f.name, f.members.map((m) => m.id)])).toEqual([
     ['Dough', ['dough', 'dough-herb', 'dough-herb-garlic']],
@@ -61,9 +61,22 @@ test('the seed has two families, the bread dough and the roux; every other templ
   expect(families.map((f) => f.rootId)).toEqual(roots);
   const larger = families.filter((f) => f.members.length > 1);
   expect(larger.map((f) => [f.name, f.members.map((m) => m.id)])).toEqual([
-    ['Bread dough, ratio', ['bread-dough-ratio', 'bread-dough-bakers-percent']],
+    ['Bread dough', ['bread-dough-ratio', 'bread-dough-bakers-percent']],
     ['Roux', ['roux', 'roux-whole-butter']],
   ]);
+});
+
+test('the heading of a seed family names the family and repeats none of its rows, in both languages', () => {
+  const larger = groupFamilies(SEED_TEMPLATES).filter((f) => f.members.length > 1);
+  for (const lang of [stringsEn, stringsDe]) {
+    expect(Object.keys(lang.ratios.families).sort()).toEqual(larger.map((f) => f.rootId).sort());
+    for (const family of larger) {
+      const heading = must(lang.ratios.families[family.rootId]);
+      for (const member of family.members)
+        expect(must(lang.ratios.seed[member.id]).name, family.rootId).not.toBe(heading);
+    }
+  }
+  expect(Object.values(stringsDe.ratios.families)).toEqual(['Brotteig', 'Mehlschwitze']);
 });
 
 test('relatives: parent and direct variations with their ids, for the links of the card', () => {
