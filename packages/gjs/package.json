@@ -32,7 +32,7 @@
   "dependencies": {
     "@nexumia-de/hospes": "0.1.0",
     "@nexumia-de/materia": "0.3.0",
-    "@noble/ciphers": "2.4.0",
+    "@noble/ciphers": "2.5.0",
     "@noble/hashes": "2.4.0"
   }
 }
