@@ -340,6 +340,11 @@ On purpose, for the first release:
   one ingredient" ("What uses <ingredient>").
 - The search by name above Cook's list (the web app has one; the filter
   and the switch are here).
+- What a frame says (since 2026-12-07 in the web app,
+  [behaviour](behaviour.md#what-a-frame-says)): the combinations, why each
+  part is there, the step "Taste and adjust" and the questions; the data
+  is in the shipped `classics.json`, the screens are issue
+  [153](https://github.com/nexumia-de/domus/issues/153).
 - The Notebook (own and shipped components and dishes for editing), and
   with it shipped components in a list.
 - The choice of language (the device decides), a combined view of several

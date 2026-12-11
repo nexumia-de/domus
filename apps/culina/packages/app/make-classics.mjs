@@ -55,6 +55,11 @@ export const frameContent = (classics = readClassics()) =>
         record,
       ]),
     ),
+    new Set(
+      readdirSync(techniqueDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => f.slice(0, -'.json'.length)),
+    ),
   );
 
 /** The content of dist/classics.json: every dish (path order), then the frames, the techniques and substitutes (file name order). */

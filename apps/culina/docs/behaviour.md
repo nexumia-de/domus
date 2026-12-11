@@ -3242,6 +3242,43 @@ the mustard vinaigrette).
   Not proved: that the salad tastes right (nobody cooked it), a real
   phone.
 
+## What a frame says
+
+Since 2026-12-07 (issue 71, [frameworks](decisions/frameworks.md), point
+2; [format](classic-format.md#what-a-frame-says)). Every frame's dish
+screen says, besides its parts:
+
+- **Combinations that work**, at the top of "Choose what goes in" (a frame
+  with a choice only): two or three named buttons. A tap fills every slot
+  with a choice as the combination says (its first filling where it names
+  none), the selects, the lines, the cook screen and Keep follow, as after
+  a choice by hand; the focus stays on the button. The button of the
+  combination the dish shows now is pressed (`aria-pressed`, a check mark
+  and a bar), also when the selects were set to it by hand; as shipped,
+  none of the grain salad's is. The choice lasts while the app is open.
+- **What each part brings**, under the choice: per slot its role, one
+  sentence and, where the slot names one, "Technique:" with a link to the
+  technique's page.
+- **"Taste and adjust"** is the last step of the method, on the dish
+  screen and when cooking step by step, after every part's steps
+  (`tasteStep`, `src/classics/framework-view.ts`): the frame's text, and as
+  its lines the lines of the dish that bring one of its levers by the
+  [taste-effect table](taste-effects.md) (the salad's salt, the
+  vinaigrette's vinegar and oil). An ingredient the table does not name is
+  not listed, never guessed.
+- **Questions**, under the method: each question opens with a tap and
+  shows its answer and, under it, "A judgement of this app, written by an
+  AI model. Nobody has cooked it." (or "Source: …" for a sourced one).
+
+The native Linux app shows none of these yet
+([153](https://github.com/nexumia-de/domus/issues/153)).
+Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
+frame has the texts, the wording rule in both languages, the step and the
+combinations), `e2e/frame-texts.mjs` (the grain salad in English and
+German at 360 px, the cook screen, the burger plate as a frame without
+a choice). Not proved: that the texts are good cooking (nobody cooked any
+frame), a real phone, a screen reader.
+
 # Language
 
 One setting decides the language of the whole app: "Language" in Settings, with Follow device

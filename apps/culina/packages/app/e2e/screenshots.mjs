@@ -557,6 +557,53 @@ shots.push(
   ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
 );
 
+// What a framework says (issue 71): a combination tapped and why each part is there; then the
+// last step "Taste and adjust" and a question opened.
+const frameCombination = async (page) => {
+  await page.locator('.frame-combination').first().click();
+  await page.locator('.frame-combination[aria-pressed="true"]').waitFor();
+  await page.locator('.filling-choices h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+const frameQuestions = async (page) => {
+  await page.locator('.frame-question summary').first().click();
+  await page
+    .locator('.method-block h3')
+    .last()
+    .evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  ['frame-texts-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, frameCombination, false],
+  ['frame-texts-360x720-dark.png', 360, 720, 'dark', GRAIN_SALAD, frameCombination, false],
+  [
+    'frame-texts-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    frameCombination,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['frame-questions-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, frameQuestions, false],
+  [
+    'frame-questions-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    frameQuestions,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['frame-texts-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, frameCombination, false],
+);
+
 // "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them. In
 // German also the save bar at 360 px, Save and Discard changes side by side in whole words (issue 105).
 const goesWithIn = (addSlot, search, term) => async (page) => {

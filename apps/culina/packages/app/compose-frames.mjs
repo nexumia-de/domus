@@ -7,7 +7,10 @@
 // Swap, the finder and the views need nothing new. A slot may also be a role with a ratio and a
 // choice of catalogue ingredients (`options`, docs/decisions/frameworks.md): its grams are derived
 // here from its share of the frame's mass per person, and each option becomes a component of one
-// ingredient line. Pure: no file access, no clock.
+// ingredient line. What the frame says around its slots (why, taste and adjust, combinations,
+// questions) is checked and carried by ./frame-texts.mjs. Pure: no file access, no clock.
+
+import { frameTexts } from './frame-texts.mjs';
 
 /** Scales an amount by a factor, to three significant digits (0.333 tsp, 12.5 g, 1250 ml). */
 const scaleAmount = (amount, factor) => {
@@ -90,12 +93,16 @@ const partOf = (recipe) => {
  * @param frame - A frame file: id, name, originalName, country, course, persons, slots, note.
  * @param recipes - The shipped recipes by id.
  * @param catalogue - The catalogue's records by id, for the options of a slot.
+ * @param techniques - The ids of the techniques the app knows, for the slots' `why`.
  * @returns `{ ok: true, classic }`, or `{ ok: false, problems }` naming each slot and recipe.
  */
-export const composeFrame = (frame, recipes, catalogue = new Map()) => {
+export const composeFrame = (frame, recipes, catalogue = new Map(), techniques = new Set()) => {
   const problems = [];
   const components = [];
   const slots = [];
+  // Per slot of the frame: its role and the fillings it offers (part or option id to component
+  // id, the shipped one first), which the combinations name.
+  const fillings = [];
   const taken = new Set();
   let vegetarian = true;
   const shares = frame.slots.filter((s) => s.options !== undefined && isPositive(s.parts));
@@ -106,6 +113,10 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
     if (slot.options !== undefined) {
       const found = optionProblems(slot, catalogue);
       if (found.length > 0) return void problems.push(...found.map((p) => `slots[${i}]: ${p}`));
+      fillings[i] = {
+        role: slot.role,
+        by: new Map(slot.options.map((id) => [id, `${slot.role}-${id}`])),
+      };
       // Each option is a component of one line; the first fills the slot, the others are its
       // alternatives by the rule of a base (the same role, reached by no slot).
       const amount =
@@ -138,6 +149,7 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
     }
     if (slot.ingredient !== undefined) {
       // A slot filled by a plain ingredient (the cheese of a pizza): no recipe behind it.
+      fillings[i] = { role: slot.role, by: new Map([[slot.ingredient, undefined]]) };
       slots.push({
         role: slot.role,
         ref: { kind: 'ingredient', id: slot.ingredient },
@@ -150,6 +162,8 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
       problems.push(`slots[${i}]: names neither parts nor an ingredient`);
       return;
     }
+    const by = new Map();
+    fillings[i] = { role: slot.role, by };
     slot.parts.forEach((id, j) => {
       const recipe = recipes.get(id);
       if (recipe === undefined) return void problems.push(`slots[${i}]: no shipped recipe ${id}`);
@@ -158,6 +172,7 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
       if (part.component === undefined)
         return void problems.push(`slots[${i}]: ${id} ${part.problem}`);
       taken.add(id);
+      by.set(id, part.component.id);
       const factor = frame.persons / recipe.persons.value;
       components.push({
         ...part.component,
@@ -187,6 +202,8 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
   const ids = components.map((c) => c.id);
   for (const id of new Set(ids.filter((x, k) => ids.indexOf(x) !== k)))
     problems.push(`component id ${id} comes from two slots or recipes`);
+  const texts = frameTexts(frame, fillings, techniques);
+  problems.push(...texts.problems);
   if (problems.length > 0) return { ok: false, problems };
   const withOptions = frame.slots.some((slot) => slot.options !== undefined);
   return {
@@ -212,6 +229,7 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
           : 'A frame: put together by the project from shipped recipes, each read a second time in its own file. The combination itself was read by nobody and cooked by nobody.',
       },
       ...(frame.note === undefined ? {} : { note: frame.note }),
+      ...(texts.framework === undefined ? {} : { framework: texts.framework }),
     },
   };
 };
@@ -222,15 +240,16 @@ export const composeFrame = (frame, recipes, catalogue = new Map()) => {
  * @param frames - The frame files.
  * @param classics - The shipped recipes (dish files).
  * @param catalogue - The catalogue's records by id; the options of a slot must be in it.
+ * @param techniques - The ids of the techniques the app knows.
  * @returns The composed bases; throws with every problem when a frame cannot be composed.
  */
-export const composeFrames = (frames, classics, catalogue = new Map()) => {
+export const composeFrames = (frames, classics, catalogue = new Map(), techniques = new Set()) => {
   const recipes = new Map(classics.map((c) => [c.id, c]));
   const out = [];
   const problems = [];
   for (const frame of frames) {
     if (recipes.has(frame.id)) problems.push(`${frame.id}: a shipped recipe has this id`);
-    const composed = composeFrame(frame, recipes, catalogue);
+    const composed = composeFrame(frame, recipes, catalogue, techniques);
     if (composed.ok) out.push(composed.classic);
     else problems.push(...composed.problems.map((p) => `${frame.id}: ${p}`));
   }

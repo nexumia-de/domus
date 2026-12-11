@@ -12,20 +12,98 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["gohan"]
+      "parts": ["gohan"],
+      "why": {
+        "text": {
+          "en": "It is the quiet base that goes with every bite and every salty part.",
+          "de": "Er ist die ruhige Grundlage, die zu jedem Bissen und jedem salzigen Teil passt."
+        },
+        "technique": "cook-rice"
+      }
     },
     {
       "role": "main",
-      "parts": ["sake-no-shioyaki", "tamagoyaki"]
+      "parts": ["sake-no-shioyaki", "tamagoyaki"],
+      "why": {
+        "text": {
+          "en": "It is the savoury centre of the set meal: crisp-skinned salmon or a sweet, soft omelette.",
+          "de": "Es ist die herzhafte Mitte der Mahlzeit: Lachs mit knuspriger Haut oder ein süßes, weiches Omelett."
+        }
+      }
     },
     {
       "role": "acid",
-      "parts": ["kyuri-no-sunomono"]
+      "parts": ["kyuri-no-sunomono"],
+      "why": {
+        "text": {
+          "en": "It brings cool, sharp acid that cleans the mouth between bites.",
+          "de": "Er bringt kühle, klare Säure, die zwischen den Bissen den Mund erfrischt."
+        },
+        "technique": "knife-cuts"
+      }
     },
     {
       "role": "sauce",
       "parts": ["teriyaki-no-tare"],
-      "optional": true
+      "optional": true,
+      "why": {
+        "text": {
+          "en": "It adds sweet, salty gloss if you like it.",
+          "de": "Sie gibt süßen, salzigen Glanz, wenn man mag."
+        },
+        "technique": "reduce"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "sweet"],
+    "text": {
+      "en": "Taste each part with a spoon of rice. If the cucumber tastes flat, add 1 teaspoon of vinegar; if it tastes sharp, 1/2 teaspoon of sugar. Add the sauce 1 teaspoon at a time, and no more than 2 teaspoons per portion.",
+      "de": "Jeden Teil mit einem Löffel Reis probieren. Schmeckt die Gurke flach, 1 Teelöffel Essig zugeben; ist sie sehr sauer, ½ Teelöffel Zucker. Die Sauce teelöffelweise zugeben, höchstens 2 Teelöffel pro Portion."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Crisp, salty salmon",
+        "de": "Knusprig und salzig, mit Lachs"
+      },
+      "choose": {
+        "main": "sake-no-shioyaki"
+      }
+    },
+    {
+      "name": {
+        "en": "Soft and sweet omelette",
+        "de": "Weich und süß, mit Omelett"
+      },
+      "choose": {
+        "main": "tamagoyaki"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I do it ahead?",
+        "de": "Kann ich es vorbereiten?"
+      },
+      "answer": {
+        "en": "The cucumber salad keeps 1 day in the fridge. Cook the rice, the salmon and the omelette just before serving; the omelette also keeps 1 day cold, but is best warm or at room temperature.",
+        "de": "Der Gurkensalat hält sich 1 Tag im Kühlschrank. Reis, Lachs und Omelett kurz vor dem Essen garen; das Omelett hält sich auch 1 Tag kalt, schmeckt aber warm oder zimmerwarm am besten."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Why salt the salmon for 30 minutes?",
+        "de": "Warum den Lachs 30 Minuten salzen?"
+      },
+      "answer": {
+        "en": "The salt draws out water, so the flesh firms and the skin crisps. Pat it dry before frying.",
+        "de": "Das Salz zieht Wasser heraus, das Fleisch wird fester und die Haut knusprig. Vor dem Braten trocken tupfen."
+      },
+      "judgement": true
     }
   ],
   "note": {
