@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07
+
+- **Update**: `actions/setup-node` 7.2.0 (pull request 148). Dependabot's `github-actions` entry also watches the composite actions in `.github/actions/` (`directories`), whose `setup-node` pin it had left at 7.1.0.
+
 ## 2026-12-08 (design polish, issue 103)
 
 - **Update**: the small things of the design review of 2026-12-01 in Mixtura, Emptio, Household and the native apps ([issue 103](https://github.com/nexumia-de/domus/issues/103)): details in the logs of [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Culina](../apps/culina/docs/log.md) and [Household](../apps/domus/docs/log.md).
