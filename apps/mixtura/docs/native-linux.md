@@ -83,7 +83,7 @@ language); the drinks' and ingredients' names are the built-in data's own
   `@mixtura/app/core`); lines the figures do not count are named. No
   verdict.
 - **Bottles**: one group per kind of ingredient with a switch per
-  ingredient and "n of m at hand"; a search shows the matching
+  ingredient and "n of m in stock"; a search shows the matching
   ingredients as one list. A switch writes the stock record of the shown
   space at once and the drinks follow. "Clear all" acts at once with a
   toast offering Undo.

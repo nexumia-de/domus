@@ -67,7 +67,7 @@ score, grade, warning, error (for a figure).
 | Changed, was {amount}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Changed line                                                |
 | Trying a swap. {n} lines are changed. Nothing is saved. · Changed, was {amount} {name} · Now matches the {name} template. Before: {name or no template}. · Now matches no template. Before: {name}. · Change {name} · Amount · Not understood: {text}. {reason} Try 45 ml, 1½ oz or 2 dashes. · Same class and role · Same class · Same role · Close in the tree · Show {n} more · Reset Line · Done · Saved: {name} · Selected                                                                         | Swap mode, line sheet                                       |
 | Draft kept                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Editor tag                                                  |
-| Makeable · Missing {name} · Missing {n}                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Drinks and spec tags                                        |
+| Can make · Missing {name} · Missing {n}                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Drinks and spec tags                                        |
 | Riff of {name} · Version {n} · Draft · On menu · Retired                                                                                                                                                                                                                                                                                                                                                                                                                                                | Spec tags of the user's own drinks                          |
 | One fewer drink · One more drink · {n} drinks · Batch · Open the batch · The figures are for one drink.                                                                                                                                                                                                                                                                                                                                                                                                 | Servings stepper                                            |
 | Batch of {n} drinks · Batch of {volume} · Make a batch for · Drinks · Volume · Number of drinks · A whole number from 1 to 200. · Target volume · Milliliters, or add a unit: 1 l, 32 oz. The batch is as many servings as fit. · Servings · {n} of {pour} · That is less than one serving. One drink is {pour}; enter at least that. · Mix · Water to add · Total volume · Pour per serving · Yield · {n} servings · Shelf life · Unknown · {n} days, set by {name} · No shelf life stored for {names} | Batch sheet                                                 |
@@ -88,12 +88,12 @@ score, grade, warning, error (for a figure).
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------- |
 | Drinks, no hit          | No drink matches the search and filters.                                                                               | Clear Filters |
 | Drinks, none            | No drinks yet.                                                                                                         | New Drink     |
-| Makeable, empty stock   | Nothing in stock yet. Mark what you have to see what you can make.                                                     | Open Stock    |
+| Can make, empty stock   | Nothing in stock yet. Mark what you have to see what you can make.                                                     | Open Stock    |
 | Templates, no hit       | No template matches.                                                                                                   | Clear Search  |
 | Template without drinks | No drinks follow this template yet.                                                                                    | New Drink     |
 | Stock, empty            | Nothing in stock yet. Add what you have to see what you can make.                                                      |               |
 | Stock, no hit           | No ingredient matches.                                                                                                 | Create {text} |
-| Buy Next, nothing       | Everything in your drinks is makeable or needs more than one ingredient.                                               |               |
+| Buy Next, nothing       | Every drink is one you can make now or one that needs more than one ingredient.                                        |               |
 | Buy Next, all makeable  | You can make every drink.                                                                                              |               |
 | Buy Next, empty stock   | Based on an empty stock: only drinks made from one ingredient can be unlocked. Mark what you have for a closer answer. |               |
 | Versions, one           | This is the first version.                                                                                             | Edit          |
@@ -302,8 +302,8 @@ Show the drinks {name} unlocks · Show more ingredients.
 
 # Stock panel on the spec screen, as built (#82)
 
-Fixed texts in `screens/spec/stock-strings.ts`: "What you have"; tags
-"Makeable", "With substitute", "Missing {name}", "Missing {n} ingredients";
+Fixed texts in `screens/spec/stock-strings.ts`: "Stock"; tags
+"Can make", "With substitute", "Missing {name}", "Missing {n} ingredients";
 rows "Have: {name}", "Made from your stock: {name}", "Substitute: {a} for {b}",
 "Missing: {name}", "Not in stock: {name} (optional)"; buttons "Mark in stock"
 (accessible name "Mark {name} as in stock") and "Buy Next"; toast "{name}
@@ -329,13 +329,13 @@ filled."
 
 | Where | Text |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| Card | Batches Near Their Date · Made by you, with the shelf life you entered. Check these before you use them. · and {n} more batch(es) at hand |
+| Card | Batches Near Their Date · Made by you, with the shelf life you entered. Check these before you use them. · and {n} more batch(es) in stock |
 | Tree row | {n} batch(es) · Batches (button; accessible name "Batches of {name}") |
-| Sheet | Batches of {name} · Close · Batches at hand · Add a batch · Made on · Add Batch · Made Today · Used up ("The batch made on {date} is used up") · No batch at hand. Add the day you made one to see how long it keeps. |
+| Sheet | Batches of {name} · Close · Batches in stock · Add a batch · Made on · Add Batch · Made Today · Used up ("The batch made on {date} is used up") · No batch in stock. Add the day you made one to see how long it keeps. |
 | Sheet, errors | Choose the day it was made. · A batch cannot be made in the future. · A batch made on {date} is already recorded. |
 | Toasts | Added a batch of {name} made on {date} · {name}: the batch made on {date} is marked as used up |
 | States | The words of the batch card ([shelf life](non-alcoholic.md#shelf-life-with-entered-dates)): Within its shelf life, {n} days left · Use soon: {n} days left · Past the date you set by {n} days. Check it before you use it. |
-| Spec batch card | {n} more batch(es) at hand, see Stock. This card shows the newest. · A batch made on that day is already recorded. | |
+| Spec batch card | {n} more batch(es) in stock, see Stock. This card shows the newest. · A batch made on that day is already recorded. | |
 
 # Preferred version and tasting notes, as built (#28)
 

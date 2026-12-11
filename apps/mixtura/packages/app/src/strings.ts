@@ -57,7 +57,8 @@ export const strings = {
     stock: 'Nothing in stock yet. Add what you have to see what you can make.',
     buyNext:
       'Based on an empty stock: only drinks made from one ingredient can be unlocked. Mark what you have for a closer answer.',
-    buyNextNothing: 'Everything in your drinks is makeable or needs more than one ingredient.',
+    buyNextNothing:
+      'Every drink is one you can make now or one that needs more than one ingredient.',
     buyNextAll: 'You can make every drink.',
     makeableEmpty: 'Nothing in stock yet. Mark what you have to see what you can make.',
   },
@@ -307,12 +308,12 @@ export const strings = {
     statusChip: (word: string) => `Status: ${word}`,
     statusHint: 'Retired drinks are hidden unless you choose Retired.',
     availability: {
-      yes: 'Makeable now',
+      yes: 'Can make now',
       substitute: 'With a substitute',
       one: 'Missing one',
       markStockFirst: 'Mark stock first',
       chip: (label: string) => label,
-      tagMakeable: 'Makeable',
+      tagMakeable: 'Can make',
       tagSubstitute: 'With substitute',
       tagMissing: (name: string) => `Missing ${name}`,
       tagMissingMany: (n: number) => `Missing ${n}`,
@@ -368,8 +369,8 @@ export const strings = {
   stock: {
     summary: (n: number) => `${n} in stock`,
     makeableLine: (makeable: number, one: number) =>
-      `${makeable} ${makeable === 1 ? 'drink' : 'drinks'} makeable now, ${one} missing one ingredient`,
-    showMakeable: 'Show makeable drinks',
+      `${makeable} ${makeable === 1 ? 'drink' : 'drinks'} you can make now, ${one} missing one ingredient`,
+    showMakeable: 'Show drinks you can make',
     searchLabel: 'Search stock',
     searchHint: 'Search or add by name, for example Campari',
     clearSearch: 'Clear Search',

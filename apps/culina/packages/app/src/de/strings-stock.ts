@@ -20,7 +20,7 @@ export const stockStringsDe: typeof stockStrings = {
   yourEmpty:
     'Dein Notizbuch hat noch keine Zutaten oder Komponenten. Der Katalog unten hat einige.',
   component: 'Komponente',
-  tickLabel: (name: string): string => `${name} ist da`,
+  tickLabel: (name: string): string => `${name} ist im Vorrat`,
   alwaysOn: 'Immer da',
   alwaysLabel: (name: string): string => `Immer da: ${name}`,
   alwaysHint: 'Immer da zählt als vorhanden, bis du den Haken entfernst.',

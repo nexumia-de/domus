@@ -1,13 +1,13 @@
 // Texts of the Stock screens. Wording never judges: a date that has passed is information.
 export const stockStrings = {
-  title: 'What is there',
-  empty: 'Nothing is ticked yet. Tick what is there in the kitchen.',
+  title: 'Stock',
+  empty: 'Nothing is ticked yet. Tick what you have in the kitchen.',
   guidanceSummary: 'What belongs here',
   guidance:
     'Ticking is enough. Amount, state and dates are optional and can be added to any item later.',
-  listLabel: 'What is there',
-  add: 'Tick what is there',
-  addTitle: 'Tick what is there',
+  listLabel: 'Stock',
+  add: 'Tick what you have',
+  addTitle: 'Tick what you have',
   back: 'Back to stock',
   searchLabel: 'Search your notebook to tick',
   searchHint: 'Tick as many as you like. A tick is saved at once; tick again to take it away.',
@@ -15,7 +15,7 @@ export const stockStrings = {
   yourNone: 'Nothing in your notebook has that name.',
   yourEmpty: 'Your notebook has no ingredients or components yet. The catalogue below has some.',
   component: 'component',
-  tickLabel: (name: string): string => `${name} is there`,
+  tickLabel: (name: string): string => `${name} is in stock`,
   alwaysOn: 'Always there',
   alwaysLabel: (name: string): string => `Always there: ${name}`,
   alwaysHint: 'Always there counts as present until you untick it.',

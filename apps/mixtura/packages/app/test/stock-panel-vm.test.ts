@@ -15,10 +15,10 @@ test('nothing in stock: the panel says so and has no rows or tag', () => {
   expect(vm.rows).toEqual([]);
 });
 
-test('a makeable drink: every line is "Have", the tag says Makeable', () => {
+test('a makeable drink: every line is "Have", the tag says Can make', () => {
   const vm = stockPanelVM(model, spec('Daiquiri'), rec('rum', 'lime', 'simple'))!;
   expect(vm.kind).toBe('makeable');
-  expect(vm.tag).toBe('Makeable');
+  expect(vm.tag).toBe('Can make');
   expect(vm.rows.map((r) => r.state)).toEqual(['have', 'have', 'have']);
 });
 

@@ -1,5 +1,5 @@
 // Stock and Buy Next in a real browser: mark stock by search and Enter and
-// by tap, the Makeable filter and tags on the drinks list, Buy Next with its
+// by tap, the Can make filter and tags on the drinks list, Buy Next with its
 // first suggestion (the count it shows is the rise of the makeable count),
 // Undo, a reload and an offline reload keeping the stock, and the numbers
 // (a toggle, the ranking) at the seed size. Screenshots go to dist/walk/;
@@ -240,7 +240,7 @@ await page.goto(`${site.url}#/drinks`);
 await page.locator('.list-rows li').first().waitFor();
 const tags = await page.locator('.list-rows .row-status').count();
 expect(tags > 0, `rows carry an availability tag once stock is marked (${tags} in the first rows)`);
-// A search with makeable drinks, so the picture shows the muted "Makeable" beside "Missing".
+// A search with makeable drinks, so the picture shows the muted "Can make" beside "Missing".
 await page.goto(`${site.url}#/drinks?q=fizz`);
 await page.locator('.list-rows .row-status--makeable').first().waitFor();
 await docShot('drinks-stock');
@@ -250,12 +250,12 @@ const makeable0 = await filteredCount();
 const total = await listCount();
 expect(total === 639, 'the list counts 639 drinks');
 console.log(`  makeable now with nine bottles: ${makeable0}`);
-await page.locator('.chips button', { hasText: 'Makeable now' }).waitFor();
+await page.locator('.chips button', { hasText: 'Can make now' }).waitFor();
 expect(true, 'the filter is a chip named in words');
 await page.locator('.list-rows li').first().waitFor();
 expect(
   (await page.locator('.list-rows .row-status').count()) === 0,
-  'with Makeable now on, no row repeats "Makeable"',
+  'with Can make now on, no row repeats "Can make"',
 );
 await page.goto(`${site.url}#/drinks?makeable=substitute`);
 await page.locator('.list-rows li').first().waitFor();
@@ -286,12 +286,12 @@ await shot('drinks-missing-one');
 // The filters sheet counts and keeps the filter in the address.
 await page.getByRole('button', { name: /^Filters/ }).click();
 await page.getByRole('dialog', { name: 'Filters' }).waitFor();
-await page.getByRole('button', { name: /^Makeable now \(\d+\)/ }).waitFor();
+await page.getByRole('button', { name: /^Can make now \(\d+\)/ }).waitFor();
 expect(true, 'the sheet has an Availability group with live counts');
 await docShot('filters-availability');
 await noOverflow('with the filters sheet');
 await targets('in the filters sheet');
-await page.getByRole('button', { name: /^Makeable now/ }).click();
+await page.getByRole('button', { name: /^Can make now/ }).click();
 await page.waitForFunction(() => location.hash.includes('makeable=yes'));
 await page.getByRole('button', { name: /^Show \d+ Drinks?/ }).click();
 
@@ -361,7 +361,7 @@ const sumOfSheet = async () => {
   await page.getByRole('button', { name: 'Close filters' }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   const n = (label) => Number(new RegExp(`${label} \\((\\d+)\\)`).exec(text.join('|'))?.[1]);
-  return n('Makeable now') + n('With a substitute');
+  return n('Can make now') + n('With a substitute');
 };
 await page.goto(`${site.url}#/stock/buy-next`);
 await page.locator('.buy-item').first().waitFor();
@@ -582,7 +582,7 @@ const near = page.locator('[data-near-date]');
 await near.waitFor();
 expect(
   (await near.innerText()).includes('Use soon: 2 days left') &&
-    (await near.innerText()).includes('and 1 more batch at hand'),
+    (await near.innerText()).includes('and 1 more batch in stock'),
   'the list near their date names the batch that is use soon and counts the other',
 );
 await noOverflow('with the near-date list');
@@ -664,7 +664,7 @@ for (let left = 3; left > 0; left--) {
     left - 1,
   );
 }
-await page.getByText('No batch at hand.').waitFor();
+await page.getByText('No batch in stock.').waitFor();
 record = (await dumpStock()).find((r) => r.ingredientId === SYRUP);
 expect(
   record.present === false && record.openedOn === undefined && record.moreBatches === undefined,

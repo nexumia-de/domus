@@ -194,12 +194,35 @@ display, toast or banner of its own.
 - Calm and factual; no exclamation marks, no emoji, no praise, no
   streaks. Numbers are shown against a range, never judged.
 - Errors say what happened, what stays safe, and one action.
-- English is canonical, German is complete; the German terms are
-  [Culina's table](../apps/culina/docs/design.md#german), the same word
-  for the same thing in every app.
+- English is canonical, German is complete. A thing that several apps
+  show has one English and one German word, listed under
+  [words](#words); the German terms of the kitchen are
+  [Culina's table](../apps/culina/docs/design.md#german).
 - **The same choice has the same words in every app.** The theme: Follow
   device / Light / Dark (German: Wie das Gerät / Hell / Dunkel).
 - Capitalisation is an [open question](#questions-for-the-owner).
+
+# Words
+
+One word for one thing in every app, web and native, English and
+German ([#100](https://github.com/nexumia-de/domus/issues/100)). The
+space's words are Household's ([screens](../apps/domus/docs/screens.md)).
+The stock is one record per space that Mixtura and Culina share, so its
+name and the word for a thing in it are the same in both; an app may
+name its own view of it (Mixtura's native list is "Bottles"), and a word
+of one app only (Culina's "Always there" for a staple) stays the app's.
+`npm run words` (part of `npm run check`) reads this table and fails
+when a string file of an app or a shared package uses a spelling of the
+two "Not in" columns; it reads string literals only, so keys and code
+names such as `makeable` stay.
+
+| Thing                                                           | English  | German    | Not in English  | Not in German         |
+| --------------------------------------------------------------- | -------- | --------- | --------------- | --------------------- |
+| A household or this device alone, with what the apps keep in it | space    | Raum      |                 | `Space`, `Spaces`     |
+| Where a space's files are kept and synced                       | storage  | Speicher  |                 |                       |
+| What a space has, one record shared by the apps, and its screen | stock    | Vorrat    | `What is there` | `Bestand`             |
+| The state of a thing in it                                      | in stock | im Vorrat | `at hand`       | `im Haus`, `zur Hand` |
+| A drink or dish the stock covers                                | can make | machbar   | `makeable`      |                       |
 
 # Icons
 

@@ -49,14 +49,14 @@ export const textsEn: Texts = {
     open: 'Cooking',
   },
   stock: {
-    title: 'What is there',
+    title: 'Stock',
     search: 'Search ingredients',
-    atHand: (n) => `${n} at hand`,
+    atHand: (n) => `${n} in stock`,
     hint: 'Search by name and switch on what is in the kitchen. A switch is saved at once.',
     none: 'No ingredient has that name.',
     more: (n) => `${n} more match. Narrow the search.`,
-    ticked: (name) => `${name} is there.`,
-    unticked: (name) => `${name} is no longer there.`,
+    ticked: (name) => `${name} is in stock.`,
+    unticked: (name) => `${name} is no longer in stock.`,
     undo: 'Undo',
   },
   preferencesText: {
@@ -100,21 +100,21 @@ export const textsDe: Texts = {
   stock: {
     title: 'Vorrat',
     search: 'Zutaten suchen',
-    atHand: (n) => `${n} da`,
+    atHand: (n) => `${n} im Vorrat`,
     hint: 'Nach dem Namen suchen und anschalten, was in der Küche ist. Ein Schalter wird sofort gespeichert.',
     none: 'Keine Zutat hat diesen Namen.',
     more: (n) => `${n} weitere passen. Die Suche eingrenzen.`,
-    ticked: (name) => `${name} ist da.`,
-    unticked: (name) => `${name} ist nicht mehr da.`,
+    ticked: (name) => `${name} ist im Vorrat.`,
+    unticked: (name) => `${name} ist nicht mehr im Vorrat.`,
     undo: 'Rückgängig',
   },
   preferencesText: {
     spacesIntro:
-      'Ein Space ist ein Haushalt oder dieses Gerät allein. Jeder Space hat seinen eigenen Vorrat. Ein Space kann hier angelegt werden; geteilt wird er in der App Haushalt im Browser, und diese App tritt einem über seinen Einladungslink bei.',
+      'Ein Raum ist ein Haushalt oder dieses Gerät allein. Jeder Raum hat seinen eigenen Vorrat. Ein Raum kann hier angelegt werden; geteilt wird er in der App Haushalt im Browser, und diese App tritt einem über seinen Einladungslink bei.',
   },
   filter: {
     staplesWhere:
-      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Space hierher.',
+      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Raum hierher.',
   },
   failure: {
     ...sharedDe.failure,

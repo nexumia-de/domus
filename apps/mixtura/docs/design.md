@@ -210,7 +210,7 @@ goes when the evidence table says verified.
 - **Header capitalisation for titles and buttons** ("Try a Swap", "Save
   Version", "Buy Next", "Balance After Shaking"); **sentence
   capitalisation for descriptions**, hints, chips, tags, toasts and
-  menu items inside sheets ("Makeable now", "Retired Gimlet"). Small
+  menu items inside sheets ("Can make now", "Retired Gimlet"). Small
   words (a, the, of, after) stay lower case except at the start.
 - Calm, factual, second person only where needed. No exclamation marks,
   no emoji, no "oops", no praise, no streaks, no promotion.

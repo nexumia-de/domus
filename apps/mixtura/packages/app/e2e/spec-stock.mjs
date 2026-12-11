@@ -1,4 +1,4 @@
-// The Makeable tag and the stock panel on the spec screen (#82): nothing in
+// The Can make tag and the stock panel on the spec screen (#82): nothing in
 // stock, a missing line with Mark in stock and Undo and the link to Buy Next,
 // a substitute, and a makeable drink. Screenshots go to dist/walk/; with
 // --docs also to docs/screenshots/ at scale 2 as spec-stock-*.png.
@@ -93,15 +93,15 @@ await targets('in the stock panel');
 await shot('missing');
 
 await page.locator('[data-action="mark-stock"]').click();
-await tag().filter({ hasText: 'Makeable' }).waitFor();
-expect((await tag().innerText()) === 'Makeable', 'marking the line makes the drink makeable');
+await tag().filter({ hasText: 'Can make' }).waitFor();
+expect((await tag().innerText()) === 'Can make', 'marking the line makes the drink makeable');
 await shot('marked');
 await page.getByRole('button', { name: 'Undo' }).click();
 await tag().filter({ hasText: 'Missing Simple Syrup' }).waitFor();
 expect((await tag().innerText()) === 'Missing Simple Syrup', 'Undo takes the mark back');
 await page.waitForFunction(() => document.querySelector('[data-action="mark-stock"]'));
 await page.locator('[data-action="mark-stock"]').click();
-await tag().filter({ hasText: 'Makeable' }).waitFor();
+await tag().filter({ hasText: 'Can make' }).waitFor();
 await page.reload();
 await page.locator('[data-stock-tag="makeable"]').waitFor();
 expect((await stockIds()).includes('simple-syrup'), 'the mark is kept after a reload');

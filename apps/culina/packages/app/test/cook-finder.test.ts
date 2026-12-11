@@ -137,7 +137,7 @@ test('the reason line is built from the engine: urgency item, days left and the 
   const soup = row('cook-potato-leek-soup');
   expect(soup.status).toBe('complete');
   expect(soup.reason).toBe('uses the Leek with 1 day left; covers aromatic, main element, sauce');
-  expect(soup.unknown).toEqual(['Cream is there; how much is not known.']);
+  expect(soup.unknown).toEqual(['Cream is in stock; how much is not known.']);
   const leeks = row('cook-buttered-leeks');
   expect(leeks.status).toBe('complete');
   expect(leeks.substitutions).toEqual(['with Salted butter in place of Unsalted butter']);

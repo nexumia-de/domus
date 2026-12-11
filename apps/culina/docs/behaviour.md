@@ -30,7 +30,7 @@ Mixtura[^mixtura].
 | Ratios   | `#/ratios`, `#/ratios/<id>`                                                                      | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
 | Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
 | Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
-| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                     | `src/screens/stock/`                                 |
+| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "Stock": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                             | `src/screens/stock/`                                 |
 | Settings | `#/settings` (the gear in the header)                                                            | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                | `src/screens/settings.ts`                            |
 
 An unknown route (`#/nope`, empty), and the old start screen `#/start`,
@@ -2092,18 +2092,18 @@ screenshot, desktop width beyond a look, German in a browser beyond
 
 # Stock
 
-What is there, with as little upkeep as possible
+What is in stock, with as little upkeep as possible
 ([decision](decisions/recipe-book.md), points 4 and 5; data:
 [stock item](data-model.md#stock-item); rules:
 [engine rules](engine-rules.md#stock)). Not an entry of its own: the stock
-screens are reached from [Cook](#cook) ("What is there" beside its title;
+screens are reached from [Cook](#cook) ("Stock" beside its title;
 "Back to Cook" on the stock list), and the navigation entry Cook stays
-marked on them, so the stock is two taps from every screen. The list's heading is "What is there".
+marked on them, so the stock is two taps from every screen. The list's heading is "Stock".
 Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
 `stock` of a space, shared with the other apps of the household
 ([decision](decisions/stock-in-spaces.md)).
 
-- **Tick what is there** (`#/stock/add`). A list to tick from: the
+- **Tick what you have** (`#/stock/add`). A list to tick from: the
   notebook's ingredients and components by name, then the catalogue by
   search (the picker's catalogue section; choosing copies the entry and
   its parents into the notebook and ticks it, with a toast and Undo).
@@ -2522,7 +2522,7 @@ shipped, under the one filter, with:
   `src/dishes/ready-now.ts`, the same question the random pick asks). It only
   drops rows; the dish filter and the search apply as well. With nothing
   ticked, the list gives way to "Nothing is ticked yet …" and the link "Tick
-  what is there".
+  what is in stock".
 - **Order: Use up first** (German "Zuerst verbrauchen"), the other choice
   of the select beside "By name": the dishes that use a stock item with a
   use-by date come first, in the engine's one ranking (`rankCandidates`: the
@@ -2658,7 +2658,7 @@ shipped, under the one filter, with:
 - Both are kept on the device under `culina.cookList` (`{ have, order }`,
   `src/prefs.ts`; anything unreadable falls back field by field; an older
   build reads the order `not-cooked` as by name).
-- **The stock** is one tap away: "What is there" (German "Vorrat") beside
+- **The stock** is one tap away: "Stock" (German "Vorrat") beside
   the title opens `#/stock`, its own screen under Cook, with "Back to Cook".
 - **Start from one ingredient**, a closed section under the list, opens
   "What uses <ingredient>" (`#/cook/<id>/with`, below).
@@ -2724,7 +2724,7 @@ uses <ingredient>" only.
   line by the engine's group or part rule, "Egg in stock counts for Egg,
   whole" or "Egg, yolk from the Egg, whole in stock", so a broad tick is named
   and not hidden; items that are there with no known amount,
-  "Cream is there; how much is not known."; for an own dish the open roles
+  "Cream is in stock; how much is not known."; for an own dish the open roles
   the stock can fill, "You could add a crunch: Walnut", only where the stock
   has an ingredient or component with that role (the same offer is shown on
   the dish screen beside "Open: add a crunch"); for a shipped dish a line the
@@ -2796,7 +2796,7 @@ uses <ingredient>" only.
   when a filter applies; an item nothing in the list uses says so. Tapping the item opens it
   in the stock screen (`#/stock/<id>/edit`).
 - **Empty states**, each with the way forward: nothing ticked yet (link
-  "Tick what is there"); nothing in the notebook yet, when the notebook has
+  "Tick what you have"); nothing in the notebook yet, when the notebook has
   no component or dish and the engine finds nothing of one's own (links to
   add a component and to import; said below the list when shipped dishes
   are listed, in place of it when none is); nothing matches, with the three
@@ -3412,7 +3412,7 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
 - **Every former destination is at most two taps from Cook**: Ratios,
   Components, the stock and Settings one, Dishes two; "Use up first" is a
   choice of Cook's order. The stock is two taps from every screen (Cook,
-  then "What is there"). **Test:** `e2e/navigation.mjs`.
+  then "Stock"). **Test:** `e2e/navigation.mjs`.
 - **Phone first.** Below 720 px width a bottom navigation bar with icon
   and label; from 720 px a side navigation with the same three destinations and
   Settings at its bottom ([design](design.md#layout-and-breakpoints)).

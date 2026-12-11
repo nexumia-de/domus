@@ -194,7 +194,7 @@ async function main() {
       await s.click(...BAR_BUTTON);
       check(
         (await changedSince(s, all, '15-stock')) > 0.1,
-        'What is there in the bottom bar opens the stock',
+        'Stock in the bottom bar opens the stock',
       );
       await s.click(...BACK_ARROW);
       check(
@@ -262,11 +262,11 @@ async function main() {
         (await changedSince(s, start, '21-empty-have')) > 0.1,
         'without stock the switch shows an explanation, not an empty list',
       );
-      // The bar's "What is there" is the one way to tick from here (issue 103).
+      // The bar's "Stock" is the one way to tick from here (issue 103).
       await s.click(...BAR_BUTTON);
       check(
         (await changedSince(s, explained, '22-empty-tick-what')) > 0.1,
-        'with nothing ticked, What is there in the bar opens the stock',
+        'with nothing ticked, Stock in the bar opens the stock',
       );
       check(records(empty).length === 0, 'looking writes no record');
     } finally {

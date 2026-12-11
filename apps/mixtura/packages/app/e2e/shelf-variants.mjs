@@ -197,7 +197,7 @@ expect(
   'a date entered by the user',
 );
 expect(
-  (await page.locator('.shelf-card').innerText()).includes('1 more batch at hand'),
+  (await page.locator('.shelf-card').innerText()).includes('1 more batch in stock'),
   'the earlier batch is kept and the card says so',
 );
 let kept = (await readStock(page)).find((r) => r.ingredientId === syrup.id);

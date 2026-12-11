@@ -81,9 +81,9 @@ export const stringsDe: Strings = {
   },
   settings: {
     title: 'Einstellungen',
-    spaces: 'Spaces',
+    spaces: 'Räume',
     spacesIntro:
-      'Ein Space ist ein Haushalt oder dieses Gerät allein. Jeder Space hat seine eigene Liste. Spaces, ihr Speicher und Einladungen werden in der App Haushalt eingerichtet.',
+      'Ein Raum ist ein Haushalt oder dieses Gerät allein. Jeder Raum hat seine eigene Liste. Räume, ihr Speicher und Einladungen werden in der App Haushalt eingerichtet.',
     categories: 'Kategorien',
     categoriesIntro: 'Die Liste ist nach diesen Kategorien geordnet.',
     categoriesOpen: 'Kategorien bearbeiten',
@@ -99,14 +99,14 @@ export const stringsDe: Strings = {
     syncNow: 'Jetzt abgleichen',
     about: 'Über die App',
     aboutText:
-      'Die Einkaufsliste liegt auf diesem Gerät. Die App sendet nichts, außer ein Space hat einen Speicher, den der Haushalt eingerichtet hat, oder ist mit einem KitchenOwl-Server verbunden.',
+      'Die Einkaufsliste liegt auf diesem Gerät. Die App sendet nichts, außer ein Raum hat einen Speicher, den der Haushalt eingerichtet hat, oder ist mit einem KitchenOwl-Server verbunden.',
     licence: 'Freie Software unter der Lizenz AGPL-3.0-or-later.',
     categoriesSource: 'Anfangskategorien:',
   },
   kitchenowl: {
     title: 'KitchenOwl',
     intro: (space: string) =>
-      `Hält die Liste von ${space} mit einer Liste deines KitchenOwl-Servers gleich: Was auf einer Liste dazukommt oder abgehakt wird, kommt auch auf der anderen dazu oder wird abgehakt. Priorität, Kategorie und Notiz bleiben in der Einkaufsliste. Jedes Gerät des Spaces macht mit.`,
+      `Hält die Liste von ${space} mit einer Liste deines KitchenOwl-Servers gleich: Was auf einer Liste dazukommt oder abgehakt wird, kommt auch auf der anderen dazu oder wird abgehakt. Priorität, Kategorie und Notiz bleiben in der Einkaufsliste. Jedes Gerät des Raums macht mit.`,
     address: 'Serveradresse',
     token: 'Langlebiges Token',
     tokenHint: 'Wird in den Einstellungen deines KitchenOwl-Kontos erstellt.',
@@ -137,7 +137,7 @@ export const stringsDe: Strings = {
         'der Abgleich des Haushalts ist gerade fehlgeschlagen, und KitchenOwl wartet darauf, damit keine alte Liste gesendet wird',
     },
   },
-  space: { home: 'Zuhause', unnamed: 'Space ohne Namen' },
+  space: { home: 'Zuhause', unnamed: 'Raum ohne Namen' },
   status: {
     deviceOnly: 'Nur auf diesem Gerät',
     failedShort: 'Abgleich fehlgeschlagen.',
@@ -157,7 +157,7 @@ export const stringsDe: Strings = {
       blocked: 'der Speicher bittet zu warten',
       conflict: 'ein anderes Gerät hat gerade geschrieben',
       storage: 'diese Version kennt den Speicher nicht',
-      'wrong-key': 'die Datei im Speicher gehört zu einem anderen Space',
+      'wrong-key': 'die Datei im Speicher gehört zu einem anderen Raum',
       'newer-version': 'die Datei im Speicher braucht eine neuere Version der App',
       other: 'die Datei im Speicher konnte nicht gelesen werden',
     },

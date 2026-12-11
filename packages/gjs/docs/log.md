@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 100)
+
+- **Update** ([words](../../../docs/design.md#words)): the German shared texts say "Raum" / "Räume" instead of "Space" / "Spaces" (Preferences, Join, Create, Remove, the sync failure). No change to an export.
+
 ## 2026-12-07 (issue 164)
 
 - **Fix** (issue 164): `editOnTap` (`rows.ts`) no longer focuses a field on the touch that stops a moving list. GTK stops a flicked list on a touch and still passes the touch on as a tap; the field under the finger was focused by `editOnTap`'s tap and by the list box (row `focus-on-click`), and on a phone the keyboard came up and the list jumped back. Drags were tried in Broadway and on headless mutter with real Wayland touches: they scroll and focus nothing. New check `npm run interact` (`tooling/interact-rows.mjs`, `src/rows-check.ts`: 9 steps, 2 of them a control on plain rows); `Session.touch` takes `restMs`. No phone was used. [Why](platform.md#text-fields-in-a-scrolling-list), [tooling](tooling.md#broadway).

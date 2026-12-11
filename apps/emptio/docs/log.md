@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 100)
+
+- **Update** ([words](../../../docs/design.md#words)): German "Raum" / "Räume" instead of "Space" / "Spaces" in Settings, the KitchenOwl page, the unnamed space and the sync failure, on the web and natively, as Household says.
+
 ## 2026-12-08 (design polish, issue 103)
 
 - **Update** ([issue 103](https://github.com/nexumia-de/domus/issues/103), [behaviour](behaviour.md#categories)): **Categories** on the web: a tap on the row (the name and a pencil) renames, a switch shows or hides a starting category (its name for a screen reader: "Fruit & vegetables shown"), an own one keeps **Remove**, Other has neither. Before, every row had two outlined buttons (Rename, Hide) that went to a second line beside long names. After a rename, a cancel or a switch the focus goes back to the same control of the same category (the rows are made again). `e2e/entry-scenario.mjs`: no Hide buttons and a checked switch per starting category, every row one height, the focus back on the renamed row, hiding by the switch; the old steps (buttons Rename, Hide, Show) are replaced. Screenshots `screenshots/web-categories-*.png` (360 light, 360 German dark, 1280).

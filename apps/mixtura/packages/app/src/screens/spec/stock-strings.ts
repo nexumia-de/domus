@@ -1,8 +1,8 @@
 // Fixed texts of the stock panel on the spec screen (#82). Neutral words; a
 // state is always a word and a shape, never a colour alone.
 export const stockStrings = {
-  title: 'What you have',
-  tagMakeable: 'Makeable',
+  title: 'Stock',
+  tagMakeable: 'Can make',
   tagSubstitute: 'With substitute',
   tagMissing: (names: string) => `Missing ${names}`,
   tagMissingMany: (n: number) => `Missing ${n} ingredients`,

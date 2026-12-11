@@ -3,7 +3,7 @@
 // I have" (the finder's judgement for complete dishes) and the order "By name" or "Use up first"
 // (the dishes that use a stock item with a use-by date first, in the engine's ranking). Which dishes
 // pass and in which order is the session's `cookView`, the web app's `dishListView`; nothing is
-// judged here. "What is there" in the bottom bar opens the stock; the space and its sync status are
+// judged here. "Stock" in the bottom bar opens the stock; the space and its sync status are
 // the header's subtitle. By name the list stands in the web app's groups (the frames, then by
 // course), one preferences group each under its name and count; "Use up first", or one group left,
 // is one list.
@@ -171,7 +171,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
     note.set_visible(noDates);
     if (cook.noStock) {
       // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.
-      // The way to tick is the bar's "What is there" right below; a second button for it here
+      // The way to tick is the bar's "Stock" right below; a second button for it here
       // was one too many (issue 103).
       const none = new Adw.StatusPage({
         title: s.cook.emptyNothingTicked,

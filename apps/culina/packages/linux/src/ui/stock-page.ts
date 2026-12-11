@@ -1,4 +1,4 @@
-// What is there: the stock of the shown space. The items at hand are listed with a switch each;
+// Stock: the stock of the shown space. The items in stock are listed with a switch each;
 // a search over the ingredient catalogue finds what to switch on. A switch writes the shared
 // collection `stock` at once (the web app's edits, which keep the fields of other apps), and an
 // untick offers Undo.

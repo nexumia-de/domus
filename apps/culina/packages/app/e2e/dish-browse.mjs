@@ -95,7 +95,7 @@ export const dishBrowse = async (browser, server) => {
   );
   check(
     (await page.locator('.section-tabs').count()) === 0 &&
-      (await page.getByRole('link', { name: 'What is there', exact: true }).count()) === 1,
+      (await page.getByRole('link', { name: 'Stock', exact: true }).count()) === 1,
     `${label}: Cook is one screen, with the way to the stock`,
   );
   await layout(page, 'Cook');
@@ -187,7 +187,7 @@ export const dishBrowse = async (browser, server) => {
     `${label}: #/start is Cook with the same choice and list (${hashOf(page)}: ${await names(page)})`,
   );
   await choose(page, 'Cuisine', { label: 'Any cuisine' });
-  // The first screen of Cook as it opens (issue 102): "Cooking now" and "What is there" in one row,
+  // The first screen of Cook as it opens (issue 102): "Cooking now" and "Stock" in one row,
   // the staples offer in one line, then the search and the Filter button in one row; the filter's
   // controls are in the sheet. The first dish (an idea for today, else the first row of the list)
   // starts in the upper half of the screen, with the one-time staples offer still showing.

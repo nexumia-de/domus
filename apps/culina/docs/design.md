@@ -243,7 +243,7 @@ changing.
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
 and no views at the top (issue 102): the h1 in the frame's header; one row
-with "Cooking now" and a quiet 44 px button "What is there" (the stock); the
+with "Cooking now" and a quiet 44 px button "Stock" (the stock); the
 one-time staples offer as one line (a quiet "Set up your staples" on
 `--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
 with the search field (its label read, not shown: the placeholder says it)
@@ -276,8 +276,8 @@ on top, [behaviour](behaviour.md#todays-ideas)).
 
 **Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
 link under the title, the first in its row and as wide as the row leaves
-beside "What is there" (the name and a muted line; owner's answer A on issue
-19 kept it its own link, issue 102 put "What is there" beside it), and on its
+beside "Stock" (the name and a muted line; owner's answer A on issue
+19 kept it its own link, issue 102 put "Stock" beside it), and on its
 screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line
