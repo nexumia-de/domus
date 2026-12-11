@@ -1212,7 +1212,9 @@ screens fit 360 px without horizontal scroll. **Test:** `e2e/editor.mjs`
 **Save stays on the screen; a message is at its field.** Save, Discard
 changes and (for a stored record) Delete are a bar that sticks above the
 bottom navigation (`.editor-bar`), so Save is on the screen however long the
-form is; Save and Discard sit side by side at 360 px. What cannot be saved is
+form is; Save and Discard sit side by side at 360 px, in German too: a
+button's label breaks only between words ("Änderungen / verwerfen"), never
+inside one. What cannot be saved is
 said **at the field it concerns**, not only at the end: under the Name field
 (no name), under the add buttons (no lines, a cycle), at the line or slot whose
 ingredient or filling is not chosen or whose amount is not a number, under

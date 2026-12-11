@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-08: review of pull request 177 (Culina: Save no longer breaks inside the word at 360 px in German, issue 105)
+
+- **Written by**: one agent (Claude Code): `overflow-wrap: break-word` on `.btn`, the check "the save bar's buttons show whole words" in `e2e/editor-pairing.mjs` (`brokenWords` in `e2e/editor-helpers.mjs`), the German "Goes with" screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 105 and the rules; `check:culina`; `editorPairing` alone passes on the branch and, with `main`'s `editor.css`, fails only with "(de): the save bar's buttons show whole words (Speichern: Speichern)"; `dishSwap` alone passes; the German screenshots looked at in light and dark; the three-button bar (Delete) wraps by its own rule.
+- **Findings**: one, fixed. `.btn` is `inline-flex`, so its label is an anonymous flex item whose least width became its longest word: a word wider than the button overflowed it and the page instead of breaking, against the pull request's own claim (a one-word name of 44 letters as a Swap `.slot-choice` at 360 px: page 396 px wide; it also silently overrode `.slot-choice`'s own `anywhere`, which loads earlier). The rule now applies to `.editor-bar .btn` only, whose labels are fixed words; the same probe gives 360 px again and the bar check still passes.
+- **Not verified by anyone**: a phone, a browser other than Chromium, a larger text size (the bar's row does not wrap, so at a large enough text size its two whole words would overflow rather than break). The probe for long names is a script of the review, not an e2e check.
+
 ## 2026-12-08: review of pull request 175 (design polish in Mixtura, Emptio, Household and the native apps, issue 103)
 
 - **Written by**: one agent (Claude Code): Mixtura's muted row status, Emptio's Categories (row tap renames, a switch, focus kept), sentence-case headings, the shorter "already on the list" toast, `list/day.ts` ("today", "1 Dec 2026"), one Household link in Settings, Household's card gap and empty-address sentence, the clamped native bottom bars, Culina's dish header and one amount column, the empty Cook page without its second button; the checks, screenshots and docs.
