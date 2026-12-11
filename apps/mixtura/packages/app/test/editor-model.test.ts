@@ -219,6 +219,21 @@ describe('the view model', () => {
     expect(chosen.suggestion).toBeUndefined();
   });
 
+  test('a new drink: one line in the balance until a line has an amount (issue 101)', () => {
+    const blank = blankDraft();
+    const vm = editorVM(m, blank, checkDraft(m, blank, false), 'metric', new Set(), null);
+    expect(vm.balance.empty).toBe('Add ingredients and a method to see the balance.');
+    expect(vm.balance.figures).toEqual([]);
+    expect(vm.compact).toEqual([]);
+    const picked = emptyLine(blank);
+    const chosen = updateLine(picked.draft, picked.key, (l) => ({ ...l, ingredientId: 'rum' }));
+    const noAmount = editorVM(m, chosen, checkDraft(m, chosen, false), 'metric', new Set(), null);
+    expect(noAmount.balance.empty).toBeDefined();
+    const d = filled(m);
+    const full = editorVM(m, d, checkDraft(m, d, false), 'metric', new Set(), null);
+    expect(full.balance.empty).toBeUndefined();
+  });
+
   test('a changed role is shown, the ingredient role stays named for "from the ingredient"', () => {
     let d = filled(m);
     d = updateLine(d, d.lines[0]!.key, (l) => ({ ...l, role: 'accent' }));

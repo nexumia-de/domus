@@ -150,6 +150,27 @@ const save = async (note) => {
 // ---- A new drink from a template ----
 await open('#/drinks/new');
 expect((await active()) === 'BODY', 'nothing is focused when the editor opens');
+// Issue 101: before any amount the balance is one line, and Method and Glass come before it.
+const emptyPanel = (await page.locator('[data-region="balance"]').innerText())
+  .split('\n')
+  .filter((l) => l.trim());
+expect(
+  emptyPanel.join('|') === 'Balance|Add ingredients and a method to see the balance.',
+  `a new drink: the balance panel is one line, no "No figure" rows (${emptyPanel.join('|')})`,
+);
+expect(!(await page.locator('[data-compact]').isVisible()), 'no compact bar without figures');
+const comesBefore = (a, b) =>
+  page.evaluate(
+    ([x, y]) =>
+      Boolean(document.querySelector(x).compareDocumentPosition(document.querySelector(y)) & 4),
+    [a, b],
+  );
+expect(
+  (await comesBefore('select#method', '[data-region="balance"]')) &&
+    (await comesBefore('select#glass', '[data-region="balance"]')),
+  'Method and Glass come before the balance',
+);
+await shot('new');
 await page.locator('select#template').selectOption({ label: 'Daiquiri' });
 expect((await cards().count()) === 3, 'the template adds its three slots as empty lines');
 const slotRoles = (await page.locator('[data-line-card] .tag').allInnerTexts()).join();
@@ -202,6 +223,10 @@ await settle();
 expect(
   (await figure('ABV')) !== 'No figure',
   `the balance shows an ABV while typing (${await figure('ABV')})`,
+);
+expect(
+  /^0\.\d\d %$/.test(await figure('Acid')),
+  `rum, lime juice and simple syrup give an acid figure (${await figure('Acid')})`,
 );
 expect(
   await page.locator('.draft-tag').isVisible(),

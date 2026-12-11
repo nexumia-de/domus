@@ -2,7 +2,7 @@
 // (ingredients/types.ts) with ABV, sugar and acid and the drink roles.
 // test/ingredients-types.test.ts compares the field lists below with the
 // schemas.
-import type { IngredientTreeOf, TreeResultOf } from '@nexumia-de/materia';
+import type { IngredientTreeOf, Source, TreeResultOf } from '@nexumia-de/materia';
 import { PREPARED_FIELDS, type BaseIngredient, type PreparedIngredient } from '@nexumia-de/materia';
 
 export type Role =
@@ -17,6 +17,8 @@ export interface Ingredient extends BaseIngredient {
   sugar?: number;
   acid?: number;
   assumed?: InheritedProperty[];
+  /** Source of a single value when it is not the record's `source`. */
+  valueSources?: Partial<Record<InheritedProperty, Source>>;
 }
 
 export type IngredientTree = IngredientTreeOf<Ingredient>;
@@ -42,6 +44,7 @@ export const INGREDIENT_FIELDS = [
   'prepared',
   'assumed',
   'source',
+  'valueSources',
   'notes',
 ] as const satisfies readonly (keyof Ingredient)[];
 type _AllIngredientFields =

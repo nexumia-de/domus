@@ -63,7 +63,8 @@
       "estimated": false,
       "estimated_ids": [],
       "excluded_ids": ["egg"],
-      "excluded_reasons": ["counted-without-volume"]
+      "excluded_reasons": ["counted-without-volume"],
+      "measured_ids": ["brandy"]
     }
   },
   "tolerance": 0.0001,

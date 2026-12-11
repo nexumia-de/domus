@@ -93,6 +93,7 @@
             "dilution_unavailable": { "enum": ["no-method", "unknown-method"] },
             "estimated": { "type": "boolean" },
             "estimated_ids": { "type": "array", "items": { "type": "string" } },
+            "measured_ids": { "type": "array", "items": { "type": "string" } },
             "excluded_ids": { "type": "array", "items": { "type": "string" } },
             "excluded_reasons": {
               "type": "array",

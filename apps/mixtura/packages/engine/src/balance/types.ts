@@ -94,6 +94,8 @@ export interface BalanceFigures {
    */
   estimated: boolean;
   estimatedIds: Id[];
+  /** Ingredients of the lines whose volume (above 0) is in the figures, in line order, each once. */
+  measuredIds: Id[];
   /** Lines whose volume is not in the figures (`top` without `topMl`, counted line without a known unit volume); empty when every line is counted. */
   excluded: Excluded[];
   before: BeforeFigures;

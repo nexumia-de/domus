@@ -242,9 +242,15 @@ What the first build does and where it differs from the text above;
 the real seed data (296 ingredients, 635 drinks, 107 of them with a
 template) forced some of it.
 
-- **Seed honesty.** Acid is unknown for every seed drink, so the acid
-  block and the sugar-to-acid line show "No figure" and name the
-  ingredients without a value; 528 drinks match no template, so "No
+- **Seed honesty.** Acid is known only where an ingredient has a value
+  ([own property values](seed-data.md#own-property-values), issue 101:
+  lemon, lime, orange and grapefruit juice read from a source; spirits
+  and simple syrup assumed 0). A figure without a value on some lines
+  shows "No figure" and names only those lines, for sugar to acid per
+  value ("Cointreau and Cranberry juice have no acid value"); when no
+  line has an acid value the acid block and the sugar-to-acid line are
+  left out for one line "Acid is not known for these ingredients."
+  ([screenshot](screenshots/app-spec-acid-unknown-360x720.png)); 528 drinks match no template, so "No
   template" is a normal state: the values are shown, no band, no position
   word, the note "This drink fits none of the templates. That is a normal
   state." Nineteen drinks have no method the model knows (none, layer, muddle, and others):

@@ -2,7 +2,7 @@
 // ingredients, how it is made and its balance as numbers (the engine's figures, no verdict).
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
-import { amountText, fixed, type SpecLine } from '@mixtura/app/core';
+import { amountText, fixed, noLineHas, type SpecLine } from '@mixtura/app/core';
 import type { Figure } from '@mixtura/engine';
 import { joinNames } from '../strings';
 import type { Page, Ui } from './context';
@@ -104,11 +104,14 @@ export function drinkPage(ui: Ui, specId: string): Page {
     const side = f.after ?? f.before;
     shownFigures.add(figure(f.after ? t.drink.abv : t.drink.abvBefore, text(side.abvPct, 1, '%')));
     shownFigures.add(figure(t.drink.sugar, text(side.sugarPer100Ml, 1, 'g')));
-    shownFigures.add(figure(t.drink.acid, text(side.acidPct, 2, '%')));
+    // No acid value on any line: said once below, not a row of "No figure" (issue 101).
+    const acidKnown = !noLineHas(f, f.before.acidG);
+    if (acidKnown) shownFigures.add(figure(t.drink.acid, text(side.acidPct, 2, '%')));
     shownFigures.add(
       figure(t.drink.volume, amountText({ amount: side.volumeMl, unit: 'ml' }, ui.units())),
     );
     body.append(shownFigures);
+    if (!acidKnown) body.append(note(t.drink.acidNotKnown, ['dim-label', 'caption']));
     if (f.excluded.length > 0) body.append(note(t.drink.notCounted, ['dim-label', 'caption']));
     if (f.estimated) body.append(note(t.drink.estimated, ['dim-label', 'caption']));
   }

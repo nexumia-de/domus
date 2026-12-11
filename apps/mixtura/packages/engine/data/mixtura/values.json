@@ -1,0 +1,92 @@
+{
+  "attribution": {
+    "source": "Mixtura",
+    "holder": "Mixtura contributors",
+    "licence": "AGPL-3.0-or-later",
+    "notice": "Acid values of citrus juices read from Penniston et al. (2008) and acid 0 assumed for spirits and simple syrup, written for Drink Builder; each value names its own source on the ingredient (valueSources)."
+  },
+  "values": [
+    {
+      "id": "lemon-juice",
+      "property": "acid",
+      "value": 4.8,
+      "evidence": {
+        "status": "secondary",
+        "source": {
+          "name": "Penniston KL, Nakada SY, Holmes RP, Assimos DG: Quantitative assessment of citric acid in lemon juice, lime juice, and commercially-available fruit juice products, J Endourol 22(3):567-570 (2008), doi:10.1089/end.2007.0304, PMC2637791, Table 1",
+          "licence": "AGPL-3.0-or-later",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2637791/",
+          "note": "Single measured value cited as a fact, the table is not copied; citric acid by ion chromatography, not titratable acidity, so other acids are not counted (a lower bound). Lemon juice, fresh from fruit: 48.0 g/l (SD 3.82, n = 2) = 4.80 g per 100 ml."
+        }
+      }
+    },
+    {
+      "id": "lime-juice",
+      "property": "acid",
+      "value": 4.58,
+      "evidence": {
+        "status": "secondary",
+        "source": {
+          "name": "Penniston KL, Nakada SY, Holmes RP, Assimos DG: Quantitative assessment of citric acid in lemon juice, lime juice, and commercially-available fruit juice products, J Endourol 22(3):567-570 (2008), doi:10.1089/end.2007.0304, PMC2637791, Table 1",
+          "licence": "AGPL-3.0-or-later",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2637791/",
+          "note": "Single measured value cited as a fact, the table is not copied; citric acid by ion chromatography, not titratable acidity, so other acids are not counted (a lower bound). Lime juice, fresh from fruit: 45.8 g/l (SD 6.86, n = 2) = 4.58 g per 100 ml."
+        }
+      }
+    },
+    {
+      "id": "orange-juice",
+      "property": "acid",
+      "value": 0.91,
+      "evidence": {
+        "status": "secondary",
+        "source": {
+          "name": "Penniston KL, Nakada SY, Holmes RP, Assimos DG: Quantitative assessment of citric acid in lemon juice, lime juice, and commercially-available fruit juice products, J Endourol 22(3):567-570 (2008), doi:10.1089/end.2007.0304, PMC2637791, Table 1",
+          "licence": "AGPL-3.0-or-later",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2637791/",
+          "note": "Single measured value cited as a fact, the table is not copied; citric acid by ion chromatography, not titratable acidity, so other acids are not counted (a lower bound). Orange juice, fresh from fruit: 9.10 g/l (n = 2) = 0.91 g per 100 ml; two ready-to-consume juices had 16.9 and 16.7 g/l. Blood orange juice inherits it."
+        }
+      }
+    },
+    {
+      "id": "grapefruit-juice",
+      "property": "acid",
+      "value": 2.5,
+      "evidence": {
+        "status": "secondary",
+        "source": {
+          "name": "Penniston KL, Nakada SY, Holmes RP, Assimos DG: Quantitative assessment of citric acid in lemon juice, lime juice, and commercially-available fruit juice products, J Endourol 22(3):567-570 (2008), doi:10.1089/end.2007.0304, PMC2637791, Table 1",
+          "licence": "AGPL-3.0-or-later",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2637791/",
+          "note": "Single measured value cited as a fact, the table is not copied; citric acid by ion chromatography, not titratable acidity, so other acids are not counted (a lower bound). Grapefruit juice: one ready-to-consume juice, 25.0 g/l = 2.50 g per 100 ml; the source has no fresh grapefruit juice."
+        }
+      }
+    },
+    {
+      "id": "spirits",
+      "property": "acid",
+      "value": 0,
+      "evidence": {
+        "status": "assumption, unverified",
+        "source": {
+          "name": "Mixtura",
+          "licence": "AGPL-3.0-or-later",
+          "note": "Assumption, unverified: no source was read. Distilled spirits taken as acid free, as for the checked classics (ingredient-properties.json); every spirit inherits it. Aged spirits carry traces of acids that are not counted."
+        }
+      }
+    },
+    {
+      "id": "simple-syrup",
+      "property": "acid",
+      "value": 0,
+      "evidence": {
+        "status": "assumption, unverified",
+        "source": {
+          "name": "Mixtura",
+          "licence": "AGPL-3.0-or-later",
+          "note": "Assumption, unverified: no source was read. Sugar dissolved in water carries no acid; the syrups under simple syrup inherit it, although honey syrup and orgeat carry a little acid that is not counted."
+        }
+      }
+    }
+  ]
+}
