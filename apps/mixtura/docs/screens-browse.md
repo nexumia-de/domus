@@ -93,8 +93,10 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   Filters button with the count of active filters; active filters as
   chips below (each removable with one tap); the list. Row: name,
   template and ABV after dilution on the second line, and at the end a
-  tag: **Makeable** with a check, or "Missing X" (one missing
-  ingredient named; "Missing 3" when more). Sorted by name; the sort
+  muted status (text, no border or fill: it cannot be tapped):
+  **Makeable** with a check in the accent, or "Missing X" (one missing
+  ingredient named; "Missing 3" when more). With the filter "Makeable
+  now" or "With a substitute" on, no row says it. Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.

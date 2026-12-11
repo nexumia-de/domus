@@ -238,8 +238,12 @@ await targets('on the stock screen');
 
 await page.goto(`${site.url}#/drinks`);
 await page.locator('.list-rows li').first().waitFor();
-const tags = await page.locator('.list-rows .tag').count();
+const tags = await page.locator('.list-rows .row-status').count();
 expect(tags > 0, `rows carry an availability tag once stock is marked (${tags} in the first rows)`);
+// A search with makeable drinks, so the picture shows the muted "Makeable" beside "Missing".
+await page.goto(`${site.url}#/drinks?q=fizz`);
+await page.locator('.list-rows .row-status--makeable').first().waitFor();
+await docShot('drinks-stock');
 await page.goto(`${site.url}#/drinks?makeable=yes`);
 await page.locator('.list-count').waitFor();
 const makeable0 = await filteredCount();
@@ -248,18 +252,32 @@ expect(total === 639, 'the list counts 639 drinks');
 console.log(`  makeable now with nine bottles: ${makeable0}`);
 await page.locator('.chips button', { hasText: 'Makeable now' }).waitFor();
 expect(true, 'the filter is a chip named in words');
+await page.locator('.list-rows li').first().waitFor();
+expect(
+  (await page.locator('.list-rows .row-status').count()) === 0,
+  'with Makeable now on, no row repeats "Makeable"',
+);
+await page.goto(`${site.url}#/drinks?makeable=substitute`);
+await page.locator('.list-rows li').first().waitFor();
+const substituteRows = await page.locator('.list-rows li').count();
+expect(
+  substituteRows > 0 && (await page.locator('.list-rows .row-status').count()) === 0,
+  `with "With a substitute" on, no row repeats it (${substituteRows} rows)`,
+);
+await page.goto(`${site.url}#/drinks?makeable=yes`);
+await page.locator('.list-rows li').first().waitFor();
 await docShot('drinks-makeable');
 await shot('drinks-makeable');
 await noOverflow('on the makeable list');
 await targets('on the makeable list');
 await page.goto(`${site.url}#/drinks?makeable=one`);
 await page.locator('.list-rows li').first().waitFor();
-const oneTag = await page.locator('.list-rows .tag').first().innerText();
+const oneTag = await page.locator('.list-rows .row-status').first().innerText();
 expect(/^Missing /.test(oneTag), `a missing-one row names what is missing: ${oneTag}`);
 await docShot('drinks-missing-one');
 await page.goto(`${site.url}#/drinks`);
 await page.locator('.list-rows li').first().waitFor();
-const several = await page.locator('.list-rows .tag', { hasText: /^Missing \d+$/ }).count();
+const several = await page.locator('.list-rows .row-status', { hasText: /^Missing \d+$/ }).count();
 expect(several > 0, `drinks missing several ingredients say how many (${several} rows)`);
 await page.goto(`${site.url}#/drinks?makeable=one`);
 await page.locator('.list-rows li').first().waitFor();

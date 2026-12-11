@@ -38,5 +38,8 @@ apply.
 - **Pairings** come from FlavorDB (CC BY-NC-SA 3.0, so Culina is
   non-commercial), one data file that names source, licence and changes
   ([decision](docs/decisions/flavordb.md)). No data from RecipeNLG.
+- **Measured tastes** come from the Wageningen taste database (CC BY-SA
+  4.0), one data file of its own built by `tools/wageningen/`, never
+  edited by hand ([decision](docs/decisions/wageningen-taste.md)).
 - The kitchen rules (mass, baker's percentages, yields) are in Culina's
   engine; what Mixtura needs too moves to materia.

@@ -133,6 +133,7 @@ export const stringsDe: Strings = {
       test: 'Verbindung testen',
       testing: 'Testet …',
       connected: 'Verbunden. Der Speicher hat geantwortet und diese Seite kann die Antwort lesen.',
+      noAddress: 'Zuerst die Adresse des Ordners eingeben.',
       badAddress:
         'Die Adresse muss mit https:// beginnen und darf weder Benutzername noch Passwort enthalten.',
     },

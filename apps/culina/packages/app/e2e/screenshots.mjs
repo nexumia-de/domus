@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { store as storeCookFixture } from './cook-fixture.mjs';
 import { content as classicsContent, PAN } from './classics-fixture.mjs';
 import { buildApp, distDir, launch } from './harness.mjs';
-import { rowNamed, searchBox, shownName } from './catalogue-helpers.mjs';
+import { rowNamed, shownName } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { serve } from './serve.mjs';
 import { DAYS as VARIETY_DAYS, NOW as VARIETY_NOW } from './variety.mjs';
@@ -557,20 +557,35 @@ shots.push(
   ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
 );
 
-// "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them.
-const goesWith = async (page) => {
+// "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them. In
+// German also the save bar at 360 px, Save and Discard changes side by side in whole words (issue 105).
+const goesWithIn = (addSlot, search, term) => async (page) => {
   await editorReady(page);
-  await page.getByRole('button', { name: 'Add an ingredient or component' }).click();
-  await searchBox(page).fill('tomatoes');
+  await page.getByRole('button', { name: addSlot }).click();
+  await page.getByLabel(search).fill(term);
   await page.locator('.picker-catalogue .picker-choice').first().click();
   await page.locator('.pairing-proven button.pairing-add').first().waitFor();
   await page.locator('.pairing-suggest h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
   await page.evaluate(() => globalThis.scrollBy(0, -70));
 };
+const goesWith = goesWithIn('Add an ingredient or component', 'Search your notebook', 'tomatoes');
+const goesWithDe = goesWithIn('Zutat oder Komponente hinzufügen', 'Im Notizbuch suchen', 'tomaten');
 shots.push(
   ['editor-goes-with-360x720-light.png', 360, 720, 'light', 'dishes/new', goesWith, false, false],
   ['editor-goes-with-360x720-dark.png', 360, 720, 'dark', 'dishes/new', goesWith, false, false],
   ['editor-goes-with-1000x700-light.png', 1000, 700, 'light', 'dishes/new', goesWith, false, false],
+  ...['light', 'dark'].map((theme) => [
+    `editor-goes-with-de-360x720-${theme}.png`,
+    360,
+    720,
+    theme,
+    'dishes/new',
+    goesWithDe,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ]),
 );
 
 // "What it may still need" in the dish editor with the owner's pan in the draft: carrots, mushrooms,
