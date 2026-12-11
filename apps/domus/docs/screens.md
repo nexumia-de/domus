@@ -131,8 +131,8 @@ the first step it leaves for Home). Typed values stay when going back.
 2. **Storage.** Two choices, each with one sentence on what it needs: GitHub (a
    private repository, a GitHub account and a token for that one repository)
    and WebDAV (a folder on a server such as Nextcloud, an account, and CORS on
-   the server). The household's own sync server and S3 are later goals and are
-   not listed.
+   the server), as cards with a gap between them (until issue 103 they touched).
+   The household's own sync server and S3 are later goals and are not listed.
 3. **Access.**
    - **GitHub**, three guided steps on one page, as in the
      [decision](../../../docs/decisions/one-origin-spaces-storages.md#storages):
@@ -161,7 +161,9 @@ the first step it leaves for Home). Typed values stay when going back.
    - **WebDAV**: address (https only, no user name or password inside),
      user name, password (Show/Hide), **Test connection** (the host package's
      probe) and **Continue** (tests, then goes on). The failures are the WebDAV
-     sentences below.
+     sentences below. An empty address says "Enter the folder’s address first."
+     ("Zuerst die Adresse des Ordners eingeben."), not the https rule (issue 103;
+     [German, dark](screenshots/create-webdav-empty-360x720-dark-de.png)).
 4. **Create.** A summary (name, storage), then **Create space**: `newSecret`,
    `deriveSpace`, `putSpace`, the name written with `localChange`, one cycle on
    the collection `space`. On success the space's page opens with "The space is

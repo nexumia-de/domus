@@ -237,7 +237,8 @@ active · Remove filter {label} · Show {n} Drink(s) · {name} template · Base:
 Show more drinks · Select a drink to read its spec. · Select a template to
 read its slots and ranges. · Loading drinks · Strength ranges: Under 14 % ABV
 · 14 to 22 % ABV · 22 to 30 % ABV · 30 % ABV and over. Templates: Slots ·
-Usual ranges after dilution · {min}–{max} parts · {n} part(s) · The slot
+Usual ranges after dilution · {min}–{max} parts · {n} part(s) · Ratios
+from {short source} · The slot
 bands and the usual ranges / The usual ranges / The slot bands are the
 app's assumption, not yet checked against a source / are checked against a
 source / come from a secondary source, not yet checked against the original

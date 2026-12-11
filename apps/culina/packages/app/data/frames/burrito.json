@@ -12,28 +12,131 @@
   "slots": [
     {
       "role": "starch",
-      "parts": ["tortillas-de-harina"]
+      "parts": ["tortillas-de-harina"],
+      "why": {
+        "text": {
+          "en": "It is the wrapper that holds everything and adds a soft, floury base.",
+          "de": "Sie ist die Hülle, die alles zusammenhält, und gibt eine weiche, mehlige Grundlage."
+        },
+        "technique": "roll-dough"
+      }
     },
     {
       "role": "main",
-      "parts": ["pollo-deshebrado-en-jitomate"]
+      "parts": ["pollo-deshebrado-en-jitomate"],
+      "why": {
+        "text": {
+          "en": "It brings the savoury, tomato-red filling with a little heat.",
+          "de": "Es bringt die herzhafte, tomatenrote Füllung mit etwas Schärfe."
+        },
+        "technique": "simmer"
+      }
     },
     {
       "role": "side",
-      "parts": ["arroz-rojo"]
+      "parts": ["arroz-rojo"],
+      "why": {
+        "text": {
+          "en": "It fills the burrito and soaks up the sauce.",
+          "de": "Er füllt den Burrito und nimmt die Sauce auf."
+        },
+        "technique": "cook-rice"
+      }
     },
     {
       "role": "side",
-      "parts": ["frijoles-refritos"]
+      "parts": ["frijoles-refritos"],
+      "why": {
+        "text": {
+          "en": "It brings a creamy, earthy body that makes the burrito hearty.",
+          "de": "Sie bringen eine cremige, erdige Fülle, die den Burrito sättigend macht."
+        },
+        "technique": "simmer"
+      }
     },
     {
       "role": "sauce",
-      "parts": ["crema-de-limon", "guacamole"]
+      "parts": ["crema-de-limon", "guacamole"],
+      "why": {
+        "text": {
+          "en": "It cools the heat and adds richness; lime lifts it.",
+          "de": "Sie kühlt die Schärfe und bringt Fülle; Limette hebt sie an."
+        }
+      }
     },
     {
       "role": "acid",
       "parts": ["pico-de-gallo"],
-      "optional": true
+      "optional": true,
+      "why": {
+        "text": {
+          "en": "It brings fresh acid and juice against the rich filling.",
+          "de": "Sie bringt frische Säure und Saft gegen die reichhaltige Füllung."
+        },
+        "technique": "knife-cuts"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "hot"],
+    "text": {
+      "en": "Taste a bite of filling with rice, beans and sauce together. If it tastes flat, add salt a pinch (about 0.5 g) at a time to the part that is flat; if it tastes heavy, squeeze over 1 teaspoon of lime juice. For more heat, add 1/2 teaspoon of chopped jalapeño.",
+      "de": "Einen Bissen Füllung mit Reis, Bohnen und Sauce zusammen probieren. Schmeckt er flach, dem flachen Teil jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt er schwer, 1 Teelöffel Limettensaft darüberträufeln. Für mehr Schärfe ½ Teelöffel gehackte Jalapeño zugeben."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Creamy and mild",
+        "de": "Cremig und mild"
+      },
+      "choose": {
+        "sauce": "crema-de-limon"
+      }
+    },
+    {
+      "name": {
+        "en": "Rich and green",
+        "de": "Üppig und grün, mit Avocado"
+      },
+      "choose": {
+        "sauce": "guacamole"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the filling ahead?",
+        "de": "Kann ich die Füllung vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. The chicken, the beans and the rice keep 2 days in the fridge in closed boxes. Cool the rice within 1 hour and eat it within 1 day; heat everything through until steaming before filling.",
+        "de": "Ja. Hähnchen und Bohnen halten sich 2 Tage im Kühlschrank in verschlossenen Dosen. Den Reis innerhalb von 1 Stunde abkühlen und innerhalb von 1 Tag essen; alles vor dem Füllen durcherhitzen, bis es dampft."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Do the burritos freeze?",
+        "de": "Kann ich Burritos einfrieren?"
+      },
+      "answer": {
+        "en": "Filled and rolled burritos freeze for up to 2 months, each wrapped in foil. Cool them completely before freezing. Thaw them in the fridge overnight and heat them for 20 minutes at 180 °C, until steaming hot in the middle. Leave out the fresh salsa and the guacamole.",
+        "de": "Gefüllte, gerollte Burritos lassen sich bis zu 2 Monate einfrieren, einzeln in Folie. Vorher ganz abkühlen lassen. Über Nacht im Kühlschrank auftauen und 20 Minuten bei 180 °C erhitzen, bis sie in der Mitte dampfend heiß sind. Frische Salsa und Guacamole weglassen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How much filling goes in one burrito?",
+        "de": "Wie viel Füllung kommt in einen Burrito?"
+      },
+      "answer": {
+        "en": "About 2 tablespoons each of rice, beans and chicken, in a line in the middle of one large tortilla. More makes it hard to roll.",
+        "de": "Etwa je 2 Esslöffel Reis, Bohnen und Hähnchen, in einer Linie in die Mitte einer großen Tortilla. Mehr lässt sich schwer rollen."
+      },
+      "judgement": true
     }
   ],
   "note": {

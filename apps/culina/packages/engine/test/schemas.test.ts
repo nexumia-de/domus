@@ -279,3 +279,31 @@ describe('the taste-effect table refuses what the app could misread', () => {
     ).toBe(true);
   });
 });
+
+// The measured taste values: a shipped adaptation under the dataset's licence, checked here by its
+// examples and in the app as shipped (test/taste-measured.test.ts).
+describe('the measured taste values refuse what would break the licence or the scale', () => {
+  test('its valid and its invalid example (a mean above 100, one missing)', () => {
+    const validate = validator('taste-measured');
+    expect(validate(example('taste-measured', 'valid')), JSON.stringify(validate.errors)).toBe(
+      true,
+    );
+    expect(validate(example('taste-measured', 'invalid'))).toBe(false);
+  });
+  const fails = (change: (doc: Doc) => void): boolean => {
+    const doc = clone(example('taste-measured', 'valid'));
+    change(doc);
+    return !validator('taste-measured')(doc);
+  };
+  test('another licence, or none, for the file or the dataset', () => {
+    expect(fails((d: Doc) => (d.licence = 'AGPL-3.0-or-later'))).toBe(true);
+    expect(fails((d: Doc) => (d.dataset.licence = 'CC-BY-NC-SA-4.0'))).toBe(true);
+    expect(fails((d: Doc) => delete d.attribution)).toBe(true);
+    expect(fails((d: Doc) => delete d.changes)).toBe(true);
+  });
+  test('a mean that is not a whole number on the scale, and a taste the panel did not rate', () => {
+    expect(fails((d: Doc) => (d.entries[0].means.sweet = 12.5))).toBe(true);
+    expect(fails((d: Doc) => (d.entries[0].means.sweet = -1))).toBe(true);
+    expect(fails((d: Doc) => (d.entries[0].means.hot = 10))).toBe(true);
+  });
+});

@@ -9,25 +9,26 @@
       "role": "base",
       "minParts": 2,
       "maxParts": 2,
-      "note": "tea, tisane or a non-alcoholic distillate in place of the spirit"
+      "note": "2 oz (60 ml) tea, tisane or a non-alcoholic distillate"
     },
     {
       "id": "acid",
       "role": "sour",
       "minParts": 0.38,
       "maxParts": 1.5,
-      "note": "citrus juice, verjus or an acid solution"
+      "note": "3/4 oz (22.5 ml) citrus juice, verjus or an acid solution"
     },
     {
       "id": "sweet",
       "role": "sweet",
       "minParts": 0.38,
       "maxParts": 1.5,
-      "note": "syrup"
+      "note": "3/4 oz (22.5 ml) syrup"
     }
   ],
   "slotEvidence": "assumption",
   "method": "shake",
+  "ratioSource": "as the Daiquiri, Cocktail Codex, ch. 3",
   "usual": {
     "sugar": {
       "min": 10.4,

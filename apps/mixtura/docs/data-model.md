@@ -154,6 +154,7 @@ ranges of the finished drink.
 | `slotEvidence`     | stored            | no       | `verified`, `secondary`, `derived` or `assumption`: how well the ratios are known.                                                                               |
 | `method`           | stored            | yes      | Method id (for example shake or stir); dilution per method is in balance.                                                                                        |
 | `glass`            | stored            | no       | Glass id.                                                                                                                                                        |
+| `ratioSource`      | stored            | no       | Where the slot ratios come from, in a few words for the template page ("Cocktail Codex, ch. 3 (Daiquiri)"); the full citation is `source`.                       |
 | `usual`            | stored            | no       | Usual ranges after dilution; needs `source`.                                                                                                                     |
 | `usual.abv`        | stored            | no       | Range (`min`, `max`) in percent.                                                                                                                                 |
 | `usual.sugar`      | stored            | no       | Range in g per 100 ml.                                                                                                                                           |

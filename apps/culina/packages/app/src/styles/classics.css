@@ -17,9 +17,41 @@
   padding: var(--sp-3);
 }
 
-.dish-card .cook-start {
-  margin: var(--sp-3) 0;
+/* "Cook step by step", the dish page's main action, in a bar that sticks above the bottom
+   navigation (issue 102), as Back and Next do while cooking (.cook-buttons below). */
+.dish-cook-bar {
+  position: sticky;
+  bottom: var(--nav-real-h, var(--nav-h));
+  z-index: 2;
+  margin: var(--sp-4) calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4));
+  padding: var(--sp-2) var(--sp-4);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dish-cook-bar[hidden] {
+  display: none;
+}
+
+.dish-cook-bar .cook-start {
+  width: 100%;
+  min-height: calc(var(--target) + var(--sp-3));
+  font-size: var(--fs-md);
+  font-weight: 700;
   text-decoration: none;
+}
+
+@media (min-width: 720px) {
+  .dish-cook-bar {
+    bottom: 0;
+    margin: var(--sp-5) 0 calc(-1 * var(--sp-5));
+    padding-inline: 0;
+  }
+
+  .dish-cook-bar .cook-start {
+    width: auto;
+    min-width: 16rem;
+  }
 }
 
 /* The favourite toggle (src/screens/favourite-toggle.ts), in the header beside the name: a star of

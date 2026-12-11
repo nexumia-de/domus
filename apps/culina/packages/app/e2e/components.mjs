@@ -120,7 +120,7 @@ const phone = async (browser, origin) => {
     `${label}: the dish list shows the ${fx.dishes.length} example dishes`,
   );
   check(
-    (await page.locator('.dish-row, .dish-filter-fold').count()) === 0 &&
+    (await page.locator('.dish-row, .dish-filter-open').count()) === 0 &&
       (await page.locator('.notebook-row-shipped').count()) === 0,
     `${label}: the Notebook's Dishes are a plain list: no shipped dish in it, no dish filter`,
   );
@@ -346,13 +346,19 @@ const phone = async (browser, origin) => {
   const css = await (await page.request.get(`${origin}/app.css`)).text();
   // The one use of an error colour is the frame's banner of a failed sync (--error-bg, --error-text,
   // read by `.fr-*` rules of hospes' frame.css only); no rule of Culina's own reads one.
+  // The danger colour is read only by the erase buttons of Settings (root docs/design.md, D5).
   const errorUses = [...css.matchAll(/([^{}]+)\{[^{}]*var\(--error[^{}]*\}/g)].map((m) => m[1]);
+  const dangerUses = [...css.matchAll(/([^{}]+)\{[^{}]*var\(--(?:on-)?danger[^{}]*\}/g)].map((m) =>
+    m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim(),
+  );
   check(
-    !/--(danger|alert|warning|invalid)\b/i.test(css) &&
+    !/--(alert|warning|invalid)\b/i.test(css) &&
       errorUses.every((selectors) =>
         selectors.split(',').every((s) => s.trim().startsWith('.fr-')),
-      ),
-    `${label}: no danger or warning colour token exists; the error colours are read by the frame only (${errorUses.join(' | ')})`,
+      ) &&
+      dangerUses.every((selectors) => /^\.btn\.danger(\.primary)?$/.test(selectors)) &&
+      dangerUses.length === 2,
+    `${label}: no warning colour token exists; the error colours are read by the frame only (${errorUses.join(' | ')}), the danger colour by the erase buttons only (${dangerUses.join(' | ')})`,
   );
   const plateRaw = fx.dishRawTable(PLATE, 2);
   check(

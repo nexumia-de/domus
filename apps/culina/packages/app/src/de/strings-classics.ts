@@ -194,6 +194,16 @@ export const classicsStringsDe: typeof classicsStrings = {
     filterOn: (choices: string): string =>
       `Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: ${choices}.`,
   },
+  framework: {
+    whyHeading: 'Was jeder Teil beiträgt',
+    whyTechnique: 'Technik:',
+    tasteStep: 'Abschmecken',
+    combinationsLabel: 'Kombinationen, die passen',
+    questionsHeading: 'Fragen',
+    judgement:
+      'Eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
+    sourced: (source: string): string => `Quelle: ${source}`,
+  },
 };
 
 // German texts of the "Goes with" section; the keys and signatures of pairingStrings.

@@ -421,6 +421,14 @@ export type {
   TasteOf,
   TasteTable,
 } from './taste/taste';
+export {
+  MEASURED_HIGH_FROM,
+  MEASURED_LOW_FROM,
+  MEASURED_TASTES,
+  measuredLevel,
+  withMeasured,
+} from './taste/measured';
+export type { MeasuredTaste, TasteMeans } from './taste/measured';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {
@@ -485,6 +493,7 @@ export type {
   AmountWord,
   Classic,
   ClassicComponent,
+  ClassicFramework,
   ClassicKind,
   ClassicSource,
   ComponentFrom,
@@ -493,6 +502,7 @@ export type {
   ClassicUnit,
   Country,
   Course,
+  QuestionSource,
   Settled,
   SourceAmount,
 } from './classics/types';

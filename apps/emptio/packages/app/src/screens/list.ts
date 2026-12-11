@@ -103,8 +103,11 @@ export function listScreen(ctx: Ctx): Screen {
     if (done === undefined) return ctx.say(t.failure.write);
     if (done === null) return;
     const id = done.id;
-    if (done.joined) ctx.say(t.list.raised(what.name.trim()));
-    else {
+    // Named as the entry on the list is ("Milk"), not as typed ("milk").
+    if (done.joined) {
+      const there = app.state().entries.find((e) => e.id === id)?.name ?? what.name.trim();
+      ctx.say(t.list.raised(there));
+    } else {
       ctx.say(t.list.added(what.name.trim()), {
         label: t.list.undo,
         run: () => void app.act((deps, spaceId) => removeEntries(deps, spaceId, [id])),

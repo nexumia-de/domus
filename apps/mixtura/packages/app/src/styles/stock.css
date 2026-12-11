@@ -171,14 +171,27 @@
   font-size: var(--fs-sm);
 }
 
-/* ---- Availability tag on a drink row ---- */
+/* ---- Availability on a drink row: a muted status, not a button (issue 103) ---- */
 
-.tag--row {
+.tag--row,
+.row-status {
   flex: none;
   max-width: 45%;
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.row-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.row-status--makeable svg {
+  color: var(--accent);
 }
 
 /* ---- Batches (#101) ---- */

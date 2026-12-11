@@ -84,8 +84,13 @@ export function storageSteps(
     return [
       ...header(t.create.type.heading),
       h('p', {}, t.create.type.explain),
-      option('github', t.create.type.github.title, t.create.type.github.what),
-      option('webdav', t.create.type.webdav.title, t.create.type.webdav.what),
+      // In a grid with a gap: as two loose buttons the cards touched (issue 103).
+      h(
+        'div',
+        { class: 'choices' },
+        option('github', t.create.type.github.title, t.create.type.github.what),
+        option('webdav', t.create.type.webdav.title, t.create.type.webdav.what),
+      ),
     ];
   };
 
@@ -259,7 +264,10 @@ export function storageSteps(
         password: password.input.value,
       };
       if (parseWebdavAddress(state.webdav.address) === undefined) {
-        message.replaceChildren(notice('error', w.badAddress));
+        // An empty field is not a wrong address: say what to do first (issue 103).
+        message.replaceChildren(
+          notice('error', state.webdav.address === '' ? w.noAddress : w.badAddress),
+        );
         address.input.focus();
         return false;
       }

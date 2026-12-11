@@ -436,6 +436,7 @@ export const strings = {
     optionalRoles: (roles: string) => `Optional: ${roles}`,
     method: 'Method',
     glass: 'Glass',
+    ratioSource: 'Ratios from',
     usualRanges: 'Usual ranges after dilution',
     noRanges: 'No usual range for this template',
     /** How well the numbers are known, as one sentence for people (no field names). */

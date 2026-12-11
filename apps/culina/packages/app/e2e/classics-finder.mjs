@@ -8,7 +8,7 @@
 // there only with the switch off; an entry opens its dish view, and the dish view shows the
 // ingredients before the source. At 360 x 720 and at desktop size: no horizontal scroll, targets of
 // at least 44 x 44, no console error. Not proved here: German, a real phone, the 48 real dishes.
-import { check, watch } from './harness.mjs';
+import { check, inSheet, openSheet, watch } from './harness.mjs';
 import { overflow, smallTargets } from './measure.mjs';
 import { content, PAN, SECOND } from './classics-fixture.mjs';
 import { TODAY } from './cook-fixture.mjs';
@@ -110,10 +110,9 @@ const keysOnScreen = (page) =>
 const idsOnScreen = async (page) => (await keysOnScreen(page)).map((k) => k.split(':')[1]);
 const namesOnScreen = (page) => page.locator(`${ROWS} .entry-name`).allInnerTexts();
 const have = (page) => page.getByLabel('Only with what I have');
-/** Opens the folded filter (a `<details>`) when it is closed. */
+/** Opens the sheet of Cook's list (filter and order) when it is closed. */
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if (!(await fold.evaluate((d) => d.open))) await fold.locator('summary').click();
+  await openSheet(page);
 };
 const fresh = async (browser, origin, width, ids, dishes = []) => {
   const context = await browser.newContext({
@@ -151,7 +150,7 @@ const flow = async (browser, origin, width) => {
 
   // Off by default: every dish. On: exactly the dishes the engine finds complete, own and shipped.
   check(!(await have(page).isChecked()), `${label}: the switch is off at first (${every} dishes)`);
-  await have(page).check();
+  await inSheet(page, () => have(page).check());
   await settle(page);
   const want = readyKeys(all, [OWN]);
   const shown = await keysOnScreen(page);
@@ -239,7 +238,7 @@ const flow = async (browser, origin, width) => {
     (await have(page).isChecked()) && same([...(await keysOnScreen(page))].sort(), want),
     `${label}: the switch and its list come back after a reload`,
   );
-  await have(page).uncheck();
+  await inSheet(page, () => have(page).uncheck());
   await settle(page);
   check((await keysOnScreen(page)).length === every, `${label}: off again, every dish is there`);
   check(
@@ -254,14 +253,14 @@ const lackingFlow = async (browser, origin, width) => {
   const { context, page, problems } = await fresh(browser, origin, width, [BUTTER]);
 
   // The pan dish lacks two lines on butter alone: with the switch on it is not there, off it is.
-  await have(page).check();
+  await inSheet(page, () => have(page).check());
   await settle(page);
   check(
     !(await idsOnScreen(page)).includes(PAN.id) &&
       same([...(await keysOnScreen(page))].sort(), readyKeys([BUTTER])),
     `${label}: with the switch on, a dish that lacks something is left out (${await keysOnScreen(page)})`,
   );
-  await have(page).uncheck();
+  await inSheet(page, () => have(page).uncheck());
   await settle(page);
   check(
     (await idsOnScreen(page)).includes(PAN.id),
@@ -276,7 +275,7 @@ const lackingFlow = async (browser, origin, width) => {
     `${label}: the entry opens #/classic/${PAN.id}`,
   );
 
-  // The dish view in its order: name, course, portions, ingredients, button, method, then the closed blocks (goes with, nutrition, source).
+  // The dish view in its order: name, course, portions, ingredients, method, then the closed blocks (goes with, nutrition, source); the button in its bar.
   const tops = await page.evaluate(() => {
     const top = (node) => (node === null ? null : node.getBoundingClientRect().top + scrollY);
     const heading = (text) =>
@@ -295,7 +294,18 @@ const lackingFlow = async (browser, origin, width) => {
       ),
       ingredients: top(heading('Ingredients')),
       firstLine: top(document.querySelector('.recipe-line')),
-      cook: top(document.querySelector('.cook-start')),
+      cookBox: (() => {
+        const box = document.querySelector('.cook-start')?.getBoundingClientRect();
+        const nav = document.querySelector('.app-nav')?.getBoundingClientRect();
+        return box === undefined || nav === undefined
+          ? null
+          : // From 720 px the navigation is a rail beside the page: the window's foot is the limit.
+            {
+              top: box.top,
+              bottom: box.bottom,
+              nav: nav.top > innerHeight / 2 ? nav.top : innerHeight,
+            };
+      })(),
       method: top(heading('Method') ?? heading('Steps')),
       pairing: top(heading('Goes with')),
       nutrition: top(heading('Nutrition per portion')),
@@ -310,7 +320,6 @@ const lackingFlow = async (browser, origin, width) => {
     'original',
     'portions',
     'ingredients',
-    'cook',
     'method',
     'pairing',
     'nutrition',
@@ -318,8 +327,14 @@ const lackingFlow = async (browser, origin, width) => {
   ];
   const present = order.filter((k) => tops[k] !== null && tops[k] !== undefined);
   check(
-    present.length >= 8 && present.every((k, i) => i === 0 || tops[k] > tops[present[i - 1]]),
-    `${label}: name, portions, ingredients, button, method, then goes with, nutrition and source (${present.map((k) => `${k}:${Math.round(tops[k])}`).join(' ')})`,
+    present.length >= 7 && present.every((k, i) => i === 0 || tops[k] > tops[present[i - 1]]),
+    `${label}: name, portions, ingredients, method, then goes with, nutrition and source (${present.map((k) => `${k}:${Math.round(tops[k])}`).join(' ')})`,
+  );
+  // "Cook step by step" in its bar above the navigation (issue 102): on the first screen, not
+  // covered by the bar.
+  check(
+    tops.cookBox !== null && tops.cookBox.top >= 0 && tops.cookBox.bottom <= tops.cookBox.nav + 1,
+    `${label}: "Cook step by step" is on the first screen, above the navigation (${JSON.stringify(tops.cookBox)})`,
   );
   check(
     tops.blocks === 3 && tops.open.every((o) => o === false),
@@ -350,7 +365,7 @@ const useUpFlow = async (browser, origin, width) => {
   const { context, page, problems } = await fresh(browser, origin, width, all, [OWN]);
   const order = page.getByLabel('Order', { exact: true });
   check((await order.inputValue()) === 'name', `${label}: the list is by name at first`);
-  await order.selectOption({ label: 'Use up first' });
+  await inSheet(page, () => order.selectOption({ label: 'Use up first' }));
   await settle(page);
   const urgent = engine
     .rankCandidates([...expectedOwn(all, 1000, [OWN]), ...expectedClassics(all, 1000)])
@@ -381,7 +396,7 @@ const useUpFlow = async (browser, origin, width) => {
   );
   await layout(page, `${label} list`);
   // The old address sets the order and is replaced by #/cook.
-  await order.selectOption({ label: 'By name' });
+  await inSheet(page, () => order.selectOption({ label: 'By name' }));
   await open(page, origin, 'cook/use-up');
   await page.locator('.dish-row').first().waitFor();
   check(

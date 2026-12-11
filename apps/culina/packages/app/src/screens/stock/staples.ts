@@ -10,6 +10,7 @@ import {
 } from '../../notebook';
 import { staplesSetUp } from '../../dishes/without-shopping';
 import { browserStore, STAPLES_OFFER_KEY } from '../../prefs';
+import { icon } from '../../icons/icons';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
@@ -141,14 +142,22 @@ const offered = (): boolean => {
   }
 };
 
-/** The offer on Cook's first visit; undefined once set up, declined or the staples exist. */
+/**
+ * The offer on Cook's first visit, one line: the way to set the staples up and a cross that puts
+ * it away ("Not now", kept, so it does not come again). Undefined once set up, declined or the
+ * staples exist.
+ */
 export const staplesOffer = (): HTMLElement | undefined => {
   if (offered() || staplesSetUp()) return undefined;
   const box = el('section', 'staples-offer');
-  const go = el('a', 'btn primary', t.staplesOfferGo);
+  box.setAttribute('aria-label', t.staplesOfferGo);
+  const go = el('a', 'btn quiet staples-offer-go', t.staplesOfferGo);
   go.href = hashFor('stock', undefined, 'staples');
-  const later = el('button', 'btn quiet', t.staplesOfferLater);
+  const later = el('button', 'btn quiet icon-btn staples-offer-later');
   later.type = 'button';
+  later.setAttribute('aria-label', t.staplesOfferLater);
+  later.title = t.staplesOfferLater;
+  later.append(icon('close'));
   later.addEventListener('click', () => {
     try {
       browserStore()?.setItem(STAPLES_OFFER_KEY, 'later');
@@ -157,6 +166,6 @@ export const staplesOffer = (): HTMLElement | undefined => {
     }
     box.remove();
   });
-  box.append(el('p', 'note-quiet', t.staplesOfferText), go, later);
+  box.append(go, later);
   return box;
 };

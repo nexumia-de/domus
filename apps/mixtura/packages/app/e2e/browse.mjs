@@ -431,6 +431,15 @@ expect(
   'the template shows its usual ranges',
 );
 await docShot('template-detail');
+// The end of the slots card: method and the source of the ratios (issue 158).
+await page.locator('.slots-card .meta').scrollIntoViewIfNeeded();
+expect(
+  (await page.locator('.slots-card .meta').innerText()).includes(
+    'Cocktail Codex, ch. 3 (Daiquiri)',
+  ),
+  'the template names the source of its ratios',
+);
+await docShot('template-source');
 await noOverflow('on a template');
 await targets('on a template');
 await page.locator('.spec .list-rows li a').nth(2).click();

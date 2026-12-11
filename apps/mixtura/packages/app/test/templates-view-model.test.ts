@@ -49,12 +49,17 @@ test('search filters the overview by name, without case or accents', () => {
 
 test('the detail has slots, ranges as bands and the basis of the ranges', () => {
   const vm = templateVM(seed, seed.templateById.get('daiquiri') as Template);
-  expect(vm.slots[0]).toEqual({ role: 'Base', parts: '2 parts', optional: false, note: undefined });
+  expect(vm.slots[0]).toEqual({
+    role: 'Base',
+    parts: '2 parts',
+    optional: false,
+    note: '2 oz (60 ml) rum or another spirit',
+  });
   // Ranges are written with an en dash, as the usual ranges below them (#96).
   expect(vm.slots[1]).toMatchObject({
     role: 'Sour',
     parts: '0.38\u20131.5 parts',
-    note: '3/4 oz citrus juice',
+    note: '3/4 oz (22.5 ml) lime or lemon juice',
   });
   expect(vm.ranges.map((r) => r.text)).toEqual([
     'Usual range 17.6–19.0 %',
@@ -63,6 +68,11 @@ test('the detail has slots, ranges as bands and the basis of the ranges', () => 
   ]);
   expect(vm.ranges[0]?.track.bandLeft).toBeCloseTo(33.3, 1);
   expect(vm.meta[0]).toEqual({ label: 'Method', value: 'Shake' });
+  // Every ratio names its source: a short line, not the research note (#158).
+  expect(vm.meta.at(-1)).toEqual({
+    label: 'Ratios from',
+    value: 'Cocktail Codex, ch. 3 (Daiquiri)',
+  });
   expect(templateVM(seed, seed.templateById.get('sidecar') as Template).parent).toEqual({
     id: 'daiquiri',
     name: 'Daiquiri',

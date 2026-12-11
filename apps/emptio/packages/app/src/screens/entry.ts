@@ -3,6 +3,7 @@ import { PRIORITIES, type Entry, type Priority } from '@nexumia-de/list';
 import { button, h } from '../dom';
 import { editEntry, removeEntries, restoreEntries } from '../list/actions';
 import { categoriesOf } from '../list/categories';
+import { dayText } from '../list/day';
 import { originText } from '../list/origin';
 import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
@@ -15,7 +16,8 @@ export function entryScreen(ctx: Ctx, id: string): Screen {
   /** The form is built once, when the entry is first there: a sync must not wipe what is typed. */
   let built = false;
 
-  const day = (time: string): string => time.slice(0, 10);
+  /** A day in words: undefined for today. */
+  const when = (at: string): string | undefined => dayText(at, ctx.now(), ctx.lang);
 
   function build(entry: Entry): void {
     built = true;
@@ -120,8 +122,8 @@ export function entryScreen(ctx: Ctx, id: string): Screen {
       h(
         'p',
         { class: 'muted origins' },
-        entry.origins.map((origin) => originText(origin, entry.addedAt, t)).join(' '),
-        entry.bought === undefined ? null : ` ${t.entry.boughtOn(day(entry.bought.at))}`,
+        entry.origins.map((origin) => originText(origin, entry.addedAt, t, when)).join(' '),
+        entry.bought === undefined ? null : ` ${t.entry.boughtOn(when(entry.bought.at))}`,
       ),
     );
   }

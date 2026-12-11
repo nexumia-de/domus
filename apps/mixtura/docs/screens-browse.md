@@ -56,8 +56,11 @@ URL `#/templates/<id>`; pushed on Templates.
   note under them in the small size (optional slots start with "optional"
   and say that their band is chosen here, not from a source); on a card at
   least 480 px wide the rows line up as three columns, note beside the
-  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). Then method
-  and glass; the **usual ranges** (ABV, sugar, acid after dilution) drawn
+  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). The notes
+  say what goes in the slot and a nominal amount, for people
+  ([#158](https://github.com/nexumia-de/domus/issues/158)). Then method,
+  glass and "Ratios from" with the short source of the ratios
+  ("Cocktail Codex, ch. 3 (Daiquiri)"); the **usual ranges** (ABV, sugar, acid after dilution) drawn
   as bands with the numbers and one sentence on their basis for people
   ("The slot bands and the usual ranges are the app's assumption, not yet
   checked against a source."), built from the evidence fields; the
@@ -93,8 +96,10 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   Filters button with the count of active filters; active filters as
   chips below (each removable with one tap); the list. Row: name,
   template and ABV after dilution on the second line, and at the end a
-  tag: **Makeable** with a check, or "Missing X" (one missing
-  ingredient named; "Missing 3" when more). Sorted by name; the sort
+  muted status (text, no border or fill: it cannot be tapped):
+  **Makeable** with a check in the accent, or "Missing X" (one missing
+  ingredient named; "Missing 3" when more). With the filter "Makeable
+  now" or "With a substitute" on, no row says it. Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.

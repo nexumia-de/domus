@@ -311,7 +311,10 @@ export const appStrings = {
       'cookie-dough': { name: 'Cookie dough' },
       'pound-cake': { name: 'Pound cake', note: 'The source names butter as the fat.' },
       vinaigrette: { name: 'Vinaigrette' },
-      roux: { name: 'Roux', note: 'The source names clarified butter as the fat.' },
+      roux: {
+        name: 'Roux with clarified butter',
+        note: 'The source names clarified butter as the fat.',
+      },
       'roux-whole-butter': {
         name: 'Roux with whole butter',
         note: 'The source names whole butter as the fat.',
@@ -327,6 +330,11 @@ export const appStrings = {
       },
       'ciabatta-stiff-biga': { name: 'Ciabatta with stiff biga' },
     } as Record<string, { name: string; note?: string }>,
+    /**
+     * The heading of a shipped family in the list, by the id of its root: it names what the family
+     * makes, so it never repeats the name of its first row.
+     */
+    families: { 'bread-dough-ratio': 'Bread dough', roux: 'Roux' } as Record<string, string>,
     familyHeading: 'Family',
     parentLabel: 'Variation of',
     variationsLabel: 'Variations',
@@ -1021,7 +1029,17 @@ export const appStrings = {
     groupNoCourse: 'No course given',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Mine', shipped: 'Shipped' },
-    /** The folded filter's summary when nothing is chosen. */
+    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    filterButton: 'Filter',
+    /** Its name for assistive technology, with the number of active choices. */
+    filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} chosen`),
+    sheetTitle: 'Filter',
+    sheetClose: 'Close',
+    /** The sheet's last button: closes it over the list it narrowed. */
+    showDishes: (n: number): string => (n === 1 ? 'Show 1 dish' : `Show ${n} dishes`),
+    /** The name of an active choice's chip for assistive technology: tapping it drops the choice. */
+    removeChoice: (label: string): string => `Remove “${label}”`,
+    /** The summary of the random pick's folded filter when nothing is chosen. */
     anything: 'Everything',
     /** While the shipped dishes and the catalogue are read, instead of "nothing fits". */
     loading: 'Reading the dishes …',

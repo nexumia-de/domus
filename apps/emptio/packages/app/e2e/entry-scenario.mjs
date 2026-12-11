@@ -104,7 +104,35 @@ export async function categoriesStage(run, { page }) {
       .then(() => true),
   );
 
-  await button(row(name('bakery')), t.categories.rename).click();
+  await ok(
+    run,
+    'categories: one control column: no Rename or Hide buttons, a switch per starting category',
+    async () =>
+      (await page
+        .locator('.categories')
+        .getByRole('button', { name: t.categories.hide })
+        .count()) === 0 &&
+      (await row(name('fish'))
+        .getByRole('switch', { name: t.categories.shownOf(name('fish')) })
+        .isChecked()),
+  );
+  await ok(run, 'categories: every row is one line high at this width', async () => {
+    const heights = await page
+      .locator('.categories .category')
+      .evaluateAll((rows) => rows.map((r) => Math.round(r.getBoundingClientRect().height)));
+    return Math.max(...heights) === Math.min(...heights);
+  });
+  await ok(
+    run,
+    'categories: with an own category (Remove), every pencil stands in one column',
+    async () => {
+      const lefts = await page
+        .locator('.categories .category-name svg')
+        .evaluateAll((icons) => icons.map((i) => Math.round(i.getBoundingClientRect().left)));
+      return lefts.length > 2 && new Set(lefts).size === 1;
+    },
+  );
+  await button(row(name('bakery')), t.categories.renameOf(name('bakery'))).click();
   await page.getByLabel(t.categories.nameOf(name('bakery')), { exact: true }).fill('Bakes');
   await page.getByLabel(t.categories.nameOf(name('bakery')), { exact: true }).press('Enter');
   await ok(run, 'categories: a starting category is renamed', () =>
@@ -113,10 +141,19 @@ export async function categoriesStage(run, { page }) {
       .then(() => true),
   );
 
-  await button(row(name('fish')), t.categories.hide).click();
-  await ok(run, 'categories: a starting category is hidden (tagged, offers Show)', async () => {
-    await button(row(name('fish')), t.categories.show).waitFor();
-    return (await row(name('fish')).locator('.tag').innerText()) === t.categories.hidden;
+  await ok(run, 'categories: after a rename the focus is back on the renamed row', async () =>
+    row('Bakes')
+      .locator('.category-name')
+      .evaluate((b) => b === document.activeElement),
+  );
+
+  await row(name('fish')).getByRole('switch').click();
+  await ok(run, 'categories: a starting category is hidden (tagged, switch off)', async () => {
+    await row(name('fish')).locator('.tag').waitFor();
+    return (
+      (await row(name('fish')).locator('.tag').innerText()) === t.categories.hidden &&
+      !(await row(name('fish')).getByRole('switch').isChecked())
+    );
   });
 
   await goTo(page, '#/settings', t.settings.title);
@@ -154,7 +191,7 @@ export async function categoriesStage(run, { page }) {
 
   await goTo(page, '#/settings', t.settings.title);
   await goTo(page, '#/categories', t.categories.title);
-  await button(row('Corner shop'), t.categories.remove).click();
+  await button(row('Corner shop'), t.categories.removeOf('Corner shop')).click();
   await said(page, t.categories.removed('Corner shop'));
   await ok(
     run,

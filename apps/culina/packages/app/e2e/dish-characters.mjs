@@ -5,7 +5,7 @@
 // the user's own, without a place in the catalogue, so only a technique gives a character; the
 // rules by ingredient are checked without a browser (test/characters.test.ts).
 import { addSlot, component } from './dish-swap.mjs';
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, inSheet, openSheet, watch } from './harness.mjs';
 import { formReady, layout, open } from './editor-helpers.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -46,8 +46,8 @@ export const dishCharacters = async (browser, server) => {
   await open(page, origin, 'cook');
   // The list holds the shipped dishes too; their characters come from the catalogue, which loads
   // after the first draw. Only the dishes of the notebook are looked at here.
-  // The filter is folded behind its summary line; open it.
-  await page.locator('.dish-filter-summary').click();
+  // The filter is in the sheet behind the Filter button; open it.
+  await openSheet(page);
   await page.getByLabel('From', { exact: true }).selectOption({ label: 'Mine' });
   const filter = page.getByLabel('What it is like');
   await page.waitForFunction(
@@ -66,6 +66,7 @@ export const dishCharacters = async (browser, server) => {
     same(await names(), ['Patty plate']),
     `${label}: Fried narrows the list to the fried dish (${(await names()).join(', ')})`,
   );
+  await closeSheet(page);
   await page.getByLabel('Search by name').fill('zzz');
   check(
     (await page.locator('.dish-rows .empty').innerText()) === 'No dish fits these choices.',
@@ -73,7 +74,7 @@ export const dishCharacters = async (browser, server) => {
   );
   await page.getByLabel('Search by name').fill('');
   await layout(page, `${label}, list`);
-  await filter.selectOption({ label: 'Anything' });
+  await inSheet(page, () => filter.selectOption({ label: 'Anything' }));
   check(
     same(await names(), ['Mash plate', 'Patty plate']),
     `${label}: Anything shows every dish of mine again (${(await names()).join(', ')})`,

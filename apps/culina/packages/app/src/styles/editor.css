@@ -26,6 +26,17 @@
   color: var(--on-accent);
 }
 
+/* Erasing what Undo cannot bring back, and nothing else (root docs/design.md, D5). */
+.btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn.danger.primary {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
 .btn[disabled] {
   opacity: var(--dim);
   cursor: default;
@@ -244,6 +255,10 @@
 /* Save and Discard side by side at 360 px; a third button (Delete) wraps below them. */
 .editor-bar .btn {
   padding-inline: var(--sp-3);
+  /* The labels break between words only: the body's "anywhere" let the row squeeze "Speichern"
+     into "Speicher" / "n". Not for every .btn: its label is an anonymous flex item, so a word
+     wider than the button would then overflow it instead of breaking (a long name in Swap). */
+  overflow-wrap: break-word;
 }
 
 .editor-bar .actions:has(> :nth-child(3)) {

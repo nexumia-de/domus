@@ -252,6 +252,15 @@ export async function scenario(browser, run) {
       (await a.locator('.choice').count()) === 2,
     'create: GitHub and WebDAV are on offer, nothing else',
   );
+  ok(
+    await a.evaluate(() => {
+      const [first, second] = [...document.querySelectorAll('.choice')].map((c) =>
+        c.getBoundingClientRect(),
+      );
+      return second.top - first.bottom >= 8;
+    }),
+    'create: the two storage cards have a gap of at least 8 px between them',
+  );
   // Back is always possible.
   await a.click('[data-testid=back]');
   ok(
@@ -623,6 +632,12 @@ export async function scenario(browser, run) {
   await a.fill('[data-testid=name-input]', 'Garden');
   await a.click('[data-testid=next]');
   await a.click('[data-testid=type-webdav]');
+  await a.click('[data-testid=next]');
+  ok(
+    (await mainText(a)).includes(t.create.webdav.noAddress) &&
+      !(await mainText(a)).includes(t.create.webdav.badAddress),
+    'webdav: an empty address asks for the address, not for https',
+  );
   await a.fill('[data-testid=webdav-address]', 'http://dav.example/files/');
   await a.click('[data-testid=next]');
   ok(

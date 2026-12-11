@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-07 (issue 164)
+
+- **Fix** (issue 164): `editOnTap` (`rows.ts`) no longer focuses a field on the touch that stops a moving list. GTK stops a flicked list on a touch and still passes the touch on as a tap; the field under the finger was focused by `editOnTap`'s tap and by the list box (row `focus-on-click`), and on a phone the keyboard came up and the list jumped back. Drags were tried in Broadway and on headless mutter with real Wayland touches: they scroll and focus nothing. New check `npm run interact` (`tooling/interact-rows.mjs`, `src/rows-check.ts`: 9 steps, 2 of them a control on plain rows); `Session.touch` takes `restMs`. No phone was used. [Why](platform.md#text-fields-in-a-scrolling-list), [tooling](tooling.md#broadway).
+
 ## 2026-12-07 (issue 98)
 
 - **Update** (issue 98): `accent.ts` (`accentCss`, pure, with `test/accent.test.ts`: 4 tests) gives the three native apps their accent from one place; Mixtura's and Culina's copies of the four lines are gone and Emptio, which had none and was drawn in libadwaita's blue, now has its Green. `focus.ts` (`keepFocusOff`) unfocuses after every pushed page as well as when the window opens; the three apps' own `window.set_focus(null)` went into it. Tooling: `interact-pixels.mjs` exports `isNear(hex)` instead of `isBlue` (only Emptio's check used it, for the blue it no longer has). [Platform pieces](platform.md).
