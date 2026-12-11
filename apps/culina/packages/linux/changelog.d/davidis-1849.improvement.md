@@ -1,1 +1,0 @@
-The German classics now follow the German edition of Davidis from 1849 and its own amounts (Pfund, Loth and Maß, converted with the old Prussian sizes); the baked potatoes with cheese are no longer among them.

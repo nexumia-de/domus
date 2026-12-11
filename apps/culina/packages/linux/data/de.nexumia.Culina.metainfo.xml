@@ -46,14 +46,28 @@
   <screenshots>
     <screenshot type="default">
       <caption>Choose what to cook from the classics</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.2.0/dishes-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.3.0/dishes-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Choose what to cook from the classics</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.2.0/dishes-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.3.0/dishes-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.3.0" date="2026-12-11">
+      <description>
+        <ul>
+          <li>A grain salad is the first framework: choose the grain, the vegetables and the herbs, and the grams follow from their shares by weight and the portions (#68).</li>
+          <li>The dish page shows the quiet line "In season now: …" with the words that say it is the app's judgement for Germany, by the same rules and table as the web app (#92).</li>
+          <li>The dish filter offers "Without shopping": only the dishes your staples alone allow, with the filling that needs no shopping for a frame (#84).</li>
+          <li>The app icon is a white pot on Beet, as in the other apps' family.</li>
+          <li>The German classics now follow the German edition of Davidis from 1849 and its own amounts (Pfund, Loth and Maß, converted with the old Prussian sizes); the baked potatoes with cheese are no longer among them.</li>
+          <li>A dish page names the dish in the header only once its own title has scrolled away, and the amounts of every ingredient group stand in one column. With nothing ticked, the Cook list no longer shows a second button next to "Stock" in the bar.</li>
+          <li>The stock is called "Stock" as in Mixtura (was "What is there"), a ticked thing is "in stock", and in German a space is a "Raum" as in the Household app.</li>
+          <li>A touch that stops a scrolling page no longer opens the text field under the finger, so the keyboard does not come up and throw the page back.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-11-28">
       <description>
         <ul>
