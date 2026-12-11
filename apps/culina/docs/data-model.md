@@ -879,24 +879,25 @@ A shipped dish of one named source, one JSON file per dish in
 never written to the store. Schema: `classic.schema.json`; the field-by-field
 guide is [classic format](classic-format.md).
 
-| Field          | Type            | Required | Meaning                                                                                                             |
-| -------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| `id`           | id              | yes      | See [ids](#ids); equal to the file name                                                                             |
-| `kind`         | string          | no       | `base` (a base to build on) or `dish`; without it a dish                                                            |
-| `frame`        | true            | no       | a frame: a base the build composes from `data/frames/<id>.json`; its components carry `from` (recipe, name, source) |
-| `name`         | text in 2 langs | yes      | Visible name                                                                                                        |
-| `originalName` | string          | yes      | The name in the source's language                                                                                   |
-| `country`      | string          | yes      | `de`, `it`, `fr` or `es`; the folder                                                                                |
-| `vegetarian`   | boolean         | yes      | Without meat and fish                                                                                               |
-| `course`       | string          | yes      | `starter`, `soup`, `main`, `side`, `dessert`, `baking`, `sauce`, `breakfast` or `snack`                             |
-| `source`       | object          | yes      | `author`, `title`, `year`, `place`, `url`, optional `licence`: the one source it follows                            |
-| `persons`      | object          | yes      | `value` (the persons the amounts are for) and `basis` (`stated` or `settled`)                                       |
-| `units`        | object          | no       | Source unit words that are not in the unit table: `kind`, `factor`, `read`                                          |
-| `components`   | array of object | no       | `id`, `name`, optional `role`, `lines`, optional `steps`                                                            |
-| `slots`        | array of object | yes      | The dish's role slots, as in [Dish](#dish) but with the source's amounts                                            |
-| `settled`      | array of object | yes      | What we settled: `what`, `value`, `reason`, optional `target`; may be empty                                         |
-| `check`        | object          | yes      | The second check: `method` (`page-image`, `second-edition`, `second-reader`) and `note`                             |
-| `note`         | text in 2 langs | no       | A short note on the dish                                                                                            |
+| Field          | Type            | Required | Meaning                                                                                                                                                         |
+| -------------- | --------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`           | id              | yes      | See [ids](#ids); equal to the file name                                                                                                                         |
+| `kind`         | string          | no       | `base` (a base to build on) or `dish`; without it a dish                                                                                                        |
+| `frame`        | true            | no       | a frame: a base the build composes from `data/frames/<id>.json`; its components carry `from` (recipe, name, source)                                             |
+| `framework`    | object          | no       | a frame only: why each slot is there, taste and adjust, combinations, questions, by slot index and component id ([format](classic-format.md#what-a-frame-says)) |
+| `name`         | text in 2 langs | yes      | Visible name                                                                                                                                                    |
+| `originalName` | string          | yes      | The name in the source's language                                                                                                                               |
+| `country`      | string          | yes      | `de`, `it`, `fr` or `es`; the folder                                                                                                                            |
+| `vegetarian`   | boolean         | yes      | Without meat and fish                                                                                                                                           |
+| `course`       | string          | yes      | `starter`, `soup`, `main`, `side`, `dessert`, `baking`, `sauce`, `breakfast` or `snack`                                                                         |
+| `source`       | object          | yes      | `author`, `title`, `year`, `place`, `url`, optional `licence`: the one source it follows                                                                        |
+| `persons`      | object          | yes      | `value` (the persons the amounts are for) and `basis` (`stated` or `settled`)                                                                                   |
+| `units`        | object          | no       | Source unit words that are not in the unit table: `kind`, `factor`, `read`                                                                                      |
+| `components`   | array of object | no       | `id`, `name`, optional `role`, `lines`, optional `steps`                                                                                                        |
+| `slots`        | array of object | yes      | The dish's role slots, as in [Dish](#dish) but with the source's amounts                                                                                        |
+| `settled`      | array of object | yes      | What we settled: `what`, `value`, `reason`, optional `target`; may be empty                                                                                     |
+| `check`        | object          | yes      | The second check: `method` (`page-image`, `second-edition`, `second-reader`) and `note`                                                                         |
+| `note`         | text in 2 langs | no       | A short note on the dish                                                                                                                                        |
 
 - **Amounts as the source gives them.** A line's `amount` is
   `{ value, max?, unit, original? }`: a number, or a range from `value` to
@@ -1591,7 +1592,9 @@ of an older database kept, `test/store-drafts.test.ts` builds the version 2
 layout). A row has the shape of every row, `{ key, updatedAt, value }`, but
 the value is the form state and is **not validated**: an unfinished form
 may break every schema. The key names the draft: `component:new`,
-`component:<id>`, `dish:new`, `dish:<id>`. Drafts are not records: they are
+`component:<id>`, `dish:new`, `dish:<id>`; and `cooking-now`, the pan of "Cooking now"
+(`{ format: 'culina-cooking-now', ids }`, the ingredient ids ticked so far:
+a draft of a screen, not of a form, and not a dish; [behaviour](behaviour.md#cooking-now)). Drafts are not records: they are
 not in `list`, `listRows`, the export file, the backup or any sync, and the
 log never carries their content. A removed draft is deleted outright, since
 nothing needs a tombstone. The data schema version stays 1. API: `store.drafts`

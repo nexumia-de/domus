@@ -65,6 +65,11 @@ export const classicsStringsDe: typeof classicsStrings = {
     `${name}: nach ${author}, ${title} (${year}).`,
   frameChecked:
     'Jeder Teil wurde gegengelesen. Die Zusammenstellung als Ganzes hat niemand gelesen und niemand gekocht.',
+  frameworkSource:
+    'Von dieser App zusammengestellt: Anteile nach Gewicht, Mengen und die Zutaten zur Wahl hat ein KI-Modell geschrieben.',
+  frameworkParts: 'Die Rezepte darin, jedes ein eigenes Rezept:',
+  frameworkChecked:
+    'Von einer zweiten KI-Sitzung gegengelesen, wie jedes Rezept darin. Niemand aus dem Projekt hat es nachgekocht.',
   personsStated: (n: number): string => `Die Quelle gibt ihre Mengen für ${n} Personen an.`,
   personsSettled: (n: number): string => `Die Quelle nennt keine Zahl; angenommen: ${n} Personen.`,
   portionsLabel: 'Portionen',
@@ -161,12 +166,6 @@ export const classicsStringsDe: typeof classicsStrings = {
   keepProblem: 'Das Gericht ließ sich diesmal nicht übernehmen. Das Rezept ist unverändert.',
   backToRecipe: 'Zurück zum Rezept',
   // Settings
-  contentLegend: 'Sprache',
-  contentDevice: 'Wie das Gerät',
-  contentEn: 'English',
-  contentDe: 'Deutsch',
-  contentNotSaved:
-    'Die Auswahl ließ sich auf diesem Gerät nicht speichern, deshalb gilt sie nicht.',
   skillsHeading: 'Techniken, die du als gelernt markiert hast',
   skillsNone: 'Noch keine. Markiere beim Kochen eine Technik mit „Das kenne ich“.',
   skillsListLabel: 'Gelernte Techniken',
@@ -194,6 +193,16 @@ export const classicsStringsDe: typeof classicsStrings = {
     dishesNoneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
     filterOn: (choices: string): string =>
       `Nur Gerichte nach deiner Wahl unter „Worauf du Lust hast“: ${choices}.`,
+  },
+  framework: {
+    whyHeading: 'Was jeder Teil beiträgt',
+    whyTechnique: 'Technik:',
+    tasteStep: 'Abschmecken',
+    combinationsLabel: 'Kombinationen, die passen',
+    questionsHeading: 'Fragen',
+    judgement:
+      'Eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
+    sourced: (source: string): string => `Quelle: ${source}`,
   },
 };
 

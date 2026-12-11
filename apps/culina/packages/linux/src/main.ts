@@ -15,12 +15,14 @@ import {
   testGithub,
 } from '@nexumia-de/hospes';
 import {
+  accentCss,
   addStyle,
   applyStyle,
   filePrefs,
   gioFiles,
   type CreateDeps,
   installWebPlatform,
+  keepFocusOff,
   randomBytes,
   installReport,
   reportIssueUrl,
@@ -67,10 +69,7 @@ const application = new Adw.Application({
 // The app's whole stylesheet: its own accent colour (Beet, the same as the web app's, white on
 // it) and controls a finger taps at least 44 px high (the toolkit's rules); Back and Next while
 // cooking are 56 px.
-const STYLE = `
-@define-color accent_bg_color #a02b45;
-@define-color accent_fg_color #ffffff;
-* { --accent-bg-color: #a02b45; --accent-fg-color: #ffffff; }
+const STYLE = `${accentCss('#a02b45')}
 .culina-target { min-height: 44px; min-width: 44px; }
 .culina-big { min-height: 56px; }
 `;
@@ -217,8 +216,9 @@ application.connect('activate', () => {
   pages.add(start);
   nav.add(start.page);
   window.present();
-  // No text field has the focus when the window opens, so no keyboard covers the list.
-  window.set_focus(null);
+  // No text field has the focus when the window opens or a page is pushed, so no keyboard
+  // covers the page.
+  keepFocusOff(window, nav);
   void session.open().then(() => session.load());
 });
 

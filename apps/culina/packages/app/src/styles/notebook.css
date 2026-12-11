@@ -318,3 +318,17 @@
   margin: var(--sp-4) 0 var(--sp-2);
   font-size: var(--fs-md);
 }
+
+.variety-section h2 {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.variety-kind {
+  margin: var(--sp-3) 0 var(--sp-1);
+  font-size: var(--fs-sm);
+}
+
+.variety-row .variety-name {
+  flex: 1 1 10rem;
+}

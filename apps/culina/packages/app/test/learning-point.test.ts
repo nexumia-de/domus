@@ -77,10 +77,10 @@ describe('the shipped dishes', () => {
   };
 
   // The counts written in docs/behaviour.md#todays-learning-point; change them there too.
-  test('110 of the 134 shipped recipes and 13 of the 13 frames get a point with nothing learned', () => {
+  test('110 of the 134 shipped recipes and 14 of the 14 frames get a point with nothing learned', () => {
     expect(CLASSICS.length).toBe(134);
     expect(CLASSICS.filter(pointOf).length).toBe(110);
-    expect(FRAMES.length).toBe(13);
-    expect(FRAMES.filter(pointOf).length).toBe(13);
+    expect(FRAMES.length).toBe(14);
+    expect(FRAMES.filter(pointOf).length).toBe(14);
   });
 });

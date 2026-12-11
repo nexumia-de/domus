@@ -277,6 +277,16 @@ dates and names.
 | `cooked_dates`  | `records`                         | `dates`: family id to day; a record with a stray id is left out |
 | `cooked_order`  | `dishes`: `name`, optional `date` | `names` sorted by `byNotCookedForLong`, then by name            |
 
+## Kinds of variety (2026-12-03)
+
+Folder: `packages/engine/vectors/variety/`, run by `test/variety-vectors.test.ts`.
+Rules: [behaviour](behaviour.md#variety). Invented ids, days and dishes.
+
+| `kind`                  | Inputs                                                              | Expected                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `variety_months_before` | `cases`: pairs of a day and a number of months                      | `days`: the same day that many months earlier, the last day of a shorter month                                        |
+| `variety_of`            | `today`, `dishes`: optional `day`, `cuisine`, `frame`, `techniques` | `cooked`, and per kind `cuisines`, `frames`, `techniques`: `thisYear` (`id`, `count`) and `notForLong` (`id`, `last`) |
+
 ## Kinds of the season (2026-11-30)
 
 Folder: `packages/engine/vectors/season/`, run by `test/season-vectors.test.ts`.
@@ -309,13 +319,15 @@ Folder: `packages/engine/vectors/taste/`, run by `test/taste-vectors.test.ts`.
 Rules: [taste effects](taste-effects.md#rules). Invented ids and effects; no
 vector uses the shipped table. Every vector carries `table` (id to `effects`,
 each `low` or `high`, and optional `offer: false`; an entry with no effects
-brings none) and `parents` (id to the id above it).
+brings none) and `parents` (id to the id above it; `taste_measured` has
+none).
 
-| `kind`        | Inputs                                        | Expected                                                                                                    |
-| ------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `taste_of`    | `ids`                                         | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named |
-| `taste_pan`   | `ids`                                         | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named) |
-| `taste_hints` | `ids`, `candidates` (`key`, `band`), `limit?` | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first  |
+| `kind`           | Inputs                                                                            | Expected                                                                                                                      |
+| ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `taste_of`       | `ids`                                                                             | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named                   |
+| `taste_pan`      | `ids`                                                                             | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named)                   |
+| `taste_hints`    | `ids`, `candidates` (`key`, `band`), `limit?`                                     | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first                    |
+| `taste_measured` | `measured` (id to means of `sweet`, `sour`, `bitter`, `umami`, `salty`, 0 to 100) | `table`: the table with the measured tastes in place of the judged ones ([measured values](taste-effects.md#measured-values)) |
 
 ## Kinds of favourites (2026-11-27)
 

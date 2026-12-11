@@ -520,7 +520,8 @@ per slot, which shipped recipes can fill it:
 - `slots`: each has a `role` and either `parts`, the ids of shipped
   recipes (the first fills the slot, the others are its alternatives), or
   `ingredient` with an `amount`, a plain catalogue ingredient (the
-  mozzarella of the pizza). `optional` as on a dish's slot.
+  mozzarella of the pizza), or `options` with a share (below, [a slot of
+  ingredients](#a-slot-of-ingredients)). `optional` as on a dish's slot.
 
 **The build composes it into a base** (`packages/app/compose-frames.mjs`):
 each part's one component is copied into the frame under the recipe's
@@ -572,6 +573,90 @@ without alternatives, or a word that covers every option ("a stir-fry",
 **What a frame claims.** Its source section says that the app put it
 together and lists each part with where it comes from. Nobody read the
 combination as a whole and nobody cooked it; `check.note` says so.
+
+## A slot of ingredients
+
+Since 2026-12-06 ([frameworks](decisions/frameworks.md), issue 68). A slot
+may be a role with a share and a choice of catalogue ingredients instead of
+recipes:
+
+- `options`: catalogue ingredient or group ids; the first fills the slot,
+  the others are its alternatives. A slot with `options` has no recipe
+  `parts`.
+- `parts`: the slot's share of the frame's mass, a number above zero (3
+  grain to 7 vegetables to 0.5 herbs), or, for a seasoning, `perPerson`
+  instead: a starting amount per person (`{ "value": 1, "unit": "g" }`).
+  Exactly one of the two.
+- `gramsPerPerson` on the frame: the mass of the slots with a share
+  together, for one person (210 g for the grain salad).
+- `steps` (optional): the slot's steps, as a component's, the same for
+  every option; they name the slot's line by its role (`"uses": ["herb"]`).
+
+**Amounts are derived, never stored**: a slot's grams are
+`parts / sum of parts × gramsPerPerson × persons`, to three significant
+digits as a scaled recipe's (`slotGrams`); a `perPerson` amount is times
+the persons. The build makes each option a component of one ingredient
+line with the slot's role (id `<role>-<ingredient id>`, named as the app
+names the ingredient), so the rule of a base makes the others alternatives
+and Keep, Swap, the finder and "Only with what I have" need nothing new.
+The dish screen lists such a component as a line without a heading.
+
+**The build refuses**, with every reason: an option id the catalogue does
+not have, an option named twice, an empty `options`, a slot with
+`options` and recipe parts or a plain `ingredient` or `amount`, a share that is not a number above zero, a
+slot with both or neither of `parts` and `perPerson`, a `perPerson`
+that is no amount above zero with a unit, and shares without a `gramsPerPerson` above
+zero. A frame of recipe parts only builds as before, byte for byte
+(`test/frame-options.test.ts` pins the hashes of the thirteen older ones).
+
+A frame with such a slot is a framework: its `check.note` and the source
+section say that its shares, amounts and options are the project's own,
+written by an AI model and read a second time by another agent, and list
+the recipes it takes. Every option needs a kitchen name
+(`test/kitchen-names.test.ts`). A frame has no steps of its own: the
+grain salad's folding step belongs to its salt slot; "Taste and adjust"
+comes after every part's steps ([below](#what-a-frame-says)).
+
+## What a frame says
+
+Since 2026-12-07 ([frameworks](decisions/frameworks.md), point 2, issue
+71). Around its slots a frame file says, in both languages:
+
+- **`why`** on each slot: `text`, one sentence on what the slot brings
+  ("the body of the salad: a chewy grain that carries the dressing"), and
+  `technique` (optional), the id of a technique file that the slot's work
+  uses, best one its steps name; none where none fits (salt, a raw herb).
+- **`taste`**: the last step "Taste and adjust". `levers`, one to four
+  taste effects of the [taste-effect table](taste-effects.md) (`sour`,
+  `salty`, `sweet`, `bitter`, `umami`, `hot`, `fresh`, `fat`) that a cook
+  turns at the end of this dish, and `text`, what to taste and what to add,
+  **every addition with a number** ("a pinch of salt, about 0.5 g, at a
+  time"; [every amount](decisions/frameworks.md#what-follows-agent)).
+- **`combinations`** (only on a frame with a choice): two or three named
+  fillings, `name` and `choose`, which maps the `role` of a slot with a
+  choice to one of that slot's own `parts` (a recipe id) or `options` (a
+  catalogue id). A slot it does not name keeps its first filling. The name
+  says the character ("Fresh and Mediterranean"), not the parts.
+- **`questions`**: one to four, each `question` and `answer`, and either
+  `"judgement": true` (the app's judgement, written by an AI model; a
+  model's memory is never a source) or a `source` (`title`, `place`,
+  `sentence`, optional `url` and `licence`), as a technique's.
+
+The build (`frame-texts.mjs`, called by `compose-frames.mjs`) puts them
+into the composed base as `framework`, by slot index and component id
+(`classic.schema.json`), and **refuses**, with every reason: a combination
+naming a filling its slot lacks, a role that no slot or two slots have, a
+slot without a choice, nothing, or the fillings of another combination
+(a slot it does not name counts with its first filling);
+fewer than two or more than three combinations; a technique that does not
+exist; a lever that is no taste effect or comes twice, more than four
+levers; a question with
+neither a source nor the judgement mark, or with both; more than four
+questions; a text missing in one language (`test/frame-texts.test.ts`).
+The texts are the project's own, written by an AI model and read once
+more by another agent ([own recipes](decisions/own-recipes.md)); nothing
+is taken from Cook Well or another source. What the screen does with them:
+[behaviour](behaviour.md#what-a-frame-says).
 
 # Validating one file
 

@@ -12,11 +12,25 @@
   "slots": [
     {
       "role": "soup",
-      "parts": ["gemuesebruehe"]
+      "parts": ["gemuesebruehe"],
+      "why": {
+        "text": {
+          "en": "It is the clear, mild broth that carries everything.",
+          "de": "Sie ist die klare, milde Brühe, die alles trägt."
+        },
+        "technique": "stock-cold-start"
+      }
     },
     {
       "role": "main",
-      "parts": ["griessnockerl", "eierstich"]
+      "parts": ["griessnockerl", "eierstich"],
+      "why": {
+        "text": {
+          "en": "It makes the soup a meal: soft dumplings or a firm custard.",
+          "de": "Sie macht die Suppe zur Mahlzeit: weiche Nockerl oder ein fester Eierstich."
+        },
+        "technique": "poach"
+      }
     },
     {
       "role": "side",
@@ -24,6 +38,13 @@
       "amount": {
         "value": 2,
         "unit": "count"
+      },
+      "why": {
+        "text": {
+          "en": "It brings sweetness and a little bite.",
+          "de": "Sie bringt Süße und etwas Biss."
+        },
+        "technique": "simmer"
       }
     },
     {
@@ -32,7 +53,75 @@
       "amount": {
         "value": 3,
         "unit": "tbsp"
+      },
+      "why": {
+        "text": {
+          "en": "It brings a fresh, oniony scent on top.",
+          "de": "Er bringt einen frischen, zwiebeligen Duft obenauf."
+        }
       }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "umami"],
+    "text": {
+      "en": "Taste the broth before the carrots and the dumplings go in. If it tastes flat, add salt a pinch (about 0.5 g) at a time; if it tastes thin, let the broth simmer 10 minutes longer without the lid. Season again after the carrots are cooked.",
+      "de": "Die Brühe probieren, bevor Karotten und Einlage hineinkommen. Schmeckt sie flach, jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt sie dünn, die Brühe 10 Minuten länger ohne Deckel köcheln lassen. Nach dem Garen der Karotten noch einmal abschmecken."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Soft and filling",
+        "de": "Weich und sättigend"
+      },
+      "choose": {
+        "main": "griessnockerl"
+      }
+    },
+    {
+      "name": {
+        "en": "Light and golden",
+        "de": "Leicht und golden"
+      },
+      "choose": {
+        "main": "eierstich"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the broth ahead?",
+        "de": "Kann ich die Brühe vorkochen?"
+      },
+      "answer": {
+        "en": "Yes. Strain it, cool it within 1 hour and keep it 3 days in the fridge or 3 months in the freezer. Boil it up once before serving.",
+        "de": "Ja. Abseihen, innerhalb von 1 Stunde abkühlen und 3 Tage im Kühlschrank oder 3 Monate im Gefrierfach aufbewahren. Vor dem Servieren einmal aufkochen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How do I keep the broth clear?",
+        "de": "Wie bleibt die Brühe klar?"
+      },
+      "answer": {
+        "en": "Cook the dumplings in their own water, and never boil the broth hard. Strain it through a fine sieve before adding the carrots.",
+        "de": "Die Nockerl in eigenem Wasser kochen und die Brühe nie stark sprudeln lassen. Vor den Karotten durch ein feines Sieb gießen."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I make the dumplings or custard ahead?",
+        "de": "Kann ich Nockerl oder Eierstich vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes, the custard 1 day ahead, the dumplings 2 days; keep them covered in the fridge and heat them through in the hot broth, about 2 minutes.",
+        "de": "Ja, den Eierstich 1 Tag vorher, die Nockerl 2 Tage; abgedeckt kalt stellen und etwa 2 Minuten in der heißen Brühe durcherhitzen."
+      },
+      "judgement": true
     }
   ],
   "note": {

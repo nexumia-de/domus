@@ -1,8 +1,27 @@
 # Log
 
+## 2026-12-08 (design polish, issue 103)
+
+- **Update**: the small things of the design review of 2026-12-01 in Mixtura, Emptio, Household and the native apps ([issue 103](https://github.com/nexumia-de/domus/issues/103)): details in the logs of [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Culina](../apps/culina/docs/log.md) and [Household](../apps/domus/docs/log.md).
+
+## 2026-12-07 (issue 99)
+
+- **Update**: Household is on the shared frame (step 12 of the [shared shell](decisions/shared-shell.md)): the frame's header with title, back and the gear, a Settings page with language, theme, About and Report a problem; no footer. [Household's log](../apps/domus/docs/log.md).
+
+## 2026-12-07 (set up sync, issue 97)
+
+- **Update**: [design](design.md#frame): the sync icon's toast of a space on this device only offers Set up sync (Household's Connect a storage for the space), never Sync now, in every web app; Household's Home offers Connect “Home” to a storage first while no space has a storage. [Frame](../packages/host/docs/frame.md), the logs of [Household](../apps/domus/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md). The native apps have no Household to open and are unchanged.
+
+## 2026-12-07 (issue 50)
+
+- **Update**: shared navigation and settings pieces (steps 4 and 7 of the [shared shell](decisions/shared-shell.md)): the frame's navigation (bar below 720 px, rail from 720 px, the current entry in the accent, bold, with a filled pill) in Mixtura and Culina; the language and theme as the frame's segmented buttons with one wording (Follow device / Light / Dark, Wie das Gerät / Hell / Dunkel) in all four web apps; one `--header-h` (56 px) set by the frame. D2 and D3 of [design](design.md), decided by the owner, are recorded there and the three rows of the differences are gone. [Frame](../packages/host/docs/frame.md), the logs of [Mixtura](../apps/mixtura/docs/log.md), [Culina](../apps/culina/docs/log.md), [Emptio](../apps/emptio/docs/log.md), [Household](../apps/domus/docs/log.md). The native apps keep GNOME's "Follow System" (`packages/gjs/src/texts.ts`).
+- **Update**: [reviews](reviews.md) has the entry for the review of pull request 151; a tap on the pressed segmented button no longer reloads the page.
+
 ## 2026-12-06
 
 - **Update**: the owner chose (a) for D5: Culina draws "Erase everything on this device" in `--danger`, and nothing else; the question moved to "Decided by the owner" and the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md).
+- **Update**: CI is faster (`.github/workflows/ci.yml`). Mixtura's browser scripts and its slow-device pass run in three jobs each instead of one (9.4 and 8.2 minutes were the longest jobs of a run on `main`); `culina-e2e`, `emptio-e2e` and `domus-e2e` start together with their app's check instead of after it, which was the longest path of a Culina pull request; a newer push to a pull request cancels its running checks; every job has a time limit of 30 minutes (one run had hung for six hours).
+- **Update**: the toolkit's reusable release workflow (`.github/workflows/release.yml`, the three native apps) is pinned to v0.10.0 (`3cf8d3f`, before v0.8.1), the tag the app repositories use now.
 - **Update**: Culina's web app is on the shared frame (issue 49, step 3 of the [shared shell](decisions/shared-shell.md)): header with the page's title, back in the header, the frame's toast and sync icon; the row of the difference is gone from [design](design.md). [Culina's log](../apps/culina/docs/log.md), [frame](../packages/host/docs/frame.md).
 
 ## 2026-12-04

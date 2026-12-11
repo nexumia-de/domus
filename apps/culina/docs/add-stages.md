@@ -92,8 +92,8 @@ in `packages/engine/vectors/stage/` ([vector format](vectors.md#kinds-of-the-add
   flour" has no stage and takes none from above.
 - **`inStageOrder(ids)`** puts a pan in the order a cook adds it, fat
   first, finish last; equal stages keep the order given; ingredients
-  without a stage come last. Nothing calls it yet: "Cooking now" (issue 19)
-  is not merged and shows the pan in stage order when it is.
+  without a stage come last. "Cooking now" (issue 19) shows its pan in
+  this order ([behaviour](behaviour.md#cooking-now)).
 
 ## What the app shows
 
@@ -155,8 +155,8 @@ By best practice, for the owner to overrule:
   its children unless one has its own entry (milk, cheese, spices, nuts
   and seeds were read for this; a food nobody listed may still be wrong).
 - The German wording by a native speaker.
-- The stages in "Cooking now" (issue 19) and in the native Linux app
-  (issue 25), which have no such line yet.
+- The stages in the native Linux app (issue 25), which has no such line
+  yet.
 
 [^decision]: [The daily helper](decisions/daily-helper.md), point 2.
 

@@ -120,7 +120,7 @@ const phone = async (browser, origin) => {
     `${label}: the dish list shows the ${fx.dishes.length} example dishes`,
   );
   check(
-    (await page.locator('.dish-row, .dish-filter-fold').count()) === 0 &&
+    (await page.locator('.dish-row, .dish-filter-open').count()) === 0 &&
       (await page.locator('.notebook-row-shipped').count()) === 0,
     `${label}: the Notebook's Dishes are a plain list: no shipped dish in it, no dish filter`,
   );

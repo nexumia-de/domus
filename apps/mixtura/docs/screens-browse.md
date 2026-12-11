@@ -51,12 +51,21 @@ URL `#/templates/<id>`; pushed on Templates.
 
 - **Purpose.** Read what a template is: slots with ratio ranges, method,
   usual ranges, and the drinks that follow it.
-- **Content.** Title; slots as a table (role, parts as a range, optional
-  marked "optional", then the slot's note; the optional slots say that their
-  band is chosen here, not from a source); method and glass; the **usual ranges** (ABV, sugar,
-  acid after dilution) drawn as bands with the numbers and the source
-  line; notes; the list of drinks that follow the template (same rows
-  as the drinks list).
+- **Content.** Title; the slots, one row each: the role tag and the parts
+  as a range with an en dash ("Sour 0.38–1.5 parts", never wrapped; with large text they move under the tag), the
+  note under them in the small size (optional slots start with "optional"
+  and say that their band is chosen here, not from a source); on a card at
+  least 480 px wide the rows line up as three columns, note beside the
+  parts ([#96](https://github.com/nexumia-de/domus/issues/96)). Then method
+  and glass; the **usual ranges** (ABV, sugar, acid after dilution) drawn
+  as bands with the numbers and one sentence on their basis for people
+  ("The slot bands and the usual ranges are the app's assumption, not yet
+  checked against a source."), built from the evidence fields; the
+  research note of the template file stays in
+  [templates](templates.md#evidence) and off the page, and no text on the
+  page names a field or a docs path; notes; the list of drinks that follow
+  the template (same rows as the drinks list). Checked at 320, 360 and
+  1200 px on all ten templates by `e2e/template-page.mjs`.
 - **Actions.** Back; tap a drink row: spec. Bottom bar: **New Drink**
   (opens the editor with this template, [editor](screens-specs.md#spec-editor)).
   Overflow: "How the ranges are computed" (opens
@@ -84,8 +93,10 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   Filters button with the count of active filters; active filters as
   chips below (each removable with one tap); the list. Row: name,
   template and ABV after dilution on the second line, and at the end a
-  tag: **Makeable** with a check, or "Missing X" (one missing
-  ingredient named; "Missing 3" when more). Sorted by name; the sort
+  muted status (text, no border or fill: it cannot be tapped):
+  **Makeable** with a check in the accent, or "Missing X" (one missing
+  ingredient named; "Missing 3" when more). With the filter "Makeable
+  now" or "With a substitute" on, no row says it. Sorted by name; the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.

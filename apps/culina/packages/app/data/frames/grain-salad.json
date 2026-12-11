@@ -1,0 +1,207 @@
+{
+  "id": "grain-salad",
+  "name": {
+    "en": "Grain salad",
+    "de": "Getreidesalat"
+  },
+  "originalName": "Grain salad",
+  "country": "us",
+  "course": "main",
+  "persons": 4,
+  "year": 2026,
+  "gramsPerPerson": 210,
+  "slots": [
+    {
+      "role": "starch",
+      "options": ["fdc-170284", "fdc-170688", "fdc-169699", "fdc-169702"],
+      "parts": 3,
+      "steps": [
+        {
+          "text": {
+            "en": "Cook pearl barley or millet in plenty of salted water (about 1 teaspoon of salt per litre) until tender, drain and rinse cold. Pour boiling water over bulgur or couscous, 1½ times its volume for bulgur and the same volume for couscous, cover and leave it to swell, then loosen it with a fork. Let the grain cool.",
+            "de": "Perlgraupen oder Hirse in reichlich Salzwasser (etwa 1 Teelöffel Salz pro Liter) weich kochen, abgießen und kalt abspülen. Bulgur oder Couscous mit kochendem Wasser übergießen, beim Bulgur die anderthalbfache, beim Couscous die gleiche Menge, zugedeckt quellen lassen und mit einer Gabel auflockern. Das Getreide abkühlen lassen."
+          },
+          "technique": "boil",
+          "uses": ["starch"]
+        }
+      ],
+      "why": {
+        "text": {
+          "en": "It is the body of the salad: a chewy, filling grain that carries the dressing.",
+          "de": "Es ist der Körper des Salats: ein bissfestes, sättigendes Getreide, das das Dressing aufnimmt."
+        },
+        "technique": "boil"
+      }
+    },
+    {
+      "role": "vegetable",
+      "options": [
+        "fdc-169225",
+        "fdc-170457",
+        "fdc-170427",
+        "fdc-170393",
+        "fdc-169276",
+        "fdc-169385"
+      ],
+      "parts": 7,
+      "steps": [
+        {
+          "text": {
+            "en": "Cut the vegetables into small, even pieces.",
+            "de": "Das Gemüse in kleine, gleichmäßige Stücke schneiden."
+          },
+          "technique": "knife-cuts",
+          "uses": ["vegetable"]
+        }
+      ],
+      "why": {
+        "text": {
+          "en": "It brings freshness, juice and crunch against the soft grain.",
+          "de": "Es bringt Frische, Saft und Biss gegen das weiche Getreide."
+        },
+        "technique": "knife-cuts"
+      }
+    },
+    {
+      "role": "herb",
+      "options": ["fdc-170416", "fdc-173475", "fdc-172233", "fdc-169994"],
+      "parts": 0.5,
+      "steps": [
+        {
+          "text": {
+            "en": "Wash the herbs, pick the leaves or fronds and chop them; cut chives into fine rolls.",
+            "de": "Die Kräuter waschen, Blätter oder Spitzen abzupfen und hacken; Schnittlauch in feine Röllchen schneiden."
+          },
+          "action": "prepare",
+          "uses": ["herb"]
+        }
+      ],
+      "why": {
+        "text": {
+          "en": "It brings green freshness and scent.",
+          "de": "Sie bringen grüne Frische und Duft."
+        }
+      }
+    },
+    {
+      "role": "sauce",
+      "parts": ["vinaigrette-moutarde"],
+      "why": {
+        "text": {
+          "en": "It brings acid and fat that coat the grain and tie everything together.",
+          "de": "Sie bringt Säure und Fett, die das Getreide umhüllen und alles verbinden."
+        },
+        "technique": "cold-emulsion"
+      }
+    },
+    {
+      "role": "salt",
+      "options": ["fdc-173468"],
+      "perPerson": {
+        "value": 1,
+        "unit": "g"
+      },
+      "steps": [
+        {
+          "text": {
+            "en": "Once the grain is cool, fold it together with the vegetables, the herbs, the vinaigrette and the salt and leave it for 15 minutes. Pour off any water the cucumber or tomatoes have given.",
+            "de": "Sobald das Getreide abgekühlt ist, mit Gemüse, Kräutern, Vinaigrette und Salz vermengen und 15 Minuten ziehen lassen. Wasser, das Gurke oder Tomaten abgegeben haben, abgießen."
+          },
+          "action": "mix",
+          "uses": ["salt"],
+          "time": {
+            "value": 15,
+            "unit": "min"
+          }
+        }
+      ],
+      "why": {
+        "text": {
+          "en": "It makes every other part taste of itself.",
+          "de": "Es lässt jeden anderen Teil nach sich selbst schmecken."
+        }
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "fat"],
+    "text": {
+      "en": "Taste a forkful after the 15 minutes of standing. If it tastes flat, add salt a pinch (about 0.5 g) at a time; if it tastes heavy, add 1 teaspoon of vinegar; if it tastes dry, add 1 tablespoon of oil.",
+      "de": "Nach den 15 Minuten Ziehzeit eine Gabel voll probieren. Schmeckt es flach, jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt es schwer, 1 Teelöffel Essig zugeben; ist es trocken, 1 Esslöffel Öl unterrühren."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Fresh and Mediterranean",
+        "de": "Frisch und mediterran"
+      },
+      "choose": {
+        "starch": "fdc-170688",
+        "vegetable": "fdc-170457",
+        "herb": "fdc-170416"
+      }
+    },
+    {
+      "name": {
+        "en": "Crunchy and light",
+        "de": "Knackig und leicht"
+      },
+      "choose": {
+        "starch": "fdc-169699",
+        "vegetable": "fdc-170393",
+        "herb": "fdc-172233"
+      }
+    },
+    {
+      "name": {
+        "en": "Chewy and peppery",
+        "de": "Bissfest und pfeffrig"
+      },
+      "choose": {
+        "starch": "fdc-170284",
+        "vegetable": "fdc-169276",
+        "herb": "fdc-169994"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "How long does it keep?",
+        "de": "Wie lange hält er sich?"
+      },
+      "answer": {
+        "en": "It keeps 2 days in the fridge in a closed box. Cucumber and tomatoes give off water: pour it off and add 1 teaspoon of vinegar before serving.",
+        "de": "Er hält sich 2 Tage im Kühlschrank in einer verschlossenen Dose. Gurke und Tomaten geben Wasser ab: abgießen und vor dem Servieren 1 Teelöffel Essig zugeben."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Serve it warm or cold?",
+        "de": "Warm oder kalt essen?"
+      },
+      "answer": {
+        "en": "Both work. The method mixes it once the grain has cooled; mixed in while still warm, the grain takes up more of the vinaigrette, so taste again before serving.",
+        "de": "Beides geht. Das Rezept vermengt alles, sobald das Getreide abgekühlt ist; noch warm vermengt, nimmt das Getreide mehr Vinaigrette auf, also vor dem Servieren noch einmal abschmecken."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What if I have a different grain?",
+        "de": "Was, wenn ich ein anderes Getreide habe?"
+      },
+      "answer": {
+        "en": "Another grain works in the same dry amount, cooked as its packet says. With rice, cool it within 1 hour and eat the salad within 1 day.",
+        "de": "Ein anderes Getreide geht in derselben trockenen Menge, gegart wie auf der Packung angegeben. Mit Reis: ihn innerhalb von 1 Stunde abkühlen und den Salat innerhalb von 1 Tag essen."
+      },
+      "judgement": true
+    }
+  ],
+  "note": {
+    "en": "Cook the grain first: pearl barley takes about 30 minutes in boiling salted water, millet about 20; bulgur and couscous only swell in boiling water for 10 to 15 minutes. The amounts of the grain are for the dry grain. While it cools, cut the vegetables, chop the herbs and stir the vinaigrette. The salt is the starting amount for the salad itself; the cooking water and the vinaigrette have their own. Taste at the end and adjust with salt, vinegar or oil.",
+    "de": "Zuerst das Getreide garen: Perlgraupen brauchen etwa 30 Minuten in kochendem Salzwasser, Hirse etwa 20; Bulgur und Couscous quellen nur 10 bis 15 Minuten in kochendem Wasser. Die Mengen des Getreides gelten für das trockene Getreide. Während es abkühlt, das Gemüse schneiden, die Kräuter hacken und die Vinaigrette anrühren. Das Salz ist die Startmenge für den Salat selbst; Kochwasser und Vinaigrette haben ihr eigenes. Am Ende abschmecken und mit Salz, Essig oder Öl nachbessern."
+  }
+}

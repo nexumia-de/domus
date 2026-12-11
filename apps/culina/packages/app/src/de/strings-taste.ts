@@ -13,6 +13,15 @@ export const tasteStringsDe: typeof tasteStrings = {
     umami: { none: 'Noch nichts Herzhaftes (Umami).', when: 'Wenn es dünn schmeckt' },
     fresh: { none: 'Noch nichts Frisches.', when: 'Wenn es schwer oder dumpf schmeckt' },
   },
+  short: {
+    sour: 'sauer',
+    salty: 'salzig',
+    umami: 'herzhaft',
+    fresh: 'frisch',
+    covered: 'sauer, salzig, herzhaft und frisch sind drin',
+    loading: 'wird geladen …',
+    notLoaded: 'nicht geladen',
+  },
   hint: (none, when, list) => `${none} ${when}, probiere ${list}.`,
   hintBare: (none) => `${none} Nichts in der Tabelle passt zu dem, was in der Pfanne ist.`,
   offer: (name, goesWith) => (goesWith === '' ? name : `${name} (passt zu ${goesWith})`),
@@ -20,6 +29,10 @@ export const tasteStringsDe: typeof tasteStrings = {
   unknown: (names) => `Nicht in der Tabelle, darum nicht mitgezählt: ${names}.`,
   basis:
     'Eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
+  measured: (names) =>
+    `Süß, sauer, bitter, herzhaft und salzig bei ${names}: von einem geschulten Geschmackspanel gemessen (Wageningen University, Taste, Fat and Texture Database, CC BY-SA 4.0).`,
+  basisRest:
+    'Alles andere ist eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
   presence: 'Sie weiß, was eine Zutat mitbringt, nicht wie viel davon in der Pfanne ist.',
   filter: 'Bei „Ohne Fleisch und Fisch“ werden nur Zutaten ohne Fleisch und Fisch vorgeschlagen.',
   filterLeftOut: 'Eine Zutat, die der Katalog nicht einordnen kann, bleibt weg.',

@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { store as storeCookFixture } from './cook-fixture.mjs';
 import { content as classicsContent, PAN } from './classics-fixture.mjs';
 import { buildApp, distDir, launch } from './harness.mjs';
-import { rowNamed, searchBox, shownName } from './catalogue-helpers.mjs';
+import { rowNamed, shownName } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { serve } from './serve.mjs';
+import { DAYS as VARIETY_DAYS, NOW as VARIETY_NOW } from './variety.mjs';
 import { ANSWER as AI_ANSWER, paste } from './ai-import-flow.mjs';
 
 const out = fileURLToPath(new URL('../../../docs/screenshots/', import.meta.url));
@@ -157,9 +158,19 @@ const cooked = async (page) => {
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.locator('.cook-screen').waitFor();
 };
+// "Only with what I have" is in the sheet behind Filter (issue 102); the sheet is closed again, so
+// the shot shows the list with the choice as a chip.
 const haveOn = async (page) => {
   await cooked(page);
+  await page.locator('.dish-filter-open').click();
   await page.getByLabel('Only with what I have').check();
+  await page.locator('.filter-sheet-show').click();
+};
+// The sheet open over Cook's list, with a course chosen.
+const filterOpen = async (page) => {
+  await cooked(page);
+  await page.locator('.dish-filter-open').click();
+  await page.getByLabel('Course', { exact: true }).selectOption({ index: 1 });
 };
 // Cook with today's ideas (docs/behaviour.md, Today's ideas): the gratin a favourite cooked six weeks
 // before the clock (15 May 2026), an own asparagus dish, as e2e/cook-ideas.mjs sets them.
@@ -437,6 +448,19 @@ const shots = [
   ],
   // Cook with "Only with what I have" on (docs/decisions/cook-screen.md).
   ['cook-have-360x720-light.png', 360, 720, 'light', 'cook', haveOn, true, false, STOCK_NOW],
+  ['cook-filter-360x720-light.png', 360, 720, 'light', 'cook', filterOpen, false, false, STOCK_NOW],
+  ['cook-filter-360x720-dark.png', 360, 720, 'dark', 'cook', filterOpen, false, false, STOCK_NOW],
+  [
+    'cook-filter-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    'cook',
+    filterOpen,
+    false,
+    false,
+    STOCK_NOW,
+  ],
   [
     'cook-ingredient-360x720-light.png',
     360,
@@ -471,7 +495,10 @@ const classicShots = [
   ['classics-cook-1000x700-light.png', 1000, 700, 'light', 'cook', undefined, true],
   ['classics-country-360x720-light.png', 360, 720, 'light', 'classics/de', undefined, true],
   ['classics-dish-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, undefined, true],
-  ['classics-dish-1000x700-light.png', 1000, 700, 'light', `classic/${PAN.id}`, undefined, true],
+  // The dish's first screen: "Cook step by step" in its bar above the navigation (issue 102).
+  ['classics-dish-first-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, undefined],
+  ['classics-dish-first-360x720-dark.png', 360, 720, 'dark', `classic/${PAN.id}`, undefined],
+  ['classics-dish-1000x700-light.png', 1000, 700, 'light', `classic/${PAN.id}`, undefined],
   ['classics-step-360x720-light.png', 360, 720, 'light', cooking, undefined, true],
   ['classics-step-360x720-dark.png', 360, 720, 'dark', cooking, noteOpen, true],
   ['classics-step-1000x700-light.png', 1000, 700, 'light', cooking, undefined, true],
@@ -503,20 +530,117 @@ shots.push(
   ['technique-page-1000x700-light.png', 1000, 700, 'light', 'techniques/sear', undefined, true],
 );
 
-// "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them.
-const goesWith = async (page) => {
+// A framework (issue 68) over the shipped content: the grain salad's ingredients and its choices,
+// with bulgur chosen.
+const grainSaladChosen = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption('starch-fdc-170688');
+  await page
+    .locator('.recipe-block h2')
+    .first()
+    .evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+const GRAIN_SALAD = 'classic/grain-salad';
+const grainSaladChoices = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption('starch-fdc-170688');
+  await page.locator('.filling-choices h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  ['framework-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, grainSaladChosen, false],
+  ['framework-choice-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, grainSaladChoices, false],
+  ['framework-360x720-dark.png', 360, 720, 'dark', GRAIN_SALAD, grainSaladChosen, false],
+  [
+    'framework-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    grainSaladChosen,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
+);
+
+// What a framework says (issue 71): a combination tapped and why each part is there; then the
+// last step "Taste and adjust" and a question opened.
+const frameCombination = async (page) => {
+  await page.locator('.frame-combination').first().click();
+  await page.locator('.frame-combination[aria-pressed="true"]').waitFor();
+  await page.locator('.filling-choices h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+const frameQuestions = async (page) => {
+  await page.locator('.frame-question summary').first().click();
+  await page
+    .locator('.method-block h3')
+    .last()
+    .evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => globalThis.scrollBy(0, -70));
+};
+shots.push(
+  ['frame-texts-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, frameCombination, false],
+  ['frame-texts-360x720-dark.png', 360, 720, 'dark', GRAIN_SALAD, frameCombination, false],
+  [
+    'frame-texts-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    frameCombination,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['frame-questions-360x720-light.png', 360, 720, 'light', GRAIN_SALAD, frameQuestions, false],
+  [
+    'frame-questions-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    GRAIN_SALAD,
+    frameQuestions,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['frame-texts-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, frameCombination, false],
+);
+
+// "Goes with" in the dish editor with tomatoes in the draft: the offers with when to add them. In
+// German also the save bar at 360 px, Save and Discard changes side by side in whole words (issue 105).
+const goesWithIn = (addSlot, search, term) => async (page) => {
   await editorReady(page);
-  await page.getByRole('button', { name: 'Add an ingredient or component' }).click();
-  await searchBox(page).fill('tomatoes');
+  await page.getByRole('button', { name: addSlot }).click();
+  await page.getByLabel(search).fill(term);
   await page.locator('.picker-catalogue .picker-choice').first().click();
   await page.locator('.pairing-proven button.pairing-add').first().waitFor();
   await page.locator('.pairing-suggest h2').evaluate((h) => h.scrollIntoView({ block: 'start' }));
   await page.evaluate(() => globalThis.scrollBy(0, -70));
 };
+const goesWith = goesWithIn('Add an ingredient or component', 'Search your notebook', 'tomatoes');
+const goesWithDe = goesWithIn('Zutat oder Komponente hinzufügen', 'Im Notizbuch suchen', 'tomaten');
 shots.push(
   ['editor-goes-with-360x720-light.png', 360, 720, 'light', 'dishes/new', goesWith, false, false],
   ['editor-goes-with-360x720-dark.png', 360, 720, 'dark', 'dishes/new', goesWith, false, false],
   ['editor-goes-with-1000x700-light.png', 1000, 700, 'light', 'dishes/new', goesWith, false, false],
+  ...['light', 'dark'].map((theme) => [
+    `editor-goes-with-de-360x720-${theme}.png`,
+    360,
+    720,
+    theme,
+    'dishes/new',
+    goesWithDe,
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ]),
 );
 
 // "What it may still need" in the dish editor with the owner's pan in the draft: carrots, mushrooms,
@@ -563,6 +687,123 @@ shots.push(
     whatItNeeds,
     false,
     false,
+  ],
+);
+
+// "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
+// search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines,
+// `needs` opens the folded "What it may still need".
+const cookingNow =
+  (terms, list = false, needs = false) =>
+  async (page) => {
+    const search = page.locator('.cooking-now input[type="search"]');
+    for (const [term, id] of terms) {
+      await search.fill(term);
+      await page.locator(`.cooking-row[data-id="${id}"]`).click();
+      await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
+    }
+    await search.fill('');
+    await page.locator('.taste-need').first().waitFor({ state: 'attached' });
+    await page.locator('.cooking-band').first().waitFor();
+    if (needs) await page.locator('.cooking-pan .taste-needs summary').click();
+    if (list) {
+      await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+    } else await page.evaluate(() => globalThis.scrollTo(0, 0));
+  };
+const PAN_EN = [
+  ['carrots', 'fdc-170393'],
+  ['mushrooms', 'fdc-group-mushrooms'],
+  ['onions', 'fdc-170000'],
+  ['oil, coconut', 'fdc-171412'],
+];
+const PAN_DE = [
+  ['karotten', 'fdc-170393'],
+  ['pilze', 'fdc-group-mushrooms'],
+  ['zwiebeln', 'fdc-170000'],
+  ['kokosöl', 'fdc-171412'],
+];
+shots.push(
+  ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
+  ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-needs-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_EN, false, true),
+  ],
+  [
+    'cooking-now-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    cookingNow(PAN_DE),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
+);
+
+// Variety (issue 73): five shipped dishes cooked on the days of e2e/variety.mjs, on 3 December 2026.
+const VARIETY_QUERY = `&e2e-store&e2e-now=${VARIETY_NOW}`;
+const withDays = async (page) => {
+  for (const [dish, date] of Object.entries(VARIETY_DAYS)) {
+    await page.evaluate(
+      async ([id, day]) =>
+        (await globalThis.__culinaStore).store.put('cooked', {
+          id: `cooked-shipped-${id}`,
+          origin: 'shipped',
+          dish: id,
+          date: day,
+        }),
+      [dish, date],
+    );
+  }
+  await page.reload();
+  await page.locator('.variety-section').first().waitFor();
+};
+shots.push(
+  [
+    'variety-empty-360x720-light.png',
+    360,
+    720,
+    'light',
+    'variety',
+    undefined,
+    true,
+    false,
+    VARIETY_QUERY,
+  ],
+  ['variety-360x720-light.png', 360, 720, 'light', 'variety', withDays, true, false, VARIETY_QUERY],
+  ['variety-360x720-dark.png', 360, 720, 'dark', 'variety', withDays, true, false, VARIETY_QUERY],
+  [
+    'variety-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'variety',
+    withDays,
+    true,
+    false,
+    VARIETY_QUERY,
+    'de-DE',
+  ],
+  [
+    'variety-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    'variety',
+    withDays,
+    true,
+    false,
+    VARIETY_QUERY,
   ],
 );
 

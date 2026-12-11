@@ -11,6 +11,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { launch, throttle } from './browser.mjs';
+import { importFile } from './import-file.mjs';
 import { expect, serve } from './serve.mjs';
 
 const args = process.argv.slice(2);
@@ -577,7 +578,7 @@ expect(!('drafts' in exported), 'drafts are not exported');
 const fresh = await browser.newContext({ viewport: { width, height } });
 const other = await fresh.newPage();
 await other.goto(`${site.url}#/settings/data`);
-await other.getByTestId('import-input').setInputFiles(file);
+await importFile(other, file);
 await other.getByTestId('import-preview').waitFor();
 await other.getByRole('button', { name: 'Merge', exact: true }).click();
 await other.getByTestId('toast').waitFor();

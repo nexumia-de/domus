@@ -61,6 +61,7 @@ export {
 export { createMemoryStore } from './memory-store';
 export { StoreFileError, createFileStore, createMemoryFiles, type Files } from './file-store';
 export { DEVICE_ONLY, deviceOnlyStorage, ensureSpace, isDeviceOnly } from './device';
+export { householdHref, type HouseholdPage } from './household';
 export {
   DB_NAME,
   DB_VERSION,

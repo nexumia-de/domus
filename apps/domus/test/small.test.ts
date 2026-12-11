@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { deviceOnlyStorage, type FindRepositoriesResult } from '@nexumia-de/hospes';
+import { deviceOnlyStorage, householdHref, type FindRepositoriesResult } from '@nexumia-de/hospes';
 import { chooseRepository, verdictOf } from '../src/logic/github-setup';
+import { spaceToConnect } from '../src/logic/home-offer';
 import { cleanName } from '../src/logic/names';
 import { ago, clearFailure, lastFailure, noteFailure, spaceState } from '../src/logic/status';
 import { parseWebdavAddress, storageWords, validAddress } from '../src/logic/storage';
@@ -27,6 +28,8 @@ describe('router', () => {
     expect(parseHash('#/')).toEqual({ name: 'home' });
     expect(parseHash('#/nowhere')).toEqual({ name: 'home' });
     expect(parseHash('#/spaces/new')).toEqual({ name: 'new' });
+    expect(parseHash(hashFor.settings)).toEqual({ name: 'settings' });
+    expect(parseHash('#/settings/x')).toEqual({ name: 'home' });
     expect(parseHash(hashFor.space(ID))).toEqual({ name: 'space', id: ID });
     expect(parseHash(hashFor.invite(ID))).toEqual({ name: 'invite', id: ID });
     expect(parseHash(hashFor.access(ID))).toEqual({ name: 'access', id: ID });
@@ -196,5 +199,22 @@ describe('language and theme', () => {
     expect(parseLangChoice('x')).toBe('device');
     // The only keys: no secret, token or space is ever kept here.
     expect([...memory.keys()].sort()).toEqual([LANG_KEY, THEME_KEY]);
+  });
+});
+
+describe('what Home offers first (issue 97)', () => {
+  const local = { name: 'Home', storage: deviceOnlyStorage() };
+  const other = { name: 'Pantry', storage: deviceOnlyStorage() };
+  const shared = { name: 'Family', storage: { type: 'github', address: 'me/household' } };
+  test('the first space on this device only while none has a storage', () => {
+    expect(spaceToConnect([])).toBeUndefined();
+    expect(spaceToConnect([local, other])).toBe(local);
+    expect(spaceToConnect([local, shared])).toBeUndefined();
+    expect(spaceToConnect([shared])).toBeUndefined();
+  });
+  test("the apps' link to Connect a storage is Household's connect route", () => {
+    expect(householdHref(ID, 'connect')).toBe(`../${hashFor.connect(ID)}`);
+    expect(parseHash(householdHref(ID, 'connect').slice(3))).toEqual({ name: 'connect', id: ID });
+    expect(parseHash(householdHref(ID).slice(3))).toEqual({ name: 'space', id: ID });
   });
 });

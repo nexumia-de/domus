@@ -1,6 +1,7 @@
 // Settings, "Your data": export, import, what the file does not hold, the date of the last export,
 // the backup reminder, and "Erase everything on this device".
 import { EXPORT_KINDS } from '@culina/engine';
+import { householdHref } from '@nexumia-de/hospes';
 import { eraseCounts, eraseEverything, type EraseCounts } from '../exchange/erase';
 import { exportEverything } from '../exchange/export-file';
 import {
@@ -96,7 +97,7 @@ const eraseBlock = (canWrite: boolean, exportNow: () => void, status: HTMLElemen
       const { used } = stockSpaces();
       if (used !== undefined) {
         const household = el('a', 'btn quiet', text.eraseHousehold);
-        household.href = `../#/spaces/${encodeURIComponent(used.id)}`;
+        household.href = householdHref(used.id);
         parts.push(
           el('p', 'note-quiet erase-stock', text.eraseStockStays(used.name)),
           el('p', 'note-quiet', text.eraseStockWhere),

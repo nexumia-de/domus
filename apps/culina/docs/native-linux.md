@@ -33,14 +33,14 @@ Everything but the screens. The native app bundles the engine
 (`@culina/engine`), the web app's screen-free core (`@culina/app/core`),
 the host package and the web app's shipped content:
 
-| From                     | What the native app uses                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@culina/engine`         | `deriveClassic` (every amount for the portions), `classicsMakeable` (what the stock allows), `techniqueNotes`, the units and rounding                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `@culina/app/core`       | The dish view (`dishView`), the steps (`cookView`), the one filter over the dishes (`entryOfClassic`, `matchesFilter`, `offeredBy`, `parseDishFilter`, the character table), Cook's one list (`dishListView`, `readyKeysOf`, `useUpFrom`, `useUpNote`, `useUpWords`, `parseCookList`) and its groups (`groupRows`), a frame's choice of filling (`asChosen`, `fillingChoices`, `chooseFilling`, `roleLabel`), the readers of `classics.json` and the catalogue, the stock space (`createStockSpace`, the edits that tick and untick), the web app's texts (`strings`) |
-| `make-classics.mjs`      | The shipped content (the 48 dishes, the techniques, handling rules and substitutes): the web app's own `classics.json`, compiled into the bundle at build time                                                                                                                                                                                                                                                                                                                                                                                                        |
-| the ingredient catalogue | `ingredient-catalogue.json` (USDA FoodData Central, German names), compiled in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `@nexumia-de/hospes`     | Spaces, the file store, the collection loop                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `@nexumia-de/gjs`        | What GJS lacks, joining by link, the preferences file, the build and the checks; new for this app: `language` (the device's language, see below) and `texts` (the texts the three native apps have in common)                                                                                                                                                                                                                                                                                                                                                         |
+| From                     | What the native app uses                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@culina/engine`         | `deriveClassic` (every amount for the portions), `classicsMakeable` (what the stock allows), `techniqueNotes`, the units and rounding                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `@culina/app/core`       | The dish view (`dishView`), the steps (`cookView`), the one filter over the dishes (`entryOfClassic`, `matchesFilter`, `offeredBy`, `parseDishFilter`, the character table, "Without shopping": `withoutShoppingOf`, `applyFillings`, `framesNow`, `hasStaples`, `outStapleOf`), Cook's one list (`dishListView`, `readyKeysOf`, `useUpFrom`, `useUpNote`, `useUpWords`, `parseCookList`) and its groups (`groupRows`), a frame's choice of filling (`asChosen`, `fillingChoices`, `chooseFilling`, `roleLabel`), the readers of `classics.json` and the catalogue, the stock space (`createStockSpace`, the edits that tick and untick), the web app's texts (`strings`) |
+| `make-classics.mjs`      | The shipped content (the 48 dishes, the techniques, handling rules and substitutes): the web app's own `classics.json`, compiled into the bundle at build time                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| the ingredient catalogue | `ingredient-catalogue.json` (USDA FoodData Central, German names), compiled in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `@nexumia-de/hospes`     | Spaces, the file store, the collection loop                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `@nexumia-de/gjs`        | What GJS lacks, joining by link, the preferences file, the build and the checks; new for this app: `language` (the device's language, see below) and `texts` (the texts the three native apps have in common)                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 `@culina/app/core` (`packages/app/src/core.ts`) is new: the files it
 exports were in the web app already and have no DOM. The one change in
@@ -84,7 +84,10 @@ dishes, ingredients and notes come in both languages from the data.
   [a choice of filling](#a-choice-of-filling)), the method, and **Source** (author, title,
   year, place, licence where there is one, the link, the persons the
   source states or the number we took, how it was checked, and the remarks
-  on the source). **Cook step by step** is in the bottom bar. Under the name,
+  on the source). **Cook step by step** is in the bottom bar. The header
+  keeps the subtitle (course, with or without meat) and shows the name
+  only once the page's own title has scrolled out of view: before, it
+  repeated the name cut off at 360 px right above it in full (issue 103). Under the name,
   since 2026-12-04, the quiet line **In season now: Asparagus, Peas**
   with "The app's judgement, for Germany." under it
   ([the web app's rules](behaviour.md#in-season): the season table, the
@@ -114,7 +117,8 @@ dishes, ingredients and notes come in both languages from the data.
 - **About** with the support link and a legal section for the data.
 
 The accent colour is Beet (`#a02b45`, white on it) set in the app's one
-stylesheet ([design](design.md)); every control a finger taps is at least
+stylesheet with the shared `accentCss` ([design](design.md),
+[platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
 44 px.
 
 ## Cook's list
@@ -127,8 +131,9 @@ nothing of it is judged here:
   stock covers today: the web app's `readyKeysOf`, the engine's
   `classicsMakeable` at threshold 0, the same question as the web app's
   switch and its random pick. With nothing ticked, the list gives way to
-  "Nothing is ticked yet …" and **Tick what is there**, which opens the
-  stock. The finder's own choices of the old page ("lacking at most",
+  "Nothing is ticked yet …"; the way to the stock is the bottom bar's
+  **What is there** right below (until issue 103 the status page had a
+  second button, **Tick what is there**, for the same page). The finder's own choices of the old page ("lacking at most",
   the nearest dishes) are not on Cook, as in the web app.
 - **Use up first** puts the dishes that use a stock item with a use-by
   date first, in the engine's one ranking (the web app's `useUpFrom`:
@@ -250,7 +255,22 @@ for **What it is like** (the characters), **Course** and **Cuisine**,
 offering only values some dish has (`offeredBy`, in the character table's,
 the courses' and the countries' order) and a kept value no dish has any
 more, so that it can be dropped; and a switch row each for **Without meat
-and fish** and **Only with every amount given**. The texts are the web
+and fish**, **Only with every amount given** and, since 2026-12-06 (issue
+84), **Without shopping**: the dishes the staples ("always there") of the
+shown space allow, asked of the web app's `withoutShoppingOf` with the
+frames' fillings (`framesNow`); a frame the staples allow only with
+another filling gets it as the cook's choice while the app runs
+(`applyFillings`), so the row, the dish page and cooking show it
+([decision](decisions/without-shopping.md)). The keys are asked before the
+entries are read and kept with the other answers for one stock, day and
+set of dishes (`session.cookView`, `session.dishes`). While no item of the
+space is a staple, there or out (`CookView.noStaples`, the web app's
+`staplesSetUp`), a row under the switches says the web app's line
+"“Without shopping” needs your staples: what you always have." with the
+native note that staples are set up in the web app under "Your staples"
+and come here through a shared space: the native app cannot mark a staple
+itself (its switches write `{ present: true }`; how it should is the
+owner's question in issue 143). The texts are the web
 app's (`strings.browse`). There is no origin row: every dish here is a
 shipped one (the notebook is not in the native app). When something is
 chosen, **Show all** stands beside the list's title, and in the place of
@@ -268,7 +288,9 @@ tested in Node; `src/ui/dish-filter.ts` is the row.
 ## The ingredient list
 
 All names stand in one column: the amount is a cell of its own in bold,
-as wide as the longest amount of the list (a size group), and **a line
+as wide as the longest amount of the list (a size group; on the dish
+page one size group for all its lists, so the column is as wide in every
+ingredient group, issue 103), and **a line
 without an amount keeps an empty amount cell**. The web app draws such a
 line as its name alone from the left edge
 ([design](design.md#classics-screens), `.recipe-line-bare`). The owner's
@@ -318,6 +340,11 @@ On purpose, for the first release:
   one ingredient" ("What uses <ingredient>").
 - The search by name above Cook's list (the web app has one; the filter
   and the switch are here).
+- What a frame says (since 2026-12-07 in the web app,
+  [behaviour](behaviour.md#what-a-frame-says)): the combinations, why each
+  part is there, the step "Taste and adjust" and the questions; the data
+  is in the shipped `classics.json`, the screens are issue
+  [153](https://github.com/nexumia-de/domus/issues/153).
 - The Notebook (own and shipped components and dishes for editing), and
   with it shipped components in a list.
 - The choice of language (the device decides), a combined view of several
@@ -325,13 +352,13 @@ On purpose, for the first release:
 
 # Build, run, checks
 
-| Command                             | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build -w @culina/linux`    | Generates the validators, techniques and substitutes, then esbuild makes `dist/de.nexumia.Culina.js` (about 1.6 MB with the content); `gi://` stays imported                                                                                                                                                                                                                                                                                             |
-| `gjs -m dist/de.nexumia.Culina.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `CULINA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                                                                                                                                                                                    |
-| `npm test -w @culina/linux`         | The session on the real content and the shared database in memory (the filter, Cook's switch and order against the web app's `readyKeysOf` and `useUpFrom`, a `bestBefore` the web app wrote, the kept choices, the day the answers are kept for, Cook's groups, a frame as it is cooked and its choice of filling with the step set back), the filter's choices and words, the group headings, and the texts (23 tests); part of `npm run check:culina` |
-| `npm run smoke -w @culina/linux`    | In real GJS: the fixed vector, random bytes, the file store and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost (17 checks)                                                                                                                                                                                                                                                                |
-| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step (32 checks of its own, the 10 shared create-and-leave steps of the Spaces group and one at 1000 x 700; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                         |
+| Command                             | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build -w @culina/linux`    | Generates the validators, techniques and substitutes, then esbuild makes `dist/de.nexumia.Culina.js` (about 1.6 MB with the content); `gi://` stays imported                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `gjs -m dist/de.nexumia.Culina.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `CULINA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs <folder> [en\|de] [staples]`; `staples` marks salt, pepper, flour, sugar, eggs and butter as always there, for "Without shopping")                                                                                                                                                                                                                                                                                                      |
+| `npm test -w @culina/linux`         | The session on the real content and the shared database in memory (the filter, Cook's switch and order against the web app's `readyKeysOf` and `useUpFrom`, a `bestBefore` the web app wrote, the kept choices, the day the answers are kept for, Cook's groups, a frame as it is cooked and its choice of filling with the step set back, "Without shopping" against the web app's `withoutShoppingOf` with staples, ticks only, a staple that is out and a frame's filling), the filter's choices and words, the group headings, and the texts (31 tests); part of `npm run check:culina` |
+| `npm run smoke -w @culina/linux`    | In real GJS: the fixed vector, random bytes, the file store and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost (17 checks)                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step (32 checks of its own, the 10 shared create-and-leave steps of the Spaces group and one at 1000 x 700; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                                                                                                                                                            |
 
 # Releases
 

@@ -1,7 +1,10 @@
 // "What it may still need" in the dish editor, under the slots: for the ingredients the draft
 // holds, which of sour, salty, savoury (umami) and fresh nothing brings, and for each a few
 // ingredients that bring it and fit (docs/taste-effects.md). Text only: nothing here adds a slot.
-// Presence only, as a pan has no amounts. The wording is a hint of this app, never "wrong".
+// Presence only, as a pan has no amounts. The wording is a hint of this app, never "wrong"; a line
+// names the foods whose basic tastes a panel measured, with the data's source and licence.
+// Folded (Cooking now), the section is one line that names what nothing brings yet and opens with a tap
+// (../fold.ts), so the search under it stays on the first screen of a phone.
 import { currentDishFilter } from '../../browse/filter';
 import { catalogueBelow } from '../../characters/below';
 import { currentLang } from '../../classics/lang';
@@ -13,6 +16,7 @@ import type { PairingLine } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { knownWithoutMeatAndFish, tasteView } from '../../taste/view';
+import { fold } from '../fold';
 
 const t = strings.taste;
 
@@ -26,20 +30,33 @@ export const tasteNeeds = (options: {
   /** The ingredients the draft holds now. */
   lines: () => readonly PairingLine[];
   load?: () => Promise<LoadedPairings | undefined>;
+  /** Behind one line that names what nothing brings yet, closed until tapped. */
+  folded?: boolean;
 }): TasteNeeds => {
-  const element = el('section', 'taste-needs');
   const body = el('div', 'taste-needs-body');
-  element.append(el('h2', undefined, t.heading), body);
+  let element: HTMLElement;
+  let setSummary: (text: string) => void = () => undefined;
+  if (options.folded === true) {
+    const folded = fold('taste-needs', t.heading, false);
+    folded.body.append(body);
+    element = folded.element;
+    setSummary = folded.setChoices;
+  } else {
+    element = el('section', 'taste-needs');
+    element.append(el('h2', undefined, t.heading), body);
+  }
   let loaded: LoadedPairings | undefined;
   let state: 'idle' | 'loading' | 'failed' | 'ready' = 'idle';
   let drawnFor: string | undefined;
 
   const draw = (lines: readonly PairingLine[]): void => {
     if (lines.length === 0) {
+      setSummary('');
       body.replaceChildren(el('p', 'muted taste-needs-empty', t.empty));
       return;
     }
     if (loaded === undefined) {
+      setSummary(state === 'failed' ? t.short.notLoaded : t.short.loading);
       body.replaceChildren(el('p', 'muted', state === 'failed' ? t.notLoaded : t.loading));
       return;
     }
@@ -56,6 +73,11 @@ export const tasteNeeds = (options: {
       names,
       AFFINITIES,
       meatFree ? (id) => knownWithoutMeatAndFish(id, lookup, catalogueBelow) : undefined,
+    );
+    setSummary(
+      view.needs.length === 0
+        ? t.short.covered
+        : view.needs.map((need) => t.short[need.effect]).join(', '),
     );
     const parts: HTMLElement[] = [];
     if (view.needs.length === 0) {
@@ -82,7 +104,10 @@ export const tasteNeeds = (options: {
     if (view.unknown.length > 0)
       parts.push(el('p', 'muted taste-needs-unknown', t.unknown(view.unknown.join(', '))));
     if (meatFree) parts.push(el('p', 'muted taste-needs-filter', `${t.filter} ${t.filterLeftOut}`));
-    parts.push(el('p', 'muted taste-needs-basis', `${t.basis} ${t.presence}`));
+    if (view.measured.length > 0)
+      parts.push(el('p', 'muted taste-needs-measured', t.measured(view.measured.join(', '))));
+    const basis = view.measured.length > 0 ? t.basisRest : t.basis;
+    parts.push(el('p', 'muted taste-needs-basis', `${basis} ${t.presence}`));
     body.replaceChildren(...parts);
   };
 

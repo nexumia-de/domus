@@ -1,8 +1,10 @@
 // The one filter over the dishes, "what you feel like", as an expander row: a combo row each for
 // the character, the course and the cuisine (only when the dishes offer something), and a switch
-// row each for "without meat and fish" and "only with every amount". There is no origin row: the
-// native app has only shipped dishes. Closed, the row says the choices made. Cook (the first page)
-// uses it; the filter is the session's, kept under the web app's key.
+// row each for "without meat and fish", "only with every amount" and "without shopping" (the dishes
+// the staples alone allow), and under the last, while no staple is set up, what it needs and where
+// staples come from. There is no origin row: the native app has only shipped dishes. Closed, the
+// row says the choices made. Cook (the first page) uses it; the filter is the session's, kept under
+// the web app's key.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import type { DishFilter } from '@culina/app/core';
@@ -21,6 +23,8 @@ export interface DishFilterRow {
   row: any;
   /** Shows another filter (after "Show all") without telling `onChange`. */
   show(filter: DishFilter): void;
+  /** Shows or hides the line that "Without shopping" needs staples (`CookView.noStaples`). */
+  needsStaples(none: boolean): void;
 }
 
 const LISTS: readonly { key: ListKey; title: (ui: Ui) => string }[] = [
@@ -30,7 +34,7 @@ const LISTS: readonly { key: ListKey; title: (ui: Ui) => string }[] = [
 ];
 
 export function dishFilterRow(ui: Ui, onChange: (next: DishFilter) => void): DishFilterRow {
-  const { session, s, lang } = ui;
+  const { session, s, t, lang } = ui;
   let filter = session.dishFilter();
   const choices = choicesOf(session.offered(), filter);
   const row = new Adw.ExpanderRow({ title: s.browse.filtersLabel, use_markup: false });
@@ -73,8 +77,25 @@ export function dishFilterRow(ui: Ui, onChange: (next: DishFilter) => void): Dis
   complete.connect('notify::active', () =>
     change(withChoice(filter, 'completeOnly', complete.get_active() ? true : undefined)),
   );
+  const noShopping = new Adw.SwitchRow({
+    title: s.browse.noShopping,
+    active: filter.noShopping === true,
+  });
+  noShopping.connect('notify::active', () =>
+    change(withChoice(filter, 'noShopping', noShopping.get_active() ? true : undefined)),
+  );
+  // The web app's line, with the way to staples here: the native app does not mark them itself.
+  const needs = new Adw.ActionRow({
+    title: s.browse.noShoppingNeeds,
+    subtitle: t.filter.staplesWhere,
+    use_markup: false,
+    activatable: false,
+    visible: false,
+  });
   row.add_row(meat);
   row.add_row(complete);
+  row.add_row(noShopping);
+  row.add_row(needs);
   row.set_subtitle(summaryOf(s, lang, filter));
 
   return {
@@ -86,9 +107,13 @@ export function dishFilterRow(ui: Ui, onChange: (next: DishFilter) => void): Dis
       }
       meat.set_active(next.meatFree === true);
       complete.set_active(next.completeOnly === true);
+      noShopping.set_active(next.noShopping === true);
       quiet = false;
       filter = next;
       row.set_subtitle(summaryOf(s, lang, filter));
+    },
+    needsStaples(none) {
+      needs.set_visible(none);
     },
   };
 }

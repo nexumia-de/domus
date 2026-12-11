@@ -1,7 +1,9 @@
 /** Every visible text of the app, English: the canonical set. `strings.ts` chooses the language. */
 import { classicsStrings, pairingStrings, stagesStrings } from './strings-classics';
 import { cookStrings } from './strings-cook';
+import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
+import { cookingStrings } from './strings-cooking';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
@@ -46,6 +48,8 @@ export const appStrings = {
     starch: 'Starch',
     side: 'Side',
     soup: 'Soup',
+    vegetable: 'Vegetables',
+    herb: 'Herbs',
     // The roles of the ratio cards.
     flour: 'Flour',
     water: 'Water',
@@ -365,12 +369,6 @@ export const appStrings = {
   },
   settings: {
     title: 'Settings',
-    themeLegend: 'Theme',
-    themeSystem: 'Follow system',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-    themeNotSaved:
-      'The choice could not be saved on this device. It applies until the app is closed.',
     privacy: 'Everything stays on this device. Nothing is sent anywhere.',
     engineLine: (name: string): string => `Engine: ${name}`,
     storagePersistent: 'Storage: kept by the browser',
@@ -445,6 +443,12 @@ export const appStrings = {
     deleted: (name: string): string => `Deleted ${name}`,
     undo: 'Undo',
     restored: (name: string): string => `Restored ${name}`,
+    replacedDish: (name: string): string =>
+      name === '' ? 'Replaced the unfinished new dish' : `Replaced the unfinished dish ${name}`,
+    replacedComponent: (name: string): string =>
+      name === ''
+        ? 'Replaced the unfinished new component'
+        : `Replaced the unfinished component ${name}`,
     nameLabel: 'Name',
     roleLabel: 'Usual role in a dish',
     roleNone: 'None',
@@ -961,6 +965,7 @@ export const appStrings = {
   stock: stockStrings,
   handOver: handOverStrings,
   cook: cookStrings,
+  variety: varietyStrings,
   classics: classicsStrings,
   // The one filter over every dish (browse/filter.ts): the list, the finder and the pick.
   browse: {
@@ -1024,7 +1029,17 @@ export const appStrings = {
     groupNoCourse: 'No course given',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Mine', shipped: 'Shipped' },
-    /** The folded filter's summary when nothing is chosen. */
+    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    filterButton: 'Filter',
+    /** Its name for assistive technology, with the number of active choices. */
+    filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} chosen`),
+    sheetTitle: 'Filter',
+    sheetClose: 'Close',
+    /** The sheet's last button: closes it over the list it narrowed. */
+    showDishes: (n: number): string => (n === 1 ? 'Show 1 dish' : `Show ${n} dishes`),
+    /** The name of an active choice's chip for assistive technology: tapping it drops the choice. */
+    removeChoice: (label: string): string => `Remove “${label}”`,
+    /** The summary of the random pick's folded filter when nothing is chosen. */
     anything: 'Everything',
     /** While the shipped dishes and the catalogue are read, instead of "nothing fits". */
     loading: 'Reading the dishes …',
@@ -1033,6 +1048,7 @@ export const appStrings = {
   },
   nutrition: nutritionStrings,
   pairing: pairingStrings,
+  cooking: cookingStrings,
   stages: stagesStrings,
   taste: tasteStrings,
   // Texts for the store's error codes; the editing screens show them.

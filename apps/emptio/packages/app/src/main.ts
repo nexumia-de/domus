@@ -1,9 +1,11 @@
-import { adapterFor, createIdbStore } from '@nexumia-de/hospes';
+import { adapterFor, createIdbStore, householdHref } from '@nexumia-de/hospes';
 import {
   createHeader,
   createSyncIndicator,
   createToaster,
   headerLink,
+  syncDe,
+  syncEn,
 } from '@nexumia-de/hospes/frame';
 import { createApp } from './app';
 import { h } from './dom';
@@ -71,8 +73,17 @@ if (root) {
     now,
     bannerText: t.status.failedShort,
     retryLabel: t.status.retry,
-    // The details offer a sync now, also when the app does not sync by itself.
-    say: (text) => ctx.say(text, { label: t.settings.syncNow, run: () => void app.syncNow() }),
+    say: (text, action) => ctx.say(text, action),
+    // A space with a storage: the details offer a sync now, also when the app does not sync by
+    // itself. One on this device only has nothing to sync with: Set up sync opens Household.
+    syncNow: { label: t.settings.syncNow, run: () => void app.syncNow() },
+    setUp: {
+      label: (lang === 'de' ? syncDe : syncEn).setUp,
+      href: () => {
+        const space = app.state().space;
+        return space ? householdHref(space.id, 'connect') : undefined;
+      },
+    },
     retry: () => void app.syncNow(),
   });
   const settingsLink = headerLink(t.nav.settings, 'settings', hashFor.settings);

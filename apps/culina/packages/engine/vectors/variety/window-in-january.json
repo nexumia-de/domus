@@ -1,0 +1,42 @@
+{
+  "id": "window-in-january",
+  "description": "On 2 January the window still holds the year before: a dish cooked in March is counted, not forgotten as a calendar year would",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2027-01-02",
+    "dishes": [
+      {
+        "day": "2026-03-01",
+        "cuisine": "it",
+        "techniques": []
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [
+        {
+          "id": "it",
+          "count": 1
+        }
+      ],
+      "notForLong": [
+        {
+          "id": "it",
+          "last": "2026-03-01"
+        }
+      ]
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [],
+      "notForLong": []
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}

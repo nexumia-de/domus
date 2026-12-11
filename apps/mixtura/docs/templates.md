@@ -87,6 +87,10 @@ and neither can say "nominal ratio read, band chosen". Both stay
 `assumption` for all six templates; the `source.note` of each file says
 precisely what was read and what was chosen here, and a range check
 returns `assumption` with every range. The schema was not extended.
+The `source.note` is a note for maintainers and is not shown in the app:
+the template page says in one sentence how well the slot bands and the
+usual ranges are known, from `slotEvidence` and `usual.evidence`
+([template detail](screens-browse.md#template-detail), #96).
 Reading the table: the book states only the nominal ratios. Every band
 (÷ 2 to × 2 around the nominal, the edges below, the optional slots), every
 usual range (computed, [balance](balance.md#usual-ranges-per-template))
@@ -464,7 +468,13 @@ for volume (so they equal the parent's: 10.4 - 11.2 g, 0.75 - 0.82 %; 0 and
 has an ABV range: the ABV of a drink without ethanol is classified, not
 range-checked, and the check then reports `unknown` with the reason "no
 range". `low-stirred` has no `usual`: no source and no class value for
-fortified wine ABV was read.
+fortified wine ABV was read ([non-alcoholic](non-alcoholic.md#low-abv-drinks)).
+Behind the variants' `notes`, which the template page shows and which are
+written for people since #96: the sugar 0 of tea is an assumption, the
+sugar 0 of aquafaba is the seed's value (its shelf life is unverified),
+and a kombucha was observed at 0 to 3.62 % ABV
+([non-alcoholic](non-alcoholic.md)), so a ferment as lengthener puts a
+drink in the class of its computed ABV.
 
 # Range check
 

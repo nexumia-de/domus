@@ -376,6 +376,13 @@ export {
   isCalendarDay,
 } from './cooked/cooked';
 export type { CookedRecord } from './cooked/cooked';
+export {
+  monthsBefore,
+  VARIETY_LONG_MONTHS,
+  VARIETY_YEAR_MONTHS,
+  varietyOf,
+} from './variety/variety';
+export type { Variety, VarietyDish, VarietyKind } from './variety/variety';
 export { inSeason, seasonalDishes, seasonKey, seasonOf } from './season/season';
 export type {
   ParentOf as SeasonParentOf,
@@ -414,6 +421,14 @@ export type {
   TasteOf,
   TasteTable,
 } from './taste/taste';
+export {
+  MEASURED_HIGH_FROM,
+  MEASURED_LOW_FROM,
+  MEASURED_TASTES,
+  measuredLevel,
+  withMeasured,
+} from './taste/measured';
+export type { MeasuredTaste, TasteMeans } from './taste/measured';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {
@@ -478,6 +493,7 @@ export type {
   AmountWord,
   Classic,
   ClassicComponent,
+  ClassicFramework,
   ClassicKind,
   ClassicSource,
   ComponentFrom,
@@ -486,6 +502,7 @@ export type {
   ClassicUnit,
   Country,
   Course,
+  QuestionSource,
   Settled,
   SourceAmount,
 } from './classics/types';

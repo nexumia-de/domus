@@ -331,7 +331,7 @@ for (const formatVersion of [2, 1]) {
   );
   await shot(page, 'data-reminder');
   await page.goto(`${site.url}#/drinks`);
-  await page.locator('nav.nav').waitFor();
+  await page.locator('nav.fr-nav').waitFor();
   expect((await page.getByTestId('backup-reminder').count()) === 0, 'never on the Drinks list');
   await page.goto(`${site.url}#/settings`);
   await page.getByTestId('backup-reminder').waitFor();

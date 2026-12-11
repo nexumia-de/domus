@@ -59,5 +59,7 @@ chosen for the cook. For point 3, draw the line only while
 
 ## Not decided here
 
-The native Linux app does not offer the choice yet (issue
-[84](https://github.com/nexumia-de/domus/issues/84)).
+The native Linux app offers the choice since 2026-12-06 (issue
+[84](https://github.com/nexumia-de/domus/issues/84)) with the same three
+points, but cannot mark a staple itself: how it should is the owner's
+question in issue [143](https://github.com/nexumia-de/domus/issues/143).

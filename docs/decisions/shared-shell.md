@@ -53,8 +53,12 @@ navigation, toasts and sync display. Three reasons:
    settings; its browser checks adapted (the app is fixed, not the
    checks).
 3. Culina's web app, the same way: **done** (2026-12-06, branch `culina/frame-49`, issue 49): header, back, toast and sync from the frame; its screens say their title, subtitle and way back through `pageHead` (`shell/page-head.ts`) and draw only content; its browser checks adapted (the app is fixed, not the checks).
-4. Shared navigation and settings page in `packages/host` once steps 2
-   and 3 show what the two have in common; Emptio adopts it.
+4. Shared navigation and settings page in `packages/host`: **done**
+   (2026-12-07, branch `shared-nav-settings-50`, issue 50). `createNav`
+   and `nav.css` (bar below 720 px, rail from 720 px, the current entry
+   in the accent, bold, with a filled pill) in Mixtura and Culina;
+   `displaySettings` (language and theme as `segmented` buttons with the
+   shared words) in all four apps; one `--header-h` set by the frame.
 5. Native apps: the texts each app still copies (join, status, style)
    come from `@nexumia-de/gjs/texts`; the frame pieces of the three
    native apps move into `packages/gjs`.
@@ -71,9 +75,11 @@ Mixtura's native apps. What is left, as steps:
    use Mixtura's own `.banner` markup; they go into the frame next to
    the sync banner, and Emptio's service-worker update (`sw-register.ts`)
    uses the same piece.
-7. **Navigation and settings** (step 4 above): Mixtura's `shell/nav.ts`,
-   `panes.ts` and settings screen, Emptio's `screens/settings.ts` and
-   `router.ts` are still per app.
+7. **Navigation and settings** (step 4 above): done for the navigation
+   and the choices every settings page has. Each app's settings page
+   stays its own screen with its own sections (data, export and erase
+   differ in what they hold); Mixtura's `panes.ts` and the routers are
+   the apps' layout, not shell.
 8. **Mixtura's modal sheets** (`shell/modal.ts`, `focus-trap.ts`) are
    Mixtura's; a second app that needs a sheet moves them.
 9. **Emptio's web status words** (`strings.ts`, `status`) still copy the
@@ -84,9 +90,18 @@ Mixtura's native apps. What is left, as steps:
     `Adw.Toast` (the same copy in each `main.ts`: 4 s, 10 s with Undo,
     which differs from the web frame's 5 s / 8 s) and banners; one helper
     in `packages/gjs`, with the web timing, replaces the three copies.
-11. **Culina's web app** is step 3, done. What is left of its shell is its
-    own: the navigation (bottom bar and rail), the backup reminder
-    banner and the settings screen (step 7).
+11. **Culina's web app** is step 3, done; its navigation and the theme
+    and language of its settings are the frame's since step 4. What is
+    left of its shell is its own: the backup reminder banner. Settings
+    is the gear in the header at every width (before, from 720 px it was
+    the last entry of Culina's rail).
+12. **Household's web app**: **done** (2026-12-07, branch
+    `household-frame-99`, issue 99): the frame's header with the page's
+    title, back on every subpage (in Create a space and Connect a storage
+    the step before) and the gear to a Settings page with language, theme,
+    About and Report a problem; the footer and the Back buttons in the
+    body are gone. Its screens say their title and way back through
+    `ctx.head`. No sync icon: Household shows no single space.
 
 ## Not decided
 

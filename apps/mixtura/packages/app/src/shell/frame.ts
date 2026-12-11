@@ -8,9 +8,10 @@ import {
   createSyncIndicator,
   createToaster,
   headerLink,
+  syncEn,
   type Toaster,
 } from '@nexumia-de/hospes/frame';
-import { type SyncStatus } from '@nexumia-de/hospes';
+import { householdHref, type SyncStatus } from '@nexumia-de/hospes';
 import { type AppData } from '../data';
 import { destinationOf } from '../destinations';
 import { type Route } from '../router';
@@ -40,6 +41,8 @@ export interface Frame {
     onBack: () => void;
     /** The sync status of what the stock counts (stock/shown-status.ts); none: no icon. */
     status: SyncStatus | undefined;
+    /** The ticked space on this device only that Set up sync opens in Household, if any. */
+    deviceOnly: string | undefined;
   }): void;
 }
 
@@ -47,13 +50,20 @@ export function createFrame(data: () => AppData): Frame {
   toaster = createToaster();
   toaster.node.dataset['testid'] = 'toast';
   const header = createHeader();
+  let deviceOnlySpace: string | undefined;
   const sync = createSyncIndicator({
     words: strings.spaces.status,
     now: nowInstant,
     bannerText: strings.sync.failedShort,
     retryLabel: strings.sync.retry,
-    say: (text) => say(text),
+    say: (text, action) => toaster?.say(text, action),
     retry: () => data().sync.syncNow(),
+    // On this device only the details offer Set up sync, which opens Household (issue 97).
+    setUp: {
+      label: syncEn.setUp,
+      href: () =>
+        deviceOnlySpace === undefined ? undefined : householdHref(deviceOnlySpace, 'connect'),
+    },
   });
   sync.button.dataset['focus'] = 'sync';
   const settings = headerLink(strings.titles.settings, 'settings', '#/settings', {
@@ -63,7 +73,8 @@ export function createFrame(data: () => AppData): Frame {
   return {
     top: [header.node, sync.banner],
     toast: toaster.node,
-    show({ view, route, pushed, onBack, status }) {
+    show({ view, route, pushed, onBack, status, deviceOnly }) {
+      deviceOnlySpace = deviceOnly;
       sync.update(status, online());
       // What the screen offers in the header, then the sync icon and Settings.
       const here = destinationOf(route) === 'settings';

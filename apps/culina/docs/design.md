@@ -32,9 +32,10 @@ a URL.
 
 # Themes
 
-Three choices on the Settings screen, a radio group: **Follow system**
-(default), **Light**, **Dark**. The choice is kept in `localStorage`
-under `culina.theme`. It sets `data-theme` on `<html>`; Follow system
+Three choices on the Settings screen, the frame's segmented buttons
+with the words of every app (`displaySettings`, [design D2](../../../docs/design.md#controls)):
+**Follow device** (default), **Light**, **Dark**. The choice is kept in `localStorage`
+under `culina.theme`. It sets `data-theme` on `<html>`; Follow device
 removes the attribute. `tokens.css` has the light set on `:root`, the
 dark set under `@media (prefers-color-scheme: dark)` guarded by
 `:root:not([data-theme='light'])`, and the same dark set under
@@ -44,7 +45,7 @@ there is no flash; it is a file, not inline, because the Content Security
 Policy allows no inline script. **Tests:** `test/prefs.test.ts`
 (storage missing or throwing, unknown value), `test/contrast.test.ts`
 (both dark blocks identical, same tokens in both themes),
-`e2e/smoke.mjs` (switching, reload, Follow system with a dark system,
+`e2e/smoke.mjs` (the words, switching, reload, Follow device with a dark system,
 Light over a dark system).
 
 # Colour
@@ -148,7 +149,7 @@ Sizes are in `rem`, so the system's text size setting scales them.
 Weights: 400 body, 600 labels and summaries, 700 headings and the current
 destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
 `--sp-5` 24, `--sp-6` 32 px; radius `--radius` 12 px, `--radius-sm` 8 px;
-`--target` 44 px; `--dim` 0.6 (opacity of results shown again while an entry is not a number); `--nav-h` 64 px; `--side-w` 220 px; `--content-w`
+`--target` 44 px; `--dim` 0.6 (opacity of results shown again while an entry is not a number); `--nav-h` 64 px; `--content-w`
 720 px; focus ring `--focus-width` 3 px with `--focus-offset` 2 px.
 
 # Layout and breakpoints
@@ -158,23 +159,23 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   (every screen at 320, 360 and 1000 px).
 - **One breakpoint at 720 px** (`@media (min-width: 720px)` in
   `shell.css`; media queries cannot read custom properties). Below it:
-  sticky header, one pane, **bottom navigation** (icon above label, sticky, 64 px
-  high). **Three destinations** (four with Start until 2026-11-22,
+  sticky header, one pane, **bottom navigation** (the frame's `createNav`: icon above label in a
+  pill, sticky, 64 px high; the current one in the accent, bold, with a filled pill). **Three destinations** (four with Start until 2026-11-22,
   [decision](decisions/cook-screen.md)), the usual three to five for a
   bottom bar: Cook, Notebook, Ratios (German Kochen, Notizbuch,
-  Verhältnisse), each as wide as its one-word label needs, the rest shared.
+  Verhältnisse), sharing the width.
   Every label is on one line at 320 and 360 px, in the default font and in a
   wide system font (DejaVu Sans on many Linux devices and on the CI runner), and is never cut
   off, hidden, set smaller or wrapped; there are no soft hyphens (they were needed with six entries
   and are gone since there were four). **Settings is a gear** at the right end of the
-  **header** (the frame's: `--header-h` 56 px, the page's title, the arrow back on a subpage, the sync icon, the gear a `--target` square, named
+  **header** (the frame's: 56 px, the frame's `--header-h`, the page's title, the arrow back on a subpage, the sync icon, the gear a `--target` square, named
   "Settings" for assistive technology, marked `aria-current` on its screen), on
   every screen. **Test:** `e2e/navigation.mjs` (also with the wide font,
   [development](development.md#browser-checks-with-a-wide-font)), `e2e/german.mjs`.
-  From 720 px: **side navigation** (`--side-w` wide, icon beside
-  label), the full height at the left, with the same three destinations and Settings as its last
-  entry at the bottom of the rail; the frame's header stands above the content on the right (the
-  header and the rail stay in view; the gear is hidden there; the app's name is in neither, only in
+  From 720 px: the frame's **rail** (at least `--rail-w`, 88 px, wider where a word needs it,
+  icon above label), the full height at the left, with the same three destinations; Settings stays
+  the gear in the header (the rail's last entry until issue 50); the frame's header stands above the
+  content on the right (the header and the rail stay in view; the app's name is in neither, only in
   the document title), content at most `--content-w` wide. **Test:**
   `e2e/smoke.mjs` (bottom bar at 360 px, side column at 1000 px), `e2e/navigation.mjs`.
 - **Parts of a destination.** The Notebook has two parts (components,
@@ -233,7 +234,7 @@ source at the foot) and the quiet Keep button of the dish screen.
 The Notebook's Dishes use the same pane (`src/screens/notebook-list.ts`): own
 dishes, then the shipped ones by name, the search and **From**; under the title
 "Add a dish" and "Put a dish together at random". It has none of Cook's
-controls (the folded filter, the switch, the order), so the two screens do not
+controls (the Filter button and its sheet), so the two screens do not
 look alike: Cook is for choosing what to cook, the Notebook for keeping and
 changing.
 
@@ -241,14 +242,29 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top: the h1 and a quiet 44 px button "What is there" (the
-stock) on one line, wrapping under it when the line is too narrow; the search;
-the tick "Only with what I have" (the 44 px tick of the filter); the select
-"Order" (by name, Use up first; 44 px, in the `.cook-filters` grid); the
-folded dish filter; the count and the rows of the one list, whose quiet line
-adds "uses the Leek with 1 day left" in the order Use up first; then "Start
-from one ingredient", closed. At 360 x 720 the first row is above the bar
-with the filter folded. **What uses <ingredient>** keeps the finder's look:
+and no views at the top (issue 102): the h1 in the frame's header; one row
+with "Cooking now" and a quiet 44 px button "What is there" (the stock); the
+one-time staples offer as one line (a quiet "Set up your staples" on
+`--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
+with the search field (its label read, not shown: the placeholder says it)
+and the **Filter** button (a line icon, the word and, while choices are
+active, their number in an `--accent` pill); under it the active choices as
+chips (`.filter-chips`, the look of the pan's chips in Cooking now: a pill
+with the name and a ×, 44 px high, a tap drops the choice; an order other
+than by name is a chip too); the count and the rows of the one list, whose
+quiet line adds "uses the Leek with 1 day left" in the order Use up first;
+then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
+modal `<dialog>`: from the bottom at full width on a phone, a centred panel
+of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
+`--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
+with what I have" (with nothing ticked, a quiet line under it says why no
+dish is shown), the select "Order" and the dish filter's selects and
+ticks; only this body scrolls; at its foot "Show all" (while a choice or a
+search is active; as wide as its words) and "Show <n> dishes" (primary,
+the rest of the row), which closes it. The list behind
+it follows every change at once. At 360 x 720 the first dish (an idea, else
+the first row) starts in the upper half of the screen, the staples offer
+still showing (`e2e/dish-browse.mjs`). **What uses <ingredient>** keeps the finder's look:
 the date, the two selects of the finder (44 px, one grid), then two groups
 under an h2 each, "Dishes" and "Components and ratios", in the `.rows`
 style: name, a quiet origin or kind word and status as text, then the reason
@@ -257,6 +273,24 @@ view links at the top (until 2026-11-22) are gone. Screenshots:
 `docs/screenshots/cook-*` (`cook-use-up-*` is Cook in the order Use up
 first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
 on top, [behaviour](behaviour.md#todays-ideas)).
+
+**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
+link under the title, the first in its row and as wide as the row leaves
+beside "What is there" (the name and a muted line; owner's answer A on issue
+19 kept it its own link, issue 102 put "What is there" beside it), and on its
+screen the title and the back arrow in the
+frame's header, one muted line, then the pan (an h2 and chips: a pill with
+the name and a ×, 44 px high, wrapping, in stage order with a muted line
+saying so), the buttons "Save as dish" (primary) and "Start over", the
+dish editor's "What it may still need" while the pan holds something, folded
+behind one line (`screens/fold.ts`, the look of the random pick's folds) whose
+quiet text names the effects nothing brings yet, then the
+search field, the list under "What fits": `.rows` with one button per
+ingredient, the name and the band in words in one line, then muted lines for
+what it goes with, "✓ Proven together with …" and when it goes in. The band
+is words, not colour. `styles/cook.css`.
+Screenshots: `docs/screenshots/cooking-now-*` (the owner's pan; `-list` the
+ranked list with its stage lines).
 
 # Classics screens
 
@@ -273,10 +307,16 @@ sticks above the bottom navigation** (`.cook-buttons`: `--surface`, a `--border`
 two-line German labels); the technique note is a box with
 `--accent-soft` and a `--border` outline, its "why" behind a 44 px summary; a handling note is the same box under it, no louder. "Instead" is a quiet 44 px button in the second column of a line; its panel spans the line and holds one outlined card per replacement. The
 dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside Cook's list (`.split`, `.cook-pane`), as an own dish beside the Notebook's; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
-dish screen runs name, portions, ingredients, "Cook step by step", method, and
+dish screen runs name, portions, ingredients, method, the day it was last
+cooked with "Cooked today" and the verdict, and
 then Nutrition per portion and Source, each a closed `<details>`
 (`.foot-block`, 44 px summary) so that the ingredients are on the first screen
-at 360 x 720; Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
+at 360 x 720. **"Cook step by step"**, the page's main action, stands in a bar
+that sticks above the bottom navigation like Cooking's Back and Next
+(`.dish-cook-bar`: `--surface`, a `--border` line on top, a primary button of
+56 px across the width; from 720 px at the foot of the dish's column), so that
+it is on every screen of the page (issue 102); a dish without steps has no
+bar. Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
 plain list. What was left out of the nutrition is a second `<details>` inside it. The whole recipe is a `<details>` too. Nutrition is a two-column list (names left, numbers right, bold, a `--divider` line between rows) in plain text colour: no colour, bar or icon carries a meaning. Tokens only, in
 `styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`.
 
@@ -300,7 +340,7 @@ lines show their unit as a fixed muted "%", with the grams they come to in
 of the number fields and a quiet sentence **at that field** (`.hint.field-error`, the left
 bar of the hint style, announced as an alert), never an alarm colour. Save and
 Discard are a bar that sticks above the bottom navigation (`.editor-bar`, `--surface`, a `--border`
-line on top, side by side at 360 px). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
+line on top, side by side at 360 px; its labels break only between words, `.editor-bar .btn` has `overflow-wrap: break-word` over the body's `anywhere`; not every `.btn`, whose label is an anonymous flex item that a too-long word would overflow). The toast is the frame's (hospes `frame.css`: `--surface-2` box, centred in the content, above the
 bottom navigation on a phone); it ends by itself after 5 s (8 s with Undo) and when
 the user goes to another screen, and the page keeps room under its last row while it shows
 ([behaviour](behaviour.md#toast-and-undo)). No new token.
@@ -337,8 +377,7 @@ beside them. An icon-only button, when one is added, gets an `aria-label`
 (`e2e/smoke.mjs` fails on any link, button, input or summary without a
 name; the gear in the header is such a button-like link and has one).
 Navigation icons are in `src/icons/icons.ts`: Start (a bowl), Cook (a pot), Notebook (an open
-book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header on a phone
-and at the bottom of the side rail). App icons are in `src/assets/`: `icon.svg` (rounded square,
+book), Ratios (a ratio sign) and Settings (a gear with eight teeth, in the header). App icons are in `src/assets/`: `icon.svg` (rounded square,
 Beet with a white pot, the Cook icon, as the [family](../../../docs/design.md#icons) has it),
 `icon-maskable.svg` (full bleed, content inside the central 80 % safe zone); the PNGs (192, 512 and
 maskable 512) are made by `scripts/make-icons.mjs` with Playwright's
@@ -376,7 +415,6 @@ the same word means the same thing in each:
 | tick (stock)  | anhaken              |
 | settings      | Einstellungen        |
 | Follow device | Wie das Gerät        |
-| Follow system | Wie das System       |
 | Undo          | Rückgängig           |
 
 The mechanism is meant to be repeated in the sister apps: one English object per area, one German

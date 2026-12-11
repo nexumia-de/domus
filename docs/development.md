@@ -72,6 +72,17 @@ Other scripts of a part run with `-w`, for example
 `npm run e2e -w mixtura` or `npm run build -w culina`. What they do is
 in the part's own `docs/development.md`.
 
+### CI run time
+
+A browser job (`<app>-e2e`) starts together with its app's check, not
+after it. Mixtura's browser scripts and its slow-device pass run as three
+jobs each (`mixtura-e2e (1/3)` to `(3/3)`, the same for
+`mixtura-e2e-slow`), split by `e2e/run.mjs --shard=I/N`
+([Mixtura's development](../apps/mixtura/docs/development.md)). A newer
+push to a pull request cancels the run of the older one, whose `CI OK`
+then fails on the older commit only; runs on `main` and on tags are never
+cancelled. Every job has a time limit (30 minutes, `CI OK` 5).
+
 ### CI for the native apps
 
 `.github/workflows/ci.yml` has, for each native app, three jobs with the

@@ -12,19 +12,107 @@
   "slots": [
     {
       "role": "main",
-      "parts": ["chana-masala"]
+      "parts": ["chana-masala"],
+      "why": {
+        "text": {
+          "en": "It is the heart of the plate: spiced chickpeas in a thick tomato sauce.",
+          "de": "Es ist das Herz des Tellers: gewürzte Kichererbsen in dicker Tomatensauce."
+        },
+        "technique": "simmer"
+      }
     },
     {
       "role": "starch",
-      "parts": ["basmati-chawal", "chapati"]
+      "parts": ["basmati-chawal", "chapati"],
+      "why": {
+        "text": {
+          "en": "It carries the sauce and gives a mild, soft base against the spice.",
+          "de": "Sie nimmt die Sauce auf und gibt eine milde, weiche Grundlage gegen die Gewürze."
+        }
+      }
     },
     {
       "role": "sauce",
-      "parts": ["raita"]
+      "parts": ["raita"],
+      "why": {
+        "text": {
+          "en": "It brings cool creaminess against the heat of the curry.",
+          "de": "Sie bringt kühle Cremigkeit gegen die Schärfe des Currys."
+        }
+      }
     },
     {
       "role": "acid",
-      "parts": ["kachumber"]
+      "parts": ["kachumber"],
+      "why": {
+        "text": {
+          "en": "It brings freshness, crunch and acid against the heavy curry.",
+          "de": "Er bringt Frische, Biss und Säure gegen das schwere Curry."
+        },
+        "technique": "knife-cuts"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "hot"],
+    "text": {
+      "en": "Taste the curry with a piece of rice. If it tastes flat, add salt a pinch (about 0.5 g) at a time; if it tastes heavy, stir in 1 tablespoon of lemon juice. Add 1/2 teaspoon of chopped chilli for more heat, and a spoon of raita cools a curry that is hotter than you like.",
+      "de": "Das Curry mit einem Bissen Reis probieren. Schmeckt es flach, jeweils eine Prise Salz (etwa 0,5 g) zugeben; schmeckt es schwer, 1 Esslöffel Zitronensaft unterrühren. Für mehr Schärfe ½ Teelöffel gehackte Chili zugeben; ist das Curry schärfer als gewünscht, kühlt ein Löffel Raita."
+    }
+  },
+  "combinations": [
+    {
+      "name": {
+        "en": "Fluffy rice",
+        "de": "Lockerer Reis"
+      },
+      "choose": {
+        "starch": "basmati-chawal"
+      }
+    },
+    {
+      "name": {
+        "en": "Flatbread to scoop with",
+        "de": "Fladenbrot zum Auftunken"
+      },
+      "choose": {
+        "starch": "chapati"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make the curry ahead?",
+        "de": "Kann ich das Curry vorkochen?"
+      },
+      "answer": {
+        "en": "Yes, it tastes better the next day. Keep it 3 days in the fridge or 3 months in the freezer, and heat it until it steams, with 2 tablespoons of water if it has thickened.",
+        "de": "Ja, am nächsten Tag schmeckt es besser. Es hält 3 Tage im Kühlschrank oder 3 Monate im Gefrierfach; erhitzen, bis es dampft, bei Bedarf mit 2 Esslöffeln Wasser."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "Can I use tinned chickpeas?",
+        "de": "Kann ich Kichererbsen aus der Dose nehmen?"
+      },
+      "answer": {
+        "en": "Yes: use about 550 g of drained tinned chickpeas, two to three tins, instead of the 250 g of dry ones. Skip the soaking and the 60 minutes of cooking and add them with the water for the curry.",
+        "de": "Ja: etwa 550 g abgetropfte Kichererbsen aus der Dose, zwei bis drei Dosen, statt der 250 g trockenen nehmen. Einweichen und die 60 Minuten Kochen entfallen; sie mit dem Wasser für das Curry zugeben."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How long does the rice keep?",
+        "de": "Wie lange hält sich der Reis?"
+      },
+      "answer": {
+        "en": "Cool leftover rice within 1 hour, keep it in the fridge and eat it within 1 day. Chapati keep a day wrapped in a cloth and freeze well.",
+        "de": "Übrigen Reis innerhalb von 1 Stunde abkühlen, kalt stellen und innerhalb von 1 Tag essen. Chapati halten sich 1 Tag in einem Tuch und lassen sich gut einfrieren."
+      },
+      "judgement": true
     }
   ],
   "note": {

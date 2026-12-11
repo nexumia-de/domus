@@ -44,7 +44,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@1910057162098f0963b44623e91b3650f685c49b # v0.8.1
+    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@3cf8d3f4d6f6c51a33ca34e8a1248b38da434f00 # v0.10.0
     with:
       version: ${{ inputs.version }}
       release-config: apps/emptio/packages/linux/release.toml
@@ -57,7 +57,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@1910057162098f0963b44623e91b3650f685c49b # v0.8.1
+    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@3cf8d3f4d6f6c51a33ca34e8a1248b38da434f00 # v0.10.0
     with:
       version: ${{ inputs.version }}
       release-config: apps/mixtura/packages/linux/release.toml
@@ -70,7 +70,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@1910057162098f0963b44623e91b3650f685c49b # v0.8.1
+    uses: nexumia-de/phosh-toolkit/.github/workflows/release.yml@3cf8d3f4d6f6c51a33ca34e8a1248b38da434f00 # v0.10.0
     with:
       version: ${{ inputs.version }}
       release-config: apps/culina/packages/linux/release.toml

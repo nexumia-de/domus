@@ -149,6 +149,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
       filter,
       list,
       cook.noStock,
+      cook.noStaples,
       cook.useUp === undefined ? null : [cook.useUp.ok, cook.useUp.anyDated],
       // The line under a row too: a choice of filling on a dish page changes "with meat or fish".
       cook.rows.map((row) => [row.entry.key, rowLine(s, row), row.meta.useUp ?? null]),
@@ -157,6 +158,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
     shown = signature;
     // The choices may have been changed elsewhere ("Show all", another window).
     filterRow?.show(filter);
+    filterRow?.needsStaples(cook.noStaples);
     quiet = true;
     have.set_active(list.have);
     order.set_selected(Math.max(0, ORDERS.indexOf(list.order)));
@@ -168,20 +170,14 @@ export function cookListPage(ui: Ui, menu: any): Page {
     if (noDates) note.append(text(s.cook.useUpNoDates, 'dim-label'));
     note.set_visible(noDates);
     if (cook.noStock) {
-      // "Only with what I have" with nothing ticked: the way to tick, not an empty list.
-      // Compact, so that the way to tick stays on a phone's first screen under the choices.
+      // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.
+      // The way to tick is the bar's "What is there" right below; a second button for it here
+      // was one too many (issue 103).
       const none = new Adw.StatusPage({
         title: s.cook.emptyNothingTicked,
         icon_name: 'edit-find-symbolic',
         css_classes: ['compact'],
       });
-      const tick = new Gtk.Button({
-        label: s.cook.tickLink,
-        halign: Gtk.Align.CENTER,
-        css_classes: ['pill', 'culina-target'],
-      });
-      tick.connect('clicked', openStock);
-      none.set_child(tick);
       results.append(none);
       return;
     }

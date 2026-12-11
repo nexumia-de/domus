@@ -1,0 +1,1 @@
+On a wide window the bottom bar keeps its search field and buttons as wide as the list, not the whole window. Adding what is already on the list says so in a short message that fits a phone, and an entry says when it was added in words ("today", "1 Dec 2026").

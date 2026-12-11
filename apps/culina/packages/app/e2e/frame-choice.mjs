@@ -5,7 +5,7 @@
 // not change, and a frame without meat (the rice bowl) is listed throughout. Chromium at 360 px;
 // no real phone. Not proved here: "Only with what I have" and "Use up first" (unit tests,
 // test/frame-choice-list.test.ts), and that a reload forgets the choice (it is in memory only).
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, openSheet, watch } from './harness.mjs';
 import { open } from './editor-helpers.mjs';
 
 const MEAL = 'Japanese set meal';
@@ -18,15 +18,14 @@ const rowText = (page, name) =>
 const listed = async (page, name) =>
   (await page.locator('.dish-rows .entry-name').allInnerTexts()).some((n) => n.startsWith(name));
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if ((await fold.count()) > 0 && !(await fold.evaluate((d) => d.open)))
-    await fold.locator('summary').click();
+  await openSheet(page);
 };
 const meatFree = async (page, on) => {
   await openFilter(page);
   const tick = page.getByLabel('Without meat and fish');
   if (on) await tick.check();
   else await tick.uncheck();
+  await closeSheet(page);
 };
 
 export const frameChoice = async (browser, server) => {

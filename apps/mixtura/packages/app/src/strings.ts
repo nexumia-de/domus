@@ -5,6 +5,24 @@
 /** A number without trailing zeros, for parts and ranges. */
 const trim = (n: number): string => String(Math.round(n * 100) / 100);
 
+/** Parts as `trim` writes them, but a share below 0.01 keeps its first digit (0.001, not 0). */
+const trimParts = (n: number): string =>
+  n > 0 && n < 0.01 ? String(Number(n.toPrecision(1))) : trim(n);
+
+const templateBasisSubject = {
+  both: 'The slot bands and the usual ranges',
+  bands: 'The slot bands',
+  ranges: 'The usual ranges',
+};
+
+const templateBasisEvidence: Record<string, string> = {
+  verified: 'are checked against a source',
+  secondary: 'come from a secondary source, not yet checked against the original',
+  derived: 'are derived from other numbers, not yet checked against a source',
+  assumption: 'are the app\u2019s assumption, not yet checked against a source',
+  unstated: 'have no stated basis',
+};
+
 const changes = (n: number): string => `${n} ${n === 1 ? 'change' : 'changes'}`;
 
 export const strings = {
@@ -70,8 +88,6 @@ export const strings = {
     shortcuts: 'Keyboard shortcuts',
     shortcutsHint:
       'Single keys on the Drinks list: / searches, n starts a new drink, arrow keys move between drinks. Turn them off if they get in the way of assistive technology.',
-    appearance: 'Appearance',
-    themeValues: { system: 'Follow System', light: 'Light', dark: 'Dark' },
     about: 'About',
     aboutHint: 'Version, sources, notes',
     household: 'Household',
@@ -412,22 +428,24 @@ export const strings = {
     noHit: 'No template matches.',
     noDrinks: 'No drinks follow this template yet.',
     slots: 'Slots',
-    slotRole: 'Role',
-    slotParts: 'Parts',
     optional: 'optional',
     optionalRoles: (roles: string) => `Optional: ${roles}`,
     method: 'Method',
     glass: 'Glass',
     usualRanges: 'Usual ranges after dilution',
     noRanges: 'No usual range for this template',
-    basis: (evidence: string) => `Basis of the ranges: ${evidence}.`,
+    /** How well the numbers are known, as one sentence for people (no field names). */
+    basis: (subject: 'both' | 'bands' | 'ranges', evidence: string) =>
+      `${templateBasisSubject[subject]} ${templateBasisEvidence[evidence] ?? templateBasisEvidence.unstated}.`,
     drinks: 'Drinks that follow it',
     showInDrinks: 'Show in Drinks',
     notFoundTitle: 'This template is not here',
     notFoundText: 'The link points to a template that was deleted or never existed.',
     openTemplates: 'Open Templates',
     partsRange: (min: number, max: number) =>
-      min === max ? `${trim(min)}` : `${trim(min)} to ${trim(max)}`,
+      min === max
+        ? `${trimParts(min)} ${min === 1 ? 'part' : 'parts'}`
+        : `${trimParts(min)}\u2013${trimParts(max)} parts`,
   },
   spec: {
     ingredients: 'Ingredients',

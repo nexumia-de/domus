@@ -84,16 +84,19 @@ by the tests of the repository.
 
 - **Three top-level destinations**, always in the same order: **Drinks**
   (the list of all specs, the home), **Templates**, **Stock** (with the
-  second view **Buy Next**). Below 840 px they are a bottom navigation
-  bar (56 px high, icon and label); from 840 px a rail on the left
-  under the header.
+  second view **Buy Next**). They are the frame's navigation
+  (`createNav`): below 720 px a bottom bar (64 px high, icon over label),
+  from 720 px a rail on the left under the header; the current one in
+  the accent, bold, with a filled pill.
 - **The header** is the shared frame (`@nexumia-de/hospes/frame`,
   [frame](../../../packages/host/docs/frame.md), [decision](../../../docs/decisions/shared-shell.md)):
   one bar across the window with the page title (the page's one `h1`),
   a back arrow on a pushed screen, the page's own action (Share on a
   drink of your own, New Drink on the lists), a small **sync icon** and
   **Settings**. The sync icon shows the worst state of the spaces that
-  count on Stock; a tap says the details in a toast; a slim banner with
+  count on Stock; a tap says the details in a toast (on this device only
+  with **Set up sync**, which opens Household's Connect a storage for the
+  first ticked space on this device only, issue 97); a slim banner with
   Retry appears only on a real error (offline is not one). The body
   starts with content, never repeats the title. **Settings** is a
   pushed page (Back returns to where it was opened; the bar is hidden

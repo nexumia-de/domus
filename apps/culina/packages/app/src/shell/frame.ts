@@ -6,8 +6,11 @@ import {
   createSyncIndicator,
   createToaster,
   headerLink,
+  syncDe,
+  syncEn,
 } from '@nexumia-de/hospes/frame';
-import { type StatusWords } from '@nexumia-de/hospes';
+import { householdHref, type StatusWords } from '@nexumia-de/hospes';
+import { currentLang } from '../classics/lang';
 import { icon } from '../icons/icons';
 import { stockOnline, stockStatus, stockSpaces } from '../notebook';
 import { isDishScreen, type Action, type Route } from '../router';
@@ -84,10 +87,18 @@ export const createFrame = (): Frame => {
     now,
     bannerText: notInStepShort,
     retryLabel: status.retry,
-    say: (text) => toaster.say(text),
+    say: (text, action) => toaster.say(text, action),
     retry: stockOnline,
+    // On this device only the details offer Set up sync, which opens Household (issue 97).
+    setUp: {
+      label: (currentLang() === 'de' ? syncDe : syncEn).setUp,
+      href: () => {
+        const { used } = stockSpaces();
+        return used === undefined ? undefined : householdHref(used.id, 'connect');
+      },
+    },
   });
-  // On a phone Settings is the gear in the header; from 720 px it is the last entry of the rail.
+  // Settings is the gear in the header, at every width.
   const gear = headerLink(strings.nav.settings, icon('settings'), '#/settings');
   gear.classList.add('settings-link');
   // "Back to the list" goes back in the history when the page was opened from the list.

@@ -25,13 +25,13 @@ Mixtura[^mixtura].
 
 # Screens
 
-| Screen   | Route                                                                               | Today                                                                                                                                                                                                                                                                                                                | Source                                               |
-| -------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Ratios   | `#/ratios`, `#/ratios/<id>`                                                         | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                | `src/screens/ratios.ts`                              |
-| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random` | Two parts, Components and Dishes: the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                                    | `src/screens/components.ts`, `src/screens/dishes.ts` |
-| Cook     | `#/cook`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`               | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
-| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                       | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                           | `src/screens/stock/`                                 |
-| Settings | `#/settings` (the gear in the header)                                               | Theme (Follow system, Light, Dark), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                                  | `src/screens/settings.ts`                            |
+| Screen   | Route                                                                                            | Today                                                                                                                                                                                                                                                                                                                                          | Source                                               |
+| -------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Ratios   | `#/ratios`, `#/ratios/<id>`                                                                      | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
+| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
+| Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
+| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "What is there": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                     | `src/screens/stock/`                                 |
+| Settings | `#/settings` (the gear in the header)                                                            | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                | `src/screens/settings.ts`                            |
 
 An unknown route (`#/nope`, empty), and the old start screen `#/start`,
 show Cook and rewrite the URL to `#/cook` without a new history entry. The
@@ -442,12 +442,18 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   component and "For the dish", each line with its amount for the
   portions, its note, "optional", the settled mark of a shipped line and
   "Instead" where there are substitutes; for an own dish the role slots
-  with Swap ([below](#dishes)); **Cook step by step**, where there are
-  steps; **Method**, every step grouped by the part it belongs to; for an
-  own dish "What goes in, all the way down"; **Dishes like this**, only
+  with Swap ([below](#dishes)); **Method**, every step grouped by the part
+  it belongs to; the day it was last cooked with **Cooked today** and the
+  verdict ([below](#the-date-a-dish-was-cooked), after the method since issue
+  102, where it was under the name before); for an own dish "What goes in,
+  all the way down"; **Dishes like this**, only
   where some dish is alike enough ([below](#dishes-like-this)); then behind
   a tap **Goes with**, **Nutrition per portion** and, for a shipped dish,
-  **Source**.
+  **Source**. **Cook step by step**, where there are steps, stands in a bar
+  that sticks above the bottom navigation (issue 102), as Back and Next do
+  while cooking, so that the page's main action is on its first screen and
+  stays there while it scrolls (`e2e/classics-finder.mjs` checks it in view
+  at 360 x 720).
 - **Portions** are kept in memory per dish while the app is open
   (`src/classics/session.ts`): a shipped dish starts at 2, an own dish at
   its stored `portions` or 1. The cook screen cooks the portions chosen on
@@ -678,7 +684,8 @@ together from components, and a component names the role it usually fills
   dish editor with one slot per picked component (role and filling; name
   and amounts are still to be given), the way a ratio hands its amounts to
   the component editor (`src/editor/prefill.ts`); nothing is stored until
-  the dish is saved there. The ticks and the last picks are kept in memory
+  the dish is saved there, and an unfinished new dish it replaces comes back
+  with Undo ([drafts](#editor)). The ticks and the last picks are kept in memory
   while the app is open. Each pick is kept under its role, never by its
   place in the list, so a later change of what a role may hold cannot move
   a component into another role's row. Ticking or unticking "Only what is
@@ -1186,8 +1193,16 @@ and at once when the screen is left or the page is hidden. One draft per
 edited record, one for "new component", one for "new dish". Opening the
 editor again shows the draft's state directly, without a dialog. Save
 removes the draft; "Discard changes" removes it and shows the stored record
-(or an empty form) again. **Test:** `test/store-drafts.test.ts`,
-`e2e/editor.mjs` (leave at once, return, reload).
+(or an empty form) again. A prefill ("Make it a dish" of the random pick,
+"Save as dish" of Cooking now, "Make a recipe from this ratio") becomes the
+draft of the new dish or component at once; when the draft it replaces holds
+anything (it is not the empty form), a toast says "Replaced the unfinished
+dish …" ("… component …"; without a name "the unfinished new dish") and its
+Undo puts that draft back and shows it (issue 139; Undo, not a question, as
+for Delete). **Test:** `test/store-drafts.test.ts`,
+`e2e/editor.mjs` (leave at once, return, reload), `test/prefill-draft.test.ts`
+(what counts as unfinished), `e2e/dish-swap.mjs` (random pick: the toast,
+Undo), `e2e/editor-more.mjs` (the ratio's toast).
 
 **Delete.** "Delete" on a component or dish, and in its editor, acts at once:
 every version record of the component or dish and every tasting note on one
@@ -1208,7 +1223,9 @@ screens fit 360 px without horizontal scroll. **Test:** `e2e/editor.mjs`
 **Save stays on the screen; a message is at its field.** Save, Discard
 changes and (for a stored record) Delete are a bar that sticks above the
 bottom navigation (`.editor-bar`), so Save is on the screen however long the
-form is; Save and Discard sit side by side at 360 px. What cannot be saved is
+form is; Save and Discard sit side by side at 360 px, in German too: a
+button's label breaks only between words ("Änderungen / verwerfen"), never
+inside one. What cannot be saved is
 said **at the field it concerns**, not only at the end: under the Name field
 (no name), under the add buttons (no lines, a cycle), at the line or slot whose
 ingredient or filling is not chosen or whose amount is not a number, under
@@ -1443,7 +1460,7 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   leaves the rest of the end as it is (the day line, a verdict line being
   typed). The dish page then shows the next point, or none.
 - **Shipped dishes with a point.** With nothing learned, 110 of the 134
-  shipped recipes and 13 of the 13 frames get one (the rest name no technique);
+  shipped recipes and 14 of the 14 frames get one (the rest name no technique);
   the count is pinned in `test/learning-point.test.ts`, so a new dish that
   changes it makes the test fail until this line is updated.
 - **Not here:** no model, no choice by the day or by chance, not in the
@@ -1498,6 +1515,48 @@ and the steps of the dishes ([data model](data-model.md#skill-state)).
   back to that step, an unknown address; targets of 44 px, no horizontal scroll. Not
   checked: a real phone, a screen reader, an own dish on the page (the
   derivation is tested).
+
+## Variety
+
+Built on 2026-12-03 (issue 73, [frameworks](decisions/frameworks.md), point 6). Nothing is
+stored: the page reads the day kept per dish ([data model](data-model.md#date-a-dish-was-cooked)),
+the techniques the steps of each dish name ([technique pages](#technique-pages)) and the one dish
+filter. Culina's goal is more varied, not more often, so the page shows breadth and what was left
+aside, and rewards nothing.
+
+- **Where.** `#/variety`, the third part of the Notebook next to Components and Dishes (the bar
+  and the rail mark Notebook). The owner's issue named the Notebook or the profile place of issue
+  50, which does not exist yet; moving the part there later is a link, not a rebuild.
+- **The window** (`packages/engine/src/variety/variety.ts`, pure, `today` comes in from the host):
+  "In the last 12 months" is every day after the same day a year ago; "Not for a long time" is
+  every value whose latest dish was cooked before the same day three months ago, however long ago.
+  A rolling window, not the calendar year, so that on 2 January the page does not start from
+  nothing. A value cooked 4 to 12 months ago stands in both lists.
+- **Counts** by cuisine, by frame ("Put together": the shipped frame a dish is, or was kept from)
+  and by technique (the techniques the steps name, each once per dish). A dish counts once per
+  value, on the day it was last marked as cooked: one day per dish is the honest limit of "no food
+  diary", so a dish cooked twice counts once and the older day is gone. Most dishes first, equal
+  counts by name. A dish without a cuisine, frame or technique adds nothing to that kind; a
+  kind with no row is not drawn.
+- **Not for a long time** lists the same kinds, the longest ago first, each with "last cooked 9
+  months ago" and a link to its dishes: a cuisine opens Cook under that cuisine (the other
+  choices of the one filter stay), a frame opens its dish, a technique its page. The "this year"
+  rows are no links.
+- **The one dish filter** applies (a cook who keeps "Without meat and fish" sees only what that
+  keeps), and the page names the choices that are on, as the technique pages do. With no dish
+  marked as cooked (or none the filter keeps) the page says so in one sentence and shows nothing
+  else.
+- **Not here:** no streak, no score, no goal, no number to reach, no setting, nothing stored, not
+  in the native Linux app. The three parts of the Notebook share one row (`notebookTabs`); its
+  links take the room their words need, so that "Components" and "Komponenten" stay on one line
+  at 360 px.
+- **Checked** at 360 x 720 in English and German in `e2e/variety.mjs` on a fixed clock: the
+  empty state, the part under Notebook, five shipped dishes cooked on set days (counts, order,
+  the frame cooked 14 months ago, the links and where each leads, the filter, a filter that keeps
+  no cooked dish), no streak or goal word on the page, the tabs on one line, targets of 44 px, no
+  horizontal scroll. Engine vectors (`vectors/variety`) and `test/variety.test.ts` pin the
+  derivation. Not checked: a real phone, a screen reader, an own dish on the page (the derivation
+  is tested), a year of real use.
 
 ## Favourites
 
@@ -1628,17 +1687,26 @@ Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effe
   it set, only ingredients known to be without meat and fish are suggested,
   judged as the filter judges a line of a dish; one the catalogue cannot place is
   left out, and a line says so.
+- **Measured foods** (since 2026-12-08, issue 112): where a food of the pan or an
+  offer had its basic tastes measured, a line names them: "Sweet, sour, bitter,
+  savoury and salty of Carrots, Mushrooms …: measured by a trained taste panel
+  (Wageningen University, Taste, Fat and Texture Database, CC BY-SA 4.0)." (German:
+  "Süß, sauer, bitter, herzhaft und salzig bei …: von einem geschulten
+  Geschmackspanel gemessen …"). [Measured values](taste-effects.md#measured-values).
 - **Under the hints**, once: "A judgement of this app, written by an AI model: …
-  Nobody has cooked it."
+  Nobody has cooked it."; after the measured line "Everything else is a judgement
+  of this app …"
 - Not here: "Cooking now" (issue 19, not merged; it adds its own hints above "What
   fits" with `tasteView`), the dish page, the native Linux app (issue 25).
 
 Tests: `test/taste-effects.test.ts` (the shipped file against its schema, the
 catalogue and the coverage rule; the owner's pan, a control with all four
 covered, the filter with its control, the words in both languages),
+`test/taste-measured.test.ts` (the measured file, its licence, the five tastes
+it decides, the measured line),
 `packages/engine/test/taste-vectors.test.ts`, `e2e/editor-taste.mjs` (360 px,
 English and German: empty dish, the owner's pan with sour, salty and fresh and no
-umami, the wording, the control, the filter). Screenshots:
+umami, the wording, the measured line, the control, the filter). Screenshots:
 `screenshots/editor-what-it-needs-*`. Not verified: that a hint is useful to a
 cook, a screen reader, a real device, "Cooking now".
 
@@ -1838,8 +1906,9 @@ own; the origin is only a choice of the filter.
   written to the stock; what is ticked as there without "always there"
   does not count; water is the kitchen's. It is not a fact of an entry:
   `matchesFilter` is given the keys the finder found and keeps no entry
-  without them. Cook's list and "Surprise me" ask; the finder from one
-  ingredient and the native app do not offer it. **A frame** is asked as
+  without them. Cook's list and "Surprise me" ask, and the native app's
+  Cook since 2026-12-06 ([native app](native-linux.md#the-filter-over-the-dishes));
+  the finder from one ingredient does not offer it. **A frame** is asked as
   the cook chose it and, if that needs more, with every other filling of
   its slots (the fewest slots changed first); the filling the staples
   allow becomes the cook's choice while the app is open
@@ -1880,15 +1949,27 @@ own; the origin is only a choice of the filter.
 - **One list** (`src/screens/dish-list.ts`, view logic in
   `src/browse/list-view.ts`), on **Cook** (`#/cook`, since 2026-11-22,
   [decision](decisions/cook-screen.md); before, the same list stood on
-  Start and on the Notebook's Dishes). In this order: search by name, the
-  tick **Only with what I have** and the select **Order** (by name, or
-  **Use up first**; both below, under [Cook](#cook)), the filter folded
-  behind one line ("What you feel like" and the active choices, or
-  "Everything"; a `<details>`, so a button for assistive technology, opened
-  with Enter or Space, and it stays open or closed until the page is
-  closed), and opened the selects (origin, character, course, cuisine in two
-  columns from 360 px) and the two ticks; a count line ("4 dishes"), the
-  rows. Every dish whose entry passes the filter and the search, sorted by
+  Start and on the Notebook's Dishes). In this order: one row with the
+  search by name and the button **Filter** (since issue 102; its name for
+  assistive technology says how many choices are active, "Filter, 2
+  chosen"); the active choices as chips, each named "Remove “…”" for
+  assistive technology, a tap drops that choice and the focus goes to the
+  chip now in its place, or to Filter when none is left; a count line ("4
+  dishes"), the rows. **Filter** opens a sheet (a modal `<dialog>`: Escape,
+  the cross and a tap beside it close it, the focus returns to the button)
+  with the tick **Only with what I have**, the select **Order** (by name,
+  **Use up first**, **Not cooked for long**, **Favourites first**; both
+  below, under [Cook](#cook)) and the filter's selects (origin, character,
+  course, cuisine in two columns from 360 px) and ticks; the list behind
+  follows every change at once; at the foot **Show all** (while a choice or
+  a search is active: lets go of the search, the filter and of "Only with
+  what I have", as the list's own Show all does; the order stays) and
+  **Show <n> dishes**, which closes the sheet. With "Only with what I have"
+  on and nothing ticked, a quiet line under the switch says why the sheet
+  shows no dish (the way to tick is in the note behind it). An order other
+  than by name is a chip too; dropping it orders by name. Until issue 102
+  the switch and the order stood above the list and the filter was folded
+  behind one line (a `<details>`). Every dish whose entry passes the filter and the search, sorted by
   name in the content language, own and shipped mixed; by name in groups
   under a heading each ([below](#cook), since 2026-11-24). A row is the name and
   a quiet line: course (not in a course's group, whose heading says it), cuisine, and the origin ("My dish", "Shipped") while
@@ -1966,10 +2047,17 @@ own; the origin is only a choice of the filter.
   a screen reader announcing the row, a real phone, scrolling by touch
   (the check scrolls by script), the German texts (the mechanism has
   none).
-- **The first screen at 360 x 720.** On Cook the title with the way to the
-  stock on one line, the search, the switch, the order, the folded filter
-  and the first row above the bar ("Start from one ingredient" follows the
-  list).
+- **The first screen at 360 x 720** (issue 102). On Cook "Cooking now" and
+  the way to the stock in one row, the one-time staples offer in one line,
+  today's ideas, then the search and Filter in one row, the chips and the
+  rows ("Start from one ingredient" follows the list). The first dish, an
+  idea or else the first row, starts in the upper half of the screen, with
+  the staples offer still showing (`e2e/dish-browse.mjs`: 354 of 720 with
+  the two fictional dishes, in Chromium with the local font; not measured
+  with DejaVu Sans). Before, the first row was at y ≈ 565 and the check
+  allowed it to the bar once the offer was answered (owner's answer A on
+  issue 19, 2026-12-04, which keeps "Cooking now" its own link under the
+  title).
 - **The old country lists.** `#/classics` and `#/classics/<country>` are no
   screens of their own any more: the router hands them to
   `classicsRedirect` (`src/screens/classics/classics-list.ts`), which stores
@@ -1991,8 +2079,8 @@ filter with a store that throws; entries written by hand),
 `e2e/dish-browse.mjs` (360 x 720, the two fictional shipped dishes and the
 example data: both origins in one list on Cook, each choice narrows, choices
 combine, Show all, the choice across a reload and on the old address
-`#/start`, the first result on the first screen of Cook with the filter
-folded, the Notebook's Dishes as the own dishes in a plain list without the
+`#/start`, the first dish in the upper half of Cook's first screen with the
+sheet closed and the staples offer showing, the Notebook's Dishes as the own dishes in a plain list without the
 filter and without a choice of origin, a shipped row of Cook opens its
 dish, the old addresses, the way back to Cook with the filter untouched, no option of a select cut off in English and German, no "nothing
 fits" while the catalogue is held back, the focus after Show all, no
@@ -2036,7 +2124,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
 - **Staples** (issue 39, 2026-11-28; before: salt and pepper to tick on the
   list). Set up once on "Your staples" (`#/stock/staples`), reached from the
   stock list ("Change staples") and from a quiet one-time offer on Cook's
-  first visit ("Set up your staples" or "Not now"; either is remembered on
+  first visit, one line since issue 102 ("Set up your staples" and a cross
+  named "Not now"; either is remembered on
   the device under `culina.staples-offer`). The screen lists the app's
   preselection, 31 catalogue ingredients of a central European home kitchen
   (`src/stock/staples.ts`; the list is the app's judgement and says so on the
@@ -2802,6 +2891,143 @@ real device's clock, a screen reader, whether 28 days is the right "long",
 whether the cook finds the reasons enough (a judgement of the agent, for
 the owner's review).
 
+# Cooking now
+
+`#/cook/now` (German "Ich koche gerade"; issue 19, phase 2 of the
+[daily flow](decisions/daily-flow.md)): the cook ticks what is in the pan
+and sees every ingredient ranked by how well it fits with it. Reached from
+Cook by one link under the title, "Cooking now" with the line "Tick what is
+in the pan and see what fits." The route is an action of Cook (the
+navigation shows Cook), its own entry in the one back stack; the frame's
+header has the title and the arrow "Back to Cook". It is not in the native
+Linux app (issue 25).
+
+- **The pan.** Chips at the top under "In the pan", each a button that takes
+  the ingredient out (its name says "Remove Carrots from the pan"), with a
+  toast and Undo, no confirm; Undo puts it back in its place. The chips
+  stand in the order a cook adds them (`inStageOrder`,
+  [add stages](add-stages.md): fat first, then onions, carrots, mushrooms;
+  what the table has no stage for last, in the order ticked), and from two
+  on a line says so: "In the order they go into the pan, as far as the app
+  knows." Nothing in the
+  pan: "Nothing in the pan yet. Tap an ingredient below or search for one."
+  and no buttons. No text field is focused when the screen opens, and a tap
+  on a row of the list does not open the keyboard (the focus moves to the
+  heading "In the pan").
+- **What fits.** Under the search field, every ingredient of the catalogue
+  and of the notebook that is not in the pan, ranked by `fitView`
+  ([engine rules](engine-rules.md#pairing-fit-in-bands), issue 18): the
+  name, the band in words (**Strong fit**, **Some fit**, **Little fit**,
+  **No data**; German "Passt gut", "Passt etwas", "Passt wenig", "Keine
+  Daten"), "goes with Carrots, Onions" (up to three of the pan's
+  ingredients, the strongest first; a little fit may name none) and, where
+  the project's own table of pairs ([affinities](decisions/own-recipes.md))
+  has the pair, "✓ Proven together with Onions"; then when it goes into the
+  pan, as in the dish editor's "Goes with" ([add stages](add-stages.md#what-the-app-shows):
+  "At the start, with the onions", with the table's hint; nothing where the
+  table has no stage). The score is never shown.
+  The list is drawn again on every change of the pan. An ingredient that
+  stands for an ingredient in the pan, or for a group of one, is left out,
+  also while the data loads or when it did not load (`outsidePan`).
+- **One row per flavour entity.** The catalogue has 780 entries and the data
+  one entity for, say, twenty kinds of milk; ranked one by one they would
+  fill the first pages with one fit. The list shows the entry that names its
+  entity best, a group before a single food, then the shortest id (as "Goes
+  with" names an entity), at its place in the ranking, and says so under the
+  list ("Foods the flavour data does not tell apart, such as the kinds of
+  milk, are listed once. A search finds each of them."). A search shows every
+  entry that matches, so "buttermilk" finds all its kinds. Entries without an
+  entity and the cook's own ingredients (not in the catalogue) are all shown.
+  Only a ranked list is folded: with an empty pan (also after "Start over")
+  or one the data does not know, the list holds every entry by name.
+  The ranking itself (`fitView`) is over every entry. Decided by the agent,
+  not by the owner: the issue says "every catalogue ingredient ranked".
+- **No data comes last.** The ingredients the flavour data cannot speak for
+  (no link, or too few molecules) stand after all the ranked ones, under
+  the heading "No flavour data" with "The data cannot say how these fit."
+  (no data is never a poor fit). While the pan is empty nothing can be ranked: the
+  list is by name, without bands, with a line that says so. While the data
+  loads, or when it did not, or when it knows nothing of the pan, a quiet
+  line says so and the list is by name.
+- **Paged.** The first 40 rows are shown, "Show 40 more" adds the next ones;
+  a search shows its matches the same way.
+- **Search in the list.** One search field ("Search an ingredient") filters
+  the list by every name, English and German and the aliases
+  (`matchesAnyName`, `src/shared/names.ts`; "kase" finds "Käse"). A found
+  ingredient keeps its band and reason, so "ginger" shows at once how well
+  it fits; when it was found through a name other than the shown one, the
+  row says "also called …". A tap on a row adds the ingredient to the pan.
+  Nothing found: "No ingredient has that name."
+- **Kept across a reload.** The pan is a draft in the drafts store
+  ([data model](data-model.md#drafts)), key `cooking-now`, `{ format, ids }`:
+  not a dish, not stock, not exported, not synced. **Start over** clears it,
+  with a toast and Undo; Undo brings the pan back and keeps what was ticked
+  since. Nothing ticked here is ever written to the stock
+  (no inventory); the staples are not part of the pan, not ranked against
+  and not counted by "What it may still need" (salt in the cupboard is not
+  salt in the pan; decided by the agent): they count as there where the pan
+  is judged against what is at hand (issue 38).
+- **Save as dish** copies the pan's catalogue ingredients into the notebook
+  (as every pick from the catalogue does) and opens the new dish editor
+  with one slot per ingredient and no amounts, each slot the first of the
+  dish's roles no slot has yet and "garnish" when they are all taken
+  (`src/cooking/slots.ts`); name and amounts are still to be given. A second
+  tap while the first still copies does nothing. The pan
+  stays until "Start over". The date a dish was cooked is set as it is
+  today in the editor and on the dish page, no more: no food diary.
+- **"Without meat and fish".** While the one dish filter's choice
+  ([above](#one-filter-over-every-dish)) is set, the screen never offers
+  meat or fish: each ingredient is judged as the filter judges a dish line
+  (`meatFreeOf`, `src/characters/meat-free.ts`): meat, fish and other foods
+  of an animal's body are left out, and so is what the catalogue cannot tell
+  (today five entries such as "Soup" and "Shortening", and any ingredient
+  the cook made up), as the filter leaves out a dish it cannot tell. One
+  quiet line says so: "Without meat and fish is on: meat and fish are not
+  offered. 5 ingredients the catalogue cannot tell are left out too. You
+  can change it on Cook." What the catalogue cannot know (a plant food that
+  holds meat in fact, stock, fish sauce) is as above: not judged. The pan
+  itself is not edited by the filter.
+- **What it may still need.** Under the pan's buttons, while the pan holds
+  something, the dish editor's section ([taste effects](taste-effects.md),
+  issue 21) for the pan, folded behind one line that names what nothing in
+  the pan brings yet ("What it may still need · sour, salty, fresh"; "sour, salty, savoury and fresh are in" when nothing is left), closed on opening and opened with a
+  tap, so the search field stays on the first screen at 360 x 720 (owner's
+  answer b on pull request 138). Opened: for sour, salty, savoury and fresh that nothing in
+  the pan brings, up to three ingredients that bring it and fit, with what
+  they go with; text only (a tap on the list adds). "Without meat and fish"
+  holds there as in the list. For the owner's pan: nothing sour, nothing
+  salty, savoury is there (the mushrooms).
+- **Under the list:** that the fit is computed from the flavour compounds two
+  ingredients share, that it is a hint and not a rule, that the data has
+  no amounts and says nothing about sweet, sour, salty or bitter, the source
+  (FlavorDB, CC BY-NC-SA 3.0) and that which ingredient stands for which
+  there is this app's judgement: the same words as "Goes with"; and that
+  when to add is a judgement of this app, written by an AI model.
+- **Layout.** 360 x 720 and from 720 px; no horizontal scroll, targets at
+  least 44 px, nothing focused on open, the list under the keyboard's
+  search field readable (a row is one button). `styles/cook.css`.
+
+What the ranking does not prove: that a pairing tastes right (it is shared
+flavour compounds, [pairing fit](engine-rules.md#pairing-fit-in-bands)), and
+the first rows are what the data gives, not a recommendation (for the
+owner's pan of carrots, mushrooms, onions and coconut oil they are butter, milk,
+cheddar, pork, beef and chicken). A real phone's keyboard was not tried.
+
+**Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
+offered with the filter on and the control without it, the ranking on the
+shipped files with the owner's pan, what is left out while the data did not
+load, Undo of Start over, one row per entity, the search by every name),
+`test/router-cook.test.ts`, `e2e/cooking-now.mjs` (360 px, English and
+German: the way in, nothing focused, the owner's pan ticked by the search,
+the list redrawn with bands, paging, ginger's band by search and a tap that
+adds it, a reload that keeps the pan, Undo, Start over, no data under its
+heading, Save as dish with one slot per ingredient and no amount, nothing in
+the stock, the filter with its control, the list by name again after Start
+over, the chips in stage order, ginger
+"At the start, with the onions", "What it may still need" as one closed
+line naming sour and not savoury with the search field on the first screen,
+and opened by a tap with the hint for nothing sour).
+
 # Classics
 
 The first stage of the [helper](helper-plan.md#stages-of-the-app): pick a
@@ -2985,6 +3211,79 @@ view logic is in `src/classics/` (no DOM), the screens in
   before it loads (`src/classics/content.ts`); without that query nothing is
   read from there.
 
+## Frameworks: a slot of ingredients
+
+Since 2026-12-06 (issue 68, [frameworks](decisions/frameworks.md), point 1;
+[format](classic-format.md#a-slot-of-ingredients)). A frame slot may be a
+role with a share by weight and a choice of catalogue ingredients; the
+first shipped one is the grain salad (grain, vegetables, herbs, salt and
+the mustard vinaigrette).
+
+- **The dish screen** lists the ingredient of each such slot as a line
+  with its grams and without a heading, first; a recipe in the frame (the
+  vinaigrette) keeps its heading. For 2 portions the grain salad shows
+  120 g pearl barley, 280 g cucumber, 20 g parsley and 2 g salt.
+- **"Choose what goes in"** offers each slot with more than one option as
+  it offers a recipe's alternatives; the line and its grams follow the
+  choice, and the portions scale it. A slot with one option (the salt)
+  offers nothing. The choice lasts while the app is open, as every frame
+  choice. The select is a full-width field 44 px high (it was a bare
+  select of 19 px inside a bordered label, for every frame; the layout
+  check of `e2e/grain-salad.mjs` found it).
+- **The source section** says that the shares by weight, the amounts and
+  the options are the app's own, written by an AI model, read a second
+  time by another AI session, and that nobody cooked it; it lists the
+  recipes the frame takes (the vinaigrette) with their sources.
+- **"Without meat and fish"** judges each option as the filter judges an
+  ingredient (`meatFreeWithOptions`, `src/characters/frame-options.ts`):
+  the frame's flag for its recipe parts, and for its ingredients the
+  catalogue (`meatFreeOf`). Everything else that reads the frame's flag
+  (the Linux dish page, "What it can become") gets the recipe parts only;
+  `test/frame-options.test.ts` pins that the two agree for every shipped
+  frame and filling, so a frame with an option of meat or fish fails it.
+- **Tests**: `test/frame-options.test.ts` (the derived amounts for 4 and 2
+  persons, the build's refusals, the thirteen older frames byte for byte,
+  the filter), `e2e/grain-salad.mjs` (English and German at 360 px).
+  Not proved: that the salad tastes right (nobody cooked it), a real
+  phone.
+
+## What a frame says
+
+Since 2026-12-07 (issue 71, [frameworks](decisions/frameworks.md), point
+2; [format](classic-format.md#what-a-frame-says)). Every frame's dish
+screen says, besides its parts:
+
+- **Combinations that work**, at the top of "Choose what goes in" (a frame
+  with a choice only): two or three named buttons. A tap fills every slot
+  with a choice as the combination says (its first filling where it names
+  none), the selects, the lines, the cook screen and Keep follow, as after
+  a choice by hand; the focus stays on the button. The button of the
+  combination the dish shows now is pressed (`aria-pressed`, a check mark
+  and a bar), also when the selects were set to it by hand; as shipped,
+  none of the grain salad's is. The choice lasts while the app is open.
+- **What each part brings**, under the choice: per slot its role, one
+  sentence and, where the slot names one, "Technique:" with a link to the
+  technique's page.
+- **"Taste and adjust"** is the last step of the method, on the dish
+  screen and when cooking step by step, after every part's steps
+  (`tasteStep`, `src/classics/framework-view.ts`): the frame's text, and as
+  its lines the lines of the dish that bring one of its levers by the
+  [taste-effect table](taste-effects.md) (the salad's salt, the
+  vinaigrette's vinegar and oil). An ingredient the table does not name is
+  not listed, never guessed.
+- **Questions**, under the method: each question opens with a tap and
+  shows its answer and, under it, "A judgement of this app, written by an
+  AI model. Nobody has cooked it." (or "Source: …" for a sourced one).
+
+The native Linux app shows none of these yet
+([153](https://github.com/nexumia-de/domus/issues/153)).
+Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
+frame has the texts, the wording rule in both languages, the step and the
+combinations), `e2e/frame-texts.mjs` (the grain salad in English and
+German at 360 px, the cook screen, the burger plate as a frame without
+a choice). Not proved: that the texts are good cooking (nobody cooked any
+frame), a real phone, a screen reader.
+
 # Language
 
 One setting decides the language of the whole app: "Language" in Settings, with Follow device
@@ -3099,15 +3398,17 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   `createSyncIndicator`, the words are `strings.stock.status`, English and German): on Cook, the stock
   screens, a dish's page (shipped or own: what is ready in stock is not cooked again), cooking a dish
   or component and the dish by chance, not on the others; a failure adds the slim banner with Retry,
-  which runs a cycle. The Stock screen has no status line of its own any more; it still names the
-  space and leads to the Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device
-  only", it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
+  which runs a cycle. A tap says the details in a toast; on this device only the toast offers
+  **Set up sync**, which opens Household's Connect a storage for the used space (issue 97). The
+  Stock screen has no status line of its own any more; it still names the space and leads to the
+  Household app. **Test:** `e2e/stock.mjs` (the icon says "On this device only", its toast offers
+  only "Set up sync" and opens `#/spaces/<id>/connect`, it is on an own dish and not on Ratios); not proved: a failing storage in a browser check (`test/stock-sync.test.ts` runs the cycle).
 - **Settings is the gear** at the right end of the header, a 44 px target
   named for assistive technology ("Settings", "Einstellungen") and marked
   `aria-current` on the Settings screen; it is the last stop of the header, the first on a page
   with no back arrow and no sync icon (after the skip link).
-  It is there on every screen of a phone. From 720 px it is not in the header:
-  Settings is the last entry of the side rail.
+  It is there on every screen at every width (until issue 50 Settings was the last entry of the
+  rail from 720 px).
 - **Every former destination is at most two taps from Cook**: Ratios,
   Components, the stock and Settings one, Dishes two; "Use up first" is a
   choice of Cook's order. The stock is two taps from every screen (Cook,
@@ -3197,7 +3498,7 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   hover. **Test:** `test/tokens-only.test.ts` (no `:hover` in any stylesheet).
 - **Keyboard.** Everything works with the keyboard: Tab order follows the
   reading order (skip link, navigation, content), Enter follows a link,
-  arrow keys and Space work in the theme radio group, the focus ring is
+  Space and Enter work on the theme and language buttons, the focus ring is
   always visible ([design](design.md#layout-and-breakpoints)); focus order
   and visible focus are WCAG 2.4.3 and 2.4.7[^wcag].
   **Test:** `e2e/smoke.mjs` (Tab to the skip link, ring on the

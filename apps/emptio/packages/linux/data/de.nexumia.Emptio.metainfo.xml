@@ -37,14 +37,23 @@
   <screenshots>
     <screenshot type="default">
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.0/list-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.1/list-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.0/list-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.1/list-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.3.1" date="2026-12-07">
+      <description>
+        <ul>
+          <li>The app is drawn in its own green instead of the default blue, and opening an entry no longer brings up the keyboard over it.</li>
+          <li>The app icon is a white checklist on Green, as in the other apps' family.</li>
+          <li>Ticking an entry no longer throws the list back to the top: it stays where you scrolled to.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-11-28">
       <description>
         <ul>

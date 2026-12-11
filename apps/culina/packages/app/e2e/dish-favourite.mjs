@@ -6,7 +6,7 @@
 // mark back removes the record; with no favourite the order says it is by name.
 // What it does not prove: a real device, a screen reader, two tabs, the export (test/backup-
 // favourites.test.ts), the order of a long list on a phone's scroll.
-import { check, watch } from './harness.mjs';
+import { check, closeSheet, openSheet, watch } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -50,9 +50,14 @@ const go = async (page, origin, hash) => {
 };
 
 const openFilter = async (page) => {
-  const fold = page.locator('details.dish-filter-fold');
-  if ((await fold.count()) > 0 && !(await fold.evaluate((d) => d.open)))
-    await fold.locator('summary').click();
+  await openSheet(page);
+};
+
+/** Chooses the order of Cook's list in its sheet and closes the sheet again. */
+const setOrder = async (page, label) => {
+  await openSheet(page);
+  await page.locator('.cook-order').selectOption({ label });
+  await closeSheet(page);
 };
 
 const rowCount = (page) => page.locator('.dish-rows .entry-name').count();
@@ -83,13 +88,13 @@ export const dishFavourite = async (browser, server) => {
       (await page.locator('.cook-no-favourites').count()) === 0,
       `${label}: by name no sentence about favourites (control)`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.first });
+    await setOrder(page, t.first);
     await page.locator('.cook-no-favourites').waitFor();
     check(
       (await page.locator('.cook-no-favourites').innerText()).trim() === t.none,
       `${label}: with no favourite the order says ${t.none}`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await setOrder(page, t.byName);
 
     // A shipped dish: the star, its states, the status line, the focus.
     await go(page, origin, `classic/${SHIPPED}`);
@@ -172,13 +177,16 @@ export const dishFavourite = async (browser, server) => {
       metas.length === 3 && metas.every((m) => m.includes(t.row)),
       `${label}: every row says ${t.row} (${metas.join(' | ')})`,
     );
+    await closeSheet(page);
     await layout(page, `${label}, Cook, favourites only`);
+    await openSheet(page);
     await page.getByLabel(t.only, { exact: true }).uncheck();
+    await closeSheet(page);
     await page.waitForFunction(
       (n) => document.querySelectorAll('.dish-rows .entry-name').length === n,
       total,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.first });
+    await setOrder(page, t.first);
     await page.waitForFunction(() => document.querySelectorAll('.dish-group').length === 0);
     const metaOfFirst = await page
       .locator('.dish-rows .dish-row')
@@ -193,10 +201,10 @@ export const dishFavourite = async (browser, server) => {
     await go(page, origin, 'cook');
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
-      (await page.getByLabel(t.order).inputValue()) === 'favourites',
+      (await page.getByLabel(t.order, { exact: true }).inputValue()) === 'favourites',
       `${label}: the order is kept on this device`,
     );
-    await page.getByLabel(t.order).selectOption({ label: t.byName });
+    await setOrder(page, t.byName);
 
     // Taking the mark back removes it from the live records.
     await go(page, origin, `classic/${SHIPPED}`);

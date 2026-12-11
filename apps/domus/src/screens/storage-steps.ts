@@ -63,7 +63,7 @@ export function storageSteps(
   wizard: Wizard<StorageStep | 'finish'>,
 ): Record<StorageStep, () => HTMLElement[]> {
   const { t } = ctx;
-  const { goTo, goBack, header, backButton } = wizard;
+  const { goTo, goBack, header } = wizard;
 
   // Storage type
   const typeStep = (): HTMLElement[] => {
@@ -84,9 +84,13 @@ export function storageSteps(
     return [
       ...header(t.create.type.heading),
       h('p', {}, t.create.type.explain),
-      option('github', t.create.type.github.title, t.create.type.github.what),
-      option('webdav', t.create.type.webdav.title, t.create.type.webdav.what),
-      buttonRow(backButton()),
+      // In a grid with a gap: as two loose buttons the cards touched (issue 103).
+      h(
+        'div',
+        { class: 'choices' },
+        option('github', t.create.type.github.title, t.create.type.github.what),
+        option('webdav', t.create.type.webdav.title, t.create.type.webdav.what),
+      ),
     ];
   };
 
@@ -110,7 +114,7 @@ export function storageSteps(
       t.common.continue,
     );
     const form = h('form', { novalidate: true });
-    form.append(token.element, message, buttonRow(backButton(), next));
+    form.append(token.element, message, buttonRow(next));
 
     const lookRepository = async (repository: string): Promise<void> => {
       message.replaceChildren(notice('info', g.checking));
@@ -202,13 +206,7 @@ export function storageSteps(
       });
       list.append(h('li', {}, b));
     }
-    return [
-      ...header(g.pickHeading),
-      h('p', {}, g.pickExplain),
-      list,
-      message,
-      buttonRow(backButton()),
-    ];
+    return [...header(g.pickHeading), h('p', {}, g.pickExplain), list, message];
   };
 
   // The repository was looked at: public (warn) or read-only (block)
@@ -219,16 +217,12 @@ export function storageSteps(
         ...header(g.publicTitle),
         notice('warn', g.publicText(state.repository)),
         buttonRow(
-          button(g.publicOther, goBack, { quiet: true, testid: 'back' }),
+          button(g.publicOther, goBack, { quiet: true, testid: 'public-other' }),
           button(g.publicUse, () => goTo('finish'), { primary: true, testid: 'public-use' }),
         ),
       ];
     }
-    return [
-      ...header(g.readonlyTitle),
-      notice('error', g.readonlyText(state.repository)),
-      buttonRow(backButton()),
-    ];
+    return [...header(g.readonlyTitle), notice('error', g.readonlyText(state.repository))];
   };
 
   // WebDAV
@@ -261,13 +255,7 @@ export function storageSteps(
       { type: 'submit', class: 'button primary', 'data-testid': 'next' },
       t.common.continue,
     );
-    form.append(
-      address.element,
-      user.element,
-      password.element,
-      message,
-      buttonRow(backButton(), test, next),
-    );
+    form.append(address.element, user.element, password.element, message, buttonRow(test, next));
 
     const read = (): boolean => {
       state.webdav = {
@@ -276,7 +264,10 @@ export function storageSteps(
         password: password.input.value,
       };
       if (parseWebdavAddress(state.webdav.address) === undefined) {
-        message.replaceChildren(notice('error', w.badAddress));
+        // An empty field is not a wrong address: say what to do first (issue 103).
+        message.replaceChildren(
+          notice('error', state.webdav.address === '' ? w.noAddress : w.badAddress),
+        );
         address.input.focus();
         return false;
       }

@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import '@nexumia-de/hospes/frame.css';
+@import '@nexumia-de/hospes/nav.css';
 @import '@nexumia-de/hospes/report-dialog.css';
 @import './base.css';
 @import './shell.css';
@@ -13,5 +14,6 @@
 @import './stock.css';
 @import './cook.css';
 @import './classics.css';
+@import './framework.css';
 @import './browse.css';
 @import './nutrition.css';

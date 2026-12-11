@@ -77,7 +77,8 @@ Nothing is open: the known-findings list of `a11y.mjs` is empty (it prints
 ## Dark mode and the breakpoint
 
 `e2e/breakpoint.mjs` walks all four destinations and a drink in dark at
-839 px (bottom bar, one pane) and 840 px (rail, two panes) and checks
+719 px (bottom bar, one pane), 720 and 839 px (rail, one pane) and 840 px
+(rail, two panes) and checks
 the navigation's place, the dark tokens and no sideways scrolling;
 `e2e/dark.mjs` writes the dark screenshots
 ([screenshots](screenshots.md)).

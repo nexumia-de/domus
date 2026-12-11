@@ -28,11 +28,11 @@ export function dishPage(ui: Ui, id: string): Page {
   const { session, t, s } = ui;
   // As it is cooked: the full base would list its alternatives among the ingredients.
   const classic = session.dish(id);
-  const head = titled(classic ? pickText(classic.name, ui.lang) : id);
+  const title = classic ? pickText(classic.name, ui.lang) : id;
+  const head = titled(title);
   const { scrolled, body } = column();
   const view = new Adw.ToolbarView({ content: scrolled });
   view.add_top_bar(head.header);
-  const title = classic ? head.title.get_title() : id;
   const page = new Adw.NavigationPage({ title, tag: `dish-${id}`, child: view });
   if (classic === undefined) {
     body.append(new Adw.StatusPage({ title: s.classics.unknownDish, vexpand: true }));
@@ -41,6 +41,19 @@ export function dishPage(ui: Ui, id: string): Page {
 
   /** The dish with the cook's choices of filling; read again after a choice. */
   let dish: Classic = classic;
+  /** The page's own title (the dish's name in full), once drawn. */
+  let nameLabel: any;
+  // The header names the dish only once the page's own title has scrolled away: while both show,
+  // the header repeated it, cut off at 360 px, right above it in full (issue 103). The subtitle
+  // (course, with or without meat) stays.
+  const headerTitle = (): void => {
+    const [drawn, bounds] = nameLabel?.compute_bounds(scrolled) ?? [false];
+    // Before the first allocation the bounds are empty: the title counts as shown.
+    const away =
+      drawn === true && bounds.size.height > 0 && bounds.origin.y + bounds.size.height <= 0;
+    head.title.set_title(away ? title : '');
+  };
+  scrolled.get_vadjustment().connect('value-changed', headerTitle);
   const cook = barButton(t.dish.cook, true, () => ui.push(cookPage(ui, classic.id)));
   const bar = new Gtk.Box({ spacing: 6, css_classes: ['toolbar'] });
   bar.append(cook);
@@ -133,7 +146,9 @@ export function dishPage(ui: Ui, id: string): Page {
       group.add_row(row);
     };
     if (shown.frameParts !== undefined) {
-      line(s.classics.frameSource);
+      const framework = shown.frameOptions === true;
+      line(framework ? s.classics.frameworkSource : s.classics.frameSource);
+      if (framework && shown.frameParts.length > 0) line(s.classics.frameworkParts);
       for (const part of shown.frameParts)
         line(
           part.source.own === true
@@ -146,7 +161,7 @@ export function dishPage(ui: Ui, id: string): Page {
               ),
         );
       line(s.classics.ownPersons(persons.value));
-      line(s.classics.frameChecked);
+      line(framework ? s.classics.frameworkChecked : s.classics.frameChecked);
     } else if (source.own === true) {
       line(s.classics.ownSource);
       line(s.classics.ownPersons(persons.value));
@@ -194,7 +209,8 @@ export function dishPage(ui: Ui, id: string): Page {
     stepper.minus.set_sensitive(portions > 1);
     stepper.plus.set_sensitive(portions < MAX_PORTIONS);
     const top = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
-    top.append(text(shown.name, 'title-2'));
+    nameLabel = text(shown.name, 'title-2');
+    top.append(nameLabel);
     top.append(text(s.classics.originalName(shown.originalName), 'dim-label'));
     const season = session.inSeason(
       [...shown.components.flatMap((c) => c.lines), ...shown.slots],
@@ -210,20 +226,25 @@ export function dishPage(ui: Ui, id: string): Page {
 
     const ingredients = new Adw.PreferencesGroup({ title: t.dish.ingredients });
     const lists = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
+    // One amount column for every group of the dish, not one width per group (issue 103).
+    const amounts = new Gtk.SizeGroup({ mode: Gtk.SizeGroupMode.HORIZONTAL });
     ingredients.add(lists);
     body.append(ingredients);
     const several = shown.components.length > 1;
+    // A framework's ingredient parts: lines without a heading, first, as on the web.
+    const plain = shown.components.filter((c) => c.plain === true).flatMap((c) => c.lines);
+    if (plain.length > 0) lists.append(lineList(ui, plain, amounts));
     for (const component of shown.components) {
-      if (component.lines.length === 0) continue;
+      if (component.lines.length === 0 || component.plain === true) continue;
       const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
       if (several) box.append(text(component.name, 'heading'));
-      box.append(lineList(ui, component.lines));
+      box.append(lineList(ui, component.lines, amounts));
       lists.append(box);
     }
     if (shown.slots.length > 0) {
       const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
       if (several) box.append(text(s.classics.dishHeading, 'heading'));
-      box.append(lineList(ui, shown.slots));
+      box.append(lineList(ui, shown.slots, amounts));
       lists.append(box);
     }
     // Under the ingredients, as on the web; the same widget after a redraw.
@@ -253,6 +274,7 @@ export function dishPage(ui: Ui, id: string): Page {
   }
 
   draw();
+  headerTitle();
   // The catalogue's names are the same for the whole run, so nothing else redraws the page.
   return { page, update: () => undefined };
 }

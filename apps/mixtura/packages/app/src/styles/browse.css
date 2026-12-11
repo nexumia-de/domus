@@ -426,26 +426,61 @@ button.chip {
 
 /* ---- Template slots ---- */
 
+/* One row per slot: role and parts on the first line, the note below
+   (docs/screens-browse.md#template-detail). On a card wide enough for three
+   columns the rows line up as a table would. */
+.slots-card {
+  container-type: inline-size;
+}
+
 .slots {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
 }
 
-.slots th {
-  text-align: left;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding: 0 var(--sp-2) var(--sp-1) 0;
+/* The parts never wrap; with large text they move under the role tag. */
+.slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
 }
 
-.slots td {
-  padding: var(--sp-1) var(--sp-2) var(--sp-1) 0;
-  vertical-align: middle;
+.slot-role {
+  justify-self: start;
+}
+
+.slot-parts {
+  white-space: nowrap;
 }
 
 .slot-note {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+@container (min-width: 480px) {
+  .slots {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: var(--sp-2) var(--sp-3);
+  }
+
+  .slot {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+
+  .slot-note {
+    grid-column: 3;
+  }
 }
 
 .search .input {

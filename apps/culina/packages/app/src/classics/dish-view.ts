@@ -32,6 +32,8 @@ export interface ComponentView {
   lines: LineView[];
   /** A quiet line under the heading: why the amounts are one run as written (own dishes only). */
   note?: string;
+  /** A framework's ingredient part: its one line names it, so it is listed without a heading. */
+  plain?: true;
 }
 
 /** What the source section lists apart from the one-line source: remarks about lines and steps. */
@@ -56,6 +58,8 @@ export interface DishView {
   note?: string;
   /** Only for a frame: its parts, each with the recipe it is and that recipe's source. */
   frameParts?: { name: string; recipe: string; source: Classic['source'] }[];
+  /** Only for a framework: a frame with ingredient slots, whose shares and options are its own. */
+  frameOptions?: true;
 }
 
 export type DishViewResult = { ok: true; view: DishView } | { ok: false; code: string };
@@ -118,9 +122,11 @@ export function dishView(
   };
   const components = derived.components.map((c, ci): ComponentView => {
     const source = classic.components?.[ci];
+    const plain = classic.frame === true && source?.from === undefined && c.lines.length === 1;
     return {
       id: c.id,
       name: c.name,
+      ...(plain ? { plain: true as const } : {}),
       lines: c.lines.map((line, j) =>
         lineView(line, c.id, j, source?.lines[j]?.settled === true, false),
       ),
@@ -160,6 +166,9 @@ export function dishView(
       check: classic.check,
       sourceRemarks: remarks,
       ...(classic.note === undefined ? {} : { note: pickText(classic.note, lang) }),
+      ...(classic.frame === true && (classic.components ?? []).some((c) => c.from === undefined)
+        ? { frameOptions: true as const }
+        : {}),
       ...(classic.frame === true
         ? {
             frameParts: (classic.components ?? []).flatMap((c) =>

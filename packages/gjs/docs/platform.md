@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Platform pieces
-description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file and the style helpers, with what the checks prove and what nobody verified.
+description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
 tags: [gjs, platform, crypto, fetch, files, native]
 generated: { by: claude-code, at: 2026-11-21 }
 sources:
@@ -85,6 +85,21 @@ data of the checks and for tests; it is a separate entry
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
   stylesheet (its accent colour and the 44 px controls).
+- **`accent.ts`** (pure): `accentCss('#rrggbb')`, the stylesheet lines
+  that make the colour the app's accent with white text on it, both ways
+  libadwaita reads one (`@define-color` for 1.5, `--accent-*` for 1.6 and
+  newer). It throws for a colour that is not `#rrggbb` or carries white
+  text below 4.5 : 1, so a wrong colour stops the smoke check. Each app
+  passes its colour from the [root design](../../../docs/design.md#accents)
+  (Mixtura `#9a4a12`, Culina `#a02b45`, Emptio `#1f6b4a`).
+- **`focus.ts`** (GTK): `keepFocusOff(window, nav)`, called after
+  `window.present()`: no widget has the focus when the window opens or
+  a page is pushed onto the navigation view. GTK focuses a window's
+  first focusable widget and libadwaita's navigation view moves the
+  focus into a pushed page, so a page that starts with a text field
+  opened with it focused (Emptio's entry page: the on-screen keyboard
+  covered the page, a stray key replaced the name). Going back is left
+  alone: the page underneath gets back the widget it had.
 - **`keyring.ts`**: `createKeyring({ appId, labels, memoryEnv })`,
   secrets by kind in the keyring through libsecret (loaded with
   `imports.gi`, so a missing typelib does not stop the app; in the
@@ -122,7 +137,13 @@ Household app in a browser: the native apps make no invitation link.
 
 The owner could not scroll a list of text fields on Phosh (Emptio's
 categories, an entry's fields, the join and create rows of the
-preferences). GTK's text widget takes the keyboard focus the moment a
+preferences). With `editOnTap` below, the owner still could not scroll
+Emptio's categories on the phone in 0.3.0
+([issue 162](https://github.com/nexumia-de/domus/issues/162)); no
+phone was used, and the likely cause, a touch that stops a flick, was
+found later without one (issue 164, below). Emptio's categories have no text field
+in the list since: a row shows the name, and only its pencil puts a
+field in its place (Emptio's [native app](../../../apps/emptio/docs/native-linux.md)). GTK's text widget takes the keyboard focus the moment a
 finger touches it (GTK 4.14 `gtk/gtktext.c`,
 `gtk_text_click_gesture_pressed`: `gtk_widget_grab_focus`, then the
 touch is claimed), and libadwaita's entry row does the same for a touch
@@ -145,27 +166,70 @@ the **release** of a tap that did not become a scroll (the scrolled
 window claims a drag past the threshold and cancels the tap), unless the
 tap was on a button or switch of the row; the cursor is put at the end
 of the text. A focused field behaves as GTK's own. Every `AdwEntryRow`
-and `AdwPasswordEntryRow` of the native apps is made through it.
+and `AdwPasswordEntryRow` of the native apps is made through it, except
+the fields Emptio's categories open by their pencil (focused on purpose).
+
+A touch that lands while the list still moves (kinetic scrolling after
+a flick) only stops the list ([issue 164](https://github.com/nexumia-de/domus/issues/164)).
+GTK stops the scrolling on that touch and still passes it on as a tap
+(GTK 4 `gtk/gtkscrolledwindow.c`, `scrolled_window_drag_begin_cb`
+cancels the deceleration, nothing else), so the field under the finger
+was focused twice over: by the tap of `editOnTap`, and by the list box,
+which focuses a row on the release of a tap when the row's own
+`focus-on-click` is on (`gtk/gtklistbox.c`,
+`gtk_list_box_click_gesture_released`); an entry row passes that focus
+to its text. On a phone that is the keyboard coming up and the list
+jumping back to the field, after nearly every flick on a page that is
+mostly fields. `editOnTap` now notes when the lists around the row last
+scrolled (the adjustments' `value-changed`, watched once each when the
+row is mapped); a touch that begins within 150 ms of a scroll step
+focuses nothing, and for a touch the row's `focus-on-click` is off as
+well (put back for a mouse or a pen). The next tap on a list at rest
+focuses as before.
+
+What was tried for issue 164, without a phone: the drags of a finger
+(steps of 2 px every 8 ms, straight and with a sideways drift, a pause
+of 300 ms before moving, a nudge below the drag threshold), a flick and
+a tap 150 ms after it, a tap at rest, with `editOnTap` and with plain
+rows as the control, in Broadway and on a real Wayland compositor:
+mutter 48 headless (`--virtual-monitor 360x720`) with the touches sent
+through its RemoteDesktop D-Bus API (a screen-cast stream of the monitor
+is needed for absolute touches, and the first touch of the new virtual
+touchscreen is lost). Both gave the same: with `editOnTap` a drag
+scrolls and focuses nothing, a tap focuses, and only the tap that stops
+a flick focused a field; plain rows focus on every drag. A press held
+for 600 ms and then dragged scrolls no list in GTK, with or without a
+field (the scrolled window's long press stops its drag); that is GTK's
+own and not treated. Not treated either: a flick on a list that is
+already at its end does not change the adjustment's value (GTK only
+overshoots), so a tap right after it still focuses the field under the
+finger; the scrolled window's `edge-overshot` fires once, when the drag
+passes the edge, not while the list springs back, so it is no better
+signal (seen in Broadway in the review of pull request 170). Not tried:
+Phosh, phoc and squeekboard, a real finger and the scale of a phone's
+screen.
 
 Not treated, because no drag in a scrolling area can start on them: the
 add field of Emptio's list (`list-page.ts`) and the search fields of
 Mixtura's drinks and bottles and Culina's stock are in the bottom bar of
 their page (`AdwToolbarView`), outside the scrolled window.
 
-What proves it: Emptio's interaction check, step 13, at 360 × 720. A
-touch drag starts on a category name; then a key and Enter are pressed,
-and the check reads that no category was renamed. That check, "the drag
-focused no field", is the proof of the fix: on the code before, it
-fails, because the touch focused the field under the finger. The scroll
-distance is a control, not the proof: in Broadway the list moved before
-the fix too (the scrolled window claims the drag after the focus was
-taken), and Broadway has no on-screen keyboard, so the keyboard coming
-up and the window shrinking, which is what stopped the owner, are not
-reproduced here. The control asks for at least 100 px (a row is 55 px)
-for a drag of 350 px; the list moved 216 to 486 px in the runs (kinetic scrolling carries it on). Step 13b
-clicks an unfocused name with the mouse at 1000 × 700 and reads that the
-text typed lands where it was clicked, not at the end. No phone was
-used.
+What proves it: `npm run interact -w @nexumia-de/gjs`
+([tooling](tooling.md#broadway)), a window of 30 text fields made
+through `editOnTap` (`src/rows-check.ts`) driven by touch in Broadway
+at 360 × 720; the window prints its scroll position, the focused field
+and, at every touch, how long ago the list last moved. A drag of a
+finger that starts on a field scrolls the list and focuses nothing; a
+tap that stops a flick (the window saw the list move less than 100 ms
+before) focuses nothing, which fails on the code before issue 164 (the
+field under the finger was focused); a tap at rest focuses the field; a
+mouse click focuses another. The control runs the same touches on plain
+rows: the drag and the tap that stops a flick focus a field there.
+Broadway has no on-screen keyboard, so the keyboard coming up and the
+window shrinking are not reproduced; the focus is what brings them up.
+Until issue 162 Emptio's categories were the proof (a drag on a name,
+then a key and Enter renamed nothing); they have had no fields since.
+No phone was used.
 
 # What the checks prove
 
@@ -180,9 +244,18 @@ used.
   wrong field, a public repository only when agreed, a read-only token
   never, a failed look or cycle leaves nothing behind. The rules
   themselves are tested in the host package (`space-setup.test.ts`).
-- The GTK parts (`spaces.ts`, `rows.ts`) are checked by each app's
-  interaction check: create a space against the fake GitHub, leave it,
-  and Emptio's scroll step ([tooling](tooling.md#broadway)).
+- `test/accent.test.ts`: the stylesheet lines, the contrast of the
+  three apps' accents with white (computed after WCAG 2.2) and the
+  refused colours. Not that libadwaita draws them: the apps' screenshots
+  and Emptio's interaction check (its add and Save buttons measured in
+  the accent) show that, under libadwaita 1.7 in Broadway.
+- `keepFocusOff` is checked by Emptio's interaction check: a key typed
+  on the opened entry page goes into no field (fails without it: the
+  name became "x").
+- `rows.ts` is checked by the package's own interaction check
+  (`tooling/interact-rows.mjs`, above); `spaces.ts` by each app's
+  interaction check: create a space against the fake GitHub and leave
+  it ([tooling](tooling.md#broadway)).
 - `src/smoke.ts` (run by each app, [tooling](tooling.md#smoke)): in real
   GJS, the fixed vector, random bytes, the file store, and two folders as
   two devices through sync cycles against the fake of GitHub's API on

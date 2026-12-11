@@ -1,46 +1,20 @@
-/* Layout */
-.app-header,
-.app-main,
-.app-footer {
-  max-width: var(--content-w);
-  margin: 0 auto;
-  padding-left: var(--sp-4);
-  padding-right: var(--sp-4);
+/* Layout: the frame's header (the host package) across the window, kept at the top while the
+   page scrolls; the content in one column under it. */
+.fr-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-.app-header {
-  padding-top: var(--sp-2);
-}
-
-.app-title {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  color: var(--text-muted);
-  font-weight: 600;
-  text-decoration: none;
+/* What the keyboard or a script moves to is scrolled out from under that header. */
+html {
+  scroll-padding-top: calc(var(--header-h) + var(--sp-2));
 }
 
 .app-main {
-  padding-top: var(--sp-3);
-  padding-bottom: var(--sp-5);
-}
-
-.app-footer {
-  padding-top: var(--sp-4);
-  padding-bottom: var(--sp-6);
-  border-top: 1px solid var(--divider);
-}
-
-.display {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-4);
-}
-
-.field.inline {
-  flex: 1 1 10rem;
-  margin: 0;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: var(--sp-3) var(--sp-4) var(--sp-6);
 }
 
 .lead {
@@ -86,8 +60,9 @@
   cursor: pointer;
 }
 
-/* An app's card: its icon, the name and one line, and a chevron that says it opens. */
-.apps a {
+/* An app's card and a space's card: the words, and a chevron that says the card opens. */
+.apps a,
+.space-card {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
@@ -99,12 +74,14 @@
   height: 2.5rem;
 }
 
-.app-text {
+.app-text,
+.card-text {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.apps a::after {
+.apps a::after,
+.space-card::after {
   flex: none;
   width: 0.5rem;
   height: 0.5rem;

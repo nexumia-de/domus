@@ -12,7 +12,8 @@
     "./testing/fake-github": "./testing/fake-github.mjs",
     "./frame": "./src/frame/index.ts",
     "./frame.css": "./src/frame/frame.css",
-    "./report-dialog.css": "./src/frame/report-dialog.css"
+    "./report-dialog.css": "./src/frame/report-dialog.css",
+    "./nav.css": "./src/frame/nav.css"
   },
   "engines": {
     "node": ">=22.12.0"

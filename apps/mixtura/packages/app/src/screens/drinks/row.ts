@@ -1,5 +1,6 @@
 // One row of the drinks list: name, then template (when it has one) and ABV
-// after dilution on the second line. The ABV is computed when the row is made, not before.
+// after dilution on the second line, and at the end a muted word for what the stock makes of
+// it. The ABV is computed when the row is made, not before.
 
 import * as glyph from '../../components/glyphs';
 import { h } from '../../dom';
@@ -49,18 +50,26 @@ export function drinkRow(
   );
 }
 
-/** Words and a shape, never colour alone: a check, a swap or a dash. */
+/**
+ * Words and a shape, never colour alone: a check, a swap or a dash. A status, not a control, so
+ * it is drawn as muted text without a border or fill (issue 103).
+ */
 function availabilityTag(model: BrowseModel, a: Availability): HTMLElement {
   const words = strings.browse.availability;
   if (a.kind === 'makeable') {
-    return h('span', { class: 'tag tag--strong tag--row' }, glyph.check(), words.tagMakeable);
+    return h(
+      'span',
+      { class: 'row-status row-status--makeable' },
+      glyph.check(),
+      words.tagMakeable,
+    );
   }
   if (a.kind === 'substitute') {
-    return h('span', { class: 'tag tag--row' }, glyph.swap(), words.tagSubstitute);
+    return h('span', { class: 'row-status' }, glyph.swap(), words.tagSubstitute);
   }
   return h(
     'span',
-    { class: 'tag tag--row' },
+    { class: 'row-status' },
     glyph.none(),
     a.kind === 'several'
       ? words.tagMissingMany(a.count)

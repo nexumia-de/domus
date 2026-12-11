@@ -2,7 +2,7 @@
 // shell, every main screen and the classics flow are walked in German with the usual checks (no
 // horizontal scroll, targets of at least 44 x 44, nothing cut off in the navigation, no console
 // error). A second visit follows the browser locale `de` with the setting on Follow device.
-import { check, watch } from './harness.mjs';
+import { check, inSheet, watch } from './harness.mjs';
 import { brokenWords, overflow, smallTargets } from './measure.mjs';
 import { openWith, PAN, TECHNIQUE } from './classics-fixture.mjs';
 
@@ -28,10 +28,10 @@ const layout = async (page, label) => {
   const small = await smallTargets(page);
   check(small.length === 0, `${label}: targets at least 44 x 44 ${small.join('; ')}`);
   const nav = await page.evaluate(() =>
-    [...document.querySelectorAll('.nav-link')]
+    [...document.querySelectorAll('.fr-nav-link')]
       .filter((link) => link.getBoundingClientRect().width > 0)
       .map((link) => {
-        const label = link.querySelector('.nav-label').getBoundingClientRect();
+        const label = link.querySelector('.fr-nav-label').getBoundingClientRect();
         const box = link.getBoundingClientRect();
         return {
           text: link.textContent,
@@ -57,7 +57,7 @@ const walk = async (page, origin, label) => {
     await openWith(page, origin, route);
     await heading(page, title).waitFor();
     const current = await page
-      .locator('nav .nav-link[aria-current="page"]:visible')
+      .locator('nav .fr-nav-link[aria-current="page"]:visible')
       .allTextContents();
     check(
       navName === undefined
@@ -148,13 +148,15 @@ const classicsFlow = async (page, origin, label) => {
       (await page.getByRole('link', { name: 'Vorrat', exact: true }).count()) === 1,
     `${label}: the switch, the order and the way to the stock are in German`,
   );
-  await page.getByLabel('Reihenfolge', { exact: true }).selectOption('use-up');
-  await page.getByLabel('Nur mit dem, was da ist').check();
+  await inSheet(page, async () => {
+    await page.getByLabel('Reihenfolge', { exact: true }).selectOption('use-up');
+    await page.getByLabel('Nur mit dem, was da ist').check();
+  });
   const judged = [
     (await page.locator('.dish-list').innerText()) +
       (await page.locator('.cook-list-note').innerText()),
   ];
-  await page.getByLabel('Nur mit dem, was da ist').uncheck();
+  await inSheet(page, () => page.getByLabel('Nur mit dem, was da ist').uncheck());
   judged.push(
     (await page.locator('.dish-list').innerText()) +
       (await page.locator('.cook-list-note').innerText()),
@@ -163,7 +165,7 @@ const classicsFlow = async (page, origin, label) => {
     judged.every((text) => !/wrong|too much|falsch|zu viel|error/i.test(text)),
     `${label}: Cook's rows and notes do not judge (falsch, zu viel)`,
   );
-  await page.getByLabel('Reihenfolge', { exact: true }).selectOption('name');
+  await inSheet(page, () => page.getByLabel('Reihenfolge', { exact: true }).selectOption('name'));
   await layout(page, `${label} cook`);
   await openWith(page, origin, 'classics/de');
   await heading(page, 'Kochen').waitFor();
@@ -285,7 +287,7 @@ const readerFixes = async (browser, origin) => {
   // so it shows no ring after a tap and none after a key.
   await page.goto(`${origin}/?no-sw#/ratios`);
   await heading(page, 'Verhältnisse').waitFor();
-  await page.locator('nav .nav-link:visible', { hasText: 'Kochen' }).click();
+  await page.locator('nav .fr-nav-link:visible', { hasText: 'Kochen' }).click();
   await heading(page, 'Kochen').waitFor();
   const ring = () =>
     page.evaluate(() => {
@@ -293,7 +295,7 @@ const readerFixes = async (browser, origin) => {
       return document.activeElement === h ? getComputedStyle(h).outlineStyle : 'not focused';
     });
   check((await ring()) === 'none', `${label}: after a tap the focused heading shows no ring`);
-  await page.locator('nav .nav-link:visible', { hasText: 'Verhältnisse' }).focus();
+  await page.locator('nav .fr-nav-link:visible', { hasText: 'Verhältnisse' }).focus();
   await page.keyboard.press('Enter');
   await heading(page, 'Verhältnisse').waitFor();
   const keyRing = await ring();
@@ -326,7 +328,7 @@ export const german = async (browser, server) => {
     (await a.page.locator('html').getAttribute('lang')) === 'en',
     'German: lang is en by default',
   );
-  await a.page.getByLabel('Deutsch').click();
+  await a.page.locator('[data-focus="lang-de"]').click();
   await a.page.waitForFunction(() => document.documentElement.lang === 'de');
   await heading(a.page, 'Einstellungen').waitFor();
   check(
@@ -335,15 +337,15 @@ export const german = async (browser, server) => {
   );
   check(
     (await a.page.title()).includes("Cook's Workbench") &&
-      (await a.page.getByRole('radio', { name: 'Deutsch' }).isChecked()),
-    'German: the radio shows the kept choice',
+      (await a.page.locator('[data-focus="lang-de"]').getAttribute('aria-pressed')) === 'true',
+    'German: the segmented buttons show the kept choice',
   );
   await walk(a.page, origin, 'German');
   await narrow(browser, origin);
   await ratiosGerman(a.page, origin, 'German');
   await classicsFlow(a.page, origin, 'German');
   await openWith(a.page, origin, 'settings');
-  await a.page.getByLabel('English').click();
+  await a.page.locator('[data-focus="lang-en"]').click();
   await a.page.waitForFunction(() => document.documentElement.lang === 'en');
   await heading(a.page, 'Settings').waitFor();
   check(true, 'German: choosing English brings the English texts back');
@@ -360,7 +362,9 @@ export const german = async (browser, server) => {
   );
   await openWith(b.page, origin, 'settings');
   check(
-    await b.page.getByRole('radio', { name: 'Wie das Gerät' }).isChecked(),
+    (await b.page
+      .locator('[data-focus="lang-device"]', { hasText: 'Wie das Gerät' })
+      .getAttribute('aria-pressed')) === 'true',
     'German device: the setting is on Follow device',
   );
   await walk(b.page, origin, 'German device');

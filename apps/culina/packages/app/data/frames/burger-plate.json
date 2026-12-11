@@ -12,15 +12,78 @@
   "slots": [
     {
       "role": "main",
-      "parts": ["hamburger-patties"]
+      "parts": ["hamburger-patties"],
+      "why": {
+        "text": {
+          "en": "It is the heart of the plate: a juicy patty with a brown, savoury crust.",
+          "de": "Es ist das Herz des Tellers: ein saftiges Patty mit brauner, herzhafter Kruste."
+        },
+        "technique": "sear"
+      }
     },
     {
       "role": "crunch",
-      "parts": ["coleslaw"]
+      "parts": ["coleslaw"],
+      "why": {
+        "text": {
+          "en": "It brings freshness and crunch against the rich meat.",
+          "de": "Er bringt Frische und Biss gegen das üppige Fleisch."
+        },
+        "technique": "knife-cuts"
+      }
     },
     {
       "role": "sauce",
-      "parts": ["barbecue-sauce"]
+      "parts": ["barbecue-sauce"],
+      "why": {
+        "text": {
+          "en": "It adds sweetness, acid and spice that bind the plate together.",
+          "de": "Sie bringt Süße, Säure und Würze, die den Teller zusammenhalten."
+        },
+        "technique": "simmer"
+      }
+    }
+  ],
+  "taste": {
+    "levers": ["salty", "sour", "sweet"],
+    "text": {
+      "en": "Taste the coleslaw and the sauce on their own. If the slaw tastes flat, add 1 teaspoon of vinegar; if the sauce tastes sharp, stir in 1 teaspoon of brown sugar. If a cooked patty tastes flat, sprinkle a pinch of salt (about 0.5 g) over each.",
+      "de": "Den Krautsalat und die Sauce einzeln probieren. Schmeckt der Krautsalat flach, 1 Teelöffel Essig unterrühren; ist die Sauce sehr säuerlich, 1 Teelöffel braunen Zucker einrühren. Schmeckt ein gebratenes Patty flach, über jedes eine Prise Salz (etwa 0,5 g) streuen."
+    }
+  },
+  "questions": [
+    {
+      "question": {
+        "en": "Can I make it ahead?",
+        "de": "Kann ich es vorbereiten?"
+      },
+      "answer": {
+        "en": "Yes. The coleslaw and the sauce keep 2 to 3 days in the fridge, closed. Shape the patties up to 1 day ahead, cover them and fry them just before serving.",
+        "de": "Ja. Krautsalat und Sauce halten sich 2 bis 3 Tage im Kühlschrank, gut verschlossen. Die Patties bis zu 1 Tag vorher formen, abdecken und erst kurz vor dem Essen braten."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "How do I know the patty is cooked?",
+        "de": "Woran erkenne ich, dass das Patty gar ist?"
+      },
+      "answer": {
+        "en": "The middle reaches 71 °C on a meat thermometer. Without one, cut a patty open: the meat is grey-brown all through and no pink juice runs out.",
+        "de": "Die Mitte erreicht 71 °C auf dem Fleischthermometer. Ohne Thermometer ein Patty aufschneiden: Das Fleisch ist durch und durch graubraun, und es läuft kein rosa Saft aus."
+      },
+      "judgement": true
+    },
+    {
+      "question": {
+        "en": "What if I have no buns?",
+        "de": "Was, wenn ich keine Brötchen habe?"
+      },
+      "answer": {
+        "en": "Serve the patties on the plate with the slaw and the sauce beside them. Allow 150 g of meat per person and about 200 g of slaw.",
+        "de": "Die Patties mit Krautsalat und Sauce einfach auf dem Teller servieren. Pro Person 150 g Fleisch und etwa 200 g Krautsalat rechnen."
+      },
+      "judgement": true
     }
   ],
   "note": {

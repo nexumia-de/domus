@@ -1,0 +1,51 @@
+{
+  "id": "only-recent-days",
+  "description": "Everything cooked in the last three months: counted, and nothing is left aside",
+  "inputs": {
+    "kind": "variety_of",
+    "today": "2026-12-03",
+    "dishes": [
+      {
+        "day": "2026-12-03",
+        "cuisine": "it",
+        "techniques": ["sear"]
+      },
+      {
+        "day": "2026-09-03",
+        "cuisine": "fr",
+        "techniques": ["sear"]
+      }
+    ]
+  },
+  "expected": {
+    "cooked": true,
+    "cuisines": {
+      "thisYear": [
+        {
+          "id": "fr",
+          "count": 1
+        },
+        {
+          "id": "it",
+          "count": 1
+        }
+      ],
+      "notForLong": []
+    },
+    "frames": {
+      "thisYear": [],
+      "notForLong": []
+    },
+    "techniques": {
+      "thisYear": [
+        {
+          "id": "sear",
+          "count": 2
+        }
+      ],
+      "notForLong": []
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented dishes, ids and days, no real recipe; the rules are in the description and docs/behaviour.md#variety."
+}
