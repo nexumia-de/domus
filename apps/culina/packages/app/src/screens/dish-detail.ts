@@ -1,13 +1,14 @@
 // #/dishes/<id> and #/classic/<id>: one dish, whatever its origin, drawn from one view model
 // (`src/dishes/shown.ts`). Top to bottom: the name with the favourite toggle, the original name
 // where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
-// version, the day it was last cooked, Edit and the rest; a shipped dish: Keep in my notebook); the characters; the portions
+// version, Edit and the rest; a shipped dish: Keep in my notebook); the characters; the portions
 // (kept in memory per dish, so the cook screen cooks them); the ingredient lines per component
 // and for the dish; for an own dish the role slots with Swap; today's learning point (the first
-// technique of the steps not yet learned, if any); "Cook step by step"; the method;
-// for an own dish what goes in, all the way down; up to five dishes like this one; then, closed
-// behind a tap, what goes with the dish, the nutrition per portion and, for a shipped dish, the
-// source.
+// technique of the steps not yet learned, if any); the method; the day it was last cooked with
+// "Cooked today" and the verdict; for an own dish what goes in, all the way down; up to five
+// dishes like this one; then, closed behind a tap, what goes with the dish, the nutrition per
+// portion and, for a shipped dish, the source. "Cook step by step", the page's main action, stands
+// in a bar that sticks above the navigation, as Back and Next do while cooking (issue 102).
 //
 // On the current version of an own dish a slot can be swapped for another component of its
 // role: that changes what is shown and cooked now (`src/dishes/session.ts`), and only "Keep as my
@@ -114,6 +115,8 @@ interface DishPage {
   afterIngredients?: (dish: ShownDish, redraw: () => void) => HTMLElement[];
   /** Under the method: what goes in, all the way down, for an own dish. */
   afterMethod?: (dish: ShownDish) => HTMLElement[];
+  /** Right under the method: the day it was last cooked, "Cooked today" and the verdict. */
+  cooked: HTMLElement;
   cookHref: string;
   /** The key of the dish among the entries of the lists: an own dish's is that of its family's head. */
   likeKey: string;
@@ -142,6 +145,11 @@ const dishPage = (page: DishPage): HTMLElement => {
   const characterHost = el('div', 'character-host');
   const seasonHost = el('div', 'season-host');
   const results = el('div', 'dish-results classic-results');
+  // The cooked section keeps its own place: drawn once and never moved, so that a redraw (the
+  // catalogue, Swap, the portions) leaves the focus on "Cooked today" or the verdict.
+  const cookedHost = el('div', 'dish-cooked-host');
+  cookedHost.append(page.cooked);
+  const afterHost = el('div', 'dish-after-method');
   const nutrition = nutritionDetails();
   const pairing = pairingDetails();
   // The source section is drawn again with the names (the catalogue loads after the first draw);
@@ -153,11 +161,16 @@ const dishPage = (page: DishPage): HTMLElement => {
   const cook = el('a', 'btn primary cook-start', t.cookButton);
   cook.href = page.cookHref;
   cook.addEventListener('click', () => setStep(page.id, 0));
+  const cookBar = el('div', 'dish-cook-bar');
+  cookBar.append(cook);
 
   const draw = (): void => {
     const shown = page.shown(portions);
     if (!shown.ok) {
       results.replaceChildren(el('p', 'note-quiet', t.portionsUnknown));
+      afterHost.replaceChildren();
+      // Nothing to cook for these portions: the main action goes with the recipe.
+      cookBar.hidden = true;
       return;
     }
     const { dish } = shown;
@@ -190,10 +203,10 @@ const dishPage = (page: DishPage): HTMLElement => {
       ...(page.offer?.(portions, draw) ?? []),
       ...(page.afterIngredients?.(dish, draw) ?? []),
       ...(point === undefined ? [] : [pointBlock(point, lang)]),
-      ...(dish.steps.length > 0 ? [cook] : []),
       ...(method === undefined ? [] : [method]),
-      ...(page.afterMethod?.(dish) ?? []),
     );
+    afterHost.replaceChildren(...(page.afterMethod?.(dish) ?? []));
+    cookBar.hidden = dish.steps.length === 0;
     const like = likeSection(
       likeInput(dish.entry, page.likeKey, dishEntriesByKey().get(page.likeKey)),
       dishEntries(),
@@ -230,10 +243,13 @@ const dishPage = (page: DishPage): HTMLElement => {
     seasonHost,
     control.wrap,
     results,
+    cookedHost,
+    afterHost,
     likeHost,
     pairing.element,
     nutrition.element,
     sourceHost,
+    cookBar,
   );
   draw();
   // The catalogue gives the ingredient names, groups and figures: drawn again once it is there.
@@ -306,8 +322,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     shown: (portions) => shownOfClassic(asChosen(classic), portions, context()),
     head: (portions) => {
       // A classic with an ingredient the catalogue lacks cannot be kept; the end of cooking says why.
-      const cooked = cookedSection('shipped', classic.id);
-      if (wantedLines(classic).length > 0) return [cooked];
+      if (wantedLines(classic).length > 0) return [];
       const box = el('div', 'actions classic-copy');
       const status = el('p', 'note-quiet');
       status.setAttribute('role', 'status');
@@ -318,9 +333,10 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
         );
       fill();
       refillKeep = fill;
-      return [cooked, box];
+      return [box];
     },
     offer: (portions, redraw) => handOverOffer(classic, portions, lang, redraw),
+    cooked: cookedSection('shipped', classic.id),
     afterIngredients: (_dish, redraw) => {
       const choices = fillingChoices(classic, lang);
       if (choices.length === 0) return [];
@@ -423,7 +439,6 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
     head: () => [
       ...(dish.note === undefined ? [] : [el('p', 'muted', dish.note)]),
       versionLines('dishes', dish),
-      cookedSection('own', dish.id),
       ...(isHead ? [detailActions('dishes', dish.id, dish.name)] : []),
       dishCooklangAction(dish),
       versionSection('dishes', dish),
@@ -477,6 +492,7 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
       );
       return [rawSection];
     },
+    cooked: cookedSection('own', dish.id),
     cookHref: hashFor('dishes', dish.id, 'cook'),
     // An older version is the same dish as the head of its family, which the lists show.
     likeKey: entryKey('own', headOfFamily('dishes', dish.id)?.id ?? dish.id),

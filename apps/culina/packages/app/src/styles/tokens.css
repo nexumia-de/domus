@@ -19,6 +19,8 @@
   --on-accent: #ffffff;
   --accent-soft: #f9e3e8;
   --focus: #1d1a17;
+  /* Behind a modal sheet (Cook's filter); the same in both themes, as the frame's dialog has it. */
+  --scrim: rgb(0 0 0 / 45%);
   /* Only the frame's banner for a failed sync reads these (hospes frame.css). */
   --error-bg: #f9dcd6;
   --error-text: #7a1c10;

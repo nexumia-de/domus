@@ -2,8 +2,22 @@
    and the finder from one ingredient with its filters and entries. */
 .cook-title-row {
   display: flex;
-  justify-content: flex-end;
-  margin-bottom: var(--sp-2);
+  align-items: stretch;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+
+.cook-title-row .cooking-entry {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--sp-3);
+}
+
+.cook-title-row .cook-stock-link {
+  flex: 0 1 auto;
+  max-width: 7rem;
+  padding-inline: var(--sp-3);
 }
 
 .cook-list-choices {
@@ -162,7 +176,8 @@
   font-size: var(--fs-md);
 }
 
-.cooking-chips {
+.cooking-chips,
+.filter-chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-2);
@@ -172,6 +187,7 @@
 }
 
 .cooking-chips[hidden],
+.filter-chips[hidden],
 .cooking-pan-empty[hidden],
 .cooking-pan-order[hidden],
 .cooking-pan-actions[hidden],
@@ -180,14 +196,16 @@
   display: none;
 }
 
-.cooking-chip {
+.cooking-chip,
+.filter-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
   border-radius: 999px;
 }
 
-.cooking-chip-cross {
+.cooking-chip-cross,
+.filter-chip-cross {
   font-weight: 700;
 }
 

@@ -1036,7 +1036,17 @@ export const appStringsDe: typeof appStrings = {
     groupNoCourse: 'Ohne Gang',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Meine', shipped: 'Mitgelieferte' },
-    /** The folded filter's summary when nothing is chosen. */
+    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    filterButton: 'Filter',
+    /** Its name for assistive technology, with the number of active choices. */
+    filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} gewählt`),
+    sheetTitle: 'Filter',
+    sheetClose: 'Schließen',
+    /** The sheet's last button: closes it over the list it narrowed. */
+    showDishes: (n: number): string => (n === 1 ? '1 Gericht zeigen' : `${n} Gerichte zeigen`),
+    /** The name of an active choice's chip for assistive technology: tapping it drops the choice. */
+    removeChoice: (label: string): string => `„${label}“ entfernen`,
+    /** The summary of the random pick's folded filter when nothing is chosen. */
     anything: 'Alles',
     /** While the shipped dishes and the catalogue are read, instead of "nothing fits". */
     loading: 'Die Gerichte werden gelesen …',

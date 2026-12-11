@@ -21,21 +21,20 @@ const t = strings.cook;
 
 export const cookListScreen = (): HTMLElement => {
   const section = el('section', 'screen cook-screen cook-list-screen');
-  // The way to the stock on a line of its own, short, so that the first rows stay on a phone's
-  // first screen.
-  const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
-  stock.href = hashFor('stock');
-  const head = el('div', 'cook-title-row');
-  head.append(stock);
-  section.append(head);
   pageHead({ title: t.title });
+  // "Cooking now" and the way to the stock share one row, so that the first dishes stay on a
+  // phone's first screen (issue 102).
   const now = el('a', 'btn cooking-entry');
   now.href = hashFor('cook', undefined, 'now');
   now.append(
     el('span', 'cooking-entry-name', strings.cooking.entry),
     el('span', 'muted cooking-entry-hint', strings.cooking.entryHint),
   );
-  section.append(now);
+  const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
+  stock.href = hashFor('stock');
+  const head = el('div', 'cook-title-row');
+  head.append(now, stock);
+  section.append(head);
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
   else {
