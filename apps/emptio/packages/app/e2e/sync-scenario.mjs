@@ -155,6 +155,16 @@ export async function syncStage(run) {
     await waitInStep(run, b.page);
     return inStep(run, await statusOf(b.page));
   });
+  await ok(
+    run,
+    `sync: with a storage the icon's toast offers "${t.settings.syncNow}" and nothing else (issue 97)`,
+    async () => {
+      await b.page.locator('.fr-sync').click();
+      const actions = b.page.locator('.fr-toast .fr-toast-action');
+      await actions.first().waitFor();
+      return (await actions.allInnerTexts()).join('|') === t.settings.syncNow;
+    },
+  );
 
   await rowOf(b.page, 'Oat milk').locator('.tick').check();
   // B syncs 2 s after its change; A has no timer and sees it when the list is pulled down.

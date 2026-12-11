@@ -38,6 +38,14 @@ export const listStore = (page, kind) =>
     return (await opened.store.list(k)).records;
   }, kind);
 
+/** The name in the kept draft under `key` (`dish:new`, `component:new`), or undefined. */
+export const draftName = (page, key) =>
+  page.evaluate(async (k) => {
+    const opened = await globalThis.__culinaStore;
+    const got = await opened.store.drafts.get(k);
+    return got.ok ? got.draft?.value?.name : undefined;
+  }, key);
+
 export const putStore = (page, kind, record) =>
   page.evaluate(
     async ([k, r]) => {
@@ -58,6 +66,25 @@ export const addNewIngredient = async (page, name, role, amount, index) => {
   await page.locator('.picker').waitFor({ state: 'detached' });
   await page.locator('.line-edit').nth(index).locator('input.field').first().fill(amount);
 };
+
+/** The words broken inside under `selector` (a word drawn on two lines), as "text: word"; [] when none. */
+export const brokenWords = (page, selector) =>
+  page.evaluate((sel) => {
+    const broken = [];
+    for (const node of document.querySelectorAll(sel)) {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) {
+        for (const word of text.data.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(text, word.index);
+          range.setEnd(text, word.index + word[0].length);
+          const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+          if (lines.size > 1) broken.push(`${node.textContent.trim()}: ${word[0]}`);
+        }
+      }
+    }
+    return broken;
+  }, selector);
 
 /** Fits 360 px, targets of 44 px, no field focused: the three layout checks of a screen. */
 export const layout = async (page, label) => {

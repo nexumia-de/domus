@@ -1,0 +1,37 @@
+{
+  "format": "culina-taste-measured",
+  "formatVersion": 1,
+  "dataset": {
+    "name": "A made-up taste database",
+    "creators": "A. Panel",
+    "publisher": "An example university",
+    "version": "1.0",
+    "doi": "10.0000/example",
+    "url": "https://doi.org/10.0000/example",
+    "file": "example.tab",
+    "licence": "CC-BY-SA-4.0",
+    "fetched": "2026-12-08"
+  },
+  "licence": "CC-BY-SA-4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Panel A. A made-up taste database, version 1.0. Licence CC BY-SA 4.0.",
+  "changes": "An adaptation: one invented row, matched to an invented catalogue id.",
+  "scale": "A line scale from 0 to 100.",
+  "entries": [
+    {
+      "id": "lemons",
+      "name": "Lemons",
+      "foodCode": "1",
+      "brand": "Any",
+      "product": "Lemons raw",
+      "served": "Served at room temperature",
+      "means": {
+        "sweet": 2,
+        "sour": 101,
+        "bitter": 10,
+        "umami": 0,
+        "salt": 1
+      }
+    }
+  ]
+}

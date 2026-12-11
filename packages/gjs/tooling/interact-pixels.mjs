@@ -21,7 +21,11 @@ export async function pixelAt(s, x, y) {
 }
 
 export const isRed = (p) => p[0] > 180 && p[1] < 80 && p[2] < 80;
-export const isBlue = (p) => p[2] > 180 && p[0] < 110 && p[2] - p[0] > 90;
+/** A test for a pixel within `tolerance` of `#rrggbb` in each channel (an app's accent). */
+export const isNear =
+  (hex, tolerance = 24) =>
+  (p) =>
+    [1, 3, 5].every((at, i) => Math.abs(parseInt(hex.slice(at, at + 2), 16) - p[i]) <= tolerance);
 
 /** Rows of the column x around y for which `want` holds, as one run. */
 export async function heightOf(s, x, y, want) {

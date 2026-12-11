@@ -29,6 +29,10 @@ export const tasteStringsDe: typeof tasteStrings = {
   unknown: (names) => `Nicht in der Tabelle, darum nicht mitgezählt: ${names}.`,
   basis:
     'Eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
+  measured: (names) =>
+    `Süß, sauer, bitter, herzhaft und salzig bei ${names}: von einem geschulten Geschmackspanel gemessen (Wageningen University, Taste, Fat and Texture Database, CC BY-SA 4.0).`,
+  basisRest:
+    'Alles andere ist eine Einschätzung dieser App, von einem KI-Modell geschrieben. Niemand hat es nachgekocht.',
   presence: 'Sie weiß, was eine Zutat mitbringt, nicht wie viel davon in der Pfanne ist.',
   filter: 'Bei „Ohne Fleisch und Fisch“ werden nur Zutaten ohne Fleisch und Fisch vorgeschlagen.',
   filterLeftOut: 'Eine Zutat, die der Katalog nicht einordnen kann, bleibt weg.',

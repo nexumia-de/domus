@@ -6,10 +6,11 @@
 // the editor: the fillings stand above course and cuisine, a new dish is not asked what changed,
 // and the random pick without own components shows a way on; since 2026-11-24 the ticks of "What
 // it is like" are folded under what goes into the dish, and "Surprise me" stands on the first
-// screen above its folded filter. What a cook thinks of the pairings is not judged here.
+// screen above its folded filter; since 2026-12-08 the save bar's two buttons show whole words in
+// German too (issue 105). What a cook thinks of the pairings is not judged here.
 import { check, watch } from './harness.mjs';
 import { rowNamed, searchBox, shownName } from './catalogue-helpers.mjs';
-import { formReady, layout, listStore, open } from './editor-helpers.mjs';
+import { brokenWords, formReady, layout, listStore, open } from './editor-helpers.mjs';
 
 export const editorPairing = async (browser, server) => {
   for (const [lang, heading, addSlot, empty, hint] of [
@@ -78,6 +79,13 @@ export const editorPairing = async (browser, server) => {
     check(
       order.changed === 0 && order.tasting === 1,
       `${label}: a new dish is asked for a tasting note only, not for what changed`,
+    );
+    // The save bar at 360 px: Save and Discard changes side by side, no word broken inside
+    // ("Speicher" / "n" next to "Änderungen verwerfen" before 2026-12-08).
+    const broken = await brokenWords(page, '.editor-bar .btn');
+    check(
+      broken.length === 0 && (await page.locator('.editor-bar .btn').count()) === 2,
+      `${label}: the save bar's buttons show whole words (${broken.join(' | ')})`,
     );
     if (addSlot === undefined) {
       // The random pick in a notebook without components: no roll that can only say "none".

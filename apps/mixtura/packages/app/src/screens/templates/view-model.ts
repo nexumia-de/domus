@@ -91,7 +91,7 @@ export interface TemplateVM {
   meta: { label: string; value: string }[];
   /** Empty when the template has no usual range. */
   ranges: RangeVM[];
-  /** The basis of the ranges, with the unverified line while it is true. */
+  /** How well the slot bands and the usual ranges are known, in sentences for people. */
   basis: string[];
   notes?: string;
 }
@@ -126,12 +126,17 @@ export function templateVM(model: BrowseModel, template: Template): TemplateVM {
       track: trackGeometry(range),
     });
   }
+  // The source note is a research note for maintainers (docs/templates.md#evidence)
+  // and stays off the page; people read how well the numbers are known.
   const basis: string[] = [];
   if (ranges.length) {
     const evidence = template.usual?.evidence ?? 'unstated';
-    basis.push(strings.templates.basis(strings.balance.evidence[evidence]));
-    if (template.source?.note) basis.push(template.source.note);
-    if (evidence !== 'verified') basis.push(strings.balance.unverified);
+    const bands = template.slotEvidence;
+    if (bands === evidence) basis.push(strings.templates.basis('both', evidence));
+    else {
+      basis.push(strings.templates.basis('ranges', evidence));
+      if (bands) basis.push(strings.templates.basis('bands', bands));
+    }
   }
   return {
     name: template.name,

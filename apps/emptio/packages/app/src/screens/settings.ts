@@ -2,10 +2,9 @@
 // KitchenOwl list of the shown space, language and theme (the frame's
 // pieces), what the app is, and reporting a problem.
 import { STARTING_CATEGORIES_SOURCE } from '@emptio/engine';
-import { feedbackDe, feedbackEn } from '@nexumia-de/hospes';
+import { feedbackDe, feedbackEn, householdHref } from '@nexumia-de/hospes';
 import { displayDe, displayEn, displaySettings, openReportDialog } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
-import { householdHref } from '../env';
 import { statusText } from '../list/status';
 import { KEYS, applyTheme, langChoiceOf, themeOf } from '../prefs';
 import { hashFor } from '../router';
@@ -18,8 +17,17 @@ export function settingsScreen(ctx: Ctx): Screen {
   const spaces = h('div', { class: 'spaces' });
   const kitchenowl = kitchenowlSection(ctx);
 
+  // Each space links to itself in Household; the plain link only when no space is listed, so
+  // the same app is not offered twice in a row (issue 103).
+  const household = h(
+    'p',
+    {},
+    h('a', { class: 'plain-link', href: householdHref() }, t.settings.household),
+  );
+
   function drawSpaces(): void {
     const state = app.state();
+    household.hidden = state.spaces.length > 0;
     // A radio keeps its focus while only a status changes.
     const focused = (document.activeElement as HTMLInputElement | null)?.value;
     spaces.replaceChildren(
@@ -110,7 +118,7 @@ export function settingsScreen(ctx: Ctx): Screen {
     h('h2', {}, t.settings.spaces),
     h('p', { class: 'muted' }, t.settings.spacesIntro),
     spaces,
-    h('p', {}, h('a', { class: 'plain-link', href: householdHref() }, t.settings.household)),
+    household,
     h('h2', {}, t.settings.categories),
     h('p', { class: 'muted' }, t.settings.categoriesIntro),
     h(

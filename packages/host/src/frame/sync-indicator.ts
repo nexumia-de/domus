@@ -5,7 +5,8 @@ import type { SyncStatus } from '../collection-sync';
 import { statusText, type StatusWords } from '../status-text';
 import { drawIcon, el } from './dom';
 import { FRAME_ICONS } from './icons';
-import { syncDisplay, type SyncDisplay } from './sync-display';
+import { detailsAction, syncDisplay, type SyncDisplay } from './sync-display';
+import type { ToastAction } from './toaster';
 
 export interface SyncIndicatorOptions {
   words: StatusWords;
@@ -14,10 +15,20 @@ export interface SyncIndicatorOptions {
   /** The banner's one short line ("Sync failed"); the reason is in the details of the icon. */
   bannerText: string;
   retryLabel: string;
-  /** Shows the details ("Synced 2 min ago") as a toast. */
-  say: (text: string) => void;
+  /** Shows the details ("Synced 2 min ago") as a toast, with the action it offers. */
+  say: (text: string, action?: ToastAction) => void;
   /** The banner's Retry. */
   retry: () => void;
+  /**
+   * What the details of a space on this device only offer instead of Sync now: `label`
+   * (`syncEn.setUp`) opens `href()`, the address of Connect a storage for the shown space
+   * (`householdHref(id, 'connect')`); undefined when the app cannot name one.
+   */
+  setUp?: { label: string; href: () => string | undefined };
+  /** What the details of a space with a storage offer, if anything (Emptio: Sync now). */
+  syncNow?: ToastAction;
+  /** Opens an address; the browser's `location.assign` unless a test passes one. */
+  go?: (href: string) => void;
 }
 
 export interface SyncIndicator {
@@ -43,11 +54,22 @@ export function createSyncIndicator(options: SyncIndicatorOptions): SyncIndicato
   let current: SyncDisplay | undefined;
 
   const text = (): string => statusText(words, shown.status, options.now(), shown.online);
+  const go = options.go ?? ((href: string) => window.location.assign(href));
+  /** Set up sync for a space on this device only, the app's Sync now for one with a storage. */
+  const action = (): ToastAction | undefined => {
+    const { setUp, syncNow } = options;
+    const href = setUp?.href();
+    const state = syncDisplay(shown.status, shown.online);
+    const kind = detailsAction(state, { setUp: href !== undefined, syncNow: !!syncNow });
+    if (kind === 'set-up' && setUp && href !== undefined)
+      return { label: setUp.label, run: () => go(href) };
+    return kind === 'sync-now' ? syncNow : undefined;
+  };
   button.addEventListener('click', () => {
     const details = text();
     button.setAttribute('aria-label', details);
     button.title = details;
-    options.say(details);
+    options.say(details, action());
   });
 
   return {

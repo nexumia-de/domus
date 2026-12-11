@@ -1,7 +1,8 @@
 // "What it may still need" in the dish editor, under the slots: for the ingredients the draft
 // holds, which of sour, salty, savoury (umami) and fresh nothing brings, and for each a few
 // ingredients that bring it and fit (docs/taste-effects.md). Text only: nothing here adds a slot.
-// Presence only, as a pan has no amounts. The wording is a hint of this app, never "wrong".
+// Presence only, as a pan has no amounts. The wording is a hint of this app, never "wrong"; a line
+// names the foods whose basic tastes a panel measured, with the data's source and licence.
 // Folded (Cooking now), the section is one line that names what nothing brings yet and opens with a tap
 // (../fold.ts), so the search under it stays on the first screen of a phone.
 import { currentDishFilter } from '../../browse/filter';
@@ -103,7 +104,10 @@ export const tasteNeeds = (options: {
     if (view.unknown.length > 0)
       parts.push(el('p', 'muted taste-needs-unknown', t.unknown(view.unknown.join(', '))));
     if (meatFree) parts.push(el('p', 'muted taste-needs-filter', `${t.filter} ${t.filterLeftOut}`));
-    parts.push(el('p', 'muted taste-needs-basis', `${t.basis} ${t.presence}`));
+    if (view.measured.length > 0)
+      parts.push(el('p', 'muted taste-needs-measured', t.measured(view.measured.join(', '))));
+    const basis = view.measured.length > 0 ? t.basisRest : t.basis;
+    parts.push(el('p', 'muted taste-needs-basis', `${basis} ${t.presence}`));
     body.replaceChildren(...parts);
   };
 

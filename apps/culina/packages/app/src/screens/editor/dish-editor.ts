@@ -16,7 +16,7 @@ import {
   type DishProblem,
   type SlotForm,
 } from '../../editor/dish-form';
-import { dishFormFromPick, takeDishPrefill } from '../../editor/prefill';
+import { dishFormFromPick, takeDishPrefill, unfinishedDraft } from '../../editor/prefill';
 import { AMOUNT_UNITS, MASS_ONLY, ROLE_IDS, type AmountUnit } from '../../editor/units';
 import {
   draftKey,
@@ -38,6 +38,7 @@ import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
 import { strings } from '../../strings';
 import { removeWithUndo } from './delete';
+import { offerReplacedBack } from './replaced-draft';
 import { draftSession } from './draft-session';
 import { editorActions } from './editor-actions';
 import {
@@ -105,20 +106,26 @@ export const dishEditor = (id?: string): HTMLElement => {
   const start = (): void =>
     void (async () => {
       const draft = await loadDraft(key);
-      // A random pick waiting for a new dish comes first and is kept as the draft at once.
+      const kept = isForm(draft) ? draft : undefined;
+      // A random pick waiting for a new dish comes first and is kept as the draft at once; an
+      // unfinished new dish it replaces is offered back with Undo.
       const prefill = id === undefined ? takeDishPrefill() : undefined;
       const form =
         prefill !== undefined
           ? dishFormFromPick(prefill, newId())
-          : isForm(draft)
-            ? draft
-            : stored
-              ? dishFormFromRecord(stored)
-              : newDishForm(newId());
-      build(screen, form, key, prefill !== undefined || isForm(draft), () => {
-        screen.replaceChildren();
-        start();
-      });
+          : (kept ?? (stored ? dishFormFromRecord(stored) : newDishForm(newId())));
+      const replaced = prefill === undefined ? undefined : unfinishedDraft(kept, newDishForm);
+      build(
+        screen,
+        form,
+        key,
+        prefill !== undefined || kept !== undefined,
+        () => {
+          screen.replaceChildren();
+          start();
+        },
+        replaced,
+      );
     })();
   start();
   return screen;
@@ -130,9 +137,12 @@ const build = (
   key: string,
   dirty: boolean,
   restart: () => void,
+  replaced?: DishForm,
 ): void => {
   const session = draftSession(key, () => form);
   if (dirty) session.change();
+  if (replaced !== undefined)
+    offerReplacedBack(session, key, replaced, t.replacedDish(replaced.name.trim()), restart);
   let open: number | undefined;
   // Slots added here whose role nobody chose yet: such a slot takes the role of the component
   // that is picked for it, so that the dish offers that component's alternatives.

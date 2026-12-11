@@ -319,13 +319,15 @@ Folder: `packages/engine/vectors/taste/`, run by `test/taste-vectors.test.ts`.
 Rules: [taste effects](taste-effects.md#rules). Invented ids and effects; no
 vector uses the shipped table. Every vector carries `table` (id to `effects`,
 each `low` or `high`, and optional `offer: false`; an entry with no effects
-brings none) and `parents` (id to the id above it).
+brings none) and `parents` (id to the id above it; `taste_measured` has
+none).
 
-| `kind`        | Inputs                                        | Expected                                                                                                    |
-| ------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `taste_of`    | `ids`                                         | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named |
-| `taste_pan`   | `ids`                                         | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named) |
-| `taste_hints` | `ids`, `candidates` (`key`, `band`), `limit?` | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first  |
+| `kind`           | Inputs                                                                            | Expected                                                                                                                      |
+| ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `taste_of`       | `ids`                                                                             | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named                   |
+| `taste_pan`      | `ids`                                                                             | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named)                   |
+| `taste_hints`    | `ids`, `candidates` (`key`, `band`), `limit?`                                     | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first                    |
+| `taste_measured` | `measured` (id to means of `sweet`, `sour`, `bitter`, `umami`, `salty`, 0 to 100) | `table`: the table with the measured tastes in place of the judged ones ([measured values](taste-effects.md#measured-values)) |
 
 ## Kinds of favourites (2026-11-27)
 

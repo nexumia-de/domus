@@ -7,14 +7,13 @@
 
 import * as glyph from '../../components/glyphs';
 import { h } from '../../dom';
-import { householdHref } from '../../household';
 import { type ScreenContext } from '../../screen';
 import { chooseEntry, refusalText, tickSpace } from '../../stock/spaces-actions';
 import { stockState } from '../../stock/state';
 import { nowInstant } from '../../today';
 import { strings } from '../../strings';
 import { closeSheet, sheetIs } from './sheet-address';
-import { statusText } from '@nexumia-de/hospes';
+import { householdHref, statusText } from '@nexumia-de/hospes';
 
 const t = strings.spaces;
 

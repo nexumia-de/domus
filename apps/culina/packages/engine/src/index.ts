@@ -421,6 +421,14 @@ export type {
   TasteOf,
   TasteTable,
 } from './taste/taste';
+export {
+  MEASURED_HIGH_FROM,
+  MEASURED_LOW_FROM,
+  MEASURED_TASTES,
+  measuredLevel,
+  withMeasured,
+} from './taste/measured';
+export type { MeasuredTaste, TasteMeans } from './taste/measured';
 export { favouriteDishes, favouriteId, favouriteRecord } from './favourites/favourites';
 export type { FavouriteOrigin, FavouriteRecord } from './favourites/favourites';
 export {

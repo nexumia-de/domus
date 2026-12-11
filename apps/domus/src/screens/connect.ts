@@ -33,7 +33,7 @@ export function connectScreen(ctx: Ctx, id: string): HTMLElement {
   const { t } = ctx;
   const access = newStorageState();
   const page = h('div', { class: 'screen' });
-  page.append(h('h1', {}, t.connect.title));
+  ctx.head({ title: t.connect.title, back: { href: hashFor.space(id) } });
   const body = h('div', { class: 'wizard' });
   page.append(body);
 
@@ -64,7 +64,8 @@ export function connectScreen(ctx: Ctx, id: string): HTMLElement {
       steps: () => steps,
       leave: () => ctx.go(hashFor.space(id)),
     });
-    const { header, backButton } = wizard;
+    const { header } = wizard;
+    ctx.head({ title: t.connect.title, back: { run: wizard.goBack } });
 
     const finishStep = (): HTMLElement[] => {
       const c = t.connect;
@@ -113,13 +114,7 @@ export function connectScreen(ctx: Ctx, id: string): HTMLElement {
         h('dt', {}, c.storageLine),
         h('dd', { 'data-testid': 'summary-storage' }, storageWords(t, storage)),
       );
-      return [
-        ...header(c.heading),
-        h('p', {}, c.explain),
-        summary,
-        message,
-        buttonRow(backButton(), connect),
-      ];
+      return [...header(c.heading), h('p', {}, c.explain), summary, message, buttonRow(connect)];
     };
 
     const steps: Record<Step, () => HTMLElement[]> = {

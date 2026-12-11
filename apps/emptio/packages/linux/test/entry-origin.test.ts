@@ -10,12 +10,18 @@ import { originText, stringsEn } from '@emptio/app/core';
 const page = readFileSync(new URL('../src/ui/entry-page.ts', import.meta.url), 'utf8');
 
 test('the entry page words the origins with originText', () => {
-  expect(page).toMatch(/originText\(origin, entry\.addedAt, t\)/);
+  expect(page).toMatch(/originText\(origin, entry\.addedAt, t, when\)/);
+  expect(page).toMatch(/dayText\(at, ui\.now\(\), ui\.lang\)/);
   expect(page).not.toMatch(/t\.entry\.recipe\(origin\.app/);
 });
 
 test('with the texts the native app uses, Culina is named as Cook’s Workbench', () => {
   expect(
-    originText({ kind: 'recipe', app: 'culina', title: 'Frikandelle' }, '2026-11-24', stringsEn),
+    originText(
+      { kind: 'recipe', app: 'culina', title: 'Frikandelle' },
+      '2026-11-24',
+      stringsEn,
+      () => undefined,
+    ),
   ).toBe("From Cook's Workbench: Frikandelle.");
 });

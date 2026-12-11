@@ -7,7 +7,7 @@ import { destinationOf, rootOf } from '../destinations';
 import { h } from '../dom';
 import { back } from '../navigation';
 import { resolve, type Screen, type ScreenContext } from '../screen';
-import { shownStatus } from '../stock/shown-status';
+import { deviceOnlyShown, shownStatus } from '../stock/shown-status';
 import { type Store } from '../state';
 import { notFound } from './not-found';
 import { statusBanner, updateBanner } from './banner';
@@ -63,6 +63,7 @@ export function render(root: HTMLElement, shell: Shell): void {
     pushed,
     onBack,
     status: shownStatus(context),
+    deviceOnly: deviceOnlyShown(context),
   });
   const app = h(
     'div',

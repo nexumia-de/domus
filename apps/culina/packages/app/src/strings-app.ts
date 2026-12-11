@@ -435,6 +435,12 @@ export const appStrings = {
     deleted: (name: string): string => `Deleted ${name}`,
     undo: 'Undo',
     restored: (name: string): string => `Restored ${name}`,
+    replacedDish: (name: string): string =>
+      name === '' ? 'Replaced the unfinished new dish' : `Replaced the unfinished dish ${name}`,
+    replacedComponent: (name: string): string =>
+      name === ''
+        ? 'Replaced the unfinished new component'
+        : `Replaced the unfinished component ${name}`,
     nameLabel: 'Name',
     roleLabel: 'Usual role in a dish',
     roleNone: 'None',
@@ -1015,7 +1021,17 @@ export const appStrings = {
     groupNoCourse: 'No course given',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Mine', shipped: 'Shipped' },
-    /** The folded filter's summary when nothing is chosen. */
+    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    filterButton: 'Filter',
+    /** Its name for assistive technology, with the number of active choices. */
+    filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} chosen`),
+    sheetTitle: 'Filter',
+    sheetClose: 'Close',
+    /** The sheet's last button: closes it over the list it narrowed. */
+    showDishes: (n: number): string => (n === 1 ? 'Show 1 dish' : `Show ${n} dishes`),
+    /** The name of an active choice's chip for assistive technology: tapping it drops the choice. */
+    removeChoice: (label: string): string => `Remove “${label}”`,
+    /** The summary of the random pick's folded filter when nothing is chosen. */
     anything: 'Everything',
     /** While the shipped dishes and the catalogue are read, instead of "nothing fits". */
     loading: 'Reading the dishes …',
