@@ -1,0 +1,46 @@
+{
+  "id": "measured-replaces-judged-tastes",
+  "description": "A measured mean decides the level of its taste for an entry the table names: from 33 high, from 13 low, below 13 the taste is gone; tastes without a mean, the other effects and `offer: false` stay as the table says. An entry left with no effect brings none. A measured id the table does not name adds nothing.",
+  "inputs": {
+    "kind": "taste_measured",
+    "table": {
+      "tomatoes": {
+        "effects": {
+          "umami": "high",
+          "sour": "low",
+          "sweet": "low",
+          "colour": "high",
+          "fresh": "low"
+        }
+      },
+      "yogurt": { "effects": { "sour": "high", "creamy": "high" } },
+      "lemon-juice": { "effects": { "sour": "high", "fresh": "high" } },
+      "beef": { "effects": { "umami": "high", "fat": "low" }, "offer": false },
+      "honey": { "effects": { "sweet": "high" } },
+      "flour": { "effects": {} },
+      "untouched": { "effects": { "bitter": "high" } }
+    },
+    "measured": {
+      "tomatoes": { "sweet": 10, "sour": 19, "bitter": 3, "umami": 12, "salty": 3 },
+      "yogurt": { "sweet": 2, "sour": 71, "bitter": 2, "umami": 1, "salty": 3 },
+      "lemon-juice": { "sour": 12 },
+      "beef": { "sweet": 5, "sour": 7, "bitter": 1, "umami": 18, "salty": 17 },
+      "honey": { "sweet": 12, "sour": 1, "bitter": 3, "umami": 0, "salty": 4 },
+      "flour": { "salty": 33 },
+      "not-in-the-table": { "sour": 50 }
+    }
+  },
+  "expected": {
+    "table": {
+      "tomatoes": { "effects": { "sour": "low", "colour": "high", "fresh": "low" } },
+      "yogurt": { "effects": { "sour": "high", "creamy": "high" } },
+      "lemon-juice": { "effects": { "fresh": "high" } },
+      "beef": { "effects": { "umami": "low", "fat": "low", "salty": "low" }, "offer": false },
+      "honey": { "effects": {} },
+      "flour": { "effects": { "salty": "high" } },
+      "untouched": { "effects": { "bitter": "high" } }
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids, judged effects and means (some close to the Wageningen panel's means for raw tomatoes, full-fat yogurt and honey, not copied); the rule and the bounds 13 and 33 are in the description."
+}

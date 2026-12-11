@@ -1676,17 +1676,26 @@ Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effe
   it set, only ingredients known to be without meat and fish are suggested,
   judged as the filter judges a line of a dish; one the catalogue cannot place is
   left out, and a line says so.
+- **Measured foods** (since 2026-12-08, issue 112): where a food of the pan or an
+  offer had its basic tastes measured, a line names them: "Sweet, sour, bitter,
+  savoury and salty of Carrots, Mushrooms …: measured by a trained taste panel
+  (Wageningen University, Taste, Fat and Texture Database, CC BY-SA 4.0)." (German:
+  "Süß, sauer, bitter, herzhaft und salzig bei …: von einem geschulten
+  Geschmackspanel gemessen …"). [Measured values](taste-effects.md#measured-values).
 - **Under the hints**, once: "A judgement of this app, written by an AI model: …
-  Nobody has cooked it."
+  Nobody has cooked it."; after the measured line "Everything else is a judgement
+  of this app …"
 - Not here: "Cooking now" (issue 19, not merged; it adds its own hints above "What
   fits" with `tasteView`), the dish page, the native Linux app (issue 25).
 
 Tests: `test/taste-effects.test.ts` (the shipped file against its schema, the
 catalogue and the coverage rule; the owner's pan, a control with all four
 covered, the filter with its control, the words in both languages),
+`test/taste-measured.test.ts` (the measured file, its licence, the five tastes
+it decides, the measured line),
 `packages/engine/test/taste-vectors.test.ts`, `e2e/editor-taste.mjs` (360 px,
 English and German: empty dish, the owner's pan with sour, salty and fresh and no
-umami, the wording, the control, the filter). Screenshots:
+umami, the wording, the measured line, the control, the filter). Screenshots:
 `screenshots/editor-what-it-needs-*`. Not verified: that a hint is useful to a
 cook, a screen reader, a real device, "Cooking now".
 

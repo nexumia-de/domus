@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-08: review of pull request 179 (Culina: measured tastes from the Wageningen taste database, issue 112)
+
+- **Written by**: one agent (Claude Code): `tools/wageningen/` (matches and build), `data/taste-measured.json` with its schema and examples, the engine's `withMeasured` with its vector, the measured line in "What it may still need" (English and German), the tests, the e2e check, the screenshots and the docs.
+- **Checked by**: a second agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 112 and the rules; the dataset's table fetched again from `lifesciences.datastations.nl` (datafile 14137) and the build rerun (the committed file came out byte for byte); each of the 43 matched rows read in the table (description, brand, preparation, serving, means) against the catalogue's food and the matching rule, and the other rows of the same foods (a second raw tomato row: umami 14); what each matched group passes on to the children without an entry of their own; the hints before and after for the owner's pan and three other pans (tomatoes, onions and pasta now get a savoury hint; yogurt leaves the owner's sour hint for buttermilk, oranges and apples); `check:culina`; `npm run e2e -w culina`; the screenshots of the pull request.
+- **Findings, fixed**: one. The shrimp row (food code 348, Dutch brown shrimp sold boiled in brine, salty 33) was matched to the catalogue's raw shrimp against the pull request's own rule "cooked with nothing added"; it is left out, so 42 foods are measured. The shrimp may not be offered and bring salty and savoury either way, so no hint changes; a pan with shrimp no longer names them as measured. Tests in `apps/culina/packages/app/test/taste-measured.test.ts`, which fail on f2f1f020 and pass after ([log](../apps/culina/docs/log.md)).
+- **Findings, left for the owner**: the bound 13 removes umami from raw tomatoes (12; the other raw tomato row of the dataset is 14), a change a cook will notice; the attribution in the app names the dataset and licence but has no link, as the FlavorDB line.
+- **Not verified by anyone**: a second reader of every match's food, that Dutch products of 2014 to 2015 taste as a German kitchen's, a phone, browsers other than Chromium; the licence reading is not legal advice.
+
 ## 2026-12-08: review of pull request 177 (Culina: Save no longer breaks inside the word at 360 px in German, issue 105)
 
 - **Written by**: one agent (Claude Code): `overflow-wrap: break-word` on `.btn`, the check "the save bar's buttons show whole words" in `e2e/editor-pairing.mjs` (`brokenWords` in `e2e/editor-helpers.mjs`), the German "Goes with" screenshots and the docs.
