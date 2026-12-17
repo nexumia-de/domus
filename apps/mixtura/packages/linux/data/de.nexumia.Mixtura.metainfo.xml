@@ -39,14 +39,24 @@
   <screenshots>
     <screenshot type="default">
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.1/drinks-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.2/drinks-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.1/drinks-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.2/drinks-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.2" date="2026-12-17">
+      <description>
+        <ul>
+          <li>Sours with lemon or lime juice, a spirit and simple syrup, such as the Daiquiri, now show their acid; a drink with no acid value on any line says so in one line instead of "No figure".</li>
+          <li>On a wide window the bottom bar keeps its search field and buttons as wide as the list, not the whole window.</li>
+          <li>Bottles are "in stock" (German "im Vorrat") as in Culina, and in German a space is a "Raum" as in the Household app.</li>
+          <li>A touch that stops a scrolling page no longer opens the text field under the finger, so the keyboard does not come up and throw the page back.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-12-07">
       <description>
         <ul>
