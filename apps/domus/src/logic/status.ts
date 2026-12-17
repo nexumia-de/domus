@@ -1,7 +1,6 @@
 // The state of a space's last cycle, derived from what is stored (`syncedAt` of the `space`
 // collection) and the last failure this page saw. A failure is kept in memory only: it is
 // a statement about now, and a reload starts without it.
-import type { Strings } from '../strings';
 import type { Problem } from './failures';
 
 export type SpaceState =
@@ -23,15 +22,6 @@ export function spaceState(
     return { kind: 'failed', problem: last.problem, at: last.at };
   }
   return syncedAt === undefined ? { kind: 'never' } : { kind: 'in-step', at: syncedAt };
-}
-
-/** "just now", "5 min ago", "3 h ago", then the date. */
-export function ago(t: Strings, at: string, now: string): string {
-  const minutes = Math.floor((Date.parse(now) - Date.parse(at)) / 60_000);
-  if (!(minutes >= 1)) return t.time.justNow;
-  if (minutes < 60) return t.time.minutes(minutes);
-  if (minutes < 24 * 60) return t.time.hours(Math.floor(minutes / 60));
-  return at.slice(0, 10);
 }
 
 const failures = new Map<string, LastFailure>();

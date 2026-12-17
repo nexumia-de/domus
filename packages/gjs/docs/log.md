@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 193)
+
+- **Update**: `sharedEn.status` and `sharedDe.status` set `locale` (`en-GB`, `de-DE`), the new field of hospes' `StatusWords`, so a sync older than a day shows the local date in words. No other change to an export.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): the German shared texts say "Raum" / "Räume" instead of "Space" / "Spaces" (Preferences, Join, Create, Remove, the sync failure). No change to an export.

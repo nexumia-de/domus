@@ -258,6 +258,7 @@ export const strings = {
       justNow: 'just now',
       minutes: (n: number) => `${n} min ago`,
       hours: (n: number) => `${n} h ago`,
+      locale: 'en-GB',
       /** Why a cycle failed, in a few words; the Household app says what to do about it. */
       failures: {
         unauthorised: 'the storage refused the access',

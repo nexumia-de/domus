@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (the date of an old sync, issue 193)
+
+- **Update**: [status in words](spaces.md#the-status-of-a-space-in-words-status-textts): after a day `ago` says the device's local day in the words' language ("20 Nov 2026", "20. Nov. 2026") instead of the UTC date in ISO form ("2026-11-20"), so a sync at 00:30 in Germany no longer shows the day before. **Changed export**: `StatusWords` has a new required `locale` (`en-GB`, `de-DE`); every app's words and `@nexumia-de/gjs`' texts set it. New export `AgoWords` (the four words `ago` needs); `ago` takes it, so Household dropped its copy of `ago`. Tests: `test/status-text.test.ts` › 'after a day the date is the local day in the language of the words, never ISO or UTC' (Europe/Berlin, English and German) and the changed date of › 'the age is just now, minutes, hours, then the date'; both fail on 5279b9f. Not tested: the ICU data of the GNOME runtime.
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update**: [frame](frame.md): `createSyncIndicator` takes `setUp` (`{ label, href }`), `syncNow` and `go`, and calls `say(text, action)`: the details of a space on this device only offer Set up sync, which opens Household's Connect a storage of the space, never Sync now; other states offer the app's `syncNow` if given. New exports: `detailsAction` (`DetailsAction`), `syncEn`, `syncDe` (`SyncTexts`) from `./frame`; `householdHref` (`HouseholdPage`) from the main entry, which replaces Emptio's (`env.ts`) and Mixtura's (`household.ts`) copies and Culina's two inline addresses. **Changed**: `say` gets a second argument; an app that ignored it showed no action before and still does. Tests: `test/frame.test.ts` › `detailsAction` (2), `test/household.test.ts` (1); the toast's action and its target in Emptio's, Mixtura's and Culina's browser checks (Chromium only; no device).
