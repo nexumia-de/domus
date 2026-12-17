@@ -37,14 +37,24 @@
   <screenshots>
     <screenshot type="default">
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.1/list-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.2/list-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.1/list-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.2/list-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.3.2" date="2026-12-17">
+      <description>
+        <ul>
+          <li>On a wide window the bottom bar keeps its search field and buttons as wide as the list, not the whole window. Adding what is already on the list says so in a short message that fits a phone, and an entry says when it was added in words ("today", "1 Dec 2026").</li>
+          <li>In German a space is a "Raum" (was "Space"), as in the Household app.</li>
+          <li>Categories are no longer text fields until you tap a row's pencil, so the list scrolls on the phone.</li>
+          <li>A touch that stops a scrolling page no longer opens the text field under the finger, so the keyboard does not come up and throw the page back.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.1" date="2026-12-07">
       <description>
         <ul>
