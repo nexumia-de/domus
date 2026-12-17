@@ -87,11 +87,26 @@ async function setup(shared = false) {
   return { store, data, app, context };
 }
 
-/** Waits for the state's first read of the shared database. */
+/**
+ * Starts the state's read of the shared database and waits for that read: it bumps `stockRev` when
+ * it is done (issue 123; a fixed sleep failed on a busy machine, and waiting for `ready` would pass
+ * at once on the previous state, which a re-read keeps showing). Every call follows a write or
+ * `setup`, which invalidate the cache, so a read is started each time; one that is not would hang
+ * until the test's timeout.
+ */
 async function loaded(setupResult: Awaited<ReturnType<typeof setup>>) {
   const { app, data } = setupResult;
+  const before = app.get().stockRev;
+  const read = new Promise<void>((resolve) => {
+    const stop = app.subscribe((now) => {
+      if (now.stockRev > before) {
+        stop();
+        resolve();
+      }
+    });
+  });
   tastingState({ state: app.get(), store: app, data });
-  await new Promise((resolve) => setTimeout(resolve, 20));
+  await read;
   return tastingState({ state: app.get(), store: app, data });
 }
 
