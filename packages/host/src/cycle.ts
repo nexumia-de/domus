@@ -165,8 +165,8 @@ export interface LocalEdit {
 
 /**
  * Applies a change the user made, atomically in the store. All records of
- * the change get one stamp that is later than everything in the collection,
- * even when the device clock is behind. A key both in `put` and `remove` is put.
+ * the change get one stamp that is later than everything in the collection
+ * and than its last cycle (`syncedAt`), even when the device clock is behind. A key both in `put` and `remove` is put.
  * @param edit Gets the current records and says what to change.
  * @returns The stamp.
  * @throws BadClock when `now()` is not a timestamp.
@@ -180,7 +180,9 @@ export async function localChange(
 ): Promise<string> {
   let stamp: string | undefined;
   await store.changeRecords(spaceId, collection, (current) => {
-    stamp = nextStamp(now(), latestStamp(current.records));
+    // After the last cycle too: a stamp not later than `syncedAt` would be
+    // taken for a record removed elsewhere once the markers are pruned.
+    stamp = nextStamp(now(), latestStamp([...current.records, { updatedAt: current.syncedAt }]));
     if (stamp === undefined) throw new BadClock();
     const at = stamp;
     const { put = [], remove = [] } = edit(current.records);
