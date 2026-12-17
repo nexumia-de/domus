@@ -111,7 +111,12 @@ and `collections` (key path `[space, name]`, rows
 transaction; `changeRecords` and `writeCollection` are readwrite
 transactions, and a `fn` that throws aborts it and its error reaches the
 caller. `removeSpace` deletes the space and all its collection rows in
-one transaction. A database that cannot be opened rejects with
+one transaction. `writeCollection` and `changeRecords` also open
+`spaces` and put the row only while the space is there (in the same
+transaction, so it holds across tabs and apps): a cycle or an action
+that was running when the person left the space writes no row after the
+removal. `changeRecords` still returns the new state. A collection is
+therefore written only after `putSpace`. A database that cannot be opened rejects with
 `StoreOpenError` (the next call tries again), one blocked by another tab
 with `StoreBlocked`; there is no fallback to memory. When another tab
 asks for a newer version the store closes its connection and reopens on
@@ -185,7 +190,10 @@ the native apps became the second user.
   with the failure.
 
 Leaving a space is the store's `removeSpace`; there is no function of
-its own.
+its own. A cycle in flight at that moment still writes to the storage,
+but writes nothing to the device afterwards (the IndexedDB store drops
+writes for a space that is not there, the file store those for a space
+it removed).
 
 ## One cycle (`cycle.ts`)
 

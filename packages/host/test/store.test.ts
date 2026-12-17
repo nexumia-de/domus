@@ -25,6 +25,13 @@ describe.each<[string, () => Store]>([
   ['indexeddb', () => createIdbStore({ factory: new IDBFactory() })],
   ['files', () => createFileStore(createMemoryFiles())],
 ])('Store: %s', (_name, make) => {
+  // A store keeps collections of a space that is on the device (the IndexedDB store drops others).
+  const withSpace = async (): Promise<Store> => {
+    const s = make();
+    await s.putSpace(sp('a'));
+    return s;
+  };
+
   test('spaces: put, get, list, replace, remove', async () => {
     const s = make();
     expect(await s.listSpaces()).toEqual([]);
@@ -51,7 +58,7 @@ describe.each<[string, () => Store]>([
   });
 
   test('write replaces the stored state, read gives it back', async () => {
-    const s = make();
+    const s = await withSpace();
     await s.writeCollection('a', 'list', {
       records: [rec('x', { n: 1 })],
       syncedAt: '2026-11-19T10:00:00.000Z',
@@ -64,7 +71,7 @@ describe.each<[string, () => Store]>([
   });
 
   test('what is read is a copy', async () => {
-    const s = make();
+    const s = await withSpace();
     await s.writeCollection('a', 'list', { records: [rec('x', { n: 1 })] });
     const first = await s.readCollection('a', 'list');
     (first.records[0]?.value as { n: number }).n = 99;
@@ -72,7 +79,7 @@ describe.each<[string, () => Store]>([
   });
 
   test('changeRecords: read-modify-write, returns the new state', async () => {
-    const s = make();
+    const s = await withSpace();
     const out = await s.changeRecords('a', 'list', (c) => ({
       ...c,
       records: [...c.records, rec('x', 1)],
@@ -83,7 +90,7 @@ describe.each<[string, () => Store]>([
   });
 
   test('parallel changeRecords calls do not lose each other', async () => {
-    const s = make();
+    const s = await withSpace();
     await Promise.all(
       Array.from({ length: 10 }, (_, i) =>
         s.changeRecords('a', 'list', (c) => ({ ...c, records: [...c.records, rec(`k${i}`, i)] })),
@@ -93,7 +100,7 @@ describe.each<[string, () => Store]>([
   });
 
   test('a throwing fn changes nothing and the error reaches the caller', async () => {
-    const s = make();
+    const s = await withSpace();
     await s.writeCollection('a', 'list', { records: [rec('x', 1)] });
     await expect(
       s.changeRecords('a', 'list', () => {
@@ -167,6 +174,51 @@ describe('IndexedDB store', () => {
       },
     } as unknown as IDBFactory;
     await expect(createIdbStore({ factory }).listSpaces()).rejects.toBeInstanceOf(StoreBlocked);
+  });
+
+  test('a write for a space that is not on the device is dropped, also from another tab', async () => {
+    const factory = new IDBFactory();
+    const s = createIdbStore({ factory });
+    const other = createIdbStore({ factory }); // another tab or app on the same database
+    await s.putSpace(sp('a'));
+    await s.writeCollection('a', 'list', { records: [rec('k', 1)] });
+    await other.removeSpace('a');
+    // What a cycle or an action that was running at the leave does afterwards.
+    await s.writeCollection('a', 'list', { records: [rec('k', 2)] });
+    const returned = await s.changeRecords('a', 'stock', () => ({ records: [rec('m', 3)] }));
+    expect(returned.records).toEqual([rec('m', 3)]);
+    expect(await s.readCollection('a', 'list')).toEqual({ records: [] });
+    expect(await s.readCollection('a', 'stock')).toEqual({ records: [] });
+    // Joined again (the same secret gives the same id): it is written again.
+    await s.putSpace(sp('a'));
+    await s.writeCollection('a', 'list', { records: [rec('k', 4)] });
+    expect((await other.readCollection('a', 'list')).records).toEqual([rec('k', 4)]);
+  });
+
+  test('a space left while its cycle writes to the storage leaves no row behind', async () => {
+    const s = createIdbStore({ factory: new IDBFactory() });
+    const secret = newSecret();
+    const space = await deriveSpace(secret);
+    await s.putSpace({ id: space.id, secret, storage: sp('x').storage });
+    const now = (): string => '2026-11-22T10:00:00.000Z';
+    await localChange(s, space.id, 'list', now, () => ({ put: [{ key: 'k', value: 1 }] }));
+    const result = await syncCollection({
+      space,
+      collection: 'list',
+      store: s,
+      now,
+      adapter: {
+        read: () => Promise.resolve({ ok: true, missing: true }),
+        async write() {
+          // The person leaves the space while the cycle waits for the storage.
+          await s.removeSpace(space.id);
+          return { ok: true, etag: '"1"' };
+        },
+      },
+    });
+    expect(result.ok).toBe(true);
+    expect(await s.listSpaces()).toEqual([]);
+    expect(await s.readCollection(space.id, 'list')).toEqual({ records: [] });
   });
 });
 
