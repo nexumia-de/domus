@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "ajv": "8.20.0",
-    "fake-indexeddb": "6.2.8"
+    "fake-indexeddb": "6.2.9"
   },
   "exports": {
     "./core": "./src/core.ts",
