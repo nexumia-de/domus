@@ -2,7 +2,7 @@
 // family) or shipped (by id), written through the store and then shown in the cache. It does not
 // tell the whole screen (no `emit`, which would draw it anew and move the focus): the screen that
 // writes redraws its own part, and a list on screen beside it hears of the dish through
-// `onCookedChange`. The day is the device's calendar day at the app clock's instant (`localToday`),
+// `onCookedChange`. The day is the device's calendar day at the app clock's instant (`today`),
 // injected in tests.
 import {
   cookedDishes as cookedDishesOf,
@@ -12,7 +12,7 @@ import {
   type FavouriteOrigin,
 } from '@culina/engine';
 import { fail, type Result } from '../store/types';
-import { localToday, state } from './state';
+import { state, today } from './state';
 import { versionRecord } from './versions';
 
 /** The family of an own dish from any of its version ids; undefined for an id that is no dish. */
@@ -73,7 +73,7 @@ export const markCooked = async (
   if (state.store === undefined) return fail({ code: 'unavailable' });
   const dish = dishKey(origin, id);
   if (dish === undefined) return fail({ code: 'not-found' });
-  const date = localToday();
+  const date = today();
   if (cookedDishes()[origin].get(dish) === date) return { ok: true, date };
   if (origin === 'own') {
     const live = await state.store.get('dishes', dish);
