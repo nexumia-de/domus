@@ -994,9 +994,9 @@ and with an origin on 2026-11-28 (issue 43).
   a shipped dish), and "Cooked today" and "Clear" on the dish screen
   ([behaviour](behaviour.md#the-date-a-dish-was-cooked)). The day is the
   device's calendar day at the app clock's instant, in the device's time zone
-  (`localToday`): the cook's day, not the UTC day. **Open point:** the other
-  dates of the notebook (a version's `date`, a tasting note's, the stock's
-  "today") are still the UTC day; they are not changed by this record. A day
+  (`today`): the cook's day, not the UTC day. The other dates of the
+  notebook (a version's `date`, a tasting note's, a batch's `preparedOn`, the
+  stock's "today") read the same day since issue #147. A day
   already kept is not written again; an own dish whose first version is no
   longer live in the store (deleted in another tab) gets none.
 - **The store row keeps the instant of the last write.** Like every row,

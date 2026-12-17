@@ -32,7 +32,7 @@ export interface NotebookState {
   now: () => string;
   /**
    * The time zone of the device's calendar day (an IANA name); undefined is the device's own, as
-   * the browser reports it. Only the day a dish was cooked reads it (`localToday`); tests set it.
+   * the browser reports it. Every day the app writes or counts reads it (`today`); tests set it.
    */
   timeZone: string | undefined;
   newId: () => string;
@@ -75,17 +75,12 @@ export const sorted = <T extends { name: string }>(list: readonly T[]): T[] =>
   [...list].sort(byName);
 
 /**
- * The calendar day of the injected clock in UTC, `YYYY-MM-DD`: the day of a version, a tasting
- * note and the stock's days left. (An open point: it is not the device's day; see `localToday`.)
- */
-export const today = (): string => state.now().slice(0, 10);
-
-/**
  * The device's calendar day at the injected clock's instant, `YYYY-MM-DD`, in `state.timeZone`
- * (the device's zone unless a test sets one): the day a dish was cooked is the cook's day, so a
- * dish cooked at 00:30 in Berlin is kept on that day, not on the UTC day before.
+ * (the device's zone unless a test sets one): the day of a version, a tasting note, a batch made,
+ * the stock's days left and a dish cooked. A dish cooked or a batch made at 00:30 in Berlin is
+ * kept on that day, not on the UTC day before (issue #147).
  */
-export const localToday = (): string => localDayOf(state.now(), state.timeZone);
+export const today = (): string => localDayOf(state.now(), state.timeZone);
 
 /** Empties the cache and forgets the store (tests; a store that could not open). */
 export const reset = (): void => {
