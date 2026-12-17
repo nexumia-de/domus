@@ -880,13 +880,13 @@ no time, no list of earlier days and no count, so it is no food diary
 - **Delete and Undo**: deleting a dish removes its day with it; Undo brings
   both back.
 - **The day** is the device's calendar day at the app clock's instant, in
-  the device's time zone (`localToday`, `src/shared/day.ts`): a dish cooked
+  the device's time zone (`today`, `src/shared/day.ts`): a dish cooked
   at 00:30 in Berlin is kept on that day, one cooked at 23:30 in New York on
   that day, whatever the UTC day. (The first version of 2026-11-24 kept the
-  UTC day; found by the review in a browser at 00:30 Berlin.) **Open
-  point:** the other dates of the notebook (a version's date, a tasting
-  note's, the stock's "today") are still the UTC day (`today()`); they are
-  not changed here.
+  UTC day; found by the review in a browser at 00:30 Berlin.) Every other
+  date of the notebook (a version's date, a tasting note's, a batch made,
+  the stock's "today") is the same device day (`today()`) since issue #147;
+  until then it was the UTC day.
 - **A day without its dish is dropped** ("the date, no more"): it is not
   exported, "replace everything" keeps only the days of the dishes the
   notebook then has (with a file of any format; Undo of the replace brings
@@ -1633,7 +1633,7 @@ Since 2026-11-30 (issue 41). The table and its rules:
 - **Nothing is drawn** when nothing of the dish is harvested this month:
   there is no "out of season", and produce sold from store (potatoes in
   November) is not named.
-- **The month** is that of `localToday()`, the device's calendar day on
+- **The month** is that of `today()`, the device's calendar day on
   the app's clock; the line is drawn again with the page.
 - The line is text, no control, and is the same at 360 px and at desktop
   width.
@@ -2865,7 +2865,7 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   feel like: Without meat and fish". The section follows a change of the
   filter at once.
 - **Stable for the day**: the choice is seeded by the calendar day
-  (`localToday()`, the app's clock; the engine has none), the round and the
+  (`today()`, the app's clock; the engine has none), the round and the
   kind of idea (FNV-1a, `unit` in `ideas.ts`), so a reload, a visit to a dish
   and the way back show the same ideas. **"Other ideas"** (German "Andere
   Ideen") is the next round: it avoids the dishes of the round before where
