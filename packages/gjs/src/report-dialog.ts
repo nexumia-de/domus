@@ -153,7 +153,6 @@ export function showReportDialog(
   const formButton = new Gtk.Button({ label: t.openForm, hexpand: true });
   const sendButton = new Gtk.Button({ label: t.send, hexpand: true });
   for (const button of [formButton, sendButton]) {
-    button.add_css_class('pill');
     button.add_css_class('report-target');
     bar.append(button);
   }

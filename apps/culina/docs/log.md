@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): the stock is called "Stock" on the web and natively (was "What is there"), its link and the title of the tick screen "Tick what you have" (was "Tick what is there"; "Tick what is in stock" took two lines in the header at 360 px), the start of Cook "From stock"; a ticked thing "is in stock" (tick label, the native toasts, the native count "9 in stock", the lacking lines "200 g in stock, 300 g needed" and "Cream is in stock; how much is not known."), German "im Vorrat" (was "da"). German "Space" is "Raum" in the web app's Settings and the native Preferences. Staples keep their own words ("Always there", "It's there again"). E2E scripts and `test/cook-finder.test.ts` follow the new texts; headings named "Stock" are matched exactly, so "Tick what you have" is not taken for it. Texts in [behaviour](behaviour.md), [design](design.md) and [native app](native-linux.md).

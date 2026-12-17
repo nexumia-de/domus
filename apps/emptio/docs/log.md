@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): `dim-label` is `dimmed` (libadwaita 1.7) on the entry page and for bought entries in the list.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): German "Raum" / "Räume" instead of "Space" / "Spaces" in Settings, the KitchenOwl page, the unnamed space and the sync failure, on the web and natively, as Household says.

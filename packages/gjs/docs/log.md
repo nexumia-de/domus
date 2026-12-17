@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188): the button of the Create Space page (`spaces.ts`) and the two buttons of the Report a Problem dialog's bottom bar (`report-dialog.ts`) are no longer pills (toolkit adaptive rule 10); their size class keeps them 44 px high. No change to an export.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): the German shared texts say "Raum" / "Räume" instead of "Space" / "Spaces" (Preferences, Join, Create, Remove, the sync failure). No change to an export.

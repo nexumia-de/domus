@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the hint below "No drink matches" and "No bottle matches" reads "Try another word" / "Ein anderes Wort versuchen" without a trailing period (toolkit design P8); `dim-label` is `dimmed` (libadwaita 1.7) on the drink and bottles pages.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): "Can make" instead of "Makeable" (the tags, the filter chip "Can make now", the Stock summary "12 drinks you can make now", "Show drinks you can make", Buy Next's "nothing to unlock"); the spec screen's stock panel is "Stock" (was "What you have"); batches are "in stock" (was "at hand"). Native: "Bottles in stock", "Nothing in stock yet", "3 of 40 in stock", German "im Vorrat" (was "im Haus"), and "Raum" for "Space"; the list keeps its name "Bottles". Texts in [ui-strings](ui-strings.md), [browse](screens-browse.md), [stock](screens-stock-settings.md), [design](design.md), [native app](native-linux.md); e2e scripts and `test/stock-panel-vm.test.ts` follow.

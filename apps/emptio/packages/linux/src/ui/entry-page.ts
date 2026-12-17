@@ -61,7 +61,7 @@ export function entryPage(ui: Ui, id: string): Page {
         : `${origins} ${t.entry.boughtOn(when(entry.bought.at))}`,
     wrap: true,
     xalign: 0,
-    css_classes: ['dim-label', 'caption'],
+    css_classes: ['dimmed', 'caption'],
   });
 
   const remove = new Gtk.Button({

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
+
+- **Fix**: no bottom bar button of the native apps is a `pill` any more (toolkit adaptive rule 10): Culina's `barButton` and its Back and Next while cooking, the shared Create Space page (`packages/gjs/src/spaces.ts`) and the Report a Problem dialog (`report-dialog.ts`); they keep their 44 px (56 px while cooking). Mixtura's native hint "Try another word" has no trailing period (P8). `dim-label`, deprecated in libadwaita 1.7, is `dimmed` in all three native apps. New `npm run gtk-classes` (`scripts/check-gtk-classes.mjs`, in `npm run check` and CI's `root-checks`) fails on a deprecated class ([development](development.md#gtk-classes)). Logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
+
 ## 2026-12-07 (one word for one thing, issue 100)
 
 - **Creation**: [words](design.md#words), the glossary of what several apps show: space / Raum, storage / Speicher, stock / Vorrat, in stock / im Vorrat, can make / machbar, each with the spellings it replaces, and `npm run words` (`scripts/check-words.mjs`, in `npm run check` and CI's `root-checks`), which reads that table and fails when a string file still uses one ([development](development.md#words)). The texts follow it: German "Space" is "Raum" in Emptio (web and native), Culina (web and native), Mixtura's native app and the shared native pieces (`packages/gjs`); Culina's stock is "Stock" (was "What is there") on the web and natively; Mixtura says "Can make" (was "Makeable") and "in stock" (was "at hand", natively also "im Vorrat" for "im Haus"). The logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
