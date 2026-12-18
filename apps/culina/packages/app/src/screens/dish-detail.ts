@@ -40,7 +40,6 @@ import {
   getIngredient,
   headOfFamily,
   learnedSkills,
-  localToday,
   newId,
   saveRecord,
   stockOf,
@@ -188,7 +187,7 @@ const dishPage = (page: DishPage): HTMLElement => {
     const season = seasonLine(
       seasonNames(
         [...dish.components.flatMap((c) => c.lines), ...dish.slots],
-        monthOf(localToday()),
+        monthOf(today()),
         SEASONS,
         {
           parentOf: (id) => (getIngredient(id) ?? catalogueEntries().get(id))?.parentId,

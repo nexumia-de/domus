@@ -18,7 +18,7 @@ import {
   cookedDishes,
   getIngredient,
   listDishes,
-  localToday,
+  today,
   notebook,
   verdictOf,
 } from '../../notebook';
@@ -84,7 +84,7 @@ const seasonOfEntry = (day: string): ((entry: DishEntry) => string[]) => {
 /** The ideas for today as the notebook has them now. */
 const ideasNow = (round: number): Idea[] => {
   const filter = currentDishFilter();
-  const day = localToday();
+  const day = today();
   // "Without shopping" may give a frame another filling, so the entries are read after it, as the
   // list below does.
   const noShopping = filter.noShopping === true ? withoutShoppingNow() : undefined;
@@ -134,7 +134,7 @@ export const ideasSection = (): IdeasSection => {
   let ready = catalogueEntries().size > 0;
   const draw = (): void => {
     if (!ready) return;
-    const day = localToday();
+    const day = today();
     if (asked.day !== day) {
       asked.day = day;
       asked.round = 0;
