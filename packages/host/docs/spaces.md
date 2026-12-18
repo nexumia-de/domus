@@ -331,7 +331,9 @@ GNOME runtime is not tested).
   again.
 - `syncedAt` and the removal horizon use the **device clock**. A clock
   far in the future prunes markers early; stamps of records are protected
-  by `nextStamp`, `syncedAt` is not.
+  by `nextStamp`, `syncedAt` is not. A change is stamped after
+  `syncedAt` too, so a clock set back does not let the next cycle drop
+  it as removed elsewhere.
 - The record data is not validated beyond materia's rules; one collection
   is one file, read and written whole.
 - The loop's visibility and online rules are options; wiring them to

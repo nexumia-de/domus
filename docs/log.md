@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (CI timeouts of the native checks, issue 131)
+
+- **Update**: `emptio-linux-check`, `mixtura-linux-check` and `culina-linux-check` stop after 10 minutes (were 30). Their successful runs in the last 40 CI runs took 29-68 s (86 jobs, Actions API). The GJS smoke run inside them stops itself after 120 s ([gjs log](../packages/gjs/docs/log.md)).
+
 ## 2026-12-07 (one word for one thing, issue 100)
 
 - **Creation**: [words](design.md#words), the glossary of what several apps show: space / Raum, storage / Speicher, stock / Vorrat, in stock / im Vorrat, can make / machbar, each with the spellings it replaces, and `npm run words` (`scripts/check-words.mjs`, in `npm run check` and CI's `root-checks`), which reads that table and fails when a string file still uses one ([development](development.md#words)). The texts follow it: German "Space" is "Raum" in Emptio (web and native), Culina (web and native), Mixtura's native app and the shared native pieces (`packages/gjs`); Culina's stock is "Stock" (was "What is there") on the web and natively; Mixtura says "Can make" (was "Makeable") and "in stock" (was "at hand", natively also "im Vorrat" for "im Haus"). The logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
