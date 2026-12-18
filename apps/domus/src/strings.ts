@@ -46,6 +46,7 @@ export const stringsEn = {
     justNow: 'just now',
     minutes: (n: number) => `${n} min ago`,
     hours: (n: number) => `${n} h ago`,
+    locale: 'en-GB',
   },
   home: {
     title: 'Household',

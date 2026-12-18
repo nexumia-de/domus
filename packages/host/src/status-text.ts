@@ -14,15 +14,27 @@ export interface StatusWords {
   minutes: (n: number) => string;
   hours: (n: number) => string;
   failures: { other: string } & Record<string, string>;
+  /** The locale a date is said in after a day, the app's language: `en-GB`, `de-DE`. */
+  locale: string;
 }
 
-/** "just now", "5 min ago", "3 h ago", then the date. */
-export function ago(t: StatusWords, at: string, now: string): string {
+/** The words `ago` needs, so an app with words of its own (Household) can use it too. */
+export type AgoWords = Pick<StatusWords, 'justNow' | 'minutes' | 'hours' | 'locale'>;
+
+/**
+ * "just now", "5 min ago", "3 h ago", then the device's local day in the words' locale
+ * ("20 Nov 2026", "20. Nov. 2026"), never the ISO form or the UTC day.
+ */
+export function ago(t: AgoWords, at: string, now: string): string {
   const minutes = Math.floor((Date.parse(now) - Date.parse(at)) / 60_000);
   if (!(minutes >= 1)) return t.justNow;
   if (minutes < 60) return t.minutes(minutes);
   if (minutes < 24 * 60) return t.hours(Math.floor(minutes / 60));
-  return at.slice(0, 10);
+  return new Intl.DateTimeFormat(t.locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(at));
 }
 
 /** One line for a space; `online` is the host's word on the connection. */
