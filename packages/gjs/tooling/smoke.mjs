@@ -2,14 +2,21 @@
 // GJS against a fake GitHub on localhost. Needs `gjs` and the libsoup typelib
 // (docs/index.md). An app calls it with the name of the collection it keeps in a space.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MAIN, startFakeGithub } from '@nexumia-de/hospes/testing/fake-github';
 import { bundle } from './build.mjs';
 
-/** @param {{ collection: string }} options @returns {Promise<number>} the exit status */
-export async function runSmoke({ collection }) {
+// The smoke run takes a few seconds; a GJS that hangs is stopped after this long, so the
+// job names the hang instead of running into the job's own timeout (issue 131).
+const TIMEOUT_MS = 120_000;
+
+/**
+ * @param {{ collection: string, timeoutMs?: number }} options
+ * @returns {Promise<number>} the exit status
+ */
+export async function runSmoke({ collection, timeoutMs = TIMEOUT_MS }) {
   const work = mkdtempSync(join(tmpdir(), 'gjs-smoke-'));
   const fake = await startFakeGithub();
   let status;
@@ -29,10 +36,15 @@ export async function runSmoke({ collection }) {
         SMOKE_COLLECTION: collection,
       },
     });
+    const timer = setTimeout(() => {
+      console.log(`FAIL the GJS smoke run did not end within ${timeoutMs / 1000} s; stopped`);
+      gjs.kill('SIGKILL');
+    }, timeoutMs);
     status = await new Promise((done) => {
       gjs.on('error', () => done(1));
       gjs.on('exit', (code) => done(code ?? 1));
     });
+    clearTimeout(timer);
     const file = [...fake.files.values()][0];
     const sealed = file ? Buffer.from(file.content, 'base64').toString('utf8') : '';
     const clear = sealed.includes('Äpfel') || sealed === '';
@@ -43,7 +55,8 @@ export async function runSmoke({ collection }) {
     console.log(`ok   ${fake.log.length} requests reached the fake, ${others} with another token`);
     if (clear) status = 1;
     // The files hold the secret: nobody but the user may read them.
-    const mode = statSync(join(work, 'a', 'spaces.json')).mode & 0o777;
+    const spaces = join(work, 'a', 'spaces.json');
+    const mode = existsSync(spaces) ? statSync(spaces).mode & 0o777 : 0;
     console.log(
       `${mode === 0o600 ? 'ok  ' : 'FAIL'} the spaces file is private (${mode.toString(8)})`,
     );
