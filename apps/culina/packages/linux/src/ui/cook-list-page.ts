@@ -167,7 +167,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
     clear(results);
     // The quiet line takes no room when there is nothing to say.
     const noDates = useUpNote(cook.useUp) === 'no-dates';
-    if (noDates) note.append(text(s.cook.useUpNoDates, 'dim-label'));
+    if (noDates) note.append(text(s.cook.useUpNoDates, 'dimmed'));
     note.set_visible(noDates);
     if (cook.noStock) {
       // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.

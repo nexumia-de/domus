@@ -66,14 +66,12 @@ export function titled(title: string): { header: any; title: any } {
   return { header: new Adw.HeaderBar({ title_widget: widget }), title: widget };
 }
 
-/** A button of a bottom bar: a pill a finger can hit (at least 44 px high). */
+/** A button of a bottom bar: a plain button a finger can hit (at least 44 px high), never a pill. */
 export function barButton(label: string, suggested: boolean, run: () => void): any {
   const button = new Gtk.Button({
     label,
     hexpand: true,
-    css_classes: suggested
-      ? ['pill', 'suggested-action', 'culina-target']
-      : ['pill', 'culina-target'],
+    css_classes: suggested ? ['suggested-action', 'culina-target'] : ['culina-target'],
   });
   button.connect('clicked', run);
   return button;

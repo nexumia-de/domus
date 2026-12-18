@@ -71,7 +71,7 @@ export function stockPage(ui: Ui): Page {
     clear(body);
     if (query === '') {
       body.append(
-        new Gtk.Label({ label: t.stock.hint, wrap: true, xalign: 0, css_classes: ['dim-label'] }),
+        new Gtk.Label({ label: t.stock.hint, wrap: true, xalign: 0, css_classes: ['dimmed'] }),
       );
       const group = new Adw.PreferencesGroup({ title: t.stock.title });
       const names = [...at].map((id) => ({ id, name: ui.nameOf(id) }));
@@ -96,7 +96,7 @@ export function stockPage(ui: Ui): Page {
           label: t.stock.more(found.length - LIMIT),
           wrap: true,
           xalign: 0,
-          css_classes: ['dim-label'],
+          css_classes: ['dimmed'],
         }),
       );
     }

@@ -24,7 +24,7 @@ export const textsEn = {
     tagMissingMany: (n: number) => `Missing ${n}`,
     showMore: (n: number) => `Show ${n} more`,
     none: 'No drink matches',
-    noneHint: 'Try another word.',
+    noneHint: 'Try another word',
     nothingAtHand: 'Nothing in stock yet',
     nothingAtHandHint: 'Mark the bottles you have, and the drinks you can make show up here.',
     openBottles: 'Mark Bottles',
@@ -116,7 +116,7 @@ export const textsDe: Texts = {
     tagMissingMany: (n) => `${n} fehlen`,
     showMore: (n) => `${n} weitere zeigen`,
     none: 'Kein Drink passt',
-    noneHint: 'Ein anderes Wort versuchen.',
+    noneHint: 'Ein anderes Wort versuchen',
     nothingAtHand: 'Noch nichts im Vorrat',
     nothingAtHandHint:
       'Die Flaschen markieren, die du hast, und die Drinks, die du machen kannst, erscheinen hier.',
