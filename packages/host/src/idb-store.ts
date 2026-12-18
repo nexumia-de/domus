@@ -127,6 +127,17 @@ export function createIdbStore(options: IdbStoreOptions = {}): Store & { close()
     space,
     name: n,
   });
+  /**
+   * Runs `put` in the same transaction only while the space is on the device. A sync cycle or an
+   * action that was running when the person left the space (in this tab or another) would
+   * otherwise write its row again after `removeSpace`, and the row would stay with no space
+   * (docs/sync-orderings.md, spaces coming and going). The file store has the same guard.
+   */
+  const whileOnDevice = (tx: IDBTransaction, space: string, put: () => void): void => {
+    request(tx.objectStore('spaces').getKey(space), (key) => {
+      if (key !== undefined) put();
+    });
+  };
 
   return {
     listSpaces: () =>
@@ -160,16 +171,16 @@ export function createIdbStore(options: IdbStoreOptions = {}): Store & { close()
         ),
       ),
     writeCollection: (space, n, state) =>
-      run<undefined>(['collections'], 'readwrite', (tx) => {
-        tx.objectStore('collections').put(row(space, n, state));
+      run<undefined>(['spaces', 'collections'], 'readwrite', (tx) => {
+        whileOnDevice(tx, space, () => tx.objectStore('collections').put(row(space, n, state)));
       }),
     changeRecords: (space, n, fn) =>
-      run<CollectionState>(['collections'], 'readwrite', (tx, done, fail) => {
+      run<CollectionState>(['spaces', 'collections'], 'readwrite', (tx, done, fail) => {
         const store = tx.objectStore('collections');
         request(store.get([space, n]), (r) => {
           try {
             const next = fn(strip(r as CollectionRow | undefined));
-            store.put(row(space, n, next));
+            whileOnDevice(tx, space, () => store.put(row(space, n, next)));
             done(copyState(next));
           } catch (e) {
             fail(e);
