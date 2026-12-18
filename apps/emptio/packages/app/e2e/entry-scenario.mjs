@@ -195,6 +195,21 @@ export async function categoriesStage(run, { page }) {
   await said(page, t.categories.removed('Corner shop'));
   await ok(
     run,
+    'categories: after Remove the focus is on the row that took its place, not the page (issue 125)',
+    async () => {
+      await page.waitForFunction(
+        () =>
+          ![...document.querySelectorAll('.category-name')].some((n) =>
+            n.textContent.includes('Corner shop'),
+          ),
+      );
+      return page.evaluate(
+        () => document.activeElement?.matches('.categories .category-name') === true,
+      );
+    },
+  );
+  await ok(
+    run,
     'categories: the own category is removed, its entry stays on the list',
     async () => {
       await page.waitForFunction(

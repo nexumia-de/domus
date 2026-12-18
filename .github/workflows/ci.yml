@@ -341,7 +341,8 @@ jobs:
     needs: emptio-check
     if: needs.changes.outputs.emptio == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Runs take 29-68 s (issue 131); a hang stops here, not after 30 minutes.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
@@ -414,7 +415,8 @@ jobs:
     needs: mixtura-check
     if: needs.changes.outputs.mixtura == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Runs take 29-68 s (issue 131); a hang stops here, not after 30 minutes.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
@@ -487,7 +489,8 @@ jobs:
     needs: culina-check
     if: needs.changes.outputs.culina == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # Runs take 29-68 s (issue 131); a hang stops here, not after 30 minutes.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/native-linux-check
