@@ -3,6 +3,9 @@
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
+## 2026-12-17 (issue 147)
+
+- **Fixed** ([behaviour](behaviour.md#the-date-a-dish-was-cooked), [data model](data-model.md#date-a-dish-was-cooked)): "today" of the notebook was the UTC day of the app clock (`state.now().slice(0, 10)`), so from 00:00 to 01:00 (02:00 in summer) in Germany a batch made, a version, a tasting note and the stock's days left took yesterday. `today()` is now the device's calendar day (`localDayOf(state.now(), state.timeZone)`, as the day a dish was cooked already was); `localToday` is gone, its callers read `today()`. Row in [stock orderings](stock-orderings.md). New test `test/today-local.test.ts`: on 5279b9f four of its five tests fail (Berlin 00:30, Berlin summer 01:30, New York 23:30, a version made at 00:30 Berlin); the control at noon UTC passes before and after, as do the 15 tests of `notebook-cooked.test.ts`. Not proved: an injected clock and zone, not a real device; `e2e/meal-prep.mjs` run alone with `TZ=Asia/Tokyo` at 19:06 UTC (local day already the next): on 5279b9f "made today, prepared" and "stored with its place and date" fail, with the fix all 21 checks pass.
 
 ## 2026-12-07 (issue 100)
 

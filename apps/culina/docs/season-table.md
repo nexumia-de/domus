@@ -88,7 +88,7 @@ comes in, the engine has no clock), with vectors in
 The dish page of either origin shows, under the characters, one quiet
 line "In season now: Asparagus, Peas" with "The app's judgement, for
 Germany." ([behaviour](behaviour.md#in-season)). The month is the cook's
-calendar month (`localToday`, the app's clock).
+calendar month (`today`, the app's clock).
 
 ## Decided while building
 
