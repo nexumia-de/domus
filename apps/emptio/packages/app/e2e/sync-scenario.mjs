@@ -5,7 +5,7 @@
 // (its rate limits, its latency), two real devices, or a clock that differs between them.
 import { MAIN } from '@nexumia-de/hospes/testing/fake-github';
 import { everything, newDevice } from '@nexumia-de/hospes/testing/browser';
-import { add, ok, openApp, rowOf, rows } from './driver.mjs';
+import { add, goTo, ok, openApp, rowOf, rows } from './driver.mjs';
 
 const ADDRESS = 'me/household';
 const SYNC_WAIT_MS = 15_000;
@@ -204,6 +204,37 @@ export async function syncStage(run) {
     await waitInStep(run, a.page);
     return true;
   });
+
+  // Issue 125: B's Categories screen is drawn again by a cycle that brings A's change; the
+  // control that had the keyboard focus keeps it (a new node, the same category and part).
+  await goTo(b.page, '#/settings', t.settings.title);
+  await goTo(b.page, '#/categories', t.categories.title);
+  const held = b.page.locator('.categories [data-part="shown"]').first();
+  await held.focus();
+  const heldLabel = await held.getAttribute('aria-label');
+  await b.page.evaluate(() => {
+    document.activeElement.dataset.before = 'yes';
+  });
+  await add(a.page, t, 'Rye bread');
+  await a.page.waitForTimeout(3_000);
+  await waitInStep(run, a.page);
+  await ok(
+    run,
+    'sync: a cycle that redraws Categories keeps the focus on the same switch',
+    async () => {
+      await b.page.evaluate(() => window.dispatchEvent(new Event('online')));
+      await b.page.waitForFunction(() => !document.querySelector('[data-before]'), null, {
+        timeout: SYNC_WAIT_MS,
+      });
+      await waitInStep(run, b.page);
+      return b.page.evaluate(
+        (label) =>
+          document.activeElement?.getAttribute('data-part') === 'shown' &&
+          document.activeElement.getAttribute('aria-label') === label,
+        heldLabel,
+      );
+    },
+  );
 
   // An error: the header icon says so and a slim banner offers Retry; nothing else changes.
   fake.fail.status = 500;

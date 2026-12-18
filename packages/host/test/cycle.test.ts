@@ -261,6 +261,27 @@ describe('syncCollection', () => {
     expect(await a.live()).toEqual({ y: 'edited while away', z: 'untouched' });
   });
 
+  test('a change made with the clock behind the last cycle survives a prune elsewhere', async () => {
+    const adapter = fakeAdapter();
+    const a = device(adapter, { at: day(0) });
+    const b = device(adapter, { at: day(0) });
+    await a.put('x', 'removed elsewhere');
+    await a.sync();
+    await b.sync();
+    a.clock.at = day(10);
+    await a.sync(); // syncedAt is day 10
+    b.clock.at = day(20);
+    await b.remove('x');
+    await b.sync();
+    b.clock.at = day(111); // the marker is now older than 90 days and goes
+    expect(await b.sync()).toMatchObject({ ok: true, pruned: ['x'] });
+    a.clock.at = day(5); // the clock is set back behind syncedAt
+    await a.put('y', 'made while the clock was behind');
+    const result = await a.sync();
+    expect(result).toMatchObject({ ok: true, expired: ['x'] });
+    expect(await a.live()).toEqual({ y: 'made while the clock was behind' });
+  });
+
   test('adapter failures are returned unchanged', async () => {
     const adapter = fakeAdapter();
     const a = device(adapter);
