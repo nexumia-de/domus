@@ -36,7 +36,7 @@ export {
   untick,
 } from './stock';
 export type { GoneStaple, StockUndo } from './stock';
-export { localToday, subscribe, today } from './state';
+export { subscribe, today } from './state';
 export * from './versions';
 export {
   makeVariation,
