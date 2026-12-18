@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (a change with the clock behind the last cycle, issue 189)
+
+- **Update**: [spaces](spaces.md#limits), [orderings](sync-orderings.md#clocks): `localChange` stamps a change after the newest record and after the collection's `syncedAt`. Before, a change made with the clock set behind the last cycle had a stamp not later than `syncedAt`, and once another device had pruned removal markers (`prunedBefore` later than `syncedAt`) the stale device rule dropped it as removed elsewhere. Exports unchanged. Test: `test/cycle.test.ts` › 'a change made with the clock behind the last cycle survives a prune elsewhere' (injected clock, fake storage; no real device).
+
 ## 2026-12-07 (set up sync, issue 97)
 
 - **Update**: [frame](frame.md): `createSyncIndicator` takes `setUp` (`{ label, href }`), `syncNow` and `go`, and calls `say(text, action)`: the details of a space on this device only offer Set up sync, which opens Household's Connect a storage of the space, never Sync now; other states offer the app's `syncNow` if given. New exports: `detailsAction` (`DetailsAction`), `syncEn`, `syncDe` (`SyncTexts`) from `./frame`; `householdHref` (`HouseholdPage`) from the main entry, which replaces Emptio's (`env.ts`) and Mixtura's (`household.ts`) copies and Culina's two inline addresses. **Changed**: `say` gets a second argument; an app that ignored it showed no action before and still does. Tests: `test/frame.test.ts` › `detailsAction` (2), `test/household.test.ts` (1); the toast's action and its target in Emptio's, Mixtura's and Culina's browser checks (Chromium only; no device).
