@@ -10,7 +10,7 @@ import { techniques } from '../classics/content';
 import { currentLang } from '../classics/lang';
 import { cookedDaysByKey } from '../dishes/cooked-days';
 import { withoutShoppingNow } from '../dishes/without-shopping';
-import { cookedByFamily, cookedDishes, listDishes, localToday } from '../notebook';
+import { cookedByFamily, cookedDishes, listDishes, today } from '../notebook';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
 import { pageHead } from '../shell/page-head';
@@ -157,9 +157,9 @@ export const varietyScreen = (): HTMLElement => {
   screen.append(notebookTabs('variety'));
   const filter = currentDishFilter();
   const staples = filter.noShopping === true ? withoutShoppingNow() : undefined;
-  const today = localToday();
+  const day = today();
   const days = cookedDaysByKey(listDishes(), cookedByFamily(), cookedDishes().shipped);
-  const variety = varietyOf(varietyDishes(practisingDishes(), days, filter, staples), today);
+  const variety = varietyOf(varietyDishes(practisingDishes(), days, filter, staples), day);
   screen.append(el('p', 'note-quiet', t.intro), ...filterLine(filter));
   if (!variety.cooked) {
     const none = isEmptyFilter(filter) ? t.emptyNone : t.emptyFiltered;
@@ -179,7 +179,7 @@ export const varietyScreen = (): HTMLElement => {
       t.longIntro,
       all.map((kind) => ({
         kind,
-        list: longList(kind, variety[kind.key].notForLong, today, lang),
+        list: longList(kind, variety[kind.key].notForLong, day, lang),
       })),
       t.longNone,
     ),

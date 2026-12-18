@@ -12,7 +12,6 @@ import {
   cookedOn,
   getDish,
   headOfFamily,
-  localToday,
   markCooked,
   newId,
   removeFamily,
@@ -95,10 +94,10 @@ describe('the day a dish was cooked', () => {
     await markCooked('own', DISH);
     const removed = await removeFamily('dishes', DISH);
     if (!removed.ok) throw new Error(removed.error.code);
-    expect(removed.removed.cooked?.date).toBe(localToday());
+    expect(removed.removed.cooked?.date).toBe(today());
     expect(cookedByFamily().has(DISH)).toBe(false);
     expect((await restoreFamily(removed.removed)).ok).toBe(true);
-    expect(cookedOn('own', DISH)).toBe(localToday());
+    expect(cookedOn('own', DISH)).toBe(today());
   });
 
   test('control: deleting a dish never cooked works as before and brings back no day', async () => {
@@ -114,7 +113,7 @@ describe('the day a dish was cooked', () => {
     const { factory } = await startWithStock();
     await markCooked('own', DISH);
     await startWithStock({ factory, examples: false });
-    expect(cookedOn('own', DISH)).toBe(localToday());
+    expect(cookedOn('own', DISH)).toBe(today());
   });
 
   test('a store that refuses the write keeps the day as it was and says why', async () => {
