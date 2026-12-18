@@ -140,6 +140,11 @@ Remove): one control column (one grid for all rows), so long and short
 names give rows of one height and every pencil stands in one column (as
 the native page, which keeps its pencil button and has the same bin). A starting category that is as shipped again has no record.
 Entries of a hidden or removed category are listed under Other.
+The rows are drawn again on every change of the app's state (a change
+here, a cycle, its status); the control that had the keyboard focus gets
+it back (the same part of the same category). When that category is gone
+(removed here or on another device), the row that takes its place gets
+the focus, the add field when no row is left (issue 125).
 
 # Settings
 
