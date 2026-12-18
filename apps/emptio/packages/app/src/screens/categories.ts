@@ -147,14 +147,25 @@ export function categoriesScreen(ctx: Ctx): Screen {
         ? { id: was.category, part: was.part }
         : undefined);
     refocus = undefined;
+    // The place of the focused row, for a category that is gone after the redraw (removed here
+    // or on another device): the row that takes its place gets the focus (issue 125).
+    const place = keep === undefined ? -1 : rowIndexOf(keep.id);
     const categories = categoriesOf(app.state().changes, ctx.lang, t.categories.unnamed);
     list.replaceChildren(...categories.map(row));
     if (keep === undefined) return;
-    list
-      .querySelector<HTMLElement>(
-        `[data-category="${CSS.escape(keep.id)}"][data-part="${keep.part}"]`,
-      )
-      ?.focus();
+    const same = list.querySelector<HTMLElement>(
+      `[data-category="${CSS.escape(keep.id)}"][data-part="${keep.part}"]`,
+    );
+    if (same !== null) return same.focus();
+    const rows = list.querySelectorAll<HTMLElement>('[data-part="name"]');
+    (rows[Math.min(place, rows.length - 1)] ?? name).focus();
+  }
+
+  /** The position of a category's row in the list as drawn; -1 when it has none. */
+  function rowIndexOf(id: string): number {
+    return [...list.querySelectorAll<HTMLElement>('[data-part="name"]')].findIndex(
+      (control) => control.dataset.category === id,
+    );
   }
 
   const name = h('input', {
