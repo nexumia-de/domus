@@ -31,7 +31,9 @@ input of the running app.
 `npm run smoke -w @<app>/linux` needs `gjs` and the libsoup typelib.
 The Node side starts the fake GitHub and the GJS side talks to it, so
 the run covers libsoup, the Web Crypto subset, GIO files and the sync
-cycle in the real runtime.
+cycle in the real runtime. A GJS run that has not ended after 120 s is
+stopped and fails the check, so a hang names this step instead of
+running into the job's timeout.
 
 # Broadway
 
