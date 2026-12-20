@@ -14,9 +14,9 @@ export const appStrings = {
   skipToContent: 'Skip to content',
   nav: {
     label: 'Main',
-    cook: 'Cook',
-    notebook: 'Notebook',
-    ratios: 'Ratios',
+    today: 'Today',
+    dishes: 'Dishes',
+    mine: 'Mine',
     settings: 'Settings',
   },
   screens: {
@@ -74,6 +74,8 @@ export const appStrings = {
   },
   notebook: {
     sectionsLabel: 'Parts of the Notebook',
+    /** The tab of the notebook's own dishes; "Dishes" is the navigation entry of the one list. */
+    tabDishes: 'My dishes',
     searchLabel: 'Search by name',
     /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
     groupOwn: 'In my notebook',
@@ -230,7 +232,7 @@ export const appStrings = {
     favouriteAdded: 'Added to favourites.',
     favouriteRemoved: 'Removed from favourites.',
     /** Under the dish's quiet line until the star is tapped: what the star is for, apart from "Copy to my notebook". */
-    favouriteHint: 'The star marks a favourite for Cook.',
+    favouriteHint: 'The star marks a favourite.',
     originOwn: 'In my notebook',
     originShipped: 'Shipped with the app',
     fromStock: (name: string): string => `From stock: ${name}`,
@@ -289,6 +291,8 @@ export const appStrings = {
       `No combination of your components was like that in ${tries} tries by chance (of ${total}).`,
   },
   ratios: {
+    /** The link to the ratios among the other things in Mine. */
+    tools: 'Tools',
     searchLabel: 'Search by name',
     listLabel: 'All ratios',
     unknownRatio: 'That ratio is not in the list.',

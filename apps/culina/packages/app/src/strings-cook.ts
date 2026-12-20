@@ -17,7 +17,11 @@ const MONTHS = [
 
 export const cookStrings = {
   /** The navigation entry and the h1 of the one list (docs/decisions/cook-screen.md). */
-  title: 'Cook',
+  title: 'Today',
+  /** The title of the one list of dishes, the navigation entry Dishes. */
+  listTitle: 'Dishes',
+  /** On Today, under the ideas: the way to the whole list. */
+  allDishes: 'All dishes',
   /** The switch of the one list: only the dishes the stock covers. */
   haveLabel: 'Only with what I have',
   /** The order of the one list. */
@@ -57,7 +61,7 @@ export const cookStrings = {
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */
   tabStock: 'Stock',
-  backToCook: 'Back to Cook',
+  backToCook: 'Back to Today',
   /** "As of 18 Nov 2026": the day the ranking was made for, `YYYY-MM-DD` in. */
   asOf: (date: string): string => {
     const [y, m, d] = date.split('-').map(Number);

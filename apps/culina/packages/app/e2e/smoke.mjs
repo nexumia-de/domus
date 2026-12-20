@@ -6,23 +6,23 @@ import { check, watch } from './harness.mjs';
 // (docs/decisions/cook-screen.md); Settings is the gear in the header at every width.
 const ROUTES = ['start', 'classics', 'ratios', 'components', 'dishes', 'cook', 'stock', 'settings'];
 const NAMES = {
-  start: 'Cook',
-  classics: 'Cook',
-  ratios: 'Ratios',
-  components: 'Notebook',
-  dishes: 'Notebook',
-  cook: 'Cook',
-  stock: 'Cook',
+  start: 'Today',
+  classics: 'Dishes',
+  ratios: 'Mine',
+  components: 'Mine',
+  dishes: 'Mine',
+  cook: 'Today',
+  stock: 'Mine',
   settings: 'Settings',
 };
 const HEADINGS = {
-  start: 'Cook',
+  start: 'Today',
   ratios: 'Ratios',
   components: 'Components',
   dishes: 'Dishes',
-  cook: 'Cook',
+  cook: 'Today',
   settings: 'Settings',
-  classics: 'Cook',
+  classics: 'Dishes',
   stock: 'Stock',
 };
 
@@ -138,7 +138,8 @@ const shellAt = async (browser, origin, width, height) => {
     ring.style !== 'none' && ring.width >= 3,
     `${width}px: visible focus ring on "${ring.text}"`,
   );
-  // Skip link, the gear (in the header at every width), then Cook and the Notebook.
+  // Skip link, the gear (in the header at every width), then Today, Dishes and Mine.
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
@@ -152,7 +153,7 @@ const shellAt = async (browser, origin, width, height) => {
   check(true, `${width}px: browser back returns to Ratios (one back stack)`);
 
   await page.goto(`${origin}/?no-sw#/nope`);
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
   check(page.url().endsWith('#/cook'), `${width}px: unknown route becomes #/cook`);
 
   check(
@@ -222,7 +223,7 @@ const offline = async (browser, origin, label) => {
   const problems = watch(context, new URL(origin).origin);
   const page = await context.newPage();
   await page.goto(origin);
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
   await controlled(page);
   check(true, `${label}: the service worker controls the page`);
   const names = await page.evaluate(() => caches.keys());
@@ -232,8 +233,8 @@ const offline = async (browser, origin, label) => {
   );
   await context.setOffline(true);
   await page.reload();
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
-  await page.getByRole('navigation').getByRole('link', { name: 'Notebook' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
+  await page.getByRole('navigation').getByRole('link', { name: 'Mine' }).click();
   await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
   await page.getByRole('link', { name: 'Dishes', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Dishes' }).waitFor();

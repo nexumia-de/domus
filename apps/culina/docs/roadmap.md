@@ -20,6 +20,14 @@ app and finds quickly what they want to cook or can cook; since
 wants to get better at cooking and more varied, and keeps no inventory
 but the staples.
 
+# Useful first, next
+
+Decided on 2026-12-20 ([useful first](decisions/useful-first.md)): a cook
+always knows what to cook. Built: provenance one tap down, the navigation
+Today / Dishes / Mine. Planned in order: cooking mode (timers, mise en place,
+cues, rescue), choosing (one main idea, craving chips, more ideas, "this can
+become"), Cooking now from curated affinities, a learning path.
+
 # The daily flow, next
 
 Decided on 2026-11-28 ([daily flow](decisions/daily-flow.md)); the order

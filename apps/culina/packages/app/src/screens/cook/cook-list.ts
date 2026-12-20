@@ -1,7 +1,6 @@
-// Cook (docs/decisions/cook-screen.md): the one screen for "what do I cook". Today's ideas on top
-// (./ideas.ts), then the one list of every
-// dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up
-// first" (../dish-list.ts); the way to the stock; and "Start from one ingredient", which opens
+// Today (docs/decisions/useful-first.md, route #/cook): the one screen for "what do I cook". "Cooking
+// now", the way to the stock and today's ideas (./ideas.ts); the one list of every dish moved to
+// Dishes (./browse-screen.ts, #/browse); and "Start from one ingredient", which opens
 // #/cook/<id>/with (./cook-screen.ts). The old addresses #/start and #/cook/use-up lead here
 // (`cookRedirect` in ./redirect.ts, handed to the router in main.ts; #/start is no route and opens
 // the default).
@@ -10,7 +9,6 @@ import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { notebookSource } from '../../cook/source';
-import { dishList } from '../dish-list';
 import { storeText } from '../editor/store-text';
 import { staplesOffer } from '../stock/staples';
 import { ideasSection } from './ideas';
@@ -44,14 +42,9 @@ export const cookListScreen = (): HTMLElement => {
   // Today's ideas, with no input; the one dish filter narrows them, so a change of it draws them again.
   const ideas = problem === undefined ? ideasSection() : undefined;
   if (ideas !== undefined) section.append(ideas.element);
-  section.append(
-    dishList({
-      screen: 'cook',
-      listLabel: strings.browse.startListLabel,
-      empty: [el('p', 'empty', strings.empty.dishes)],
-      ...(ideas === undefined ? {} : { onFilterChange: ideas.redraw }),
-    }),
-  );
+  const all = el('a', 'btn quiet cook-all-dishes', t.allDishes);
+  all.href = hashFor('browse');
+  section.append(all);
   if (problem === undefined) {
     const ticked = new Set(
       notebookSource()

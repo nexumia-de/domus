@@ -45,6 +45,7 @@ export const classicsStringsDe: typeof classicsStrings = {
   seasonNow: (names: string): string => `Hat jetzt Saison: ${names}`,
   seasonBasis: 'Einschätzung der App, für Deutschland.',
   sourceHeading: 'Quelle',
+  aboutHeading: 'Über dieses Rezept',
   // The year only once: some titles end with the imprint and its year already.
   sourceLine: (author: string, title: string, year: number): string =>
     `${title}`.includes(`${year}`) ? `${author}, ${title}` : `${author}, ${title}, ${year}`,

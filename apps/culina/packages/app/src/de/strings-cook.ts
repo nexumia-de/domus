@@ -18,7 +18,9 @@ const MONTHS = [
 ] as const;
 
 export const cookStringsDe: typeof cookStrings = {
-  title: 'Kochen',
+  title: 'Heute',
+  listTitle: 'Gerichte',
+  allDishes: 'Alle Gerichte',
   haveLabel: 'Nur mit dem, was da ist',
   orderLabel: 'Reihenfolge',
   orderName: 'Nach Name',
@@ -45,7 +47,7 @@ export const cookStringsDe: typeof cookStrings = {
   ideaCloseLike: (name: string, shared: string): string => `Ähnlich wie „${name}“: ${shared}`,
   ideaSeasonNames: (names: string): string => `Hat Saison: ${names}`,
   tabStock: 'Vorrat',
-  backToCook: 'Zurück zu Kochen',
+  backToCook: 'Zurück zu Heute',
   asOf: (date: string): string => {
     const [y, m, d] = date.split('-').map(Number);
     return `Stand ${d}. ${MONTHS[(m ?? 1) - 1]} ${y}`;

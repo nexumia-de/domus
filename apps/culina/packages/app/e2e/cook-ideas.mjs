@@ -151,8 +151,8 @@ export const cookIdeas = async (browser, server) => {
     check(
       season?.kind === t.kinds.season &&
         t.season.test(season.reason ?? '') &&
-        season.basis === t.basis,
-      `${label}: the season row names the produce and whose judgement it is (${season?.reason})`,
+        season.basis === undefined,
+      `${label}: the season row names the produce and carries no line about whose judgement it is (${season?.reason})`,
     );
     check(
       (await page.locator('.cook-ideas-filter').isHidden()) === true,

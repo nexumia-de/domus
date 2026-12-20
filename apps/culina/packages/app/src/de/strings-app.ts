@@ -17,9 +17,9 @@ export const appStringsDe: typeof appStrings = {
   skipToContent: 'Zum Inhalt springen',
   nav: {
     label: 'Hauptmenü',
-    cook: 'Kochen',
-    notebook: 'Notizbuch',
-    ratios: 'Verhältnisse',
+    today: 'Heute',
+    dishes: 'Gerichte',
+    mine: 'Meins',
     settings: 'Einstellungen',
   },
   screens: {
@@ -79,6 +79,7 @@ export const appStringsDe: typeof appStrings = {
     starch: 'eine Stärkebeilage',
   },
   notebook: {
+    tabDishes: 'Meine Gerichte',
     sectionsLabel: 'Teile des Notizbuchs',
     searchLabel: 'Nach Namen suchen',
     /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
@@ -231,7 +232,7 @@ export const appStringsDe: typeof appStrings = {
     favouriteRemove: 'Aus den Favoriten entfernen',
     favouriteAdded: 'Zu den Favoriten hinzugefügt.',
     favouriteRemoved: 'Aus den Favoriten entfernt.',
-    favouriteHint: 'Der Stern: Favorit für Kochen.',
+    favouriteHint: 'Der Stern markiert einen Favoriten.',
     originOwn: 'In meinem Notizbuch',
     originShipped: 'Mit der App geliefert',
     fromStock: (name: string): string => `Aus dem Vorrat: ${name}`,
@@ -291,6 +292,7 @@ export const appStringsDe: typeof appStrings = {
       `In ${tries} Würfen war keine Zusammenstellung deiner Komponenten so (von ${total}).`,
   },
   ratios: {
+    tools: 'Werkzeuge',
     searchLabel: 'Nach Namen suchen',
     listLabel: 'Alle Verhältnisse',
     unknownRatio: 'Dieses Verhältnis steht nicht in der Liste.',

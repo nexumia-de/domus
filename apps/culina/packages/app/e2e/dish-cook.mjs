@@ -142,8 +142,9 @@ const sameScreen = async (page) => {
   const label = '360px dish screen of an own dish';
   await page.getByRole('heading', { level: 1, name: 'Kit plate' }).waitFor();
   check(
-    (await page.locator('.dish-quiet').innerText()).includes('In my notebook'),
-    `${label}: the quiet line names the origin (${await page.locator('.dish-quiet').innerText()})`,
+    (await page.locator('.source-block').textContent()).includes('In my notebook') &&
+      !(await page.locator('.dish-quiet').innerText()).includes('In my notebook'),
+    `${label}: the origin is under About this recipe, not in the quiet line`,
   );
   const groups = await page.locator('.recipe-block').first().locator('h3').allInnerTexts();
   check(

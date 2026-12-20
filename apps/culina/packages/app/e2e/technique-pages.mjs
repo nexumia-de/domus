@@ -27,7 +27,7 @@ const TEXT = {
     unknown: 'There is no technique with that address.',
     learned: 'Learned',
     more: (name) => `More about ${name}`,
-    ratios: 'Ratios',
+    ratios: 'Mine',
   },
   de: {
     list: 'Techniken',
@@ -42,7 +42,7 @@ const TEXT = {
     unknown: 'Unter dieser Adresse gibt es keine Technik.',
     learned: 'Gelernt',
     more: (name) => `Mehr zu: ${name}`,
-    ratios: 'Verhältnisse',
+    ratios: 'Meins',
   },
 };
 
@@ -113,7 +113,7 @@ export const techniquePages = async (browser, server) => {
     check(
       (await page.locator('nav .fr-nav-link[aria-current="page"]:visible').first().innerText()) ===
         t.ratios,
-      `${label}: the page stands under Ratios`,
+      `${label}: the page stands under Mine`,
     );
     await layout(page, `${label}, knife cuts`);
 

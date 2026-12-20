@@ -78,7 +78,10 @@ const NAV_FROM_KEY = 'navFrom';
 const navFromOf = (state: unknown): NavEntry | undefined => {
   if (state === null || typeof state !== 'object') return undefined;
   const from: unknown = (state as Record<string, unknown>)[NAV_FROM_KEY];
-  return from === 'cook' || from === 'notebook' || from === 'ratios' ? from : undefined;
+  // Entries of an older version named the three destinations Cook, Notebook, Ratios.
+  if (from === 'cook') return 'dishes';
+  if (from === 'notebook' || from === 'ratios') return 'mine';
+  return from === 'today' || from === 'dishes' || from === 'mine' ? from : undefined;
 };
 
 /** Notes the destination in the current history entry's state, keeping what the state holds. */

@@ -47,6 +47,8 @@ export const classicsStrings = {
   seasonNow: (names: string): string => `In season now: ${names}`,
   seasonBasis: 'The app’s judgement, for Germany.',
   sourceHeading: 'Source',
+  /** The one closed disclosure at the end of a dish page: where it comes from and who made it. */
+  aboutHeading: 'About this recipe',
   // The year only once: some titles end with the imprint and its year already.
   sourceLine: (author: string, title: string, year: number): string =>
     `${title}`.includes(`${year}`) ? `${author}, ${title}` : `${author}, ${title}, ${year}`,

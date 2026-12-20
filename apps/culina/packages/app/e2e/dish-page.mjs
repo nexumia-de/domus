@@ -12,14 +12,14 @@ const TEXT = {
     locale: 'en-US',
     onion: /^Onions?$/,
     copy: 'Copy to my notebook to change it',
-    hint: 'The star marks a favourite for Cook.',
+    hint: 'The star marks a favourite.',
     back: 'Back to the list',
   },
   de: {
     locale: 'de-DE',
     onion: /^Zwiebeln?$/,
     copy: 'In mein Notizbuch kopieren, um es zu ändern',
-    hint: 'Der Stern: Favorit für Kochen.',
+    hint: 'Der Stern markiert einen Favoriten.',
     back: 'Zurück zur Liste',
   },
 };
@@ -69,7 +69,8 @@ export const dishPage = async (browser, server) => {
         `${label}: no amount says pcs or an exact count in brackets`,
       );
       check(
-        (await page.locator('.favourite-status').innerText()) === t.hint &&
+        (await page.locator('.favourite-status').innerText()) === '' &&
+          (await page.locator('.source-block').textContent()).includes(t.hint) &&
           (await page.getByRole('button', { name: t.copy }).count()) === 1,
         `${label}: the star says what it is for, the button says it copies`,
       );

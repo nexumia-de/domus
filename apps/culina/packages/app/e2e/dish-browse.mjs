@@ -59,7 +59,7 @@ export const dishBrowse = async (browser, server) => {
   await seed(page, origin);
 
   // Cook: both origins in one list, by name.
-  await openWith(page, origin, 'cook');
+  await openWith(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   check(
     await page.evaluate(() => document.activeElement === document.body),
@@ -83,10 +83,10 @@ export const dishBrowse = async (browser, server) => {
     .locator('.dish-row', { hasText: PAN.name.en })
     .locator('.entry-meta')
     .innerText();
-  // The course is the heading of the row's group; the row says cuisine and origin.
+  // The course is the heading of the row's group; the row says the cuisine, and no origin for a shipped dish.
   check(
-    panMeta === 'German · Shipped',
-    `${label}: a shipped row says cuisine and origin under its course's heading (${panMeta})`,
+    panMeta === 'German',
+    `${label}: a shipped row says only the cuisine under its course's heading (${panMeta})`,
   );
   check(
     (await page.getByLabel('What it is like').count()) === 1 &&
@@ -95,10 +95,10 @@ export const dishBrowse = async (browser, server) => {
   );
   check(
     (await page.locator('.section-tabs').count()) === 0 &&
-      (await page.getByRole('link', { name: 'Stock', exact: true }).count()) === 1,
-    `${label}: Cook is one screen, with the way to the stock`,
+      (await page.getByRole('link', { name: 'Stock', exact: true }).count()) === 0,
+    `${label}: Dishes is one screen of the list; the way to the stock is on Today`,
   );
-  await layout(page, 'Cook');
+  await layout(page, 'Dishes');
 
   // Each choice narrows.
   await choose(page, 'From', { label: 'Mine' });
@@ -178,26 +178,24 @@ export const dishBrowse = async (browser, server) => {
     `${label}: the choice survives a reload (${await names(page)})`,
   );
   await openWith(page, origin, 'start');
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
+  check(hashOf(page) === '#/cook', `${label}: #/start is Today (${hashOf(page)})`);
+  await openWith(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   check(
-    hashOf(page) === '#/cook' &&
-      (await page.getByLabel('Cuisine', { exact: true }).inputValue()) === 'de' &&
+    (await page.getByLabel('Cuisine', { exact: true }).inputValue()) === 'de' &&
       same(await names(page), [PAN.name.en]),
-    `${label}: #/start is Cook with the same choice and list (${hashOf(page)}: ${await names(page)})`,
+    `${label}: Dishes keeps the same choice and list (${hashOf(page)}: ${await names(page)})`,
   );
   await choose(page, 'Cuisine', { label: 'Any cuisine' });
+  await closeSheet(page);
+  await openWith(page, origin, 'start');
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
   // The first screen of Cook as it opens (issue 102): "Cooking now" and "Stock" in one row,
   // the staples offer in one line, then the search and the Filter button in one row; the filter's
   // controls are in the sheet. The first dish (an idea for today, else the first row of the list)
   // starts in the upper half of the screen, with the one-time staples offer still showing.
-  const sheet = page.locator('dialog.filter-sheet');
-  await closeSheet(page);
-  check(
-    !(await sheet.evaluate((d) => d.open)),
-    `${label}: the sheet is closed before the first screen is measured`,
-  );
-  const firstDish = page.locator('.idea-row, .dish-row').first();
+  const firstDish = page.locator('.idea-row, .cooking-entry').first();
   const top = await firstDish.boundingBox();
   const height = page.viewportSize()?.height ?? 0;
   const bar = await page.locator('.app-nav').boundingBox();
@@ -230,7 +228,7 @@ export const dishBrowse = async (browser, server) => {
     (await page.getByRole('button', { name: 'Copy to my notebook to change it' }).count()) === 1,
     `${label}: the shipped dish's screen offers Copy to my notebook`,
   );
-  await openWith(page, origin, 'cook');
+  await openWith(page, origin, 'browse');
   check(same(await names(page), ALL), `${label}: back on Cook, every dish again`);
 
   // A shipped row opens the classic.
@@ -240,7 +238,7 @@ export const dishBrowse = async (browser, server) => {
 
   // The old addresses of the classics: the list with their filter, no new history entry.
   await page.evaluate(() => (location.hash = '#/classics/de'));
-  await page.waitForFunction(() => location.hash === '#/cook');
+  await page.waitForFunction(() => location.hash === '#/browse');
   await page.locator('.dish-row').first().waitFor();
   check(
     same(await names(page), [PAN.name.en]) &&
@@ -251,7 +249,7 @@ export const dishBrowse = async (browser, server) => {
   await page.waitForFunction((id) => location.hash === `#/classic/${id}`, SECOND.id);
   check(true, `${label}: the old address left no history entry of its own`);
   await openWith(page, origin, 'classics');
-  await page.waitForFunction(() => location.hash === '#/cook');
+  await page.waitForFunction(() => location.hash === '#/browse');
   check(
     same(await names(page), [PAN.name.en, SECOND.name.en].sort()),
     `${label}: #/classics is every shipped dish (${await names(page)})`,
@@ -270,7 +268,7 @@ export const backToList = async (browser, origin) => {
   const problems = watch(context, origin);
   const page = await context.newPage();
   await seed(page, origin);
-  await openWith(page, origin, 'cook');
+  await openWith(page, origin, 'browse');
   await choose(page, 'Course', { label: 'Main course' });
   await page.getByLabel('Without meat and fish').check();
   const before = await page.evaluate(() => localStorage.getItem('culina.dishes'));
@@ -285,11 +283,11 @@ export const backToList = async (browser, origin) => {
   );
   await back.click();
   await page
-    .getByRole('heading', { level: 1, name: 'Cook', exact: true })
+    .getByRole('heading', { level: 1, name: 'Dishes', exact: true })
     .waitFor({ timeout: 5000 })
     .catch(() => undefined);
   check(
-    hashOf(page) === '#/cook',
+    hashOf(page) === '#/browse',
     `${where}: back from a shipped dish is Cook again (${hashOf(page)})`,
   );
   check(
@@ -307,14 +305,14 @@ export const backToList = async (browser, origin) => {
   await page.locator('header a[aria-label="Back to the list"]:visible').click();
   await page.waitForFunction(() => location.hash !== '' && !location.hash.startsWith('#/dishes/'));
   check(
-    hashOf(page) === '#/cook',
+    hashOf(page) === '#/browse',
     `${where}: back from an own dish is Cook again (${hashOf(page)})`,
   );
   // Opened from its own address (no list before it): the way back is the one list, Cook.
   await openWith(page, origin, `classic/${PAN.id}`);
   const href = await page.locator('header a[aria-label="Back to the list"]').getAttribute('href');
   check(
-    href === '#/cook',
+    href === '#/browse',
     `${where}: without a list before it, the way back of a shipped dish is Cook (${href})`,
   );
   const toClassics = await page.evaluate(() =>
@@ -337,7 +335,7 @@ export const fits = async (browser, origin) => {
     // The example data is added in English; the language is then set as the setting does.
     await seed(page, origin);
     await page.evaluate((l) => localStorage.setItem('culina.lang', l), lang);
-    await openWith(page, origin, 'cook');
+    await openWith(page, origin, 'browse');
     await page.locator('.dish-row').first().waitFor();
     await openFilter(page);
     const selects = await page.locator('.dish-filter select').count();
@@ -363,7 +361,7 @@ export const loading = async (browser, origin) => {
     await held;
     await route.continue();
   });
-  await openWith(page, origin, 'cook');
+  await openWith(page, origin, 'browse');
   await page.waitForTimeout(300);
   check(
     (await page.locator('.dish-show-all').count()) === 0 &&

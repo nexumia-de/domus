@@ -262,7 +262,9 @@ const random = async (page, origin) => {
   await open(page, origin, 'dishes/new');
   await formReady(page);
   await page.getByLabel('Name', { exact: true }).fill('Half done');
-  await page.getByRole('link', { name: 'Ratios' }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/ratios';
+  });
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
   await until(
     'the unfinished new dish is kept as the draft',
@@ -613,8 +615,8 @@ const surprise = async (page, origin) => {
     `${label}: control: back on the screen with the same filter, "none found" is still there`,
   );
   // The one list with the filter is Cook (docs/decisions/cook-screen.md), reached in the app.
-  await page.getByRole('navigation').getByRole('link', { name: 'Cook', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
+  await page.getByRole('navigation').getByRole('link', { name: 'Dishes', exact: true }).click();
+  await page.getByRole('heading', { level: 1, name: 'Dishes', exact: true }).waitFor();
   // The filter is in the sheet behind the Filter button.
   await inSheet(page, () => page.getByLabel('What it is like', { exact: true }).selectOption(''));
   await page.evaluate(() => (location.hash = '#/dishes/random'));

@@ -156,10 +156,6 @@ export const ideasSection = (): IdeasSection => {
           el('span', 'idea-kind', KIND_LABEL[idea.kind]),
           el('span', 'entry-name', idea.entry.name),
           reason,
-          // Whose judgement a season is, on its own line as on the dish page.
-          ...(idea.kind === 'season'
-            ? [el('span', 'entry-meta season-basis', strings.classics.seasonBasis)]
-            : []),
         );
         item.append(a);
         return item;

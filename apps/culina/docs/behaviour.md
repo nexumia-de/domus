@@ -3341,6 +3341,42 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   inside their entries, no console error), chooses English again, and repeats the walk with the
   browser locale `de` and the setting on Follow device.
 
+# Today, Dishes, Mine (2026-12-20)
+
+[Decision](decisions/useful-first.md). This section replaces the three
+destinations Cook, Notebook, Ratios described below and in
+[Cook](#cook); the rest of those sections still holds for what the
+screens do.
+
+- **Three destinations** (`NAV_ENTRIES`: `today`, `dishes`, `mine`; German
+  Heute, Gerichte, Meins). **Today** is `#/cook`: "Cooking now", the way to
+  the stock, the staples offer, the ideas, "Start from one ingredient" and
+  the link "All dishes". **Dishes** is the new route `#/browse`: the one
+  list with search and filter (`src/screens/cook/browse-screen.ts`, the
+  list that was the lower half of Cook). **Mine** opens the notebook's
+  Components; its tabs are Components, My dishes and Variety, and under
+  them three quiet links: Techniques, Stock, Tools (the ratios).
+- **Old addresses keep working.** `#/start` and an unknown hash open
+  Today; `#/classics[/<country>]` and `#/cook/use-up` are replaced by
+  `#/browse` with the stored filter or order set (no new history entry);
+  `#/ratios`, `#/techniques`, `#/stock` stay routes, shown under Mine.
+  A dish screen keeps the destination it was opened from; opened by
+  address a shipped dish is under Dishes, an own dish under Mine; history
+  entries of an older version (Cook, Notebook, Ratios) map to Dishes and
+  Mine.
+- **Provenance one tap down.** Idea cards and dish rows say what a cook
+  chooses by (course, cuisine, the reason, own dishes marked "My dish");
+  not "Shipped" and not "The app's judgement". A dish page ends with one
+  closed disclosure "About this recipe": where the dish comes from, whose
+  judgement the season line is, what the star is for, and the source with
+  licence, checks and remarks. The original name is shown only where it
+  differs from the title; the header title takes two lines at most.
+  **Tests:** `test/router-cook.test.ts`, `e2e/navigation.mjs`,
+  `e2e/classics.mjs`, `e2e/cook-ideas.mjs`, `e2e/dish-page.mjs`,
+  `e2e/dish-season.mjs`. **Not proven:** the time band on a card (the
+  dishes carry no time yet); a real phone; the ideas on Today do not
+  react to a filter set on Dishes until Today is opened again.
+
 # Navigation
 
 - **One back stack: the browser history.** Every destination is a hash

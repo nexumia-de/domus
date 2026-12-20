@@ -8,13 +8,13 @@ import { openWith, PAN, TECHNIQUE } from './classics-fixture.mjs';
 
 const ROUTES = {
   // The old addresses of Start and the classics land on Cook, the one list of dishes.
-  start: ['Kochen', 'Kochen'],
-  classics: ['Kochen', 'Kochen'],
-  ratios: ['Verhältnisse', 'Verhältnisse'],
-  components: ['Notizbuch', 'Komponenten'],
-  dishes: ['Notizbuch', 'Gerichte'],
-  cook: ['Kochen', 'Kochen'],
-  stock: ['Kochen', 'Vorrat'],
+  start: ['Heute', 'Heute'],
+  classics: ['Gerichte', 'Gerichte'],
+  ratios: ['Meins', 'Verhältnisse'],
+  components: ['Meins', 'Komponenten'],
+  dishes: ['Meins', 'Gerichte'],
+  cook: ['Heute', 'Heute'],
+  stock: ['Meins', 'Vorrat'],
   // Settings is the gear in the header on a phone: no entry of the bar is marked.
   settings: [undefined, 'Einstellungen'],
 };
@@ -133,8 +133,8 @@ const narrow = async (browser, origin) => {
 };
 
 const classicsFlow = async (page, origin, label) => {
-  await openWith(page, origin, 'cook');
-  await heading(page, 'Kochen').waitFor();
+  await openWith(page, origin, 'browse');
+  await heading(page, 'Gerichte').waitFor();
   await page.locator('.dish-row-shipped').first().waitFor();
   check(
     (await page.locator('.dish-row-shipped').count()) === 2,
@@ -144,10 +144,17 @@ const classicsFlow = async (page, origin, label) => {
     (await page.getByLabel('Nur mit dem, was da ist').count()) === 1 &&
       (
         await page.getByLabel('Reihenfolge', { exact: true }).locator('option').allInnerTexts()
-      ).join('|') === 'Nach Name|Zuerst verbrauchen|Lange nicht gekocht|Favoriten zuerst' &&
-      (await page.getByRole('link', { name: 'Vorrat', exact: true }).count()) === 1,
-    `${label}: the switch, the order and the way to the stock are in German`,
+      ).join('|') === 'Nach Name|Zuerst verbrauchen|Lange nicht gekocht|Favoriten zuerst',
+    `${label}: the switch and the order are in German`,
   );
+  await openWith(page, origin, 'cook');
+  await heading(page, 'Heute').waitFor();
+  check(
+    (await page.getByRole('link', { name: 'Vorrat', exact: true }).count()) === 1,
+    `${label}: the way to the stock is on Today, in German`,
+  );
+  await openWith(page, origin, 'browse');
+  await heading(page, 'Gerichte').waitFor();
   await inSheet(page, async () => {
     await page.getByLabel('Reihenfolge', { exact: true }).selectOption('use-up');
     await page.getByLabel('Nur mit dem, was da ist').check();
@@ -168,7 +175,7 @@ const classicsFlow = async (page, origin, label) => {
   await inSheet(page, () => page.getByLabel('Reihenfolge', { exact: true }).selectOption('name'));
   await layout(page, `${label} cook`);
   await openWith(page, origin, 'classics/de');
-  await heading(page, 'Kochen').waitFor();
+  await heading(page, 'Gerichte').waitFor();
   await page.locator('.dish-row').first().waitFor();
   const row = await page.locator('.dish-row').innerText();
   check(
@@ -287,17 +294,17 @@ const readerFixes = async (browser, origin) => {
   // so it shows no ring after a tap and none after a key.
   await page.goto(`${origin}/?no-sw#/ratios`);
   await heading(page, 'Verhältnisse').waitFor();
-  await page.locator('nav .fr-nav-link:visible', { hasText: 'Kochen' }).click();
-  await heading(page, 'Kochen').waitFor();
+  await page.locator('nav .fr-nav-link:visible', { hasText: 'Heute' }).click();
+  await heading(page, 'Heute').waitFor();
   const ring = () =>
     page.evaluate(() => {
       const h = document.querySelector('header h1');
       return document.activeElement === h ? getComputedStyle(h).outlineStyle : 'not focused';
     });
   check((await ring()) === 'none', `${label}: after a tap the focused heading shows no ring`);
-  await page.locator('nav .fr-nav-link:visible', { hasText: 'Verhältnisse' }).focus();
+  await page.locator('nav .fr-nav-link:visible', { hasText: 'Meins' }).focus();
   await page.keyboard.press('Enter');
-  await heading(page, 'Verhältnisse').waitFor();
+  await heading(page, 'Komponenten').waitFor();
   const keyRing = await ring();
   check(keyRing === 'none', `${label}: after a key the focused heading shows no ring either`);
 
@@ -355,7 +362,7 @@ export const german = async (browser, server) => {
   // Follow device with the browser locale de.
   const b = await fresh(browser, origin, { locale: 'de' });
   await openWith(b.page, origin, 'cook');
-  await heading(b.page, 'Kochen').waitFor();
+  await heading(b.page, 'Heute').waitFor();
   check(
     (await b.page.locator('html').getAttribute('lang')) === 'de',
     'German device: lang follows the browser locale',

@@ -22,7 +22,7 @@ const SALT_NAME = shownName(rowNamed('Salt, table'));
 const OIL_NAME = shownName(rowNamed('Oil, olive, salad or cooking'));
 const NOTE = `Technique: ${TECHNIQUE.name.en}`;
 // The first screen: Cook, the one list of every dish (docs/decisions/cook-screen.md).
-const START = 'Cook';
+const START = 'Dishes';
 
 const fresh = async (browser, origin, width) => {
   const context = await browser.newContext({
@@ -80,7 +80,7 @@ const catalogueDrawn = (page) =>
 const flow = async (browser, origin, width) => {
   const label = `${width}px classics`;
   const { context, page, problems } = await fresh(browser, origin, width);
-  await openWith(page, origin, 'cook');
+  await openWith(page, origin, 'browse');
   await heading(page, START).waitFor();
   check(
     await page.evaluate(() => document.activeElement === document.body),
@@ -130,19 +130,20 @@ const flow = async (browser, origin, width) => {
     `${label}: the original name`,
   );
   check(
-    (await page.locator('.dish-quiet').innerText()).includes('Shipped with the app') &&
+    (await page.locator('.source-block').textContent()).includes('Shipped with the app') &&
+      !(await page.locator('.dish-quiet').innerText()).includes('Shipped') &&
       (await page
         .locator('.classic-copy')
         .getByRole('button', { name: 'Copy to my notebook to change it' })
         .count()) === 1,
-    `${label}: the quiet line names the origin, and the dish can be kept from its screen`,
+    `${label}: the origin is under About this recipe, and the dish can be kept from its screen`,
   );
   // The source (with how it was checked and our remarks about it) is closed behind a tap, below the
   // method. What we settled and the second check have no disclosure of their own any more.
-  const sourceSummary = page.locator('.foot-block summary', { hasText: /^Source$/ });
+  const sourceSummary = page.locator('.foot-block summary', { hasText: /^About this recipe$/ });
   check(
     (await sourceSummary.locator('..').getAttribute('open')) === null,
-    `${label}: Source is behind a tap`,
+    `${label}: About this recipe is behind a tap`,
   );
   check(
     (await page.locator('.settled-block, .check-block').count()) === 0,
@@ -567,7 +568,7 @@ const empty = async (browser, origin) => {
   await page.route('**/classics.json', (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}' }),
   );
-  await page.goto(`${origin}/?no-sw#/cook`);
+  await page.goto(`${origin}/?no-sw#/browse`);
   await heading(page, START).waitFor();
   // Until the catalogue is read the list only says it is reading.
   await page.locator('.dish-rows .empty').waitFor();

@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-20 (useful first, package 1)
+
+- **Decided** ([useful first](decisions/useful-first.md)): the bar is use, not citation; provenance in the data, one tap down; planned packages; navigation Today / Dishes / Mine.
+- **Built** ([behaviour](behaviour.md#today-dishes-mine-2026-12-20)): the three destinations and the route `#/browse`; the old addresses keep working (`#/classics`, `#/cook/use-up` now lead to `#/browse`); Mine carries Techniques, Stock and Tools as links under its tabs; the tab of the own dishes is "My dishes".
+- **Decluttered**: no "The app's judgement, for Germany" on idea cards and the season line, no "Shipped" on dish rows, no "Original name" equal to the title; a dish page ends with the closed disclosure "About this recipe" (origin, season basis, the star's purpose, source and licence); the header title takes two lines.
+- **Changed checks on purpose**: `router-cook`, `router`, `strings`, `classics-view` tests (the navigation and the route list); e2e `navigation`, `smoke`, `cook`, `dish-browse`, `classics`, `classics-finder`, `cook-groups`, `german`, `staples`, `variety` and others moved from `#/cook` (the list) to `#/browse`; the checks of the origin line and the season basis now read the disclosure. None was skipped or loosened.
+- **Left**: the time band on a card (no data), the native Linux app keeps its own navigation, German "Meins" and the screenshots of the changed screens were not all taken again.
+
 ## 2026-12-17 (issue 147)
 
 - **Fixed** ([behaviour](behaviour.md#the-date-a-dish-was-cooked), [data model](data-model.md#date-a-dish-was-cooked)): "today" of the notebook was the UTC day of the app clock (`state.now().slice(0, 10)`), so from 00:00 to 01:00 (02:00 in summer) in Germany a batch made, a version, a tasting note and the stock's days left took yesterday. `today()` is now the device's calendar day (`localDayOf(state.now(), state.timeZone)`, as the day a dish was cooked already was); `localToday` is gone, its callers read `today()`. Row in [stock orderings](stock-orderings.md). New test `test/today-local.test.ts`: on 5279b9f four of its five tests fail (Berlin 00:30, Berlin summer 01:30, New York 23:30, a version made at 00:30 Berlin); the control at noon UTC passes before and after, as do the 15 tests of `notebook-cooked.test.ts`. Not proved: an injected clock and zone, not a real device; `e2e/meal-prep.mjs` run alone with `TZ=Asia/Tokyo` at 19:06 UTC (local day already the next): on 5279b9f "made today, prepared" and "stored with its place and date" fail, with the fix all 21 checks pass.

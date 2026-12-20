@@ -421,9 +421,9 @@ const shots = [
     'de-DE',
   ],
   ['cook-ideas-1000x700-light.png', 1000, 700, 'light', 'cook', withIdeas, false, false, IDEAS_NOW],
-  ['cook-360x720-light.png', 360, 720, 'light', 'cook', cooked, true, false, STOCK_NOW],
-  ['cook-360x720-dark.png', 360, 720, 'dark', 'cook', cooked, true, false, STOCK_NOW],
-  ['cook-1000x700-light.png', 1000, 700, 'light', 'cook', cooked, true, false, STOCK_NOW],
+  ['cook-360x720-light.png', 360, 720, 'light', 'browse', cooked, true, false, STOCK_NOW],
+  ['cook-360x720-dark.png', 360, 720, 'dark', 'browse', cooked, true, false, STOCK_NOW],
+  ['cook-1000x700-light.png', 1000, 700, 'light', 'browse', cooked, true, false, STOCK_NOW],
   [
     'cook-use-up-360x720-light.png',
     360,
@@ -447,15 +447,25 @@ const shots = [
     STOCK_NOW,
   ],
   // Cook with "Only with what I have" on (docs/decisions/cook-screen.md).
-  ['cook-have-360x720-light.png', 360, 720, 'light', 'cook', haveOn, true, false, STOCK_NOW],
-  ['cook-filter-360x720-light.png', 360, 720, 'light', 'cook', filterOpen, false, false, STOCK_NOW],
-  ['cook-filter-360x720-dark.png', 360, 720, 'dark', 'cook', filterOpen, false, false, STOCK_NOW],
+  ['cook-have-360x720-light.png', 360, 720, 'light', 'browse', haveOn, true, false, STOCK_NOW],
+  [
+    'cook-filter-360x720-light.png',
+    360,
+    720,
+    'light',
+    'browse',
+    filterOpen,
+    false,
+    false,
+    STOCK_NOW,
+  ],
+  ['cook-filter-360x720-dark.png', 360, 720, 'dark', 'browse', filterOpen, false, false, STOCK_NOW],
   [
     'cook-filter-1000x700-light.png',
     1000,
     700,
     'light',
-    'cook',
+    'browse',
     filterOpen,
     false,
     false,
@@ -490,9 +500,9 @@ const toEnd = async (page) => {
 const cooking = `classic/${PAN.id}/cook`;
 const classicShots = [
   // Cook, the one list of every dish, on the fictional dishes (#/start went: cook-screen.md).
-  ['classics-cook-360x720-light.png', 360, 720, 'light', 'cook', undefined, true],
-  ['classics-cook-360x720-dark.png', 360, 720, 'dark', 'cook', undefined, true],
-  ['classics-cook-1000x700-light.png', 1000, 700, 'light', 'cook', undefined, true],
+  ['classics-cook-360x720-light.png', 360, 720, 'light', 'browse', undefined, true],
+  ['classics-cook-360x720-dark.png', 360, 720, 'dark', 'browse', undefined, true],
+  ['classics-cook-1000x700-light.png', 1000, 700, 'light', 'browse', undefined, true],
   ['classics-country-360x720-light.png', 360, 720, 'light', 'classics/de', undefined, true],
   ['classics-dish-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, undefined, true],
   // The dish's first screen: "Cook step by step" in its bar above the navigation (issue 102).
