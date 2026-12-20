@@ -23,10 +23,12 @@ but the staples.
 # Useful first, next
 
 Decided on 2026-12-20 ([useful first](decisions/useful-first.md)): a cook
-always knows what to cook. Built: provenance one tap down, the navigation
-Today / Dishes / Mine. Planned in order: cooking mode (timers, mise en place,
-cues, rescue), choosing (one main idea, craving chips, more ideas, "this can
-become"), Cooking now from curated affinities, a learning path.
+always knows what to cook. Built on 2026-12-20: provenance one tap down, the
+navigation Today / Dishes / Mine, cooking mode (timers, Get ready, rescue),
+choosing (one main idea, craving chips, more ideas, "this can become"),
+Cooking now from curated affinities, the time of a dish and a learning path.
+Next: a cook cooks with it and reviews the model-written tables, and the
+native Linux app catches up with the web app.
 
 # The daily flow, next
 
@@ -39,7 +41,7 @@ Cook screen and these documents.
 
 | Phase          | Issues, in order                                                                                                                                                                                                      | Goal below |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish, 23 today's ideas (built), 42 one learning point (built)                                    | 4, 5, 9    |
+| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish (built), 23 today's ideas (built), 42 one learning point (built)                            | 4, 5, 9    |
 | Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                            |            |
 | 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
 | 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says (built); then 72 technique pages (built), 73 variety this year (built)                                            | 5, 7, 9    |
