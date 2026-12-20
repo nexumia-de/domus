@@ -32,7 +32,7 @@ const LANGS = {
     tools: 'Werkzeuge',
     settings: 'Einstellungen',
     stockLink: 'Vorrat',
-    notebookParts: ['Komponenten', 'Meine Gerichte', 'Vielfalt'],
+    notebookParts: ['Komponenten', 'Eigene', 'Vielfalt'],
     titles: {
       cook: 'Heute',
       browse: 'Gerichte',

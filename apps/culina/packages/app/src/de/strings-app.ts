@@ -80,7 +80,7 @@ export const appStringsDe: typeof appStrings = {
     starch: 'eine Stärkebeilage',
   },
   notebook: {
-    tabDishes: 'Meine Gerichte',
+    tabDishes: 'Eigene',
     sectionsLabel: 'Teile des Notizbuchs',
     backToMine: 'Zurück zu Meins',
     searchLabel: 'Nach Namen suchen',
