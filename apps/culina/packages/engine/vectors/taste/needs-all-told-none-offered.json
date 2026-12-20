@@ -1,0 +1,79 @@
+{
+  "id": "needs-all-told-none-offered",
+  "description": "An effect with an empty list is still told, with no offers; the pan of one oil covers fat only, so the first four of the others are told.",
+  "inputs": {
+    "kind": "taste_needs",
+    "table": {
+      "carrot": {
+        "effects": {
+          "sweet": "low"
+        }
+      },
+      "mushroom": {
+        "effects": {
+          "umami": "high"
+        }
+      },
+      "onion": {
+        "effects": {
+          "sweet": "low",
+          "umami": "low"
+        }
+      },
+      "oil": {
+        "effects": {
+          "fat": "high"
+        }
+      },
+      "lime": {
+        "effects": {
+          "sour": "high",
+          "fresh": "high"
+        }
+      },
+      "salt": {
+        "effects": {
+          "salty": "high"
+        }
+      }
+    },
+    "parents": {
+      "baby-carrot": "carrot",
+      "coconut-oil": "oil",
+      "lime-juice": "lime"
+    },
+    "ids": ["oil"],
+    "lists": {
+      "sour": [],
+      "salty": [],
+      "umami": [],
+      "fresh": [],
+      "fat": [],
+      "sweet": [],
+      "hot": [],
+      "crunchy": []
+    }
+  },
+  "expected": {
+    "needs": [
+      {
+        "effect": "sour",
+        "offers": []
+      },
+      {
+        "effect": "salty",
+        "offers": []
+      },
+      {
+        "effect": "umami",
+        "offers": []
+      },
+      {
+        "effect": "fresh",
+        "offers": []
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "The project's own rule, written by an AI model (docs/taste-effects.md); no external source."
+}

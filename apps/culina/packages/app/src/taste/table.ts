@@ -3,9 +3,10 @@
 // more by another agent (docs/taste-effects.md); part of the bundle, nothing is fetched. For the
 // foods of data/taste-measured.json a trained panel's means decide sweet, sour, bitter, savoury
 // and salty instead (the Wageningen taste database, CC BY-SA 4.0, a file of its own).
-import { HINT_EFFECTS, withMeasured } from '@culina/engine';
-import type { EffectLevels, TasteMeans, TasteTable } from '@culina/engine';
+import { withMeasured } from '@culina/engine';
+import type { EffectLevels, NeedEffect, TasteMeans, TasteTable } from '@culina/engine';
 import file from '../../data/taste-effects.json';
+import needsFile from '../../data/taste-needs.json';
 import measuredFile from '../../data/taste-measured.json';
 
 /** One entry as the file has it; `why` stands where the ingredient brings no effect. */
@@ -56,9 +57,5 @@ export const TASTE_EFFECTS_TABLE: TasteTable = withMeasured(
   new Map(MEASURED_ROWS.map((row) => [row.id, meansOf(row)])),
 );
 
-/** The entries a hint may suggest: they bring a hint's effect and are not marked `offer: false`. */
-export const HINT_CANDIDATES: readonly string[] = [...TASTE_EFFECTS_TABLE].flatMap(([id, entry]) =>
-  entry.offer !== false && HINT_EFFECTS.some((effect) => entry.effects[effect] !== undefined)
-    ? [id]
-    : [],
-);
+/** The curated list per taste of what a pan may still need (data/taste-needs.json). */
+export const NEED_LISTS = needsFile.lists as Readonly<Record<NeedEffect, readonly string[]>>;

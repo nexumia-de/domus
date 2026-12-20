@@ -6,6 +6,7 @@
 import { byNotCookedForLong, type Lang } from '@culina/engine';
 import { isCountry } from '../classics/list-view';
 import type { UseUpMark } from '../cook/one-list';
+import type { TimeBand } from '../dishes/time';
 import type { DishEntry, Origin } from './entry';
 import { isEmptyFilter, matchesFilter, matchesQuery, type DishFilter } from './filter';
 
@@ -13,6 +14,8 @@ import { isEmptyFilter, matchesFilter, matchesQuery, type DishFilter } from './f
 export interface RowMeta {
   course?: string;
   cuisine?: string;
+  /** The time band, where the dish has one. */
+  time?: TimeBand;
   /** Only said when the rows shown hold dishes of both origins. */
   origin?: Origin;
   /** In the order "Use up first": the dated item the dish uses that sets its place. */
@@ -49,6 +52,7 @@ const metaOf = (
 ): RowMeta => ({
   ...(entry.course === undefined ? {} : { course: entry.course }),
   ...(entry.cuisine === undefined ? {} : { cuisine: entry.cuisine }),
+  ...(entry.time === undefined ? {} : { time: entry.time }),
   ...(withOrigin ? { origin: entry.origin } : {}),
   ...(mark === undefined
     ? {}
@@ -141,7 +145,7 @@ export const classicsFilter = (country: string | undefined): DishFilter => ({
 export type ActiveChoice =
   | { kind: 'origin'; value: Origin }
   | { kind: 'character' | 'course' | 'cuisine'; value: string }
-  | { kind: 'meatFree' | 'completeOnly' | 'favouritesOnly' | 'noShopping' };
+  | { kind: 'quick' | 'meatFree' | 'completeOnly' | 'favouritesOnly' | 'noShopping' };
 
 /** The choices that narrow, in the order of the controls; none for the empty filter. */
 export const activeChoices = (filter: DishFilter): ActiveChoice[] => [
@@ -151,6 +155,7 @@ export const activeChoices = (filter: DishFilter): ActiveChoice[] => [
     : [{ kind: 'character' as const, value: filter.character }]),
   ...(filter.course === undefined ? [] : [{ kind: 'course' as const, value: filter.course }]),
   ...(filter.cuisine === undefined ? [] : [{ kind: 'cuisine' as const, value: filter.cuisine }]),
+  ...(filter.quick === true ? [{ kind: 'quick' as const }] : []),
   ...(filter.meatFree === true ? [{ kind: 'meatFree' as const }] : []),
   ...(filter.completeOnly === true ? [{ kind: 'completeOnly' as const }] : []),
   ...(filter.favouritesOnly === true ? [{ kind: 'favouritesOnly' as const }] : []),

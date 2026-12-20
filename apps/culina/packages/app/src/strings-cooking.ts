@@ -29,14 +29,20 @@ export const cookingStrings = {
   panUnknown: 'The flavour data does not know what is in the pan, so no fit can be shown.',
   bands: {
     strong: 'Strong fit',
-    some: 'Some fit',
+    some: 'Good fit',
+    maybe: 'Might work',
     little: 'Little fit',
     none: 'No data',
   },
-  noDataHeading: 'No flavour data',
-  noDataHint: 'The data cannot say how these fit.',
-  rowWith: (names: string): string => `goes with ${names}`,
-  rowProven: (names: string): string => `Proven together with ${names}`,
+  /** The headings of the list: cooks pair these with several / one of the pan's ingredients; the flavour data alone suggests these; the rest. */
+  sections: {
+    strong: 'Strong fit',
+    some: 'Good fit',
+    maybe: 'Might work',
+    rest: 'Everything else',
+  },
+  rowWith: (names: string): string => `shares flavour with ${names}`,
+  rowProven: (names: string): string => `goes with ${names}`,
   /** Read before each row's name by a screen reader: a tap on the row puts it in the pan. */
   addLead: 'Add to the pan:',
   /** Under the ranking: the foods that stand for one entity of the data are listed once. */
@@ -50,5 +56,5 @@ export const cookingStrings = {
     `${n} ${n === 1 ? 'ingredient' : 'ingredients'} the catalogue cannot tell ${n === 1 ? 'is' : 'are'} left out too.`,
   filterWhere: 'You can change it on Cook.',
   basis:
-    'The fit is computed from the flavour compounds that two ingredients share. It is a hint, not a rule.',
+    'Strong and good fits are what cooks commonly combine. "Might work" comes from shared flavour compounds.',
 };

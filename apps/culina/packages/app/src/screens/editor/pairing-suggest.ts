@@ -8,10 +8,11 @@ import { adoptEntry } from '../../catalogue/adopt';
 import { currentLang } from '../../classics/lang';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
 import { getIngredient } from '../../notebook';
-import { AFFINITIES, affinityRows } from '../../pairing/affinity';
+import { AFFINITIES } from '../../pairing/affinity';
 import { loadPairings, type LoadedPairings } from '../../pairing/load';
 import { groupByRole, offerRoleOf, slotRoleOf } from '../../pairing/roles';
-import { pairingView, type PairingLine, type PairingRow } from '../../pairing/view';
+import { goesWith } from '../../pairing/goes-with';
+import type { PairingLine, PairingRow } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { stageText } from '../../stage/view';
 import { strings } from '../../strings';
@@ -124,7 +125,8 @@ export const pairingSuggest = (options: {
     };
     const parts: HTMLElement[] = problem === '' ? [] : [el('p', 'hint', problem)];
     // Proven together: the project's own table, there at once.
-    const proven = affinityRows(lines, AFFINITIES, names);
+    const found = goesWith(lines, AFFINITIES, loaded, names);
+    const proven = found.proven;
     const shown: PairingRow[] = [...proven];
     if (proven.length > 0) {
       parts.push(
@@ -138,13 +140,10 @@ export const pairingSuggest = (options: {
     if (loaded === undefined) {
       parts.push(el('p', 'muted', state === 'failed' ? t.notLoaded : t.loading));
     } else {
-      const view = pairingView(lines, loaded, names);
-      const above = new Set(proven.map((row) => row.ingredient));
-      const rows =
-        view.kind === 'rows' ? view.rows.filter((row) => !above.has(row.ingredient)) : [];
+      const rows = found.might;
       shown.push(...rows);
       if (rows.length === 0) {
-        parts.push(el('p', 'muted', view.kind === 'unknown' ? t.unknown : t.none));
+        parts.push(el('p', 'muted', proven.length > 0 ? t.none : t.unknown));
       } else {
         parts.push(
           el('p', 'muted', t.editorIntro),

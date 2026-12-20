@@ -8,7 +8,7 @@
 // the roll per role with a character chosen: the components here are made of ingredients the user
 // typed, which have no character, so the browser sees only the honest "none" of that roll; the
 // narrowing itself is proved with catalogue ingredients in the unit test.
-import { check, inSheet, until, watch } from './harness.mjs';
+import { check, inSheet, until, watch, startCooking } from './harness.mjs';
 import {
   addNewIngredient,
   draftName,
@@ -178,6 +178,7 @@ const swap = async (page) => {
 
   // The cook screen cooks what was swapped; the rice is in stock, so it is one step.
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   check(
     (await page.getByText('From: Swap patties').count()) === 1,
@@ -213,6 +214,7 @@ const swap = async (page) => {
     `${label}: "Back to the stored fillings" shows the dish as stored`,
   );
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { level: 2, name: 'Step 2 of 3' }).waitFor();
@@ -262,7 +264,9 @@ const random = async (page, origin) => {
   await open(page, origin, 'dishes/new');
   await formReady(page);
   await page.getByLabel('Name', { exact: true }).fill('Half done');
-  await page.getByRole('link', { name: 'Ratios' }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/ratios';
+  });
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
   await until(
     'the unfinished new dish is kept as the draft',
@@ -613,8 +617,8 @@ const surprise = async (page, origin) => {
     `${label}: control: back on the screen with the same filter, "none found" is still there`,
   );
   // The one list with the filter is Cook (docs/decisions/cook-screen.md), reached in the app.
-  await page.getByRole('navigation').getByRole('link', { name: 'Cook', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
+  await page.getByRole('navigation').getByRole('link', { name: 'Dishes', exact: true }).click();
+  await page.getByRole('heading', { level: 1, name: 'Dishes', exact: true }).waitFor();
   // The filter is in the sheet behind the Filter button.
   await inSheet(page, () => page.getByLabel('What it is like', { exact: true }).selectOption(''));
   await page.evaluate(() => (location.hash = '#/dishes/random'));

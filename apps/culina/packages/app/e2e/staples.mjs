@@ -84,7 +84,7 @@ const run = async (browser, origin, lang) => {
   await fits(page, `${label}: the offer on Cook`);
   await page.getByRole('button', { name: t.later }).click();
   await load(page, origin, 'cook');
-  await page.locator('.dish-rows .dish-row').first().waitFor();
+  await page.locator('.cooking-entry').waitFor();
   check(
     (await page.locator('.staples-offer').count()) === 0,
     `${label}: declined, not offered again`,
@@ -130,7 +130,7 @@ const run = async (browser, origin, lang) => {
   await waitItems(page, all - 2);
 
   // The control: salt is unticked, so the dish page asks for it.
-  await load(page, origin, 'cook');
+  await load(page, origin, 'browse');
   await page.locator('.dish-rows .dish-row', { hasText: t.dish }).first().click();
   await page.getByRole('heading', { level: 1, name: new RegExp(`^${t.dish}`) }).waitFor();
   const asked = await offerLines(page, t);
@@ -147,7 +147,7 @@ const run = async (browser, origin, lang) => {
   await box(page, t.salt).click();
   await page.getByRole('button', { name: t.save }).click();
   await waitItems(page, all - 1);
-  await load(page, origin, 'cook');
+  await load(page, origin, 'browse');
   await page.locator('.dish-rows .dish-row', { hasText: t.dish }).first().click();
   await page.getByRole('heading', { level: 1, name: new RegExp(`^${t.dish}`) }).waitFor();
   const now = await offerLines(page, t);

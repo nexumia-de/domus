@@ -19,11 +19,11 @@ const PANS = {
     heading: 'What it may still need',
     empty: 'Add an ingredient and it says here',
     words: [
-      'Nothing sour yet. If it tastes flat or heavy, try',
-      'Nothing salty yet. If it tastes dull, try',
-      'Nothing fresh yet. If it tastes heavy or dull, try',
+      'Flat or heavy? Add something sour:',
+      'Dull? Add something salty:',
+      'Heavy or dull? Add something fresh:',
+      'Too mild? Add some heat:',
     ],
-    covered_line: 'Something sour, salty, savoury and fresh is already in it.',
     measured: 'Sweet, sour, bitter, savoury and salty of',
     basis: 'Everything else is a judgement of this app, written by an AI model',
     presence: 'not how much of it is in the pan',
@@ -37,11 +37,11 @@ const PANS = {
     heading: 'Was noch guttun kann',
     empty: 'Füge eine Zutat hinzu',
     words: [
-      'Noch nichts Saures. Wenn es flach oder schwer schmeckt, probiere',
-      'Noch nichts Salziges. Wenn es lasch schmeckt, probiere',
-      'Noch nichts Frisches. Wenn es schwer oder dumpf schmeckt, probiere',
+      'Flach oder schwer? Probiere etwas Saures:',
+      'Lasch? Probiere etwas Salziges:',
+      'Schwer oder dumpf? Probiere etwas Frisches:',
+      'Zu mild? Probiere etwas Schärfe:',
     ],
-    covered_line: 'Etwas Saures, Salziges, Herzhaftes und Frisches ist schon drin.',
     measured: 'Süß, sauer, bitter, herzhaft und salzig bei',
     basis: 'Alles andere ist eine Einschätzung dieser App, von einem KI-Modell geschrieben',
     presence: 'nicht wie viel davon in der Pfanne ist',
@@ -82,13 +82,13 @@ export const editorTaste = async (browser, server) => {
       .locator('.taste-need')
       .evaluateAll((items) => items.map((li) => li.dataset.effect));
     check(
-      effects.join() === 'sour,salty,fresh',
-      `${label}: the owner's pan misses sour, salty and fresh, not umami (${effects})`,
+      effects.join() === 'sour,salty,fresh,hot',
+      `${label}: the owner's pan lacks sour, salty, fresh and heat, not umami, fat or sweet (${effects})`,
     );
     const texts = (await section.locator('.taste-need').allInnerTexts()).map((s) => s.trim());
     check(
       p.words.every((w, i) => texts[i].startsWith(w)),
-      `${label}: each hint is of the kind "if it tastes …, try …" (${texts.join(' | ')})`,
+      `${label}: each line asks what is wrong and names what to add (${texts.join(' | ')})`,
     );
     check(
       texts.every((s) => {
@@ -153,16 +153,18 @@ export const editorTaste = async (browser, server) => {
       );
     }
 
-    // The control: something sour, salty, savoury and fresh gives no hint.
+    // The control: something sour, salty, savoury and fresh is not told again.
     await open(page, server.origin, 'dishes/new');
     await section.waitFor();
     await formReady(page);
     await addAll(p.covered);
-    await section.locator('.taste-needs-covered').waitFor();
+    await section.locator('.taste-need').first().waitFor();
+    const left = await section
+      .locator('.taste-need')
+      .evaluateAll((items) => items.map((li) => li.dataset.effect));
     check(
-      (await section.locator('.taste-need').count()) === 0 &&
-        (await section.locator('.taste-needs-covered').innerText()) === p.covered_line,
-      `${label}: with tomatoes, soy sauce, parsley and mushrooms no hint, and it says so`,
+      !left.some((e) => ['sour', 'salty', 'umami', 'fresh'].includes(e)) && left.length > 0,
+      `${label}: with tomatoes, soy sauce, parsley and mushrooms sour, salty, savoury and fresh are not told (${left})`,
     );
 
     // "Without meat and fish" kept on the device: no meat or fish is suggested.
@@ -175,8 +177,8 @@ export const editorTaste = async (browser, server) => {
     await section.locator('.taste-need').first().waitFor();
     const before = await salty();
     check(
-      /bacon|speck|Schwein|pork/i.test(before),
-      `${label}: without the filter the salty hint may name cured pork (${before})`,
+      /stock|brühe|fond|anchov|sardell/i.test(before),
+      `${label}: without the filter the salty line may name stock (${before})`,
     );
     await page.evaluate(() => localStorage.setItem('culina.dishes', '{"meatFree":true}'));
     await open(page, server.origin, 'dishes/new');
@@ -186,7 +188,7 @@ export const editorTaste = async (browser, server) => {
     await section.locator('.taste-need').first().waitFor();
     const after = await salty();
     check(
-      !/bacon|speck|Schwein|pork|fish|fisch|anchov|sardell/i.test(after) &&
+      !/bacon|speck|Schwein|pork|fish|fisch|anchov|sardell|stock|brühe|fond/i.test(after) &&
         (await section.innerText()).includes(p.filter),
       `${label}: with "Without meat and fish" set no meat or fish is suggested, and it says so (${after})`,
     );

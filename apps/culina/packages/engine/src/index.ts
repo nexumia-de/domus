@@ -397,11 +397,9 @@ export type { AddStage, AddStageEntry, AddStageOf, AddStageTable } from './stage
 export {
   EFFECTS,
   HINT_EFFECTS,
-  HINT_OFFERS,
   LOOK_EFFECTS,
   TASTE_EFFECTS,
   panEffects,
-  tasteHints,
   tasteKey,
   tasteOf,
 } from './taste/taste';
@@ -409,18 +407,17 @@ export type {
   Effect,
   EffectLevel,
   EffectLevels,
-  HintCandidate,
   HintEffect,
-  HintOffer,
   LookEffect,
   PanEffects,
   ParentOf as TasteParentOf,
   TasteEffect,
   TasteEntry,
-  TasteHint,
   TasteOf,
   TasteTable,
 } from './taste/taste';
+export { NEED_EFFECTS, NEED_LINES, NEED_OFFERS, needHints } from './taste/needs';
+export type { NeedCandidate, NeedEffect, NeedOffer, TasteNeed } from './taste/needs';
 export {
   MEASURED_HIGH_FROM,
   MEASURED_LOW_FROM,

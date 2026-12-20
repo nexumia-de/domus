@@ -296,7 +296,9 @@ const drafts = async (page, origin) => {
   await formReady(page);
   await page.getByLabel('Name', { exact: true }).fill('Half written');
   // Leave at once, before the pause of the autosave: nothing is lost.
-  await page.getByRole('link', { name: 'Ratios' }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/ratios';
+  });
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
   await open(page, origin, 'components/new');
   await formReady(page);

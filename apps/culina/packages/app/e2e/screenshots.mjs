@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { store as storeCookFixture } from './cook-fixture.mjs';
 import { content as classicsContent, PAN } from './classics-fixture.mjs';
-import { buildApp, distDir, launch } from './harness.mjs';
+import { buildApp, distDir, launch, startCooking } from './harness.mjs';
 import { rowNamed, shownName } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { serve } from './serve.mjs';
@@ -421,9 +421,9 @@ const shots = [
     'de-DE',
   ],
   ['cook-ideas-1000x700-light.png', 1000, 700, 'light', 'cook', withIdeas, false, false, IDEAS_NOW],
-  ['cook-360x720-light.png', 360, 720, 'light', 'cook', cooked, true, false, STOCK_NOW],
-  ['cook-360x720-dark.png', 360, 720, 'dark', 'cook', cooked, true, false, STOCK_NOW],
-  ['cook-1000x700-light.png', 1000, 700, 'light', 'cook', cooked, true, false, STOCK_NOW],
+  ['cook-360x720-light.png', 360, 720, 'light', 'browse', cooked, true, false, STOCK_NOW],
+  ['cook-360x720-dark.png', 360, 720, 'dark', 'browse', cooked, true, false, STOCK_NOW],
+  ['cook-1000x700-light.png', 1000, 700, 'light', 'browse', cooked, true, false, STOCK_NOW],
   [
     'cook-use-up-360x720-light.png',
     360,
@@ -447,15 +447,25 @@ const shots = [
     STOCK_NOW,
   ],
   // Cook with "Only with what I have" on (docs/decisions/cook-screen.md).
-  ['cook-have-360x720-light.png', 360, 720, 'light', 'cook', haveOn, true, false, STOCK_NOW],
-  ['cook-filter-360x720-light.png', 360, 720, 'light', 'cook', filterOpen, false, false, STOCK_NOW],
-  ['cook-filter-360x720-dark.png', 360, 720, 'dark', 'cook', filterOpen, false, false, STOCK_NOW],
+  ['cook-have-360x720-light.png', 360, 720, 'light', 'browse', haveOn, true, false, STOCK_NOW],
+  [
+    'cook-filter-360x720-light.png',
+    360,
+    720,
+    'light',
+    'browse',
+    filterOpen,
+    false,
+    false,
+    STOCK_NOW,
+  ],
+  ['cook-filter-360x720-dark.png', 360, 720, 'dark', 'browse', filterOpen, false, false, STOCK_NOW],
   [
     'cook-filter-1000x700-light.png',
     1000,
     700,
     'light',
-    'cook',
+    'browse',
     filterOpen,
     false,
     false,
@@ -475,40 +485,86 @@ const shots = [
 ];
 // The classics: the fictional example dishes of e2e/classics-fixture.mjs, handed to the page.
 const CLASSICS_QUERY = '&e2e-store&e2e-content';
-const noteOpen = (page) => page.locator('.technique-more summary').click();
+const started = (page) => startCooking(page);
+const noteOpen = async (page) => {
+  await startCooking(page);
+  await page.locator('.cook-learn > summary').click();
+  await page.locator('.technique-more summary').click();
+};
 const insteadOpen = (page) =>
   page.getByRole('button', { name: `Instead of ${shownName(rowNamed('Butter, salted'))}` }).click();
 const secondStep = async (page) => {
+  await startCooking(page);
   await page.getByRole('button', { name: 'Next' }).click();
   await page.locator('.handling-note summary').click();
 };
 const toEnd = async (page) => {
+  await startCooking(page);
   const next = page.locator('.cook-next');
   for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
   await page.locator('.learning-end').waitFor();
 };
 const cooking = `classic/${PAN.id}/cook`;
+// A real dish with a time (gratin dauphinois, step 8 bakes): the timer, the bar and the rescue sheet.
+const timerStep = async (page) => {
+  await startCooking(page);
+  for (let i = 0; i < 7; i += 1) await page.locator('.cook-next').click();
+  await page.locator('.cook-timer-start').click();
+  await page.locator('.cook-timer-clock').waitFor();
+};
+const timerBar = async (page) => {
+  await timerStep(page);
+  await page.locator('.cook-next').click();
+  await page.locator('.cook-timer-chip').waitFor();
+};
+const rescueOpen = async (page) => {
+  await startCooking(page);
+  await page.locator('.cook-rescue-open').click();
+  await page.locator('.cook-rescue-case summary').first().click();
+};
+const timerShots = [
+  ['cook-timer-360x720-light.png', 360, 720, 'light', 'classic/gratin-dauphinois/cook', timerStep],
+  [
+    'cook-timer-bar-360x720-light.png',
+    360,
+    720,
+    'light',
+    'classic/gratin-dauphinois/cook',
+    timerBar,
+  ],
+  [
+    'cook-rescue-360x720-light.png',
+    360,
+    720,
+    'light',
+    'classic/gratin-dauphinois/cook',
+    rescueOpen,
+  ],
+  ['cook-rescue-360x720-dark.png', 360, 720, 'dark', 'classic/gratin-dauphinois/cook', rescueOpen],
+].map((shot) => [...shot.slice(0, 5), shot[5], true]);
 const classicShots = [
   // Cook, the one list of every dish, on the fictional dishes (#/start went: cook-screen.md).
-  ['classics-cook-360x720-light.png', 360, 720, 'light', 'cook', undefined, true],
-  ['classics-cook-360x720-dark.png', 360, 720, 'dark', 'cook', undefined, true],
-  ['classics-cook-1000x700-light.png', 1000, 700, 'light', 'cook', undefined, true],
+  ['classics-cook-360x720-light.png', 360, 720, 'light', 'browse', undefined, true],
+  ['classics-cook-360x720-dark.png', 360, 720, 'dark', 'browse', undefined, true],
+  ['classics-cook-1000x700-light.png', 1000, 700, 'light', 'browse', undefined, true],
   ['classics-country-360x720-light.png', 360, 720, 'light', 'classics/de', undefined, true],
   ['classics-dish-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, undefined, true],
   // The dish's first screen: "Cook step by step" in its bar above the navigation (issue 102).
   ['classics-dish-first-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, undefined],
   ['classics-dish-first-360x720-dark.png', 360, 720, 'dark', `classic/${PAN.id}`, undefined],
   ['classics-dish-1000x700-light.png', 1000, 700, 'light', `classic/${PAN.id}`, undefined],
-  ['classics-step-360x720-light.png', 360, 720, 'light', cooking, undefined, true],
+  ['cook-ready-360x720-light.png', 360, 720, 'light', cooking, undefined, true],
+  ['cook-ready-360x720-dark.png', 360, 720, 'dark', cooking, undefined, true],
+  ['classics-step-360x720-light.png', 360, 720, 'light', cooking, started, true],
   ['classics-step-360x720-dark.png', 360, 720, 'dark', cooking, noteOpen, true],
-  ['classics-step-1000x700-light.png', 1000, 700, 'light', cooking, undefined, true],
+  ['classics-step-1000x700-light.png', 1000, 700, 'light', cooking, started, true],
   ['learning-end-360x720-light.png', 360, 720, 'light', cooking, toEnd, true],
   ['classics-handling-360x720-light.png', 360, 720, 'light', cooking, secondStep, true],
   ['classics-instead-360x720-light.png', 360, 720, 'light', `classic/${PAN.id}`, insteadOpen, true],
   ['classics-instead-1000x700-dark.png', 1000, 700, 'dark', `classic/${PAN.id}`, insteadOpen, true],
 ].map((shot) => [...shot.slice(0, 5), shot[5], shot[6], false, CLASSICS_QUERY]);
 
-shots.push(...classicShots);
+shots.push(...classicShots, ...timerShots);
 
 // The technique pages (issue 72) over the shipped content: searing is practised by five dishes.
 shots.push(
@@ -527,6 +583,19 @@ shots.push(
     'de-DE',
   ],
   ['technique-list-360x720-light.png', 360, 720, 'light', 'techniques', undefined, true],
+  ['technique-list-360x720-dark.png', 360, 720, 'dark', 'techniques', undefined, true],
+  [
+    'technique-list-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'techniques',
+    undefined,
+    true,
+    false,
+    undefined,
+    'de-DE',
+  ],
   ['technique-page-1000x700-light.png', 1000, 700, 'light', 'techniques/sear', undefined, true],
 );
 
@@ -704,8 +773,14 @@ const cookingNow =
     }
     await search.fill('');
     await page.locator('.taste-need').first().waitFor({ state: 'attached' });
-    await page.locator('.cooking-band').first().waitFor();
-    if (needs) await page.locator('.cooking-pan .taste-needs summary').click();
+    await page.locator('.cooking-section-heading').first().waitFor();
+    if (needs) {
+      const summary = page.locator('.cooking-now .taste-needs summary');
+      await summary.click();
+      await summary.evaluate((n) => n.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+      return;
+    }
     if (list) {
       await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
       await page.evaluate(() => globalThis.scrollBy(0, -70));

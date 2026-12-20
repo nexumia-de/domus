@@ -30,7 +30,7 @@ test('"Cooking now" is #/cook/now: an action of Cook, no ingredient', () => {
   expect(routeFromHash('#/cook/now')).toBe('cook');
   expect(actionFromHash('#/cook/now')).toBe('now');
   expect(paramFromHash('#/cook/now')).toBeUndefined();
-  expect(navEntryFor('cook')).toBe('cook');
+  expect(navEntryFor('cook')).toBe('today');
   // An ingredient's own finder is still told from it.
   expect(actionFromHash('#/cook/now/with')).toBe('with');
   expect(paramFromHash('#/cook/now/with')).toBe('now');
@@ -43,25 +43,34 @@ test('an ingredient id with a space or slash survives the round trip', () => {
 });
 
 test('the navigation has three destinations; every route is shown under one, Settings under none', () => {
-  expect(NAV_ENTRIES).toEqual(['cook', 'notebook', 'ratios']);
+  expect(NAV_ENTRIES).toEqual(['today', 'dishes', 'mine']);
   for (const route of ROUTES) {
     const entry = navEntryFor(route);
     if (route === 'settings') expect(entry).toBeUndefined();
     else expect(NAV_ENTRIES).toContain(entry);
   }
-  // Cook holds the one list, the finder from one ingredient and the stock; the Notebook the
-  // components, its lists, the variety view and the old address of the classics.
-  for (const route of ['cook', 'stock'] as const) expect(navEntryFor(route)).toBe('cook');
-  for (const route of ['components', 'dishes', 'variety', 'classics'] as const)
-    expect(navEntryFor(route)).toBe('notebook');
-  expect(navEntryFor('ratios')).toBe('ratios');
+  // Today holds the ideas and the finder from one ingredient; Dishes the one list and the old
+  // address of the classics; Mine the notebook's lists, the variety view, techniques, stock, ratios.
+  expect(navEntryFor('cook')).toBe('today');
+  for (const route of ['browse', 'classics'] as const) expect(navEntryFor(route)).toBe('dishes');
+  for (const route of ['components', 'dishes', 'variety', 'stock', 'techniques', 'ratios'] as const)
+    expect(navEntryFor(route)).toBe('mine');
 });
 
 test('every entry opens a route, and the old routes still parse', () => {
   expect(Object.keys(NAV_ROUTE).sort()).toEqual([...NAV_ENTRIES].sort());
-  expect(hashFor(NAV_ROUTE.notebook)).toBe('#/components');
-  expect(hashFor(NAV_ROUTE.cook)).toBe('#/cook');
-  for (const hash of ['#/components', '#/dishes', '#/classics', '#/cook', '#/stock', '#/settings'])
+  expect(hashFor(NAV_ROUTE.mine)).toBe('#/components');
+  expect(hashFor(NAV_ROUTE.today)).toBe('#/cook');
+  expect(hashFor(NAV_ROUTE.dishes)).toBe('#/browse');
+  for (const hash of [
+    '#/components',
+    '#/dishes',
+    '#/classics',
+    '#/cook',
+    '#/browse',
+    '#/stock',
+    '#/settings',
+  ])
     expect(hashFor(routeFromHash(hash))).toBe(hash);
 });
 
@@ -76,16 +85,16 @@ test('a dish screen stands under the destination it was opened from', () => {
   ] as const)
     expect(isDishScreen(route, param)).toBe(false);
   for (const route of ['classic', 'dishes'] as const) {
-    expect(navEntryFor(route, 'x', 'cook')).toBe('cook');
-    expect(navEntryFor(route, 'x', 'notebook')).toBe('notebook');
-    expect(navEntryFor(route, 'x', 'ratios')).toBe('ratios');
+    expect(navEntryFor(route, 'x', 'today')).toBe('today');
+    expect(navEntryFor(route, 'x', 'dishes')).toBe('dishes');
+    expect(navEntryFor(route, 'x', 'mine')).toBe('mine');
   }
   // Opened by address: the destination whose list the back link leads to.
-  expect(navEntryFor('classic', 'tacos')).toBe('cook');
-  expect(navEntryFor('dishes', 'mine')).toBe('notebook');
+  expect(navEntryFor('classic', 'tacos')).toBe('dishes');
+  expect(navEntryFor('dishes', 'mine')).toBe('mine');
   // What is no dish screen ignores where it was opened from.
-  expect(navEntryFor('dishes', undefined, 'cook')).toBe('notebook');
-  expect(navEntryFor('classic', undefined, 'cook')).toBe('notebook');
-  expect(navEntryFor('components', 'sauce', 'cook')).toBe('notebook');
-  expect(navEntryFor('cook', undefined, 'notebook')).toBe('cook');
+  expect(navEntryFor('dishes', undefined, 'today')).toBe('mine');
+  expect(navEntryFor('classic', undefined, 'today')).toBe('mine');
+  expect(navEntryFor('components', 'sauce', 'today')).toBe('mine');
+  expect(navEntryFor('cook', undefined, 'mine')).toBe('today');
 });

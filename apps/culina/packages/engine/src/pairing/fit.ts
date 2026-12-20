@@ -1,8 +1,11 @@
-// How well every candidate fits with what is in the pan, in bands. The score is the one of
-// `pairingsForDish` (how far a candidate stands out with the pan's ingredients, measured against
-// what is usual for it); here every candidate gets one, not only the best, and a band from fixed
-// thresholds. A band describes shared flavour molecules, never whether a pairing is right. A
-// candidate the data cannot speak for has the band `none` and comes last: it is not a bad fit.
+// How well every candidate fits with what is in the pan, in bands. The caller's own table of
+// kitchen affinities (`options.proven`) comes first: a candidate that cooks combine with several
+// of the pan's ingredients is `strong`, with one `some`. Only then the flavour data: the score is the
+// one of `pairingsForDish` (how far a candidate stands out with the pan's ingredients, measured
+// against what is usual for it); every candidate gets one and a band from fixed thresholds, `maybe`
+// from `FIT_SOME` on, else `little`. Shared flavour molecules are a tie-breaker and a weaker last
+// band, never "strong" on their own. A candidate neither table can speak for has the band `none`
+// and comes last: it is not a bad fit.
 // The thresholds were read from the shipped data: docs/engine-rules.md#pairing-fit-in-bands.
 import { MIN_MOLECULES, moleculeWeights, pairingBaselines, standOut } from './pair';
 import type {
@@ -20,7 +23,12 @@ export const FIT_STRONG = 0.75;
 /** A score at or above this, and below `FIT_STRONG`, is some fit; below it, little. */
 export const FIT_SOME = 0.25;
 
-/** The band of a score. */
+/** Stands in for the score of a candidate only the caller's table speaks for; below every score. */
+const NO_SCORE = -1e9;
+
+const BAND_ORDER: Record<FitBand, number> = { strong: 0, some: 1, maybe: 2, little: 3, none: 4 };
+
+/** The band of a flavour score alone: the thresholds the shipped data was read against. */
 export const bandOf = (score: number): Exclude<FitBand, 'none'> =>
   score >= FIT_STRONG ? 'strong' : score >= FIT_SOME ? 'some' : 'little';
 
@@ -71,34 +79,64 @@ export function pairingFit(
     scores.set(entity.id, out);
     return out;
   };
-  const scored: { fit: IngredientFit; score: number; entity: number; at: number }[] = [];
+  const needed = Math.min(2, panKeys.size);
+  const scored: {
+    fit: IngredientFit;
+    rank: number;
+    weight: number;
+    score: number;
+    entity: number;
+    at: number;
+  }[] = [];
   const unknown: IngredientFit[] = [];
   candidates.forEach((candidate, at) => {
     if (panKeys.has(candidate.key)) return;
-    const proven =
-      options.proven === undefined
-        ? []
-        : [...panKeys].filter((key) => options.proven?.(candidate.key, key));
+    const strengths = new Map<string, number>();
+    for (const key of panKeys) {
+      const found = options.proven?.(candidate.key, key) ?? false;
+      const strength = found === true ? 1 : found === false ? 0 : found;
+      if (strength > 0) strengths.set(key, strength);
+    }
+    const proven = [...strengths.keys()];
+    const weight = [...strengths.values()].reduce((sum, v) => sum + v, 0);
     const entity = candidate.entity === undefined ? {} : { entity: candidate.entity };
     const fit = scoreOf(candidate.entity === undefined ? undefined : byId.get(candidate.entity));
-    if (fit === undefined) {
+    if (fit === undefined && proven.length === 0) {
       unknown.push({ key: candidate.key, ...entity, band: 'none', with: [], proven });
       return;
     }
+    const band: FitBand =
+      proven.length > 0
+        ? proven.length >= needed
+          ? 'strong'
+          : 'some'
+        : (fit as { score: number }).score >= FIT_SOME
+          ? 'maybe'
+          : 'little';
     scored.push({
       fit: {
         key: candidate.key,
         ...entity,
-        band: bandOf(fit.score),
-        score: fit.score,
-        with: fit.with,
+        band,
+        ...(fit === undefined ? {} : { score: fit.score }),
+        with: fit === undefined ? [] : fit.with,
         proven,
       },
-      score: fit.score,
-      entity: candidate.entity as number,
+      rank: BAND_ORDER[band],
+      weight,
+      score: fit === undefined ? NO_SCORE : fit.score,
+      entity: candidate.entity ?? Number.MAX_SAFE_INTEGER,
       at,
     });
   });
-  scored.sort((a, b) => b.score - a.score || a.entity - b.entity || a.at - b.at);
+  scored.sort(
+    (a, b) =>
+      a.rank - b.rank ||
+      b.fit.proven.length - a.fit.proven.length ||
+      b.weight - a.weight ||
+      b.score - a.score ||
+      a.entity - b.entity ||
+      a.at - b.at,
+  );
   return [...scored.map((s) => s.fit), ...unknown];
 }

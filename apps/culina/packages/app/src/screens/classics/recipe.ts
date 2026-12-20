@@ -13,13 +13,18 @@ export const lineItem = (line: LineView, extra?: LineExtra): HTMLElement => {
   // A line without an amount shows its name alone: nothing is made up for it.
   const item = el('li', written === undefined ? 'recipe-line recipe-line-bare' : 'recipe-line');
   const name = el('span', 'recipe-name', line.name);
-  if (written === undefined) item.append(name);
-  else item.append(el('span', 'recipe-amount num', written), name);
-  const extras = [
-    line.note,
-    line.optional ? t.optional : undefined,
-    line.settled ? t.settledMark : undefined,
-  ].filter((x): x is string => x !== undefined);
+  const amount = written === undefined ? undefined : el('span', 'recipe-amount num', written);
+  // A settled amount gets a quiet star; what it means is under "About this recipe".
+  if (line.settled) {
+    const star = el('span', 'recipe-settled', '*');
+    star.setAttribute('aria-hidden', 'true');
+    (amount ?? name).append(star, el('span', 'sr-only', ` (${t.settledStar})`));
+  }
+  if (amount === undefined) item.append(name);
+  else item.append(amount, name);
+  const extras = [line.note, line.optional ? t.optional : undefined].filter(
+    (x): x is string => x !== undefined,
+  );
   if (extras.length > 0) item.append(el('span', 'recipe-extra muted', extras.join(' · ')));
   if (extra !== undefined) item.append(...extra(line));
   return item;

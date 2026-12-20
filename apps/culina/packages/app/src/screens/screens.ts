@@ -6,6 +6,7 @@ import { cookClassicScreen, cookComponentScreen, cookDishScreen } from './compon
 import { componentsScreen } from './components';
 import { cookScreen } from './cook/cook-screen';
 import { cookListScreen } from './cook/cook-list';
+import { browseScreen } from './cook/browse-screen';
 import { cookingNowScreen } from './cook/cooking-now';
 import { randomDishScreen } from './dish-random';
 import { classicScreen } from './dish-detail';
@@ -31,6 +32,7 @@ const SCREENS: Record<Route, (param?: string) => HTMLElement> = {
   dishes: dishesScreen,
   // #/cook/use-up is replaced by #/cook before a screen is drawn (cookRedirect in main.ts).
   cook: () => cookListScreen(),
+  browse: () => browseScreen(),
   stock: stockScreen,
   settings: settingsScreen,
 };

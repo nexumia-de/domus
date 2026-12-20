@@ -18,6 +18,7 @@ import { factsOfDish } from '../characters/dish';
 import { meatFreeWithOptions } from '../characters/frame-options';
 import { meatFreeOf } from '../characters/meat-free';
 import { characterIds } from '../characters/view';
+import { timeBandOf, type TimeBand } from '../dishes/time';
 import type { DishRecord, Notebook } from '../records';
 
 /** Where a dish comes from: the user's notebook, or the shipped collection. */
@@ -43,6 +44,8 @@ export interface DishEntry {
    * does not keep it.
    */
   meatFree?: boolean;
+  /** The time band (docs/dish-times.md): a shipped dish's own, a kept copy's from its origin; absent for an own dish. */
+  time?: TimeBand;
   /** The ids of its characters, in the order of the table; for a dish of the notebook after the cook's correction. */
   characters: readonly string[];
   /** True when every line that names an ingredient has an amount; for a dish of the notebook, every slot. */
@@ -147,6 +150,10 @@ export const entryOfDish = (
     ...(meatFree === undefined ? {} : { meatFree }),
     characters,
     complete: dish.slots.length > 0 && dish.slots.every((s) => s.amount !== undefined),
+    // A kept copy has the time of the dish it was kept from; an own dish states none.
+    ...(copyOf === undefined || timeBandOf(copyOf) === undefined
+      ? {}
+      : { time: timeBandOf(copyOf) as TimeBand }),
     ...(copyOf === undefined ? {} : { copyOf }),
     ...(from?.frame === true ? { frame: true as const } : {}),
     ...(parts.length === 0 ? {} : { parts }),
@@ -188,6 +195,7 @@ export const entryOfClassic = (
     meatFree: meatFreeWithOptions(classic, lookup),
     characters: characterIds(factsOfClassic(classic, lookup)),
     complete: classicComplete(classic),
+    ...(timeBandOf(classic.id) === undefined ? {} : { time: timeBandOf(classic.id) as TimeBand }),
     ...(classic.frame === true ? { frame: true as const } : {}),
     ...(parts.length === 0 ? {} : { parts }),
   };
