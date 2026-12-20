@@ -3,6 +3,7 @@
 ## 2026-12-20 (useful first, review)
 
 - **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
+- **Today across the wrap**: a page of three ideas that crossed into the next cycle could show one dish twice when a craving left two or three dishes; it now skips a dish it already shows.
 - **Not for me and Without meat and fish** now hold for This can become and the dishes of the next skill too (`src/dishes/offered.ts`); before, the skill line offered a dish marked "Not for me" and both ignored the filter.
 
 ## 2026-12-20 (useful first, package 5: D and E, the learning path)

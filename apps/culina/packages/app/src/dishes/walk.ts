@@ -136,7 +136,7 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
 };
 
 /**
- * `count` ideas from position `from` on.
+ * `count` ideas from position `from` on, never one dish twice.
  *
  * @param from - The place in the walk, from 0; a place past the end is in the next cycle, which
  *   the day and the cycle seed again (the cycle is the counter of the seed).
@@ -155,7 +155,13 @@ export const walkIdeas = (input: IdeasInput, from: number, count: number): Walke
     }
     return list[i % total] as Idea;
   };
+  // A page that crosses into the next cycle skips a dish it already shows, so the few dishes of a
+  // narrow choice never stand twice on one screen.
   const ideas: Idea[] = [];
-  for (let i = 0; i < Math.min(count, total); i++) ideas.push(at(from + i));
+  const want = Math.min(count, total);
+  for (let i = from; ideas.length < want && i < from + count + total; i++) {
+    const idea = at(i);
+    if (!ideas.some((x) => x.entry.key === idea.entry.key)) ideas.push(idea);
+  }
   return { ideas, total, nearest: first.nearest };
 };

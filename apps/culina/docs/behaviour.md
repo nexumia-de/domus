@@ -2884,7 +2884,8 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   start with no history gives in season first, then a mix of cuisines. "Not
   for me" dishes are never in it; the filter ("Without meat and fish", others
   from Dishes) narrows it; a shipped dish and its copy are one. The walk wraps
-  into the next cycle (new seed) only after every dish was shown.
+  into the next cycle (new seed) only after every dish was shown; a page that crosses the wrap skips a dish it
+  already shows, so two or three dishes never stand twice on one screen.
 - **Today** shows the chips, the **main idea** (large card: kind, name, course
   and cuisine, one reason line, "Cook this" opening the dish, "Something else"
   stepping one place on at once) and the next two as rows; "Other ideas" steps

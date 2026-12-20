@@ -336,3 +336,20 @@ describe('the cravings', () => {
     expect(walkIdeas(base(['spicy', 'sweet']), 0, 9).ideas).toHaveLength(3);
   });
 });
+
+describe('a page of the walk across the wrap', () => {
+  test('never shows one dish twice, whatever the place and however few the dishes', () => {
+    for (const entries of [
+      [SOUP, STEW],
+      [SOUP, STEW, TART],
+      [RISOTTO, PAELLA, SOUP, STEW],
+    ])
+      for (const day of ['2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'])
+        for (let from = 0; from < 12; from++) {
+          const page = walkIdeas(input({ entries, today: day }), from, 3).ideas;
+          const keys = page.map((x) => x.entry.key);
+          expect(new Set(keys).size, `${day} from ${from}: ${keys.join()}`).toBe(keys.length);
+          expect(keys).toHaveLength(Math.min(3, entries.length));
+        }
+  });
+});
