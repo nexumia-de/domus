@@ -176,11 +176,28 @@ export const classicsStringsDe: typeof classicsStrings = {
   taughtAgain: (name: string): string => `Der Hinweis zu ${name} wird wieder gezeigt.`,
   // Technique pages
   techniques: {
-    title: 'Techniken',
-    listIntro: 'Was jede Technik bewirkt und welche Gerichte sie üben.',
-    listLabel: 'Techniken',
+    title: 'Fertigkeiten',
+    listIntro:
+      'Die Fertigkeiten in der Reihenfolge, in der ein Hobbykoch sie kennenlernt. Öffne eine, um zu sehen, was sie bewirkt.',
+    listLabel: 'Fertigkeiten',
+    stageNames: {
+      prep: 'Messer und Vorbereitung',
+      heat: 'Hitze: Braten, Anbraten, Frittieren',
+      wet: 'Nass garen: Kochen, Schmoren',
+      sauces: 'Soßen und Emulsionen',
+      dough: 'Teige und Backen',
+    },
+    stageProgress: (done: number, total: number): string => `${done} von ${total}`,
+    stateLearned: 'Gelernt',
+    statePractised: (n: number): string =>
+      n === 1 ? 'In 1 Gericht geübt' : `In ${n} Gerichten geübt`,
+    stateNew: 'Neu',
+    practiseWith: 'Üben mit:',
+    nextSkill: 'Als Nächstes üben:',
+    tryDish: 'probiere',
+    nextMark: 'Als Nächstes',
     pageLink: (name: string): string => `Mehr zu: ${name}`,
-    backToList: 'Alle Techniken',
+    backToList: 'Alle Fertigkeiten',
     unknown: 'Unter dieser Adresse gibt es keine Technik.',
     learnedMark: 'Gelernt',
     dishCount: (n: number): string => (n === 1 ? '1 Gericht' : `${n} Gerichte`),

@@ -181,12 +181,28 @@ export const classicsStrings = {
   taughtAgain: (name: string): string => `The note for ${name} is shown again.`,
   // Technique pages (docs/behaviour.md#technique-pages): the list, one technique with its dishes.
   techniques: {
-    title: 'Techniques',
-    listIntro: 'What each technique does, and the dishes that practise it.',
-    listLabel: 'Techniques',
+    title: 'Skills',
+    listIntro: 'The skills in the order a home cook meets them. Open one for what it does.',
+    listLabel: 'Skills',
+    stageNames: {
+      prep: 'Knife and prep',
+      heat: 'Heat: searing, frying, sautéing',
+      wet: 'Wet cooking: boiling, braising',
+      sauces: 'Sauces and emulsions',
+      dough: 'Doughs and baking',
+    },
+    stageProgress: (done: number, total: number): string => `${done} of ${total}`,
+    stateLearned: 'Learned',
+    statePractised: (n: number): string =>
+      n === 1 ? 'Practised in 1 dish' : `Practised in ${n} dishes`,
+    stateNew: 'New',
+    practiseWith: 'Practise with:',
+    nextSkill: 'Skill to practise next:',
+    tryDish: 'try',
+    nextMark: 'Next',
     /** The link from a technique note. */
     pageLink: (name: string): string => `More about ${name}`,
-    backToList: 'All techniques',
+    backToList: 'All skills',
     unknown: 'There is no technique with that address.',
     learnedMark: 'Learned',
     dishCount: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),

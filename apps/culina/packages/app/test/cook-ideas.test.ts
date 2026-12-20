@@ -316,9 +316,10 @@ describe('the cravings', () => {
   const base = (cravings: string[]): IdeasInput =>
     input({ entries: [COSY, FRESH, BROTH], cooked: new Map(), cravings });
 
-  test('offers only cravings some dish fits; there is no quick one', () => {
+  test('offers only cravings some dish fits; quick needs a dish of the band quick', () => {
     expect(cravingsOffered([COSY, FRESH, BROTH])).toEqual(['cosy', 'fresh', 'oven', 'soup']);
-    expect(CRAVINGS.map((c) => c.id)).not.toContain('quick');
+    expect(CRAVINGS[0]?.id).toBe('quick');
+    expect(cravingsOffered([{ ...FRESH, time: 'quick' }])).toEqual(['quick', 'fresh']);
   });
 
   test('one craving narrows, several combine', () => {

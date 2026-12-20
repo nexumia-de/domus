@@ -65,7 +65,17 @@ export const cookStrings = {
   ideaElse: 'Something else',
   ideaElseLabel: 'Show another idea instead of this one',
   cravingsLabel: 'What do you feel like?',
+  /** The time bands: the short word of a row or card, and the full line of the dish page. */
+  timeShort: { quick: 'Quick', medium: 'Medium', long: 'Long' },
+  timeFull: {
+    quick: 'Quick · under 30 min',
+    medium: 'Medium · 30 to 60 min',
+    long: 'Long · over 60 min',
+  },
+  /** The sum of the steps that carry a time, on the dish page. */
+  timedSteps: (minutes: number): string => `${minutes} min of timed steps`,
   cravingNames: {
+    quick: 'Quick',
     cosy: 'Cosy',
     fresh: 'Fresh',
     crisp: 'Crisp',

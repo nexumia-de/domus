@@ -87,6 +87,8 @@ export const quietLine = (dish: ShownDish): string =>
   [
     dish.course === undefined ? undefined : courseLabel(dish.course),
     dish.cuisine === undefined ? undefined : cuisineLabel(dish.cuisine),
+    dish.time === undefined ? undefined : strings.cook.timeFull[dish.time],
+    dish.timedMinutes === undefined ? undefined : strings.cook.timedSteps(dish.timedMinutes),
     dish.meatFree === undefined ? undefined : dish.meatFree ? t.withoutMeat : t.withMeat,
   ]
     .filter((part): part is string => part !== undefined)

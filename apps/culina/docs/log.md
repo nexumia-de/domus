@@ -1,5 +1,18 @@
 # Log
 
+## 2026-12-20 (useful first, package 5: D and E, the learning path)
+
+- **Built** ([learning path](skills-path.md)): `src/skills/{stages,path,now}.ts`, the Skills screen (`technique-list.ts`, replaces the list with counts), the quiet line on Today (`screens/cook/skill-line.ts`), tests `skills-path.test.ts`, e2e in `technique-pages.mjs`, screenshots `technique-list-*`. The way back to Mine on Skills and Ratios/Tools; Stock already had its way back (to Today) and keeps it.
+- **Changed checks on purpose**: `e2e/smoke.mjs` presses one Tab more and `e2e/navigation.mjs` checks the gear on Components (Ratios has a way back now); `e2e/technique-pages.mjs` no longer expects "N dishes" counts on the list (the list says New / Practised / Learned now).
+- **Decided**: five stages, no "Seasoning and tasting" (no technique); "practised in n dishes", not "n times"; the dish filter no longer narrows the Skills list (a technique page still names it).
+
+## 2026-12-20 (useful first, package 5: C, time of a dish)
+
+- **Built** ([time of a dish](dish-times.md)): `data/dish-times.json` (148 ids: judged by an AI model from the steps, unreviewed), `src/dishes/time.ts`, `DishEntry.time`, `DishFilter.quick`, craving chip Quick first, band in rows, idea cards and the dish page, "N min of timed steps" derived. Test `dish-times.test.ts`.
+- **Changed check on purpose**: `cook-ideas.test.ts` expected no "quick" craving; it now expects it first, offered when a dish is quick.
+- **Decided**: own dishes have no band (no schema change); a kept copy has its origin's band.
+- **Not verified**: that any band matches a cook's clock.
+
 ## 2026-12-20 (useful first, package 5: B, Goes with)
 
 - **Built**: `src/pairing/goes-with.ts`, one ranking for the dish page's and the editor's "Goes with" by the bands of Cooking now (`fitView`); "Proven together" = strong and some, "From the flavour data" = maybe. Test `pairing-goes-with.test.ts`. Package 5 A: text "at hand" changed to "you have" (glossary), `vectors.md` formatted.

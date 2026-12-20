@@ -138,7 +138,9 @@ const shellAt = async (browser, origin, width, height) => {
     ring.style !== 'none' && ring.width >= 3,
     `${width}px: visible focus ring on "${ring.text}"`,
   );
-  // Skip link, the gear (in the header at every width), then Today, Dishes and Mine.
+  // Skip link, the way back to Mine (Ratios has one since 2026-12-20), the gear (in the header at
+  // every width), then Today, Dishes and Mine.
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');

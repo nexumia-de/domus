@@ -15,7 +15,7 @@ const technique = (id) =>
 
 const TEXT = {
   en: {
-    list: 'Techniques',
+    list: 'Skills',
     dishes: 'Dishes that practise it',
     none: 'No dish practises this technique yet.',
     noneFiltered: 'None of the dishes your choice keeps practises this technique.',
@@ -23,14 +23,18 @@ const TEXT = {
     count: (n) => (n === 1 ? '1 dish' : `${n} dishes`),
     known: 'I know this',
     again: 'Teach again',
-    back: 'All techniques',
+    back: 'All skills',
+    backMine: 'Back to Mine',
+    isNew: 'New',
+    practise: 'Practise with:',
+    progress: (d, n) => `${d} of ${n}`,
     unknown: 'There is no technique with that address.',
     learned: 'Learned',
     more: (name) => `More about ${name}`,
     ratios: 'Mine',
   },
   de: {
-    list: 'Techniken',
+    list: 'Fertigkeiten',
     dishes: 'Gerichte, die sie üben',
     none: 'Noch kein Gericht übt diese Technik.',
     noneFiltered: 'Keines der Gerichte, die deine Wahl zeigt, übt diese Technik.',
@@ -38,7 +42,11 @@ const TEXT = {
     count: (n) => (n === 1 ? '1 Gericht' : `${n} Gerichte`),
     known: 'Das kenne ich',
     again: 'Wieder zeigen',
-    back: 'Alle Techniken',
+    back: 'Alle Fertigkeiten',
+    backMine: 'Zurück zu Meins',
+    isNew: 'Neu',
+    practise: 'Üben mit:',
+    progress: (d, n) => `${d} von ${n}`,
     unknown: 'Unter dieser Adresse gibt es keine Technik.',
     learned: 'Gelernt',
     more: (name) => `Mehr zu: ${name}`,
@@ -201,17 +209,44 @@ export const techniquePages = async (browser, server) => {
     check((await rows.count()) === 41, `${label}: 41 techniques listed (${await rows.count()})`);
     const searRow = page.locator('.technique-row[href$="/sear"]');
     check(
-      (await searRow.innerText()).includes(t.count(5)),
-      `${label}: searing shows "${t.count(5)}"`,
+      (await searRow.innerText()).includes(t.isNew),
+      `${label}: searing is "${t.isNew}" while nothing is cooked`,
+    );
+    const stages = await page.locator('.technique-stage-progress').allInnerTexts();
+    check(
+      stages.length === 5 && stages[0].trim() === t.progress(0, 4),
+      `${label}: five stages, the first says "${t.progress(0, 4)}" (${stages})`,
+    );
+    const practise = page.locator('[data-next] .technique-practise-dish');
+    check(
+      (await page.locator('[data-next]').count()) === 1 &&
+        (await practise.count()) >= 1 &&
+        (await practise.count()) <= 3 &&
+        (await page.locator('[data-next] .technique-practise').innerText()).includes(t.practise),
+      `${label}: one skill is next, with one to three dishes to practise it (${await practise.count()})`,
     );
     check(
-      (await page.locator('.technique-row[href$="/rest-meat"]').innerText()).includes(t.count(0)),
-      `${label}: a technique no dish uses shows "${t.count(0)}"`,
+      (await page.getByRole('link', { name: t.backMine }).count()) === 1,
+      `${label}: the list has the way back to Mine`,
     );
     check(
       (await page.locator('.technique-learned-mark').count()) === 0,
       `${label}: nothing is marked learned`,
     );
+    for (const route of ['ratios']) {
+      await go(page, origin, route);
+      check(
+        (await page.getByRole('link', { name: t.backMine }).count()) === 1,
+        `${label}: #/${route} has the way back to Mine`,
+      );
+    }
+    await go(page, origin, 'cook');
+    await page.locator('.cook-ideas[data-drawn="true"]').waitFor({ state: 'attached' });
+    check(
+      (await page.locator('.cook-skill:not([hidden]) .cook-skill-dish').count()) === 1,
+      `${label}: Today has one quiet line with the skill to practise next and a dish`,
+    );
+    await go(page, origin, 'techniques');
     await layout(page, `${label}, the list`);
     await searRow.click();
     await page.locator('.technique-page').waitFor();

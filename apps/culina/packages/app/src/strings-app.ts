@@ -75,6 +75,7 @@ export const appStrings = {
   },
   notebook: {
     sectionsLabel: 'Parts of the Notebook',
+    backToMine: 'Back to Mine',
     /** The tab of the notebook's own dishes; "Dishes" is the navigation entry of the one list. */
     tabDishes: 'My dishes',
     searchLabel: 'Search by name',
@@ -1020,6 +1021,7 @@ export const appStrings = {
       cn: 'Chinese',
       jp: 'Japanese',
     },
+    quick: 'Quick',
     meatFree: 'Without meat and fish',
     completeOnly: 'Only with every amount given',
     favouritesOnly: 'Favourites only',

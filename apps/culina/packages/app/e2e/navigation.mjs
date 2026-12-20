@@ -164,7 +164,8 @@ const gear = async (browser, origin, lang, width) => {
   }
   // Keyboard: the gear is the first stop after the skip link, Enter opens Settings.
   await page.goto('about:blank');
-  await go(page, origin, 'ratios', L.titles.ratios);
+  // Components, not Ratios: Ratios has a way back before the gear since 2026-12-20.
+  await go(page, origin, 'components', L.titles.components);
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   const onGear = await page.evaluate(() => document.activeElement.className);

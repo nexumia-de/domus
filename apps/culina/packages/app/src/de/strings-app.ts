@@ -82,6 +82,7 @@ export const appStringsDe: typeof appStrings = {
   notebook: {
     tabDishes: 'Meine Gerichte',
     sectionsLabel: 'Teile des Notizbuchs',
+    backToMine: 'Zurück zu Meins',
     searchLabel: 'Nach Namen suchen',
     /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
     groupOwn: 'In meinem Notizbuch',
@@ -1028,6 +1029,7 @@ export const appStringsDe: typeof appStrings = {
       cn: 'Chinesisch',
       jp: 'Japanisch',
     },
+    quick: 'Schnell',
     meatFree: 'Ohne Fleisch und Fisch',
     completeOnly: 'Nur mit allen Mengen',
     favouritesOnly: 'Nur Favoriten',

@@ -40,6 +40,7 @@ const kindOf = (idea: Idea): string =>
   [
     idea.entry.course === undefined ? '' : courseLabel(idea.entry.course),
     idea.entry.cuisine === undefined ? '' : cuisineLabel(idea.entry.cuisine),
+    idea.entry.time === undefined ? '' : strings.cook.timeShort[idea.entry.time],
   ]
     .filter((s) => s !== '')
     .join(' · ');

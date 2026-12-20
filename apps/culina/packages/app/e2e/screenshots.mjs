@@ -583,6 +583,19 @@ shots.push(
     'de-DE',
   ],
   ['technique-list-360x720-light.png', 360, 720, 'light', 'techniques', undefined, true],
+  ['technique-list-360x720-dark.png', 360, 720, 'dark', 'techniques', undefined, true],
+  [
+    'technique-list-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'techniques',
+    undefined,
+    true,
+    false,
+    undefined,
+    'de-DE',
+  ],
   ['technique-page-1000x700-light.png', 1000, 700, 'light', 'techniques/sear', undefined, true],
 );
 

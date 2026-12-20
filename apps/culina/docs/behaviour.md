@@ -1497,6 +1497,28 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   reader, or an own dish (the screen is the same code as the shipped dish's;
   its steps carry the technique as in the existing own-dish checks).
 
+## Skills: the learning path (2026-12-20)
+
+`#/techniques` is the **Skills** screen, under Mine, with the way back to Mine
+in the header ("Back to Mine"), as the Ratios ("Tools") list has; Stock keeps
+its way back to Today. It replaces the plain list of the technique pages below
+([learning path](skills-path.md)).
+
+- **Stages**, a handful a home cook understands, each a heading with a quiet
+  progress ("3 of 7"): Knife and prep; Heat: searing, frying, sautéing; Wet
+  cooking: boiling, braising; Sauces and emulsions; Doughs and baking. Every
+  shipped technique is in one of them (`src/skills/stages.ts`, a test).
+- **A skill row** (a link to its page): the name and where the cook stands:
+  Learned (marked), "Practised in n dishes" (the cook cooked n dishes whose
+  steps use it, derived from the kept cooked days, each dish once) or New.
+- **Next:** the first skill, in the order of the path, that is not learned and
+  that no cooked dish has used; failing that, the first not learned. Under it
+  "Next · Practise with:" and up to three dishes, quick ones first, then those
+  never cooked. A skill no dish uses is passed over. None when everything is
+  learned. No points, no streaks, no badges.
+- **Today** has one quiet line under the ideas: "Skill to practise next:
+  Searing · try <dish>" (one link, to the dish), hidden when there is none.
+
 ## Technique pages
 
 Built on 2026-12-03 (issue 72, [frameworks](decisions/frameworks.md), point 5).
@@ -2866,11 +2888,13 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   stepping one place on at once) and the next two as rows; "Other ideas" steps
   three. The place is kept until the page closes, reset on a chip change.
 - **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over
-  the dish characters and courses): Cosy (creamy, rich, braised), Fresh
+  the time band, the dish characters and courses): Quick (time band quick,
+  [time of a dish](dish-times.md)), Cosy (creamy, rich, braised), Fresh
   (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
   Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
-  some dish fits it. **No "Quick" and no "Pasta & rice"**: the data has no time
-  on a dish and no pasta or rice character. "Without meat" is the one kept
+  some dish fits it. **No "Pasta & rice"**: the data has no pasta or rice
+  character. Dish rows, idea cards and the dish page say the time band; the
+  Dishes filter has "Quick". "Without meat" is the one kept
   filter setting, shown as a chip; a change redraws the ideas at once (and a
   change in another tab, `storage` event). Several chips combine (all must
   fit); when none does, one line says so and the nearest dishes (fit one,

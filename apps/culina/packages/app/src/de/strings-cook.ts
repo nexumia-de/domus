@@ -51,7 +51,15 @@ export const cookStringsDe: typeof cookStrings = {
   ideaElse: 'Etwas anderes',
   ideaElseLabel: 'Eine andere Idee statt dieser zeigen',
   cravingsLabel: 'Wonach ist dir?',
+  timeShort: { quick: 'Schnell', medium: 'Mittel', long: 'Aufwendig' },
+  timeFull: {
+    quick: 'Schnell · unter 30 Min.',
+    medium: 'Mittel · 30 bis 60 Min.',
+    long: 'Aufwendig · über 60 Min.',
+  },
+  timedSteps: (minutes: number): string => `${minutes} Min. in Schritten mit Zeit`,
   cravingNames: {
+    quick: 'Schnell',
     cosy: 'Gemütlich',
     fresh: 'Frisch',
     crisp: 'Knusprig',

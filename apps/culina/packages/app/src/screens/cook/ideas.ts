@@ -14,6 +14,7 @@ import { filterChoiceLabel } from '../dish-filter';
 import { cravingChips } from './craving-chips';
 import { cravingsHere, ideasNow } from './idea-data';
 import { mainIdea, smallIdea } from './idea-card';
+import { skillLine } from './skill-line';
 
 const t = strings.cook;
 
@@ -37,6 +38,7 @@ export const ideasSection = (): IdeasSection => {
   const main = el('div', 'idea-main-slot');
   const list = el('ul', 'rows cook-ideas-list');
   list.setAttribute('aria-label', t.ideasListLabel);
+  const skill = skillLine();
   const other = el('button', 'btn quiet cook-ideas-other', t.ideasOther);
   other.type = 'button';
   other.setAttribute('aria-label', t.ideasOtherLabel);
@@ -66,6 +68,7 @@ export const ideasSection = (): IdeasSection => {
     main.replaceChildren(...(first === undefined ? [] : [mainIdea(first, step(1, true))]));
     list.replaceChildren(...rest.map(smallIdea));
     other.hidden = walked.total <= 1;
+    skill.update();
   };
   /** A click handler moving along the walk by `n` places; `keep` puts the focus on the new card's button. */
   function step(n: number, keep = false): () => void {
@@ -97,7 +100,7 @@ export const ideasSection = (): IdeasSection => {
     }
   };
   window.addEventListener('storage', onStorage);
-  section.append(heading, chips.element, filterLine, nearest, main, list, other);
+  section.append(heading, chips.element, filterLine, nearest, main, list, other, skill.element);
 
   // The catalogue gives the characters of the shipped dishes and the parents the season table
   // reads: the ideas are drawn once it is there (or could not be read), so that they do not change

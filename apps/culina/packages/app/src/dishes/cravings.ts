@@ -1,6 +1,6 @@
 // The craving chips of Today: what a cook feels like, as a test over a dish entry. Each reads only
-// what the data carries (the dish characters and the course); there is no time data on a dish, so
-// there is no "Quick" (docs/decisions/useful-first.md). "Without meat and fish" is not here: it is
+// what the data carries (the time band, the dish characters and the course;
+// docs/decisions/useful-first.md). "Without meat and fish" is not here: it is
 // the one kept setting of the dish filter. Every row is a judgement of the project. Pure.
 import type { DishEntry } from '../browse/entry';
 
@@ -13,6 +13,7 @@ const has = (entry: DishEntry, ...ids: string[]): boolean =>
   ids.some((id) => entry.characters.includes(id));
 
 export const CRAVINGS: readonly Craving[] = [
+  { id: 'quick', test: (e) => e.time === 'quick' },
   { id: 'cosy', test: (e) => has(e, 'creamy', 'rich', 'braised') },
   { id: 'fresh', test: (e) => has(e, 'light', 'lemony', 'uncooked') },
   { id: 'crisp', test: (e) => has(e, 'crisp', 'fried') },

@@ -513,6 +513,25 @@
 
 .technique-link {
   margin-bottom: var(--sp-2);
+  min-width: var(--target);
+}
+
+/* The stage heading of the Skills screen and its quiet progress beside the name. */
+.technique-stage-heading {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+/* Under the skill to practise next: the dishes, one row each. */
+.technique-practise {
+  margin: 0;
+  padding: 0 var(--sp-3);
+}
+
+.technique-practise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
