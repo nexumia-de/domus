@@ -233,6 +233,9 @@ const dishPage = (page: DishPage): HTMLElement => {
         dish.origin === 'own' ? strings.dishes.originOwn : strings.dishes.originShipped,
       ),
       ...(season === undefined ? [] : [el('p', 'muted', t.seasonBasis)]),
+      ...([...dish.components.flatMap((c) => c.lines), ...dish.slots].some((l) => l.settled)
+        ? [el('p', 'muted recipe-settled-note', t.settledNote)]
+        : []),
       el('p', 'muted', strings.dishes.favouriteHint),
     ];
     let about: HTMLDetailsElement;

@@ -3177,8 +3177,10 @@ view logic is in `src/classics/` (no DOM), the screens in
   quarter or half, no exact count) and for a spoon or cup the source wrote (that
   measure to a quarter, "½ tbsp"; [amounts as a cook writes them](#components)).
   A range is shown as "100 ml to 150 ml" (the
-  source's range, not the middle the engine uses for copies); a settled line is
-  marked "settled by us".
+  source's range, not the middle the engine uses for copies); a settled amount
+  carries a quiet star (a screen reader hears "amount set by us, see About
+  this recipe"), and "About this recipe" says what the star means. The words
+  are no longer in the row (useful first); the native app still shows them.
 - **What a line shows and what is behind the Source tap.** Running text is
   what helps the cook: the name, the amount, the line's cooking `note`
   ("Boiled potatoes, cut into slices."), "optional" and the settled mark. **A

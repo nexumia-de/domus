@@ -694,3 +694,10 @@
   margin: 0 0 var(--sp-3);
   padding-left: var(--sp-5);
 }
+
+/* The star of a settled amount: quiet, its meaning is under "About this recipe". */
+.recipe-settled {
+  color: var(--text-muted);
+  font-weight: 400;
+  padding-inline-start: 0.1em;
+}

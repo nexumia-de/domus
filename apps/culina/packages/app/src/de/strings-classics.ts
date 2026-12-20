@@ -83,6 +83,9 @@ export const classicsStringsDe: typeof classicsStrings = {
   toTaste: 'nach Geschmack',
   asNeeded: 'nach Bedarf',
   settledMark: 'von uns festgelegt',
+  settledStar: 'Menge von uns gesetzt, siehe Über dieses Rezept',
+  settledNote:
+    '* Die Quelle nennt hier keine Menge; die gezeigte ist ein von uns gesetzter Ausgangswert.',
   amountRange: (a: string, b: string): string => `${a} bis ${b}`,
   optional: 'optional',
   remarksHeading: 'Anmerkungen zur Quelle',

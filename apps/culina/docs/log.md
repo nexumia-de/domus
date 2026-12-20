@@ -3,6 +3,7 @@
 ## 2026-12-20 (useful first, review)
 
 - **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
+- **Settled amounts**: the row of the dish page no longer says "settled by us"; a quiet star marks the amount and "About this recipe" explains it (`settledNote`, `settledStar`; `settledMark` stays for the native app). New screenshots `classics-dish-*`, `classics-instead-*`.
 - **Craving chips** are one row that scrolls sideways inside itself instead of three wrapped rows, so the main idea of Today moves up; the e2e overflow measure (`e2e/measure.mjs`) leaves out what such a row clips, the row itself is still measured. New screenshots `cook-ideas-*`.
 - **Rescue, German**: "Zu sauer" said fat takes the "Schärfe" (heat of chili); it now rounds off the "Säure". The cornflour line of "Zu dünn" starts with "Oder" as in English.
 - **Dish times**: eight shipped dishes that make the cook wait for hours or a day were "medium" and are now "long": Kartoffelklöße and Kartoffelnudeln (potatoes boiled the day before), Bratkartoffeln (potatoes cooled completely), Rote Grütze (set in a mould), Dan chao fan (rice chilled 2 hours or overnight), Fritto di finocchi (rests several hours), Napfkuchen (yeast rise and bake), Crema de chocolate (cooled, then a water bath). A test reads the steps for such waits.

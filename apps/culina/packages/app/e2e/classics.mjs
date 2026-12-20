@@ -193,9 +193,19 @@ const flow = async (browser, origin, width) => {
     flat.some((l) => l.includes('to taste')),
     `${label}: a line without an amount says "to taste" where the data says so`,
   );
+  // A settled amount carries a quiet star in its row (and its meaning for a screen reader); the
+  // words are under "About this recipe", not in the row.
+  const settledRow = page
+    .locator('.recipe-block .recipe-line', { hasText: '100 ml to 150 ml' })
+    .filter({ has: page.locator('.recipe-settled') });
   check(
-    flat.some((l) => l.includes('100 ml to 150 ml') && l.includes('settled by us')),
-    `${label}: a range, marked as settled`,
+    (await settledRow.count()) > 0 &&
+      !(await settledRow.first().locator('.recipe-extra').allInnerTexts()).join().includes('by us'),
+    `${label}: a range, marked as settled by a star, not by words in the row`,
+  );
+  check(
+    (await page.locator('.recipe-settled-note').count()) === 1,
+    `${label}: what the star means is under About this recipe`,
   );
   check(
     !flat.some((l) => l.includes('(2 Example-measures)')),

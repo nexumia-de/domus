@@ -87,6 +87,8 @@ export const classicsStrings = {
   toTaste: 'to taste',
   asNeeded: 'as needed',
   settledMark: 'settled by us',
+  settledStar: 'amount set by us, see About this recipe',
+  settledNote: '* The source gives no amount here; the one shown is a starting point we set.',
   amountRange: (a: string, b: string): string => `${a} to ${b}`,
   optional: 'optional',
   remarksHeading: 'Remarks on the source',
