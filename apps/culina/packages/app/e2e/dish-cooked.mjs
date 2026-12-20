@@ -12,7 +12,7 @@
 // With the focus on "Cooked today" the page's redraw once the catalogue is read leaves it there.
 // What it does not prove: a real device's clock (the clock is injected), a screen reader, two tabs,
 // the export (test/backup-cooked.test.ts).
-import { check, inSheet, watch } from './harness.mjs';
+import { check, inSheet, watch, startCooking } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -81,6 +81,7 @@ const keep = async (page, origin, id, t) => {
 
 /** Cooks the page's dish to its end with Next and Finish. */
 const cookToEnd = async (page) => {
+  await startCooking(page);
   const next = page.locator('.cook-next');
   await next.waitFor();
   for (let i = 0; i < 80 && (await next.isVisible()); i++) await next.click();

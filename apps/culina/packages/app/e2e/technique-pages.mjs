@@ -5,7 +5,7 @@
 // The derived lists themselves are pinned in test/technique-pages.test.ts. What it does not prove:
 // a real device, a screen reader.
 import { readFileSync } from 'node:fs';
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const technique = (id) =>
@@ -222,10 +222,11 @@ export const techniquePages = async (browser, server) => {
 
     // From cooking: the note's link opens the page, and back returns to the same step.
     await go(page, origin, 'classic/gratin-dauphinois/cook');
-    await page.locator('.cook-step').waitFor();
+    await startCooking(page);
     for (let i = 0; i < 7; i += 1) await page.locator('.cook-next').click();
     const bakeNote = page.locator('.technique-note[data-technique="bake"]');
-    await bakeNote.waitFor();
+    await bakeNote.waitFor({ state: 'attached' });
+    await page.locator('.cook-learn > summary').click();
     await bakeNote.locator('.note-page').click();
     await page.locator('.technique-page[data-technique="bake"]').waitFor();
     await page.goBack();

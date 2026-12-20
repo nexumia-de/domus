@@ -2,7 +2,7 @@
 // step -> mark a skill as learned -> the note is gone on the next dish -> Settings "Teach again" ->
 // keep in the notebook. At 360 x 720 and at desktop size: no horizontal scroll, targets of at least
 // 44 x 44, no console error, nothing focused when a screen opens, focus moves on a step change.
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking, openLearn } from './harness.mjs';
 import { brokenWords, overflow, smallTargets } from './measure.mjs';
 import {
   engineGrams,
@@ -258,7 +258,9 @@ const flow = async (browser, origin, width) => {
 
   // Step by step.
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await heading(page, PAN.name.en).waitFor();
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
   await catalogueDrawn(page);
   check((await page.locator('.cook-step-text').count()) === 1, `${label}: one step on the screen`);
@@ -268,6 +270,7 @@ const flow = async (browser, origin, width) => {
       `${g2} g`,
     `${label}: the step shows its line with the engine's amount`,
   );
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: NOTE }).isVisible(),
     `${label}: the technique note shows`,
@@ -358,6 +361,7 @@ const flow = async (browser, origin, width) => {
     `${label}: large Next button (${box.width} x ${box.height})`,
   );
   await page.getByRole('button', { name: 'Back' }).click();
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
   await catalogueDrawn(page);
   check(true, `${label}: Back returns to step 1`);
@@ -369,6 +373,7 @@ const flow = async (browser, origin, width) => {
   await page.locator('.cook-whole summary').click();
 
   // I know this.
+  await openLearn(page);
   await page.locator('.technique-note').getByRole('button', { name: 'I know this' }).click();
   await page.getByText('Marked as learned: Example technique (fictional).').waitFor();
   check(
@@ -427,6 +432,7 @@ const flow = async (browser, origin, width) => {
 
   // The next dish: the learned technique has no note; a wanted line explains why it cannot be kept.
   await openWith(page, origin, `classic/${SECOND.id}/cook`);
+  await startCooking(page);
   await step(page, 1, 2).waitFor();
   await catalogueDrawn(page);
   check(
@@ -468,8 +474,10 @@ const flow = async (browser, origin, width) => {
     `${label}: the list is empty again`,
   );
   await openWith(page, origin, `classic/${SECOND.id}/cook`);
+  await startCooking(page);
   await step(page, 1, 2).waitFor();
   await catalogueDrawn(page);
+  await openLearn(page);
   check(
     (await page.getByRole('heading', { name: NOTE }).count()) === 1,
     `${label}: the note shows again after Teach again`,
@@ -493,6 +501,7 @@ const flow = async (browser, origin, width) => {
     `${label}: the rule and the technique note are gone`,
   );
   await openWith(page, origin, `classic/${PAN.id}/cook`);
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
   await catalogueDrawn(page);
   check(
@@ -509,6 +518,7 @@ const flow = async (browser, origin, width) => {
   await page.getByRole('button', { name: `Teach again: ${TECHNIQUE.name.en}` }).click();
   await page.getByText(`The note for ${TECHNIQUE.name.en} is shown again.`).waitFor();
   await openWith(page, origin, `classic/${PAN.id}/cook`);
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
   await catalogueDrawn(page);
   check(
@@ -540,6 +550,7 @@ const flow = async (browser, origin, width) => {
     `${label}: the app's own texts follow the same setting`,
   );
   await openWith(page, origin, `classic/${PAN.id}/cook`);
+  await startCooking(page);
   check(
     (await page.locator('.handling-note p').first().innerText()) === RULE_BUTTER.text.de,
     `${label}: the handling rule follows the content language`,
@@ -600,15 +611,18 @@ const bookSource = async (browser, origin) => {
   await page.goto(`${origin}/?no-sw#/classic/pot-au-feu`);
   await heading(page, 'Pot-au-feu (small pot)').waitFor();
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await step(page, 1, 20).waitFor();
   for (let n = 2; n <= 4; n += 1) {
     await page.getByRole('button', { name: 'Next' }).click();
     await step(page, n, 20).waitFor();
   }
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: 'Technique: Starting a stock cold' }).isVisible(),
     `${label}: the step where the water goes in shows the note`,
   );
+  await openLearn(page);
   await page.locator('.technique-more summary').click();
   const items = await page.locator('.technique-sources li').allInnerTexts();
   check(

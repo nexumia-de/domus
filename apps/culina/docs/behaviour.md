@@ -822,6 +822,30 @@ numbers wrap inside their cell and nothing scrolls sideways (tested at 360 px
 with the longest ingredient name, three levels of nesting and 9-digit
 entries). Every link, button and field is at least 44 x 44 px.
 
+## The cooking mode (2026-12-20)
+
+`#/classic/<id>/cook`, `#/dishes/<id>/cook`, `#/components/<id>/cook` (`src/screens/component-cook.ts`
+with `cook-ready.ts`, `cook-step.ts`, `cook-timers.ts`, `cook-rescue.ts`).
+
+- **Get ready** comes before step 1 (once per visit; Back on step 1 returns to it): every
+  ingredient with its amount for the chosen portions, grouped by component, a tick box each
+  (session state only: never stored, never written to the stock), the total of the timed
+  steps, and "Start cooking". A dish with no steps skips it.
+- **A step** shows its text as the largest text, then "You use" (compact, amounts follow the
+  portions), time and temperature, the timer, handling rules, and last the technique note
+  behind one closed line "Learn: <technique>". Today's learning point line stays under it.
+- **Timers**: a step with a time has "Start timer: <time>" (a range runs for its lower end).
+  The countdown is computed from an end time (`cooking/timers.ts`, pure, injected clock), so
+  a throttled tab stays right. Several may run; those of other steps show in a bar under the
+  progress and a tap returns to their step; pause, resume, cancel. At the end a banner
+  (`role="alert"`, "To the step", "OK") and, where the browser allows without a prompt,
+  vibration and three beeps (Web Audio, no asset; the audio context is made on the tap that
+  starts a timer). Timers live in memory under the dish: they survive steps and screens, not
+  a reload.
+- **Something off?** on every screen of the mode opens a sheet with eleven cases and two or
+  three lines each ([rescue](rescue.md)).
+- Pinned by `test/cook-timers.test.ts`, `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
+
 ## The date a dish was cooked
 
 Built on 2026-11-24 under the owner's answer of 2026-11-23 ("the notebook

@@ -7,7 +7,7 @@
 // total list does not add it up and says why; the editor names every unit in the language of the
 // app. The records are written through
 // the store's test hook; the onion is a notebook ingredient without a piece weight.
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking } from './harness.mjs';
 import { layout, putStore } from './editor-helpers.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -179,7 +179,7 @@ const run = async (browser, origin, lang) => {
   await layout(page, `${label} (component)`);
 
   await page.locator('.steps-section a.btn.primary').click();
-  await page.locator('.cook-step').waitFor();
+  await startCooking(page);
   check(
     same(await page.locator('.cook-step .recipe-name').allInnerTexts(), [t.onion, t.butter]) &&
       same(await page.locator('.cook-step .recipe-amount').allInnerTexts(), [t.piece, '30 g']),
@@ -212,7 +212,7 @@ const run = async (browser, origin, lang) => {
   await page
     .getByRole('link', { name: lang === 'de' ? 'Schritt für Schritt kochen' : 'Cook step by step' })
     .click();
-  await page.locator('.cook-step').waitFor();
+  await startCooking(page);
   check(
     same(await page.locator('.cook-step .recipe-amount').allInnerTexts(), [t.piece, '30 g']),
     `${label}: the dish's cook screen shows the sauce as written, not scaled`,
@@ -263,7 +263,7 @@ const keptBeans = async (browser, origin, lang) => {
   await page.locator('.dish-card .version-lines').waitFor();
   await page.getByLabel(lang === 'de' ? 'Portionen' : 'Portions', { exact: true }).fill('4');
   await page.getByRole('link', { name: t.cook }).click();
-  await page.locator('.cook-step').waitFor();
+  await startCooking(page);
   const amounts = await page.locator('.cook-step .recipe-amount').allInnerTexts();
   const note = await page.locator('.cook-step .part-note').allInnerTexts();
   check(

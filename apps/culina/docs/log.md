@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-20 (useful first, package 2: cooking mode)
+
+- **Built** ([behaviour](behaviour.md#the-cooking-mode-2026-12-20), [rescue](rescue.md)): "Get ready" (mise en place) before step 1, timers per step (pure `cooking/timers.ts`, end-time based, tests), a bar of running timers, banner with vibration and a Web Audio beep, "Something off?" sheet with eleven fixes, "You use" compact before a closed learning line, the step text the largest text.
+- **Changed checks on purpose**: e2e scripts that open the cooking mode now press "Start cooking" (`startCooking` in `e2e/harness.mjs`); `learning-point` and `technique-pages` open the closed learning line (`.cook-learn`) first. New: `test/cook-timers.test.ts`, `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
+- **Not verified**: real vibration and sound on a device, a throttled background tab (the fake browser clock jumps instead), the rescue texts by a professional cook. A timer of a time range runs for the lower end.
+- **Screenshots**: `cook-ready`, `cook-timer`, `cook-timer-bar`, `cook-rescue` new; `classics-step`, `classics-handling`, `learning-end` taken again.
+
 ## 2026-12-20 (useful first, package 1)
 
 - **Decided** ([useful first](decisions/useful-first.md)): the bar is use, not citation; provenance in the data, one tap down; planned packages; navigation Today / Dishes / Mine.

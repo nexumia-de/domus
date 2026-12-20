@@ -2,7 +2,7 @@
 // shell, every main screen and the classics flow are walked in German with the usual checks (no
 // horizontal scroll, targets of at least 44 x 44, nothing cut off in the navigation, no console
 // error). A second visit follows the browser locale `de` with the setting on Follow device.
-import { check, inSheet, watch } from './harness.mjs';
+import { check, inSheet, watch, openLearn, startCooking } from './harness.mjs';
 import { brokenWords, overflow, smallTargets } from './measure.mjs';
 import { openWith, PAN, TECHNIQUE } from './classics-fixture.mjs';
 
@@ -204,7 +204,9 @@ const classicsFlow = async (page, origin, label) => {
   );
   await layout(page, `${label} dish`);
   await page.getByRole('link', { name: 'Schritt für Schritt kochen' }).click();
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: `Technik: ${TECHNIQUE.name.de}` }).isVisible(),
     `${label}: the technique note is German`,
@@ -214,7 +216,9 @@ const classicsFlow = async (page, origin, label) => {
   await step(page, 2, 3).waitFor();
   await layout(page, `${label} step 2`);
   await page.getByRole('button', { name: 'Zurück' }).click();
+  await startCooking(page);
   await step(page, 1, 3).waitFor();
+  await openLearn(page);
   await page.locator('.technique-note').getByRole('button', { name: 'Das kenne ich' }).click();
   await page.getByText(`Als gelernt markiert: ${TECHNIQUE.name.de}.`).waitFor();
   await page.getByRole('button', { name: 'Weiter' }).click();
@@ -275,11 +279,13 @@ const readerFixes = async (browser, origin) => {
   await page.goto(`${origin}/?no-sw#/classic/pot-au-feu`);
   await heading(page, 'Pot-au-feu (kleiner Topf)').waitFor();
   await page.getByRole('link', { name: 'Schritt für Schritt kochen' }).click();
+  await startCooking(page);
   await step(page, 1, 20).waitFor();
   for (let n = 2; n <= 4; n += 1) {
     await page.getByRole('button', { name: 'Weiter' }).click();
     await step(page, n, 20).waitFor();
   }
+  await openLearn(page);
   await page.locator('.technique-more summary').click();
   const items = await page.locator('.technique-sources li').allInnerTexts();
   check(

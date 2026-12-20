@@ -11,6 +11,7 @@ import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
 import { cookIdeas } from './cook-ideas.mjs';
 import { cookingNow } from './cooking-now.mjs';
+import { cookingTools } from './cooking-tools.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
@@ -77,6 +78,7 @@ try {
   await dishPage(browser, server);
   await dishVerdict(browser, server);
   await learningPoint(browser, server);
+  await cookingTools(browser, server);
   await techniquePages(browser, server);
   await variety(browser, server);
   await amountsWritten(browser, server);

@@ -8,7 +8,7 @@
 // the roll per role with a character chosen: the components here are made of ingredients the user
 // typed, which have no character, so the browser sees only the honest "none" of that roll; the
 // narrowing itself is proved with catalogue ingredients in the unit test.
-import { check, inSheet, until, watch } from './harness.mjs';
+import { check, inSheet, until, watch, startCooking } from './harness.mjs';
 import {
   addNewIngredient,
   draftName,
@@ -178,6 +178,7 @@ const swap = async (page) => {
 
   // The cook screen cooks what was swapped; the rice is in stock, so it is one step.
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   check(
     (await page.getByText('From: Swap patties').count()) === 1,
@@ -213,6 +214,7 @@ const swap = async (page) => {
     `${label}: "Back to the stored fillings" shows the dish as stored`,
   );
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { level: 2, name: 'Step 2 of 3' }).waitFor();
