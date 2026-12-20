@@ -20,19 +20,18 @@ const t = strings.cook;
 export const cookListScreen = (): HTMLElement => {
   const section = el('section', 'screen cook-screen cook-list-screen');
   pageHead({ title: t.title });
-  // "Cooking now" and the way to the stock share one row, so that the first dishes stay on a
-  // phone's first screen (issue 102).
+  // The ideas come first: a cook opens the app to learn what to cook. "I have …" ("Cooking now")
+  // and the way to the stock share one row below them.
   const now = el('a', 'btn cooking-entry');
   now.href = hashFor('cook', undefined, 'now');
   now.append(
-    el('span', 'cooking-entry-name', strings.cooking.entry),
-    el('span', 'muted cooking-entry-hint', strings.cooking.entryHint),
+    el('span', 'cooking-entry-name', t.iHaveEntry),
+    el('span', 'muted cooking-entry-hint', t.iHaveHint),
   );
   const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
   stock.href = hashFor('stock');
   const head = el('div', 'cook-title-row');
   head.append(now, stock);
-  section.append(head);
   const problem = storeProblem();
   if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
   else {
@@ -42,6 +41,7 @@ export const cookListScreen = (): HTMLElement => {
   // Today's ideas, with no input; the one dish filter narrows them, so a change of it draws them again.
   const ideas = problem === undefined ? ideasSection() : undefined;
   if (ideas !== undefined) section.append(ideas.element);
+  section.append(head);
   const all = el('a', 'btn quiet cook-all-dishes', t.allDishes);
   all.href = hashFor('browse');
   section.append(all);

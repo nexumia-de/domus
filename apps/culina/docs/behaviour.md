@@ -2841,6 +2841,50 @@ uses <ingredient>" only.
   local notebook. No "add to list": shopping lists are the planned sister
   app's.
 
+## Choosing: the walk, the main idea, the cravings (2026-12-20)
+
+Package 3 of [useful first](decisions/useful-first.md); it replaces the
+three-row draw described under "Today's ideas" below (its reasons stay).
+
+- **One walk over every dish** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
+  eligible dish is in one order: proven, new but close and in season take
+  turns, then never-cooked dishes ("Not cooked yet"), then dishes cooked
+  before ("Cooked last week"). Inside a rank the order is seeded by the day and
+  a cycle counter, and spread over the cuisines (round robin), so a first
+  start with no history gives in season first, then a mix of cuisines. "Not
+  for me" dishes are never in it; the filter ("Without meat and fish", others
+  from Dishes) narrows it; a shipped dish and its copy are one. The walk wraps
+  into the next cycle (new seed) only after every dish was shown.
+- **Today** shows the chips, the **main idea** (large card: kind, name, course
+  and cuisine, one reason line, "Cook this" opening the dish, "Something else"
+  stepping one place on at once) and the next two as rows; "Other ideas" steps
+  three. The place is kept until the page closes, reset on a chip change.
+- **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over
+  the dish characters and courses): Cosy (creamy, rich, braised), Fresh
+  (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
+  Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
+  some dish fits it. **No "Quick" and no "Pasta & rice"**: the data has no time
+  on a dish and no pasta or rice character. "Without meat" is the one kept
+  filter setting, shown as a chip; a change redraws the ideas at once (and a
+  change in another tab, `storage` event). Several chips combine (all must
+  fit); when none does, one line says so and the nearest dishes (fit one,
+  the most first) are the ideas, never an empty screen.
+- **"I have …"**: the entry to Cooking now is the one clear second action under
+  the ideas. On Cooking now, **"This can become"** is the first block of the
+  result: up to five dishes (own and shipped) with a line that is a pan
+  ingredient, a group above it or a member below (`src/dishes/become.ts`).
+  The pairing bands are unchanged.
+- **After "Good"**: the dish page shows "Last time: <note>" above the
+  ingredients and one line "Next time, change one thing": for a frame, change
+  a filling; for a dish with a swappable slot, swap one ingredient; else the
+  closest dish by "Dishes like this" as a link; otherwise nothing
+  (`src/dishes/next-time.ts`, `src/screens/dish-learn.ts`).
+- Pinned by `test/cook-ideas.test.ts`, `test/next-time-become.test.ts`,
+  `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not proved: that every dish is
+  reached on the real content (unit test only), a real clock, which dishes a chip
+  finds on the real content, the verdict line refreshing without a redraw of
+  the dish page.
+
 ## Today's ideas
 
 Since 2026-12-02 (issue 23; [daily flow](decisions/daily-flow.md)). At the top

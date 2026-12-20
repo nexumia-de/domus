@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-20 (useful first, package 3: choosing)
+
+- **Built** ([behaviour](behaviour.md#choosing-the-walk-the-main-idea-the-cravings-2026-12-20)): one deterministic walk over every eligible dish (`walk.ts`), main idea card with "Cook this" / "Something else", craving chips with a nothing-matches state, "Without meat" chip as the kept filter that redraws Today, "I have …" as the second action, "This can become" on Cooking now, "Last time" and "Next time, change one thing" on a dish after "Good".
+- **Decided**: no "Quick" chip (no time data on a dish) and no "Pasta & rice" (no such character); chips are offered only where a dish fits.
+- **Changed checks on purpose**: `test/cook-ideas.test.ts` now runs through `walkIdeas` (the walk lists every dish, so the three-idea and "Other ideas" expectations changed; its filter, verdict, copy and season cases are kept); `e2e/cook-ideas.mjs` reads the main card and uses a course filter for the filter line (meat-free is now a chip).
+- **Not verified**: native Linux app (unchanged), real device clock, chips on real content beyond the fixture.
+- **Screenshots**: `cook-ideas-*` taken again.
+
 ## 2026-12-20 (useful first, package 2: cooking mode)
 
 - **Built** ([behaviour](behaviour.md#the-cooking-mode-2026-12-20), [rescue](rescue.md)): "Get ready" (mise en place) before step 1, timers per step (pure `cooking/timers.ts`, end-time based, tests), a bar of running timers, banner with vibration and a Web Audio beep, "Something off?" sheet with eleven fixes, "You use" compact before a closed learning line, the step text the largest text.

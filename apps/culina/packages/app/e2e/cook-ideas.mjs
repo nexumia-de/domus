@@ -1,4 +1,4 @@
-// "Ideas for today" on Cook in a browser, at 360 x 720 in English and German, on an injected clock
+// "Ideas for today" on Today (main idea plus two smaller ones) in a browser, at 360 x 720 in English and German, on an injected clock
 // (`?e2e-now=`, 15 May 2026) over the shipped dishes: the shipped gratin as a favourite cooked on 1 April and an
 // own asparagus dish give the section with a proven, a new-but-close and an in-season row; a tap
 // opens the dish and the way back finds the same ideas; a reload on the same day gives the same
@@ -58,13 +58,13 @@ const go = async (page, origin, hash = 'cook') => {
 /** The rows of the ideas: kind, name, reason and address. */
 const ideas = (page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll('.cook-ideas-list li')].map((li) => ({
+    [...document.querySelectorAll('.idea-main, .cook-ideas-list li')].map((li) => ({
       idea: li.dataset.idea,
       kind: li.querySelector('.idea-kind')?.textContent?.trim(),
-      name: li.querySelector('.entry-name')?.textContent?.trim(),
+      name: li.querySelector('.entry-name, .idea-main-name')?.textContent?.trim(),
       reason: li.querySelector('.idea-reason')?.textContent?.replace(/\s+/g, ' ').trim(),
       basis: li.querySelector('.season-basis')?.textContent?.trim(),
-      href: li.querySelector('a')?.getAttribute('href'),
+      href: li.querySelector('a.idea-cook, a')?.getAttribute('href'),
     })),
   );
 
@@ -161,7 +161,7 @@ export const cookIdeas = async (browser, server) => {
     await layout(page, `${label}, Cook with the ideas`);
 
     // A tap opens the dish; the same day, the same ideas on the way back and after a reload.
-    await page.locator(`.cook-ideas-list a[href="${proven?.href}"]`).click();
+    await page.locator(`.cook-ideas a[href="${proven?.href}"]`).first().click();
     await page.waitForURL(/#\/classic\//);
     await page.goBack();
     await page.locator('.cook-ideas-list li').first().waitFor();
@@ -207,9 +207,9 @@ export const cookIdeas = async (browser, server) => {
     );
 
     // The one filter narrows them, and a line says so.
-    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"meatFree":true}'));
+    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"course":"main"}'));
     await go(page, origin);
-    await page.locator('.cook-ideas-list li').first().waitFor();
+    await page.locator('.idea-main').waitFor();
     const line = (await page.locator('.cook-ideas-filter').innerText()).trim();
     check(line.startsWith(t.filter), `${label}: with a filter a line says "${t.filter}" (${line})`);
     await layout(page, `${label}, Cook with the ideas under a filter`);

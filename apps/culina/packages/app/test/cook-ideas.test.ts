@@ -1,10 +1,18 @@
-// Today's ideas (docs/behaviour.md, Today's ideas): `todaysIdeas` over entries written by hand, the
+// Today's ideas (docs/behaviour.md, Today's ideas): `walkIdeas` (src/dishes/walk.ts) over entries written by hand, the
 // days, verdicts and season answer as arguments (src/dishes/ideas.ts). Not proved here: the section in a
 // browser (e2e/cook-ideas.mjs), the real content, a real clock.
 import { describe, expect, test } from 'vitest';
 import type { Verdict } from '@culina/engine';
 import type { DishEntry } from '../src/browse/entry';
-import { todaysIdeas, LONG_AGO_DAYS, type Idea, type IdeasInput } from '../src/dishes/ideas';
+import { LONG_AGO_DAYS, type Idea, type IdeasInput } from '../src/dishes/ideas';
+import { walkIdeas } from '../src/dishes/walk';
+import { CRAVINGS, cravingsOffered } from '../src/dishes/cravings';
+
+/** Every idea of the first cycle, in order. */
+const todaysIdeas = (i: IdeasInput, cycle = 0): Idea[] => {
+  const all = walkIdeas(i, 0, 1000);
+  return cycle === 0 ? all.ideas : walkIdeas(i, all.total * cycle, 1000).ideas;
+};
 
 const entry = (
   over: Partial<DishEntry> & Pick<DishEntry, 'origin' | 'id' | 'name'>,
@@ -55,7 +63,9 @@ const kinds = (ideas: Idea[]): string[] => ideas.map((i) => `${i.kind}:${i.entry
 describe('the three ideas', () => {
   test('proven: a favourite cooked long ago, with how long; new but close: a never cooked dish like it; in season', () => {
     const ideas = todaysIdeas(input());
-    expect(kinds(ideas)).toEqual(['proven:u-risotto', 'close:paella', 'season:soup']);
+    // On purpose (walk): every other dish follows the three, as new ones.
+    expect(kinds(ideas.slice(0, 3))).toEqual(['proven:u-risotto', 'close:paella', 'season:soup']);
+    expect(kinds(ideas.slice(3)).sort()).toEqual(['new:tart', 'new:u-stew']);
     const [proven, close, season] = ideas;
     expect(proven).toMatchObject({ why: 'favourite', daysAgo: 35 });
     expect(close).toMatchObject({
@@ -134,7 +144,8 @@ describe('the three ideas', () => {
       [PAELLA.key, 'not-for-me'],
       [SOUP.key, 'not-for-me'],
     ]);
-    expect(todaysIdeas(input({ verdicts }))).toEqual([]);
+    // The three are out; the two others stay.
+    expect(kinds(todaysIdeas(input({ verdicts }))).sort()).toEqual(['new:tart', 'new:u-stew']);
   });
 
   test('"Not for me" on a shipped dish wins over "Good" on its copy, in either order', () => {
@@ -229,13 +240,98 @@ describe('the seed', () => {
     expect(others.some((k) => JSON.stringify(k) !== JSON.stringify(today))).toBe(true);
   });
 
-  test('"Other ideas" gives other dishes where there are others, and the same ones again', () => {
-    const first = todaysIdeas(input(many()), 0);
-    const second = todaysIdeas(input(many()), 1);
-    const taken = new Set(first.map((i) => i.entry.key));
-    for (const idea of second.filter((i) => i.kind !== 'proven')) {
-      expect(taken.has(idea.entry.key)).toBe(false);
-    }
-    expect(todaysIdeas(input(many()), 1)).toEqual(second);
+  test('the walk never repeats a dish until every dish was shown, then wraps with another seed', () => {
+    const i = input(many());
+    const first = walkIdeas(i, 0, 1);
+    const total = first.total;
+    expect(total).toBe(13);
+    const keys = Array.from({ length: total }, (_, n) => walkIdeas(i, n, 1).ideas[0]?.entry.key);
+    expect(new Set(keys).size).toBe(total);
+    const again = Array.from(
+      { length: total },
+      (_, n) => walkIdeas(i, total + n, 1).ideas[0]?.entry.key,
+    );
+    expect(new Set(again).size).toBe(total);
+    expect(again).not.toEqual(keys);
+    expect(walkIdeas(i, 3, 3)).toEqual(walkIdeas(i, 3, 3));
+  });
+});
+
+describe('the walk reaches every eligible dish', () => {
+  test('rank: proven, close, season first; a dish that is not for me or against the filter never', () => {
+    const w = walkIdeas(input(), 0, 99);
+    expect(w.total).toBe(5);
+    expect(w.nearest).toBe(false);
+    const meatFree = { ...PAELLA, meatFree: true } as DishEntry;
+    const f = walkIdeas(
+      input({ entries: [RISOTTO, meatFree, SOUP], filter: { meatFree: true } }),
+      0,
+      9,
+    );
+    expect(f.ideas.map((x) => x.entry.id)).toEqual(['paella']);
+  });
+
+  test('first start: no history, in season first, then a spread over the cuisines', () => {
+    const dish = (id: string, cuisine: string, course: DishEntry['course']): DishEntry =>
+      entry({ origin: 'shipped', id, name: id, cuisine, course });
+    const entries = [
+      dish('a1', 'it', 'main'),
+      dish('a2', 'it', 'main'),
+      dish('a3', 'it', 'main'),
+      dish('b1', 'fr', 'main'),
+      dish('c1', 'de', 'soup'),
+      dish('s1', 'es', 'main'),
+    ];
+    const w = walkIdeas(
+      input({
+        entries,
+        cooked: new Map(),
+        inSeason: (e) => (e.id === 's1' ? ['Peas'] : []),
+      }),
+      0,
+      6,
+    );
+    expect(w.ideas[0]).toMatchObject({ kind: 'season', entry: { id: 's1' } });
+    // The three cuisines come before the second dish of the one with three.
+    const firstThree = new Set(w.ideas.slice(1, 4).map((x) => x.entry.cuisine));
+    expect(firstThree.size).toBe(3);
+    expect(w.ideas.every((x) => x.kind === 'season' || x.kind === 'new')).toBe(true);
+  });
+
+  test('a copy and its shipped dish are one dish in the walk', () => {
+    const copy = entry({ origin: 'own', id: 'u-paella', name: 'Paella (mine)', copyOf: 'paella' });
+    expect(walkIdeas(input({ entries: [PAELLA, copy], cooked: new Map() }), 0, 9).total).toBe(1);
+  });
+});
+
+describe('the cravings', () => {
+  const COSY = entry({
+    origin: 'shipped',
+    id: 'cosy',
+    name: 'Cosy',
+    characters: ['creamy', 'baked'],
+  });
+  const FRESH = entry({ origin: 'shipped', id: 'fresh', name: 'Fresh', characters: ['light'] });
+  const BROTH = entry({ origin: 'shipped', id: 'broth', name: 'Broth', course: 'soup' });
+  const base = (cravings: string[]): IdeasInput =>
+    input({ entries: [COSY, FRESH, BROTH], cooked: new Map(), cravings });
+
+  test('offers only cravings some dish fits; there is no quick one', () => {
+    expect(cravingsOffered([COSY, FRESH, BROTH])).toEqual(['cosy', 'fresh', 'oven', 'soup']);
+    expect(CRAVINGS.map((c) => c.id)).not.toContain('quick');
+  });
+
+  test('one craving narrows, several combine', () => {
+    expect(walkIdeas(base(['cosy']), 0, 9).ideas.map((x) => x.entry.id)).toEqual(['cosy']);
+    expect(walkIdeas(base(['cosy', 'oven']), 0, 9).ideas.map((x) => x.entry.id)).toEqual(['cosy']);
+    expect(walkIdeas(base(['cosy']), 0, 9).nearest).toBe(false);
+  });
+
+  test('nothing fits all: the nearest, flagged, the best fit first; control: none tapped', () => {
+    const w = walkIdeas(base(['cosy', 'soup']), 0, 9);
+    expect(w.nearest).toBe(true);
+    expect(w.ideas.map((x) => x.entry.id).sort()).toEqual(['broth', 'cosy']);
+    expect(walkIdeas(base([]), 0, 9).nearest).toBe(false);
+    expect(walkIdeas(base(['spicy', 'sweet']), 0, 9).ideas).toHaveLength(3);
   });
 });

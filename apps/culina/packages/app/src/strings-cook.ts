@@ -54,6 +54,30 @@ export const cookStrings = {
   /** How long ago a dish was cooked, from four weeks on. */
   ago: (days: number): string =>
     days < 60 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`,
+  becomeHeading: 'This can become',
+  ideaAgainKind: 'Cooked before',
+  ideaNew: 'Not cooked yet',
+  /** How long ago a dish was cooked, under four weeks. */
+  agoRecent: (days: number): string =>
+    days < 7 ? 'this week' : days < 14 ? 'last week' : `${Math.floor(days / 7)} weeks ago`,
+  ideaAgain: (ago: string): string => `Cooked ${ago}`,
+  ideaCook: 'Cook this',
+  ideaElse: 'Something else',
+  ideaElseLabel: 'Show another idea instead of this one',
+  cravingsLabel: 'What do you feel like?',
+  cravingNames: {
+    cosy: 'Cosy',
+    fresh: 'Fresh',
+    crisp: 'Crisp',
+    spicy: 'Spicy',
+    oven: 'From the oven',
+    soup: 'Soup',
+    sweet: 'Sweet',
+    meatFree: 'Without meat',
+  } as Record<string, string>,
+  cravingsNearest: 'Nothing fits all of these. Here is what comes closest.',
+  iHaveEntry: 'I have … what can it become?',
+  iHaveHint: 'Tick what is at hand and see what fits.',
   ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
   ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,

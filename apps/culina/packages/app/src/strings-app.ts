@@ -220,6 +220,10 @@ export const appStrings = {
     verdictSaved: 'Kept.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Last time: ${label}` : `Last time: ${label} – ${note}`,
+    lastNote: (note: string): string => `Last time: ${note}`,
+    nextTimeFrame: 'Next time, change one thing: swap a filling.',
+    nextTimeSwap: 'Next time, change one thing: swap one ingredient.',
+    nextTimeLike: 'Next time, change one thing: try',
     verdictNoneYet: 'No verdict yet.',
     verdictChange: 'Change',
     verdictGive: 'Give a verdict',

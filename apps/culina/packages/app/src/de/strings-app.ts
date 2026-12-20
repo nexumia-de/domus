@@ -223,6 +223,10 @@ export const appStringsDe: typeof appStrings = {
     verdictSaved: 'Gespeichert.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Letztes Mal: ${label}` : `Letztes Mal: ${label} – ${note}`,
+    lastNote: (note: string): string => `Letztes Mal: ${note}`,
+    nextTimeFrame: 'Beim nächsten Mal eine Sache ändern: eine Füllung tauschen.',
+    nextTimeSwap: 'Beim nächsten Mal eine Sache ändern: eine Zutat tauschen.',
+    nextTimeLike: 'Beim nächsten Mal eine Sache ändern: probiere',
     verdictNoneYet: 'Noch kein Urteil.',
     verdictChange: 'Ändern',
     verdictGive: 'Urteil geben',

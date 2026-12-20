@@ -195,7 +195,7 @@ export const dishBrowse = async (browser, server) => {
   // the staples offer in one line, then the search and the Filter button in one row; the filter's
   // controls are in the sheet. The first dish (an idea for today, else the first row of the list)
   // starts in the upper half of the screen, with the one-time staples offer still showing.
-  const firstDish = page.locator('.idea-row, .cooking-entry').first();
+  const firstDish = page.locator('.idea-main, .cooking-entry').first();
   const top = await firstDish.boundingBox();
   const height = page.viewportSize()?.height ?? 0;
   const bar = await page.locator('.app-nav').boundingBox();

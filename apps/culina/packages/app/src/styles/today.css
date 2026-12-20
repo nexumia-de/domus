@@ -1,0 +1,84 @@
+/* Today (docs/decisions/useful-first.md): the craving chips, the main idea card, the smaller ideas
+   and "This can become". Tokens only; wraps at 360 px with no horizontal scroll. */
+.craving-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.craving-chip {
+  min-height: 44px;
+  padding-inline: var(--sp-3);
+  border-radius: 999px;
+}
+
+.craving-chip[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.idea-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.idea-main-name {
+  margin: 0;
+  font-size: var(--fs-lg);
+  overflow-wrap: anywhere;
+}
+
+.idea-main .idea-meta,
+.idea-main .idea-reason {
+  margin: 0;
+}
+
+.idea-main-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.idea-main-actions .btn {
+  flex: 1 1 8rem;
+  justify-content: center;
+}
+
+.idea-meta {
+  font-size: var(--fs-sm);
+}
+
+.cooking-become-heading {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.cooking-become-list {
+  margin-bottom: var(--sp-4);
+}
+
+.last-note {
+  margin: 0 0 var(--sp-3);
+}
+
+.next-time {
+  margin: 0 0 var(--sp-3);
+}
+
+.next-time-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

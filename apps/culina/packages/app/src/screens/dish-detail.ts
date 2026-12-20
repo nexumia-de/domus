@@ -71,6 +71,7 @@ import { backToList } from './list-return';
 import { detailActions } from './detail-actions';
 import { courseLabel, cuisineLabel } from './dish-filter';
 import { likeSection } from './dish-like';
+import { learnBlock } from './dish-learn';
 import { slotsSection } from './dish-slots';
 import { storeText } from './editor/store-text';
 import { handOverOffer } from './hand-over/offer';
@@ -193,6 +194,14 @@ const dishPage = (page: DishPage): HTMLElement => {
     const method = methodBlock(dish.steps);
     const point = learningPoint(dish.steps, learnedSkills());
     results.replaceChildren(
+      ...learnBlock(
+        page.favourite.origin,
+        page.favourite.id,
+        likeInput(dish.entry, page.likeKey, dishEntriesByKey().get(page.likeKey)),
+        dish.entry.frame === true,
+        (dish.fillings?.rows.length ?? 0) > 0,
+        dishEntries(),
+      ),
       ingredientsBlock(dish.components, dish.slots, instead),
       ...(page.offer?.(portions, draw) ?? []),
       ...(page.afterIngredients?.(dish, draw) ?? []),

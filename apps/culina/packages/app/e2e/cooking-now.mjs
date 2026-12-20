@@ -127,7 +127,8 @@ export const cookingNow = async (browser, server) => {
     const entry = page.locator('a.cooking-entry');
     await entry.waitFor();
     check(
-      (await entry.locator('.cooking-entry-name').innerText()).trim() === t.entry &&
+      (await entry.locator('.cooking-entry-name').innerText()).trim() ===
+        (lang === 'de' ? 'Ich habe … was wird daraus?' : 'I have … what can it become?') &&
         (await entry.getAttribute('href')) === '#/cook/now',
       `${label}: Cook has one clear way to "${t.entry}"`,
     );

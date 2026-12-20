@@ -44,6 +44,7 @@ import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { el } from '../../shell/el';
+import { becomeNow } from './can-become';
 import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
@@ -128,6 +129,23 @@ export const cookingNowScreen = (): HTMLElement => {
     );
   };
 
+  // "This can become": the dishes that use what is in the pan, the first block of the result.
+  const becomeBlock = (): HTMLElement[] => {
+    const dishes = becomeNow(panLines().map((l) => l.ingredient));
+    if (dishes.length === 0) return [];
+    const list = el('ul', 'rows cooking-become-list');
+    list.setAttribute('aria-label', strings.cook.becomeHeading);
+    for (const { entry } of dishes) {
+      const item = el('li');
+      const a = el('a', 'entry-row row-link become-row');
+      a.href = entry.href;
+      a.append(el('span', 'entry-name', entry.name));
+      item.append(a);
+      list.append(item);
+    }
+    return [el('h2', 'cooking-become-heading', strings.cook.becomeHeading), list];
+  };
+
   const drawResults = (): void => {
     const lines = panLines();
     const notes: HTMLElement[] = [];
@@ -170,7 +188,11 @@ export const cookingNowScreen = (): HTMLElement => {
       nodes.push(more);
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
-    results.replaceChildren(el('h2', 'cooking-list-heading', t.listHeading), ...nodes);
+    results.replaceChildren(
+      ...becomeBlock(),
+      el('h2', 'cooking-list-heading', t.listHeading),
+      ...nodes,
+    );
   };
 
   const redraw = (): void => {
