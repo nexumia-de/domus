@@ -2909,7 +2909,9 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   result: up to five dishes (own and shipped) with a line that is a pan
   ingredient, a group above it or a member below (`src/dishes/become.ts`).
   Lines the kitchen has anyway (the staples, or their preselection before
-  they are set up, and kitchen water) count for neither side; of the rest
+  they are set up, and kitchen water) and a seasoning or garnish the pan does
+  not name (offer role spice or finish: parsley, lemon juice) count for neither
+  side; of the rest
   the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
   offer a pot roast. Ranked by the share of the dish covered times the share
   of the pan used. Dishes marked "Not for me" (the own copy and its shipped

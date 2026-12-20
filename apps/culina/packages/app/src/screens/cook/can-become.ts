@@ -9,6 +9,8 @@ import { catalogueEntries } from '../../classics/names';
 import { canBecome, type Becomes } from '../../dishes/become';
 import { offeredNow } from '../../dishes/offered-now';
 import { KITCHEN_WATER } from '../../characters/table';
+import { isMinor, offerRoleOf } from '../../pairing/roles';
+import type { IngredientRecord } from '../../records';
 import { getIngredient, listDishes, listGoneStaples, listStock, notebook } from '../../notebook';
 import { initialStaples } from '../../stock/staples';
 import { produceOfClassic, produceOfDish } from '../../season/produce';
@@ -50,5 +52,9 @@ export const becomeNow = (pan: readonly string[], limit = 5): Becomes[] => {
     ),
     ...KITCHEN_WATER,
   ];
-  return canBecome(entries, lines, pan, ancestors, limit, kitchen);
+  const lookup = (id: string): IngredientRecord | undefined =>
+    getIngredient(id) ?? catalogue.get(id);
+  return canBecome(entries, lines, pan, ancestors, limit, kitchen, (id) =>
+    isMinor(offerRoleOf(id, lookup)),
+  );
 };

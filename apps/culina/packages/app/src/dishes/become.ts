@@ -27,6 +27,8 @@ export const MIN_SHARE = 0.5;
  * @param limit - At most this many dishes.
  * @param kitchen - What the kitchen has anyway (the staples, water): such a line counts for neither
  *   side of the share.
+ * @param minor - A seasoning or a garnish (parsley, lemon juice): counts for neither side unless the
+ *   pan names it, so the one dish named after a pan of mushrooms is not lost for its parsley.
  */
 export const canBecome = (
   entries: readonly DishEntry[],
@@ -35,6 +37,7 @@ export const canBecome = (
   ancestors: (id: string) => readonly string[],
   limit: number,
   kitchen: readonly string[] = [],
+  minor: (id: string) => boolean = () => false,
 ): Becomes[] => {
   if (pan.length === 0) return [];
   const chains = new Map<string, readonly string[]>();
@@ -48,8 +51,8 @@ export const canBecome = (
     const meets = (p: string, l: string): boolean => chain(p).includes(l) || chain(l).includes(p);
     const ids = [...new Set(lines.get(entry.key) ?? [])].filter(
       (l) =>
-        !kitchen.some((k) => chain(k).includes(l) || chain(l).includes(k)) ||
-        pan.some((p) => meets(p, l)),
+        pan.some((p) => meets(p, l)) ||
+        (!minor(l) && !kitchen.some((k) => chain(k).includes(l) || chain(l).includes(k))),
     );
     if (ids.length === 0) continue;
     const uses = pan.filter((p) => ids.some((l) => meets(p, l))).length;
