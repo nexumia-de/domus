@@ -77,7 +77,7 @@ export const cookStrings = {
   } as Record<string, string>,
   cravingsNearest: 'Nothing fits all of these. Here is what comes closest.',
   iHaveEntry: 'I have … what can it become?',
-  iHaveHint: 'Tick what is at hand and see what fits.',
+  iHaveHint: 'Tick what you have and see what fits.',
   ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
   ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
