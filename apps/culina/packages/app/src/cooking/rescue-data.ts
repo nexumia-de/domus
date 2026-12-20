@@ -43,7 +43,7 @@ export const RESCUE: readonly RescueCase[] = [
       ],
       de: [
         'Eine Prise Zucker oder etwas Honig dazu, dann abschmecken.',
-        'Etwas Fett einrühren: Butter, Olivenöl oder Sahne nehmen die Schärfe.',
+        'Etwas Fett einrühren: Butter, Olivenöl oder Sahne runden die Säure ab.',
         'Mit mehr Basis verdünnen (Brühe, Wasser, Tomaten) und neu würzen.',
       ],
     },
@@ -123,7 +123,7 @@ export const RESCUE: readonly RescueCase[] = [
       ],
       de: [
         'Ohne Deckel köcheln, bis es dick genug ist. Erst am Ende salzen, es wird kräftiger.',
-        '1 Teelöffel Speisestärke in 2 Esslöffeln kaltem Wasser anrühren, einrühren und 1 bis 2 Minuten köcheln.',
+        'Oder 1 Teelöffel Speisestärke in 2 Esslöffeln kaltem Wasser anrühren, einrühren und 1 bis 2 Minuten köcheln.',
         'Oder einen Teil von Gemüse, Bohnen oder Kartoffeln zerdrücken oder pürieren und unterrühren.',
       ],
     },

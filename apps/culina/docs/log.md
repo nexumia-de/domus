@@ -3,6 +3,7 @@
 ## 2026-12-20 (useful first, review)
 
 - **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
+- **Rescue, German**: "Zu sauer" said fat takes the "Schärfe" (heat of chili); it now rounds off the "Säure". The cornflour line of "Zu dünn" starts with "Oder" as in English.
 - **Dish times**: eight shipped dishes that make the cook wait for hours or a day were "medium" and are now "long": Kartoffelklöße and Kartoffelnudeln (potatoes boiled the day before), Bratkartoffeln (potatoes cooled completely), Rote Grütze (set in a mould), Dan chao fan (rice chilled 2 hours or overnight), Fritto di finocchi (rests several hours), Napfkuchen (yeast rise and bake), Crema de chocolate (cooled, then a water bath). A test reads the steps for such waits.
 - **Today across the wrap**: a page of three ideas that crossed into the next cycle could show one dish twice when a craving left two or three dishes; it now skips a dish it already shows.
 - **Not for me and Without meat and fish** now hold for This can become and the dishes of the next skill too (`src/dishes/offered.ts`); before, the skill line offered a dish marked "Not for me" and both ignored the filter.
