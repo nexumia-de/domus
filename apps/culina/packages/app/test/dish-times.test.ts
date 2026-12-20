@@ -43,3 +43,20 @@ test('the entry carries the band, the filter and the craving "quick" read it', (
   expect(CRAVINGS[0]?.id).toBe('quick');
   expect(CRAVINGS[0]?.test(entry)).toBe(true);
 });
+
+test('a dish whose steps make the cook wait for hours or a day is long', () => {
+  // The waiting a cook must plan decides the band (the note of data/dish-times.json): these words
+  // in the English steps of a shipped dish say so. Not proved: dishes that wait without saying so.
+  const waits =
+    /the day before|overnight|several hours|at least \d+ hours|let it rise|fill a mould with the mass and let it cool|when it is cold or nearly cold/i;
+  const dir = join(data, 'classics');
+  const slow = readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('.json'))
+    .map(
+      (f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as { id: string; components?: unknown },
+    )
+    .filter((c) => waits.test(JSON.stringify(c.components ?? [])))
+    .map((c) => c.id);
+  expect(slow.length).toBeGreaterThan(4);
+  expect(slow.filter((id) => timeBandOf(id) !== 'long')).toEqual([]);
+});
