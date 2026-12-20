@@ -1,11 +1,21 @@
 // "This can become" over the dishes of the notebook and the shipped ones (src/dishes/become.ts):
 // the lines are read from the records as the season table reads them (src/season/produce.ts).
-// A dish that is not for me is left out.
+// A dish that is not for me is left out. The staples (or the preselection before they are set up) and kitchen
+// water are what the kitchen has anyway.
 import { dishEntries } from '../../browse/entries';
 import { dishClassics } from '../../classics/content';
 import { catalogueEntries } from '../../classics/names';
 import { canBecome, type Becomes } from '../../dishes/become';
-import { getIngredient, listDishes, notebook, verdictOf } from '../../notebook';
+import { KITCHEN_WATER } from '../../characters/table';
+import {
+  getIngredient,
+  listDishes,
+  listGoneStaples,
+  listStock,
+  notebook,
+  verdictOf,
+} from '../../notebook';
+import { initialStaples } from '../../stock/staples';
 import { produceOfClassic, produceOfDish } from '../../season/produce';
 
 /** The dishes that use what is in the pan, best first. */
@@ -38,5 +48,12 @@ export const becomeNow = (pan: readonly string[], limit = 5): Becomes[] => {
     }
     return out;
   };
-  return canBecome(entries, lines, pan, ancestors, limit);
+  const kitchen = [
+    ...initialStaples(
+      listStock(),
+      listGoneStaples().map((s) => s.ref.id),
+    ),
+    ...KITCHEN_WATER,
+  ];
+  return canBecome(entries, lines, pan, ancestors, limit, kitchen);
 };

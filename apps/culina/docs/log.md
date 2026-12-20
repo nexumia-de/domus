@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-20 (useful first, review)
+
+- **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
+
 ## 2026-12-20 (useful first, package 5: D and E, the learning path)
 
 - **Built** ([learning path](skills-path.md)): `src/skills/{stages,path,now}.ts`, the Skills screen (`technique-list.ts`, replaces the list with counts), the quiet line on Today (`screens/cook/skill-line.ts`), tests `skills-path.test.ts`, e2e in `technique-pages.mjs`, screenshots `technique-list-*`. The way back to Mine on Skills and Ratios/Tools; Stock already had its way back (to Today) and keeps it.

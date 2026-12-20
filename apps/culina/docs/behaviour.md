@@ -2903,6 +2903,11 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   the ideas. On Cooking now, **"This can become"** is the first block of the
   result: up to five dishes (own and shipped) with a line that is a pan
   ingredient, a group above it or a member below (`src/dishes/become.ts`).
+  Lines the kitchen has anyway (the staples, or their preselection before
+  they are set up, and kitchen water) count for neither side; of the rest
+  the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
+  offer a pot roast. Ranked by the share of the dish covered times the share
+  of the pan used. Dishes marked "Not for me" are left out.
   The pairing bands are unchanged.
 - **After "Good"**: the dish page shows "Last time: <note>" above the
   ingredients and one line "Next time, change one thing": for a frame, change

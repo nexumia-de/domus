@@ -53,7 +53,49 @@ describe('this can become', () => {
     expect(r.map((x) => `${x.entry.id}:${x.uses}`)).toEqual(['a:2', 'b:1']);
   });
   test('a member of a group the dish names counts, and the limit holds', () => {
-    expect(canBecome(list, lines, ['new-potato'], up, 1).map((x) => x.entry.id)).toEqual(['a']);
+    // b is all potato, a half: b first since the share ranks (was a, by the order of the list).
+    expect(canBecome(list, lines, ['new-potato'], up, 1).map((x) => x.entry.id)).toEqual(['b']);
+  });
+  test('two vegetables do not make a pot roast: under half of a dish covered is not offered', () => {
+    const roast = new Map([
+      [
+        'shipped:roast',
+        ['beef', 'vinegar', 'onion', 'carrot', 'celeriac', 'raisin', 'gingerbread'],
+      ],
+      ['shipped:soup', ['onion', 'carrot', 'pea']],
+    ]);
+    const pan = ['coconut-oil', 'onion', 'carrot', 'mushroom'];
+    const r = canBecome([e('roast'), e('soup')], roast, pan, (id) => [id], 5);
+    expect(r.map((x) => x.entry.id)).toEqual(['soup']);
+  });
+  test('ranked by how much of the dish the pan covers, the whole pan used first', () => {
+    const many = new Map([
+      ['shipped:big', ['rice', 'egg', 'scallion', 'ham', 'peas']],
+      ['shipped:fried-rice', ['rice', 'egg', 'scallion', 'soy']],
+      ['shipped:boiled-egg', ['egg']],
+    ]);
+    const r = canBecome(
+      [e('boiled-egg'), e('big'), e('fried-rice')],
+      many,
+      ['rice', 'egg', 'scallion'],
+      (id) => [id],
+      5,
+    );
+    expect(r.map((x) => `${x.entry.id}:${x.share.toFixed(2)}`)).toEqual([
+      'fried-rice:0.75',
+      'big:0.60',
+      'boiled-egg:1.00',
+    ]);
+  });
+  test('what the kitchen has anyway counts for neither side of the share', () => {
+    const fried = new Map([['shipped:fried-rice', ['rice', 'egg', 'salt', 'oil', 'soy']]]);
+    const list1 = [e('fried-rice')];
+    expect(canBecome(list1, fried, ['rice'], (id) => [id], 5)).toEqual([]);
+    expect(
+      canBecome(list1, fried, ['rice'], (id) => [id], 5, ['salt', 'oil', 'soy']).map(
+        (x) => x.share,
+      ),
+    ).toEqual([0.5]);
   });
   test('control: an empty pan or nothing used gives nothing', () => {
     expect(canBecome(list, lines, [], up, 5)).toEqual([]);
