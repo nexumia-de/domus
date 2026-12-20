@@ -2,6 +2,7 @@ import { renderScreen } from '../screens/screens';
 import { isDishScreen, navEntryFor, type Action, type NavEntry, type Route } from '../router';
 import { strings } from '../strings';
 import { el } from './el';
+import { mountTimerAlerts } from './timer-alerts';
 import { backupBanner, refreshBackupBanner } from './backup-banner';
 import { createFrame } from './frame';
 import { createNav } from './nav';
@@ -128,7 +129,7 @@ export const mountShell = (root: HTMLElement): Shell => {
   });
   const frameTop = createFrame();
   const top = el('div', 'app-top');
-  top.append(...frameTop.top);
+  top.append(...frameTop.top, mountTimerAlerts());
   frameTop.heading.tabIndex = -1;
   const nav = createNav();
   const main = el('main', 'app-main');

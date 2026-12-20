@@ -655,28 +655,6 @@
   background: var(--accent-soft);
 }
 
-.cook-alarms:empty {
-  display: none;
-}
-
-.cook-alarm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--accent-soft);
-}
-
-.cook-alarm-text {
-  flex: 1 1 100%;
-  margin: 0;
-  font-weight: 700;
-}
-
 .cook-rescue-body {
   padding: var(--sp-2) var(--sp-4) var(--sp-4);
   overflow-y: auto;
@@ -700,4 +678,21 @@
   color: var(--text-muted);
   font-weight: 400;
   padding-inline-start: 0.1em;
+}
+
+/* The banner of an ended timer, above every screen: the frame's slim banner in the accent. */
+.timer-banners:empty {
+  display: none;
+}
+
+.timer-banner {
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+}
+
+.timer-banner .fr-banner-action {
+  color: var(--text);
+  font-weight: 600;
 }

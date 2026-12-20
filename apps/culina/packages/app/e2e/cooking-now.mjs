@@ -220,15 +220,17 @@ export const cookingNow = async (browser, server) => {
       [...document.querySelectorAll('.cooking-row[data-band="maybe"]')].map((n) => n.dataset.id),
     );
     check(
-      ['fdc-169230', IDS.ginger, 'fdc-174277', 'fdc-group-peppers-hot-chili', 'fdc-170172'].every(
-        (id) => fitting.includes(id),
+      // Ginger was among the shown rows; with the affinity lists that name no group and its member
+      // it is the ninth strong fit and behind "more" (changed on purpose; the search below finds it).
+      ['fdc-169230', 'fdc-174277', 'fdc-group-peppers-hot-chili', 'fdc-170172'].every((id) =>
+        fitting.includes(id),
       ) &&
         !fitting.includes('fdc-group-milk') &&
         !fitting.includes('fdc-group-oranges') &&
         (fitting.includes('fdc-169997') || fitting.includes('fdc-170416')) &&
         (fitting.includes('fdc-167747') || fitting.includes('fdc-168156')) &&
         !maybe.length === false,
-      `${label}: garlic, ginger, soy sauce, chili, coconut milk, a herb and lime or lemon fit; milk and oranges do not (${fitting.length} shown, ${maybe.length} might work)`,
+      `${label}: garlic, soy sauce, chili, coconut milk, a herb and lime or lemon fit; milk and oranges do not (${fitting.length} shown, ${maybe.length} might work)`,
     );
     check(
       (await row(page, IDS.carrots).count()) === 0 && (await row(page, IDS.onions).count()) === 0,

@@ -68,6 +68,8 @@ interface Cookable {
   id: string;
   name: string;
   backHash: string;
+  /** The address of this cooking screen, where a timer's banner leads. */
+  cookHash: string;
   backLabel: string;
   view: (learned: ReadonlySet<string>) => Cooked;
   /** The end of cooking under the status line; `total` is the number of steps. */
@@ -123,11 +125,17 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   whole.append(el('summary', undefined, t.recipeHeading), recipe);
   let total = 0;
   let shown = 0;
+  let name = cooked.name;
   const goToStep = (step: number): void => {
     setStarted(cooked.id, true);
     go(step - 1, total);
   };
-  const timers = cookTimers(cooked.id, section, () => shown, goToStep);
+  const timers = cookTimers(
+    () => ({ id: cooked.id, name, href: cooked.cookHash }),
+    section,
+    () => shown,
+    goToStep,
+  );
   const tools = el('div', 'cook-tools');
   tools.append(rescueButton());
   section.append(progress, tools, timers.bar, body, buttons, whole);
@@ -154,7 +162,6 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   let pointDone: string | undefined;
   let pointBusy = false;
   let rules = new Map<number, HandlingNote[]>();
-  let name = cooked.name;
   const draw = (moveFocus: boolean): void => {
     const learned = learnedSkills();
     const view = cooked.view(learned);
@@ -321,6 +328,7 @@ export const cookClassicScreen = (id: string | undefined): HTMLElement => {
     id: classic.id,
     name: classic.id,
     backHash: hashFor('classic', classic.id),
+    cookHash: hashFor('classic', classic.id, 'cook'),
     backLabel: t.backToRecipe,
     learning: true,
     view: (learned) => {
@@ -354,6 +362,7 @@ export const cookComponentScreen = (id: string | undefined): HTMLElement => {
     id: component.id,
     name: component.name,
     backHash,
+    cookHash: hashFor('components', component.id, 'cook'),
     backLabel: own.backToComponent,
     view: (learned) => ({
       name: component.name,
@@ -380,6 +389,7 @@ export const cookDishScreen = (id: string | undefined): HTMLElement => {
     id: dish.id,
     name: dish.name,
     backHash,
+    cookHash: hashFor('dishes', dish.id, 'cook'),
     backLabel: own.backToDish,
     learning: true,
     // What was swapped on the dish screen is cooked: the stored dish with those fillings.

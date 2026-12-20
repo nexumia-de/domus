@@ -837,14 +837,20 @@ with `cook-ready.ts`, `cook-step.ts`, `cook-timers.ts`, `cook-rescue.ts`).
 - **Timers**: a step with a time has "Start timer: <time>" (a range runs for its lower end).
   The countdown is computed from an end time (`cooking/timers.ts`, pure, injected clock), so
   a throttled tab stays right. Several may run; those of other steps show in a bar under the
-  progress and a tap returns to their step; pause, resume, cancel. At the end a banner
-  (`role="alert"`, "To the step", "OK") and, where the browser allows without a prompt,
+  progress and a tap returns to their step; pause, resume, cancel. **Timers run app-wide**:
+  they live in the app's timer store (`cooking/timer-store.ts`) and the shell ticks them
+  (`shell/timer-alerts.ts`), so one that ends on Whole recipe, Today or a technique page rings
+  there and then: a banner above the screen (the frame's slim banner, `role="alert"`) names the
+  dish and the step ("<dish>: the timer of step 8 is done."), "To the step" goes back to that
+  step on its cooking screen and "OK" dismisses it; where the browser allows without a prompt,
   vibration and three beeps (Web Audio, no asset; the audio context is made on the tap that
-  starts a timer). Timers live in memory under the dish: they survive steps and screens, not
-  a reload.
+  starts a timer) ring once per timer. Timers live in memory only, for the session: a reload or
+  closing the app drops them, and a tab the browser suspended rings when it comes back to the
+  front (the end time is kept, not a count of ticks).
 - **Something off?** on every screen of the mode opens a sheet with eleven cases and two or
   three lines each ([rescue](rescue.md)).
-- Pinned by `test/cook-timers.test.ts`, `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
+- Pinned by `test/cook-timers.test.ts`, `test/timer-store.test.ts`, `test/ticker.test.ts`,
+  `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
 
 ## The date a dish was cooked
 

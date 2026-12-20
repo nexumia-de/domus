@@ -18,6 +18,8 @@ export const cooktoolsStrings = {
   timerChip: (step: number, clock: string): string => `Step ${step}: ${clock}`,
   timerChipDone: (step: number): string => `Step ${step}: done`,
   timerDone: (step: number): string => `The timer of step ${step} is done.`,
+  timerDoneIn: (dish: string, step: number): string =>
+    `${dish}: the timer of step ${step} is done.`,
   timerGo: 'To the step',
   timerDismiss: 'OK',
   hoursMinutes: (h: number, m: number): string => (m === 0 ? `${h} h` : `${h} h ${m} min`),

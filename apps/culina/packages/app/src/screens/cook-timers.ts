@@ -1,31 +1,33 @@
 // The timers of the cooking mode on screen: "Start timer" at a step, the running timers of other
-// steps in a small bar (a tap returns to their step), pause and cancel, and a banner with an alarm
-// when one ends. The countdown is cooking/timers.ts (pure; an end time, so a throttled tab stays
-// right); the sets live in memory under the dish, so they survive moving between steps and screens.
+// steps in a small bar (a tap returns to their step), pause and cancel. The sets live in the app's
+// timer store (cooking/timer-store.ts), which the shell ticks, so a timer ends on any screen and its
+// banner is the shell's (shell/timer-alerts.ts); this screen only paints the clocks while it shows.
 import {
-  NO_TIMERS,
   cancelTimer,
   clockText,
   pauseTimer,
   remainingMs,
   resumeTimer,
-  settle,
   startTimer,
-  takeFinished,
   type CookTimer,
   type TimerSet,
 } from '../cooking/timers';
-import { primeAlarm, ringAlarm } from '../cooking/alarm';
-import { pageHost, startTicker } from '../cooking/ticker';
+import { primeAlarm } from '../cooking/alarm';
+import {
+  putTimers,
+  registerJump,
+  subscribeTimers,
+  timersOf,
+  type TimerOwner,
+} from '../cooking/timer-store';
 import { el } from '../shell/el';
 import { strings } from '../strings';
 import { timeWords } from './cook-time-words';
 
 const t = strings.cooktools;
-const sets = new Map<string, TimerSet>();
 
 export interface CookTimers {
-  /** The bar of the timers of other steps, and the banner of the ones that ended. */
+  /** The bar of the running timers of other steps. */
   bar: HTMLElement;
   /** The control of one step with a time: the button, or the running timer. */
   control(step: number, seconds: number): HTMLElement;
@@ -43,32 +45,28 @@ const button = (label: string, run: () => void, cls = 'btn quiet'): HTMLButtonEl
 };
 
 /**
- * @param id - The dish or component; its timers are kept under it.
- * @param owner - The screen root; the ticking stops when it leaves the page.
+ * @param who - The dish or component; its timers are kept under it, with the name and address a
+ *   banner on another screen needs.
+ * @param owner - The screen root; it stops listening when it leaves the page.
  * @param shownStep - The 1-based step on show now (its timer is not in the bar), or 0 at the ends.
  * @param goTo - Moves to a 1-based step.
  * @param now - The clock; `Date.now` unless a test gives its own.
  */
 export const cookTimers = (
-  id: string,
+  who: () => TimerOwner,
   owner: HTMLElement,
   shownStep: () => number,
   goTo: (step: number) => void,
   now: () => number = Date.now,
 ): CookTimers => {
-  const get = (): TimerSet => sets.get(id) ?? NO_TIMERS;
-  const put = (set: TimerSet): void => {
-    sets.set(id, set);
-    paint();
-  };
+  const get = (): TimerSet => timersOf(who().id);
+  const put = (set: TimerSet): void => putTimers(who(), set);
   const bar = el('div', 'cook-timers');
   const controls = new Map<number, HTMLElement>();
-  const alarms = el('div', 'cook-alarms');
-  alarms.setAttribute('role', 'alert');
   const chips = el('div', 'cook-timer-chips');
   chips.setAttribute('role', 'group');
   chips.setAttribute('aria-label', t.timersLabel);
-  bar.append(alarms, chips);
+  bar.append(chips);
 
   const clock = (timer: CookTimer): string => clockText(remainingMs(timer, now()));
 
@@ -121,8 +119,7 @@ export const cookTimers = (
   const paintBar = (): void => {
     const here = shownStep();
     const rows = get().filter((x) => x.state !== 'done' && x.step !== here);
-    const done = get().filter((x) => x.state === 'done');
-    const sig = `${rows.map((x) => x.step).join()}|${done.map((x) => x.step).join()}`;
+    const sig = rows.map((x) => x.step).join();
     if (chips.dataset.sig !== sig) {
       chips.dataset.sig = sig;
       chips.replaceChildren(
@@ -132,24 +129,12 @@ export const cookTimers = (
           return chip;
         }),
       );
-      alarms.replaceChildren(
-        ...done.map((x) => {
-          const banner = el('div', 'cook-alarm');
-          banner.dataset.step = String(x.step);
-          banner.append(
-            el('p', 'cook-alarm-text', t.timerDone(x.step)),
-            button(t.timerGo, () => goTo(x.step)),
-            button(t.timerDismiss, () => put(cancelTimer(get(), x.step)), 'btn primary'),
-          );
-          return banner;
-        }),
-      );
     }
     for (const chip of chips.querySelectorAll<HTMLElement>('.cook-timer-chip')) {
       const timer = rows.find((x) => x.step === Number(chip.dataset.step));
       if (timer !== undefined) chip.textContent = t.timerChip(timer.step, clock(timer));
     }
-    bar.hidden = rows.length === 0 && done.length === 0;
+    bar.hidden = rows.length === 0;
   };
 
   function paint(): void {
@@ -160,17 +145,13 @@ export const cookTimers = (
     }
   }
 
-  const tick = (): void => {
-    const settled = settle(get(), now());
-    const taken = takeFinished(settled);
-    sets.set(id, taken.set);
-    if (taken.finished.length > 0) ringAlarm();
-    paint();
-  };
-
-  startTicker(tick, pageHost(), () => owner.isConnected);
-  // A timer that ended while the screen was away rings when it is back.
-  queueMicrotask(tick);
+  // The shell ticks the timers; this screen listens while it is on the page and stops at the first
+  // beat after it left.
+  const stop = subscribeTimers(() => {
+    if (owner.isConnected) paint();
+    else stop();
+  });
+  registerJump(who().id, goTo, () => owner.isConnected);
 
   return {
     bar,

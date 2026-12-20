@@ -16,7 +16,9 @@ const TEXT = {
     timed: 'Timed steps: 40 min',
     startTimer: 'Start timer: 40 min',
     left: '40:00 left',
-    done: 'The timer of step 8 is done.',
+    done: 'Potato gratin, Dauphiné style: the timer of step 8 is done.',
+    go: 'To the step',
+    ok: 'OK',
     off: 'Something off?',
     salty: 'Too salty',
     saltyLine: 'Add more of the unsalted base',
@@ -27,7 +29,9 @@ const TEXT = {
     timed: 'Schritte mit Zeit: 40 Min.',
     startTimer: 'Timer starten: 40 Min.',
     left: 'noch 40:00',
-    done: 'Der Timer von Schritt 8 ist abgelaufen.',
+    done: 'Kartoffelgratin nach Dauphiné-Art: Der Timer von Schritt 8 ist abgelaufen.',
+    go: 'Zum Schritt',
+    ok: 'OK',
     off: 'Stimmt etwas nicht?',
     salty: 'Zu salzig',
     saltyLine: 'Mehr von der ungesalzenen Basis',
@@ -152,23 +156,35 @@ export const cookingTools = async (browser, server) => {
       `${label}: cancelling brings the start button back`,
     );
 
-    // The end: forty minutes later a banner, back to the step, dismissed.
+    // The end, on another screen: the timer started here rings on Today, with the dish and the step,
+    // and a tap on the banner goes back to the step. The banner is the shell's, so it shows on every screen.
     await page.locator('.cook-timer-start').click();
-    await page.locator('.cook-next').click();
+    await page.evaluate(() => {
+      window.location.hash = '#/cook';
+    });
+    await page.locator('.cook-steps').waitFor({ state: 'detached' });
+    check(true, `${label}: the cooking screen is left for Today`);
     await page.clock.fastForward('41:00');
-    await page.locator('.cook-alarm').waitFor();
+    await page.locator('.timer-banner').waitFor();
     check(
-      (await page.locator('.cook-alarm-text').innerText()) === t.done &&
-        (await page.locator('.cook-alarms').getAttribute('role')) === 'alert',
-      `${label}: the end shows a banner: ${t.done}`,
+      (await page.locator('.timer-banner .fr-banner-text').innerText()) === t.done &&
+        (await page.locator('.timer-banner').getAttribute('role')) === 'alert',
+      `${label}: the end shows a banner on Today: ${t.done}`,
     );
-    await page.locator('.cook-alarm button').first().click();
+    await layout(page, `${label}, timer banner on Today`);
+    await page.getByRole('button', { name: t.go }).click();
+    await page.locator('.cook-body h2').first().waitFor();
     check(
-      (await heading(page).innerText()).includes('8'),
-      `${label}: "To the step" returns to step 8`,
+      (await heading(page).innerText()).includes('8') &&
+        (await page.locator('.cook-timer').count()) === 1,
+      `${label}: "${t.go}" returns to step 8`,
     );
-    await page.locator('.cook-alarm .primary').click();
-    check((await page.locator('.cook-alarm').count()) === 0, `${label}: the banner is dismissed`);
+    check(
+      (await page.locator('.timer-banner').count()) === 1,
+      `${label}: the banner stays on the cooking screen`,
+    );
+    await page.locator('.timer-banner').getByRole('button', { name: t.ok }).click();
+    check((await page.locator('.timer-banner').count()) === 0, `${label}: the banner is dismissed`);
 
     // Something off?
     await page.getByRole('button', { name: t.off }).click();
