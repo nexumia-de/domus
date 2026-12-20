@@ -1,6 +1,6 @@
-// The craving chips of Today: one row that wraps, each chip a toggle (aria-pressed). The cravings
-// are session state of the screen; "Without meat" is the one kept setting of the dish filter
-// (browse/filter.ts) and is shown here as a chip as well. Only cravings some dish fits are offered.
+// The craving chips of Today: one row that scrolls sideways inside itself (the page does not), each
+// chip a toggle (aria-pressed). The cravings are session state of the screen; "Without meat" is
+// the one kept setting of the dish filter (browse/filter.ts) and is shown here as a chip as well. Only cravings some dish fits are offered.
 import { currentDishFilter, keepDishFilter } from '../../browse/filter';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';

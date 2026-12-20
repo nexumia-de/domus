@@ -2895,7 +2895,9 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   [time of a dish](dish-times.md)), Cosy (creamy, rich, braised), Fresh
   (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
   Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
-  some dish fits it. **No "Pasta & rice"**: the data has no pasta or rice
+  some dish fits it. The chips are one row that scrolls sideways inside
+  itself (the page does not; a focused chip scrolls into view), so the main
+  idea stays whole above the bottom bar at 360 x 720. **No "Pasta & rice"**: the data has no pasta or rice
   character. Dish rows, idea cards and the dish page say the time band; the
   Dishes filter has "Quick". "Without meat" is the one kept
   filter setting, shown as a chip; a change redraws the ideas at once (and a

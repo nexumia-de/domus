@@ -123,6 +123,46 @@ export const cookIdeas = async (browser, server) => {
     await go(page, origin);
     await page.locator('.cook-ideas-list li').first().waitFor();
     const first = await ideas(page);
+    // The craving chips are one row that scrolls inside itself; with the staples offer put away
+    // the main idea is whole above the bottom bar at 360 x 720, and the page never scrolls sideways.
+    const later = page.locator('.staples-offer-later');
+    if ((await later.count()) > 0) await later.click();
+    const fit = await page.evaluate(() => {
+      const tops = [...document.querySelectorAll('.craving-chips > li')].map(
+        (li) => li.getBoundingClientRect().top,
+      );
+      const row = document.querySelector('.craving-chips');
+      const main = document.querySelector('.idea-main')?.getBoundingClientRect();
+      const nav = [...document.querySelectorAll('nav')]
+        .map((n) => n.getBoundingClientRect())
+        .filter((r) => r.height > 0 && r.top > innerHeight / 2)
+        .map((r) => r.top);
+      return {
+        rows: new Set(tops.map(Math.round)).size,
+        inside: row !== null && row.scrollWidth > row.clientWidth,
+        page: document.documentElement.scrollWidth <= innerWidth,
+        bottom: main?.bottom ?? Infinity,
+        limit: Math.min(innerHeight, ...nav),
+      };
+    });
+    check(
+      fit.rows === 1 && fit.inside && fit.page,
+      `${label}: the craving chips are one row scrolling inside itself, the page does not (${JSON.stringify(fit)})`,
+    );
+    check(
+      fit.bottom <= fit.limit,
+      `${label}: the main idea is whole above the bottom bar (${fit.bottom} <= ${fit.limit})`,
+    );
+    // The last chip is reached by keyboard: focus scrolls it into view inside the row.
+    await page.locator('.craving-chip').last().focus();
+    check(
+      await page.evaluate(() => {
+        const row = document.querySelector('.craving-chips')?.getBoundingClientRect();
+        const last = document.activeElement?.getBoundingClientRect();
+        return row !== undefined && last !== undefined && last.right <= row.right + 1;
+      }),
+      `${label}: the last chip, focused, is scrolled into view`,
+    );
     check(
       (await page.locator('.cook-ideas-heading').innerText()).trim() === t.heading,
       `${label}: the section is headed "${t.heading}"`,

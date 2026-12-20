@@ -1,16 +1,27 @@
 /* Today (docs/decisions/useful-first.md): the craving chips, the main idea card, the smaller ideas
-   and "This can become". Tokens only; wraps at 360 px with no horizontal scroll. */
+   and "This can become". Tokens only; at 360 px the page has no horizontal scroll. */
+/* One row that scrolls sideways inside itself, so the main idea stays in view at 360 x 720; the
+   page itself never scrolls sideways. A focused chip scrolls into view (keyboard). */
 .craving-chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--sp-2);
+  max-width: 100%;
   margin: 0 0 var(--sp-3);
-  padding: 0;
+  padding: 0 0 var(--sp-1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   list-style: none;
+}
+
+.craving-chips > li {
+  flex: none;
 }
 
 .craving-chip {
   min-height: 44px;
+  white-space: nowrap;
   padding-inline: var(--sp-3);
   border-radius: 999px;
 }
