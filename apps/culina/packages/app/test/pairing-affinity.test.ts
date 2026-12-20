@@ -107,3 +107,28 @@ test('the shipped file: 120 ingredients with five or more partners, and a header
   ])
     expect(file.pairs[id], id).toBeDefined();
 });
+
+test('no list of the shipped file names a group and a member of it: the more specific stays', () => {
+  const catalogue = JSON.parse(
+    readFileSync(new URL('../data/ingredient-catalogue.json', import.meta.url), 'utf8'),
+  ) as { ingredients: { id: string; parentId?: string }[] };
+  const parentOf = new Map(catalogue.ingredients.map((i) => [i.id, i.parentId]));
+  const above = (id: string): string[] => {
+    const out: string[] = [];
+    for (let at = parentOf.get(id); at !== undefined && !out.includes(at); at = parentOf.get(at))
+      out.push(at);
+    return out;
+  };
+  const file = JSON.parse(
+    readFileSync(new URL('../data/affinities.json', import.meta.url), 'utf8'),
+  ) as { pairs: Record<string, string[]> };
+  const both: string[] = [];
+  for (const [id, partners] of Object.entries(file.pairs))
+    for (const member of partners)
+      for (const group of above(member))
+        if (partners.includes(group)) both.push(`${id}: ${group} and its member ${member}`);
+  expect(both).toEqual([]);
+  // The check sees the fault: a list with a group and its member is found.
+  const sample = ['fdc-169251', 'fdc-group-mushrooms'];
+  expect(sample.filter((m) => above(m).some((g) => sample.includes(g)))).toEqual(['fdc-169251']);
+});

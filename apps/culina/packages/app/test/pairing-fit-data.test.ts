@@ -151,7 +151,9 @@ test('the owner pan: bands, reasons and proven marks as the rule gave them', () 
   );
   const count: Record<string, number> = {};
   for (const row of view.rows) count[row.band] = (count[row.band] ?? 0) + 1;
-  expect(count).toEqual({ strong: 71, some: 108, maybe: 204, little: 217, none: 184 });
+  // Changed on purpose with the affinity lists (no list names a group and its member): the eggs
+  // (13 rows) were strong through the group of onions in the egg's list and are now some.
+  expect(count).toEqual({ strong: 58, some: 121, maybe: 204, little: 217, none: 184 });
   const row = (id: string) => {
     const found = view.rows.find((r) => r.ingredient === id);
     return found && [found.band, found.with, found.proven];

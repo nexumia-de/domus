@@ -185,7 +185,6 @@ describe('the ranking of the owner’s pan', () => {
       .map((r) => r.ingredient);
     for (const id of [
       'fdc-169230', // garlic
-      GINGER,
       'fdc-174277', // soy sauce
       'fdc-group-peppers-hot-chili',
       'fdc-170172', // coconut milk
@@ -193,6 +192,9 @@ describe('the ranking of the owner’s pan', () => {
       'fdc-167747', // lemon juice
     ])
       expect(visible, id).toContain(id);
+    // Ginger was among the first eight; the affinity lists without a group and its member moved it
+    // to the ninth place behind thyme (changed on purpose): it is still a strong fit.
+    expect(listed.find((r) => r.ingredient === GINGER)?.band).toBe('strong');
     // Milk and oranges share flavour compounds with the pan; no cook would call that a fit.
     for (const id of ['fdc-group-milk', 'fdc-group-oranges']) {
       const row = ranking.rows.find((r) => r.ingredient === id);
