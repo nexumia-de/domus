@@ -5,7 +5,6 @@
 // and the pages are src/cooking/view.ts; when to add is the add-stage table (src/stage/view.ts), what
 // the pan may still need the dish editor's section (../editor/taste-needs.ts); no arithmetic here.
 import { inStageOrder } from '@culina/engine';
-import { adoptEntry } from '../../catalogue/adopt';
 import { catalogueBelow } from '../../characters/below';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
 import {
@@ -17,7 +16,6 @@ import {
   withRestored,
   withUndone,
 } from '../../cooking/pan';
-import { slotsFromPan } from '../../cooking/slots';
 import {
   PAGE,
   offeredIngredients,
@@ -29,7 +27,6 @@ import {
   type Ranking,
 } from '../../cooking/view';
 import { currentDishFilter } from '../../browse/filter';
-import { setDishPrefill } from '../../editor/prefill';
 import {
   dropDraft,
   getIngredient,
@@ -45,7 +42,8 @@ import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { el } from '../../shell/el';
-import { becomeNow } from './can-become';
+import { becomeBlock } from './cooking-become';
+import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
@@ -133,23 +131,6 @@ export const cookingNowScreen = (): HTMLElement => {
     );
   };
 
-  // "This can become": the dishes that use what is in the pan, the first block of the result.
-  const becomeBlock = (): HTMLElement[] => {
-    const dishes = becomeNow(panLines().map((l) => l.ingredient));
-    if (dishes.length === 0) return [];
-    const list = el('ul', 'rows cooking-become-list');
-    list.setAttribute('aria-label', strings.cook.becomeHeading);
-    for (const { entry } of dishes) {
-      const item = el('li');
-      const a = el('a', 'entry-row row-link become-row');
-      a.href = entry.href;
-      a.append(el('span', 'entry-name', entry.name));
-      item.append(a);
-      list.append(item);
-    }
-    return [el('h2', 'cooking-become-heading', strings.cook.becomeHeading), list];
-  };
-
   const drawResults = (): void => {
     const lines = panLines();
     const notes: HTMLElement[] = [];
@@ -206,7 +187,7 @@ export const cookingNowScreen = (): HTMLElement => {
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
     results.replaceChildren(
-      ...becomeBlock(),
+      ...becomeBlock(panLines().map((l) => l.ingredient)),
       el('h2', 'cooking-list-heading', t.listHeading),
       ...nodes,
       needs.element,
@@ -265,28 +246,10 @@ export const cookingNowScreen = (): HTMLElement => {
     change([]);
     showToast(t.startedOver, { label: t.undo, run: () => change(withUndone(before, ids)) });
   }
-  // A second tap while the first is still copying does nothing: it would copy the same entries again.
-  let saving = false;
-  async function save(): Promise<void> {
-    if (saving) return;
-    saving = true;
-    try {
-      await adoptAndOpen();
-    } finally {
-      saving = false;
-    }
-  }
-  /** Copies the pan's catalogue ingredients into the notebook, then opens a new dish with one slot each. */
-  async function adoptAndOpen(): Promise<void> {
-    for (const line of panLines()) {
-      const entry = catalogue.get(line.ingredient);
-      if (getIngredient(line.ingredient) !== undefined || entry === undefined) continue;
-      const done = await adoptEntry(entry, catalogue);
-      if (!done.ok) return showToast(`${t.saveProblem} ${storeText(done.error.code)}`);
-    }
-    setDishPrefill({ slots: slotsFromPan(panLines().map((line) => line.ingredient)) });
-    window.location.hash = hashFor('dishes', undefined, 'new');
-  }
+  const save = saver(
+    () => panLines().map((line) => line.ingredient),
+    () => catalogue,
+  );
 
   search.addEventListener('input', () => {
     query = search.value;

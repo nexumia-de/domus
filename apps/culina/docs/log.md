@@ -2,6 +2,7 @@
 
 ## 2026-12-20 (useful first, review)
 
+- **Review fix, `cooking-now.ts`** split by job: "This can become" block in `cooking-become.ts`, "Save as dish" in `cooking-save.ts` (276 lines left). No behaviour changed.
 - **Review fix, affinities**: 15 lists of `data/affinities.json` named a group and a member of it (wine and red wine for beef, mozzarella and a group of cheese); the group is dropped, the more specific stays (the pair still holds from the group's own list where there is one). Test: `test/pairing-affinity.test.ts`.
 - **Review fix, mushrooms in This can become**: the reviewer's cause (dishes name other mushroom ids) is not it - the dishes name white mushrooms and the group, both meet the group "Mushrooms" through the catalogue's parent. The dish named after them (Rahmchampignons) was lost because parsley counted like a main ingredient (1 of 3 covered). A seasoning or garnish (offer role spice or finish) now counts for neither side of the share unless the pan names it. Test: `test/become-data.test.ts`.
 - **Review fix, the listener of a left cooking screen** is removed with the interval at the next beat (`cooking/ticker.ts`); before it stayed until the next visibility change. Test: `test/ticker.test.ts`.
