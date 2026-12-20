@@ -50,6 +50,8 @@ const preferred = (a: DishEntry, b: DishEntry, cooked: ReadonlySet<string>): num
  * @param dishes - Every dish with the techniques its steps name.
  * @param cooked - The keys of the entries the cook has cooked.
  * @param stages - The stages (the shipped ones unless a test gives its own).
+ * @param offered - Whether a dish may be offered to practise with (not "Not for me", the
+ *   "Without meat and fish" filter); a skill no offered dish uses is passed over for `next`.
  */
 export const skillPath = (
   known: ReadonlySet<string>,
@@ -57,6 +59,7 @@ export const skillPath = (
   dishes: readonly PractisingDish[],
   cooked: ReadonlySet<string>,
   stages: readonly Stage[] = STAGES,
+  offered: (entry: DishEntry) => boolean = () => true,
 ): SkillPath => {
   const practised = new Map<string, number>();
   for (const dish of dishes) {
@@ -79,7 +82,8 @@ export const skillPath = (
   const all = rows.flatMap((r) => r.skills);
   // The next skill: the first one not learned that no cooked dish has used; failing that, the first
   // one not learned. A skill without a dish that uses it cannot be practised and is passed over.
-  const usable = (s: SkillRow): boolean => dishes.some((d) => d.techniques.has(s.id));
+  const offer = dishes.filter((d) => offered(d.entry));
+  const usable = (s: SkillRow): boolean => offer.some((d) => d.techniques.has(s.id));
   const next =
     all.find((s) => s.state === 'new' && usable(s)) ??
     all.find((s) => s.state === 'practised' && usable(s));
@@ -88,7 +92,7 @@ export const skillPath = (
     stages: rows,
     next: {
       id: next.id,
-      dishes: dishes
+      dishes: offer
         .filter((d) => d.techniques.has(next.id))
         .map((d) => d.entry)
         .sort((a, b) => preferred(a, b, cooked))

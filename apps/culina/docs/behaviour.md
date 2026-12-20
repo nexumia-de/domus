@@ -1514,8 +1514,10 @@ its way back to Today. It replaces the plain list of the technique pages below
 - **Next:** the first skill, in the order of the path, that is not learned and
   that no cooked dish has used; failing that, the first not learned. Under it
   "Next · Practise with:" and up to three dishes, quick ones first, then those
-  never cooked. A skill no dish uses is passed over. None when everything is
-  learned. No points, no streaks, no badges.
+  never cooked. Dishes marked "Not for me", and with "Without meat and fish"
+  on every dish not known to be without, are never offered
+  (`src/dishes/offered.ts`); a skill no offered dish uses is passed over.
+  None when everything is learned. No points, no streaks, no badges.
 - **Today** has one quiet line under the ideas: "Skill to practise next:
   Searing · try <dish>" (one link, to the dish), hidden when there is none.
 
@@ -2907,7 +2909,9 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   they are set up, and kitchen water) count for neither side; of the rest
   the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
   offer a pot roast. Ranked by the share of the dish covered times the share
-  of the pan used. Dishes marked "Not for me" are left out.
+  of the pan used. Dishes marked "Not for me" (the own copy and its shipped
+  dish are one) are left out, and with "Without meat and fish" on every dish
+  not known to be without (`src/dishes/offered.ts`).
   The pairing bands are unchanged.
 - **After "Good"**: the dish page shows "Last time: <note>" above the
   ingredients and one line "Next time, change one thing": for a frame, change

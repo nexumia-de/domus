@@ -76,3 +76,12 @@ test('at most three dishes are offered', () => {
     skillPath(new Set(['sear']), new Set(), many, new Set(), stages).next?.dishes,
   ).toHaveLength(3);
 });
+
+test('a dish that may not be offered is never a dish to practise with, nor makes a skill next', () => {
+  const offered = (e: DishEntry): boolean => e.id !== 'b';
+  const path = skillPath(known, new Set(), dishes, new Set(['shipped:a']), stages, offered);
+  expect(path.next?.id).toBe('fry');
+  expect(path.next?.dishes.map((d) => d.id)).toEqual(['c']);
+  const none = (): boolean => false;
+  expect(skillPath(known, new Set(), dishes, new Set(), stages, none).next).toBeUndefined();
+});

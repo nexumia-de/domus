@@ -1,20 +1,15 @@
 // "This can become" over the dishes of the notebook and the shipped ones (src/dishes/become.ts):
 // the lines are read from the records as the season table reads them (src/season/produce.ts).
-// A dish that is not for me is left out. The staples (or the preselection before they are set up) and kitchen
+// A dish that is not for me is left out, and with "Without meat and fish" on every dish not known
+// to be without (src/dishes/offered.ts). The staples (or the preselection before they are set up) and kitchen
 // water are what the kitchen has anyway.
 import { dishEntries } from '../../browse/entries';
 import { dishClassics } from '../../classics/content';
 import { catalogueEntries } from '../../classics/names';
 import { canBecome, type Becomes } from '../../dishes/become';
+import { offeredNow } from '../../dishes/offered-now';
 import { KITCHEN_WATER } from '../../characters/table';
-import {
-  getIngredient,
-  listDishes,
-  listGoneStaples,
-  listStock,
-  notebook,
-  verdictOf,
-} from '../../notebook';
+import { getIngredient, listDishes, listGoneStaples, listStock, notebook } from '../../notebook';
 import { initialStaples } from '../../stock/staples';
 import { produceOfClassic, produceOfDish } from '../../season/produce';
 
@@ -24,7 +19,7 @@ export const becomeNow = (pan: readonly string[], limit = 5): Becomes[] => {
   const dishes = new Map(listDishes().map((d) => [d.id, d]));
   const nb = notebook();
   const catalogue = catalogueEntries();
-  const entries = dishEntries().filter((e) => verdictOf(e.origin, e.id)?.verdict !== 'not-for-me');
+  const entries = dishEntries().filter(offeredNow());
   const lines = new Map<string, string[]>();
   for (const e of entries) {
     const classic = e.origin === 'shipped' ? classics.get(e.id) : undefined;
