@@ -760,8 +760,14 @@ const cookingNow =
     }
     await search.fill('');
     await page.locator('.taste-need').first().waitFor({ state: 'attached' });
-    await page.locator('.cooking-band').first().waitFor();
-    if (needs) await page.locator('.cooking-pan .taste-needs summary').click();
+    await page.locator('.cooking-section-heading').first().waitFor();
+    if (needs) {
+      const summary = page.locator('.cooking-now .taste-needs summary');
+      await summary.click();
+      await summary.evaluate((n) => n.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+      return;
+    }
     if (list) {
       await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
       await page.evaluate(() => globalThis.scrollBy(0, -70));

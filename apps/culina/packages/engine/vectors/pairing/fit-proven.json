@@ -1,6 +1,6 @@
 {
   "id": "fit-proven",
-  "description": "The pan holds A, B and an oil without an entity. Proven pairs (the caller's own table, by key, either way round): D with B and A, C with the oil, butter (no entity) with the oil. The mark names the pan's keys in the pan's order, also for a pan item and a candidate without data, and changes neither the band nor the order",
+  "description": "The pan holds A, B and an oil without an entity. Proven pairs (the caller's own table, by key, either way round): D with B and A, C with the oil, butter (no entity) with the oil. A candidate proven with two of the pan's ingredients (D) is `strong`, with one (C, butter) `some`, whatever the flavour data says; they come before the flavour-only candidate E, which is `maybe`. Within a band the more pairs first, then the flavour score; butter has no flavour data and still ranks. The mark names the pan's keys in the pan's order",
   "inputs": {
     "kind": "pairing_fit",
     "pan": [
@@ -130,34 +130,34 @@
   "expected": {
     "fits": [
       {
-        "key": "c",
-        "entity": 3,
-        "band": "strong",
-        "score": 1.119,
-        "with": ["b", "a"],
-        "proven": ["oil"]
-      },
-      {
-        "key": "e",
-        "entity": 5,
-        "band": "some",
-        "score": 0.621,
-        "with": ["a"],
-        "proven": []
-      },
-      {
         "key": "d",
         "entity": 4,
-        "band": "little",
+        "band": "strong",
         "score": 0.014,
         "with": ["a"],
         "proven": ["a", "b"]
       },
       {
+        "key": "c",
+        "entity": 3,
+        "band": "some",
+        "score": 1.119,
+        "with": ["b", "a"],
+        "proven": ["oil"]
+      },
+      {
         "key": "butter",
-        "band": "none",
+        "band": "some",
         "with": [],
         "proven": ["oil"]
+      },
+      {
+        "key": "e",
+        "entity": 5,
+        "band": "maybe",
+        "score": 0.621,
+        "with": ["a"],
+        "proven": []
       }
     ]
   },

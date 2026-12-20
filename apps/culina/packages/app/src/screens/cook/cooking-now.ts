@@ -22,6 +22,7 @@ import {
   PAGE,
   offeredIngredients,
   onePerEntity,
+  onePerFamily,
   rankPan,
   searchRows,
   type Offered,
@@ -54,9 +55,12 @@ import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
 import { nextId } from '../fields';
 import { panSection } from './cooking-pan';
-import { rowNodes } from './cooking-rows';
+import { SECTION_MORE, SECTION_ROWS, SECTIONS, rowNodes, type Section } from './cooking-rows';
 
 const t = strings.cooking;
+
+const freshShown = (): Record<Section, number> =>
+  Object.fromEntries(SECTIONS.map((section) => [section, SECTION_ROWS])) as Record<Section, number>;
 
 export const cookingNowScreen = (): HTMLElement => {
   const section = el('section', 'screen cooking-now');
@@ -77,6 +81,7 @@ export const cookingNowScreen = (): HTMLElement => {
   let ranking: Ranking = { known: false, rows: [] };
   let query = '';
   let count = PAGE;
+  let shown = freshShown();
   let started = false;
 
   const recordOf = (id: string): IngredientRecord | undefined =>
@@ -113,8 +118,7 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', `${strings.pairing.source} ${strings.pairing.links}`),
     el('p', 'muted', strings.stages.basis),
   );
-  const needs = tasteNeeds({ lines: () => panLines(), load: loadPairings, folded: true });
-  pan.needs.append(needs.element);
+  const needs = tasteNeeds({ lines: () => panLines(), folded: true });
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 
   const prepare = (): void => {
@@ -165,16 +169,29 @@ export const cookingNowScreen = (): HTMLElement => {
     const rows = searching
       ? searchRows(ranking.rows, recordOf, query, appLang)
       : ranking.known
-        ? onePerEntity(ranking.rows, loaded, names.parentOf, (id) => !catalogue.has(id))
+        ? onePerEntity(
+            onePerFamily(ranking.rows, names.parentOf),
+            loaded,
+            names.parentOf,
+            (id) => !catalogue.has(id),
+          )
         : ranking.rows;
     const grouped = !searching && ranking.known && rows.length < ranking.rows.length;
     const nodes: HTMLElement[] = [
       ...notes,
-      ...rowNodes(rows, count, ranking.known, { onAdd: add, stageOf }),
+      ...rowNodes(rows, count, ranking.known, {
+        onAdd: add,
+        stageOf,
+        shown,
+        onMore: (section) => {
+          shown = { ...shown, [section]: shown[section] + SECTION_MORE };
+          drawResults();
+        },
+      }),
     ];
     if (rows.length === 0 && query.trim() !== '' && started)
       nodes.push(el('p', 'muted cooking-none', t.noMatch));
-    if (rows.length > count) {
+    if (!ranking.known && rows.length > count) {
       const more = el(
         'button',
         'btn quiet cooking-more',
@@ -192,6 +209,7 @@ export const cookingNowScreen = (): HTMLElement => {
       ...becomeBlock(),
       el('h2', 'cooking-list-heading', t.listHeading),
       ...nodes,
+      needs.element,
     );
   };
 
@@ -273,6 +291,7 @@ export const cookingNowScreen = (): HTMLElement => {
   search.addEventListener('input', () => {
     query = search.value;
     count = PAGE;
+    shown = freshShown();
     drawResults();
   });
   section.append(pan.node, searchWrap, results, footer);

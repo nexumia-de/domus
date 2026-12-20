@@ -1,6 +1,6 @@
 {
   "id": "fit-bands-and-order",
-  "description": "A pan of A (herb) and B (vegetable). Every candidate gets a band from its score: C strong (above its usual with both), E some, D little though above 0, H little at 0 (it shares fewer than 5 molecules with either), F little below 0. The order is by score whatever the order given; G, whose overlaps with every other ingredient are all 0 (no spread), has the band none and comes last",
+  "description": "A pan of A (herb) and B (vegetable). Every candidate gets a band from its score: C strong (above its usual with both), E some, D little though above 0, H little at 0 (it shares fewer than 5 molecules with either), F little below 0. The order is by score whatever the order given; G, whose overlaps with every other ingredient are all 0 (no spread), has the band none and comes last Flavour data alone never gives `strong` or `some`: a score from the `some` threshold on is `maybe`, below it `little`.",
   "inputs": {
     "kind": "pairing_fit",
     "pan": [
@@ -132,7 +132,7 @@
       {
         "key": "c",
         "entity": 3,
-        "band": "strong",
+        "band": "maybe",
         "score": 1.119,
         "with": ["b", "a"],
         "proven": []
@@ -140,7 +140,7 @@
       {
         "key": "e",
         "entity": 5,
-        "band": "some",
+        "band": "maybe",
         "score": 0.621,
         "with": ["a"],
         "proven": []
@@ -157,7 +157,7 @@
         "key": "h",
         "entity": 8,
         "band": "little",
-        "score": 0.0,
+        "score": 0,
         "with": [],
         "proven": []
       },

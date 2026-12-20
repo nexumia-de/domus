@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-20 (useful first, package 4: Cooking now gives a cook's advice)
+
+- **Built** ([kitchen affinities](kitchen-affinities.md), [behaviour](behaviour.md#cooking-now), [engine rules](engine-rules.md#pairing-fit-in-bands)): `data/affinities.json` widened to 129 ingredients with 5 or more partners (header: written by an AI model, unreviewed by a cook, 2026-12-20); `pairingFit` ranks the cook's table first (`strong` with several of the pan, `some` with one), FlavorDB only gives `maybe` ("Might work") and `little`; strength by how early the table names a partner; "Cooking now" shows sections (Strong fit, Good fit, Might work, Everything else) of eight rows with "Show N more", groups listed once, and ranks by the table at once, also without the flavour data; "What it may still need" from `data/taste-needs.json` (`needHints`, staples first, then pairs, then list order; sour, salty, savoury, fresh, rich, sweet, hot, crunchy, four lines at most), under the list and folded, also in the dish editor.
+- **Decided**: carrot with orange left out of the table so the owner's pan does not list oranges; `tasteHints` and `HINT_CANDIDATES` replaced, not kept beside; the editor's "Goes with" (FlavorDB offers) is unchanged.
+- **Changed checks on purpose**: engine vectors `fit-*` (flavour alone is `maybe`, not `strong`/`some`; proven ranks and sets the band; a pan the flavour data does not know still ranks), `taste-hints` vectors replaced by `needs-*`, new `fit-proven-strength`; app tests `cooking-now`, `pairing-fit-view`, `pairing-fit-data`, `taste-effects`, `taste-measured` (the owner's pan counts and rows, the needs lines, the filter test on a custom list); e2e `cooking-now.mjs` and `editor-taste.mjs` (sections, eight a section, the pan with real data, German).
+- **Not verified**: that a cook agrees with any pair or line; the dish page's "Goes with" still ranks by FlavorDB (milk first for this pan); screens on a real phone; the native Linux app.
+- **Screenshots**: `cooking-now-*` taken again.
+
 ## 2026-12-20 (useful first, package 3: choosing)
 
 - **Built** ([behaviour](behaviour.md#choosing-the-walk-the-main-idea-the-cravings-2026-12-20)): one deterministic walk over every eligible dish (`walk.ts`), main idea card with "Cook this" / "Something else", craving chips with a nothing-matches state, "Without meat" chip as the kept filter that redraws Today, "I have …" as the second action, "This can become" on Cooking now, "Last time" and "Next time, change one thing" on a dish after "Good".

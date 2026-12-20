@@ -1689,26 +1689,29 @@ Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effe
   editor, under the slots and above "Goes with", for the ingredients the draft
   holds (a component's lines count). `src/screens/editor/taste-needs.ts`,
   `src/taste/view.ts`.
-- **One sentence per effect nothing brings**, of sour, salty, savoury (umami) and
-  fresh, in that order: "Nothing sour yet. If it tastes flat or heavy, try
-  Yogurt (goes with Mushrooms, Onions) or …" ("Noch nichts Saures. Wenn es flach
-  oder schwer schmeckt, probiere …"). At most three offers, each with up to
-  three of the draft's ingredients it goes with, the project's own pairs first.
-  Where no ingredient fits: "Nothing sour yet. Nothing in the table fits what is
-  in the pan."
+- **One line per taste nothing brings (changed 2026-12-20)**: of sour, salty,
+  savoury, fresh, rich (fat), sweet, hot and crunchy, in that order, the first
+  four only: "Flat or heavy? Add something sour: Lemon juice (goes with
+  Carrots, Mushrooms, Onions), Vinegar or Tomatoes." ("Flach oder schwer?
+  Probiere etwas Saures: …"). The offers come from a short curated list per
+  taste (`data/taste-needs.json`, [kitchen affinities](kitchen-affinities.md#what-it-may-still-need)),
+  at most three, each with up to three of the draft's ingredients cooks
+  combine it with; **ranked** by (a) what is in the staples (salt in the
+  cupboard first), (b) how many of the pan's ingredients cooks combine it with,
+  (c) the order of the list. Flavour data plays no part. Where nothing
+  qualifies: "Flat or heavy? Add something sour."
 - **Presence only**: an ingredient brings an effect at the level `low` or `high`,
   and either covers it; the line under the hints says that the table knows what
   an ingredient brings, not how much of it is in the pan.
 - **Nothing is wrong and nothing must be added**: the wording is a condition and
   a try. No hint adds a slot; text only.
-- **All four there**: "Something sour, salty, savoury and fresh is already in
-  it." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the flavour data and the catalogue are loaded: "Loading the flavour
-  data…"; when it cannot be: "… nothing can be suggested."
+- **All eight there**: "It has something sour, salty, savoury, fresh, rich, sweet,
+  hot and crunchy." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the catalogue is loaded: "Loading the flavour data…" (the flavour data itself is no longer read here).
 - **An ingredient the table does not name** (an ingredient of one's own without a
   parent in the catalogue) is said, "Not in the table, so not counted: …", and is
   never taken for an ingredient that brings nothing.
 - **"Without meat and fish"** (the one filter kept on the device) holds here: with
-  it set, only ingredients known to be without meat and fish are suggested,
+  it set, only ingredients known to be without meat and fish are suggested (anchovy and stock are left out of the salty line),
   judged as the filter judges a line of a dish; one the catalogue cannot place is
   left out, and a line says so.
 - **Measured foods** (since 2026-12-08, issue 112): where a food of the pan or an
@@ -2982,21 +2985,31 @@ Linux app (issue 25).
   and no buttons. No text field is focused when the screen opens, and a tap
   on a row of the list does not open the keyboard (the focus moves to the
   heading "In the pan").
-- **What fits.** Under the search field, every ingredient of the catalogue
-  and of the notebook that is not in the pan, ranked by `fitView`
-  ([engine rules](engine-rules.md#pairing-fit-in-bands), issue 18): the
-  name, the band in words (**Strong fit**, **Some fit**, **Little fit**,
-  **No data**; German "Passt gut", "Passt etwas", "Passt wenig", "Keine
-  Daten"), "goes with Carrots, Onions" (up to three of the pan's
-  ingredients, the strongest first; a little fit may name none) and, where
-  the project's own table of pairs ([affinities](decisions/own-recipes.md))
-  has the pair, "✓ Proven together with Onions"; then when it goes into the
-  pan, as in the dish editor's "Goes with" ([add stages](add-stages.md#what-the-app-shows):
-  "At the start, with the onions", with the table's hint; nothing where the
-  table has no stage). The score is never shown.
-  The list is drawn again on every change of the pan. An ingredient that
-  stands for an ingredient in the pan, or for a group of one, is left out,
-  also while the data loads or when it did not load (`outsidePan`).
+- **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
+  Under the search field, after "This can become", every ingredient of the
+  catalogue and of the notebook that is not in the pan, ranked by `fitView`
+  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown in
+  sections, each with its heading and at most eight rows and a "Show N more"
+  (40 at a time): **Strong fit** (what cooks combine with several of the
+  pan's ingredients, or with the one, for a pan of one), **Good fit** (with
+  one), **Might work** (only shared flavour compounds, FlavorDB, from the
+  `FIT_SOME` score) and **Everything else** (little fit and no data, in the
+  order given). The project's own table decides first, the flavour data only
+  breaks a tie and gives the weaker last band: never "Strong fit" on
+  FlavorDB alone. German "Passt sehr gut", "Passt gut", "Könnte passen",
+  "Alles andere". A row says "goes with Carrots, Onions" (the pan's
+  ingredients the table pairs it with; for "Might work" "shares flavour with
+  …") and when it goes into the pan, as in the dish editor's "Goes with"
+  ([add stages](add-stages.md#what-the-app-shows): "At the start, with the
+  onions"; nothing where the table has no stage). The score is never shown.
+  Of a group the table names ("Peppers, hot chili") only the group is listed,
+  not its red, green and sun-dried kinds (`onePerFamily`; a search finds
+  each). The list is drawn again on every change of the pan, and ranks by the
+  table at once, before the flavour data has come in (and without it when it
+  did not load). An ingredient that stands for an ingredient in the pan, or
+  for a group of one, is left out (`outsidePan`).
+  The screen reads, top to bottom: the pan, the search, "This can become",
+  "What fits", then the folded "What it may still need" (below).
 - **One row per flavour entity.** The catalogue has 780 entries and the data
   one entity for, say, twenty kinds of milk; ranked one by one they would
   fill the first pages with one fit. The list shows the entry that names its
@@ -3010,19 +3023,15 @@ Linux app (issue 25).
   or one the data does not know, the list holds every entry by name.
   The ranking itself (`fitView`) is over every entry. Decided by the agent,
   not by the owner: the issue says "every catalogue ingredient ranked".
-- **No data comes last.** The ingredients the flavour data cannot speak for
-  (no link, or too few molecules) stand after all the ranked ones, under
-  the heading "No flavour data" with "The data cannot say how these fit."
-  (no data is never a poor fit). While the pan is empty nothing can be ranked: the
-  list is by name, without bands, with a line that says so. While the data
-  loads, or when it did not, or when it knows nothing of the pan, a quiet
-  line says so and the list is by name.
-- **Paged.** The first 40 rows are shown, "Show 40 more" adds the next ones;
-  a search shows its matches the same way.
+- **Without a ranking.** While the pan is empty nothing can be ranked: the
+  list is by name, without sections, with a line that says so ("Show 40 more"
+  pages it). With a pan nothing in the data knows, a quiet line says so and
+  the list is by name too. While the flavour data loads, or when it did not,
+  a quiet line says so; the table's rows are there already.
 - **Search in the list.** One search field ("Search an ingredient") filters
   the list by every name, English and German and the aliases
   (`matchesAnyName`, `src/shared/names.ts`; "kase" finds "Käse"). A found
-  ingredient keeps its band and reason, so "ginger" shows at once how well
+  ingredient keeps its section and reason, so "ginger" shows at once how well
   it fits; when it was found through a name other than the shown one, the
   row says "also called …". A tap on a row adds the ingredient to the pan.
   Nothing found: "No ingredient has that name."

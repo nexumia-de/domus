@@ -1,35 +1,44 @@
-// Texts of "What it may still need" in the dish editor: for a taste effect nothing brings, a hint of
-// the kind "if it tastes flat, try …", whose judgement the table is and whose measurement. Wording never says that a
+// Texts of "What it may still need" in the dish editor and Cooking now: for a taste nothing brings, a
+// line of the kind "Flat or heavy? Add something sour: lime juice, vinegar or yoghurt.", whose judgement
+// the table is and whose measurement. Wording never says that a
 // dish is wrong or that something must be added: it is a hint of this app, from a table written by
 // an AI model. The effects of the table are in docs/taste-effects.md.
-import type { HintEffect } from '@culina/engine';
+import type { NeedEffect } from '@culina/engine';
 
 export const tasteStrings = {
   heading: 'What it may still need',
   empty: 'Add an ingredient and it says here what its taste may still want.',
   loading: 'Loading the flavour data…',
   notLoaded: 'The flavour data could not be loaded, so nothing can be suggested.',
-  covered: 'Something sour, salty, savoury and fresh is already in it.',
+  covered: 'It has something sour, salty, savoury, fresh, rich, sweet, hot and crunchy.',
   words: {
-    sour: { none: 'Nothing sour yet.', when: 'If it tastes flat or heavy' },
-    salty: { none: 'Nothing salty yet.', when: 'If it tastes dull' },
-    umami: { none: 'Nothing savoury (umami) yet.', when: 'If it tastes thin' },
-    fresh: { none: 'Nothing fresh yet.', when: 'If it tastes heavy or dull' },
-  } satisfies Record<HintEffect, { none: string; when: string }>,
+    sour: { ask: 'Flat or heavy?', add: 'something sour' },
+    salty: { ask: 'Dull?', add: 'something salty' },
+    umami: { ask: 'Thin?', add: 'something savoury' },
+    fresh: { ask: 'Heavy or dull?', add: 'something fresh' },
+    fat: { ask: 'Dry or sharp?', add: 'some fat' },
+    sweet: { ask: 'Harsh or sour?', add: 'a touch of sweet' },
+    hot: { ask: 'Too mild?', add: 'some heat' },
+    crunchy: { ask: 'Soft all through?', add: 'something crunchy' },
+  } satisfies Record<NeedEffect, { ask: string; add: string }>,
   /** The closed fold's quiet line (Cooking now): what nothing brings yet, "sour, salty, fresh". */
   short: {
     sour: 'sour',
     salty: 'salty',
     umami: 'savoury',
     fresh: 'fresh',
-    covered: 'sour, salty, savoury and fresh are in',
+    fat: 'rich',
+    sweet: 'sweet',
+    hot: 'hot',
+    crunchy: 'crunchy',
+    covered: 'all in',
     loading: 'loading…',
     notLoaded: 'not loaded',
-  } satisfies Record<HintEffect | 'covered' | 'loading' | 'notLoaded', string>,
+  } satisfies Record<NeedEffect | 'covered' | 'loading' | 'notLoaded', string>,
   /** The sentence of a hint with ingredients to try; `list` is "a, b or c". */
-  hint: (none: string, when: string, list: string): string => `${none} ${when}, try ${list}.`,
-  /** The sentence of a hint when nothing that brings the effect fits what is in the pan. */
-  hintBare: (none: string): string => `${none} Nothing in the table fits what is in the pan.`,
+  hint: (ask: string, add: string, list: string): string => `${ask} Add ${add}: ${list}.`,
+  /** The sentence of a hint when the list has nothing to name. */
+  hintBare: (ask: string, add: string): string => `${ask} Add ${add}.`,
   /** An ingredient and what it goes with, "lime (goes with carrot, coconut oil)". */
   offer: (name: string, goesWith: string): string =>
     goesWith === '' ? name : `${name} (goes with ${goesWith})`,

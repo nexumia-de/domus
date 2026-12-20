@@ -125,14 +125,19 @@ test('every catalogue ingredient not in the pan has one band; without a link it 
     for (const id of ids) {
       if (!rows.includes(id)) continue;
       const row = view.rows.find((r) => r.ingredient === id);
-      if (entityOf(id, loaded, names.parentOf) === undefined) expect(row?.band, id).toBe('none');
+      // Without a link the flavour data cannot speak; only the cook's table can (changed on purpose).
+      if (entityOf(id, loaded, names.parentOf) === undefined && row?.proven.length === 0)
+        expect(row?.band, id).toBe('none');
       if (row?.band === 'none') expect(row.with, id).toEqual([]);
     }
-    // The editor's eight stand in the strongest band.
+    // The editor's eight (flavour data only) stand in the flavour data's best band, or higher where
+    // the cook's table pairs them too.
     const view8 = pairingView(lines, loaded, names);
     if (view8.kind !== 'rows') throw new Error('no offers');
     for (const offer of view8.rows)
-      expect(view.rows.find((r) => r.ingredient === offer.ingredient)?.band).toBe('strong');
+      expect(['strong', 'some', 'maybe']).toContain(
+        view.rows.find((r) => r.ingredient === offer.ingredient)?.band,
+      );
   }
 });
 
@@ -146,18 +151,28 @@ test('the owner pan: bands, reasons and proven marks as the rule gave them', () 
   );
   const count: Record<string, number> = {};
   for (const row of view.rows) count[row.band] = (count[row.band] ?? 0) + 1;
-  expect(count).toEqual({ strong: 209, some: 121, little: 255, none: 199 });
+  expect(count).toEqual({ strong: 71, some: 108, maybe: 204, little: 217, none: 184 });
   const row = (id: string) => {
     const found = view.rows.find((r) => r.ingredient === id);
     return found && [found.band, found.with, found.proven];
   };
+  // Changed on purpose with the cook's table: ginger and garlic are what a cook adds to this pan;
+  // soy sauce, which only shared a few molecules with the oil, is now paired with onions, carrots
+  // and mushrooms; cream is paired with mushrooms and now ranks although the flavour data lacks it.
   expect(row('fdc-169231')).toEqual([
     'strong',
     ['Carrots', 'Coconut oil', 'Mushrooms'],
-    ['Carrots'],
+    ['Carrots', 'Onions', 'Coconut oil'],
   ]);
-  expect(row('fdc-169230')).toEqual(['some', ['Onions', 'Carrots', 'Coconut oil'], ['Mushrooms']]);
-  expect(row('fdc-174277')).toEqual(['little', ['Coconut oil'], []]);
-  // Cream: proven with mushrooms, but FlavorDB's cream has too few molecules; no data, no verdict.
-  expect(row('fdc-group-cream')).toEqual(['none', [], ['Mushrooms']]);
+  expect(row('fdc-169230')).toEqual([
+    'strong',
+    ['Onions', 'Carrots', 'Coconut oil'],
+    ['Mushrooms', 'Onions', 'Coconut oil'],
+  ]);
+  expect(row('fdc-174277')).toEqual([
+    'strong',
+    ['Coconut oil'],
+    ['Carrots', 'Mushrooms', 'Onions'],
+  ]);
+  expect(row('fdc-group-cream')).toEqual(['some', [], ['Mushrooms']]);
 });

@@ -200,38 +200,40 @@ in `packages/engine/vectors/taste/` ([vector format](vectors.md#kinds-of-the-tas
 - **An ingredient the table does not name is unknown**, listed in
   `unknown` and said in the app; it is never counted as bringing nothing,
   so a hint may be wrong where something unknown is in the pan.
-- **Hints are for `HINT_EFFECTS`**: sour, salty, umami, fresh, the four
-  most savoury dishes want, in that order. Sweet, bitter, fat and hot are
-  never missing as a hint; the texture and look effects are never the
-  subject of a "tastes flat" hint, only of a quiet "nothing crunchy yet"
-  where a frame's slot asks for it (issue 68, not built). An empty pan has
-  no hint.
-- **A hint offers up to three ingredients** (`tasteHints`) that bring the
-  effect. Ranked by the level they bring it at (`high` before `low`, so
-  that "sour" names yogurt before cottage cheese), then by the band of
-  [fit in bands](engine-rules.md#pairing-fit-in-bands) (strong, some, then
-  none, which is no data), then in the order given (the fit's own order).
-  A candidate with the band `little` is never suggested, so a hint does not
-  suggest what fits badly; one the table marks `offer: false`, one that is
+- **Hints are for `NEED_EFFECTS`** (changed 2026-12-20): sour, salty, umami,
+  fresh, fat, sweet, hot, crunchy, in that order; the first four a pan lacks
+  are told (`NEED_LINES`). Bitter and the look effects creamy and colour are
+  never the subject. An empty pan has no hint. `HINT_EFFECTS` (the first
+  four) stays as the coverage the table is tested against.
+- **A line offers up to three ingredients** (`needHints`, engine
+  `src/taste/needs.ts`) from a short curated list per taste
+  (`data/taste-needs.json`, written by an AI model as the project's
+  judgement, checked by no cook). Ranked by (a) what is in the staples, (b)
+  how many of the pan's ingredients cooks combine it with
+  ([kitchen affinities](kitchen-affinities.md)), (c) the order of the list.
+  Flavour molecules are not read. One the table or the filter leaves out, one
   in the pan, above it or below it, and one above or below one already
-  offered are left out.
-- **Wording.** "Nothing sour yet. If it tastes flat or heavy, try …": a
-  condition and an ingredient, never "wrong", never a verdict.
+  offered are left out. Before this date the offers were every table entry
+  that brings the effect, ranked by level and by FlavorDB fit; that put
+  bacon and salt pork on "salty" and buttermilk, oranges and apples on
+  "sour" for a pan of coconut oil, onions, carrots and mushrooms.
+- **Wording.** "Flat or heavy? Add something sour: lime juice, vinegar or
+  yogurt.": a question and a try, never "wrong", never a verdict.
 
 ## What the app shows
 
 In the dish editor, under the slots and above "Goes with": a section "What
 it may still need" (`src/screens/editor/taste-needs.ts`,
-`src/taste/view.ts`). One sentence per missing effect, each offer with what
-it goes with, the project's own pairs first and then the flavour data
-("Yogurt (goes with Mushrooms, Onions)"); when all four are there, "Something
-sour, salty, savoury and fresh is already in it."; under it, a line for
+`src/taste/view.ts`). One line per missing taste (four at most), each offer with
+what it goes with ("Yogurt (goes with Mushrooms, Onions)"); when none is
+missing, "It has something sour, salty, savoury, fresh, rich, sweet, hot and
+crunchy."; on Cooking now it stands under the list, folded; under it, a line for
 anything the table does not know, where a food of the pan or an offer was
 measured a line naming those foods, the panel and the licence
 ([measured values](#measured-values)), the line that it (or everything
 else) is the app's judgement and counts presence, and, where "Without meat and fish" is set, a line about
 that. Text only: a hint adds nothing to the dish. Nothing is shown before
-the flavour data is loaded. [Behaviour](behaviour.md#what-it-may-still-need).
+the catalogue is loaded. [Behaviour](behaviour.md#what-it-may-still-need).
 
 **"Without meat and fish"**, the one dish filter kept on the device
 (`src/browse/filter.ts`), holds here too (owner, 2026-11-28): with it set,
