@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-20 (useful first, package 5: B, Goes with)
+
+- **Built**: `src/pairing/goes-with.ts`, one ranking for the dish page's and the editor's "Goes with" by the bands of Cooking now (`fitView`); "Proven together" = strong and some, "From the flavour data" = maybe. Test `pairing-goes-with.test.ts`. Package 5 A: text "at hand" changed to "you have" (glossary), `vectors.md` formatted.
+
 ## 2026-12-20 (useful first, package 4: Cooking now gives a cook's advice)
 
 - **Built** ([kitchen affinities](kitchen-affinities.md), [behaviour](behaviour.md#cooking-now), [engine rules](engine-rules.md#pairing-fit-in-bands)): `data/affinities.json` widened to 129 ingredients with 5 or more partners (header: written by an AI model, unreviewed by a cook, 2026-12-20); `pairingFit` ranks the cook's table first (`strong` with several of the pan, `some` with one), FlavorDB only gives `maybe` ("Might work") and `little`; strength by how early the table names a partner; "Cooking now" shows sections (Strong fit, Good fit, Might work, Everything else) of eight rows with "Show N more", groups listed once, and ranks by the table at once, also without the flavour data; "What it may still need" from `data/taste-needs.json` (`needHints`, staples first, then pairs, then list order; sour, salty, savoury, fresh, rich, sweet, hot, crunchy, four lines at most), under the list and folded, also in the dish editor.

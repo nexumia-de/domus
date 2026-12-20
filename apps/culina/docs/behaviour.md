@@ -1137,7 +1137,10 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   own table (`data/affinities.json`, `src/pairing/affinity.ts`; written by
   an AI model, which the section says), there at once without a fetch; then
   **From the flavour data**, the computed offers described next, without
-  what stands above. From the first filling
+  what stands above. Since 2026-12-20 both parts come from one ranking,
+  `goesWith` (`src/pairing/goes-with.ts`): the bands of Cooking now
+  (`fitView`); strong and some fit are "Proven together", maybe is "From
+  the flavour data", on the dish page and here alike. From the first filling
   on it offers up to eight ingredients of the catalogue that stand out
   with what the draft holds: the ingredients that fill a slot and the
   ingredients of the components that fill one, through the components
