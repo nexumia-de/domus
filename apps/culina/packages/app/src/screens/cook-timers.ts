@@ -16,6 +16,7 @@ import {
   type TimerSet,
 } from '../cooking/timers';
 import { primeAlarm, ringAlarm } from '../cooking/alarm';
+import { pageHost, startTicker } from '../cooking/ticker';
 import { el } from '../shell/el';
 import { strings } from '../strings';
 import { timeWords } from './cook-time-words';
@@ -167,18 +168,7 @@ export const cookTimers = (
     paint();
   };
 
-  const timerId = setInterval(() => {
-    if (!owner.isConnected) {
-      clearInterval(timerId);
-      return;
-    }
-    tick();
-  }, 500);
-  const onVisible = (): void => {
-    if (!owner.isConnected) document.removeEventListener('visibilitychange', onVisible);
-    else if (document.visibilityState === 'visible') tick();
-  };
-  document.addEventListener('visibilitychange', onVisible);
+  startTicker(tick, pageHost(), () => owner.isConnected);
   // A timer that ended while the screen was away rings when it is back.
   queueMicrotask(tick);
 

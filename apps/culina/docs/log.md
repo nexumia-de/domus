@@ -2,6 +2,7 @@
 
 ## 2026-12-20 (useful first, review)
 
+- **Review fix, the listener of a left cooking screen** is removed with the interval at the next beat (`cooking/ticker.ts`); before it stayed until the next visibility change. Test: `test/ticker.test.ts`.
 - **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
 - **Settled amounts**: the row of the dish page no longer says "settled by us"; a quiet star marks the amount and "About this recipe" explains it (`settledNote`, `settledStar`; `settledMark` stays for the native app). New screenshots `classics-dish-*`, `classics-instead-*`.
 - **Craving chips** are one row that scrolls sideways inside itself instead of three wrapped rows, so the main idea of Today moves up; the e2e overflow measure (`e2e/measure.mjs`) leaves out what such a row clips, the row itself is still measured. New screenshots `cook-ideas-*`.
