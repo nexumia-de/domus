@@ -28,6 +28,15 @@ test.each([
   expect(await engine(source)).toContain(rule);
 });
 
+test.each([
+  '@nexumia-de/hospes',
+  '@nexumia-de/hospes/frame',
+  '@nexumia-de/gjs',
+  '@nexumia-de/gjs/language',
+])('the engine may not import %s', async (name) => {
+  expect(await engine(`import '${name}';\n`)).toContain('no-restricted-imports');
+});
+
 test('pure engine code passes', async () => {
   expect(await engine('export const one = (): number => 1;\n')).toEqual([]);
 });

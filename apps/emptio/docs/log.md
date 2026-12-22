@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 191)
+
+- **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
+
 ## 2026-12-22 (issue 163)
 
 - **Creation** ([issue 163](https://github.com/nexumia-de/domus/issues/163), [behaviour](behaviour.md#recognised-words), [data model](data-model.md#category), [rule 4](../../../packages/list/docs/rules.md#words-of-the-household)): **Recognised words**, on the web and natively. The household says which words mean which category; its words go before the built-in ones and before what an earlier entry of that name had. They are the new field `words` of a category's record, so they sync with the space. The rule is the list package's, so KitchenOwl's items and Culina's hand-over follow it too. Tests: `test/words.test.ts`, two in `test/app.test.ts`, one in `test/kitchenowl.test.ts`, `e2e/words-scenario.mjs`, step 14 of `interact.mjs`. The e2e Tab check now counts the headings of folded groups (`summary`) too. Screenshots `screenshots/web-words-360x720-light.png`, `web-words-360x720-dark-de.png`, `native-words-360x720-light.png`, `native-new-word-360x720-light.png`, and the Categories pages again (web and native). Not verified: a phone, a screen reader, the German texts by a native speaker.

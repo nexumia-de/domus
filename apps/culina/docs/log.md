@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 191)
+
+- **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
+
 ## 2026-12-22 ("What it can become", issue 38)
 
 - **Built** ([behaviour](behaviour.md#cooking-now)): on Cooking now, from two ticked ingredients, "What it can become" lists up to five own or shipped dishes the finder (`makeable`, `classicsMakeable`) allows with a stock made in memory of the pan (items without an amount) and the staples (always there), lacking at most three lines; ranked by how many pan ingredients a dish uses, then by fewest lacking lines. Each row says "uses: …" and "lacks: …" (two named, else "lacks 3 more"); a frame is asked with every other filling and offered with the one that uses most of the pan, and a tap chooses that filling before the dish opens. Nothing ticked is written anywhere; the notebook's stock is not read. One quiet line when nothing is found. It replaces the share rule of "This can become" (`src/dishes/become.ts`, `MIN_SHARE`, removed with `test/become-data.test.ts`; the next-time tests moved to `test/next-time.test.ts`). New: `src/dishes/pan-dishes.ts`, `src/dishes/fillings.ts` (the fillings of a frame, out of `without-shopping.ts`, no behaviour changed there), `offeredNow(filter)` takes the filter to judge by.

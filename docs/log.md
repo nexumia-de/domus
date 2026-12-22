@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (engines import no host package, issue 191)
+
+- **Update**: `npm run boundaries` treats every app's engine (`apps/<app>/packages/engine`) as pure, like materia and the list package: its `src/` may not name `@nexumia-de/hospes` or `@nexumia-de/gjs`, and a pure part's `src/` may not leave it by a relative path. New `scripts/check-boundaries.test.mjs`, which `npm run boundaries` runs first ([development](development.md#boundaries)). The three apps' ESLint rules for the engine forbid the host packages too. No engine imported one.
+
 ## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
 
 - **Fix**: no bottom bar button of the native apps is a `pill` any more (toolkit adaptive rule 10): Culina's `barButton` and its Back and Next while cooking, the shared Create Space page (`packages/gjs/src/spaces.ts`) and the Report a Problem dialog (`report-dialog.ts`); they keep their 44 px (56 px while cooking). Mixtura's native hint "Try another word" has no trailing period (P8). `dim-label`, deprecated in libadwaita 1.7, is `dimmed` in all three native apps. New `npm run gtk-classes` (`scripts/check-gtk-classes.mjs`, in `npm run check` and CI's `root-checks`) fails on a deprecated class ([development](development.md#gtk-classes)). Logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).

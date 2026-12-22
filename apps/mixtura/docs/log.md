@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 191)
+
+- **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
+
 ## 2026-12-17 (issue 193)
 
 - **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). English only on the web (`strings.ts`); the native app's words are `@nexumia-de/gjs`' texts. No test of its own (hospes' tests cover `ago`).

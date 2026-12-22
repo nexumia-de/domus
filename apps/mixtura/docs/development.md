@@ -144,7 +144,8 @@ about 13 ms on the host.
 `packages/engine/src/**` may not use the clock (`Date`, `performance`),
 randomness (`Math.random`, `crypto`), `console`, DOM or host globals
 (`window`, `document`, `navigator`, `indexedDB`, `fetch`, `localStorage`,
-`process`) or import from `packages/app`; time and random numbers come in
+`process`) or import from `packages/app` or a host package
+(`@nexumia-de/hospes`, `@nexumia-de/gjs`); time and random numbers come in
 as input. ESLint enforces it in `eslint.config.js`;
 `packages/engine/test/purity.test.ts` lints fixture files that must fail,
 so the rule cannot be removed silently
