@@ -20,7 +20,7 @@ import {
   type UseUpNow,
 } from '@culina/app/core';
 import { groupTitle, rowLine } from '../dish-choices';
-import { barButton, clear, column, text, titled, type Page, type Ui } from './context';
+import { barButton, clear, column, statusPage, text, titled, type Page, type Ui } from './context';
 import { dishFilterRow, type DishFilterRow } from './dish-filter';
 import { cookingNowPage } from './cooking-now-page';
 import { dishPage } from './dish-page';
@@ -123,7 +123,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
       shown = '';
       filterRow = undefined;
       clear(body);
-      const status = new Adw.StatusPage({
+      const status = statusPage({
         icon_name: 'dialog-error-symbolic',
         title: state.phase === 'failed' ? t.failure.store : t.failure.content,
         vexpand: true,
@@ -177,7 +177,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
       // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.
       // The way to tick is the bar's "Stock" right below; a second button for it here
       // was one too many (issue 103).
-      const none = new Adw.StatusPage({
+      const none = statusPage({
         title: s.cook.emptyNothingTicked,
         icon_name: 'edit-find-symbolic',
         css_classes: ['compact'],
@@ -187,7 +187,7 @@ export function cookListPage(ui: Ui, menu: any): Page {
     }
     const narrowed = !isEmptyFilter(filter) || list.have;
     if (cook.rows.length === 0) {
-      const none = new Adw.StatusPage({ title: s.browse.none, icon_name: 'edit-find-symbolic' });
+      const none = statusPage({ title: s.browse.none, icon_name: 'edit-find-symbolic' });
       if (narrowed) none.set_child(resetButton());
       results.append(none);
       return;

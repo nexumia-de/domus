@@ -6,7 +6,7 @@
 import Adw from 'gi://Adw?version=1';
 import GLib from 'gi://GLib';
 import { pairingLinesOf, type GoesWith, type PairingRow } from '@culina/app/core';
-import type { Ui } from './context';
+import { textRow, type Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function goesWithGroup(ui: Ui): {
@@ -41,11 +41,6 @@ export function goesWithGroup(ui: Ui): {
     for (const row of rows) expander.add_row(row);
     added.set(expander, rows);
   };
-  const textRow = (title: string): any => {
-    const row = new Adw.ActionRow({ use_markup: false, title_lines: 0 });
-    row.set_title(title);
-    return row;
-  };
   const offerRow = (offer: PairingRow): any => {
     const row = new Adw.ActionRow({ use_markup: false, css_classes: ['culina-target'] });
     row.set_title(offer.name);
@@ -59,11 +54,7 @@ export function goesWithGroup(ui: Ui): {
     drawnFor = key;
     const loaded = ui.flavour.loaded();
     const found: GoesWith = ui.flavour.goesWith(lines);
-    const dimmed = (line: string): any => {
-      const row = textRow(line);
-      row.add_css_class('dimmed');
-      return row;
-    };
+    const dimmed = (line: string): any => textRow(line, 'dimmed');
     put(
       proven,
       found.proven.length === 0

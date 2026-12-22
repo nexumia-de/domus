@@ -4,7 +4,7 @@ import { button, h } from '../dom';
 import { editEntry, removeEntries, restoreEntries } from '../list/actions';
 import { categoriesOf } from '../list/categories';
 import { dayText } from '../list/day';
-import { originText } from '../list/origin';
+import { whyText } from '../list/origin';
 import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
 
@@ -117,15 +117,7 @@ export function entryScreen(ctx: Ctx, id: string): Screen {
           } else ctx.go(hashFor.list);
         });
     });
-    node.replaceChildren(
-      form,
-      h(
-        'p',
-        { class: 'muted origins' },
-        entry.origins.map((origin) => originText(origin, entry.addedAt, t, when)).join(' '),
-        entry.bought === undefined ? null : ` ${t.entry.boughtOn(when(entry.bought.at))}`,
-      ),
-    );
+    node.replaceChildren(form, h('p', { class: 'muted origins' }, whyText(entry, t, when)));
   }
 
   function update(): void {

@@ -42,7 +42,7 @@ the list, bottom = the input.**
   offers **Set up sync** instead, which opens Household's Connect a
   storage for the space (issue 97;
   [screenshot](screenshots/sync-toast-device-only-360x720.png)). Only on an error a slim banner under the header
-  says "Sync failed." with Retry. Offline is not an error.
+  says "Sync failed" with Retry. Offline is not an error.
 - **Toast**: what was done last is a short message at the lower edge of
   the content, above the add field, in the theme's tokens (`--surface-2`,
   `--text`, accent for Undo), gone after 5 s (8 s with Undo, held while focus is on it). Adding an

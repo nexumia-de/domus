@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 207)
+
+- **Fix** (native app, [no trailing period](native-linux.md#one-sentence-without-its-period)): one sentence from the web app's texts or the content stands without its period in rows, notes, titles and toasts ("Cold from the fridge", "Written for 4 persons"). `src/without-period.ts` takes it off where a page draws the text; the web app, the content and the steps of a recipe keep theirs. Test: `packages/linux/test/without-period.test.ts`. Checked in GJS (GTK 4.14, Xvfb): every label drawn on a dish, a frame, its cooking pages and Cooking now, before and after the change; what still ends with a period is a step or has two sentences.
+
 ## 2026-12-22 (issue 191)
 
 - **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).

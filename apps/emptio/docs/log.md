@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 207)
+
+- **Fix** ([copy](../../../docs/design.md#copy)): the 28 single-sentence texts of `strings.ts` and `strings-de.ts` end without a period, on the web and natively ("Nothing on the list"). The line on the entry screen that says why something is on the list parts its reasons with a dot ("Added by hand on 24 Nov 2026 · Bought today"), worded once for both apps by the new `whyText` (`src/list/origin.ts`). Tests: `packages/linux/test/strings.test.ts` › "nor does one of the web app …" (fails on dc60a125), `packages/app/test/origin.test.ts` › "several reasons …". Older screenshots still show the periods.
+
 ## 2026-12-22 (issue 191)
 
 - **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).

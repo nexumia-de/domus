@@ -1,6 +1,7 @@
 // The shared texts: both languages have every key, and the words around a count read right.
 import { expect, test } from 'vitest';
-import { trailingPeriods } from '../src/periods';
+import { feedbackDe, feedbackEn } from '@nexumia-de/hospes';
+import { hasTrailingPeriod, trailingPeriods } from '../src/periods';
 import { sharedDe, sharedEn } from '../src/texts';
 
 const keys = (value: unknown, prefix = ''): string[] =>
@@ -35,4 +36,16 @@ test('trailingPeriods finds one sentence with a period, also from a function, an
     ago: (n: number) => `vor ${n} Min.`,
   };
   expect(trailingPeriods(texts)).toEqual(['toast', 'hint']);
+});
+
+test('the report dialog, whose words the web apps share, has none either', () => {
+  expect(trailingPeriods(feedbackEn)).toEqual([]);
+  expect(trailingPeriods(feedbackDe)).toEqual([]);
+});
+
+test('an initial begins no second sentence; an abbreviation and an ellipsis keep their period', () => {
+  expect(hasTrailingPeriod('After E. Smith, The Book (1907).')).toBe(true);
+  expect(hasTrailingPeriod('Cold from the fridge. Cut it small.')).toBe(false);
+  expect(hasTrailingPeriod('30 bis 40 Sek.')).toBe(false);
+  expect(hasTrailingPeriod('Wait...')).toBe(false);
 });

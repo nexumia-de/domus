@@ -60,8 +60,12 @@ data of the checks and for tests; it is a separate entry
   `trailingPeriods(texts)` lists the dotted paths of the texts of one
   sentence that end with a period (the toolkit's page composition rule
   P8); a function is called with numbers, a text with a line break and
-  the abbreviations "Min." and "Std." are left alone. The strings test of
-  each native app and the shared texts' test call it.
+  the abbreviations "Min.", "Std." and "Sek." are left alone. The strings
+  test of each native app and the shared texts' test call it.
+  `hasTrailingPeriod(text)` says the same of one text; the period of an
+  initial ("E. Smith") begins no second sentence. Culina's native app
+  takes the period off with it
+  ([native app](../../../apps/culina/docs/native-linux.md)).
 - **`create.ts`** (pure): `createFromForm(form, deps, { publicAllowed })`
   creates a space from the native form: a name, and a GitHub repository
   with a token or a WebDAV folder (https address, user name and password

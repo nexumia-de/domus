@@ -16,7 +16,8 @@ import {
   needsSummary,
   type TasteView,
 } from '@culina/app/core';
-import { clear, column, text, titled, type Page, type Ui } from './context';
+import { withoutPeriod } from '../without-period';
+import { clear, column, text, textRow, titled, type Page, type Ui } from './context';
 import { cookingList, type ListShown } from './cooking-list';
 
 const fresh = (): ListShown => ({
@@ -100,7 +101,7 @@ export function cookingNowPage(ui: Ui): Page {
   function panGroup(pan: readonly { id: string; name: string }[]): any {
     const group = new Adw.PreferencesGroup({
       title: t.panHeading,
-      description: pan.length === 0 ? t.panEmpty : pan.length > 1 ? t.panOrder : '',
+      description: withoutPeriod(pan.length === 0 ? t.panEmpty : pan.length > 1 ? t.panOrder : ''),
     });
     if (pan.length > 0) {
       const over = new Gtk.Button({
@@ -133,17 +134,13 @@ export function cookingNowPage(ui: Ui): Page {
     const group = new Adw.PreferencesGroup();
     const fold = new Adw.ExpanderRow({
       title: words.heading,
-      subtitle: needsSummary(needs, words),
+      subtitle: withoutPeriod(needsSummary(needs, words)),
       use_markup: false,
       expanded: needsOpen,
     });
     fold.connect('notify::expanded', () => (needsOpen = fold.get_expanded()));
-    const line = (label: string, dimmed = false): void => {
-      const row = new Adw.ActionRow({ use_markup: false, title_lines: 0 });
-      row.set_title(label);
-      if (dimmed) row.add_css_class('dimmed');
-      fold.add_row(row);
-    };
+    const line = (label: string, dimmed = false): void =>
+      fold.add_row(textRow(label, ...(dimmed ? ['dimmed'] : [])));
     if (needs.needs.length === 0) line(words.covered);
     for (const need of needs.needs) line(needText(need, words));
     if (needs.unknown.length > 0) line(words.unknown(needs.unknown.join(', ')), true);
