@@ -103,8 +103,9 @@ const better = (a: Found, b: Found): number =>
   b.uses.length - a.uses.length || a.lacking - b.lacking || a.changes - b.changes;
 
 /**
- * `panDishesOf` in steps: each `next()` asks the finder about at most `step` shipped dishes or
- * fillings (the own dishes in the first), and the last returns the dishes. The finder ranks by a
+ * `panDishesOf` in steps: the first `next()` does nothing, the next asks about the own dishes,
+ * one builds the fillings of each frame, and each after asks the finder about at most `step`
+ * shipped dishes or fillings; the last returns the dishes. The finder ranks by a
  * total order, so the chunks ranked again are the list of one call (engine `rankCandidates`).
  */
 export function* panDishesSteps(
@@ -121,6 +122,7 @@ export function* panDishesSteps(
     stock,
   };
   const found: Found[] = [];
+  yield;
   const own = makeable(cookInput(source, input.today, { maxMissing: MAX_LACKING }));
   if (own.ok) {
     const look = lookupOf(source);
@@ -137,7 +139,8 @@ export function* panDishesSteps(
   // Each frame with each other filling, under a name of its own, so the finder is asked once.
   const asked = new Map<string, { frame: string; filling: Filling }>();
   const variants: Classic[] = [];
-  for (const frame of input.frames)
+  for (const frame of input.frames) {
+    yield;
     otherFillings(frame).forEach((filling, n) => {
       const dish = filled(frame, filling);
       if (dish === undefined) return;
@@ -145,6 +148,7 @@ export function* panDishesSteps(
       asked.set(id, { frame: frame.id, filling });
       variants.push({ ...dish, id });
     });
+  }
   const all = [...shipped.classics, ...variants];
   const candidates: ClassicCandidate[] = [];
   let ingredients: ReadonlyMap<string, IngredientRecord> | undefined;

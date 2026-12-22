@@ -92,8 +92,18 @@ export const becomeSection = (nameOf: (id: string) => string, drawn: () => void)
       const slice = (): void => {
         if (mine !== run) return;
         const until = performance.now() + SLICE;
-        let step = steps.next();
-        while (step.done !== true && performance.now() < until) step = steps.next();
+        let step: IteratorResult<void, PanDish[]>;
+        try {
+          step = steps.next();
+          while (step.done !== true && performance.now() < until) step = steps.next();
+        } catch (error) {
+          // No section rather than a busy one for good; the same pan is asked again next time.
+          shown = [];
+          working = false;
+          asked = undefined;
+          drawn();
+          throw error;
+        }
         if (step.done !== true) {
           setTimeout(slice, 0);
           return;

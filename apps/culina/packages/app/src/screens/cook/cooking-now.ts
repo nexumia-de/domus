@@ -194,16 +194,16 @@ export const cookingNowScreen = (): HTMLElement => {
   const redraw = (): void => {
     ranking = rankPan(panLines(), offered.records, loaded, names, AFFINITIES);
     const lines = panLines();
-    pan.draw(
-      inStageOrder(
-        lines.map((line) => line.ingredient),
-        ADD_STAGE_TABLE,
-        names.parentOf,
-      ).map((id) => ({ id, name: names.nameOf(id) })),
+    const inPan = inStageOrder(
+      lines.map((line) => line.ingredient),
+      ADD_STAGE_TABLE,
+      names.parentOf,
     );
+    pan.draw(inPan.map((id) => ({ id, name: names.nameOf(id) })));
     needs.element.hidden = lines.length === 0;
     needs.refresh();
-    become.refresh(lines.map((line) => line.ingredient));
+    // In the order the chips show, so "uses: …" names them in that order too.
+    become.refresh(inPan);
     drawResults();
   };
 

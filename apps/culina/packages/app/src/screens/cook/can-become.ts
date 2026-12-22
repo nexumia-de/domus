@@ -12,8 +12,12 @@ import { offeredNow } from '../../dishes/offered-now';
 import { framesNow, staplesOnly, staplesSetUp } from '../../dishes/without-shopping';
 import { STAPLES, stapleIds } from '../../stock/staples';
 
-/** The dishes the pan and the staples allow, best first, worked out in steps (`panDishesSteps`). */
-export const becomeSteps = (pan: readonly string[], limit = 5): Generator<void, PanDish[]> => {
+/**
+ * The dishes the pan and the staples allow, best first, worked out in steps (`panDishesSteps`).
+ * Nothing is read before the first step, so a tap that asks is not held by it.
+ */
+export function* becomeSteps(pan: readonly string[], limit = 5): Generator<void, PanDish[]> {
+  yield;
   const source = notebookSource();
   const staples = staplesSetUp() ? stapleIds(staplesOnly(source).stock) : STAPLES.map((s) => s.id);
   const notRefused = offeredNow({});
@@ -22,7 +26,7 @@ export const becomeSteps = (pan: readonly string[], limit = 5): Generator<void, 
       .filter(notRefused)
       .map((e) => [e.key, e]),
   );
-  return panDishesSteps(
+  return yield* panDishesSteps(
     {
       source,
       pan,
@@ -35,7 +39,7 @@ export const becomeSteps = (pan: readonly string[], limit = 5): Generator<void, 
     },
     limit,
   );
-};
+}
 
 /** The dishes the pan and the staples allow, best first, at once. */
 export const becomeNow = (pan: readonly string[], limit = 5): PanDish[] =>

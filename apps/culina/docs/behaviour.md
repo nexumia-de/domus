@@ -3075,8 +3075,8 @@ without "What it can become" and "Save as dish".
     the dish. A slot takes one option, so for cucumber, tomato and pearl
     barley the grain salad comes with barley and cucumber (as shipped), and
     for tomato and barley with the tomato chosen.
-  - **A row**: the dish's name, "uses: Carrots, Onions" (the pan's names, in
-    the pan's order), and, when it lacks something, "lacks: Green peas" (one
+  - **A row**: the dish's name, "uses: Onions, Carrots" (the pan's names, in
+    the order of its chips, the order they go in), and, when it lacks something, "lacks: Green peas" (one
     or two lines named, in the finder's words) or "lacks 3 more". No score.
     German "Was daraus werden kann", "nutzt: …", "braucht noch: …", "noch 3 nötig".
   - **Nothing found**: one quiet line, "Nothing in the app uses these yet.",
@@ -3105,8 +3105,9 @@ without "What it can become" and "Save as dish".
     finder's ranking is a total order, so the steps give the list of one
     pass. Until the answer is in, the rows of the pan before stay and the
     results say they are busy (`aria-busy`); a newer pan drops the work for
-    an older one. Found in review on 2026-12-22: as one pass, the tapped
-    chip appeared about 2.1 s after the tap at 4x slowdown.
+    an older one; a step that fails ends the busy state with no section.
+    Found in review on 2026-12-22: as one pass, the tapped chip appeared
+    about 2.1 s after the tap at 4x slowdown.
   - Screenshots: [light](screenshots/cooking-become-360x720-light.png),
     [dark](screenshots/cooking-become-360x720-dark.png),
     [German](screenshots/cooking-become-de-360x720-light.png).
@@ -3200,7 +3201,7 @@ the steps giving the list of one pass,
 ingredient, rows with what they use and lack, layout, the quiet line, the
 grain salad opened with the tomatoes chosen, nothing in the stock, the tapped
 chip drawn while the section is still worked out, no task of a tick of 250 ms
-or more). Not proved: a real phone, the time on one (the bound on a task is
+or more, "uses" in the order of the chips). Not proved: a real phone, the time on one (the bound on a task is
 measured on the machine that runs the check).
 
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is

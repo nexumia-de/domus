@@ -152,6 +152,20 @@ export const cookingBecome = async (browser, server) => {
         ),
       `${label}: two ticked show "${t.heading}" with up to five dishes, each saying what it uses and lacks (${JSON.stringify(found)})`,
     );
+    // "uses: …" names the pan's ingredients in the order of its chips (the order they go in),
+    // not in the order they were tapped.
+    const chips = await page.locator('.cooking-chip-name').allInnerTexts();
+    const order = found.map((r) =>
+      (r.meta[0] ?? '')
+        .replace(t.uses, '')
+        .split(', ')
+        .map((name) => chips.indexOf(name)),
+    );
+    check(
+      chips.length === 2 &&
+        order.every((at) => at.every((i, n) => i >= 0 && (n === 0 || i > (at[n - 1] ?? -1)))),
+      `${label}: each row names what it uses in the order of the chips ${JSON.stringify(chips)} (${JSON.stringify(order)})`,
+    );
     await layout(page, `${label} carrots and onions`);
 
     await startOver(page, t);

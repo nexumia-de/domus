@@ -113,7 +113,7 @@ dishes, ingredients and notes come in both languages from the data.
   time a row is opened (a "Loading" row until then), not at start.
 - **Cooking now** (since 2026-12-22, issue 25), pushed from Cook's
   bottom bar, so swiping back returns: the web app's
-  [Cooking now](behaviour.md#cooking-now) without "This can become" and
+  [Cooking now](behaviour.md#cooking-now) without "What it can become" and
   "Save as dish" (see below). **In the pan**: a row per ingredient in the
   order it goes in (`inStageOrder`), each with a minus that takes it out
   with a toast and Undo, and **Start over** with Undo. Under it the closed
@@ -375,7 +375,7 @@ On purpose, for the first release:
   `{ present: true }` and keeps what other apps wrote; a use-by date the
   web app wrote is read for the order "Use up first"), and "start from
   one ingredient" ("What uses <ingredient>").
-- In "Cooking now": "This can become" (the dishes the pan can become,
+- In "Cooking now": "What it can become" (the dishes the pan can become,
   issue 38 and the native follow-ups of the daily flow) and "Save as
   dish" (it needs the notebook). The rows are grouped by fit band as on
   the web, not by role: neither app groups "Cooking now" by role yet

@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 212 (Culina: "What it can become" on Cooking now, issue 38)
+
+- **Written by**: one agent (Claude Code): `src/dishes/pan-dishes.ts` (the stock made in memory, the finder over own and shipped dishes and every other filling of a frame, the ranking), `src/dishes/fillings.ts` out of "Without shopping", the section on Cooking now, the removal of "This can become", tests, e2e, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 38 and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:culina`; `npm run e2e -w culina` (3117 checks, then again after the fixes); the section driven in Chromium at 360 × 720 with the CPU slowed four times; the screenshots retaken with Inter and looked at (English light and dark, German).
+- **Findings, fixed**: the finder ran in one pass inside the tap, so the tapped chip and every key waited for it: a 537 ms long task on this machine and the chip drawn 2.1 s after the tap at 4x slowdown; now in steps of eight dishes after the tap is drawn (46–68 ms to the chip at 4x), the list unchanged since the engine's ranking is a total order. The e2e checks "drawn while … still being worked out" and "no task … 250 ms or more" fail on bcf61849, and `test/pan-dishes.test.ts` › "worked out in steps" pins the same list. A failing step would have left the results busy for good. "uses: …" named the pan in tap order, not in the order of its chips (the e2e check fails on 2212f0a0). `docs/native-linux.md` still said "This can become".
+- **Findings, left**: a pan that stays the same keeps its answer when the notebook changes meanwhile (a sync, a staple); the slices of a pan go on for up to about two seconds after leaving the screen; a dish lacking one or two lines that the row cannot name says "lacks 1 more"; a catalogue name with a comma ("Oil, coconut") reads as two in "uses: …" (the app's names, as on the chips).
+- **Not verified by anyone**: a real phone and the time on one, a screen reader with `aria-busy`, a large own notebook (the own dishes are asked in one step), the German texts by a native speaker.
+
 ## 2026-12-22: review of pull request 211 (Culina native app: "Goes with" and "Cooking now", issue 25)
 
 - **Written by**: one agent (Claude Code), continuing uncommitted work of an earlier, interrupted run: the native "Goes with" and "Cooking now" pages, the shared functions moved out of the web screens (`cooking/sections.ts`, `taste/words.ts`, `pairingLinesOf`), the pairing files compiled in, tests, interact checks, screenshots and docs.
