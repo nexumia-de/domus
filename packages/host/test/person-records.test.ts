@@ -162,6 +162,24 @@ test('a record changed after the copy stays in the source for the next run', asy
   expect(await live(store, 's')).toEqual({ [`${anna.id}/a`]: 'good' });
 });
 
+test('the household left in another tab during the move: the records stay on this device', async () => {
+  const store = await setup();
+  const me = await addPerson('d', 'Me', { store, now, random });
+  const anna = await addPerson('s', 'Anna', { store, now, random });
+  if (!me || !anna) throw new Error('persons expected');
+  await rate(store, 'd', { [`${me.id}/a`]: 'good' });
+  // Another tab leaves the household just before the copy is written; the store drops the copy.
+  const leaving: Store = {
+    ...store,
+    changeRecords: async (spaceId, name, fn) => {
+      if (spaceId === 's') await store.removeSpace('s');
+      return store.changeRecords(spaceId, name, fn);
+    },
+  };
+  expect(await moveDeviceRecords(leaving, 'd', 's', now)).toEqual({ moved: 0, kept: 0 });
+  expect(await live(store, 'd')).toEqual({ [`${me.id}/a`]: 'good' });
+});
+
 test('tasting notes follow a person like ratings', async () => {
   const store = await setup();
   const twice = await addPerson('s', 'Anna', { store, now, random });
