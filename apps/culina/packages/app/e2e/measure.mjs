@@ -8,8 +8,21 @@ export const overflow = (page) =>
     const w = document.documentElement.clientWidth;
     return {
       scroll: document.documentElement.scrollWidth - w,
+      // A node inside a row that scrolls sideways on purpose is clipped by that row, which is
+      // itself measured: only the row must fit.
       wide: [...document.querySelectorAll('main *')]
-        .filter((n) => !n.closest('.sr-only') && n.getBoundingClientRect().right > w + 1)
+        .filter(
+          (n) =>
+            !n.closest('.sr-only') &&
+            n.getBoundingClientRect().right > w + 1 &&
+            ![...document.querySelectorAll('main *')].some(
+              (a) =>
+                a !== n &&
+                a.contains(n) &&
+                ['auto', 'scroll'].includes(getComputedStyle(a).overflowX) &&
+                a.getBoundingClientRect().right <= w + 1,
+            ),
+        )
         .map((n) => n.tagName + '.' + n.className),
     };
   });

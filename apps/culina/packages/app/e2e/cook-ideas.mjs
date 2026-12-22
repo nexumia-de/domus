@@ -1,4 +1,4 @@
-// "Ideas for today" on Cook in a browser, at 360 x 720 in English and German, on an injected clock
+// "Ideas for today" on Today (main idea plus two smaller ones) in a browser, at 360 x 720 in English and German, on an injected clock
 // (`?e2e-now=`, 15 May 2026) over the shipped dishes: the shipped gratin as a favourite cooked on 1 April and an
 // own asparagus dish give the section with a proven, a new-but-close and an in-season row; a tap
 // opens the dish and the way back finds the same ideas; a reload on the same day gives the same
@@ -58,13 +58,13 @@ const go = async (page, origin, hash = 'cook') => {
 /** The rows of the ideas: kind, name, reason and address. */
 const ideas = (page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll('.cook-ideas-list li')].map((li) => ({
+    [...document.querySelectorAll('.idea-main, .cook-ideas-list li')].map((li) => ({
       idea: li.dataset.idea,
       kind: li.querySelector('.idea-kind')?.textContent?.trim(),
-      name: li.querySelector('.entry-name')?.textContent?.trim(),
+      name: li.querySelector('.entry-name, .idea-main-name')?.textContent?.trim(),
       reason: li.querySelector('.idea-reason')?.textContent?.replace(/\s+/g, ' ').trim(),
       basis: li.querySelector('.season-basis')?.textContent?.trim(),
-      href: li.querySelector('a')?.getAttribute('href'),
+      href: li.querySelector('a.idea-cook, a')?.getAttribute('href'),
     })),
   );
 
@@ -123,6 +123,46 @@ export const cookIdeas = async (browser, server) => {
     await go(page, origin);
     await page.locator('.cook-ideas-list li').first().waitFor();
     const first = await ideas(page);
+    // The craving chips are one row that scrolls inside itself; with the staples offer put away
+    // the main idea is whole above the bottom bar at 360 x 720, and the page never scrolls sideways.
+    const later = page.locator('.staples-offer-later');
+    if ((await later.count()) > 0) await later.click();
+    const fit = await page.evaluate(() => {
+      const tops = [...document.querySelectorAll('.craving-chips > li')].map(
+        (li) => li.getBoundingClientRect().top,
+      );
+      const row = document.querySelector('.craving-chips');
+      const main = document.querySelector('.idea-main')?.getBoundingClientRect();
+      const nav = [...document.querySelectorAll('nav')]
+        .map((n) => n.getBoundingClientRect())
+        .filter((r) => r.height > 0 && r.top > innerHeight / 2)
+        .map((r) => r.top);
+      return {
+        rows: new Set(tops.map(Math.round)).size,
+        inside: row !== null && row.scrollWidth > row.clientWidth,
+        page: document.documentElement.scrollWidth <= innerWidth,
+        bottom: main?.bottom ?? Infinity,
+        limit: Math.min(innerHeight, ...nav),
+      };
+    });
+    check(
+      fit.rows === 1 && fit.inside && fit.page,
+      `${label}: the craving chips are one row scrolling inside itself, the page does not (${JSON.stringify(fit)})`,
+    );
+    check(
+      fit.bottom <= fit.limit,
+      `${label}: the main idea is whole above the bottom bar (${fit.bottom} <= ${fit.limit})`,
+    );
+    // The last chip is reached by keyboard: focus scrolls it into view inside the row.
+    await page.locator('.craving-chip').last().focus();
+    check(
+      await page.evaluate(() => {
+        const row = document.querySelector('.craving-chips')?.getBoundingClientRect();
+        const last = document.activeElement?.getBoundingClientRect();
+        return row !== undefined && last !== undefined && last.right <= row.right + 1;
+      }),
+      `${label}: the last chip, focused, is scrolled into view`,
+    );
     check(
       (await page.locator('.cook-ideas-heading').innerText()).trim() === t.heading,
       `${label}: the section is headed "${t.heading}"`,
@@ -151,8 +191,8 @@ export const cookIdeas = async (browser, server) => {
     check(
       season?.kind === t.kinds.season &&
         t.season.test(season.reason ?? '') &&
-        season.basis === t.basis,
-      `${label}: the season row names the produce and whose judgement it is (${season?.reason})`,
+        season.basis === undefined,
+      `${label}: the season row names the produce and carries no line about whose judgement it is (${season?.reason})`,
     );
     check(
       (await page.locator('.cook-ideas-filter').isHidden()) === true,
@@ -161,7 +201,7 @@ export const cookIdeas = async (browser, server) => {
     await layout(page, `${label}, Cook with the ideas`);
 
     // A tap opens the dish; the same day, the same ideas on the way back and after a reload.
-    await page.locator(`.cook-ideas-list a[href="${proven?.href}"]`).click();
+    await page.locator(`.cook-ideas a[href="${proven?.href}"]`).first().click();
     await page.waitForURL(/#\/classic\//);
     await page.goBack();
     await page.locator('.cook-ideas-list li').first().waitFor();
@@ -207,9 +247,9 @@ export const cookIdeas = async (browser, server) => {
     );
 
     // The one filter narrows them, and a line says so.
-    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"meatFree":true}'));
+    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"course":"main"}'));
     await go(page, origin);
-    await page.locator('.cook-ideas-list li').first().waitFor();
+    await page.locator('.idea-main').waitFor();
     const line = (await page.locator('.cook-ideas-filter').innerText()).trim();
     check(line.startsWith(t.filter), `${label}: with a filter a line says "${t.filter}" (${line})`);
     await layout(page, `${label}, Cook with the ideas under a filter`);

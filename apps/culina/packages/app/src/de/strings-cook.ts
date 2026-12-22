@@ -18,7 +18,9 @@ const MONTHS = [
 ] as const;
 
 export const cookStringsDe: typeof cookStrings = {
-  title: 'Kochen',
+  title: 'Heute',
+  listTitle: 'Gerichte',
+  allDishes: 'Alle Gerichte',
   haveLabel: 'Nur mit dem, was da ist',
   orderLabel: 'Reihenfolge',
   orderName: 'Nach Name',
@@ -39,13 +41,44 @@ export const cookStringsDe: typeof cookStrings = {
   ideasFilter: (choices: string): string => `Nur Gerichte, die zu deiner Lust passen: ${choices}`,
   ago: (days: number): string =>
     days < 60 ? `vor ${Math.floor(days / 7)} Wochen` : `vor ${Math.floor(days / 30)} Monaten`,
+  becomeHeading: 'Das kann daraus werden',
+  ideaAgainKind: 'Schon gekocht',
+  ideaNew: 'Noch nicht gekocht',
+  agoRecent: (days: number): string =>
+    days < 7 ? 'diese Woche' : days < 14 ? 'letzte Woche' : `vor ${Math.floor(days / 7)} Wochen`,
+  ideaAgain: (ago: string): string => `Gekocht ${ago}`,
+  ideaCook: 'Das kochen',
+  ideaElse: 'Etwas anderes',
+  ideaElseLabel: 'Eine andere Idee statt dieser zeigen',
+  cravingsLabel: 'Wonach ist dir?',
+  timeShort: { quick: 'Schnell', medium: 'Mittel', long: 'Aufwendig' },
+  timeFull: {
+    quick: 'Schnell · unter 30 Min.',
+    medium: 'Mittel · 30 bis 60 Min.',
+    long: 'Aufwendig · über 60 Min.',
+  },
+  timedSteps: (minutes: number): string => `${minutes} Min. in Schritten mit Zeit`,
+  cravingNames: {
+    quick: 'Schnell',
+    cosy: 'Gemütlich',
+    fresh: 'Frisch',
+    crisp: 'Knusprig',
+    spicy: 'Scharf',
+    oven: 'Aus dem Ofen',
+    soup: 'Suppe',
+    sweet: 'Süß',
+    meatFree: 'Ohne Fleisch',
+  } as Record<string, string>,
+  cravingsNearest: 'Nichts passt zu allem. Das kommt am nächsten.',
+  iHaveEntry: 'Ich habe … was wird daraus?',
+  iHaveHint: 'Hake an, was da ist, und sieh, was passt.',
   ideaProvenFavourite: (ago: string): string => `Ein Favorit, zuletzt gekocht ${ago}`,
   ideaProvenGood: (ago: string): string => `Es ist gut gelaufen, zuletzt gekocht ${ago}`,
   ideaProvenOwn: (ago: string): string => `Eines deiner Gerichte, zuletzt gekocht ${ago}`,
   ideaCloseLike: (name: string, shared: string): string => `Ähnlich wie „${name}“: ${shared}`,
   ideaSeasonNames: (names: string): string => `Hat Saison: ${names}`,
   tabStock: 'Vorrat',
-  backToCook: 'Zurück zu Kochen',
+  backToCook: 'Zurück zu Heute',
   asOf: (date: string): string => {
     const [y, m, d] = date.split('-').map(Number);
     return `Stand ${d}. ${MONTHS[(m ?? 1) - 1]} ${y}`;

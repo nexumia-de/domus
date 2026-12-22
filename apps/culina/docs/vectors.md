@@ -326,7 +326,7 @@ none).
 | ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `taste_of`       | `ids`                                                                             | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named                   |
 | `taste_pan`      | `ids`                                                                             | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named)                   |
-| `taste_hints`    | `ids`, `candidates` (`key`, `band`), `limit?`                                     | `hints`: per missing effect of sour, salty, umami, fresh its `offers` (`key`, `level`, `band`), best first                    |
+| `taste_needs`    | `ids`, `lists` (per taste its candidates `key`, `staple`, `pairs`)                | `needs`: per missing taste of the first four its `offers`, best first (staple, pairs, the list's order)                       |
 | `taste_measured` | `measured` (id to means of `sweet`, `sour`, `bitter`, `umami`, `salty`, 0 to 100) | `table`: the table with the measured tastes in place of the judged ones ([measured values](taste-effects.md#measured-values)) |
 
 ## Kinds of favourites (2026-11-27)
@@ -558,7 +558,8 @@ expected `pairings`), `dish_pairings` (inputs `entity_ids`, `data`,
 optional `options` and `candidates`; expected `pairings`),
 `pairing_fit` (inputs `pan` and `candidates`, each a list of `key` and
 optional `entity`, `data`, optional `options` and `proven`, pairs of
-keys the caller's own table holds, either way round; expected `fits`),
+keys the caller's own table holds, either way round, with an optional
+third value, the strength 0 to 1; expected `fits`),
 `fit_bands` (inputs `scores`; expected `bands`) and
 `shared_molecules` (inputs `a`, `b`; expected `shared`). The data in the
 vectors is constructed; no vector uses FlavorDB's data. One vector

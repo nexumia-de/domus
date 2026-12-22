@@ -1,7 +1,6 @@
-// The list of "Cooking now": one row per ingredient with its band in words, what in the pan it goes
-// with, the mark "Proven together" and when it goes into the pan (issue 20); a tap on a row puts it
-// in the pan. The ranked rows come first, the ones the data cannot speak for after them under their
-// own heading.
+// The list of "Cooking now": one row per ingredient with what in the pan it goes with and when it
+// goes into the pan (issue 20); a tap on a row puts it in the pan. Banded, the rows stand in
+// sections (strong fit, good fit, might work, everything else), each showing a few and a "More".
 import type { CookingRow } from '../../cooking/view';
 import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
@@ -15,7 +14,7 @@ export interface RowHandlers {
   stageOf(id: string): StageText | undefined;
 }
 
-const rowItem = (row: CookingRow, banded: boolean, on: RowHandlers): HTMLElement => {
+const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
   const item = el('li', 'cooking-row-item');
   const button = el('button', 'entry-row row-link picker-choice cooking-row');
   button.type = 'button';
@@ -25,15 +24,13 @@ const rowItem = (row: CookingRow, banded: boolean, on: RowHandlers): HTMLElement
   head.append(el('span', 'sr-only', `${t.addLead} `), el('span', 'entry-name', row.name));
   if (row.alias !== undefined)
     head.append(el('span', 'entry-meta', strings.cook.startFoundThrough(row.alias)));
-  if (banded) head.append(el('span', 'entry-meta cooking-band', t.bands[row.band]));
   button.append(head);
-  if (row.with.length > 0)
-    button.append(el('span', 'entry-meta cooking-with', t.rowWith(row.with.join(', '))));
+  // What cooks combine it with, else what shares flavour with it.
   if (row.proven.length > 0)
-    button.append(
-      el('span', 'entry-meta cooking-proven', `✓ ${t.rowProven(row.proven.join(', '))}`),
-    );
-  // When it goes into the pan: the app's judgement, nothing where the table has no stage.
+    button.append(el('span', 'entry-meta cooking-proven', t.rowProven(row.proven.join(', '))));
+  else if (row.with.length > 0)
+    button.append(el('span', 'entry-meta cooking-with', t.rowWith(row.with.join(', '))));
+  // When it goes into the pan: nothing where the table has no stage.
   const stage = on.stageOf(row.ingredient);
   if (stage !== undefined) {
     const line = el('span', 'entry-meta cooking-stage', stage.text);
@@ -45,34 +42,63 @@ const rowItem = (row: CookingRow, banded: boolean, on: RowHandlers): HTMLElement
   return item;
 };
 
-const list = (rows: readonly CookingRow[], banded: boolean, on: RowHandlers): HTMLElement => {
+/** The sections of a banded list, in order; `little` and `none` stand together. */
+export const SECTIONS = ['strong', 'some', 'maybe', 'rest'] as const;
+export type Section = (typeof SECTIONS)[number];
+
+/** The section a band stands in. */
+export const sectionOf = (band: CookingRow['band']): Section =>
+  band === 'little' || band === 'none' ? 'rest' : band;
+
+/** How many rows a section shows at first, and adds with each "More". */
+export const SECTION_ROWS = 8;
+export const SECTION_MORE = 40;
+
+const list = (rows: readonly CookingRow[], on: RowHandlers): HTMLElement => {
   const ul = el('ul', 'rows cooking-list');
   ul.setAttribute('aria-label', t.listLabel);
-  ul.append(...rows.map((row) => rowItem(row, banded, on)));
+  ul.append(...rows.map((row) => rowItem(row, on)));
   return ul;
 };
 
+/** What the screen asks of the list besides the rows. */
+export interface ListOptions extends RowHandlers {
+  /** How many rows each section shows now. */
+  shown: Readonly<Record<Section, number>>;
+  onMore(section: Section): void;
+}
+
 /**
- * The nodes of the first `count` rows. Banded: the ranked rows, then, under a heading, the rows
- * without data. Not banded (nothing in the pan, or nothing known of it): one plain list.
+ * The nodes of the list. Not banded (nothing in the pan, or nothing known of it): one plain list of
+ * the first `plain` rows. Banded: a heading, the first rows and a "More" for each section.
  */
 export const rowNodes = (
   rows: readonly CookingRow[],
-  count: number,
+  plain: number,
   banded: boolean,
-  on: RowHandlers,
+  on: ListOptions,
 ): HTMLElement[] => {
-  const shown = rows.slice(0, count);
-  if (!banded) return shown.length === 0 ? [] : [list(shown, false, on)];
-  const ranked = shown.filter((row) => row.band !== 'none');
-  const none = shown.filter((row) => row.band === 'none');
+  if (!banded) return rows.length === 0 ? [] : [list(rows.slice(0, plain), on)];
   const out: HTMLElement[] = [];
-  if (ranked.length > 0) out.push(list(ranked, true, on));
-  if (none.length > 0)
+  for (const section of SECTIONS) {
+    const own = rows.filter((row) => sectionOf(row.band) === section);
+    if (own.length === 0) continue;
+    const count = on.shown[section];
     out.push(
-      el('h3', 'cooking-nodata-heading', t.noDataHeading),
-      el('p', 'muted', t.noDataHint),
-      list(none, true, on),
+      el('h3', 'cooking-section-heading', t.sections[section]),
+      list(own.slice(0, count), on),
     );
+    if (own.length > count) {
+      const more = el(
+        'button',
+        'btn quiet cooking-more',
+        t.more(Math.min(SECTION_MORE, own.length - count)),
+      );
+      more.type = 'button';
+      more.dataset['section'] = section;
+      more.addEventListener('click', () => on.onMore(section));
+      out.push(more);
+    }
+  }
   return out;
 };

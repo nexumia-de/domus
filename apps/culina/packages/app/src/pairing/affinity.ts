@@ -45,6 +45,28 @@ const tableKey = (
 ): string | undefined => chainOf(id, parentOf).find((at) => table.has(at));
 
 /**
+ * How strongly the table pairs an ingredient with a line's ingredient: 0 when it does not, else 1
+ * for the first partner of the line's row, less for each later one (the order is the project's own:
+ * what cooks reach for first stands first). The ingredient stands for itself or an ancestor.
+ */
+export function provenStrength(
+  ingredient: string,
+  line: string,
+  table: AffinityTable,
+  parentOf: PairingNames['parentOf'],
+): number {
+  const key = tableKey(line, table, parentOf);
+  const partners = key === undefined ? undefined : table.get(key);
+  if (partners === undefined) return 0;
+  const at = Math.min(
+    ...chainOf(ingredient, parentOf)
+      .map((id) => partners.indexOf(id))
+      .filter((i) => i >= 0),
+  );
+  return Number.isFinite(at) ? 1 - at / (partners.length + 1) : 0;
+}
+
+/**
  * Whether the table pairs an ingredient with a line's ingredient: the line stands for its nearest
  * ingredient the table names (as in `affinityRows`), the ingredient for itself or an ancestor.
  */

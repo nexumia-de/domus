@@ -57,7 +57,7 @@ export const backToList = (fallback: Route, listBeside: boolean): PageBack => {
   const from = openedFrom();
   return {
     label: strings.browse.backToList,
-    href: hashFor(from ?? fallback),
+    href: hashFor(from === 'cook' ? 'browse' : (from ?? fallback)),
     ...(from === undefined ? {} : { history: true as const }),
     ...(listBeside ? { listBeside: true as const } : {}),
   };

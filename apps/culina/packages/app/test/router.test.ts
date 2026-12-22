@@ -23,6 +23,7 @@ test('every route round-trips through its hash', () => {
     'components',
     'dishes',
     'cook',
+    'browse',
     'stock',
     'settings',
   ]);

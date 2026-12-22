@@ -3,7 +3,7 @@
 // (`fitView`, src/pairing/view.ts), the search over every name, and the pages of the list. Pure
 // but for the lookups and names it is given.
 import type { FitBand, Lang } from '@culina/engine';
-import type { AffinityTable } from '../pairing/affinity';
+import { chainOf, type AffinityTable } from '../pairing/affinity';
 import type { LoadedPairings } from '../pairing/load';
 import {
   entityOf,
@@ -79,7 +79,7 @@ export const rankPan = (
   names: PairingNames,
   table: AffinityTable,
 ): Ranking => {
-  if (loaded === undefined || pan.length === 0) {
+  if (pan.length === 0) {
     // What the pan holds is left out as `fitView` leaves it out: itself, its group and its members.
     const ids = outsidePan(
       pan,
@@ -131,8 +131,8 @@ export const searchRows = (
  * One row per flavour entity, for the list without a search: the catalogue holds twenty kinds of
  * milk and the data one entity for them, so they would fill the list with one fit. Of the rows of
  * an entity the one that names it best stays (a group before a single food, then the shortest
- * id), at its place; the others are found by the search. A row without an entity, and the cook's
- * own ingredients (`isOwn`), stay.
+ * id), at its place; the others are found by the search. A row without an entity, one the cook's
+ * table pairs with the pan (it is named for that) and the cook's own ingredients (`isOwn`), stay.
  */
 export const onePerEntity = (
   rows: readonly CookingRow[],
@@ -142,7 +142,9 @@ export const onePerEntity = (
 ): CookingRow[] => {
   if (loaded === undefined) return [...rows];
   const entityOfRow = (row: CookingRow): number | undefined =>
-    isOwn(row.ingredient) ? undefined : entityOf(row.ingredient, loaded, parentOf);
+    isOwn(row.ingredient) || row.proven.length > 0
+      ? undefined
+      : entityOf(row.ingredient, loaded, parentOf);
   const best = new Map<number, string>();
   for (const row of rows) {
     const entity = entityOfRow(row);
@@ -154,4 +156,23 @@ export const onePerEntity = (
     const entity = entityOfRow(row);
     return entity === undefined || best.get(entity) === row.ingredient;
   });
+};
+
+/**
+ * Of the rows the project's own table pairs with the pan, the group only: when "Peppers, hot chili"
+ * is there, its red, green and sun-dried kinds are not listed beside it (a search finds each). Rows
+ * the table does not pair stay.
+ */
+export const onePerFamily = (
+  rows: readonly CookingRow[],
+  parentOf: PairingNames['parentOf'],
+): CookingRow[] => {
+  const proven = new Set(rows.filter((r) => r.proven.length > 0).map((r) => r.ingredient));
+  return rows.filter(
+    (row) =>
+      row.proven.length === 0 ||
+      !chainOf(row.ingredient, parentOf)
+        .slice(1)
+        .some((id) => proven.has(id)),
+  );
 };

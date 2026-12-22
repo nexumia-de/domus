@@ -1,4 +1,4 @@
-// The navigation: three destinations (Cook, Notebook, Ratios; docs/decisions/cook-screen.md) in the
+// The navigation: three destinations (Today, Dishes, Mine; docs/decisions/useful-first.md) in the
 // bottom bar, Settings as a gear in the header, in English and German, at 320 and 360 px (and, with
 // E2E_WIDE_FONT=1, in the wide font the CI runner has). Each label is on one line and nothing is cut
 // off. The Notebook carries its two parts at the top; Cook is one screen with no parts and no views,
@@ -12,12 +12,14 @@ import { overflow } from './measure.mjs';
 
 const LANGS = {
   en: {
-    names: ['Cook', 'Notebook', 'Ratios'],
+    names: ['Today', 'Dishes', 'Mine'],
+    tools: 'Tools',
     settings: 'Settings',
     stockLink: 'Stock',
-    notebookParts: ['Components', 'Dishes', 'Variety'],
+    notebookParts: ['Components', 'My dishes', 'Variety'],
     titles: {
-      cook: 'Cook',
+      cook: 'Today',
+      browse: 'Dishes',
       stock: 'Stock',
       components: 'Components',
       dishes: 'Dishes',
@@ -26,12 +28,14 @@ const LANGS = {
     },
   },
   de: {
-    names: ['Kochen', 'Notizbuch', 'Verhältnisse'],
+    names: ['Heute', 'Gerichte', 'Meins'],
+    tools: 'Werkzeuge',
     settings: 'Einstellungen',
     stockLink: 'Vorrat',
-    notebookParts: ['Komponenten', 'Gerichte', 'Vielfalt'],
+    notebookParts: ['Komponenten', 'Eigene', 'Vielfalt'],
     titles: {
-      cook: 'Kochen',
+      cook: 'Heute',
+      browse: 'Gerichte',
       stock: 'Vorrat',
       components: 'Komponenten',
       dishes: 'Gerichte',
@@ -129,9 +133,10 @@ const gear = async (browser, origin, lang, width) => {
   const { context, page } = await open(browser, origin, lang, width);
   for (const [route, title] of [
     ['cook', L.titles.cook],
-    // The old addresses of the start screen and the classics land on Cook, the one list of dishes.
+    // The old address of the start screen lands on Today, the classics on the one list of dishes.
     ['start', L.titles.cook],
-    ['classics', L.titles.cook],
+    ['classics', L.titles.browse],
+    ['browse', L.titles.browse],
     ['stock', L.titles.stock],
     ['components', L.titles.components],
     ['dishes', L.titles.dishes],
@@ -159,7 +164,8 @@ const gear = async (browser, origin, lang, width) => {
   }
   // Keyboard: the gear is the first stop after the skip link, Enter opens Settings.
   await page.goto('about:blank');
-  await go(page, origin, 'ratios', L.titles.ratios);
+  // Components, not Ratios: Ratios has a way back before the gear since 2026-12-20.
+  await go(page, origin, 'components', L.titles.components);
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   const onGear = await page.evaluate(() => document.activeElement.className);
@@ -187,38 +193,44 @@ const parts = async (browser, origin, lang, width) => {
   // Cook, and every old address of it, is the one screen: no parts and no views at the top, the
   // way to the stock, the address replaced by #/cook without a new history entry.
   for (const route of ['cook', 'start', 'cook/use-up', 'classics', 'classics/it']) {
+    const old = route.startsWith('classics') || route === 'cook/use-up';
+    const landing = old ? '#/browse' : '#/cook';
+    const entry = old ? L.names[1] : L.names[0];
     await page.goto('about:blank');
     const before = await page.evaluate(() => history.length);
-    await go(page, origin, route, L.titles.cook);
+    await go(page, origin, route, old ? L.titles.browse : L.titles.cook);
     const added = (await page.evaluate(() => history.length)) - before;
     check(
-      hashOf(page) === '#/cook' && added === 1,
-      `${label} #/${route}: lands on #/cook, the address replaced, no entry of its own (${hashOf(page)}, ${added} added)`,
+      hashOf(page) === landing && added === 1,
+      `${label} #/${route}: lands on ${landing}, the address replaced, no entry of its own (${hashOf(page)}, ${added} added)`,
     );
     check(
-      (await current()).join() === L.names[0],
-      `${label} #/${route}: the bar marks ${L.names[0]} (${await current()})`,
+      (await current()).join() === entry,
+      `${label} #/${route}: the bar marks ${entry} (${await current()})`,
     );
     check(
       (await page.locator('.section-tabs, .cook-tab').count()) === 0 &&
-        (await page.locator('main a', { hasText: new RegExp(`^${L.stockLink}$`) }).count()) === 1,
-      `${label} #/${route}: no parts or views at the top, one way to the stock`,
+        (await page.locator('main a', { hasText: new RegExp(`^${L.stockLink}$`) }).count()) ===
+          (old ? 0 : 1),
+      `${label} #/${route}: no parts or views at the top, the way to the stock only on Today`,
     );
   }
   await go(page, origin, 'stock', L.titles.stock);
   check(
-    (await current()).join() === L.names[0] && (await page.locator('.cook-tab').count()) === 0,
-    `${label} #/stock: the stock is its own screen under ${L.names[0]} (${await current()})`,
+    (await current()).join() === L.names[2] && (await page.locator('.cook-tab').count()) === 0,
+    `${label} #/stock: the stock is its own screen under ${L.names[2]} (${await current()})`,
   );
   // The other addresses of Cook mark Cook, a shipped dish and its cooking mode opened by address
   // too (the list its back link leads to).
   for (const [route, name] of [
     ['cook/not-an-ingredient/with', L.names[0]],
-    ['stock/add', L.names[0]],
-    ['stock/not-an-item/edit', L.names[0]],
-    ['classic/sauerbraten', L.names[0]],
-    ['classic/sauerbraten/cook', L.names[0]],
+    ['stock/add', L.names[2]],
+    ['stock/not-an-item/edit', L.names[2]],
+    ['classic/sauerbraten', L.names[1]],
+    ['classic/sauerbraten/cook', L.names[1]],
   ]) {
+    // A fresh page: a dish screen opened from another screen would keep that one's destination.
+    await page.goto('about:blank');
     await goAny(page, origin, route);
     check(
       (await current()).join() === name,
@@ -231,7 +243,7 @@ const parts = async (browser, origin, lang, width) => {
   ];
   for (const [route, title, , names, now] of CASES) {
     await go(page, origin, route, title);
-    const name = L.names[1];
+    const name = L.names[2];
     check(
       (await current()).join() === name,
       `${label} #/${route}: the bar marks ${name} (${await current()})`,
@@ -306,21 +318,28 @@ const opened = async (browser, origin, lang) => {
   });
   check(put === 'ok', `${label}: an own dish is stored (${put})`);
   for (const [list, listName, row, prefix, want, other] of [
-    ['cook', L.titles.cook, 'a.dish-row[href^="#/classic/"]', '#/classic/', L.names[0], L.names[1]],
     [
-      'cook',
-      L.titles.cook,
+      'browse',
+      L.titles.browse,
+      'a.dish-row[href^="#/classic/"]',
+      '#/classic/',
+      L.names[1],
+      L.names[0],
+    ],
+    [
+      'browse',
+      L.titles.browse,
       'a.dish-row[href="#/dishes/e2e-own-dish"]',
       '#/dishes/',
-      L.names[0],
       L.names[1],
+      L.names[0],
     ],
     [
       'dishes',
       L.titles.dishes,
       'a[href="#/dishes/e2e-own-dish"]',
       '#/dishes/',
-      L.names[1],
+      L.names[2],
       L.names[0],
     ],
   ]) {
@@ -356,20 +375,20 @@ const opened = async (browser, origin, lang) => {
   }
   // By address: no note, the list the back link leads to; also after a trip to Ratios and back.
   for (const [hash, prefix, want] of [
-    ['classic/sauerbraten', '#/classic/', L.names[0]],
-    ['dishes/e2e-own-dish', '#/dishes/', L.names[1]],
+    ['classic/sauerbraten', '#/classic/', L.names[1]],
+    ['dishes/e2e-own-dish', '#/dishes/', L.names[2]],
   ]) {
     await page.goto('about:blank');
     await page.goto(`${origin}/${query}#/${hash}`);
     await marks(prefix, want, `by address ${hash}`);
     await page
-      .locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${L.names[2]}$`) })
+      .locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${L.names[0]}$`) })
       .click();
     await page.waitForFunction(
       (text) =>
         document.querySelector('nav .fr-nav-link[aria-current="page"]:not([hidden])')
           ?.textContent === text,
-      L.names[2],
+      L.names[0],
     );
     await page.goBack();
     await marks(prefix, want, `by address ${hash}, after the navigation and back`);
@@ -386,12 +405,14 @@ const taps = async (browser, origin, lang) => {
     page.locator('nav .fr-nav-link:visible', { hasText: new RegExp(`^${name}$`) });
   const tab = (name) => page.locator('.section-tab', { hasText: new RegExp(`^${name}$`) });
   const stock = () => page.locator('main a', { hasText: new RegExp(`^${L.stockLink}$`) });
-  const [cook, notebook, ratios] = L.names;
+  const [cook, dishes, notebook] = L.names;
+  const tools = () => page.locator('.mine-more a', { hasText: new RegExp(`^${L.tools}$`) });
   const CASES = [
-    ['Cook', '#/cook', [() => nav(cook)]],
-    ['Ratios', '#/ratios', [() => nav(ratios)]],
+    ['Today', '#/cook', [() => nav(cook)]],
+    ['Dishes', '#/browse', [() => nav(dishes)]],
+    ['Ratios', '#/ratios', [() => nav(notebook), tools]],
     ['Components', '#/components', [() => nav(notebook)]],
-    ['Dishes', '#/dishes', [() => nav(notebook), () => tab(L.notebookParts[1])]],
+    ['My dishes', '#/dishes', [() => nav(notebook), () => tab(L.notebookParts[1])]],
     ['Stock', '#/stock', [stock]],
     ['Settings', '#/settings', [() => page.locator('header .settings-link')]],
   ];
@@ -401,10 +422,10 @@ const taps = async (browser, origin, lang) => {
     await page.waitForFunction((h) => location.hash === h, hash);
     check(
       clicks.length <= 2 && hashOf(page) === hash,
-      `${label}: ${name} is ${clicks.length} tap(s) from Cook (${hashOf(page)})`,
+      `${label}: ${name} is ${clicks.length} tap(s) from Today (${hashOf(page)})`,
     );
   }
-  // The stock from anywhere: two taps through Cook.
+  // The stock from anywhere: two taps through Today.
   for (const [route, title] of [
     ['ratios', L.titles.ratios],
     ['dishes', L.titles.dishes],

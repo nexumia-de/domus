@@ -241,3 +241,11 @@ td.num {
 .section-tab:focus-visible {
   outline-offset: calc(-1 * var(--focus-width));
 }
+
+/* The other things that are Mine, under the notebook's tabs: three quiet links in one row. */
+.mine-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+}

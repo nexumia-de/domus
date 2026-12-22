@@ -5,9 +5,10 @@
 import { catalogueEntries, ingredientLabel } from '../../classics/names';
 import { currentLang } from '../../classics/lang';
 import { getIngredient } from '../../notebook';
-import { AFFINITIES, affinityRows } from '../../pairing/affinity';
+import { AFFINITIES } from '../../pairing/affinity';
 import { loadPairings, type LoadedPairings } from '../../pairing/load';
-import { pairingView, type PairingLine, type PairingRow } from '../../pairing/view';
+import { goesWith } from '../../pairing/goes-with';
+import type { PairingLine, PairingRow } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 
@@ -49,8 +50,9 @@ export const pairingDetails = (
       nameOf: (id: string) => ingredientLabel(id, lang),
     };
     const parts: HTMLElement[] = [];
-    // Proven together: the project's own table, there at once.
-    const proven = affinityRows(lines, AFFINITIES, names);
+    // One ranking (`goesWith`): the kitchen table at once, the flavour data once it is loaded.
+    const found = goesWith(lines, AFFINITIES, loaded, names);
+    const proven = found.proven;
     if (proven.length > 0) {
       parts.push(
         el('h3', 'pairing-sub', t.provenHeading),
@@ -64,11 +66,9 @@ export const pairingDetails = (
       body.replaceChildren(...parts);
       return;
     }
-    const view = pairingView(lines, loaded, names);
-    const above = new Set(proven.map((row) => row.ingredient));
-    const rows = view.kind === 'rows' ? view.rows.filter((row) => !above.has(row.ingredient)) : [];
+    const rows = found.might;
     if (rows.length === 0) {
-      parts.push(el('p', undefined, view.kind === 'unknown' ? t.unknown : t.none));
+      parts.push(el('p', undefined, proven.length > 0 ? t.none : t.unknown));
     } else {
       parts.push(
         el('p', 'muted', t.intro),

@@ -59,7 +59,7 @@ const where = (page, href) =>
 
 const cookReady = (page) =>
   page.waitForFunction(
-    () => location.hash === '#/cook' && document.querySelectorAll('.dish-row').length > 0,
+    () => location.hash === '#/browse' && document.querySelectorAll('.dish-row').length > 0,
   );
 
 const placeKept = (got, before, label) =>
@@ -82,7 +82,7 @@ export const listPlace = async (browser, server) => {
   const problems = watch(context, server.origin);
   await installBand(context);
   const page = await context.newPage();
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-group').first().waitFor();
   const desserts = page
     .locator('.dish-group', { has: page.locator('.dish-group-heading', { hasText: /^Dessert/ }) })
@@ -143,7 +143,7 @@ export const listPlace = async (browser, server) => {
 
   // Left by the navigation and back: the scroll as it was, the focus on a link in the band, not on
   // the heading thousands of pixels above.
-  await page.locator('.app-nav').getByRole('link', { name: 'Notebook' }).click();
+  await page.locator('.app-nav').getByRole('link', { name: 'Mine' }).click();
   await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
   await atTop(page, `${label}: the Notebook from the navigation`);
   await page.goBack();
@@ -181,14 +181,16 @@ export const listPlace = async (browser, server) => {
   await cookReady(page);
 
   // The control: Cook from the navigation (from another screen) starts at the top.
-  await page.locator('.app-nav').getByRole('link', { name: 'Ratios' }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/ratios';
+  });
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
-  await page.locator('.app-nav').getByRole('link', { name: 'Cook' }).click();
+  await page.locator('.app-nav').getByRole('link', { name: 'Dishes' }).click();
   await cookReady(page);
   await atTop(page, `${label}: Cook from the navigation, after the list was left far down`);
 
   // The Notebook's Components: a shipped component far down, opened and left by the browser's back.
-  await page.locator('.app-nav').getByRole('link', { name: 'Notebook' }).click();
+  await page.locator('.app-nav').getByRole('link', { name: 'Mine' }).click();
   await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
   const component = page.locator('main a.row-link').last();
   const cName = await component.locator('.entry-name').innerText();
@@ -200,13 +202,13 @@ export const listPlace = async (browser, server) => {
   placeKept(await where(page, cBefore.href), cBefore, `${label}: browser back from ${cName}`);
 
   // The list changed meanwhile: another tab chooses "Main course"; the dessert is gone.
-  await page.locator('.app-nav').getByRole('link', { name: 'Cook' }).click();
+  await page.locator('.app-nav').getByRole('link', { name: 'Dishes' }).click();
   await cookReady(page);
   await placeRow(row);
   await row.click();
   await dishReady();
   const other = await context.newPage();
-  await open(other, server.origin, 'cook');
+  await open(other, server.origin, 'browse');
   await openSheet(other);
   await other.getByLabel('Course', { exact: true }).selectOption({ label: 'Main course' });
   await other.close();

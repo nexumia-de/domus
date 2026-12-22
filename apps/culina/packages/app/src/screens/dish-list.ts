@@ -74,7 +74,9 @@ const metaText = ({ meta }: ListRow, useUp: UseUpNow | undefined): string =>
   [
     meta.course === undefined ? undefined : courseLabel(meta.course),
     meta.cuisine === undefined ? undefined : cuisineLabel(meta.cuisine),
-    meta.origin === undefined ? undefined : strings.browse.rowOrigin[meta.origin],
+    meta.time === undefined ? undefined : strings.cook.timeShort[meta.time],
+    // Only the user's own dishes are marked; "shipped" is provenance, one tap down.
+    meta.origin === 'own' ? strings.browse.rowOrigin.own : undefined,
     ...(meta.useUp === undefined || useUp === undefined
       ? []
       : useUpWords(meta.useUp, (id) => useUp.itemName(id))),

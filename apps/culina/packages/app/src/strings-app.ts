@@ -4,6 +4,7 @@ import { cookStrings } from './strings-cook';
 import { varietyStrings } from './strings-variety';
 import { nutritionStrings } from './strings-nutrition';
 import { cookingStrings } from './strings-cooking';
+import { cooktoolsStrings } from './strings-cooktools';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
@@ -14,9 +15,9 @@ export const appStrings = {
   skipToContent: 'Skip to content',
   nav: {
     label: 'Main',
-    cook: 'Cook',
-    notebook: 'Notebook',
-    ratios: 'Ratios',
+    today: 'Today',
+    dishes: 'Dishes',
+    mine: 'Mine',
     settings: 'Settings',
   },
   screens: {
@@ -74,6 +75,9 @@ export const appStrings = {
   },
   notebook: {
     sectionsLabel: 'Parts of the Notebook',
+    backToMine: 'Back to Mine',
+    /** The tab of the notebook's own dishes; "Dishes" is the navigation entry of the one list. */
+    tabDishes: 'My dishes',
     searchLabel: 'Search by name',
     /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
     groupOwn: 'In my notebook',
@@ -217,6 +221,10 @@ export const appStrings = {
     verdictSaved: 'Kept.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Last time: ${label}` : `Last time: ${label} – ${note}`,
+    lastNote: (note: string): string => `Last time: ${note}`,
+    nextTimeFrame: 'Next time, change one thing: swap a filling.',
+    nextTimeSwap: 'Next time, change one thing: swap one ingredient.',
+    nextTimeLike: 'Next time, change one thing: try',
     verdictNoneYet: 'No verdict yet.',
     verdictChange: 'Change',
     verdictGive: 'Give a verdict',
@@ -230,7 +238,7 @@ export const appStrings = {
     favouriteAdded: 'Added to favourites.',
     favouriteRemoved: 'Removed from favourites.',
     /** Under the dish's quiet line until the star is tapped: what the star is for, apart from "Copy to my notebook". */
-    favouriteHint: 'The star marks a favourite for Cook.',
+    favouriteHint: 'The star marks a favourite.',
     originOwn: 'In my notebook',
     originShipped: 'Shipped with the app',
     fromStock: (name: string): string => `From stock: ${name}`,
@@ -289,6 +297,8 @@ export const appStrings = {
       `No combination of your components was like that in ${tries} tries by chance (of ${total}).`,
   },
   ratios: {
+    /** The link to the ratios among the other things in Mine. */
+    tools: 'Tools',
     searchLabel: 'Search by name',
     listLabel: 'All ratios',
     unknownRatio: 'That ratio is not in the list.',
@@ -1011,6 +1021,7 @@ export const appStrings = {
       cn: 'Chinese',
       jp: 'Japanese',
     },
+    quick: 'Quick',
     meatFree: 'Without meat and fish',
     completeOnly: 'Only with every amount given',
     favouritesOnly: 'Favourites only',
@@ -1049,6 +1060,7 @@ export const appStrings = {
   nutrition: nutritionStrings,
   pairing: pairingStrings,
   cooking: cookingStrings,
+  cooktools: cooktoolsStrings,
   stages: stagesStrings,
   taste: tasteStrings,
   // Texts for the store's error codes; the editing screens show them.

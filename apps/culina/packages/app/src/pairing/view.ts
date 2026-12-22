@@ -4,7 +4,7 @@
 // the pan, in bands, for "Cooking now". Pure but for the names it is given.
 import { pairingFit, pairingsForDish } from '@culina/engine';
 import type { FitBand, FitItem } from '@culina/engine';
-import { chainOf, provenWith, type AffinityTable } from './affinity';
+import { chainOf, provenStrength, type AffinityTable } from './affinity';
 import type { LoadedPairings } from './load';
 
 /** One line of a dish as the section needs it: the catalogue ingredient and the name shown. */
@@ -163,34 +163,39 @@ export function outsidePan(
 export function fitView(
   lines: readonly PairingLine[],
   candidates: readonly string[],
-  loaded: LoadedPairings,
+  loaded: LoadedPairings | undefined,
   names: PairingNames,
   table: AffinityTable,
 ): FitView {
+  // Without the flavour data the project's own table still ranks; the rest has no band.
+  const data = loaded?.data ?? { entities: [], molecules: {} };
+  const entity = (id: string): number | undefined =>
+    loaded === undefined ? undefined : entityOf(id, loaded, names.parentOf);
   const nameOf = new Map<string, string>();
   for (const line of lines)
     if (!nameOf.has(line.ingredient)) nameOf.set(line.ingredient, line.name);
   const pan: FitItem[] = [...nameOf.keys()].map((key) => ({
     key,
-    entity: entityOf(key, loaded, names.parentOf),
+    entity: entity(key),
   }));
   const offered: FitItem[] = outsidePan(lines, candidates, names.parentOf).map((key) => ({
     key,
-    entity: entityOf(key, loaded, names.parentOf),
+    entity: entity(key),
   }));
   const fits = pairingFit(
     pan,
     offered,
-    loaded.data,
-    { proven: (candidate, line) => provenWith(candidate, line, table, names.parentOf) },
-    loaded.weights,
-    loaded.baselines,
+    data,
+    { proven: (candidate, line) => provenStrength(candidate, line, table, names.parentOf) },
+    loaded?.weights,
+    loaded?.baselines,
   );
   const lineNames = (keys: readonly string[]): string[] =>
     keys.slice(0, WITH_NAMES).map((key) => nameOf.get(key) as string);
-  const known = pan.some((item) =>
-    loaded.data.entities.some((e) => e.id === item.entity && e.molecules.length > 0),
-  );
+  // The flavour data knows the pan, or the project's own table pairs something with it.
+  const known =
+    fits.some((fit) => fit.proven.length > 0) ||
+    pan.some((item) => data.entities.some((e) => e.id === item.entity && e.molecules.length > 0));
   return {
     known,
     rows: fits.map((fit) => ({

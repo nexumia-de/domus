@@ -27,7 +27,6 @@ export const favouriteToggle = (origin: FavouriteOrigin, id: string): FavouriteT
   button.setAttribute('aria-label', t.favouriteLabel);
   const status = el('p', 'note-quiet favourite-status');
   status.setAttribute('role', 'status');
-  status.textContent = t.favouriteHint;
   let busy = false;
 
   const draw = (): void => {

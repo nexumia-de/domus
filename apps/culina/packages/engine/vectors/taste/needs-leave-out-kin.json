@@ -1,0 +1,109 @@
+{
+  "id": "needs-leave-out-kin",
+  "description": "The pan holds lime, onion and coconut oil: sour, fresh, sweet, umami and fat are covered; salty, hot and crunchy are told. An offer in the pan (coconut oil), above it (oil) or above or below an offer already made (salt flakes below salt, which is a staple and comes first) is left out.",
+  "inputs": {
+    "kind": "taste_needs",
+    "table": {
+      "carrot": {
+        "effects": {
+          "sweet": "low"
+        }
+      },
+      "mushroom": {
+        "effects": {
+          "umami": "high"
+        }
+      },
+      "onion": {
+        "effects": {
+          "sweet": "low",
+          "umami": "low"
+        }
+      },
+      "oil": {
+        "effects": {
+          "fat": "high"
+        }
+      },
+      "lime": {
+        "effects": {
+          "sour": "high",
+          "fresh": "high"
+        }
+      },
+      "salt": {
+        "effects": {
+          "salty": "high"
+        }
+      }
+    },
+    "parents": {
+      "baby-carrot": "carrot",
+      "coconut-oil": "oil",
+      "lime-juice": "lime",
+      "salt-flakes": "salt"
+    },
+    "ids": ["lime", "onion", "coconut-oil"],
+    "lists": {
+      "sour": [],
+      "salty": [
+        {
+          "key": "coconut-oil",
+          "staple": false,
+          "pairs": 0
+        },
+        {
+          "key": "oil",
+          "staple": false,
+          "pairs": 0
+        },
+        {
+          "key": "salt-flakes",
+          "staple": false,
+          "pairs": 2
+        },
+        {
+          "key": "salt",
+          "staple": true,
+          "pairs": 0
+        }
+      ],
+      "umami": [
+        {
+          "key": "mushroom",
+          "staple": false,
+          "pairs": 1
+        }
+      ],
+      "fresh": [],
+      "fat": [],
+      "sweet": [],
+      "hot": [],
+      "crunchy": []
+    }
+  },
+  "expected": {
+    "needs": [
+      {
+        "effect": "salty",
+        "offers": [
+          {
+            "key": "salt",
+            "staple": true,
+            "pairs": 0
+          }
+        ]
+      },
+      {
+        "effect": "hot",
+        "offers": []
+      },
+      {
+        "effect": "crunchy",
+        "offers": []
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "The project's own rule, written by an AI model (docs/taste-effects.md); no external source."
+}

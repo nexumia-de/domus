@@ -513,6 +513,25 @@
 
 .technique-link {
   margin-bottom: var(--sp-2);
+  min-width: var(--target);
+}
+
+/* The stage heading of the Skills screen and its quiet progress beside the name. */
+.technique-stage-heading {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+/* Under the skill to practise next: the dishes, one row each. */
+.technique-practise {
+  margin: 0;
+  padding: 0 var(--sp-3);
+}
+
+.technique-practise-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
@@ -528,4 +547,152 @@
 
 .classic-copy .keep-button {
   font-size: var(--fs-sm);
+}
+
+/* Cooking tools: "Get ready", timers, "Something off?" (docs/behaviour.md#the-cooking-mode). */
+.cook-buttons[hidden],
+.cook-timers[hidden] {
+  display: none;
+}
+
+.cook-ready-buttons {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cook-ready-group h3 {
+  margin: var(--sp-3) 0 var(--sp-1);
+}
+
+.cook-ready-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--target);
+  cursor: pointer;
+}
+
+.cook-ready-done .recipe-name,
+.cook-ready-done .recipe-amount {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.cook-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(-1 * var(--sp-2)) 0 var(--sp-2);
+}
+
+.cook-rescue-open {
+  min-height: var(--target);
+}
+
+.cook-step-text {
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+}
+
+.cook-uses {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+}
+
+.cook-uses h3 {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.cook-uses .recipe-line {
+  padding-block: var(--sp-1);
+}
+
+.cook-learn {
+  margin: var(--sp-3) 0;
+}
+
+.cook-learn > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cook-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+
+.cook-timer .btn {
+  min-height: var(--target);
+}
+
+.cook-timer-clock {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.cook-timer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.cook-timer-chips:empty {
+  display: none;
+}
+
+.cook-timer-chip {
+  min-height: var(--target);
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+
+.cook-rescue-body {
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+  overflow-y: auto;
+}
+
+.cook-rescue-case summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cook-rescue-lines {
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-5);
+}
+
+/* The star of a settled amount: quiet, its meaning is under "About this recipe". */
+.recipe-settled {
+  color: var(--text-muted);
+  font-weight: 400;
+  padding-inline-start: 0.1em;
+}
+
+/* The banner of an ended timer, above every screen: the frame's slim banner in the accent. */
+.timer-banners:empty {
+  display: none;
+}
+
+.timer-banner {
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+}
+
+.timer-banner .fr-banner-action {
+  color: var(--text);
+  font-weight: 600;
 }

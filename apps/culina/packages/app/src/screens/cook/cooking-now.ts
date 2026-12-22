@@ -5,7 +5,6 @@
 // and the pages are src/cooking/view.ts; when to add is the add-stage table (src/stage/view.ts), what
 // the pan may still need the dish editor's section (../editor/taste-needs.ts); no arithmetic here.
 import { inStageOrder } from '@culina/engine';
-import { adoptEntry } from '../../catalogue/adopt';
 import { catalogueBelow } from '../../characters/below';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
 import {
@@ -17,18 +16,17 @@ import {
   withRestored,
   withUndone,
 } from '../../cooking/pan';
-import { slotsFromPan } from '../../cooking/slots';
 import {
   PAGE,
   offeredIngredients,
   onePerEntity,
+  onePerFamily,
   rankPan,
   searchRows,
   type Offered,
   type Ranking,
 } from '../../cooking/view';
 import { currentDishFilter } from '../../browse/filter';
-import { setDishPrefill } from '../../editor/prefill';
 import {
   dropDraft,
   getIngredient,
@@ -44,6 +42,8 @@ import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { el } from '../../shell/el';
+import { becomeBlock } from './cooking-become';
+import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
@@ -53,9 +53,12 @@ import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
 import { nextId } from '../fields';
 import { panSection } from './cooking-pan';
-import { rowNodes } from './cooking-rows';
+import { SECTION_MORE, SECTION_ROWS, SECTIONS, rowNodes, type Section } from './cooking-rows';
 
 const t = strings.cooking;
+
+const freshShown = (): Record<Section, number> =>
+  Object.fromEntries(SECTIONS.map((section) => [section, SECTION_ROWS])) as Record<Section, number>;
 
 export const cookingNowScreen = (): HTMLElement => {
   const section = el('section', 'screen cooking-now');
@@ -76,6 +79,7 @@ export const cookingNowScreen = (): HTMLElement => {
   let ranking: Ranking = { known: false, rows: [] };
   let query = '';
   let count = PAGE;
+  let shown = freshShown();
   let started = false;
 
   const recordOf = (id: string): IngredientRecord | undefined =>
@@ -112,8 +116,7 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', `${strings.pairing.source} ${strings.pairing.links}`),
     el('p', 'muted', strings.stages.basis),
   );
-  const needs = tasteNeeds({ lines: () => panLines(), load: loadPairings, folded: true });
-  pan.needs.append(needs.element);
+  const needs = tasteNeeds({ lines: () => panLines(), folded: true });
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 
   const prepare = (): void => {
@@ -147,16 +150,29 @@ export const cookingNowScreen = (): HTMLElement => {
     const rows = searching
       ? searchRows(ranking.rows, recordOf, query, appLang)
       : ranking.known
-        ? onePerEntity(ranking.rows, loaded, names.parentOf, (id) => !catalogue.has(id))
+        ? onePerEntity(
+            onePerFamily(ranking.rows, names.parentOf),
+            loaded,
+            names.parentOf,
+            (id) => !catalogue.has(id),
+          )
         : ranking.rows;
     const grouped = !searching && ranking.known && rows.length < ranking.rows.length;
     const nodes: HTMLElement[] = [
       ...notes,
-      ...rowNodes(rows, count, ranking.known, { onAdd: add, stageOf }),
+      ...rowNodes(rows, count, ranking.known, {
+        onAdd: add,
+        stageOf,
+        shown,
+        onMore: (section) => {
+          shown = { ...shown, [section]: shown[section] + SECTION_MORE };
+          drawResults();
+        },
+      }),
     ];
     if (rows.length === 0 && query.trim() !== '' && started)
       nodes.push(el('p', 'muted cooking-none', t.noMatch));
-    if (rows.length > count) {
+    if (!ranking.known && rows.length > count) {
       const more = el(
         'button',
         'btn quiet cooking-more',
@@ -170,7 +186,12 @@ export const cookingNowScreen = (): HTMLElement => {
       nodes.push(more);
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
-    results.replaceChildren(el('h2', 'cooking-list-heading', t.listHeading), ...nodes);
+    results.replaceChildren(
+      ...becomeBlock(panLines().map((l) => l.ingredient)),
+      el('h2', 'cooking-list-heading', t.listHeading),
+      ...nodes,
+      needs.element,
+    );
   };
 
   const redraw = (): void => {
@@ -225,32 +246,15 @@ export const cookingNowScreen = (): HTMLElement => {
     change([]);
     showToast(t.startedOver, { label: t.undo, run: () => change(withUndone(before, ids)) });
   }
-  // A second tap while the first is still copying does nothing: it would copy the same entries again.
-  let saving = false;
-  async function save(): Promise<void> {
-    if (saving) return;
-    saving = true;
-    try {
-      await adoptAndOpen();
-    } finally {
-      saving = false;
-    }
-  }
-  /** Copies the pan's catalogue ingredients into the notebook, then opens a new dish with one slot each. */
-  async function adoptAndOpen(): Promise<void> {
-    for (const line of panLines()) {
-      const entry = catalogue.get(line.ingredient);
-      if (getIngredient(line.ingredient) !== undefined || entry === undefined) continue;
-      const done = await adoptEntry(entry, catalogue);
-      if (!done.ok) return showToast(`${t.saveProblem} ${storeText(done.error.code)}`);
-    }
-    setDishPrefill({ slots: slotsFromPan(panLines().map((line) => line.ingredient)) });
-    window.location.hash = hashFor('dishes', undefined, 'new');
-  }
+  const save = saver(
+    () => panLines().map((line) => line.ingredient),
+    () => catalogue,
+  );
 
   search.addEventListener('input', () => {
     query = search.value;
     count = PAGE;
+    shown = freshShown();
     drawResults();
   });
   section.append(pan.node, searchWrap, results, footer);

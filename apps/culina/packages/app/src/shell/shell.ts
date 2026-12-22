@@ -2,6 +2,7 @@ import { renderScreen } from '../screens/screens';
 import { isDishScreen, navEntryFor, type Action, type NavEntry, type Route } from '../router';
 import { strings } from '../strings';
 import { el } from './el';
+import { mountTimerAlerts } from './timer-alerts';
 import { backupBanner, refreshBackupBanner } from './backup-banner';
 import { createFrame } from './frame';
 import { createNav } from './nav';
@@ -78,7 +79,10 @@ const NAV_FROM_KEY = 'navFrom';
 const navFromOf = (state: unknown): NavEntry | undefined => {
   if (state === null || typeof state !== 'object') return undefined;
   const from: unknown = (state as Record<string, unknown>)[NAV_FROM_KEY];
-  return from === 'cook' || from === 'notebook' || from === 'ratios' ? from : undefined;
+  // Entries of an older version named the three destinations Cook, Notebook, Ratios.
+  if (from === 'cook') return 'dishes';
+  if (from === 'notebook' || from === 'ratios') return 'mine';
+  return from === 'today' || from === 'dishes' || from === 'mine' ? from : undefined;
 };
 
 /** Notes the destination in the current history entry's state, keeping what the state holds. */
@@ -125,7 +129,7 @@ export const mountShell = (root: HTMLElement): Shell => {
   });
   const frameTop = createFrame();
   const top = el('div', 'app-top');
-  top.append(...frameTop.top);
+  top.append(...frameTop.top, mountTimerAlerts());
   frameTop.heading.tabIndex = -1;
   const nav = createNav();
   const main = el('main', 'app-main');

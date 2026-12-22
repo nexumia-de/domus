@@ -15,6 +15,8 @@ export interface DishFilter {
   course?: string;
   /** Only dishes of this cuisine (a country code). */
   cuisine?: string;
+  /** True: only dishes of the time band quick (under 30 minutes). */
+  quick?: true;
   /** True: only dishes known to be without meat and fish. */
   meatFree?: true;
   /** True: only dishes whose every line has an amount. */
@@ -36,6 +38,7 @@ export const isEmptyFilter = (f: DishFilter): boolean =>
   f.character === undefined &&
   f.course === undefined &&
   f.cuisine === undefined &&
+  f.quick !== true &&
   f.meatFree !== true &&
   f.completeOnly !== true &&
   f.favouritesOnly !== true &&
@@ -56,6 +59,7 @@ export const matchesFilter = (
   (f.character === undefined || entry.characters.includes(f.character)) &&
   (f.course === undefined || entry.course === f.course) &&
   (f.cuisine === undefined || entry.cuisine === f.cuisine) &&
+  (f.quick !== true || entry.time === 'quick') &&
   (f.meatFree !== true || entry.meatFree === true) &&
   (f.completeOnly !== true || entry.complete) &&
   (f.favouritesOnly !== true || entry.favourite === true) &&
@@ -142,6 +146,7 @@ export const parseDishFilter = (value: unknown): DishFilter => {
     ...(character === undefined ? {} : { character }),
     ...(course === undefined ? {} : { course }),
     ...(cuisine === undefined ? {} : { cuisine }),
+    ...(r['quick'] === true ? { quick: true as const } : {}),
     ...(r['meatFree'] === true ? { meatFree: true as const } : {}),
     ...(r['completeOnly'] === true ? { completeOnly: true as const } : {}),
     ...(r['favouritesOnly'] === true ? { favouritesOnly: true as const } : {}),

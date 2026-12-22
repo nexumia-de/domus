@@ -7,6 +7,7 @@ import { cookStringsDe } from './strings-cook';
 import { varietyStringsDe } from './strings-variety';
 import { nutritionStringsDe } from './strings-nutrition';
 import { cookingStringsDe } from './strings-cooking';
+import { cooktoolsStringsDe } from './strings-cooktools';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
 import { handOverStringsDe } from './strings-handover';
@@ -17,9 +18,9 @@ export const appStringsDe: typeof appStrings = {
   skipToContent: 'Zum Inhalt springen',
   nav: {
     label: 'Hauptmenü',
-    cook: 'Kochen',
-    notebook: 'Notizbuch',
-    ratios: 'Verhältnisse',
+    today: 'Heute',
+    dishes: 'Gerichte',
+    mine: 'Meins',
     settings: 'Einstellungen',
   },
   screens: {
@@ -79,7 +80,9 @@ export const appStringsDe: typeof appStrings = {
     starch: 'eine Stärkebeilage',
   },
   notebook: {
+    tabDishes: 'Eigene',
     sectionsLabel: 'Teile des Notizbuchs',
+    backToMine: 'Zurück zu Meins',
     searchLabel: 'Nach Namen suchen',
     /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
     groupOwn: 'In meinem Notizbuch',
@@ -221,6 +224,10 @@ export const appStringsDe: typeof appStrings = {
     verdictSaved: 'Gespeichert.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Letztes Mal: ${label}` : `Letztes Mal: ${label} – ${note}`,
+    lastNote: (note: string): string => `Letztes Mal: ${note}`,
+    nextTimeFrame: 'Beim nächsten Mal eine Sache ändern: eine Füllung tauschen.',
+    nextTimeSwap: 'Beim nächsten Mal eine Sache ändern: eine Zutat tauschen.',
+    nextTimeLike: 'Beim nächsten Mal eine Sache ändern: probiere',
     verdictNoneYet: 'Noch kein Urteil.',
     verdictChange: 'Ändern',
     verdictGive: 'Urteil geben',
@@ -231,7 +238,7 @@ export const appStringsDe: typeof appStrings = {
     favouriteRemove: 'Aus den Favoriten entfernen',
     favouriteAdded: 'Zu den Favoriten hinzugefügt.',
     favouriteRemoved: 'Aus den Favoriten entfernt.',
-    favouriteHint: 'Der Stern: Favorit für Kochen.',
+    favouriteHint: 'Der Stern markiert einen Favoriten.',
     originOwn: 'In meinem Notizbuch',
     originShipped: 'Mit der App geliefert',
     fromStock: (name: string): string => `Aus dem Vorrat: ${name}`,
@@ -291,6 +298,7 @@ export const appStringsDe: typeof appStrings = {
       `In ${tries} Würfen war keine Zusammenstellung deiner Komponenten so (von ${total}).`,
   },
   ratios: {
+    tools: 'Werkzeuge',
     searchLabel: 'Nach Namen suchen',
     listLabel: 'Alle Verhältnisse',
     unknownRatio: 'Dieses Verhältnis steht nicht in der Liste.',
@@ -1021,6 +1029,7 @@ export const appStringsDe: typeof appStrings = {
       cn: 'Chinesisch',
       jp: 'Japanisch',
     },
+    quick: 'Schnell',
     meatFree: 'Ohne Fleisch und Fisch',
     completeOnly: 'Nur mit allen Mengen',
     favouritesOnly: 'Nur Favoriten',
@@ -1059,6 +1068,7 @@ export const appStringsDe: typeof appStrings = {
   nutrition: nutritionStringsDe,
   pairing: pairingStringsDe,
   cooking: cookingStringsDe,
+  cooktools: cooktoolsStringsDe,
   stages: stagesStringsDe,
   taste: tasteStringsDe,
   // Texts for the store's error codes; the editing screens show them.

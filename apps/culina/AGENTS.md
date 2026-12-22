@@ -21,7 +21,11 @@ apply.
 - **No language model in the running app.** Help is scripted: every
   caution, question and explanation names a paper or textbook or is
   marked as a judgement. A model may write content (recipes, pairings),
-  which is marked as such. A skill marked as learned is not taught again.
+  which is marked as such. This holds for the data; it is shown one tap
+  down ("About this recipe", "Why, and where it comes from", Settings),
+  never in lists, idea cards or headers
+  ([useful first](docs/decisions/useful-first.md)). A skill marked as
+  learned is not taught again.
 - **Shipped recipes** are read-only, each with its cuisine. New ones are
   the project's own ([own recipes](docs/decisions/own-recipes.md)):
   modern, every amount, a stated number of persons, read once more by

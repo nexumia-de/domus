@@ -3,7 +3,7 @@
 // note the engine says to show. Pure: no DOM.
 import { deriveClassic, pickText, techniqueNotes } from '@culina/engine';
 import type { Classic, Lang, Technique, TextStep } from '@culina/engine';
-import { temperatureText, timeText } from './amounts';
+import { temperatureText, timeSeconds, timeText } from './amounts';
 import type { NounOf } from './amounts';
 import { dishView } from './dish-view';
 import type { LineView, NameOf } from './dish-view';
@@ -15,6 +15,8 @@ export interface StepView {
   text: string;
   lines: LineView[];
   time?: string;
+  /** The time as seconds, for a timer; the lower end of a range. */
+  seconds?: number;
   temperature?: string;
   /** The technique of this step, when it has one. */
   technique?: Technique;
@@ -76,7 +78,9 @@ export function cookView(
       lines: (step.uses ?? [])
         .map((key) => view?.lines.find((l) => l.key === key))
         .filter((l): l is LineView => l !== undefined),
-      ...(step.time === undefined ? {} : { time: timeText(step.time) }),
+      ...(step.time === undefined
+        ? {}
+        : { time: timeText(step.time), seconds: timeSeconds(step.time) }),
       ...(step.temperature === undefined ? {} : { temperature: temperatureText(step.temperature) }),
       ...(technique === undefined ? {} : { technique }),
       note: technique !== undefined && noteAt.has(i),
