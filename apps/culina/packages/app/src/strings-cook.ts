@@ -54,7 +54,14 @@ export const cookStrings = {
   /** How long ago a dish was cooked, from four weeks on. */
   ago: (days: number): string =>
     days < 60 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`,
-  becomeHeading: 'This can become',
+  becomeHeading: 'What it can become',
+  /** Under a dish of "What it can become": the pan's ingredients it uses. */
+  becomeUses: (names: string): string => `uses: ${names}`,
+  /** One or two lines the dish lacks, named. */
+  becomeLacks: (names: string): string => `lacks: ${names}`,
+  /** More than two lines lacking: how many. */
+  becomeLacksMore: (n: number): string => `lacks ${n} more`,
+  becomeNone: 'Nothing in the app uses these yet.',
   ideaAgainKind: 'Cooked before',
   ideaNew: 'Not cooked yet',
   /** How long ago a dish was cooked, under four weeks. */

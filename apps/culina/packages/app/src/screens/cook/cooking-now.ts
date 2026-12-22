@@ -40,7 +40,7 @@ import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { el } from '../../shell/el';
-import { becomeBlock } from './cooking-become';
+import { becomeSection } from './cooking-become';
 import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
@@ -115,6 +115,8 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', strings.stages.basis),
   );
   const needs = tasteNeeds({ lines: () => panLines(), folded: true });
+  // The section answers later; its answer redraws the results (declared below).
+  const become = becomeSection(names.nameOf, () => drawResults());
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 
   const prepare = (): void => {
@@ -179,8 +181,10 @@ export const cookingNowScreen = (): HTMLElement => {
       nodes.push(more);
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
+    if (become.busy()) results.setAttribute('aria-busy', 'true');
+    else results.removeAttribute('aria-busy');
     results.replaceChildren(
-      ...becomeBlock(panLines().map((l) => l.ingredient)),
+      ...become.nodes(),
       el('h2', 'cooking-list-heading', t.listHeading),
       ...nodes,
       needs.element,
@@ -190,15 +194,16 @@ export const cookingNowScreen = (): HTMLElement => {
   const redraw = (): void => {
     ranking = rankPan(panLines(), offered.records, loaded, names, AFFINITIES);
     const lines = panLines();
-    pan.draw(
-      inStageOrder(
-        lines.map((line) => line.ingredient),
-        ADD_STAGE_TABLE,
-        names.parentOf,
-      ).map((id) => ({ id, name: names.nameOf(id) })),
+    const inPan = inStageOrder(
+      lines.map((line) => line.ingredient),
+      ADD_STAGE_TABLE,
+      names.parentOf,
     );
+    pan.draw(inPan.map((id) => ({ id, name: names.nameOf(id) })));
     needs.element.hidden = lines.length === 0;
     needs.refresh();
+    // In the order the chips show, so "uses: …" names them in that order too.
+    become.refresh(inPan);
     drawResults();
   };
 

@@ -1,5 +1,5 @@
 // Which dishes may be offered outside the walk (src/dishes/offered.ts), over entries written by
-// hand. Not proved here: the screens that use it (This can become, the skill line).
+// hand. Not proved here: the screens that use it (What it can become, the skill line).
 import { expect, test } from 'vitest';
 import type { DishEntry } from '../src/browse/entry';
 import { offeredTest } from '../src/dishes/offered';

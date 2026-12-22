@@ -41,7 +41,11 @@ export const cookStringsDe: typeof cookStrings = {
   ideasFilter: (choices: string): string => `Nur Gerichte, die zu deiner Lust passen: ${choices}`,
   ago: (days: number): string =>
     days < 60 ? `vor ${Math.floor(days / 7)} Wochen` : `vor ${Math.floor(days / 30)} Monaten`,
-  becomeHeading: 'Das kann daraus werden',
+  becomeHeading: 'Was daraus werden kann',
+  becomeUses: (names: string): string => `nutzt: ${names}`,
+  becomeLacks: (names: string): string => `braucht noch: ${names}`,
+  becomeLacksMore: (n: number): string => `noch ${n} nötig`,
+  becomeNone: 'Noch nichts in der App verwendet diese Zutaten.',
   ideaAgainKind: 'Schon gekocht',
   ideaNew: 'Noch nicht gekocht',
   agoRecent: (days: number): string =>

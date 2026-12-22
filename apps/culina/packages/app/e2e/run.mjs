@@ -11,6 +11,7 @@ import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
 import { cookIdeas } from './cook-ideas.mjs';
 import { cookToday } from './cook-today.mjs';
+import { cookingBecome } from './cooking-become.mjs';
 import { cookingNow } from './cooking-now.mjs';
 import { cookingTools } from './cooking-tools.mjs';
 import { dishBrowse } from './dish-browse.mjs';
@@ -100,6 +101,7 @@ try {
   await handOver(browser, server);
   await cookGroups(browser, server);
   await cookingNow(browser, server);
+  await cookingBecome(browser, server);
   await listPlace(browser, server);
   await dishBrowse(browser, server);
   await catalogue(browser, server);
