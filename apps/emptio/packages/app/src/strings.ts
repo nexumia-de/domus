@@ -75,6 +75,26 @@ export const stringsEn = {
     removed: (name: string) =>
       `${name} removed. Its entries are listed under the last category until they get another.`,
   },
+  words: {
+    title: 'Recognised words',
+    open: 'Recognised words',
+    intro:
+      'The words in its name decide which category a new entry gets. The longest match counts, and your words go before the built-in ones. What is already on the list stays where it is.',
+    addLabel: 'New word',
+    category: 'Category',
+    add: 'Add',
+    now: (category: string) => `Now goes to ${category}`,
+    needed: 'Type a word first.',
+    gone: 'This category is gone. Choose another one.',
+    own: 'Your words',
+    none: 'No words of your own yet.',
+    builtIn: 'Built-in words',
+    builtInIntro: 'To move one, add it as your word with another category.',
+    added: (word: string, category: string) => `${word} added to ${category}.`,
+    removed: (word: string) => `${word} removed.`,
+    remove: 'Remove',
+    removeOf: (word: string) => `Remove ${word}`,
+  },
   settings: {
     title: 'Settings',
     spaces: 'Spaces',

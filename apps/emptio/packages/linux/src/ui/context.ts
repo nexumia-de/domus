@@ -13,6 +13,8 @@ export interface Ui {
   now: () => string;
   /** The window's navigation view: pages are pushed onto it, so swiping back works. */
   nav: any;
+  /** Pushes a page and redraws it on every change while it is there. */
+  push(made: Page): void;
   window: any;
   /** A toast at the bottom; `undo` adds its button. */
   toast(text: string, undo?: { label: string; run: () => void }): void;

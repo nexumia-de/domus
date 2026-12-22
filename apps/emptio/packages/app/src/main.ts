@@ -18,6 +18,7 @@ import type { Ctx, Screen } from './screens/context';
 import { entryScreen } from './screens/entry';
 import { listScreen } from './screens/list';
 import { settingsScreen } from './screens/settings';
+import { wordsScreen } from './screens/words';
 import { stringsEn } from './strings';
 import { stringsDe } from './strings-de';
 import { registerServiceWorker } from './sw-register';
@@ -112,6 +113,8 @@ if (root) {
         return entryScreen(ctx, route.id);
       case 'categories':
         return categoriesScreen(ctx);
+      case 'words':
+        return wordsScreen(ctx);
       case 'settings':
         return settingsScreen(ctx);
     }
@@ -119,6 +122,12 @@ if (root) {
 
   let screen: Screen | undefined;
   let route: Route = parseHash(window.location.hash);
+
+  /** Where the back arrow leads: the page a screen is reached from. */
+  function backOf(route: Route): string {
+    if (route.name === 'words') return hashFor.categories;
+    return route.name === 'categories' ? hashFor.settings : hashFor.list;
+  }
 
   /** With more than one space the list says which one it shows, and switches. */
   function spaceSwitch(): HTMLElement | undefined {
@@ -152,15 +161,16 @@ if (root) {
         ? {}
         : {
             back: {
-              href: route.name === 'categories' ? hashFor.settings : hashFor.list,
+              href: backOf(route),
               label: t.nav.back,
             },
           }),
       ...(subtitle ? { subtitle } : {}),
       actions: [sync.button, settingsLink],
     });
-    // Categories is reached from Settings, so Settings stays the current destination there.
-    if (route.name === 'settings' || route.name === 'categories') {
+    // Categories is reached from Settings, and the words from Categories, so Settings stays the
+    // current destination there.
+    if (route.name === 'settings' || route.name === 'categories' || route.name === 'words') {
       settingsLink.setAttribute('aria-current', 'page');
     } else {
       settingsLink.removeAttribute('aria-current');

@@ -79,6 +79,27 @@ export const stringsDe: Strings = {
     removed: (name) =>
       `${name} entfernt. Ihre Einträge stehen unter der letzten Kategorie, bis sie eine andere bekommen.`,
   },
+  words: {
+    title: 'Erkannte Wörter',
+    open: 'Erkannte Wörter',
+    intro:
+      'Die Wörter im Namen entscheiden, welche Kategorie ein neuer Eintrag bekommt. Der längste Treffer zählt, und eigene Wörter gehen vor den eingebauten. Was schon auf der Liste steht, bleibt, wo es ist.',
+    addLabel: 'Neues Wort',
+    category: 'Kategorie',
+    add: 'Hinzufügen',
+    now: (category) => `Kommt bisher zu ${category}`,
+    needed: 'Bitte zuerst ein Wort eingeben.',
+    gone: 'Diese Kategorie gibt es nicht mehr. Bitte eine andere wählen.',
+    own: 'Eigene Wörter',
+    none: 'Noch keine eigenen Wörter.',
+    builtIn: 'Eingebaute Wörter',
+    builtInIntro:
+      'Um eines zu verschieben, lässt es sich als eigenes Wort mit einer anderen Kategorie hinzufügen.',
+    added: (word, category) => `${word} kommt zu ${category}.`,
+    removed: (word) => `${word} entfernt.`,
+    remove: 'Entfernen',
+    removeOf: (word) => `${word} entfernen`,
+  },
   settings: {
     title: 'Einstellungen',
     spaces: 'Räume',

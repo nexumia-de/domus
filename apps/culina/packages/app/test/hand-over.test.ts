@@ -13,11 +13,17 @@ import {
   syncCollection,
   type Store,
 } from '@nexumia-de/hospes';
-import { LIST, entriesOf, planAdd, type AddInput, type Entry } from '@nexumia-de/list';
+import { CATEGORIES, LIST, entriesOf, planAdd, type AddInput, type Entry } from '@nexumia-de/list';
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, test } from 'vitest';
 import { freeLines } from '@culina/engine';
-import { finalOutcome, handOver, handOverEdit, undoHandOver } from '../src/shared-list/hand-over';
+import {
+  finalOutcome,
+  handOver,
+  handOverEdit,
+  handOverGone,
+  undoHandOver,
+} from '../src/shared-list/hand-over';
 import { SPACE_KEY } from '../src/prefs';
 import { createStockSpace, type StockSpace } from '../src/shared-stock/space';
 import { memoryPrefs, memoryStorage, noTimers } from './stock-helpers';
@@ -103,6 +109,27 @@ describe('handOver', () => {
       { kind: 'recipe', app: 'culina', title: 'Shortbread', dish: 'shipped:shortbread' },
     ]);
     expect(done.ok && done.outcome.space).toEqual({ id: space.state().space?.id, name: 'Home' });
+  });
+
+  test('the household’s own word, given in Emptio, decides the category (issue 163)', async () => {
+    const shared = createMemoryStore();
+    const space = await spaceOn(shared);
+    const spaceId = space.state().space?.id ?? '';
+    await localChange(shared, spaceId, CATEGORIES, clock(), () => ({
+      put: [{ key: 'baking', value: { words: ['Butter'] } }],
+    }));
+    await space.load();
+    await handOver(space, SHORTBREAD, { now: clock(), newId: ids() });
+    const gone = await handOverGone(space, line('Butter milk', 'x', ''), {
+      now: clock(),
+      newId: ids('g'),
+    });
+    expect(gone.ok).toBe(true);
+    expect((await listOf(shared, space)).map((e) => [e.name, e.categoryId])).toEqual([
+      ['Butter', 'baking'],
+      ['Flour', 'baking'],
+      ['Butter milk', 'baking'],
+    ]);
   });
 
   test('joins an open entry of the same ingredient and says so; the household’s category wins (rule 4)', async () => {
@@ -580,7 +607,9 @@ describe('orderings', () => {
     await handOver(culina, SHORTBREAD, { now: clock(), newId: ids() });
     culina.online();
     await settle();
+    // The household's words are read from the space too, so their file is kept in step.
     expect([...storage.files.keys()].sort()).toEqual([
+      `${space.id}/list-categories.json`,
       `${space.id}/list.json`,
       `${space.id}/stock.json`,
     ]);

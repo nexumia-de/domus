@@ -86,6 +86,7 @@ describe('the router', () => {
     expect(parseHash('')).toEqual({ name: 'list' });
     expect(parseHash('#/')).toEqual({ name: 'list' });
     expect(parseHash(hashFor.categories)).toEqual({ name: 'categories' });
+    expect(parseHash(hashFor.words)).toEqual({ name: 'words' });
     expect(parseHash(hashFor.settings)).toEqual({ name: 'settings' });
     expect(parseHash(hashFor.entry('e-1/a b'))).toEqual({ name: 'entry', id: 'e-1/a b' });
     expect(parseHash('#/entry/')).toEqual({ name: 'list' });

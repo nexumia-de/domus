@@ -60,7 +60,7 @@ show their count.
 # 4. Category of a new entry
 
 In the list package: [rule 4](../../../packages/list/docs/rules.md#4-category-of-a-new-entry),
-with the usual items. Emptio passes the catalogue's match of a name
+with the household's own words and the usual items. Emptio passes the catalogue's match of a name
 that has an ingredient id as that ingredient with the category `other`
 ([putting something on the list](../../../packages/list/docs/rules.md#putting-something-on-the-list)).
 

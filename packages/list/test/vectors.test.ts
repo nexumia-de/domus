@@ -8,6 +8,7 @@ import {
   addEntry,
   newEntryCategory,
   type CatalogueMatch,
+  type CategoryWords,
   type EarlierEntry,
   type Entry,
 } from '../src/index';
@@ -20,6 +21,7 @@ const kinds: Record<string, (input: never) => unknown> = {
     name: string;
     catalogue?: CatalogueMatch;
     earlier: EarlierEntry[];
+    words?: CategoryWords[];
   }) => ({ categoryId: newEntryCategory(input) }),
   'add-entry': (input: { entries: Entry[]; add: Entry }) => addEntry(input.entries, input.add),
 };

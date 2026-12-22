@@ -18,6 +18,8 @@ export {
 } from './list/actions';
 export type { EntryEdit, ListDeps, NewEntry } from './list/actions';
 export { categoriesOf, orderOf } from './list/categories';
+export { builtInWords, categoryNow, ownWords, removeWord, setWord } from './list/words';
+export type { OwnWord } from './list/words';
 export { dayText } from './list/day';
 export { appName, originText } from './list/origin';
 export type { Category } from './list/categories';

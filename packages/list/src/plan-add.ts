@@ -4,6 +4,7 @@
 // as input, so that the logic exists once for every app that writes the list.
 import { addEntry } from './add-entry';
 import { newEntryCategory, type CatalogueMatch } from './category';
+import type { CategoryWords } from './category-words';
 import { DEFAULT_PRIORITY, type Priority } from './priority';
 import { entriesOf, type StoredRecord } from './record';
 import { OTHER_CATEGORY, type Entry, type Origin } from './types';
@@ -31,6 +32,8 @@ export interface PlanDeps {
   now: () => string;
   /** A new id, never used before. */
   newId: () => string;
+  /** The household's own words for rule 4 (`categoryWordsOf` of the collection `list-categories`). */
+  words?: readonly CategoryWords[];
 }
 
 /** One record to write. */
@@ -73,7 +76,8 @@ export function valueFor(entry: Entry, stored: unknown): Record<string, unknown>
 
 /**
  * Puts something on the list. What is already open is raised instead (rule 5); the category is
- * the one the household last gave the same thing (rule 4) unless one is given. A field another
+ * the one rule 4 gives (the household's own words, what it last gave the same thing, the usual
+ * items) unless one is given. A field another
  * app wrote into the joined entry's record is kept.
  * @param records - The records of the collection `list` as stored now.
  * @returns The record to write and what it is; null for an empty name.
@@ -103,6 +107,7 @@ export function planAdd(
         name,
         ...(catalogue === undefined ? {} : { catalogue }),
         earlier: entries,
+        ...(deps.words === undefined ? {} : { words: deps.words }),
       }),
     priority: input.priority ?? DEFAULT_PRIORITY,
     ...(amount === undefined ? {} : { amount }),

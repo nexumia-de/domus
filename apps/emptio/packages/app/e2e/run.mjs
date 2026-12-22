@@ -22,6 +22,7 @@ import { clearStage, listStage } from './scenario.mjs';
 import { offlineStage, screensStage, settingsStage } from './settings-scenario.mjs';
 import { reportStage } from './report-scenario.mjs';
 import { syncStage } from './sync-scenario.mjs';
+import { wordsStage } from './words-scenario.mjs';
 import { kitchenowlStage } from './kitchenowl-scenario.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'emptio-e2e-'));
@@ -65,6 +66,7 @@ const stages = [
   viewStage,
   entryStage,
   categoriesStage,
+  wordsStage,
   screensStage,
   reportStage,
   clearStage,

@@ -129,8 +129,8 @@ speaker.
 A name stands under one category only; the engine's tests
 (`categories-data.test.ts`, which reads this list and the starting categories) check that,
 and that every name of the list is found under its own category by the
-rule. What the list does not know stays in Other until the household
-gives it a category once.
+rule. What the list does not know, or knows wrongly, the household
+says itself with [own words](behaviour.md#recognised-words).
 
 # Looked at and not used
 

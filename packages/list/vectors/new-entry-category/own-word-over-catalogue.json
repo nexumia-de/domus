@@ -1,0 +1,21 @@
+{
+  "kind": "new-entry-category",
+  "title": "The household's word wins over the catalogue's category",
+  "input": {
+    "name": "Butter",
+    "catalogue": {
+      "ingredientId": "cat:butter",
+      "categoryId": "dairy"
+    },
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "baking",
+        "words": ["Butter"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "baking"
+  }
+}

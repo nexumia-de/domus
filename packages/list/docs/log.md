@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 163)
+
+- **Update** ([rule 4](rules.md#words-of-the-household)): the household's own words decide the category of a new entry, before its earlier entries, the catalogue and the usual items. New exports: `recognise` (what a name means and whether an own word decided), `wordKey`, `categoryWordsOf`, `wordsIn`, `CATEGORIES` (`list-categories`, moved here from Emptio because Culina reads it now), types `CategoryWords`, `Recognised`. Changed: `newEntryCategory` takes an optional `words`, `PlanDeps` an optional `words`; without them every result is as before (the old vectors are unchanged). `usualCategory` is `recognise` without words. Users in the same commit: Emptio's `addToList` and KitchenOwl bridge, Culina's `handOver` and `handOverGone`. Six new vectors `new-entry-category/own-word-*.json`, `test/category-words.test.ts`.
+
 ## 2026-11-24 (Culina's screen of the hand-over)
 
 - **Update** of the docs, no change of the package: Culina offers the hand-over on a dish's page; the [orderings](orderings.md) say what its screen pins (a refused write, a failed list sync said before writing) and what stays open (the page closing inside a transaction). Culina's main script no longer reaches `usualCategory` or `planAdds`: they load with its confirmation. First check that Emptio shows what Culina wrote: the site e2e, passed with no change to Emptio or this package.

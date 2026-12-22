@@ -76,7 +76,8 @@ Each is a pure function with vectors; the exact statements are in the
 3. **Hidden in a store**: entries of categories the store does not
    carry, and entries marked "not here" for it; their count stays
    visible.
-4. **Category of a new entry**: the category the household last gave
+4. **Category of a new entry**: the one of a word the household gave a
+   category itself; otherwise the category the household last gave
    the same thing; otherwise the one the catalogue gives the
    ingredient; otherwise "Other".
 5. **Twice the same**: adding what is already open raises the existing

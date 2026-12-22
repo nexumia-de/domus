@@ -4,10 +4,11 @@
 // is not shown and is left untouched. The entry and its record (`LIST`,
 // `entriesOf`, `isEntryValue`) are the shared list package's (packages/list).
 import type { CategoryChange } from '@emptio/engine';
-import { LIST, type StoredRecord } from '@nexumia-de/list';
+import { CATEGORIES, LIST, type StoredRecord } from '@nexumia-de/list';
 
-/** The collection of what the household changed about categories. */
-export const CATEGORIES = 'list-categories';
+// The name of the collection of the categories is the list package's too: Culina reads the
+// household's words from it (packages/list/docs/rules.md#words-of-the-household).
+export { CATEGORIES };
 /** The collection of the KitchenOwl connection and its links (docs/kitchenowl.md). */
 export const KITCHENOWL = 'kitchenowl';
 export const COLLECTIONS: readonly string[] = [LIST, CATEGORIES, KITCHENOWL];
@@ -18,7 +19,10 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const isOptionalText = (value: unknown): boolean =>
   value === undefined || typeof value === 'string';
 
-/** Whether a stored value is a category record: an optional name, an optional `hidden: true`. */
+/**
+ * Whether a stored value is a category record: an optional name, an optional `hidden: true`. Its
+ * `words` are read by the list package (`categoryWordsOf`), which leaves out what is no word.
+ */
 export function isCategoryValue(value: unknown): value is { name?: string; hidden?: true } {
   return (
     isObject(value) &&
