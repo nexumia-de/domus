@@ -148,6 +148,7 @@ export const sharedEn: SharedTexts = {
     justNow: 'just now',
     minutes: (n) => `${n} min ago`,
     hours: (n) => `${n} h ago`,
+    locale: 'en-GB',
     failures: {
       unauthorised: 'the storage refused the access',
       'not-found': 'the storage was not found',
@@ -241,6 +242,7 @@ export const sharedDe: SharedTexts = {
     justNow: 'gerade eben',
     minutes: (n) => `vor ${n} Min.`,
     hours: (n) => `vor ${n} Std.`,
+    locale: 'de-DE',
     failures: {
       unauthorised: 'der Speicher hat den Zugang abgelehnt',
       'not-found': 'der Speicher wurde nicht gefunden',

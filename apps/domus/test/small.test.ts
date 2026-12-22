@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { deviceOnlyStorage, householdHref, type FindRepositoriesResult } from '@nexumia-de/hospes';
+import {
+  ago,
+  deviceOnlyStorage,
+  householdHref,
+  type FindRepositoriesResult,
+} from '@nexumia-de/hospes';
 import { chooseRepository, verdictOf } from '../src/logic/github-setup';
 import { spaceToConnect } from '../src/logic/home-offer';
 import { cleanName } from '../src/logic/names';
-import { ago, clearFailure, lastFailure, noteFailure, spaceState } from '../src/logic/status';
+import { clearFailure, lastFailure, noteFailure, spaceState } from '../src/logic/status';
 import { parseWebdavAddress, storageWords, validAddress } from '../src/logic/storage';
 import {
   LANG_KEY,
@@ -155,12 +160,13 @@ describe('the state of the last cycle', () => {
     clearFailure('x');
     expect(lastFailure('x')).toBeUndefined();
   });
-  test('ago', () => {
+  test('ago: the shared one of hospes with the words of Household, a date in words in both languages', () => {
     const now = '2026-11-19T12:00:00.000Z';
-    expect(ago(stringsEn, now, now)).toBe('just now');
-    expect(ago(stringsEn, '2026-11-19T11:55:00.000Z', now)).toBe('5 min ago');
-    expect(ago(stringsEn, '2026-11-19T09:00:00.000Z', now)).toBe('3 h ago');
-    expect(ago(stringsEn, '2026-11-17T09:00:00.000Z', now)).toBe('2026-11-17');
+    expect(ago(stringsEn.time, now, now)).toBe('just now');
+    expect(ago(stringsEn.time, '2026-11-19T11:55:00.000Z', now)).toBe('5 min ago');
+    expect(ago(stringsEn.time, '2026-11-19T09:00:00.000Z', now)).toBe('3 h ago');
+    expect(ago(stringsEn.time, '2026-11-17T09:00:00.000Z', now)).toBe('17 Nov 2026');
+    expect(ago(stringsDe.time, '2026-11-17T09:00:00.000Z', now)).toBe('17. Nov. 2026');
   });
 });
 

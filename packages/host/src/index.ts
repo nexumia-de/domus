@@ -125,7 +125,7 @@ export {
   type CreateSpaceResult,
   type GithubVerdict,
 } from './space-setup';
-export { ago, statusText, type StatusWords } from './status-text';
+export { ago, statusText, type AgoWords, type StatusWords } from './status-text';
 
 // Report a problem from the app as a GitHub issue (docs/feedback.md).
 export * from './feedback/index';

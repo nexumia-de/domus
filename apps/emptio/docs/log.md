@@ -5,6 +5,10 @@
 - **Fix** (issue 188, native app): `dim-label` is `dimmed` (libadwaita 1.7) on the entry page and for bought entries in the list.
 - **Review fix** (pull request 200, native app): the About text in `src/strings.ts` has no trailing period (P8); new test in `test/strings.test.ts` (`trailingPeriods`): on b25cd2c3 it fails, with the fix it and the other 4 tests pass.
 
+## 2026-12-17 (issue 193)
+
+- **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). Test: `packages/app/test/small.test.ts` › 'the status in words' ("Synced 20 Nov 2026").
+
 ## 2026-12-17 (issue 125)
 
 - **Fix** ([behaviour](behaviour.md#categories), [list orderings](list-orderings.md)): Categories on the web gives the keyboard focus back after every redraw. Keeping the same control of the same category came with 388fc69 (issue 103) but no check held the focus across a cycle; a category that is gone after the redraw (Remove here, or a removal from another device) still dropped the focus to the page. Its place's row now takes it, the add field when no row is left. Browser checks: `e2e/entry-scenario.mjs` › 'categories: after Remove the focus is on the row that took its place, not the page (issue 125)' fails on 5279b9f in all three runs (360 en, 360 de, 1200 en) and passes after; `e2e/sync-scenario.mjs` › 'sync: a cycle that redraws Categories keeps the focus on the same switch' passes on 5279b9f (the fix of 388fc69) and after, and fails when the redraw does not put the focus back (that code disabled for the switch, as before 388fc69). The other 387 checks passed before and after. Not proved: a fake storage, a removal on another device (not pinned), a screen reader.

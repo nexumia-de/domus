@@ -115,6 +115,7 @@ export const stockStringsDe: typeof stockStrings = {
     justNow: 'gerade eben',
     minutes: (n: number): string => `vor ${n} Min.`,
     hours: (n: number): string => `vor ${n} Std.`,
+    locale: 'de-DE',
     reasons: {
       access: 'der Speicher hat den Zugriff abgelehnt',
       notFound: 'der Speicher wurde nicht gefunden',
