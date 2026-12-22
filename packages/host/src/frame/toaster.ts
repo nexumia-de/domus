@@ -3,6 +3,7 @@
 // the old one. While it shows, the page has room under its last row: the toaster sets
 // `--toast-space` on the root element and an app adds it to the bottom padding of what scrolls
 // (docs/frame.md#tokens). The timers are options so that a test does not wait.
+import { TOAST_MS } from '../toast-time';
 import { el } from './dom';
 
 export interface ToastAction {
@@ -11,7 +12,7 @@ export interface ToastAction {
 }
 
 export interface ToasterOptions {
-  /** How long a plain toast stays, and one with an action (a hand needs longer to reach it). */
+  /** How long a plain toast stays, and one with an action; `TOAST_MS` by default. */
   plainMs?: number;
   actionMs?: number;
   setTimer?: (fn: () => void, ms: number) => unknown;
@@ -26,8 +27,8 @@ export interface Toaster {
 }
 
 export function createToaster(options: ToasterOptions = {}): Toaster {
-  const plainMs = options.plainMs ?? 5000;
-  const actionMs = options.actionMs ?? 8000;
+  const plainMs = options.plainMs ?? TOAST_MS.plain;
+  const actionMs = options.actionMs ?? TOAST_MS.action;
   const setTimer = options.setTimer ?? ((fn, ms) => setTimeout(fn, ms));
   const clearTimer = options.clearTimer ?? ((handle) => clearTimeout(handle as number));
   const node = el('div', { class: 'fr-toast', role: 'status', 'aria-live': 'polite' });

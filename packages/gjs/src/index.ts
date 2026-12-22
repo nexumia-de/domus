@@ -11,16 +11,21 @@ export {
   type StorageKind,
 } from './create';
 export { accentCss } from './accent';
+export { installAppMenu, type AppMenuOptions, type MenuEntry } from './app-menu';
+export { STYLES, choiceOf, type Style } from './choice';
+export { choiceRow, styleRow, type ChoiceRowOptions } from './choice-row';
 export { keepFocusOff } from './focus';
 export { gioFiles } from './gio-files';
 export { joinByLink, type JoinResult } from './join';
+export { joinGroup, type JoinGroupOptions } from './join-group';
 export { filePrefs, type FilePrefs } from './prefs';
 export { randomBytes } from './random';
 export { editOnTap } from './rows';
 export { soupFetch } from './soup-fetch';
 export { spacesGroup, type SpacesGroupOptions, type SpacesHost } from './spaces';
-export { addStyle, applyStyle, type Style } from './style';
+export { addStyle, applyStyle } from './style';
 export { installWebPlatform, subtle } from './subtle';
+export { createToasts, type ToastUndo, type Toasts } from './toasts';
 export { createKeyring, type Keyring, type KeyringOptions } from './keyring';
 export {
   GITHUB_TOKEN,

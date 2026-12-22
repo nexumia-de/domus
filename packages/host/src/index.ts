@@ -126,6 +126,7 @@ export {
   type GithubVerdict,
 } from './space-setup';
 export { ago, statusText, type AgoWords, type StatusWords } from './status-text';
+export { TOAST_MS } from './toast-time';
 
 // Report a problem from the app as a GitHub issue (docs/feedback.md).
 export * from './feedback/index';

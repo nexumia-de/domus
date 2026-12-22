@@ -4,6 +4,10 @@
 
 - **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
 
+## 2026-12-22 (issue 192)
+
+- **Update** (native app, issue 192): toast, main menu, About dialog, style row and join group come from `@nexumia-de/gjs`; the app's copies are gone. The units row is the shared `choiceRow`. A toast stays 5 s, one with Undo 8 s (was 4 s and 10 s), as in the web app.
+
 ## 2026-12-17 (issue 193)
 
 - **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). English only on the web (`strings.ts`); the native app's words are `@nexumia-de/gjs`' texts. No test of its own (hospes' tests cover `ago`).

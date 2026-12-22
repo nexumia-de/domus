@@ -3,10 +3,9 @@
 // joining a space by its invitation link, and the KitchenOwl list of the shown
 // space.
 import Adw from 'gi://Adw?version=1';
-import Gtk from 'gi://Gtk?version=4.0';
 import type { Store } from '@nexumia-de/hospes';
-import { KEYS, THEMES, statusText, themeOf } from '@emptio/app/core';
-import { applyStyle, editOnTap, joinByLink, spacesGroup, type CreateDeps } from '@nexumia-de/gjs';
+import { KEYS, statusText } from '@emptio/app/core';
+import { joinGroup, spacesGroup, styleRow, type CreateDeps } from '@nexumia-de/gjs';
 import type { Ui } from './context';
 import { kitchenowlGroup } from './kitchenowl-group';
 
@@ -16,17 +15,7 @@ export function showPreferences(ui: Ui, store: Store, setup: CreateDeps): void {
   const page = new Adw.PreferencesPage();
 
   const look = new Adw.PreferencesGroup({ title: n.preferences.appearance });
-  const style = new Adw.ComboRow({
-    title: n.preferences.style,
-    model: Gtk.StringList.new(THEMES.map((theme) => n.preferences.styles[theme])),
-    selected: THEMES.indexOf(themeOf(prefs.get(KEYS.theme))),
-  });
-  style.connect('notify::selected', () => {
-    const theme = THEMES[style.get_selected()] ?? 'system';
-    prefs.set(KEYS.theme, theme);
-    applyStyle(theme);
-  });
-  look.add(style);
+  look.add(styleRow({ texts: n, prefs, key: KEYS.theme }));
   page.add(look);
 
   page.add(
@@ -59,24 +48,7 @@ export function showPreferences(ui: Ui, store: Store, setup: CreateDeps): void {
   syncing.add(auto);
   page.add(syncing);
 
-  const join = new Adw.PreferencesGroup({ title: n.join.title, description: n.join.description });
-  const link = editOnTap(new Adw.EntryRow({ title: n.join.link, show_apply_button: true }));
-  const token = editOnTap(new Adw.PasswordEntryRow({ title: n.join.token }));
-  link.connect('apply', () => {
-    void joinByLink(store, link.get_text(), token.get_text()).then(
-      (done) => {
-        if (!done.ok) return dialog.add_toast(new Adw.Toast({ title: n.join.errors[done.error] }));
-        ui.toast(n.join.joined(done.name ?? n.preferences.unnamedSpace));
-        dialog.close();
-        // The joined space is shown, and its loop starts with the next look.
-        void app.choose(done.id).then(() => app.wake());
-      },
-      () => dialog.add_toast(new Adw.Toast({ title: n.failure.write })),
-    );
-  });
-  join.add(link);
-  join.add(token);
-  page.add(join);
+  page.add(joinGroup({ host: app, store, texts: n, dialog, toast: (text) => ui.toast(text) }));
   page.add(kitchenowlGroup(ui, dialog));
 
   dialog.add(page);
