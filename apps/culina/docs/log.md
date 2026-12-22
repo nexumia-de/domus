@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (wrangler 4.176.0, pull request 204)
+
+- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
 ## 2026-12-20 (useful first, review)
 
 - **CI fix, German part label**: the part of Mine for own dishes reads "Eigene" in German, not "Meine Gerichte", which broke into two lines at 360 px with the fonts of the CI runner (`e2e/variety.mjs`, "the three parts of the Notebook each fit on one line", failed in CI on 01f78d1 and passed locally before and after: the local fonts are narrower, so the local run does not prove the width; "Komponenten / Eigene / Vielfalt" is shorter than the labels that passed on main). `e2e/navigation.mjs` expects the new label.
