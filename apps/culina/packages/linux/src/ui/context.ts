@@ -6,6 +6,7 @@ import type { CookingNow } from '../cooking-now';
 import type { Flavour } from '../flavour';
 import type { Session } from '../session';
 import type { Texts } from '../strings';
+import { withoutPeriod } from '../without-period';
 
 /** What every page gets. `Gtk` and `Adw` objects are untyped here (packages/gjs/src/gi.d.ts). */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -83,8 +84,34 @@ export function barButton(label: string, suggested: boolean, run: () => void): a
   return button;
 }
 
-/** A label that wraps and shows text as it is (no markup). */
+/** A label that wraps (no markup); one sentence stands without its period (P8). */
 export function text(label: string, ...classes: string[]): any {
+  return prose(withoutPeriod(label), ...classes);
+}
+
+/** A row that only says something; one sentence stands without its period (P8). */
+export function textRow(title: string, ...classes: string[]): any {
+  const row = new Adw.ActionRow({ use_markup: false, title_lines: 0, css_classes: classes });
+  row.set_title(withoutPeriod(title));
+  return row;
+}
+
+/** A status page; its title and description stand without a period (P8). */
+export function statusPage(props: {
+  title: string;
+  description?: string;
+  [prop: string]: unknown;
+}): any {
+  const { title, description, ...rest } = props;
+  return new Adw.StatusPage({
+    ...rest,
+    title: withoutPeriod(title),
+    description: description === undefined ? null : withoutPeriod(description),
+  });
+}
+
+/** A label that wraps and shows the text exactly as it is: a step of a recipe. */
+export function prose(label: string, ...classes: string[]): any {
   return new Gtk.Label({
     label,
     wrap: true,

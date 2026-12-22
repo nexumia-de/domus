@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (no trailing period, issue 207)
+
+- **Decided by the agent** ([copy](design.md#copy)): one sentence that stands alone ends without a period in the native apps, in Emptio's web app and in the shared Report a Problem dialog; Culina, Mixtura and Household keep it on the web. Reason: Emptio's texts are short hints and toasts, used by both of its apps; Culina's 334 such texts stand in paragraphs beside each other, where the period parts them.
+
 ## 2026-12-22 (engines import no host package, issue 191)
 
 - **Update**: `npm run boundaries` treats every app's engine (`apps/<app>/packages/engine`) as pure, like materia and the list package: its `src/` may not name `@nexumia-de/hospes` or `@nexumia-de/gjs`, a pure part's `src/` may not leave it by a relative path, and an engine's may not name another package of its own app (`@<app>/app`, `@<app>/linux`). New `scripts/check-boundaries.test.mjs`, which `npm run boundaries` runs first ([development](development.md#boundaries)). The three apps' ESLint rules for the engine forbid the host packages too. No engine imported one.

@@ -16,6 +16,7 @@ import {
   withChoice,
   type ListKey,
 } from '../dish-choices';
+import { withoutPeriod } from '../without-period';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -86,7 +87,7 @@ export function dishFilterRow(ui: Ui, onChange: (next: DishFilter) => void): Dis
   );
   // The web app's line, with the way to staples here: the native app does not mark them itself.
   const needs = new Adw.ActionRow({
-    title: s.browse.noShoppingNeeds,
+    title: withoutPeriod(s.browse.noShoppingNeeds),
     subtitle: t.filter.staplesWhere,
     use_markup: false,
     activatable: false,

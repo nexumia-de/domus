@@ -5,7 +5,7 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { displayName, matchesAnyName } from '@culina/app/core';
-import { clear, column, titled, type Page, type Ui } from './context';
+import { clear, column, statusPage, titled, type Page, type Ui } from './context';
 
 /** Rows drawn for a search: hundreds would slow a phone. */
 const LIMIT = 40;
@@ -82,7 +82,7 @@ export function stockPage(ui: Ui): Page {
     }
     const found = entries.filter((entry) => matchesAnyName(entry, query));
     if (found.length === 0) {
-      body.append(new Adw.StatusPage({ title: t.stock.none, icon_name: 'system-search-symbolic' }));
+      body.append(statusPage({ title: t.stock.none, icon_name: 'system-search-symbolic' }));
       return;
     }
     const group = new Adw.PreferencesGroup();

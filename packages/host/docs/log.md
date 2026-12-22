@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 207)
+
+- **Update**: the single-sentence texts of the Report a Problem dialog (`feedbackEn`, `feedbackDe`: the two failures, the thanks, the text on the clipboard) end without a period, in the web and the native apps ([copy](../../../docs/design.md#copy)). No key changed. Pinned by `packages/gjs/test/texts.test.ts`.
+
 ## 2026-12-22 (one timing for toasts, issue 192)
 
 - **Update**: new export `TOAST_MS` (`src/toast-time.ts`: 5000 ms, 8000 ms with an action) from the main entry, so the native apps' toasts (`packages/gjs`) take the frame's timing without its DOM code; `createToaster` reads its defaults from it. No change of behaviour, other exports unchanged. [Frame](frame.md).

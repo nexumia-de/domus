@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 207)
+
+- **Update**: new export `hasTrailingPeriod` in `@nexumia-de/gjs/periods`; `trailingPeriods` uses it. It knows "Sek." as an abbreviation, and an initial ("E. Smith") no longer counts as the end of a sentence. `test/texts.test.ts` also checks the Report a Problem dialog's texts ([platform](platform.md)).
+
 ## 2026-12-22 (issue 217)
 
 - **Fix** (issue 217): what is wrong when joining or creating a space is readable at 360 px. An error about a field stands whole right above that field, which is marked and focused (new `field-message.ts`); it was a toast of one line that ended in "…" and covered the field. The token row has an apply button of its own: after "This invitation carries no access" nothing on the page could try again. What belongs to no field stays a toast, now with its whole text. **New exports**: `fieldMessage` (`FieldMessage`), `dialogToasts` (`DialogToasts`); no other export changed. New check `npm run interact:messages` (`tooling/interact-messages.mjs`, `src/messages-check.ts`: 13 steps in each language); on 78103081 it fails. `npm run interact` runs it after the check of the rows (`interact:rows`). [Platform](platform.md#around-the-pieces), [tooling](tooling.md#broadway).
