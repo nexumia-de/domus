@@ -33,6 +33,7 @@ function copy(vector: Vector): void {
     date: string;
     ids: string[];
     ingredient_ids?: Record<string, string>;
+    variation?: { name: string };
   };
   let next = 0;
   const result = copyClassic(i.classic, {
@@ -40,6 +41,7 @@ function copy(vector: Vector): void {
     date: i.date,
     newId: () => i.ids[next++] as string,
     ...(i.ingredient_ids === undefined ? {} : { ingredientIds: i.ingredient_ids }),
+    ...(i.variation === undefined ? {} : { variation: i.variation }),
   });
   if (vector.error_code !== undefined) return expectError(result, vector);
   if (!result.ok) throw new Error(`${vector.id}: ${result.error.code}`);

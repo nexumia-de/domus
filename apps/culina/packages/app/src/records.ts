@@ -107,6 +107,8 @@ export interface DishRecord {
   cuisine?: Country;
   /** The cook's correction of the computed characters; the computed set is never stored. */
   characters?: StoredCorrection;
+  /** The shipped dish this is the cook's variation of ("Save as my variation"). */
+  basedOn?: string;
   slots: SlotRecord[];
   /** The assembly: what is done with the fillings; a step uses slots by their key. */
   steps?: Step[];

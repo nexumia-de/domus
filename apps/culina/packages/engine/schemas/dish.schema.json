@@ -56,6 +56,10 @@
         }
       }
     },
+    "basedOn": {
+      "description": "The shipped dish or frame this dish is the cook's variation of, by its id; written by \"Save as my variation\" only. The id of a dish a later build no longer ships is kept and shown nowhere.",
+      "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id"
+    },
     "slots": {
       "type": "array",
       "minItems": 1,
