@@ -1,6 +1,7 @@
 // The list of "Cooking now": one row per ingredient with what in the pan it goes with and when it
 // goes into the pan (issue 20); a tap on a row puts it in the pan. Banded, the rows stand in
 // sections (strong fit, good fit, might work, everything else), each showing a few and a "More".
+import { SECTION_MORE, sectionsOf, type Section } from '../../cooking/sections';
 import type { CookingRow } from '../../cooking/view';
 import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
@@ -42,18 +43,6 @@ const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
   return item;
 };
 
-/** The sections of a banded list, in order; `little` and `none` stand together. */
-export const SECTIONS = ['strong', 'some', 'maybe', 'rest'] as const;
-export type Section = (typeof SECTIONS)[number];
-
-/** The section a band stands in. */
-export const sectionOf = (band: CookingRow['band']): Section =>
-  band === 'little' || band === 'none' ? 'rest' : band;
-
-/** How many rows a section shows at first, and adds with each "More". */
-export const SECTION_ROWS = 8;
-export const SECTION_MORE = 40;
-
 const list = (rows: readonly CookingRow[], on: RowHandlers): HTMLElement => {
   const ul = el('ul', 'rows cooking-list');
   ul.setAttribute('aria-label', t.listLabel);
@@ -80,9 +69,7 @@ export const rowNodes = (
 ): HTMLElement[] => {
   if (!banded) return rows.length === 0 ? [] : [list(rows.slice(0, plain), on)];
   const out: HTMLElement[] = [];
-  for (const section of SECTIONS) {
-    const own = rows.filter((row) => sectionOf(row.band) === section);
-    if (own.length === 0) continue;
+  for (const { section, rows: own } of sectionsOf(rows)) {
     const count = on.shown[section];
     out.push(
       el('h3', 'cooking-section-heading', t.sections[section]),

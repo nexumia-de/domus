@@ -63,6 +63,7 @@ import { combinationRow, questionsBlock, whyBlock } from './classics/framework-b
 import { pointBlock } from './classics/learning-point';
 import { nutritionDetails } from './classics/nutrition-block';
 import { pairingDetails } from './classics/pairing-block';
+import { pairingLinesOf } from '../pairing/goes-with';
 import { ingredientsBlock, methodBlock } from './classics/recipe';
 import { sourceDetails } from './classics/source-block';
 import { insteadFor } from './classics/substitute-block';
@@ -219,11 +220,7 @@ const dishPage = (page: DishPage): HTMLElement => {
     );
     likeHost.replaceChildren(...(like === undefined ? [] : [like]));
     nutrition.draw(dish.nutrition);
-    pairing.draw(
-      [...dish.components.flatMap((c) => c.lines), ...dish.slots].flatMap((line) =>
-        line.ingredient === undefined ? [] : [{ ingredient: line.ingredient, name: line.name }],
-      ),
-    );
+    pairing.draw(pairingLinesOf([...dish.components.flatMap((c) => c.lines), ...dish.slots]));
     // "About this recipe": everything on where the dish comes from, closed, one tap down.
     const wasOpen = sourceHost.querySelector('details')?.open === true;
     const lead = [

@@ -3,7 +3,8 @@
 // is cooked (the session's `dish`: without the alternatives of its slots); a slot with
 // alternatives (a frame: the beans in place of the chicken) has a combo row under the ingredients,
 // and choosing draws the dish again as chosen; the cook page reads the same choice. Nutrition and
-// the handling and substitute notes of the web app are not here (docs/native-linux.md).
+// the handling and substitute notes of the web app are not here (docs/native-linux.md). "Goes
+// with" is above the source, closed (./goes-with.ts).
 import { pickText, type Classic } from '@culina/engine';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
@@ -19,6 +20,7 @@ import {
 } from '@culina/app/core';
 import { barButton, clear, column, text, titled, type Page, type Ui } from './context';
 import { cookPage } from './cook-page';
+import { goesWithGroup } from './goes-with';
 import { lineList } from './lines';
 
 const MAX_PORTIONS = 99;
@@ -94,6 +96,8 @@ export function dishPage(ui: Ui, id: string): Page {
   // A redraw unparents the focused button (GTK 4 then unsets the window's focus): it takes it back.
   stepper.minus.connect('clicked', () => change(portions - 1, stepper.minus));
   stepper.plus.connect('clicked', () => change(portions + 1, stepper.plus));
+
+  const pairing = goesWithGroup(ui);
 
   /** "Choose what goes in": a combo row per slot with alternatives, titled with its role. */
   const fillingGroup = ((): any => {
@@ -268,6 +272,10 @@ export function dishPage(ui: Ui, id: string): Page {
       }
       body.append(method);
     }
+    // "Goes with", closed, above the source, as the first of the web app's closed sections; the
+    // same widget after a redraw, told the lines as chosen.
+    pairing.show([...shown.components.flatMap((c) => c.lines), ...shown.slots]);
+    body.append(pairing.group);
     const foot = new Adw.PreferencesGroup();
     foot.add(sourceGroup(shown));
     body.append(foot);

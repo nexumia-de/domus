@@ -3019,8 +3019,9 @@ and sees every ingredient ranked by how well it fits with it. Reached from
 Cook by one link under the title, "Cooking now" with the line "Tick what is
 in the pan and see what fits." The route is an action of Cook (the
 navigation shows Cook), its own entry in the one back stack; the frame's
-header has the title and the arrow "Back to Cook". It is not in the native
-Linux app (issue 25).
+header has the title and the arrow "Back to Cook". The native Linux app
+has it since 2026-12-22 (issue 25, [native app](native-linux.md#screens)),
+without "This can become" and "Save as dish".
 
 - **The pan.** Chips at the top under "In the pan", each a button that takes
   the ingredient out (its name says "Remove Carrots from the pan"), with a

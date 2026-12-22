@@ -3,8 +3,8 @@
 // I have" (the finder's judgement for complete dishes) and the order "By name" or "Use up first"
 // (the dishes that use a stock item with a use-by date first, in the engine's ranking). Which dishes
 // pass and in which order is the session's `cookView`, the web app's `dishListView`; nothing is
-// judged here. "Stock" in the bottom bar opens the stock; the space and its sync status are
-// the header's subtitle. By name the list stands in the web app's groups (the frames, then by
+// judged here. "Cooking now" and "Stock" in the bottom bar open those pages; the space and its
+// sync status are the header's subtitle. By name the list stands in the web app's groups (the frames, then by
 // course), one preferences group each under its name and count; "Use up first", or one group left,
 // is one list.
 import Adw from 'gi://Adw?version=1';
@@ -22,6 +22,7 @@ import {
 import { groupTitle, rowLine } from '../dish-choices';
 import { barButton, clear, column, text, titled, type Page, type Ui } from './context';
 import { dishFilterRow, type DishFilterRow } from './dish-filter';
+import { cookingNowPage } from './cooking-now-page';
 import { dishPage } from './dish-page';
 import { stockPage } from './stock-page';
 
@@ -45,6 +46,9 @@ export function cookListPage(ui: Ui, menu: any): Page {
   view.add_top_bar(head.header);
   const openStock = (): void => ui.push(stockPage(ui));
   const bar = new Gtk.Box({ spacing: 6, css_classes: ['toolbar'] });
+  // "Cooking now" first, as on the web it is the way in under Cook's title; the stock stays the
+  // suggested action.
+  bar.append(barButton(s.cooking.entry, false, () => ui.push(cookingNowPage(ui))));
   bar.append(barButton(s.cook.tabStock, true, openStock));
   view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
   const page = new Adw.NavigationPage({ title: s.cook.title, tag: 'cook', child: view });

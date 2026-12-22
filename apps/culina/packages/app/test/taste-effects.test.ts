@@ -16,6 +16,7 @@ import { readLinks } from '../src/pairing/load';
 import { stringsDe, stringsEn } from '../src/strings';
 import { NEED_LISTS, TASTE_EFFECTS_TABLE, TASTE_ROWS } from '../src/taste/table';
 import { knownWithoutMeatAndFish, tasteView } from '../src/taste/view';
+import { needText, needsSummary } from '../src/taste/words';
 
 const read = (path: string): unknown =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -283,6 +284,34 @@ test('the words, in English and German', () => {
   expect(stringsEn.taste.basis).toContain('written by an AI model');
   expect(stringsDe.taste.basis).toContain('KI-Modell');
   expect(stringsEn.taste.unknown('My paste')).toContain('My paste');
+});
+
+test('a hint and the fold line in words (taste/words.ts, both shells)', () => {
+  const t = stringsEn.taste;
+  const sour = {
+    effect: 'sour' as const,
+    offers: [
+      { ingredient: 'a', name: 'lime', with: ['carrot', 'coconut oil'] },
+      { ingredient: 'b', name: 'rice vinegar', with: [] },
+      { ingredient: 'c', name: 'yogurt', with: ['carrot'] },
+    ],
+  };
+  expect(needText(sour, t)).toBe(
+    'Flat or heavy? Add something sour: lime (goes with carrot, coconut oil), rice vinegar or yogurt (goes with carrot).',
+  );
+  expect(needText({ ...sour, offers: sour.offers.slice(0, 1) }, t)).toBe(
+    'Flat or heavy? Add something sour: lime (goes with carrot, coconut oil).',
+  );
+  expect(needText({ effect: 'umami', offers: [] }, stringsDe.taste)).toBe(
+    'Dünn? Probiere etwas Herzhaftes.',
+  );
+  const view = {
+    needs: [sour, { effect: 'fresh' as const, offers: [] }],
+    unknown: [],
+    measured: [],
+  };
+  expect(needsSummary(view, t)).toBe('sour, fresh');
+  expect(needsSummary({ ...view, needs: [] }, t)).toBe(t.short.covered);
 });
 
 test('the curated lists of what a pan may still need: every taste, catalogue ingredients, no repeats', () => {
