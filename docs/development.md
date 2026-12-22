@@ -161,9 +161,10 @@ It also fails when a file under `src/` of a pure part names a host
 package (`@nexumia-de/hospes`, `@nexumia-de/gjs`) or leaves that part by
 a relative path; its tests may. The pure parts are `packages/model` and
 `packages/list` (since 2026-11-24) and every app's engine,
-`apps/<app>/packages/engine` (since 2026-12-22). An engine that names a
-package of its own app (`@<app>/app`) is ESLint's job, in the app's
-`eslint.config.js`. `scripts/check-boundaries.test.mjs` runs first.
+`apps/<app>/packages/engine` (since 2026-12-22). An engine's `src/` may
+not name another package of its own app either (`@<app>/app`,
+`@<app>/linux`), since those use the host packages.
+`scripts/check-boundaries.test.mjs` runs first.
 
 ## How the histories were imported
 

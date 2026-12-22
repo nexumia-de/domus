@@ -61,6 +61,16 @@ test('the source of an engine does not leave the engine by a relative path', () 
   assert.equal(why('apps/emptio/packages/engine/test/x.test.ts', '../../app/src/x.ts'), null);
 });
 
+test('the source of an engine names no other package of its own app', () => {
+  const file = 'apps/emptio/packages/engine/src/probe.ts';
+  for (const spec of ['@emptio/app', '@emptio/linux', '@emptio/linux/src/x.ts']) {
+    assert.equal(why(file, spec), `is pure and imports ${spec} of its own app`);
+    assert.equal(why('apps/emptio/packages/engine/test/x.test.ts', spec), null);
+    assert.equal(why('apps/emptio/packages/linux/src/probe.ts', spec), null);
+  }
+  assert.equal(why(file, '@emptio/engine'), null);
+});
+
 test('the parts stay apart', () => {
   const file = 'apps/emptio/packages/app/src/probe.ts';
   assert.equal(why(file, '@culina/engine'), 'imports apps/culina');

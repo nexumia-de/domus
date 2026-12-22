@@ -2,7 +2,7 @@
 
 ## 2026-12-22 (engines import no host package, issue 191)
 
-- **Update**: `npm run boundaries` treats every app's engine (`apps/<app>/packages/engine`) as pure, like materia and the list package: its `src/` may not name `@nexumia-de/hospes` or `@nexumia-de/gjs`, and a pure part's `src/` may not leave it by a relative path. New `scripts/check-boundaries.test.mjs`, which `npm run boundaries` runs first ([development](development.md#boundaries)). The three apps' ESLint rules for the engine forbid the host packages too. No engine imported one.
+- **Update**: `npm run boundaries` treats every app's engine (`apps/<app>/packages/engine`) as pure, like materia and the list package: its `src/` may not name `@nexumia-de/hospes` or `@nexumia-de/gjs`, a pure part's `src/` may not leave it by a relative path, and an engine's may not name another package of its own app (`@<app>/app`, `@<app>/linux`). New `scripts/check-boundaries.test.mjs`, which `npm run boundaries` runs first ([development](development.md#boundaries)). The three apps' ESLint rules for the engine forbid the host packages too. No engine imported one.
 
 ## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
 

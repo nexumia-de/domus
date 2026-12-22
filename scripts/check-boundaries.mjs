@@ -67,7 +67,11 @@ export function problem(file, spec, scopes) {
   }
   for (const { part: app, scope } of scopes) {
     const named = spec === scope || spec.startsWith(`@${scope}/`) || spec.startsWith(`${scope}/`);
-    if (named && app !== part) return `imports ${app}`;
+    if (!named) continue;
+    if (app !== part) return `imports ${app}`;
+    // The app's other packages use the host packages, so they are no way round.
+    const itself = spec === `@${scope}/engine` || spec.startsWith(`@${scope}/engine/`);
+    if (pureSource && !itself) return `is pure and imports ${spec} of its own app`;
   }
   return null;
 }

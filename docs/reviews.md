@@ -29,6 +29,14 @@ were given one part each and reported back.
 - **Findings, left**: a frame and a variation of it with the same filling can both stand in "What it can become" and in today's ideas, since a variation is a dish of its own; an ingredient the notebook holds under another id than the catalogue leaves its slot unknown, so no other option is offered from it.
 - **Not verified by anyone**: a real phone, a screen reader, two tabs, the German texts by a native speaker.
 
+## 2026-12-22: review of pull request 214 (an app's engine imports no host package, issue 191)
+
+- **Written by**: one agent (Claude Code): `scripts/check-boundaries.mjs` with the engines as pure parts, its test, the ESLint rules of the three engines with their purity cases, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 191 and the rules; nine probe imports appended to Emptio's `suggest.ts`, each run through the script and ESLint; `npm run check`.
+- **Findings, fixed**: an engine could still name its app's native package (`@<app>/linux`), which imports the host packages; neither check saw it. The script now refuses every other package of the engine's own app (test 'the source of an engine names no other package of its own app' fails on 5362c2ea; the script's five other tests pass before and after).
+- **Findings, left**: started by an absolute path through a symbolic link, the script takes itself for imported and passes without scanning, as `check-words.mjs` and `check-gtk-classes.mjs` do; `npm run boundaries` is not affected. ESLint's rule does not see a dynamic `import()`; the script does.
+- **Not proven**: the script's tests call `problem` with paths and names; that a real file is scanned was only tried by hand with the probes.
+
 ## 2026-12-22: review of pull request 212 (Culina: "What it can become" on Cooking now, issue 38)
 
 - **Written by**: one agent (Claude Code): `src/dishes/pan-dishes.ts` (the stock made in memory, the finder over own and shipped dishes and every other filling of a frame, the ranking), `src/dishes/fillings.ts` out of "Without shopping", the section on Cooking now, the removal of "This can become", tests, e2e, screenshots and docs.
