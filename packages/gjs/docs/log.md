@@ -3,6 +3,7 @@
 ## 2026-12-17 (issue 193)
 
 - **Update**: `sharedEn.status` and `sharedDe.status` set `locale` (`en-GB`, `de-DE`), the new field of hospes' `StatusWords`, so a sync older than a day shows the local date in words. No other change to an export.
+
 ## 2026-12-17 (issue 131)
 
 - **Fix** (issue 131): `runSmoke` (`tooling/smoke.mjs`) stops a GJS run that has not ended after 120 s (`timeoutMs`, an option for the check of the limit) and fails with "the GJS smoke run did not end"; a run that wrote no spaces file now fails on the file mode instead of throwing. A hung `emptio-linux-check` on pull request 127 ran six hours. No change to an export the apps use. [Smoke](tooling.md#smoke).

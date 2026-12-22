@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (review of pull request 199, issue 193)
+
+- **Tests**: `e2e/scenario.mjs` › 'home: a sync three days ago says the day in words' (A's clock set three days ahead with Playwright's `clock.setFixedTime`, the day expected in this machine's time zone): passes in all four runs (360 and 1200 px, English and German); fails in all four with hospes' old `at.slice(0, 10)` ("In step · 2026-12-22"). Screenshot looked at: German, dark, 360 × 720 (`E2E_SHOTS`, not committed). Chromium only; not proven: a run across midnight, a real device.
+
 ## 2026-12-17 (issue 193)
 
 - **Fix** ([Home](screens.md#home)): a sync older than a day shows the local date in words ("In step · 20 Nov 2026", "Abgeglichen · 20. Nov. 2026") instead of the UTC date in ISO form. Household's copy of `ago` (`src/logic/status.ts`) is gone; `screens/status-view.ts` uses hospes' `ago` with its own time words, which got `locale`. Test: `test/small.test.ts` › 'ago: the shared one of hospes with the words of Household, a date in words in both languages' (fails on 5279b9f, where it says "2026-11-17"). `npm run e2e -w @domus/app` passes (Chromium); no screenshot of a space with an old sync (the browser checks seed none).

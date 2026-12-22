@@ -22,7 +22,8 @@ const words: StatusWords = {
 const at = '2026-11-20T09:00:00.000Z';
 const zone = process.env.TZ;
 afterEach(() => {
-  process.env.TZ = zone;
+  if (zone === undefined) delete process.env.TZ;
+  else process.env.TZ = zone;
 });
 
 test('the age is just now, minutes, hours, then the date', () => {

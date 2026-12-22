@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 199 (the date of an old sync, issue 193)
+
+- **Written by**: one agent (Claude Code): hospes' `ago` with the local day in words and `locale` in `StatusWords`, `AgoWords`, the words of every app and of `@nexumia-de/gjs`, Household without its copy of `ago`, the tests and docs. A first review by another agent approved it with one nit.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 193 and the rules; a code review (one forked reviewer, each finding checked); `npm run check`; `npm run e2e -w @domus/app` with the screenshots; the new browser check run against the old `ago`.
+- **Findings, fixed**: `docs/log.md` of hospes and gjs failed Prettier (no blank line before the next heading), so `npm run check` and CI's `host-check` and `gjs-check` were red although the pull request said green. The test's `afterEach` set `TZ` to the text "undefined" when it was unset. No browser check showed an old sync: added 'home: a sync three days ago says the day in words' to Household's e2e (fails in all four runs with the old `ago`, passes after). Log entries for Emptio, Culina and Mixtura, whose words changed.
+- **Findings, left**: `ago` reads the device's time zone from `Intl`'s default instead of an option (hospes rule "no global is read where an option could carry it"); kept, because the device's zone is what every caller wants and the test pins it with `TZ`.
+- **Not verified by anyone**: the ICU data of the GNOME runtime (native apps), a real device or time zone change, Culina's and Emptio's screens with an old sync, a run across midnight.
+
 ## 2026-12-07: review of pull request 166 (one word for one thing: space and stock, issue 100)
 
 - **Written by**: one agent (Claude Code): the glossary under [words](design.md#words), `scripts/check-words.mjs` in `npm run check` and CI's `root-checks`, German "Space" → "Raum" in Emptio, Culina, Mixtura's native app and `packages/gjs`, Culina's "What is there" → "Stock" and "Tick what you have", Mixtura's "Makeable" → "Can make" and "at hand" → "in stock", the e2e scripts, docs and screenshots.

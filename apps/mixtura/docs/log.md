@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-17 (issue 193)
+
+- **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). English only on the web (`strings.ts`); the native app's words are `@nexumia-de/gjs`' texts. No test of its own (hospes' tests cover `ago`).
+
 ## 2026-12-17 (issue 123)
 
 - **Tests**: `test/tasting.test.ts`, `loaded()` waited a fixed 20 ms for the tasting read it started, the pattern that failed the stock tests on a busy machine (issue 80). It now waits for that read: the read bumps `stockRev` when it is done, and `loaded()` subscribes to the store before it starts the read. (Waiting for `ready` would pass at once, as a re-read keeps showing the previous state.) With the read slowed by 50 ms (a sleep put into `load()` for the run only), on 5279b9f four of the eight tests fail (the four that call `loaded()` after a write) and with the new wait all eight pass; the other four pass before and after. Under 12 busy loops on 4 CPUs the file passed 12 of 12 runs with the old wait too and 12 of 12 with the new one: the failure was not reproduced by load alone. No change to the app.
