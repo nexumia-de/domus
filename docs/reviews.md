@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 209 (Shopping List: recognised words, issues 163 and 202)
+
+- **Written by**: one agent (Claude Code): the household's words in the list package (`categoryWordsOf`, `recognise`, rule 4), Emptio's Recognised words page on the web and natively, Culina's hand-over and KitchenOwl's items with the words, the native Categories page under libadwaita 1.5 (issue 202), tests, vectors, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against both issues and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:list`, `check:emptio`, the root format, boundary and word checks; `npm run e2e -w emptio` (423 checks); `npm run smoke` and `npm run interact -w @emptio/linux` (49 checks, libadwaita 1.5 in Broadway); the Words page retaken at 360 × 720 (English light, German dark) and looked at.
+- **Findings, fixed**: the new CSS block had cut `.category-name .tag` in two (the Hidden tag lost its override); a rename or hide of a category that lost a word to another took the word back (the whole record's `updatedAt` decides); a word in a record that is no category counted but was listed nowhere; Undo of a removal took a word back from a category another device gave it meanwhile; natively a double tap on Add wrote twice and also closed Recognised words. Three tests in Emptio's `test/words.test.ts` fail on 152dc0a9 and pass after.
+- **Findings, left**: `setWord` writes over a starting category's record that is no category value (`hidden: false`), as `changeCategory` already did before; such a record only comes from a foreign writer.
+- **Not verified by anyone**: a phone, a screen reader, two real devices, the German texts by a native speaker, the pages under the Flatpak's libadwaita.
+
 ## 2026-12-22: review of pull request 199 (the date of an old sync, issue 193)
 
 - **Written by**: one agent (Claude Code): hospes' `ago` with the local day in words and `locale` in `StatusWords`, `AgoWords`, the words of every app and of `@nexumia-de/gjs`, Household without its copy of `ago`, the tests and docs. A first review by another agent approved it with one nit.
