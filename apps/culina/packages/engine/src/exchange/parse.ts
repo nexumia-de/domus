@@ -48,6 +48,8 @@ export const EXPORT_MIGRATIONS: readonly ExportMigration[] = [
         ? { ...file, cooked: file.cooked.map((r) => cookedRecordOfVersion6(r)) }
         : file,
   },
+  // 6 -> 7 lets a dish say what it is `basedOn`; no dish of version 6 has it, so nothing changes.
+  { from: 6, to: 7, migrate: (file) => file },
 ];
 
 export interface ParseOptions {

@@ -168,6 +168,17 @@ export const classicsStringsDe: typeof classicsStrings = {
   keepCannot: (names: string): string =>
     `Dieses Gericht lässt sich noch nicht übernehmen: Das Notizbuch kennt ${names} nicht. Das Rezept bleibt hier zum Kochen.`,
   keepProblem: 'Das Gericht ließ sich diesmal nicht übernehmen. Das Rezept ist unverändert.',
+  variation: {
+    save: 'Als meine Variante speichern',
+    nameLabel: 'Name deiner Variante',
+    name: (dish: string, options: string): string => `${dish} (${options})`,
+    confirm: 'Speichern',
+    cancel: 'Abbrechen',
+    needsName: 'Gib ihr einen Namen, um sie zu speichern.',
+    saved: (name: string): string => `${name} in deinem Notizbuch gespeichert`,
+    heading: 'Meine Varianten',
+    basedOn: 'Beruht auf:',
+  },
   backToRecipe: 'Zurück zum Rezept',
   // Settings
   skillsHeading: 'Techniken, die du als gelernt markiert hast',

@@ -190,14 +190,18 @@ describe('worked out in steps', () => {
     expect(steps(input).count - once).toBe(Math.ceil(asked / STEP) - 1);
   });
 
-  test('the steps give the list of one pass, in its order, for long lists too', () => {
-    for (const pan of [OWNERS_PAN, [CARROT, ONION], [TOMATO, BARLEY, CUCUMBER]]) {
-      const input = inputOf(pan);
-      const one = steps(input, Infinity).found;
-      expect(one.length).toBeGreaterThan(5);
-      expect(steps(input).found).toEqual(one);
-      expect(finished(panDishesSteps(input, 5))).toEqual(one.slice(0, 5));
-    }
+  // One test per pan: each runs the finder over every dish three times, and all pans in one test
+  // passed the time limit of a test on a busy runner.
+  test.each([
+    ['the pan of the issue', OWNERS_PAN],
+    ['carrot and onion', [CARROT, ONION]],
+    ['tomato, barley and cucumber', [TOMATO, BARLEY, CUCUMBER]],
+  ])('the steps give the list of one pass, in its order, for long lists too: %s', (_name, pan) => {
+    const input = inputOf(pan);
+    const one = steps(input, Infinity).found;
+    expect(one.length).toBeGreaterThan(5);
+    expect(steps(input).found).toEqual(one);
+    expect(finished(panDishesSteps(input, 5))).toEqual(one.slice(0, 5));
   });
 });
 

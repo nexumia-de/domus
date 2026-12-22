@@ -93,6 +93,12 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
       const why = entry.favourite === true ? 'favourite' : liked(entry) ? 'good' : 'own';
       return { rank: liked(entry) ? 0 : 1, idea: { kind: 'proven', entry, why, daysAgo: n } };
     }
+    const other = input.optionOf?.(entry);
+    if (other !== undefined)
+      return {
+        rank: 2,
+        idea: { kind: 'close', entry, like: other.like, shared: [], option: other.option },
+      };
     if (n === undefined) {
       const near = closeOf(entry);
       if (near !== undefined) return { rank: 2, idea: { kind: 'close', entry, ...near } };

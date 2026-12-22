@@ -173,6 +173,19 @@ export const classicsStrings = {
     `This dish cannot be kept yet: the notebook does not know ${names}. The recipe stays here to cook.`,
   keepProblem: 'The dish could not be kept this time. The recipe is unchanged.',
   backToRecipe: 'Back to the recipe',
+  // My variation: the dish with the chosen fillings saved under a name, linked to the shipped dish.
+  variation: {
+    save: 'Save as my variation',
+    nameLabel: 'Name of your variation',
+    /** The dish and what the cook chose for it. */
+    name: (dish: string, options: string): string => `${dish} (${options})`,
+    confirm: 'Save',
+    cancel: 'Cancel',
+    needsName: 'Give it a name to save it.',
+    saved: (name: string): string => `Saved ${name} in your notebook`,
+    heading: 'My variations',
+    basedOn: 'Based on:',
+  },
   // Settings
   skillsHeading: 'Skills you marked as learned',
   skillsNone: 'None yet. Mark a technique with “I know this” while cooking.',

@@ -47,6 +47,7 @@ import { learningPoint } from './learning-point.mjs';
 import { kitParts } from './kit-parts.mjs';
 import { listPlace } from './list-place.mjs';
 import { mealPrep } from './meal-prep.mjs';
+import { myVariation } from './my-variation.mjs';
 import { navigation } from './navigation.mjs';
 import { ratios } from './ratios.mjs';
 import { serve } from './serve.mjs';
@@ -97,6 +98,7 @@ try {
   await kitParts(browser, server);
   await frameChoice(browser, server);
   await grainSalad(browser, server);
+  await myVariation(browser, server);
   await frameTexts(browser, server);
   await handOver(browser, server);
   await cookGroups(browser, server);

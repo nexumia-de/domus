@@ -20,6 +20,11 @@ export interface CopyOptions {
   newId: () => string;
   /** Notebook ingredient id per catalogue id, where the ingredient was adopted under another id. */
   ingredientIds?: Readonly<Record<string, string>>;
+  /**
+   * Makes the copy the cook's own variation: the dish has the name the cook gave and says which
+   * shipped dish it is based on (`basedOn`).
+   */
+  variation?: { name: string };
 }
 
 /** Where a copy came from; stored as the vendor field `x-origin`. */
@@ -61,6 +66,8 @@ export interface CopiedDish {
   course: Course;
   /** The classic's country. */
   cuisine: Country;
+  /** The classic's id, on a variation only (`CopyOptions.variation`). */
+  basedOn?: string;
   slots: { role: string; ref: ComponentRef; amount?: Amount; optional?: boolean }[];
   note?: string;
   version: Version;
@@ -107,8 +114,8 @@ const noteOf = (
  * reads it); component references point at the new ids. A line keeps the source's wording as a note
  * `(1 Pfund)` and a range as `(2-3 g)`. The dish keeps the classic's course, and its country as
  * the cuisine. The source is named in the version's `change` and in
- * `x-origin`. A classic that still has a `wanted` line cannot be copied: the notebook has no
- * ingredient for it.
+ * `x-origin`. A variation has the cook's name and `basedOn` as well. A classic that still has a
+ * `wanted` line cannot be copied: the notebook has no ingredient for it.
  *
  * @param classic - A classic that passed `validateClassic`.
  * @param options - Portions, language, the day and the id source.
@@ -192,10 +199,11 @@ export function copyClassic(classic: Classic, options: CopyOptions): CopyResult 
   const dishId = options.newId();
   const dish: CopiedDish = {
     id: dishId,
-    name: derived.dish.name,
+    name: options.variation?.name ?? derived.dish.name,
     portions: derived.dish.portions,
     course: classic.course,
     cuisine: classic.country,
+    ...(options.variation === undefined ? {} : { basedOn: classic.id }),
     // A dish of the notebook reads a slot's amount per portion; the derived amount is for all of
     // them (until 2026-11-24 it was stored as it is, so a kept slot counted `portions` times).
     slots: derived.dish.slots.map((s: DerivedSlot) => ({
