@@ -93,7 +93,20 @@ data of the checks and for tests; it is a separate entry
   with Undo, the web frame's timing (`TOAST_MS` of the host package, one
   constant for both). The text is never read as markup. A toast that comes
   while another shows waits for it, which is libadwaita's rule; the web
-  frame replaces the old one.
+  frame replaces the old one. `dialogToasts(dialog)` is for a preferences
+  dialog: `say(text)` shows the whole text on as many lines as it needs
+  (a toast's own title has one line and ends in "…" at 360 px, issue 217)
+  for 8 s, a new one replaces the old one, and `dismiss()` takes it away.
+  Only for what belongs to no field.
+- **`field-message.ts`** (GTK): `fieldMessage(field)`, what is wrong with a
+  text field, said at the field: `line` is a row for the group right above
+  the field, `say(text)` shows it whole, marks the field (`error`, and
+  invalid for a screen reader), focuses it and scrolls both into view;
+  typing into the field or `clear()` takes it away. Not a toast, because a
+  toast covered the very field at the bottom of the page. `say` returns
+  false and says nothing when the field is not on the screen (the page was
+  left while the storage was asked, the other storage was chosen); the caller
+  then says it in a toast.
 - **`app-menu.ts`** (GTK): `installAppMenu(application, options)` returns the
   main menu and adds its actions: the app's own `entries` (Emptio's Sync Now
   with Ctrl+R and Categories), Preferences, Report a Problem and About. The
@@ -106,9 +119,11 @@ data of the checks and for tests; it is a separate entry
   file at once (Mixtura's units), and `styleRow({ texts, prefs, key })`,
   Follow System, Light or Dark, drawn at once.
 - **`join-group.ts`** (GTK): `joinGroup(options)`, the preferences' Join a
-  Space group: the link with its apply button and the token. An error is a
-  toast in the dialog; a joined space closes the dialog, is shown and said
-  in the window.
+  Space group: the link and the token, each with an apply button that joins
+  (the link's own goes once it is used, so a token entered afterwards needs
+  one). An error is said at the field to change (`field-message.ts`), and
+  what the token field says goes when the link changes; a
+  joined space closes the dialog, is shown and said in the window.
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
   stylesheet (its accent colour and the 44 px controls).
@@ -278,9 +293,17 @@ No phone was used.
   the accent) show that, under libadwaita 1.7 in Broadway.
 - `test/choice.test.ts`: `choiceOf` with a known choice, none and an
   unknown one.
-- `toasts.ts`, `app-menu.ts`, `choice-row.ts` and `join-group.ts` have no
-  test of their own: the apps' interaction checks use the toast with Undo and
-  open Preferences and About through their actions.
+- `createToasts`, `app-menu.ts` and `choice-row.ts` have no test of their
+  own: the apps' interaction checks use the toast with Undo and open
+  Preferences and About through their actions.
+- `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
+  Create a Space page are checked by `tooling/interact-messages.mjs`
+  ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under
+  libadwaita 1.5: each message is whole and in view, its field marked and
+  focused, a token applied from its own row joins the space, and an answer
+  about the token that comes after its page was left is a toast. Not the
+  on-screen keyboard, a screen reader or a real phone; the look at GitHub
+  is a fake that refuses.
 - `keepFocusOff` is checked by Emptio's interaction check: a key typed
   on the opened entry page goes into no field (fails without it: the
   name became "x").

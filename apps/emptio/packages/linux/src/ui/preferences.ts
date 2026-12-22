@@ -5,7 +5,7 @@
 import Adw from 'gi://Adw?version=1';
 import type { Store } from '@nexumia-de/hospes';
 import { KEYS, statusText } from '@emptio/app/core';
-import { joinGroup, spacesGroup, styleRow, type CreateDeps } from '@nexumia-de/gjs';
+import { dialogToasts, joinGroup, spacesGroup, styleRow, type CreateDeps } from '@nexumia-de/gjs';
 import type { Ui } from './context';
 import { kitchenowlGroup } from './kitchenowl-group';
 
@@ -39,10 +39,11 @@ export function showPreferences(ui: Ui, store: Store, setup: CreateDeps): void {
     subtitle: ui.t.settings.autoSyncHint,
     active: app.autoSync(),
   });
+  const { say } = dialogToasts(dialog);
   auto.connect('notify::active', () => {
     if (auto.get_active() === app.autoSync()) return;
     if (!app.setAutoSync(auto.get_active())) {
-      dialog.add_toast(new Adw.Toast({ title: ui.t.settings.notKept }));
+      say(ui.t.settings.notKept);
     }
   });
   syncing.add(auto);
