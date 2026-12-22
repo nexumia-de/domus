@@ -17,7 +17,7 @@ export const nativeEn: NativeStrings = {
   categories: { hidden: 'Hidden', add: 'Add Category' },
   spacesIntro:
     'A space is a household, or this device alone. Each space has its own list. A space can be created here; it is shared from the Household app in a browser, and this app joins one by its invitation link.',
-  comments: 'The household’s shopping list with priorities, kept on this device.',
+  comments: 'The household’s shopping list with priorities, kept on this device',
 };
 
 export const nativeDe: NativeStrings = {
@@ -26,5 +26,5 @@ export const nativeDe: NativeStrings = {
   categories: { hidden: 'Ausgeblendet', add: 'Kategorie hinzufügen' },
   spacesIntro:
     'Ein Raum ist ein Haushalt oder dieses Gerät allein. Jeder Raum hat seine eigene Liste. Ein Raum kann hier angelegt werden; geteilt wird er in der App Haushalt im Browser, und diese App tritt einem über seinen Einladungslink bei.',
-  comments: 'Die Einkaufsliste des Haushalts mit Dringlichkeit, auf diesem Gerät gespeichert.',
+  comments: 'Die Einkaufsliste des Haushalts mit Dringlichkeit, auf diesem Gerät gespeichert',
 };

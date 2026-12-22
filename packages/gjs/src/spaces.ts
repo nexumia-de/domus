@@ -124,7 +124,7 @@ function createPage(o: SpacesGroupOptions): any {
   const button = new Gtk.Button({
     label: c.button,
     hexpand: true,
-    css_classes: ['pill', 'suggested-action', o.targetClass],
+    css_classes: ['suggested-action', o.targetClass],
   });
   const bar = new Gtk.Box({ css_classes: ['toolbar'] });
   bar.append(button);

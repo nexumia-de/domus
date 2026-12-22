@@ -1,5 +1,6 @@
 // The shared texts: both languages have every key, and the words around a count read right.
 import { expect, test } from 'vitest';
+import { trailingPeriods } from '../src/periods';
 import { sharedDe, sharedEn } from '../src/texts';
 
 const keys = (value: unknown, prefix = ''): string[] =>
@@ -12,8 +13,26 @@ test('English and German have the same keys', () => {
 });
 
 test('the functions take the same arguments in both languages', () => {
-  expect(sharedEn.join.joined('Home')).toBe('Joined Home.');
-  expect(sharedDe.join.joined('Zuhause')).toBe('Zuhause beigetreten.');
+  expect(sharedEn.join.joined('Home')).toBe('Joined Home');
+  expect(sharedDe.join.joined('Zuhause')).toBe('Zuhause beigetreten');
   expect(sharedEn.status.minutes(5)).toBe('5 min ago');
   expect(sharedDe.status.minutes(5)).toBe('vor 5 Min.');
+});
+
+test('no text of one sentence ends with a period (P8); "Min." and "Std." are abbreviations', () => {
+  expect(trailingPeriods(sharedEn)).toEqual([]);
+  expect(trailingPeriods(sharedDe)).toEqual([]);
+});
+
+test('trailingPeriods finds one sentence with a period, also from a function, and nothing else', () => {
+  const texts = {
+    toast: (name: string) => `Joined ${name}.`,
+    hint: 'Try another word.',
+    two: 'A space is a household. Each has its own list.',
+    notice: 'Ingredients: USDA.\n\nDishes follow their sources.',
+    title: 'Try Again',
+    more: 'Wait…',
+    ago: (n: number) => `vor ${n} Min.`,
+  };
+  expect(trailingPeriods(texts)).toEqual(['toast', 'hint']);
 });

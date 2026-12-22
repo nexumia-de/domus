@@ -1,4 +1,5 @@
 // The texts of the native app: German has every text English has, no more.
+import { trailingPeriods } from '@nexumia-de/gjs/periods';
 import { expect, test } from 'vitest';
 import { textsDe, textsEn } from '../src/strings';
 
@@ -29,4 +30,9 @@ test('texts with a number or a name give the same placeholders in both languages
   expect(textsDe.stock.ticked('Milch')).toContain('Milch');
   expect(textsEn.dishes(1)).toBe('1 dish');
   expect(textsDe.dishes(12)).toBe('12 Gerichte');
+});
+
+test('no text of one sentence ends with a period (P8)', () => {
+  expect(trailingPeriods(textsEn)).toEqual([]);
+  expect(trailingPeriods(textsDe)).toEqual([]);
 });

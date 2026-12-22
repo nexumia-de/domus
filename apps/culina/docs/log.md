@@ -68,6 +68,12 @@
 - **Changed checks on purpose**: `router-cook`, `router`, `strings`, `classics-view` tests (the navigation and the route list); e2e `navigation`, `smoke`, `cook`, `dish-browse`, `classics`, `classics-finder`, `cook-groups`, `german`, `staples`, `variety` and others moved from `#/cook` (the list) to `#/browse`; the checks of the origin line and the season basis now read the disclosure. None was skipped or loosened.
 - **Left**: the time band on a card (no data), the native Linux app keeps its own navigation, German "Meins" and the screenshots of the changed screens were not all taken again.
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
+- **Review fix** (pull request 200, native app): the single-sentence texts of `src/strings.ts` (the stock toasts and hints, the failure texts) have no trailing period (P8). New test in `test/strings.test.ts` (`trailingPeriods` of `@nexumia-de/gjs/periods`): on b25cd2c3 it fails, with the fix it and the other 31 tests pass.
+- **Review fix** (pull request 200, `scripts/interact.mjs`): "with nothing ticked, Stock in the bar opens the stock" failed after the pill went, although the stock page opens (screenshot `22-empty-tick-what`): the plain bar button covers fewer rows of the compared area, so the change fell from 0.1135 (main, 9ecbce27) to 0.099, under its 0.1. It now needs 0.05, as the other page-opening steps. On main and here "a dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" fail too: `FIRST_DISH` is stale since the list got its groups (not caused here).
+
 ## 2026-12-17 (issue 193)
 
 - **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). Words in `strings-stock.ts` and `de/strings-stock.ts`; no test of its own (hospes' tests cover `ago`).

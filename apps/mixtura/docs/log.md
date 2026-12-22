@@ -8,6 +8,11 @@
 
 - **Tests**: `test/tasting.test.ts`, `loaded()` waited a fixed 20 ms for the tasting read it started, the pattern that failed the stock tests on a busy machine (issue 80). It now waits for that read: the read bumps `stockRev` when it is done, and `loaded()` subscribes to the store before it starts the read. (Waiting for `ready` would pass at once, as a re-read keeps showing the previous state.) With the read slowed by 50 ms (a sleep put into `load()` for the run only), on 5279b9f four of the eight tests fail (the four that call `loaded()` after a write) and with the new wait all eight pass; the other four pass before and after. Under 12 busy loops on 4 CPUs the file passed 12 of 12 runs with the old wait too and 12 of 12 with the new one: the failure was not reproduced by load alone. No change to the app.
 
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the hint below "No drink matches" and "No bottle matches" reads "Try another word" / "Ein anderes Wort versuchen" without a trailing period (toolkit design P8); `dim-label` is `dimmed` (libadwaita 1.7) on the drink and bottles pages.
+- **Review fix** (pull request 200, native app): every other single-sentence text of `src/strings.ts` (the drink page's notes and stock lines, "Cleared n marks", the failure texts) has no trailing period either (P8). New test in `test/strings.test.ts` (`trailingPeriods`): on b25cd2c3 it fails, with the fix it and the other 13 tests pass.
+
 ## 2026-12-07 (issue 100)
 
 - **Update** ([words](../../../docs/design.md#words)): "Can make" instead of "Makeable" (the tags, the filter chip "Can make now", the Stock summary "12 drinks you can make now", "Show drinks you can make", Buy Next's "nothing to unlock"); the spec screen's stock panel is "Stock" (was "What you have"); batches are "in stock" (was "at hand"). Native: "Bottles in stock", "Nothing in stock yet", "3 of 40 in stock", German "im Vorrat" (was "im Haus"), and "Raum" for "Space"; the list keeps its name "Bottles". Texts in [ui-strings](ui-strings.md), [browse](screens-browse.md), [stock](screens-stock-settings.md), [design](design.md), [native app](native-linux.md); e2e scripts and `test/stock-panel-vm.test.ts` follow.

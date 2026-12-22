@@ -55,6 +55,7 @@ From the root:
 | `npm run format:check`  | Prettier on the root files (not `apps/`, not `packages/`)                                                              |
 | `npm run boundaries`    | no app imports another app, no shared package imports an app, no pure package (`model`, `list`) imports a host package |
 | `npm run words`         | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                          |
+| `npm run gtk-classes`   | no native source (`apps/<app>/packages/linux/src`, `packages/gjs/src`) uses a GTK style class libadwaita deprecated    |
 | `npm run check:model`   | materia: format, lint, typecheck, tests, build                                                                         |
 | `npm run check:host`    | hospes: format, lint, typecheck, tests                                                                                 |
 | `npm run check:list`    | the list package: format, lint, typecheck, tests                                                                       |
@@ -134,6 +135,16 @@ not read Markdown, the e2e scripts or the shipped content (dishes,
 drinks), and it cannot tell a word that names the same thing in another
 way; the table holds only the spellings found so far. On `main` before
 issue 100 it listed 53 texts; after it, none.
+
+### GTK classes
+
+`scripts/check-gtk-classes.mjs` reads the sources of the native apps and
+of `packages/gjs/src` for a style class libadwaita deprecated, named as
+a quoted string (`'dim-label'`, use `'dimmed'`). The table `DEPRECATED`
+holds only the classes found so far; `scripts/check-gtk-classes.test.mjs`
+runs first. On `main` before issue 188 it listed 14; after it, none. It
+does not see a class built from parts, and it does not check where a
+class is used (a `pill` in a bottom bar is the design review's job).
 
 ### Boundaries
 

@@ -111,12 +111,11 @@ export function drinkPage(ui: Ui, specId: string): Page {
       figure(t.drink.volume, amountText({ amount: side.volumeMl, unit: 'ml' }, ui.units())),
     );
     body.append(shownFigures);
-    if (!acidKnown) body.append(note(t.drink.acidNotKnown, ['dim-label', 'caption']));
-    if (f.excluded.length > 0) body.append(note(t.drink.notCounted, ['dim-label', 'caption']));
-    if (f.estimated) body.append(note(t.drink.estimated, ['dim-label', 'caption']));
+    if (!acidKnown) body.append(note(t.drink.acidNotKnown, ['dimmed', 'caption']));
+    if (f.excluded.length > 0) body.append(note(t.drink.notCounted, ['dimmed', 'caption']));
+    if (f.estimated) body.append(note(t.drink.estimated, ['dimmed', 'caption']));
   }
-  if (spec.source?.name)
-    body.append(note(t.drink.source(spec.source.name), ['dim-label', 'caption']));
+  if (spec.source?.name) body.append(note(t.drink.source(spec.source.name), ['dimmed', 'caption']));
 
   view.set_content(
     new Gtk.ScrolledWindow({

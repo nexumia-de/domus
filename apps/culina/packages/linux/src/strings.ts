@@ -53,10 +53,10 @@ export const textsEn: Texts = {
     search: 'Search ingredients',
     atHand: (n) => `${n} in stock`,
     hint: 'Search by name and switch on what is in the kitchen. A switch is saved at once.',
-    none: 'No ingredient has that name.',
+    none: 'No ingredient has that name',
     more: (n) => `${n} more match. Narrow the search.`,
-    ticked: (name) => `${name} is in stock.`,
-    unticked: (name) => `${name} is no longer in stock.`,
+    ticked: (name) => `${name} is in stock`,
+    unticked: (name) => `${name} is no longer in stock`,
     undo: 'Undo',
   },
   preferencesText: {
@@ -65,12 +65,12 @@ export const textsEn: Texts = {
   },
   filter: {
     staplesWhere:
-      'Staples are set up in the web app under “Your staples” and come here through a shared space.',
+      'Staples are set up in the web app under “Your staples” and come here through a shared space',
   },
   failure: {
     ...sharedEn.failure,
-    store: 'The data on this device could not be read.',
-    content: 'The built-in dish data is damaged.',
+    store: 'The data on this device could not be read',
+    content: 'The built-in dish data is damaged',
   },
   about: {
     comments: 'Classic dishes step by step, and what you can cook. Kept on this device.',
@@ -102,10 +102,10 @@ export const textsDe: Texts = {
     search: 'Zutaten suchen',
     atHand: (n) => `${n} im Vorrat`,
     hint: 'Nach dem Namen suchen und anschalten, was in der Küche ist. Ein Schalter wird sofort gespeichert.',
-    none: 'Keine Zutat hat diesen Namen.',
+    none: 'Keine Zutat hat diesen Namen',
     more: (n) => `${n} weitere passen. Die Suche eingrenzen.`,
-    ticked: (name) => `${name} ist im Vorrat.`,
-    unticked: (name) => `${name} ist nicht mehr im Vorrat.`,
+    ticked: (name) => `${name} ist im Vorrat`,
+    unticked: (name) => `${name} ist nicht mehr im Vorrat`,
     undo: 'Rückgängig',
   },
   preferencesText: {
@@ -114,12 +114,12 @@ export const textsDe: Texts = {
   },
   filter: {
     staplesWhere:
-      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Raum hierher.',
+      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Raum hierher',
   },
   failure: {
     ...sharedDe.failure,
-    store: 'Die Daten auf diesem Gerät konnten nicht gelesen werden.',
-    content: 'Die eingebauten Gerichtedaten sind beschädigt.',
+    store: 'Die Daten auf diesem Gerät konnten nicht gelesen werden',
+    content: 'Die eingebauten Gerichtedaten sind beschädigt',
   },
   about: {
     comments:
