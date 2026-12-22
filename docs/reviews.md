@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 213 (Culina: "Save as my variation", issue 70)
+
+- **Written by**: one agent (Claude Code): `basedOn` in the dish record and export format 7, the form and "My variations" on the shipped page, "Based on" on the own dish, the second source of "New, but close", tests, e2e, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, alone: the diff against issue 70 and the rules; the parts of `npm run check:culina`, `boundaries` and `words`; all 56 browser scripts (3164 checks, in three parallel parts against one build); a notebook written by the released culina-v0.3.0 in Chromium, then opened by this build on the same address: the stored rows are identical and open, its version 6 file imports, two presses of Enter save one variation, and v0.3.0 refuses the version 7 file and changes nothing; the committed screenshots looked at (four of six).
+- **Findings, fixed**: `culina-check` was red on 614fefcc: `test/pan-dishes.test.ts` › "the steps give the list of one pass …" (from pull request 212) ran three pans in one test and passed the 5 s limit on the runner; one test per pan now, same assertions. The empty status line of the form was `display: none`, so a screen reader could miss its first message; no test pins this.
+- **Findings, left**: a frame and a variation of it with the same filling can both stand in "What it can become" and in today's ideas, since a variation is a dish of its own; an ingredient the notebook holds under another id than the catalogue leaves its slot unknown, so no other option is offered from it.
+- **Not verified by anyone**: a real phone, a screen reader, two tabs, the German texts by a native speaker.
+
 ## 2026-12-22: review of pull request 212 (Culina: "What it can become" on Cooking now, issue 38)
 
 - **Written by**: one agent (Claude Code): `src/dishes/pan-dishes.ts` (the stock made in memory, the finder over own and shipped dishes and every other filling of a frame, the ranking), `src/dishes/fillings.ts` out of "Without shopping", the section on Cooking now, the removal of "This can become", tests, e2e, screenshots and docs.
