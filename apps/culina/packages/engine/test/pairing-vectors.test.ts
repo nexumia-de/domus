@@ -36,11 +36,13 @@ describe('pairing vectors', () => {
             ),
           ).toEqual(vector.expected?.pairings);
         case 'pairing_fit': {
-          const pairs = (i.proven ?? []) as [string, string][];
-          const proven = (candidate: string, inPan: string): boolean =>
-            pairs.some(
+          const pairs = (i.proven ?? []) as [string, string, number?][];
+          const proven = (candidate: string, inPan: string): boolean | number => {
+            const pair = pairs.find(
               ([x, y]) => (x === candidate && y === inPan) || (x === inPan && y === candidate),
             );
+            return pair === undefined ? false : (pair[2] ?? true);
+          };
           return expect(
             pairingFit(i.pan as FitItem[], i.candidates as FitItem[], i.data as PairingData, {
               ...((i.options ?? {}) as FitOptions),

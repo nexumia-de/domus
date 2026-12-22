@@ -1,8 +1,13 @@
 # Log
 
+## 2026-12-22 (pull request 183)
+
+- **Update**: `@noble/hashes` 2.4.0 to 2.5.0 (HKDF-SHA-256 in `subtle.ts`; its SHA-256 was rewritten for speed). The documents now also name `@noble/ciphers` 2.5.0, which pull request 182 had brought in without them. Licence texts unchanged (MIT). No change to an export. [Dependencies](dependencies.md).
+
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188): the button of the Create Space page (`spaces.ts`) and the two buttons of the Report a Problem dialog's bottom bar (`report-dialog.ts`) are no longer pills (toolkit adaptive rule 10); their size class keeps them 44 px high. No change to an export.
+
 ## 2026-12-17 (issue 131)
 
 - **Fix** (issue 131): `runSmoke` (`tooling/smoke.mjs`) stops a GJS run that has not ended after 120 s (`timeoutMs`, an option for the check of the limit) and fails with "the GJS smoke run did not end"; a run that wrote no spaces file now fails on the file mode instead of throwing. A hung `emptio-linux-check` on pull request 127 ran six hours. No change to an export the apps use. [Smoke](tooling.md#smoke).

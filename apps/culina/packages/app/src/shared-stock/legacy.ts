@@ -104,6 +104,9 @@ export async function moveLegacyStock(options: {
     } catch {
       return { ok: false, reason: 'write' };
     }
+    // The space was left meanwhile (in another tab): the shared database dropped the write, so
+    // Culina keeps its items and tries again at the next start.
+    if (!(await shared.getSpace(spaceId))) return { ok: false, reason: 'write' };
   }
   // Tombstones of removed items are cleared too: nothing of the stock stays in Culina's database.
   const cleared = await own.clearKind('stock');

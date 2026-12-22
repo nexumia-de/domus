@@ -178,7 +178,7 @@ const run = async (browser, server, lang, width) => {
   await stockEggs(page, 4);
 
   // Reached by the app's own navigation: the Cook list, then the dish's row.
-  await load(page, server.origin, 'cook');
+  await load(page, server.origin, 'browse');
   await page.locator('.dish-rows .dish-row').first().waitFor();
   await page.locator('.dish-rows .dish-row', { hasText: t.dish }).first().click();
   await page.getByRole('heading', { level: 1, name: new RegExp(`^${t.dish}`) }).waitFor();

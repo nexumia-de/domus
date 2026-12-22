@@ -13,7 +13,7 @@ export const kitParts = async (browser, server) => {
   });
   const problems = watch(context, server.origin);
   const page = await context.newPage();
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   const cook = await page.locator('.dish-row').allInnerTexts();
   check(

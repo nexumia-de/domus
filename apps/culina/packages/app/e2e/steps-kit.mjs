@@ -1,7 +1,7 @@
 // The kit for own recipes in a browser: a component is built from steps (what is done, what goes
 // in, time, a note), saved, shown as one line per step, and cooked step by step with the note of
 // its skill; an edit keeps the steps. The shipped content is used, so "Searing" is a real note.
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking, openLearn } from './harness.mjs';
 import { addNewIngredient, formReady, layout, listStore, open } from './editor-helpers.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -112,6 +112,7 @@ const build = async (page, origin) => {
 const cook = async (page) => {
   const label = '360px kit cooking';
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   check(/#\/components\/[^/]+\/cook$/.test(page.url()), `${label}: the route ends in /cook`);
   check(
@@ -128,11 +129,13 @@ const cook = async (page) => {
     `${label}: with its amount`,
   );
   check(await page.getByText('Time: 10 min').isVisible(), `${label}: and its time`);
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: 'Technique: Searing' }).isVisible(),
     `${label}: the skill of the step shows its note`,
   );
   await layout(page, `${label} (step 1)`);
+  await openLearn(page);
   await page.locator('.technique-note').getByRole('button', { name: 'I know this' }).click();
   await page.getByText('Marked as learned: Searing.').waitFor();
   check(
@@ -149,6 +152,7 @@ const cook = async (page) => {
   );
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('heading', { level: 2, name: 'Step 3 of 3' }).waitFor();
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: 'Technique: Braising' }).isVisible(),
     `${label}: the next skill shows its note at its first step`,

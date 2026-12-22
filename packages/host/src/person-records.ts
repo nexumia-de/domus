@@ -65,7 +65,8 @@ export async function removePersonalRecords(
  * Moves the personal records of one person to another, in the same space or across spaces. Where
  * the target person already has a record under the same key, that one is kept and the source's is
  * dropped. The copy is written before the source is removed, so a failure in between leaves
- * records in both places and a second run finishes the job; nothing is lost.
+ * records in both places and a second run finishes the job; nothing is lost. When the target space
+ * is gone after the copy (left in another tab), the move stops and the source is not touched.
  */
 export async function movePersonalRecords(
   store: Store,
@@ -98,6 +99,9 @@ export async function movePersonalRecords(
       }
       return { put };
     });
+    // The target space was left meanwhile (in another tab): the store dropped the copy, so the
+    // source keeps its records.
+    if (!(await store.getSpace(to.spaceId))) break;
     result.moved += moved;
     result.kept += kept;
     // Only what was copied: a record the person changed since is left for the next run.

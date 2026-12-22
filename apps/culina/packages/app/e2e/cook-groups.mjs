@@ -66,7 +66,7 @@ const oneLanguage = async (browser, server, lang) => {
   });
   const problems = watch(context, server.origin);
   const page = await context.newPage();
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-group').first().waitFor();
 
   // By name: the groups, in order, each a heading of level 2 with its count.
@@ -156,7 +156,7 @@ const oneLanguage = async (browser, server, lang) => {
   await page.getByRole('link', { name: t.back }).click();
   await page.locator('.dish-group').first().waitFor();
   check(
-    hashOf(page) === '#/cook' &&
+    hashOf(page) === '#/browse' &&
       same(tidy(await headings(page)), [t.mainFrames, t.main]) &&
       (await page.getByLabel(t.course, { exact: true }).inputValue()) === 'main',
     `${label}: back from ${name}, Cook in the same two groups under the same filter`,
@@ -186,7 +186,7 @@ const keptFrame = async (browser, server) => {
   };
   await keep('tacos');
   await keep('gratin-dauphinois');
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-group').first().waitFor();
   const groupOf = (name) =>
     page
@@ -218,7 +218,7 @@ const keptFrame = async (browser, server) => {
   await formReady(page);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Tacos' }).waitFor();
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-group').first().waitFor();
   const edited = await groupOf('Tacos');
   check(
@@ -229,7 +229,7 @@ const keptFrame = async (browser, server) => {
   // shipped one both stay under the filter "Cheesy". On f4f9f59 the kept pizza was dropped. The
   // control: the tacos, shipped and kept, are not cheesy and leave.
   await keep('pizza-margherita');
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await page.locator('.dish-group').first().waitFor();
   await openFilter(page);
   await page.getByLabel('What it is like').selectOption({ label: 'Cheesy' });

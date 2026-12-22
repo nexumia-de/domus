@@ -2,7 +2,7 @@
 // dish that puts them in slots and has an assembly step, and the dish cooked step by step: the
 // component that has to be made with its amounts for the portions, the one in stock as one step,
 // then the assembly with the fillings.
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking, openLearn } from './harness.mjs';
 import { addNewIngredient, formReady, layout, listStore, open } from './editor-helpers.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -94,6 +94,7 @@ const build = async (page, origin) => {
 const cook = async (page) => {
   const label = '360px dish cooking';
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   check(/#\/dishes\/[^/]+\/cook$/.test(page.url()), `${label}: the route ends in /cook`);
   check(
@@ -106,6 +107,7 @@ const cook = async (page) => {
     same(await page.locator('.cook-step .recipe-amount').allInnerTexts(), ['300 g']),
     `${label}: with its amount for the portions of the dish`,
   );
+  await openLearn(page);
   check(
     await page.getByRole('heading', { name: 'Technique: Pan-frying' }).isVisible(),
     `${label}: and the note of its skill`,
@@ -142,8 +144,9 @@ const sameScreen = async (page) => {
   const label = '360px dish screen of an own dish';
   await page.getByRole('heading', { level: 1, name: 'Kit plate' }).waitFor();
   check(
-    (await page.locator('.dish-quiet').innerText()).includes('In my notebook'),
-    `${label}: the quiet line names the origin (${await page.locator('.dish-quiet').innerText()})`,
+    (await page.locator('.source-block').textContent()).includes('In my notebook') &&
+      !(await page.locator('.dish-quiet').innerText()).includes('In my notebook'),
+    `${label}: the origin is under About this recipe, not in the quiet line`,
   );
   const groups = await page.locator('.recipe-block').first().locator('h3').allInnerTexts();
   check(
@@ -158,6 +161,7 @@ const sameScreen = async (page) => {
   await page.getByRole('button', { name: 'More portions' }).click();
   await layout(page, `${label} (3 portions)`);
   await page.getByRole('link', { name: 'Cook step by step' }).click();
+  await startCooking(page);
   await page.getByRole('heading', { level: 2, name: 'Step 1 of 3' }).waitFor();
   // 150 g per portion, now 3 portions: 450 g of a run of 500 g.
   check(

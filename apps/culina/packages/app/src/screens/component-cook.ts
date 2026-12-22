@@ -21,7 +21,7 @@ import { handlingNotes, type HandlingNote } from '../classics/handling-view';
 import { currentLang } from '../classics/lang';
 import { learningPoint, type LearningPoint } from '../classics/learning-point';
 import { ingredientLabel, loadNames, pieceNoun } from '../classics/names';
-import { portionsOf, setStep, stepOf } from '../classics/session';
+import { portionsOf, setStarted, setStep, startedOf, stepOf } from '../classics/session';
 import { catalogueTree } from '../classics/tree';
 import { componentLines, ownCookView } from '../components/steps-view';
 import { withSwaps } from '../dishes/alternatives';
@@ -42,11 +42,13 @@ import { keepAwake } from '../shell/wake-lock';
 import { strings } from '../strings';
 import { stockOptions } from './dish-detail';
 import { finishPanel } from './classics/finish';
-import { handlingNote } from './classics/handling-note';
 import { pointAnswer, pointQuestion, pointStart } from './classics/learning-point';
-import { ingredientsBlock, lineList, methodBlock } from './classics/recipe';
+import { ingredientsBlock, methodBlock } from './classics/recipe';
 import { insteadFor } from './classics/substitute-block';
-import { techniqueNote } from './classics/technique-note';
+import { readyScreen } from './cook-ready';
+import { rescueButton } from './cook-rescue';
+import { stepBody } from './cook-step';
+import { cookTimers } from './cook-timers';
 import { endVerdict } from './dish-verdict';
 import { storeText } from './editor/store-text';
 import { pageHead } from '../shell/page-head';
@@ -66,6 +68,8 @@ interface Cookable {
   id: string;
   name: string;
   backHash: string;
+  /** The address of this cooking screen, where a timer's banner leads. */
+  cookHash: string;
   backLabel: string;
   view: (learned: ReadonlySet<string>) => Cooked;
   /** The end of cooking under the status line; `total` is the number of steps. */
@@ -119,7 +123,22 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   const whole = el('details', 'cook-whole');
   const recipe = el('div', 'cook-whole-body');
   whole.append(el('summary', undefined, t.recipeHeading), recipe);
-  section.append(progress, body, buttons, whole);
+  let total = 0;
+  let shown = 0;
+  let name = cooked.name;
+  const goToStep = (step: number): void => {
+    setStarted(cooked.id, true);
+    go(step - 1, total);
+  };
+  const timers = cookTimers(
+    () => ({ id: cooked.id, name, href: cooked.cookHash }),
+    section,
+    () => shown,
+    goToStep,
+  );
+  const tools = el('div', 'cook-tools');
+  tools.append(rescueButton());
+  section.append(progress, tools, timers.bar, body, buttons, whole);
 
   const go = (step: number, total: number): void => {
     const from = Math.min(stepOf(cooked.id), total);
@@ -143,7 +162,6 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
   let pointDone: string | undefined;
   let pointBusy = false;
   let rules = new Map<number, HandlingNote[]>();
-  let name = cooked.name;
   const draw = (moveFocus: boolean): void => {
     const learned = learnedSkills();
     const view = cooked.view(learned);
@@ -156,8 +174,13 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
       if (cooked.learning === true) chosen = learningPoint(steps, learned);
     }
     today = chosen !== undefined && !learned.has(chosen.technique.id) ? chosen : undefined;
-    const total = steps.length;
+    total = steps.length;
     const at = Math.min(stepOf(cooked.id), total);
+    // "Get ready" comes before step 1, once; Back from step 1 returns to it.
+    const ready = total > 0 && at === 0 && !startedOf(cooked.id);
+    shown = ready || at >= total ? 0 : at + 1;
+    buttons.hidden = ready;
+    timers.reset();
     progress.max = Math.max(total, 1);
     progress.value = at;
     const method = methodBlock(steps);
@@ -165,10 +188,16 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
       ingredientsBlock(view.components, view.slots, instead),
       ...(method === undefined ? [] : [method]),
     );
-    prev.disabled = at === 0;
+    prev.disabled = false;
     next.hidden = at >= total;
     next.textContent = at === total - 1 ? t.finish : t.next;
-    prev.onclick = () => go(at - 1, total);
+    prev.onclick = () => {
+      if (at > 0) go(at - 1, total);
+      else {
+        setStarted(cooked.id, false);
+        draw(true);
+      }
+    };
     next.onclick = () => go(at + 1, total);
     const status = el('p', 'note-quiet');
     status.setAttribute('role', 'status');
@@ -176,7 +205,14 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     status.textContent = message ?? '';
     const announced = message !== undefined;
     message = undefined;
-    if (at >= total) {
+    if (ready) {
+      body.replaceChildren(
+        readyScreen(cooked.id, view.components, view.slots, steps, () => {
+          setStarted(cooked.id, true);
+          draw(true);
+        }),
+      );
+    } else if (at >= total) {
       const end = cooked.finish(total, status);
       const question = learningEnd(total);
       end.splice(end.indexOf(status) + 1, 0, ...question);
@@ -186,10 +222,19 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
       body.replaceChildren(
         el('h2', 'cook-step-heading', t.stepHeading(step.number, total)),
         status,
+        stepBody(step, {
+          name,
+          lang,
+          instead,
+          rules: rules.get(step.number - 1) ?? [],
+          todayTechnique: today?.technique.id,
+          learn,
+          timer: timers.control,
+        }),
         ...(at === 0 && today !== undefined ? [pointStart(today, lang)] : []),
-        stepBody(step),
       );
     }
+    timers.refresh();
     const target = announced ? status : body.querySelector<HTMLElement>('h2');
     if (target !== null) target.tabIndex = -1;
     if (moveFocus) target?.focus();
@@ -247,41 +292,6 @@ const cookScreen = (cooked: Cookable): HTMLElement => {
     return [question];
   };
 
-  const stepBody = (step: StepView): HTMLElement => {
-    const box = el('div', 'cook-step');
-    // A dish names the part a step belongs to; a component is its own only part.
-    if (step.component !== name) box.append(el('p', 'muted', t.stepFrom(step.component)));
-    if (step.text !== '') box.append(el('p', 'cook-step-text', step.text));
-    if (step.lines.length > 0) {
-      box.append(el('h3', undefined, t.usesHeading), lineList(step.lines, t.usesHeading, instead));
-    }
-    if (step.amountsNote !== undefined)
-      box.append(el('p', 'note-quiet part-note', step.amountsNote));
-    const facts = [
-      step.time === undefined ? undefined : t.timeLabel(step.time),
-      step.temperature === undefined ? undefined : t.temperatureLabel(step.temperature),
-    ].filter((x): x is string => x !== undefined);
-    if (facts.length > 0) box.append(el('p', 'cook-facts', facts.join(' · ')));
-    if (step.note && step.technique !== undefined) {
-      const technique = step.technique;
-      box.append(
-        techniqueNote(
-          technique,
-          lang,
-          () => learn(technique.id, technique.name[lang]),
-          technique.id === today?.technique.id,
-        ),
-      );
-    }
-    for (const note of rules.get(step.number - 1) ?? []) {
-      const label = techniques().find((x) => x.id === note.rule.technique)?.name[lang];
-      box.append(
-        handlingNote(note, lang, () => learn(note.rule.technique, label ?? note.rule.technique)),
-      );
-    }
-    return box;
-  };
-
   draw(false);
   keepAwake(section);
   // The catalogue gives the names and the tree for the handling rules; draw again when it is there.
@@ -311,13 +321,14 @@ const ownFinish =
 export const cookClassicScreen = (id: string | undefined): HTMLElement => {
   const classic: Classic | undefined = id === undefined ? undefined : classicOf(id);
   if (classic === undefined) {
-    return unknown(hashFor('cook'), strings.cook.backToCook, t.classicsTitle, t.unknownDish);
+    return unknown(hashFor('browse'), strings.browse.backToList, t.classicsTitle, t.unknownDish);
   }
   const portions = portionsOf(classic.id);
   return cookScreen({
     id: classic.id,
     name: classic.id,
     backHash: hashFor('classic', classic.id),
+    cookHash: hashFor('classic', classic.id, 'cook'),
     backLabel: t.backToRecipe,
     learning: true,
     view: (learned) => {
@@ -351,6 +362,7 @@ export const cookComponentScreen = (id: string | undefined): HTMLElement => {
     id: component.id,
     name: component.name,
     backHash,
+    cookHash: hashFor('components', component.id, 'cook'),
     backLabel: own.backToComponent,
     view: (learned) => ({
       name: component.name,
@@ -377,6 +389,7 @@ export const cookDishScreen = (id: string | undefined): HTMLElement => {
     id: dish.id,
     name: dish.name,
     backHash,
+    cookHash: hashFor('dishes', dish.id, 'cook'),
     backLabel: own.backToDish,
     learning: true,
     // What was swapped on the dish screen is cooked: the stored dish with those fillings.

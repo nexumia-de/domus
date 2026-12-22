@@ -60,7 +60,18 @@ test('every candidate gets a band; what the data cannot say comes last as none',
     table,
   );
   expect(view.known).toBe(true);
+  // Changed on purpose with the curated bands: the cook's table decides first (strong; a pan of
+  // one needs one pair), then how early the table names a partner (oil is the tomatoes' first), the
+  // flavour data only breaks a tie and gives `little` below.
   expect(view.rows).toEqual([
+    // No link, so no flavour data, and still strong: the table pairs it with the pan.
+    {
+      ingredient: 'fdc-oil',
+      name: 'name of fdc-oil',
+      band: 'strong',
+      with: [],
+      proven: ['My tomatoes'],
+    },
     {
       ingredient: 'fdc-2',
       name: 'name of fdc-2',
@@ -72,14 +83,7 @@ test('every candidate gets a band; what the data cannot say comes last as none',
     { ingredient: 'fdc-1b', name: 'name of fdc-1b', band: 'little', with: [], proven: [] },
     { ingredient: 'fdc-3', name: 'name of fdc-3', band: 'little', with: [], proven: [] },
     { ingredient: 'fdc-4', name: 'name of fdc-4', band: 'little', with: [], proven: [] },
-    // No link; and rice, which shares no molecules with anything, has no usual to measure by.
-    {
-      ingredient: 'fdc-oil',
-      name: 'name of fdc-oil',
-      band: 'none',
-      with: [],
-      proven: ['My tomatoes'],
-    },
+    // Rice shares no molecules with anything, so it has no usual to measure by.
     { ingredient: 'fdc-5', name: 'name of fdc-5', band: 'none', with: [], proven: [] },
   ]);
 });
@@ -117,11 +121,16 @@ test('two lines of one ingredient count once, named by the first', () => {
   ]);
 });
 
-test('a pan the data does not know gives none for all, the proven mark through the group', () => {
+// Changed on purpose: a pan the flavour data does not know is still ranked by the cook's table.
+test('a pan the flavour data does not know: the cook table still ranks, through the group', () => {
   const view = fitView([{ ingredient: 'fdc-oil', name: 'Oil' }], candidates, loaded, names, table);
-  expect(view.known).toBe(false);
-  expect(view.rows.every((row) => row.band === 'none' && row.with.length === 0)).toBe(true);
-  expect(view.rows.map((row) => row.ingredient)).toEqual(candidates.filter((c) => c !== 'fdc-oil'));
-  const proven = view.rows.filter((row) => row.proven.length > 0).map((row) => row.ingredient);
-  expect(proven).toEqual(['fdc-group-tomatoes', 'own-1', 'fdc-1b', 'fdc-1']);
+  expect(view.known).toBe(true);
+  expect(view.rows.every((row) => row.with.length === 0)).toBe(true);
+  const strong = view.rows.filter((row) => row.band === 'strong').map((row) => row.ingredient);
+  expect(strong).toEqual(['fdc-group-tomatoes', 'own-1', 'fdc-1b', 'fdc-1']);
+  expect(view.rows.slice(4).every((row) => row.band === 'none')).toBe(true);
+  expect(view.rows.map((row) => row.ingredient)).toEqual([
+    ...strong,
+    ...candidates.filter((c) => c !== 'fdc-oil' && !strong.includes(c)),
+  ]);
 });

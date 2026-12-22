@@ -8,7 +8,7 @@
 // (the burger plate) shows no combinations. Chromium at 360 px; no real phone. Not proved here:
 // that the combinations taste good (nobody cooked them), every frame (unit tests,
 // test/frame-texts.test.ts).
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking } from './harness.mjs';
 import { layout, open } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -152,7 +152,7 @@ export const frameTexts = async (browser, server) => {
     await layout(page, `${label} chosen`);
 
     await open(page, server.origin, 'classic/grain-salad/cook');
-    await page.locator('.cook-step-heading').first().waitFor();
+    await startCooking(page);
     const cookHeadings = await page
       .locator('.cook-whole .method-block h3')
       .evaluateAll((hs) => hs.map((h) => h.textContent));

@@ -120,9 +120,9 @@ const fresh = async (browser, origin, width, ids, dishes = []) => {
   });
   const problems = watch(context, origin);
   const page = await context.newPage();
-  await open(page, origin, 'cook');
+  await open(page, origin, 'browse');
   await store(page, ids, dishes);
-  await open(page, origin, 'cook');
+  await open(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   return { context, page, problems };
 };
@@ -232,7 +232,7 @@ const flow = async (browser, origin, width) => {
   await settle(page);
 
   // Kept across a reload.
-  await open(page, origin, 'cook');
+  await open(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   check(
     (await have(page).isChecked()) && same([...(await keysOnScreen(page))].sort(), want),
@@ -309,7 +309,7 @@ const lackingFlow = async (browser, origin, width) => {
       method: top(heading('Method') ?? heading('Steps')),
       pairing: top(heading('Goes with')),
       nutrition: top(heading('Nutrition per portion')),
-      source: top(heading('Source')),
+      source: top(heading('About this recipe')),
       open: [...document.querySelectorAll('.foot-block')].map((d) => d.open),
       blocks: document.querySelectorAll('.foot-block').length,
       view: innerHeight,
@@ -395,15 +395,15 @@ const useUpFlow = async (browser, origin, width) => {
     `${label}: the order is kept in culina.cookList`,
   );
   await layout(page, `${label} list`);
-  // The old address sets the order and is replaced by #/cook.
+  // The old address sets the order and is replaced by #/browse.
   await inSheet(page, () => order.selectOption({ label: 'By name' }));
   await open(page, origin, 'cook/use-up');
   await page.locator('.dish-row').first().waitFor();
   check(
-    new URL(page.url()).hash === '#/cook' &&
+    new URL(page.url()).hash === '#/browse' &&
       (await order.inputValue()) === 'use-up' &&
       same((await keysOnScreen(page)).slice(0, urgent.length), urgent),
-    `${label}: #/cook/use-up is Cook in the order "Use up first" (${new URL(page.url()).hash})`,
+    `${label}: #/cook/use-up is Dishes in the order "Use up first" (${new URL(page.url()).hash})`,
   );
   DETAIL = {};
   check(

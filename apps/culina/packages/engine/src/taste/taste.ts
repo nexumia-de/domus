@@ -4,10 +4,9 @@
 // is read: an effect is covered when any ingredient brings it, at either level. An ingredient
 // stands for itself or its nearest ancestor the table names; an entry that brings nothing stops
 // the walk. An ingredient the table does not name is unknown, never counted as bringing nothing.
-// Hints are for the four effects most savoury dishes want (`HINT_EFFECTS`); each offers a few
-// ingredients that bring the effect and are not a poor fit with the pan. The table is data of the
+// `HINT_EFFECTS` are the four effects most savoury dishes want; what a pan may still need is
+// worked out in ./needs.ts from curated lists. The table is data of the
 // app (docs/taste-effects.md); nothing here knows a language.
-import type { FitBand } from '../pairing/types';
 import { nearestKey, type ParentOf } from '../tree/nearest';
 
 /** The taste effects. `hot` is chili heat; `fresh` is herbs, citrus zest and raw allium. */
@@ -30,9 +29,6 @@ export const EFFECTS = [...TASTE_EFFECTS, ...LOOK_EFFECTS] as const;
 /** The effects a hint speaks of when none of the pan brings them, in the order of the hints. */
 export const HINT_EFFECTS = ['sour', 'salty', 'umami', 'fresh'] as const;
 
-/** How many ingredients a hint offers at most. */
-export const HINT_OFFERS = 3;
-
 export type TasteEffect = (typeof TASTE_EFFECTS)[number];
 export type LookEffect = (typeof LOOK_EFFECTS)[number];
 export type Effect = (typeof EFFECTS)[number];
@@ -54,14 +50,6 @@ export interface TasteEntry {
 export type TasteTable = ReadonlyMap<string, TasteEntry>;
 
 export type { ParentOf };
-
-/** The ingredient and its ancestors, the ingredient first; a loop of parents ends. */
-const chainOf = (id: string, parentOf: ParentOf): string[] => {
-  const chain: string[] = [];
-  for (let at: string | undefined = id; at !== undefined && !chain.includes(at); at = parentOf(at))
-    chain.push(at);
-  return chain;
-};
 
 /** The nearest of the id and its ancestors that the table names; a loop of parents ends. */
 export function tasteKey(id: string, table: TasteTable, parentOf: ParentOf): string | undefined {
@@ -121,83 +109,4 @@ export function panEffects(
     }
   }
   return { covered, missing: EFFECTS.filter((effect) => covered[effect] === undefined), unknown };
-}
-
-/** An ingredient that may be suggested, with how it fits the pan (`pairingFit`). */
-export interface HintCandidate {
-  key: string;
-  band: FitBand;
-}
-
-export interface HintOffer {
-  key: string;
-  /** The level at which it brings the effect. */
-  level: EffectLevel;
-  band: FitBand;
-}
-
-/** A missing effect and the ingredients that bring it. */
-export interface TasteHint {
-  effect: HintEffect;
-  /** Best first; empty when no candidate brings the effect without a poor fit. */
-  offers: HintOffer[];
-}
-
-const BAND_RANK: Partial<Record<FitBand, number>> = { strong: 0, some: 1, none: 2 };
-
-/**
- * A hint for every effect of `HINT_EFFECTS` that no ingredient of the pan brings, in that order;
- * none for an empty pan. Each offers up to `limit` candidates that bring the effect: the entry
- * they stand for is not marked `offer: false`, they are not in the pan, above it or below it, and
- * their band is not `little` (a poor fit is never suggested; `none` is no data, not a poor fit,
- * and comes after `strong` and `some`). Ranked by level (`high` first, so that a hint for "sour"
- * names lime before cottage cheese), then by band, then in the order given; a candidate that is
- * above or below one already offered is left out.
- */
-export function tasteHints(
-  ids: readonly string[],
-  candidates: readonly HintCandidate[],
-  table: TasteTable,
-  parentOf: ParentOf,
-  limit: number = HINT_OFFERS,
-): TasteHint[] {
-  if (ids.length === 0) return [];
-  const { covered } = panEffects(ids, table, parentOf);
-  // In the pan or above it, and below it; what only shares a group with the pan stays free.
-  const pan = new Set(ids);
-  const abovePan = new Set(ids.flatMap((id) => chainOf(id, parentOf)));
-  const free = candidates.filter(
-    (c) =>
-      !abovePan.has(c.key) &&
-      !chainOf(c.key, parentOf).some((at) => pan.has(at)) &&
-      c.band !== 'little',
-  );
-  return HINT_EFFECTS.filter((effect) => covered[effect] === undefined).map((effect) => {
-    const bringing: (HintOffer & { at: number })[] = [];
-    free.forEach((c, at) => {
-      const key = tasteKey(c.key, table, parentOf);
-      const entry = key === undefined ? undefined : table.get(key);
-      const level = entry?.effects[effect];
-      if (entry === undefined || entry.offer === false || level === undefined) return;
-      bringing.push({ key: c.key, level, band: c.band, at });
-    });
-    bringing.sort(
-      (a, b) =>
-        (a.level === b.level ? 0 : a.level === 'high' ? -1 : 1) ||
-        (BAND_RANK[a.band] as number) - (BAND_RANK[b.band] as number) ||
-        a.at - b.at,
-    );
-    const offers: HintOffer[] = [];
-    for (const found of bringing) {
-      const offer: HintOffer = { key: found.key, level: found.level, band: found.band };
-      if (offers.length === limit) break;
-      const related = chainOf(offer.key, parentOf);
-      if (
-        offers.some((o) => related.includes(o.key) || chainOf(o.key, parentOf).includes(offer.key))
-      )
-        continue;
-      offers.push(offer);
-    }
-    return { effect, offers };
-  });
 }

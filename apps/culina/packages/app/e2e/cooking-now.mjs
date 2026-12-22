@@ -26,12 +26,11 @@ const TEXT = {
     ginger: 'ginger',
     gingerStage: 'At the start, with the onions',
     needsHeading: 'What it may still need',
-    needWords: ['sour', 'salty', 'savoury', 'fresh'],
+    needWords: ['sour', 'salty', 'savoury', 'fresh', 'rich', 'sweet', 'hot', 'crunchy'],
     chicken: 'chicken breast',
     mayo: 'mayonnaise, made with tofu',
-    bands: ['Strong fit', 'Some fit', 'Little fit'],
-    noData: 'No data',
-    noDataHeading: 'No flavour data',
+    sections: ['Strong fit', 'Good fit', 'Might work', 'Everything else'],
+    reason: /\bgoes with\b|\bshares flavour with\b/,
     startOver: 'Start over',
     save: 'Save as dish',
     undo: 'Undo',
@@ -52,12 +51,20 @@ const TEXT = {
     ginger: 'ingwer',
     gingerStage: 'Am Anfang, zu den Zwiebeln',
     needsHeading: 'Was noch guttun kann',
-    needWords: ['sauer', 'salzig', 'herzhaft', 'frisch'],
+    needWords: [
+      'sauer',
+      'salzig',
+      'herzhaft',
+      'frisch',
+      'reichhaltig',
+      'süß',
+      'scharf',
+      'knusprig',
+    ],
     chicken: 'hähnchenbrust',
     mayo: 'mayonnaise, mit tofu',
-    bands: ['Passt gut', 'Passt etwas', 'Passt wenig'],
-    noData: 'Keine Daten',
-    noDataHeading: 'Keine Aromadaten',
+    sections: ['Passt sehr gut', 'Passt gut', 'Könnte passen', 'Alles andere'],
+    reason: /\bpasst zu\b|\bteilt Aroma mit\b/,
     startOver: 'Neu anfangen',
     save: 'Als Gericht speichern',
     undo: 'Rückgängig',
@@ -127,7 +134,8 @@ export const cookingNow = async (browser, server) => {
     const entry = page.locator('a.cooking-entry');
     await entry.waitFor();
     check(
-      (await entry.locator('.cooking-entry-name').innerText()).trim() === t.entry &&
+      (await entry.locator('.cooking-entry-name').innerText()).trim() ===
+        (lang === 'de' ? 'Ich habe … was wird daraus?' : 'I have … what can it become?') &&
         (await entry.getAttribute('href')) === '#/cook/now',
       `${label}: Cook has one clear way to "${t.entry}"`,
     );
@@ -142,7 +150,7 @@ export const cookingNow = async (browser, server) => {
     check(await noFieldFocused(page), `${label}: no text field is focused on opening`);
     check(
       (await chips(page).count()) === 0 &&
-        (await page.locator('.cooking-band').count()) === 0 &&
+        (await page.locator('.cooking-section-heading').count()) === 0 &&
         (await page.locator('.cooking-row').count()) > 0,
       `${label}: an empty pan lists the ingredients by name without a band`,
     );
@@ -161,10 +169,10 @@ export const cookingNow = async (browser, server) => {
     );
     // Folded behind one line that names what is missing (owner's answer b on pull request 138),
     // so the search stays on the first screen at 360 x 720.
-    const needs = page.locator('.cooking-pan details.taste-needs');
+    const needs = page.locator('.cooking-now details.taste-needs');
     const summary = needs.locator('summary');
     await page.waitForFunction((words) => {
-      const text = document.querySelector('.cooking-pan .taste-needs .fold-choices')?.textContent;
+      const text = document.querySelector('.cooking-now .taste-needs .fold-choices')?.textContent;
       return text !== undefined && text.split(', ').every((w) => words.includes(w));
     }, t.needWords);
     const named = (await needs.locator('.fold-choices').innerText()).trim().split(', ');
@@ -187,17 +195,42 @@ export const cookingNow = async (browser, server) => {
       `${label}: a tap opens it with the hint for nothing sour`,
     );
     await summary.click();
-    const bands = await page.locator('.cooking-band').allInnerTexts();
+    const headings = (await page.locator('.cooking-section-heading').allInnerTexts()).map((h) =>
+      h.trim(),
+    );
     check(
-      bands.length > 0 &&
-        bands.every((b) => [...t.bands, t.noData].includes(b.trim())) &&
-        bands.some((b) => t.bands.includes(b.trim())),
-      `${label}: the list is redrawn with bands in words (${[...new Set(bands)].join(', ')})`,
+      headings.length >= 3 &&
+        headings.every((h) => t.sections.includes(h)) &&
+        headings[0] === t.sections[0],
+      `${label}: the list stands in sections that lead with the strong fit (${headings.join(', ')})`,
     );
     const first = (await page.locator('.cooking-row').first().innerText()).replace(/\s+/g, ' ');
     check(
-      t.bands.some((b) => first.includes(b)) && /\bwith\b|\bmit\b/.test(first),
-      `${label}: the first row has a band and a reason (${first})`,
+      t.reason.test(first),
+      `${label}: the first row names what in the pan it goes with (${first})`,
+    );
+    // The pan of the owner, as a cook would say: ginger, garlic, soy sauce, chili, coconut milk and
+    // a herb or a lemon or lime are good fits; milk and oranges, which only share flavour compounds, are not.
+    const fitting = await page.evaluate(() =>
+      [...document.querySelectorAll('.cooking-row')]
+        .filter((n) => ['strong', 'some'].includes(n.dataset.band))
+        .map((n) => n.dataset.id),
+    );
+    const maybe = await page.evaluate(() =>
+      [...document.querySelectorAll('.cooking-row[data-band="maybe"]')].map((n) => n.dataset.id),
+    );
+    check(
+      // Ginger was among the shown rows; with the affinity lists that name no group and its member
+      // it is the ninth strong fit and behind "more" (changed on purpose; the search below finds it).
+      ['fdc-169230', 'fdc-174277', 'fdc-group-peppers-hot-chili', 'fdc-170172'].every((id) =>
+        fitting.includes(id),
+      ) &&
+        !fitting.includes('fdc-group-milk') &&
+        !fitting.includes('fdc-group-oranges') &&
+        (fitting.includes('fdc-169997') || fitting.includes('fdc-170416')) &&
+        (fitting.includes('fdc-167747') || fitting.includes('fdc-168156')) &&
+        !maybe.length === false,
+      `${label}: garlic, soy sauce, chili, coconut milk, a herb and lime or lemon fit; milk and oranges do not (${fitting.length} shown, ${maybe.length} might work)`,
     );
     check(
       (await row(page, IDS.carrots).count()) === 0 && (await row(page, IDS.onions).count()) === 0,
@@ -207,14 +240,17 @@ export const cookingNow = async (browser, server) => {
       (await page.locator('.cooking-grouped').count()) === 1,
       `${label}: the list says that foods the data does not tell apart are listed once`,
     );
+    const perSection = await page.evaluate(() =>
+      [...document.querySelectorAll('.cooking-list')].map((l) => l.children.length),
+    );
     check(
-      (await page.locator('.cooking-row').count()) <= 40 &&
-        (await page.locator('.cooking-more').count()) === 1 &&
-        t.more.test((await page.locator('.cooking-more').innerText()).trim()),
-      `${label}: the list is paged with a "show more"`,
+      perSection.every((n) => n <= 8) &&
+        (await page.locator('.cooking-more').count()) >= 1 &&
+        t.more.test((await page.locator('.cooking-more').first().innerText()).trim()),
+      `${label}: each section shows at most eight rows with a "show more" (${perSection})`,
     );
     const shownBefore = await page.locator('.cooking-row').count();
-    await page.locator('.cooking-more').click();
+    await page.locator('.cooking-more').first().click();
     check(
       (await page.locator('.cooking-row').count()) > shownBefore,
       `${label}: "show more" adds rows`,
@@ -226,8 +262,8 @@ export const cookingNow = async (browser, server) => {
     await row(page, IDS.ginger).waitFor();
     const ginger = (await row(page, IDS.ginger).innerText()).replace(/\s+/g, ' ');
     check(
-      t.bands.some((b) => ginger.includes(b)) && ginger.includes(t.gingerStage),
-      `${label}: ginger shows its band and when it goes in at once (${ginger})`,
+      t.reason.test(ginger) && ginger.includes(t.gingerStage),
+      `${label}: ginger shows its reason and when it goes in at once (${ginger})`,
     );
     await layout(page, `${label} search`);
     await row(page, IDS.ginger).click();
@@ -265,7 +301,8 @@ export const cookingNow = async (browser, server) => {
     );
     await page.getByRole('button', { name: t.startOver }).click();
     check(
-      (await chips(page).count()) === 0 && (await page.locator('.cooking-band').count()) === 0,
+      (await chips(page).count()) === 0 &&
+        (await page.locator('.cooking-section-heading').count()) === 0,
       `${label}: Start over empties the pan and the list is by name again`,
     );
     check(
@@ -277,13 +314,14 @@ export const cookingNow = async (browser, server) => {
     check((await chips(page).count()) === 5, `${label}: Undo brings the pan back`);
     await waitSaved(page, 5);
 
-    // An ingredient without data stands under its own heading.
+    // An ingredient neither table can speak for stands in the last section.
     await page.getByLabel(t.search).fill(t.mayo);
     await row(page, IDS.mayo).waitFor();
     check(
-      (await page.locator('.cooking-nodata-heading').innerText()).trim() === t.noDataHeading &&
-        (await row(page, IDS.mayo).innerText()).includes(t.noData),
-      `${label}: an ingredient without data comes last under "${t.noDataHeading}"`,
+      (await row(page, IDS.mayo).getAttribute('data-band')) === 'none' &&
+        (await page.locator('.cooking-section-heading').last().innerText()).trim() ===
+          t.sections[3],
+      `${label}: an ingredient without data comes last under "${t.sections[3]}"`,
     );
     await page.getByLabel(t.search).fill('zzzzzz');
     check(

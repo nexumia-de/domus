@@ -1,10 +1,10 @@
 // Runs every vector in vectors/taste against the engine (docs/vectors.md): the effects of an
-// ingredient, what a pan covers and misses, the hints, and measured tastes in place of judged
+// ingredient, what a pan covers and misses, what a pan may still need, and measured tastes in place of judged
 // ones. The tables are invented: the shipped tables are checked in the app
 // (test/taste-effects.test.ts, test/taste-measured.test.ts).
 import { describe, expect, test } from 'vitest';
-import { panEffects, tasteHints, tasteOf, withMeasured } from '../src/index';
-import type { HintCandidate, TasteEntry, TasteMeans } from '../src/index';
+import { needHints, panEffects, tasteOf, withMeasured } from '../src/index';
+import type { NeedCandidate, NeedEffect, TasteEntry, TasteMeans } from '../src/index';
 import { loadVectors } from './vector-files';
 
 describe('taste vectors', () => {
@@ -24,15 +24,9 @@ describe('taste vectors', () => {
           }).toEqual(vector.expected);
         case 'taste_pan':
           return expect(panEffects(ids, table, parentOf)).toEqual(vector.expected);
-        case 'taste_hints':
+        case 'taste_needs':
           return expect({
-            hints: tasteHints(
-              ids,
-              i.candidates as HintCandidate[],
-              table,
-              parentOf,
-              i.limit as number | undefined,
-            ),
+            needs: needHints(ids, i.lists as Record<NeedEffect, NeedCandidate[]>, table, parentOf),
           }).toEqual(vector.expected);
         case 'taste_measured':
           return expect({

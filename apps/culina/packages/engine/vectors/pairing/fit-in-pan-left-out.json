@@ -1,6 +1,6 @@
 {
   "id": "fit-in-pan-left-out",
-  "description": "A pan of A (twice: a and a-own) and C. What is in the pan by key is not offered (a). Two pan items of one entity count once and the first names it (a, not a-own). c2 and a2 stand for the same entities as c and a and are kept: each is measured against the other entity of the pan alone, itself counting 0, and the score is divided by the two entities of the pan. Two candidates of one entity (e2 and e) have the same band and score and keep the order given",
+  "description": "A pan of A (twice: a and a-own) and C. What is in the pan by key is not offered (a). Two pan items of one entity count once and the first names it (a, not a-own). c2 and a2 stand for the same entities as c and a and are kept: each is measured against the other entity of the pan alone, itself counting 0, and the score is divided by the two entities of the pan. Two candidates of one entity (e2 and e) have the same band and score and keep the order given Flavour data alone never gives `strong` or `some`: a score from the `some` threshold on is `maybe`, below it `little`.",
   "inputs": {
     "kind": "pairing_fit",
     "pan": [
@@ -135,7 +135,7 @@
       {
         "key": "b",
         "entity": 2,
-        "band": "strong",
+        "band": "maybe",
         "score": 1.113,
         "with": ["c"],
         "proven": []
@@ -143,7 +143,7 @@
       {
         "key": "e2",
         "entity": 5,
-        "band": "some",
+        "band": "maybe",
         "score": 0.621,
         "with": ["a"],
         "proven": []
@@ -151,7 +151,7 @@
       {
         "key": "e",
         "entity": 5,
-        "band": "some",
+        "band": "maybe",
         "score": 0.621,
         "with": ["a"],
         "proven": []
@@ -159,7 +159,7 @@
       {
         "key": "a2",
         "entity": 1,
-        "band": "some",
+        "band": "maybe",
         "score": 0.566,
         "with": ["c"],
         "proven": []
@@ -167,7 +167,7 @@
       {
         "key": "c2",
         "entity": 3,
-        "band": "some",
+        "band": "maybe",
         "score": 0.521,
         "with": ["a"],
         "proven": []

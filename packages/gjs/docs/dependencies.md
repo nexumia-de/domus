@@ -18,8 +18,8 @@ compatible with it.
 
 | Package          | Version | Licence | Use                                                    |
 | ---------------- | ------- | ------- | ------------------------------------------------------ |
-| `@noble/ciphers` | 2.4.0   | MIT     | AES-256-GCM, where GJS has no Web Crypto (`subtle.ts`) |
-| `@noble/hashes`  | 2.4.0   | MIT     | HKDF-SHA-256 for the same                              |
+| `@noble/ciphers` | 2.5.0   | MIT     | AES-256-GCM, where GJS has no Web Crypto (`subtle.ts`) |
+| `@noble/hashes`  | 2.5.0   | MIT     | HKDF-SHA-256 for the same                              |
 
 Both are bundled into each native app; their licence texts are in
 `licenses/` and each app's Flatpak manifest installs them under

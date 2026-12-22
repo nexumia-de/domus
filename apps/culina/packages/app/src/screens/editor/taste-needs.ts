@@ -1,6 +1,7 @@
 // "What it may still need" in the dish editor, under the slots: for the ingredients the draft
-// holds, which of sour, salty, savoury (umami) and fresh nothing brings, and for each a few
-// ingredients that bring it and fit (docs/taste-effects.md). Text only: nothing here adds a slot.
+// holds, which tastes (sour, salty, savoury, fresh, fat, sweet, heat, crunch; four at most) nothing
+// brings, and for each a few ingredients from a curated list: the staples first, then what cooks
+// combine with the pan (docs/taste-effects.md, docs/kitchen-affinities.md). Text only: nothing here adds a slot.
 // Presence only, as a pan has no amounts. The wording is a hint of this app, never "wrong"; a line
 // names the foods whose basic tastes a panel measured, with the data's source and licence.
 // Folded (Cooking now), the section is one line that names what nothing brings yet and opens with a tap
@@ -9,9 +10,9 @@ import { currentDishFilter } from '../../browse/filter';
 import { catalogueBelow } from '../../characters/below';
 import { currentLang } from '../../classics/lang';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
-import { getIngredient } from '../../notebook';
+import { getIngredient, listStock } from '../../notebook';
 import { AFFINITIES } from '../../pairing/affinity';
-import { loadPairings, type LoadedPairings } from '../../pairing/load';
+import { stapleIds } from '../../stock/staples';
 import type { PairingLine } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
@@ -29,7 +30,6 @@ export interface TasteNeeds {
 export const tasteNeeds = (options: {
   /** The ingredients the draft holds now. */
   lines: () => readonly PairingLine[];
-  load?: () => Promise<LoadedPairings | undefined>;
   /** Behind one line that names what nothing brings yet, closed until tapped. */
   folded?: boolean;
 }): TasteNeeds => {
@@ -45,8 +45,7 @@ export const tasteNeeds = (options: {
     element = el('section', 'taste-needs');
     element.append(el('h2', undefined, t.heading), body);
   }
-  let loaded: LoadedPairings | undefined;
-  let state: 'idle' | 'loading' | 'failed' | 'ready' = 'idle';
+  let state: 'idle' | 'loading' | 'ready' = 'idle';
   let drawnFor: string | undefined;
 
   const draw = (lines: readonly PairingLine[]): void => {
@@ -55,9 +54,9 @@ export const tasteNeeds = (options: {
       body.replaceChildren(el('p', 'muted taste-needs-empty', t.empty));
       return;
     }
-    if (loaded === undefined) {
-      setSummary(state === 'failed' ? t.short.notLoaded : t.short.loading);
-      body.replaceChildren(el('p', 'muted', state === 'failed' ? t.notLoaded : t.loading));
+    if (state !== 'ready') {
+      setSummary(t.short.loading);
+      body.replaceChildren(el('p', 'muted', t.loading));
       return;
     }
     const lang = currentLang();
@@ -67,13 +66,12 @@ export const tasteNeeds = (options: {
       nameOf: (id: string) => ingredientLabel(id, lang),
     };
     const meatFree = currentDishFilter().meatFree === true;
-    const view = tasteView(
-      lines,
-      loaded,
-      names,
-      AFFINITIES,
-      meatFree ? (id) => knownWithoutMeatAndFish(id, lookup, catalogueBelow) : undefined,
-    );
+    const view = tasteView(lines, names, AFFINITIES, {
+      staples: new Set(stapleIds(listStock())),
+      ...(meatFree
+        ? { allowed: (id: string) => knownWithoutMeatAndFish(id, lookup, catalogueBelow) }
+        : {}),
+    });
     setSummary(
       view.needs.length === 0
         ? t.short.covered
@@ -85,7 +83,7 @@ export const tasteNeeds = (options: {
     } else {
       const list = el('ul', 'taste-needs-list');
       for (const need of view.needs) {
-        const { none, when } = t.words[need.effect];
+        const { ask, add } = t.words[need.effect];
         const offers = need.offers.map((o) => t.offer(o.name, o.with.join(', ')));
         const joined =
           offers.length < 2
@@ -94,7 +92,7 @@ export const tasteNeeds = (options: {
         const item = el(
           'li',
           'taste-need',
-          offers.length === 0 ? t.hintBare(none) : t.hint(none, when, joined),
+          offers.length === 0 ? t.hintBare(ask, add) : t.hint(ask, add, joined),
         );
         item.dataset['effect'] = need.effect;
         list.append(item);
@@ -117,9 +115,8 @@ export const tasteNeeds = (options: {
       state = 'loading';
       // The catalogue as well: without its groups and names the hints would count the pan wrong
       // and name raw ids, and nothing draws them again when it comes in later.
-      void Promise.all([(options.load ?? loadPairings)(), loadNames()]).then(([result]) => {
-        loaded = result;
-        state = result === undefined ? 'failed' : 'ready';
+      void loadNames().then(() => {
+        state = 'ready';
         drawnFor = undefined;
         refresh();
       });

@@ -43,18 +43,18 @@ test.each([
   ['English', stringsEn],
   ['German', stringsDe],
 ])('the %s navigation names its entries and the screens use them as titles', (_, set) => {
-  expect(set.nav.ratios).toBe(set.screens.ratios.title);
-  // The Stock entry became Cook; the stock list is a view of Cook, titled by its tab.
-  expect(set.nav.cook).toBe(set.cook.title);
+  // Today is the first screen's title, Dishes the one list's; the stock is reached from Today.
+  expect(set.nav.today).toBe(set.cook.title);
+  expect(set.nav.dishes).toBe(set.cook.listTitle);
   expect(set.stock.title).toBe(set.cook.tabStock);
   expect(set.nav.settings).toBe(set.settings.title);
   // The parts of the Notebook are titled like the screens they open.
   expect(set.screens.components.title).not.toBe(set.screens.dishes.title);
   // Three destinations, one word each: nothing in the labels to break at.
   expect(Object.keys(set.nav).sort()).toEqual(
-    ['cook', 'label', 'notebook', 'ratios', 'settings'].sort(),
+    ['dishes', 'label', 'mine', 'settings', 'today'].sort(),
   );
-  for (const key of ['cook', 'notebook', 'ratios'] as const) {
+  for (const key of ['today', 'dishes', 'mine'] as const) {
     expect(set.nav[key]).toMatch(/^\S+$/);
     expect(set.nav[key]).not.toContain('\u00AD');
   }

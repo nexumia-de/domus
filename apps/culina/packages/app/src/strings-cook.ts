@@ -17,7 +17,11 @@ const MONTHS = [
 
 export const cookStrings = {
   /** The navigation entry and the h1 of the one list (docs/decisions/cook-screen.md). */
-  title: 'Cook',
+  title: 'Today',
+  /** The title of the one list of dishes, the navigation entry Dishes. */
+  listTitle: 'Dishes',
+  /** On Today, under the ideas: the way to the whole list. */
+  allDishes: 'All dishes',
   /** The switch of the one list: only the dishes the stock covers. */
   haveLabel: 'Only with what I have',
   /** The order of the one list. */
@@ -50,6 +54,40 @@ export const cookStrings = {
   /** How long ago a dish was cooked, from four weeks on. */
   ago: (days: number): string =>
     days < 60 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`,
+  becomeHeading: 'This can become',
+  ideaAgainKind: 'Cooked before',
+  ideaNew: 'Not cooked yet',
+  /** How long ago a dish was cooked, under four weeks. */
+  agoRecent: (days: number): string =>
+    days < 7 ? 'this week' : days < 14 ? 'last week' : `${Math.floor(days / 7)} weeks ago`,
+  ideaAgain: (ago: string): string => `Cooked ${ago}`,
+  ideaCook: 'Cook this',
+  ideaElse: 'Something else',
+  ideaElseLabel: 'Show another idea instead of this one',
+  cravingsLabel: 'What do you feel like?',
+  /** The time bands: the short word of a row or card, and the full line of the dish page. */
+  timeShort: { quick: 'Quick', medium: 'Medium', long: 'Long' },
+  timeFull: {
+    quick: 'Quick · under 30 min',
+    medium: 'Medium · 30 to 60 min',
+    long: 'Long · over 60 min',
+  },
+  /** The sum of the steps that carry a time, on the dish page. */
+  timedSteps: (minutes: number): string => `${minutes} min of timed steps`,
+  cravingNames: {
+    quick: 'Quick',
+    cosy: 'Cosy',
+    fresh: 'Fresh',
+    crisp: 'Crisp',
+    spicy: 'Spicy',
+    oven: 'From the oven',
+    soup: 'Soup',
+    sweet: 'Sweet',
+    meatFree: 'Without meat',
+  } as Record<string, string>,
+  cravingsNearest: 'Nothing fits all of these. Here is what comes closest.',
+  iHaveEntry: 'I have … what can it become?',
+  iHaveHint: 'Tick what you have and see what fits.',
   ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
   ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
@@ -57,7 +95,7 @@ export const cookStrings = {
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */
   tabStock: 'Stock',
-  backToCook: 'Back to Cook',
+  backToCook: 'Back to Today',
   /** "As of 18 Nov 2026": the day the ranking was made for, `YYYY-MM-DD` in. */
   asOf: (date: string): string => {
     const [y, m, d] = date.split('-').map(Number);

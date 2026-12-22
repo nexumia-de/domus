@@ -36,7 +36,7 @@ export const frameChoice = async (browser, server) => {
   });
   const problems = watch(context, server.origin);
   const page = await context.newPage();
-  await open(page, server.origin, 'cook');
+  await open(page, server.origin, 'browse');
   await rows(page).first().waitFor();
   const mealBefore = await rowText(page, MEAL);
   const tacosBefore = await rowText(page, TACOS);
