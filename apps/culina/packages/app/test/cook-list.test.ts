@@ -53,7 +53,7 @@ const fakeHost = (hash: string) => {
 };
 
 describe('the old addresses', () => {
-  test('#/cook/use-up keeps the order "Use up first" and is replaced by #/cook, no new entry', () => {
+  test('#/cook/use-up keeps the order "Use up first" and is replaced by #/browse, no new entry', () => {
     const store = memory();
     writeCookList(store, { have: true, order: 'name' });
     const { host } = fakeHost('#/cook/use-up');
@@ -63,9 +63,9 @@ describe('the old addresses', () => {
       ({ route, param, action }) => seen.push(`${route}:${param}:${action}`),
       cookRedirectWith(() => store),
     );
-    expect(seen).toEqual(['cook:undefined:undefined']);
+    expect(seen).toEqual(['browse:undefined:undefined']);
     expect(host.history.replaceState).toHaveBeenCalledTimes(1);
-    expect(host.location.hash).toBe('#/cook');
+    expect(host.location.hash).toBe('#/browse');
     // The order is set; "Only with what I have" is left as it was.
     expect(readCookList(store)).toEqual({ have: true, order: 'use-up' });
   });
@@ -103,8 +103,8 @@ describe('the old addresses', () => {
     expect(redirect('stock', undefined)).toBeUndefined();
   });
 
-  test('without storage the redirect still leads to Cook', () => {
-    expect(cookRedirectWith(() => null)('cook', 'use-up')).toBe('#/cook');
+  test('without storage the redirect still leads to Dishes', () => {
+    expect(cookRedirectWith(() => null)('cook', 'use-up')).toBe('#/browse');
   });
 });
 

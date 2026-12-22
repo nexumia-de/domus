@@ -5,7 +5,7 @@
 // asks too. The targets are at least 44 px.
 // What it does not prove: a real device, a screen reader, two tabs, the export (test/notebook-
 // verdicts.test.ts).
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -48,6 +48,7 @@ const go = async (page, origin, hash) => {
 
 /** Cooks the page's dish to its end with Next and Finish. */
 const cookToEnd = async (page) => {
+  await startCooking(page);
   const next = page.locator('.cook-next');
   for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
   await page.locator('.verdict-prompt').waitFor();

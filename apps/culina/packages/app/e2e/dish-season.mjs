@@ -96,10 +96,7 @@ export const dishSeason = async (browser, server) => {
 
     await go(page, origin, MAY, `dishes/${DISH}`);
     const may = await lineText(page);
-    check(
-      may === `${t.may} ${t.basis}`,
-      `${label}: in May the asparagus dish says "${t.may} ${t.basis}" (${may})`,
-    );
+    check(may === t.may, `${label}: in May the asparagus dish says "${t.may}" (${may})`);
     await layout(page, `${label}, the asparagus dish in May`);
 
     await go(page, origin, NOVEMBER, `dishes/${DISH}`);
@@ -112,8 +109,8 @@ export const dishSeason = async (browser, server) => {
     await go(page, origin, AUGUST, `classic/${SHIPPED}`);
     const august = await lineText(page);
     check(
-      august === `${t.august} ${t.basis}`,
-      `${label}: in August the shipped gratin says "${t.august} ${t.basis}" (${august})`,
+      august === t.august,
+      `${label}: in August the shipped gratin says "${t.august}" (${august})`,
     );
     await layout(page, `${label}, the shipped gratin in August`);
 

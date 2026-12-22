@@ -1,5 +1,69 @@
 # Log
 
+## 2026-12-20 (useful first, review)
+
+- **CI fix, German part label**: the part of Mine for own dishes reads "Eigene" in German, not "Meine Gerichte", which broke into two lines at 360 px with the fonts of the CI runner (`e2e/variety.mjs`, "the three parts of the Notebook each fit on one line", failed in CI on 01f78d1 and passed locally before and after: the local fonts are narrower, so the local run does not prove the width; "Komponenten / Eigene / Vielfalt" is shorter than the labels that passed on main). `e2e/navigation.mjs` expects the new label.
+- **Review fix, timers run app-wide**: the timers moved from the cooking screen into `cooking/timer-store.ts`; the shell ticks them and shows the end as a banner on every screen (`shell/timer-alerts.ts`, the frame's `fr-banner`), naming the dish and the step, with "To the step" and "OK". The banner inside the cooking screen is gone (the shell's one shows there too). Texts: `timerDoneIn`. Tests: `test/timer-store.test.ts`, `e2e/cooking-tools.mjs` (a timer started at step 8 ends on Today). Not verified: a real suspended tab, vibration and sound on a device.
+- **Review fix, `cooking-now.ts`** split by job: "This can become" block in `cooking-become.ts`, "Save as dish" in `cooking-save.ts` (276 lines left). No behaviour changed.
+- **Review fix, affinities**: 15 lists of `data/affinities.json` named a group and a member of it (wine and red wine for beef, mozzarella and a group of cheese); the group is dropped, the more specific stays (the pair still holds from the group's own list where there is one). Test: `test/pairing-affinity.test.ts`.
+- **Review fix, mushrooms in This can become**: the reviewer's cause (dishes name other mushroom ids) is not it - the dishes name white mushrooms and the group, both meet the group "Mushrooms" through the catalogue's parent. The dish named after them (Rahmchampignons) was lost because parsley counted like a main ingredient (1 of 3 covered). A seasoning or garnish (offer role spice or finish) now counts for neither side of the share unless the pan names it. Test: `test/become-data.test.ts`.
+- **Review fix, the listener of a left cooking screen** is removed with the interval at the next beat (`cooking/ticker.ts`); before it stayed until the next visibility change. Test: `test/ticker.test.ts`.
+- **This can become** offers a dish only when the pan covers at least half of its ingredients that the kitchen does not have anyway (staples, kitchen water), ranked by the share of the dish covered times the share of the pan used: onions, carrots, mushrooms and coconut oil no longer offer Sauerbraten ([behaviour](behaviour.md)).
+- **Settled amounts**: the row of the dish page no longer says "settled by us"; a quiet star marks the amount and "About this recipe" explains it (`settledNote`, `settledStar`; `settledMark` stays for the native app). New screenshots `classics-dish-*`, `classics-instead-*`.
+- **Craving chips** are one row that scrolls sideways inside itself instead of three wrapped rows, so the main idea of Today moves up; the e2e overflow measure (`e2e/measure.mjs`) leaves out what such a row clips, the row itself is still measured. New screenshots `cook-ideas-*`.
+- **Rescue, German**: "Zu sauer" said fat takes the "Schärfe" (heat of chili); it now rounds off the "Säure". The cornflour line of "Zu dünn" starts with "Oder" as in English.
+- **Dish times**: eight shipped dishes that make the cook wait for hours or a day were "medium" and are now "long": Kartoffelklöße and Kartoffelnudeln (potatoes boiled the day before), Bratkartoffeln (potatoes cooled completely), Rote Grütze (set in a mould), Dan chao fan (rice chilled 2 hours or overnight), Fritto di finocchi (rests several hours), Napfkuchen (yeast rise and bake), Crema de chocolate (cooled, then a water bath). A test reads the steps for such waits.
+- **Today across the wrap**: a page of three ideas that crossed into the next cycle could show one dish twice when a craving left two or three dishes; it now skips a dish it already shows.
+- **Not for me and Without meat and fish** now hold for This can become and the dishes of the next skill too (`src/dishes/offered.ts`); before, the skill line offered a dish marked "Not for me" and both ignored the filter.
+
+## 2026-12-20 (useful first, package 5: D and E, the learning path)
+
+- **Built** ([learning path](skills-path.md)): `src/skills/{stages,path,now}.ts`, the Skills screen (`technique-list.ts`, replaces the list with counts), the quiet line on Today (`screens/cook/skill-line.ts`), tests `skills-path.test.ts`, e2e in `technique-pages.mjs`, screenshots `technique-list-*`. The way back to Mine on Skills and Ratios/Tools; Stock already had its way back (to Today) and keeps it.
+- **Changed checks on purpose**: `e2e/smoke.mjs` presses one Tab more and `e2e/navigation.mjs` checks the gear on Components (Ratios has a way back now); `e2e/technique-pages.mjs` no longer expects "N dishes" counts on the list (the list says New / Practised / Learned now).
+- **Decided**: five stages, no "Seasoning and tasting" (no technique); "practised in n dishes", not "n times"; the dish filter no longer narrows the Skills list (a technique page still names it).
+
+## 2026-12-20 (useful first, package 5: C, time of a dish)
+
+- **Built** ([time of a dish](dish-times.md)): `data/dish-times.json` (148 ids: judged by an AI model from the steps, unreviewed), `src/dishes/time.ts`, `DishEntry.time`, `DishFilter.quick`, craving chip Quick first, band in rows, idea cards and the dish page, "N min of timed steps" derived. Test `dish-times.test.ts`.
+- **Changed check on purpose**: `cook-ideas.test.ts` expected no "quick" craving; it now expects it first, offered when a dish is quick.
+- **Decided**: own dishes have no band (no schema change); a kept copy has its origin's band.
+- **Not verified**: that any band matches a cook's clock.
+
+## 2026-12-20 (useful first, package 5: B, Goes with)
+
+- **Built**: `src/pairing/goes-with.ts`, one ranking for the dish page's and the editor's "Goes with" by the bands of Cooking now (`fitView`); "Proven together" = strong and some, "From the flavour data" = maybe. Test `pairing-goes-with.test.ts`. Package 5 A: text "at hand" changed to "you have" (glossary), `vectors.md` formatted.
+
+## 2026-12-20 (useful first, package 4: Cooking now gives a cook's advice)
+
+- **Built** ([kitchen affinities](kitchen-affinities.md), [behaviour](behaviour.md#cooking-now), [engine rules](engine-rules.md#pairing-fit-in-bands)): `data/affinities.json` widened to 129 ingredients with 5 or more partners (header: written by an AI model, unreviewed by a cook, 2026-12-20); `pairingFit` ranks the cook's table first (`strong` with several of the pan, `some` with one), FlavorDB only gives `maybe` ("Might work") and `little`; strength by how early the table names a partner; "Cooking now" shows sections (Strong fit, Good fit, Might work, Everything else) of eight rows with "Show N more", groups listed once, and ranks by the table at once, also without the flavour data; "What it may still need" from `data/taste-needs.json` (`needHints`, staples first, then pairs, then list order; sour, salty, savoury, fresh, rich, sweet, hot, crunchy, four lines at most), under the list and folded, also in the dish editor.
+- **Decided**: carrot with orange left out of the table so the owner's pan does not list oranges; `tasteHints` and `HINT_CANDIDATES` replaced, not kept beside; the editor's "Goes with" (FlavorDB offers) is unchanged.
+- **Changed checks on purpose**: engine vectors `fit-*` (flavour alone is `maybe`, not `strong`/`some`; proven ranks and sets the band; a pan the flavour data does not know still ranks), `taste-hints` vectors replaced by `needs-*`, new `fit-proven-strength`; app tests `cooking-now`, `pairing-fit-view`, `pairing-fit-data`, `taste-effects`, `taste-measured` (the owner's pan counts and rows, the needs lines, the filter test on a custom list); e2e `cooking-now.mjs` and `editor-taste.mjs` (sections, eight a section, the pan with real data, German).
+- **Not verified**: that a cook agrees with any pair or line; the dish page's "Goes with" still ranks by FlavorDB (milk first for this pan); screens on a real phone; the native Linux app.
+- **Screenshots**: `cooking-now-*` taken again.
+
+## 2026-12-20 (useful first, package 3: choosing)
+
+- **Built** ([behaviour](behaviour.md#choosing-the-walk-the-main-idea-the-cravings-2026-12-20)): one deterministic walk over every eligible dish (`walk.ts`), main idea card with "Cook this" / "Something else", craving chips with a nothing-matches state, "Without meat" chip as the kept filter that redraws Today, "I have …" as the second action, "This can become" on Cooking now, "Last time" and "Next time, change one thing" on a dish after "Good".
+- **Decided**: no "Quick" chip (no time data on a dish) and no "Pasta & rice" (no such character); chips are offered only where a dish fits.
+- **Changed checks on purpose**: `test/cook-ideas.test.ts` now runs through `walkIdeas` (the walk lists every dish, so the three-idea and "Other ideas" expectations changed; its filter, verdict, copy and season cases are kept); `e2e/cook-ideas.mjs` reads the main card and uses a course filter for the filter line (meat-free is now a chip).
+- **Not verified**: native Linux app (unchanged), real device clock, chips on real content beyond the fixture.
+- **Screenshots**: `cook-ideas-*` taken again.
+
+## 2026-12-20 (useful first, package 2: cooking mode)
+
+- **Built** ([behaviour](behaviour.md#the-cooking-mode-2026-12-20), [rescue](rescue.md)): "Get ready" (mise en place) before step 1, timers per step (pure `cooking/timers.ts`, end-time based, tests), a bar of running timers, banner with vibration and a Web Audio beep, "Something off?" sheet with eleven fixes, "You use" compact before a closed learning line, the step text the largest text.
+- **Changed checks on purpose**: e2e scripts that open the cooking mode now press "Start cooking" (`startCooking` in `e2e/harness.mjs`); `learning-point` and `technique-pages` open the closed learning line (`.cook-learn`) first. New: `test/cook-timers.test.ts`, `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
+- **Not verified**: real vibration and sound on a device, a throttled background tab (the fake browser clock jumps instead), the rescue texts by a professional cook. A timer of a time range runs for the lower end.
+- **Screenshots**: `cook-ready`, `cook-timer`, `cook-timer-bar`, `cook-rescue` new; `classics-step`, `classics-handling`, `learning-end` taken again.
+
+## 2026-12-20 (useful first, package 1)
+
+- **Decided** ([useful first](decisions/useful-first.md)): the bar is use, not citation; provenance in the data, one tap down; planned packages; navigation Today / Dishes / Mine.
+- **Built** ([behaviour](behaviour.md#today-dishes-mine-2026-12-20)): the three destinations and the route `#/browse`; the old addresses keep working (`#/classics`, `#/cook/use-up` now lead to `#/browse`); Mine carries Techniques, Stock and Tools as links under its tabs; the tab of the own dishes is "My dishes".
+- **Decluttered**: no "The app's judgement, for Germany" on idea cards and the season line, no "Shipped" on dish rows, no "Original name" equal to the title; a dish page ends with the closed disclosure "About this recipe" (origin, season basis, the star's purpose, source and licence); the header title takes two lines.
+- **Changed checks on purpose**: `router-cook`, `router`, `strings`, `classics-view` tests (the navigation and the route list); e2e `navigation`, `smoke`, `cook`, `dish-browse`, `classics`, `classics-finder`, `cook-groups`, `german`, `staples`, `variety` and others moved from `#/cook` (the list) to `#/browse`; the checks of the origin line and the season basis now read the disclosure. None was skipped or loosened.
+- **Left**: the time band on a card (no data), the native Linux app keeps its own navigation, German "Meins" and the screenshots of the changed screens were not all taken again.
+
 ## 2026-12-17 (issue 147)
 
 - **Fixed** ([behaviour](behaviour.md#the-date-a-dish-was-cooked), [data model](data-model.md#date-a-dish-was-cooked)): "today" of the notebook was the UTC day of the app clock (`state.now().slice(0, 10)`), so from 00:00 to 01:00 (02:00 in summer) in Germany a batch made, a version, a tasting note and the stock's days left took yesterday. `today()` is now the device's calendar day (`localDayOf(state.now(), state.timeZone)`, as the day a dish was cooked already was); `localToday` is gone, its callers read `today()`. Row in [stock orderings](stock-orderings.md). New test `test/today-local.test.ts`: on 5279b9f four of its five tests fail (Berlin 00:30, Berlin summer 01:30, New York 23:30, a version made at 00:30 Berlin); the control at noon UTC passes before and after, as do the 15 tests of `notebook-cooked.test.ts`. Not proved: an injected clock and zone, not a real device; `e2e/meal-prep.mjs` run alone with `TZ=Asia/Tokyo` at 19:06 UTC (local day already the next): on 5279b9f "made today, prepared" and "stored with its place and date" fail, with the fix all 21 checks pass.

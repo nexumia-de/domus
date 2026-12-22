@@ -177,10 +177,10 @@ const dish = async (page, origin) => {
       same(stored.characters, { add: ['creamy'] }),
     `${label}: the dish stores course "main", cuisine "it" and the added character (${stored.course}, ${stored.cuisine}, ${JSON.stringify(stored.characters)})`,
   );
-  // The one quiet line of both origins: course, cuisine, the meat flag where it is known, the origin.
+  // The one quiet line of both origins: course, cuisine and the meat flag where it is known; the origin is in About this recipe.
   const kindLine = (await page.locator('.dish-quiet').textContent())?.trim();
   check(
-    kindLine?.startsWith('Main course · Italian') === true && kindLine.endsWith('In my notebook'),
+    kindLine?.startsWith('Main course · Italian') === true && !kindLine.includes('In my notebook'),
     `${label}: the dish screen shows course and cuisine in one quiet line (${kindLine})`,
   );
   const rows = await page

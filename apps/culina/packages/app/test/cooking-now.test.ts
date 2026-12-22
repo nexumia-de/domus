@@ -17,7 +17,14 @@ import {
   withUndone,
 } from '../src/cooking/pan';
 import { slotsFromPan } from '../src/cooking/slots';
-import { PAGE, offeredIngredients, onePerEntity, rankPan, searchRows } from '../src/cooking/view';
+import {
+  PAGE,
+  offeredIngredients,
+  onePerEntity,
+  onePerFamily,
+  rankPan,
+  searchRows,
+} from '../src/cooking/view';
 import { AFFINITIES } from '../src/pairing/affinity';
 import { preparePairings, readLinks, readPairings } from '../src/pairing/load';
 import { namesBetter } from '../src/pairing/view';
@@ -151,13 +158,59 @@ describe('the ranking of the owner’s pan', () => {
     expect(new Set(bands.slice(0, firstNone))).toContain('strong');
   });
 
-  test('a strong or some fit names what in the pan it goes with', () => {
+  // Changed on purpose with the curated affinities: strong and some are the project's own table
+  // (`proven`), the flavour data only gives "might work" and below.
+  test('a strong or some fit names what in the pan cooks combine it with', () => {
     const fits = ranking.rows.filter((r) => r.band === 'strong' || r.band === 'some');
     expect(fits.length).toBeGreaterThan(0);
     for (const row of fits) {
-      expect(row.with.length).toBeGreaterThan(0);
-      for (const name of row.with) expect(pan.map((p) => p.name)).toContain(name);
+      expect(row.proven.length).toBeGreaterThan(0);
+      for (const name of row.proven) expect(pan.map((p) => p.name)).toContain(name);
     }
+    for (const row of ranking.rows.filter((r) => r.band === 'maybe'))
+      expect(row.proven).toEqual([]);
+  });
+
+  test('the pan of coconut oil, onions, carrots and mushrooms: what a cook would add, not milk or oranges', () => {
+    // As the screen lists it: one row per family and entity; the first eight of a band show.
+    const listed = onePerEntity(
+      onePerFamily(ranking.rows, names.parentOf),
+      loaded,
+      names.parentOf,
+      () => false,
+    );
+    const visible = listed
+      .filter((r) => r.band === 'strong')
+      .slice(0, 8)
+      .map((r) => r.ingredient);
+    for (const id of [
+      'fdc-169230', // garlic
+      'fdc-174277', // soy sauce
+      'fdc-group-peppers-hot-chili',
+      'fdc-170172', // coconut milk
+      'fdc-169997', // coriander leaves
+      'fdc-167747', // lemon juice
+    ])
+      expect(visible, id).toContain(id);
+    // Ginger was among the first eight; the affinity lists without a group and its member moved it
+    // to the ninth place behind thyme (changed on purpose): it is still a strong fit.
+    expect(listed.find((r) => r.ingredient === GINGER)?.band).toBe('strong');
+    // Milk and oranges share flavour compounds with the pan; no cook would call that a fit.
+    for (const id of ['fdc-group-milk', 'fdc-group-oranges']) {
+      const row = ranking.rows.find((r) => r.ingredient === id);
+      expect(['strong', 'some'], id).not.toContain(row?.band);
+      expect(
+        listed.filter((r) => r.band === 'strong' || r.band === 'some').map((r) => r.ingredient),
+        id,
+      ).not.toContain(id);
+    }
+    expect(ranking.rows[0]?.band).toBe('strong');
+  });
+
+  test('the flavour data alone is never a strong or good fit', () => {
+    const withoutTable = rankPan(pan, offered, loaded, names, new Map());
+    expect(withoutTable.rows.some((r) => r.band === 'strong' || r.band === 'some')).toBe(false);
+    expect(withoutTable.rows.some((r) => r.band === 'maybe')).toBe(true);
   });
 
   test('ginger has a band and a reason', () => {
@@ -166,15 +219,20 @@ describe('the ranking of the owner’s pan', () => {
     expect(row?.with.length).toBeGreaterThan(0);
   });
 
-  test('an empty pan, or data that did not load, ranks nothing: every row is without data', () => {
-    for (const result of [
-      rankPan([], offered, loaded, names, AFFINITIES),
-      rankPan(pan, offered, undefined, names, AFFINITIES),
-    ]) {
-      expect(result.known).toBe(false);
-      expect(result.rows.every((r) => r.band === 'none')).toBe(true);
-    }
-    expect(rankPan([], offered, loaded, names, AFFINITIES).rows).toHaveLength(offered.length);
+  test('an empty pan ranks nothing: every row is without data', () => {
+    const result = rankPan([], offered, loaded, names, AFFINITIES);
+    expect(result.known).toBe(false);
+    expect(result.rows.every((r) => r.band === 'none')).toBe(true);
+    expect(result.rows).toHaveLength(offered.length);
+  });
+
+  // Changed on purpose: the cook's table does not need the flavour data, so a failed load still ranks.
+  test('data that did not load still ranks by the cook table; the rest has no band', () => {
+    const result = rankPan(pan, offered, undefined, names, AFFINITIES);
+    expect(result.known).toBe(true);
+    const bands = new Set(result.rows.map((r) => r.band));
+    expect([...bands].sort()).toEqual(['none', 'some', 'strong']);
+    expect(result.rows.some((r) => r.ingredient === GINGER && r.band !== 'none')).toBe(true);
   });
 
   test('data that did not load leaves out what the pan holds as the ranking does: a group’s members too', () => {
@@ -222,7 +280,14 @@ describe('one row per flavour entity', () => {
   const offered = offeredIngredients(catalogue, false, lookup, below, 'en').records;
   const ranking = rankPan(pan, offered, loaded, names, AFFINITIES);
   const none = () => false;
-  const once = onePerEntity(ranking.rows, loaded, names.parentOf, none);
+  // As the screen does it: the groups of the cook's table first, then one row per entity. Changed on
+  // purpose: a row the cook's table pairs with the pan is kept whatever entity it shares.
+  const once = onePerEntity(
+    onePerFamily(ranking.rows, names.parentOf),
+    loaded,
+    names.parentOf,
+    none,
+  );
 
   test('the kinds of milk fill the list no more: each entity has one row, the group first', () => {
     expect(
@@ -230,15 +295,17 @@ describe('one row per flavour entity', () => {
     ).toBeGreaterThan(10);
     expect(once.length).toBeLessThan(ranking.rows.length / 2);
     const entities = once.flatMap((r) => {
-      const entity = loaded.links.get(r.ingredient);
+      const entity = r.proven.length > 0 ? undefined : loaded.links.get(r.ingredient);
       return entity === undefined ? [] : [entity];
     });
     expect(new Set(entities).size).toBe(entities.length);
     // The row that stays names its entity best of those the list had.
     for (const row of once) {
       const entity = loaded.links.get(row.ingredient);
-      if (entity === undefined) continue;
-      const rivals = ranking.rows.filter((r) => loaded.links.get(r.ingredient) === entity);
+      if (entity === undefined || row.proven.length > 0) continue;
+      const rivals = ranking.rows.filter(
+        (r) => r.proven.length === 0 && loaded.links.get(r.ingredient) === entity,
+      );
       expect(rivals.every((r) => r === row || !namesBetter(r.ingredient, row.ingredient))).toBe(
         true,
       );

@@ -1,8 +1,8 @@
 {
   "format": "culina-affinities",
   "formatVersion": 1,
-  "written": "2026-11-23",
-  "basis": "The project's own judgement of which ingredients cooks commonly put together: written by an AI model from general cooking knowledge, from no source, checked by no cook (docs/decisions/own-recipes.md). A pair holds in both directions.",
+  "written": "2026-12-20",
+  "basis": "The project's own judgement of which ingredients cooks commonly put together: written by an AI model from general cooking knowledge, from no source, checked by no cook (docs/decisions/own-recipes.md, docs/kitchen-affinities.md). First written 2026-11-23, widened on 2026-12-20 to the ingredients a cook meets most often (vegetables, alliums, herbs, spices, fats, dairy, proteins, starches, acids, condiments). A pair holds in both directions; an id stands for itself and every ingredient below it.",
   "licence": "AGPL-3.0-or-later, as the project",
   "pairs": {
     "fdc-group-tomatoes": [
@@ -18,7 +18,10 @@
       "fdc-group-peppers-hot-chili",
       "fdc-group-pasta",
       "fdc-173470",
-      "fdc-174182"
+      "fdc-174182",
+      "fdc-171328",
+      "fdc-169225",
+      "fdc-group-egg"
     ],
     "fdc-169230": [
       "fdc-171413",
@@ -33,10 +36,15 @@
       "fdc-168462",
       "fdc-group-chicken-broilers-or-fryers",
       "fdc-group-lamb",
-      "fdc-170028"
+      "fdc-170028",
+      "fdc-170000",
+      "fdc-group-tomatoes",
+      "fdc-172232",
+      "fdc-group-butter"
     ],
     "fdc-170000": [
       "fdc-group-butter",
+      "fdc-167747",
       "fdc-173470",
       "fdc-170917",
       "fdc-170393",
@@ -46,7 +54,18 @@
       "fdc-171329",
       "fdc-170918",
       "fdc-group-vinegar",
-      "fdc-170028"
+      "fdc-170028",
+      "fdc-169230",
+      "fdc-group-tomatoes",
+      "fdc-group-mushrooms",
+      "fdc-group-peppers-sweet",
+      "fdc-170923",
+      "fdc-171413",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-170172",
+      "fdc-169997"
     ],
     "fdc-172232": [
       "fdc-170900",
@@ -55,20 +74,29 @@
       "fdc-171413",
       "fdc-167747",
       "fdc-169291",
-      "fdc-167762"
+      "fdc-167762",
+      "fdc-group-tomatoes",
+      "fdc-169230",
+      "fdc-169928"
     ],
     "fdc-170028": [
       "fdc-group-butter",
       "fdc-173473",
       "fdc-170416",
-      "fdc-group-cream",
       "fdc-169246",
       "fdc-168277",
       "fdc-171326",
       "fdc-171322",
       "fdc-170918",
       "fdc-171256",
-      "fdc-group-milk"
+      "fdc-group-milk",
+      "fdc-173470",
+      "fdc-169230",
+      "fdc-170000",
+      "fdc-172233",
+      "fdc-169994",
+      "fdc-173414",
+      "fdc-group-egg"
     ],
     "fdc-group-pasta": [
       "fdc-group-cheese-parmesan",
@@ -79,18 +107,26 @@
       "fdc-168277",
       "fdc-group-egg",
       "fdc-group-mushrooms",
-      "fdc-168462"
+      "fdc-168462",
+      "fdc-group-tomatoes",
+      "fdc-172232",
+      "fdc-167747",
+      "fdc-group-peppers-hot-chili"
     ],
     "fdc-group-rice": [
       "fdc-group-butter",
-      "fdc-170000",
       "fdc-170419",
       "fdc-170172",
       "fdc-172231",
       "fdc-170924",
       "fdc-170005",
       "fdc-group-egg",
-      "fdc-168155"
+      "fdc-168155",
+      "fdc-169230",
+      "fdc-group-soup-stock",
+      "fdc-174277",
+      "fdc-170934",
+      "fdc-167747"
     ],
     "fdc-group-chicken-broilers-or-fryers": [
       "fdc-167747",
@@ -103,7 +139,11 @@
       "fdc-170924",
       "fdc-169231",
       "fdc-174837",
-      "fdc-169640"
+      "fdc-169640",
+      "fdc-group-butter",
+      "fdc-170000",
+      "fdc-174277",
+      "fdc-group-rice"
     ],
     "fdc-group-beef": [
       "fdc-173190",
@@ -114,7 +154,13 @@
       "fdc-170929",
       "fdc-173473",
       "fdc-169988",
-      "fdc-171329"
+      "fdc-171329",
+      "fdc-170000",
+      "fdc-169230",
+      "fdc-172234",
+      "fdc-170028",
+      "fdc-group-tomatoes",
+      "fdc-group-spices-pepper"
     ],
     "fdc-group-pork": [
       "fdc-group-apples",
@@ -124,7 +170,12 @@
       "fdc-group-cabbage-common",
       "fdc-170928",
       "fdc-169640",
-      "fdc-169385"
+      "fdc-169385",
+      "fdc-169230",
+      "fdc-172234",
+      "fdc-170000",
+      "fdc-174277",
+      "fdc-169231"
     ],
     "fdc-group-lamb": [
       "fdc-173473",
@@ -132,7 +183,11 @@
       "fdc-173475",
       "fdc-173470",
       "fdc-167747",
-      "fdc-173756"
+      "fdc-173756",
+      "fdc-170923",
+      "fdc-group-yogurt",
+      "fdc-169228",
+      "fdc-group-tomatoes"
     ],
     "fdc-group-fish": [
       "fdc-167747",
@@ -141,17 +196,26 @@
       "fdc-170416",
       "fdc-174837",
       "fdc-169385",
-      "fdc-170028"
+      "fdc-170028",
+      "fdc-172233",
+      "fdc-172238",
+      "fdc-169230",
+      "fdc-171413"
     ],
     "fdc-173686": [
       "fdc-171322",
       "fdc-167747",
-      "fdc-group-cream",
       "fdc-169225",
       "fdc-170929",
       "fdc-169640",
       "fdc-169231",
-      "fdc-168389"
+      "fdc-168389",
+      "fdc-172233",
+      "fdc-174277",
+      "fdc-group-butter",
+      "fdc-172238",
+      "fdc-170028",
+      "fdc-group-cream-sour"
     ],
     "fdc-174210": [
       "fdc-169230",
@@ -160,7 +224,9 @@
       "fdc-170416",
       "fdc-168155",
       "fdc-170172",
-      "fdc-169231"
+      "fdc-169231",
+      "fdc-group-butter",
+      "fdc-group-pasta"
     ],
     "fdc-group-egg": [
       "fdc-group-butter",
@@ -170,16 +236,32 @@
       "fdc-group-cream",
       "fdc-168462",
       "fdc-group-mushrooms",
-      "fdc-170005"
+      "fdc-170005",
+      "fdc-group-bread",
+      "fdc-group-tomatoes",
+      "fdc-169994",
+      "fdc-170028"
     ],
     "fdc-group-mushrooms": [
       "fdc-group-butter",
+      "fdc-167747",
       "fdc-169230",
       "fdc-170416",
       "fdc-173470",
       "fdc-group-cream",
       "fdc-174837",
-      "fdc-170499"
+      "fdc-170499",
+      "fdc-170000",
+      "fdc-174277",
+      "fdc-group-egg",
+      "fdc-168462",
+      "fdc-group-beef",
+      "fdc-group-pasta",
+      "fdc-group-rice",
+      "fdc-170935",
+      "fdc-170172",
+      "fdc-group-peppers-hot-chili",
+      "fdc-169997"
     ],
     "fdc-168462": [
       "fdc-169230",
@@ -188,16 +270,31 @@
       "fdc-group-cheese-ricotta",
       "fdc-group-cheese-parmesan",
       "fdc-167747",
-      "fdc-173756"
+      "fdc-173756",
+      "fdc-173420",
+      "fdc-group-egg",
+      "fdc-170000",
+      "fdc-171413"
     ],
     "fdc-170393": [
       "fdc-group-butter",
+      "fdc-167747",
       "fdc-169231",
       "fdc-170416",
       "fdc-169640",
-      "fdc-group-oranges",
       "fdc-169988",
-      "fdc-170419"
+      "fdc-170419",
+      "fdc-170000",
+      "fdc-170923",
+      "fdc-173470",
+      "fdc-172233",
+      "fdc-169997",
+      "fdc-170172",
+      "fdc-172420",
+      "fdc-169246",
+      "fdc-174277",
+      "fdc-171016",
+      "fdc-group-peppers-hot-chili"
     ],
     "fdc-169291": [
       "fdc-169230",
@@ -205,14 +302,27 @@
       "fdc-173475",
       "fdc-167747",
       "fdc-group-cheese-parmesan",
-      "fdc-173470"
+      "fdc-173470",
+      "fdc-172232",
+      "fdc-group-tomatoes",
+      "fdc-173420",
+      "fdc-169228",
+      "fdc-170000",
+      "fdc-group-egg"
     ],
     "fdc-group-peppers-sweet": [
       "fdc-170000",
       "fdc-169230",
       "fdc-171413",
       "fdc-171329",
-      "fdc-group-peppers-hot-chili"
+      "fdc-group-peppers-hot-chili",
+      "fdc-group-tomatoes",
+      "fdc-172232",
+      "fdc-169228",
+      "fdc-169291",
+      "fdc-173420",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-group-rice"
     ],
     "fdc-169225": [
       "fdc-171322",
@@ -220,7 +330,13 @@
       "fdc-171256",
       "fdc-173475",
       "fdc-170150",
-      "fdc-169230"
+      "fdc-169230",
+      "fdc-172233",
+      "fdc-group-yogurt",
+      "fdc-167747",
+      "fdc-group-tomatoes",
+      "fdc-173420",
+      "fdc-171016"
     ],
     "fdc-group-cabbage-common": [
       "fdc-170918",
@@ -228,7 +344,11 @@
       "fdc-group-apples",
       "fdc-group-vinegar",
       "fdc-170000",
-      "fdc-170393"
+      "fdc-170393",
+      "fdc-group-butter",
+      "fdc-172234",
+      "fdc-171631",
+      "fdc-170028"
     ],
     "fdc-169977": [
       "fdc-group-apples",
@@ -236,28 +356,103 @@
       "fdc-170917",
       "fdc-171320",
       "fdc-group-sugars",
-      "fdc-170000"
+      "fdc-170000",
+      "fdc-171321",
+      "fdc-group-oranges",
+      "fdc-group-nuts-walnuts"
     ],
-    "fdc-169986": ["fdc-group-butter", "fdc-174928", "fdc-170924", "fdc-171326", "fdc-171242"],
-    "fdc-170419": ["fdc-173475", "fdc-group-butter", "fdc-168277", "fdc-170499"],
-    "fdc-169961": ["fdc-group-butter", "fdc-169230", "fdc-168277", "fdc-170499", "fdc-170568"],
-    "fdc-168389": ["fdc-group-butter", "fdc-167747", "fdc-group-egg", "fdc-group-cheese-parmesan"],
+    "fdc-169986": [
+      "fdc-group-butter",
+      "fdc-174928",
+      "fdc-170924",
+      "fdc-171326",
+      "fdc-171242",
+      "fdc-170923",
+      "fdc-173414",
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-cheese-parmesan",
+      "fdc-172231",
+      "fdc-group-seeds-sesame-butter-tahini",
+      "fdc-group-cream"
+    ],
+    "fdc-170419": [
+      "fdc-173475",
+      "fdc-group-butter",
+      "fdc-168277",
+      "fdc-170499",
+      "fdc-group-cream",
+      "fdc-170000",
+      "fdc-group-cheese-parmesan",
+      "fdc-167747",
+      "fdc-172232",
+      "fdc-group-cheese-ricotta"
+    ],
+    "fdc-169961": [
+      "fdc-group-butter",
+      "fdc-169230",
+      "fdc-168277",
+      "fdc-170499",
+      "fdc-170568",
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-tomatoes"
+    ],
+    "fdc-168389": [
+      "fdc-group-butter",
+      "fdc-167747",
+      "fdc-group-egg",
+      "fdc-group-cheese-parmesan",
+      "fdc-169230",
+      "fdc-171413",
+      "fdc-173686"
+    ],
     "fdc-169145": [
       "fdc-group-vinegar",
       "fdc-171322",
       "fdc-group-apples",
       "fdc-170918",
-      "fdc-171256"
+      "fdc-171256",
+      "fdc-group-oranges",
+      "fdc-172233",
+      "fdc-group-nuts-walnuts",
+      "fdc-group-yogurt",
+      "fdc-173420"
     ],
-    "fdc-169385": ["fdc-group-oranges", "fdc-167747", "fdc-171413", "fdc-group-cheese-parmesan"],
+    "fdc-169385": [
+      "fdc-group-oranges",
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-fish",
+      "fdc-169230",
+      "fdc-group-tomatoes",
+      "fdc-group-apples",
+      "fdc-group-pork"
+    ],
     "fdc-169387": [
       "fdc-group-cheese-parmesan",
       "fdc-172241",
       "fdc-171413",
       "fdc-167777",
-      "fdc-170591"
+      "fdc-170591",
+      "fdc-167747",
+      "fdc-group-nuts-walnuts",
+      "fdc-group-tomatoes",
+      "fdc-173420",
+      "fdc-169640"
     ],
-    "fdc-169998": ["fdc-group-butter", "fdc-group-peppers-hot-chili", "fdc-168155", "fdc-169997"],
+    "fdc-169998": [
+      "fdc-group-butter",
+      "fdc-group-peppers-hot-chili",
+      "fdc-168155",
+      "fdc-169997",
+      "fdc-group-cream",
+      "fdc-group-peppers-sweet",
+      "fdc-group-tomatoes",
+      "fdc-170000",
+      "fdc-168277"
+    ],
     "fdc-172420": [
       "fdc-170393",
       "fdc-169988",
@@ -266,7 +461,14 @@
       "fdc-group-vinegar",
       "fdc-172231",
       "fdc-170924",
-      "fdc-168277"
+      "fdc-168277",
+      "fdc-169230",
+      "fdc-170923",
+      "fdc-group-tomatoes",
+      "fdc-167747",
+      "fdc-168462",
+      "fdc-169997",
+      "fdc-group-soup-stock"
     ],
     "fdc-173756": [
       "fdc-group-seeds-sesame-butter-tahini",
@@ -275,7 +477,11 @@
       "fdc-171413",
       "fdc-171329",
       "fdc-169997",
-      "fdc-170924"
+      "fdc-170924",
+      "fdc-170923",
+      "fdc-group-tomatoes",
+      "fdc-168462",
+      "fdc-group-yogurt"
     ],
     "fdc-group-beans": [
       "fdc-169230",
@@ -285,7 +491,11 @@
       "fdc-168155",
       "fdc-168277",
       "fdc-170917",
-      "fdc-group-tomatoes"
+      "fdc-group-tomatoes",
+      "fdc-170923",
+      "fdc-group-rice",
+      "fdc-171631",
+      "fdc-173473"
     ],
     "fdc-169231": [
       "fdc-170005",
@@ -294,30 +504,113 @@
       "fdc-168155",
       "fdc-170172",
       "fdc-169640",
-      "fdc-169997"
+      "fdc-169997",
+      "fdc-169230",
+      "fdc-174277",
+      "fdc-170393",
+      "fdc-168573",
+      "fdc-group-oranges"
     ],
     "fdc-170172": [
       "fdc-170924",
       "fdc-168155",
       "fdc-group-peppers-hot-chili",
       "fdc-169997",
-      "fdc-172231"
+      "fdc-172231",
+      "fdc-169231",
+      "fdc-group-rice",
+      "fdc-168573",
+      "fdc-168482",
+      "fdc-group-chicken-broilers-or-fryers"
     ],
-    "fdc-170150": ["fdc-171016", "fdc-169640", "fdc-170005"],
-    "fdc-group-peanuts": ["fdc-168155", "fdc-group-peppers-hot-chili", "fdc-170172", "fdc-169231"],
-    "fdc-group-cream": ["fdc-173471", "fdc-174837", "fdc-170929", "fdc-171326"],
-    "fdc-group-butter": ["fdc-167747", "fdc-170416", "fdc-170935", "fdc-171326"],
+    "fdc-170150": [
+      "fdc-171016",
+      "fdc-169640",
+      "fdc-170005",
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-group-seeds-sesame-butter-tahini",
+      "fdc-group-rice",
+      "fdc-170379"
+    ],
+    "fdc-group-peanuts": [
+      "fdc-168155",
+      "fdc-group-peppers-hot-chili",
+      "fdc-170172",
+      "fdc-169231",
+      "fdc-174277",
+      "fdc-169997",
+      "fdc-170273"
+    ],
+    "fdc-group-cream": [
+      "fdc-173471",
+      "fdc-174837",
+      "fdc-170929",
+      "fdc-171326",
+      "fdc-group-mushrooms",
+      "fdc-169230",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-egg",
+      "fdc-170273",
+      "fdc-167762"
+    ],
+    "fdc-group-butter": [
+      "fdc-167747",
+      "fdc-170416",
+      "fdc-170935",
+      "fdc-171326",
+      "fdc-169230",
+      "fdc-group-wheat-flour-white-all-purpose",
+      "fdc-group-bread",
+      "fdc-group-egg",
+      "fdc-170000",
+      "fdc-173470"
+    ],
     "fdc-group-apples": [
       "fdc-171320",
       "fdc-group-butter",
       "fdc-group-sugars",
       "fdc-173471",
       "fdc-167747",
-      "fdc-170568"
+      "fdc-170568",
+      "fdc-group-nuts-walnuts",
+      "fdc-169640",
+      "fdc-group-pork",
+      "fdc-group-cabbage-common",
+      "fdc-169988",
+      "fdc-173414",
+      "fdc-169705",
+      "fdc-168165"
     ],
-    "fdc-167777": ["fdc-171320", "fdc-173190", "fdc-173471"],
-    "fdc-167762": ["fdc-group-cream", "fdc-group-sugars", "fdc-173471", "fdc-172241", "fdc-173475"],
-    "fdc-167755": ["fdc-group-cream", "fdc-173471", "fdc-169593", "fdc-group-sugars"],
+    "fdc-167777": [
+      "fdc-171320",
+      "fdc-173190",
+      "fdc-173471",
+      "fdc-group-nuts-walnuts",
+      "fdc-group-cheese",
+      "fdc-169640",
+      "fdc-169387",
+      "fdc-169231"
+    ],
+    "fdc-167762": [
+      "fdc-group-cream",
+      "fdc-group-sugars",
+      "fdc-173471",
+      "fdc-172241",
+      "fdc-173475",
+      "fdc-172232",
+      "fdc-group-yogurt"
+    ],
+    "fdc-167755": [
+      "fdc-group-cream",
+      "fdc-173471",
+      "fdc-169593",
+      "fdc-group-sugars",
+      "fdc-170273",
+      "fdc-170568",
+      "fdc-167747",
+      "fdc-group-spearmint"
+    ],
     "fdc-169593": [
       "fdc-173471",
       "fdc-group-cream",
@@ -326,13 +619,818 @@
       "fdc-170568",
       "fdc-171320"
     ],
-    "fdc-167747": ["fdc-171413", "fdc-170416", "fdc-169640", "fdc-170929"],
-    "fdc-group-vinegar": ["fdc-170929", "fdc-171413", "fdc-169640", "fdc-170499"],
-    "fdc-group-bread": ["fdc-group-butter", "fdc-169230", "fdc-171413", "fdc-group-tomatoes"],
-    "fdc-group-cheese-ricotta": ["fdc-167749", "fdc-169640", "fdc-171326"],
-    "fdc-168277": ["fdc-group-egg", "fdc-169246"],
-    "fdc-169246": ["fdc-group-cream", "fdc-group-butter", "fdc-173470"],
-    "fdc-group-oranges": ["fdc-171320", "fdc-169640", "fdc-170568"],
-    "fdc-group-milk": ["fdc-173471", "fdc-171320", "fdc-group-sugars", "fdc-171326"]
-  }
+    "fdc-167747": [
+      "fdc-171413",
+      "fdc-170416",
+      "fdc-169640",
+      "fdc-170929",
+      "fdc-169230",
+      "fdc-group-butter",
+      "fdc-group-fish",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-173470"
+    ],
+    "fdc-group-vinegar": [
+      "fdc-170929",
+      "fdc-171413",
+      "fdc-169640",
+      "fdc-170499",
+      "fdc-172234",
+      "fdc-170000",
+      "fdc-group-cabbage-common",
+      "fdc-group-sugars",
+      "fdc-169145"
+    ],
+    "fdc-group-bread": [
+      "fdc-group-butter",
+      "fdc-169230",
+      "fdc-171413",
+      "fdc-group-tomatoes",
+      "fdc-group-cheese",
+      "fdc-group-egg",
+      "fdc-169640"
+    ],
+    "fdc-group-cheese-ricotta": [
+      "fdc-167749",
+      "fdc-169640",
+      "fdc-171326",
+      "fdc-168462",
+      "fdc-167747",
+      "fdc-group-pasta",
+      "fdc-172232",
+      "fdc-group-egg",
+      "fdc-group-cheese-parmesan"
+    ],
+    "fdc-168277": [
+      "fdc-group-egg",
+      "fdc-169246",
+      "fdc-170000",
+      "fdc-170028",
+      "fdc-group-cabbage-common",
+      "fdc-group-beans",
+      "fdc-group-cream",
+      "fdc-170419",
+      "fdc-group-cheese-parmesan"
+    ],
+    "fdc-169246": [
+      "fdc-group-cream",
+      "fdc-group-butter",
+      "fdc-173470",
+      "fdc-170028",
+      "fdc-168277",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-egg",
+      "fdc-167747"
+    ],
+    "fdc-group-oranges": [
+      "fdc-171320",
+      "fdc-169640",
+      "fdc-170568",
+      "fdc-169385",
+      "fdc-170273",
+      "fdc-169145"
+    ],
+    "fdc-group-milk": [
+      "fdc-173471",
+      "fdc-171320",
+      "fdc-group-sugars",
+      "fdc-171326",
+      "fdc-group-egg",
+      "fdc-group-wheat-flour-white-all-purpose",
+      "fdc-group-butter",
+      "fdc-169593",
+      "fdc-169705"
+    ],
+    "fdc-168482": [
+      "fdc-170172",
+      "fdc-169231",
+      "fdc-group-peppers-hot-chili",
+      "fdc-170923",
+      "fdc-168155",
+      "fdc-171320",
+      "fdc-group-butter",
+      "fdc-169661",
+      "fdc-group-peanuts",
+      "fdc-169997"
+    ],
+    "fdc-group-peppers-hot-chili": [
+      "fdc-169230",
+      "fdc-169231",
+      "fdc-168155",
+      "fdc-169997",
+      "fdc-174277",
+      "fdc-170172",
+      "fdc-group-tomatoes",
+      "fdc-170000",
+      "fdc-170923",
+      "fdc-group-peanuts",
+      "fdc-171016",
+      "fdc-169640"
+    ],
+    "fdc-170379": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-peppers-hot-chili",
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-171413",
+      "fdc-173414",
+      "fdc-170568",
+      "fdc-171016"
+    ],
+    "fdc-169228": [
+      "fdc-group-tomatoes",
+      "fdc-169230",
+      "fdc-171413",
+      "fdc-172232",
+      "fdc-group-seeds-sesame-butter-tahini",
+      "fdc-group-cheese-mozzarella",
+      "fdc-170923",
+      "fdc-group-lamb",
+      "fdc-group-yogurt",
+      "fdc-172442"
+    ],
+    "fdc-169988": [
+      "fdc-170000",
+      "fdc-170393",
+      "fdc-group-butter",
+      "fdc-170416",
+      "fdc-group-apples",
+      "fdc-group-nuts-walnuts",
+      "fdc-group-tomatoes",
+      "fdc-group-soup-stock"
+    ],
+    "fdc-168448": [
+      "fdc-170935",
+      "fdc-171320",
+      "fdc-171326",
+      "fdc-group-cream",
+      "fdc-group-butter",
+      "fdc-169231",
+      "fdc-170172",
+      "fdc-170000",
+      "fdc-169661"
+    ],
+    "fdc-group-squash": [
+      "fdc-170935",
+      "fdc-group-butter",
+      "fdc-171320",
+      "fdc-169661",
+      "fdc-171326",
+      "fdc-169230",
+      "fdc-171413",
+      "fdc-group-cheese-parmesan"
+    ],
+    "fdc-group-lettuce": [
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-vinegar",
+      "fdc-172234",
+      "fdc-group-egg",
+      "fdc-group-tomatoes",
+      "fdc-169225",
+      "fdc-group-cheese-parmesan",
+      "fdc-171705"
+    ],
+    "fdc-168421": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-peppers-hot-chili",
+      "fdc-group-beans",
+      "fdc-168277",
+      "fdc-171631"
+    ],
+    "fdc-171705": [
+      "fdc-168155",
+      "fdc-169997",
+      "fdc-group-peppers-hot-chili",
+      "fdc-group-tomatoes",
+      "fdc-170000",
+      "fdc-167747",
+      "fdc-group-egg",
+      "fdc-group-bread",
+      "fdc-173468"
+    ],
+    "fdc-170416": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-butter",
+      "fdc-group-fish",
+      "fdc-170028",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-171413",
+      "fdc-172238"
+    ],
+    "fdc-169997": [
+      "fdc-168155",
+      "fdc-group-peppers-hot-chili",
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-171705",
+      "fdc-170172",
+      "fdc-170923",
+      "fdc-group-tomatoes",
+      "fdc-170922",
+      "fdc-group-fish"
+    ],
+    "fdc-group-spearmint": [
+      "fdc-group-lamb",
+      "fdc-group-yogurt",
+      "fdc-169225",
+      "fdc-167747",
+      "fdc-170419",
+      "fdc-170273",
+      "fdc-168155",
+      "fdc-167762",
+      "fdc-173420"
+    ],
+    "fdc-172233": [
+      "fdc-173686",
+      "fdc-group-yogurt",
+      "fdc-169225",
+      "fdc-170028",
+      "fdc-group-cream-sour",
+      "fdc-167747",
+      "fdc-group-egg",
+      "fdc-169145"
+    ],
+    "fdc-173470": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-group-mushrooms",
+      "fdc-170000",
+      "fdc-170028",
+      "fdc-group-alcoholic-beverage-wine-table",
+      "fdc-group-butter",
+      "fdc-group-lamb"
+    ],
+    "fdc-173473": [
+      "fdc-group-lamb",
+      "fdc-169230",
+      "fdc-170028",
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-group-bread",
+      "fdc-group-pork"
+    ],
+    "fdc-171328": [
+      "fdc-group-tomatoes",
+      "fdc-171413",
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-173420",
+      "fdc-group-lamb",
+      "fdc-group-chicken-broilers-or-fryers"
+    ],
+    "fdc-170935": [
+      "fdc-group-butter",
+      "fdc-168448",
+      "fdc-171631",
+      "fdc-group-pork",
+      "fdc-170000",
+      "fdc-group-bread",
+      "fdc-group-chicken-broilers-or-fryers"
+    ],
+    "fdc-170923": [
+      "fdc-169997",
+      "fdc-169230",
+      "fdc-170000",
+      "fdc-group-peppers-hot-chili",
+      "fdc-167747",
+      "fdc-group-lamb",
+      "fdc-173756",
+      "fdc-170393",
+      "fdc-group-yogurt",
+      "fdc-group-tomatoes"
+    ],
+    "fdc-171329": [
+      "fdc-170000",
+      "fdc-169230",
+      "fdc-group-tomatoes",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-170028",
+      "fdc-group-cream-sour",
+      "fdc-group-peppers-sweet",
+      "fdc-group-pork"
+    ],
+    "fdc-172231": [
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-170923",
+      "fdc-170172",
+      "fdc-172420",
+      "fdc-group-rice",
+      "fdc-169986",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-169997"
+    ],
+    "fdc-171320": [
+      "fdc-group-apples",
+      "fdc-group-oranges",
+      "fdc-169640",
+      "fdc-173471",
+      "fdc-group-lamb",
+      "fdc-group-rice",
+      "fdc-169705",
+      "fdc-168448",
+      "fdc-173944",
+      "fdc-169593"
+    ],
+    "fdc-171326": [
+      "fdc-168462",
+      "fdc-group-cream",
+      "fdc-170028",
+      "fdc-168448",
+      "fdc-group-cheese",
+      "fdc-group-butter",
+      "fdc-group-milk",
+      "fdc-group-apples"
+    ],
+    "fdc-group-spices-pepper": [
+      "fdc-group-butter",
+      "fdc-group-egg",
+      "fdc-169230",
+      "fdc-group-beef",
+      "fdc-group-cheese",
+      "fdc-167747"
+    ],
+    "fdc-173471": [
+      "fdc-group-cream",
+      "fdc-group-milk",
+      "fdc-167762",
+      "fdc-173944",
+      "fdc-group-egg",
+      "fdc-169593",
+      "fdc-171320"
+    ],
+    "fdc-171413": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-tomatoes",
+      "fdc-172232",
+      "fdc-group-bread",
+      "fdc-171328",
+      "fdc-group-vinegar",
+      "fdc-group-peppers-hot-chili"
+    ],
+    "fdc-171412": [
+      "fdc-170172",
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-group-peppers-hot-chili",
+      "fdc-168156",
+      "fdc-169997",
+      "fdc-174277",
+      "fdc-170000",
+      "fdc-170924",
+      "fdc-group-rice",
+      "fdc-168482",
+      "fdc-168155",
+      "fdc-168573"
+    ],
+    "fdc-171016": [
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-170150",
+      "fdc-group-peppers-hot-chili",
+      "fdc-group-rice",
+      "fdc-group-noodles-egg"
+    ],
+    "fdc-group-yogurt": [
+      "fdc-169225",
+      "fdc-group-spearmint",
+      "fdc-169640",
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-170923",
+      "fdc-167755",
+      "fdc-group-lamb"
+    ],
+    "fdc-group-cheese-parmesan": [
+      "fdc-group-pasta",
+      "fdc-169230",
+      "fdc-172232",
+      "fdc-group-tomatoes",
+      "fdc-group-cream",
+      "fdc-group-butter",
+      "fdc-group-egg",
+      "fdc-169387",
+      "fdc-168462"
+    ],
+    "fdc-group-cheese-mozzarella": [
+      "fdc-group-tomatoes",
+      "fdc-172232",
+      "fdc-171413",
+      "fdc-group-bread",
+      "fdc-group-pasta",
+      "fdc-169228"
+    ],
+    "fdc-173420": [
+      "fdc-group-tomatoes",
+      "fdc-169225",
+      "fdc-171413",
+      "fdc-171328",
+      "fdc-168462",
+      "fdc-167747",
+      "fdc-169094"
+    ],
+    "fdc-172475": [
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-171016",
+      "fdc-group-peppers-hot-chili",
+      "fdc-170379",
+      "fdc-group-mushrooms",
+      "fdc-170172",
+      "fdc-group-rice"
+    ],
+    "fdc-171631": [
+      "fdc-170000",
+      "fdc-group-cabbage-common",
+      "fdc-170028",
+      "fdc-172234",
+      "fdc-170935",
+      "fdc-group-tomatoes",
+      "fdc-172420"
+    ],
+    "fdc-169699": [
+      "fdc-167747",
+      "fdc-group-spearmint",
+      "fdc-168165",
+      "fdc-173756",
+      "fdc-171320",
+      "fdc-171413",
+      "fdc-170568"
+    ],
+    "fdc-169705": [
+      "fdc-group-milk",
+      "fdc-169640",
+      "fdc-171320",
+      "fdc-group-apples",
+      "fdc-173944",
+      "fdc-168165",
+      "fdc-group-nuts-walnuts"
+    ],
+    "fdc-174277": [
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-171016",
+      "fdc-169640",
+      "fdc-group-peppers-hot-chili",
+      "fdc-group-rice",
+      "fdc-group-noodles-egg",
+      "fdc-172475"
+    ],
+    "fdc-172442": [
+      "fdc-172475",
+      "fdc-169231",
+      "fdc-174277",
+      "fdc-group-mushrooms",
+      "fdc-171016",
+      "fdc-169228"
+    ],
+    "fdc-169640": [
+      "fdc-167747",
+      "fdc-172234",
+      "fdc-group-yogurt",
+      "fdc-171320",
+      "fdc-174277",
+      "fdc-169231",
+      "fdc-173470"
+    ],
+    "fdc-172234": [
+      "fdc-169640",
+      "fdc-group-vinegar",
+      "fdc-group-pork",
+      "fdc-group-cabbage-common",
+      "fdc-171631",
+      "fdc-170028",
+      "fdc-171413"
+    ],
+    "fdc-173944": [
+      "fdc-169705",
+      "fdc-171320",
+      "fdc-170273",
+      "fdc-172470",
+      "fdc-173471",
+      "fdc-169640"
+    ],
+    "fdc-group-nuts-walnuts": [
+      "fdc-group-apples",
+      "fdc-167777",
+      "fdc-169640",
+      "fdc-168462",
+      "fdc-169145",
+      "fdc-group-cheese"
+    ],
+    "fdc-170568": [
+      "fdc-group-butter",
+      "fdc-171697",
+      "fdc-169640",
+      "fdc-169961",
+      "fdc-170273",
+      "fdc-171320"
+    ],
+    "fdc-170273": [
+      "fdc-group-oranges",
+      "fdc-167755",
+      "fdc-170568",
+      "fdc-173471",
+      "fdc-171320",
+      "fdc-group-peppers-hot-chili"
+    ],
+    "fdc-172470": [
+      "fdc-173944",
+      "fdc-170273",
+      "fdc-174277",
+      "fdc-group-peppers-hot-chili",
+      "fdc-169640",
+      "fdc-group-bread"
+    ],
+    "fdc-170499": [
+      "fdc-group-butter",
+      "fdc-group-alcoholic-beverage-wine-table",
+      "fdc-group-mushrooms",
+      "fdc-group-vinegar",
+      "fdc-173470",
+      "fdc-170416",
+      "fdc-group-cream",
+      "fdc-group-fish"
+    ],
+    "fdc-170005": [
+      "fdc-169231",
+      "fdc-174277",
+      "fdc-171016",
+      "fdc-group-egg",
+      "fdc-group-rice",
+      "fdc-group-peppers-hot-chili",
+      "fdc-169997",
+      "fdc-170028"
+    ],
+    "fdc-169276": [
+      "fdc-group-butter",
+      "fdc-167747",
+      "fdc-172233",
+      "fdc-169225",
+      "fdc-group-yogurt",
+      "fdc-group-vinegar",
+      "fdc-169994",
+      "fdc-group-bread"
+    ],
+    "fdc-170417": [
+      "fdc-170393",
+      "fdc-group-butter",
+      "fdc-173470",
+      "fdc-169640",
+      "fdc-group-cream",
+      "fdc-group-apples",
+      "fdc-169231",
+      "fdc-170028"
+    ],
+    "fdc-170465": [
+      "fdc-group-butter",
+      "fdc-170393",
+      "fdc-170028",
+      "fdc-173470",
+      "fdc-169640",
+      "fdc-group-pork",
+      "fdc-172234"
+    ],
+    "fdc-167746": [
+      "fdc-group-fish",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-169640",
+      "fdc-173470",
+      "fdc-169230",
+      "fdc-group-butter",
+      "fdc-group-sugars"
+    ],
+    "fdc-168155": [
+      "fdc-group-peppers-hot-chili",
+      "fdc-169997",
+      "fdc-170172",
+      "fdc-169231",
+      "fdc-171705",
+      "fdc-group-fish",
+      "fdc-174277",
+      "fdc-group-spearmint"
+    ],
+    "fdc-group-wheat-flour-white-all-purpose": [
+      "fdc-group-butter",
+      "fdc-group-egg",
+      "fdc-group-milk",
+      "fdc-group-sugars",
+      "fdc-171413"
+    ],
+    "fdc-group-noodles-egg": [
+      "fdc-group-butter",
+      "fdc-174277",
+      "fdc-171016",
+      "fdc-group-egg",
+      "fdc-group-cheese-parmesan",
+      "fdc-group-chicken-broilers-or-fryers"
+    ],
+    "fdc-173414": [
+      "fdc-170028",
+      "fdc-group-egg",
+      "fdc-group-bread",
+      "fdc-group-apples",
+      "fdc-170000",
+      "fdc-172234",
+      "fdc-170379"
+    ],
+    "fdc-group-cheese": [
+      "fdc-group-bread",
+      "fdc-group-egg",
+      "fdc-group-pasta",
+      "fdc-170028",
+      "fdc-170000",
+      "fdc-group-tomatoes",
+      "fdc-172234"
+    ],
+    "fdc-group-cream-sour": [
+      "fdc-170028",
+      "fdc-172233",
+      "fdc-169994",
+      "fdc-169225",
+      "fdc-169145",
+      "fdc-171329"
+    ],
+    "fdc-170919": [
+      "fdc-171320",
+      "fdc-group-rice",
+      "fdc-group-milk",
+      "fdc-171321",
+      "fdc-169231",
+      "fdc-group-oranges",
+      "fdc-group-yogurt"
+    ],
+    "fdc-171321": [
+      "fdc-171320",
+      "fdc-group-oranges",
+      "fdc-group-apples",
+      "fdc-170000",
+      "fdc-169977",
+      "fdc-170919",
+      "fdc-group-pork"
+    ],
+    "fdc-170932": [
+      "fdc-169230",
+      "fdc-167747",
+      "fdc-group-tomatoes",
+      "fdc-174210",
+      "fdc-171329",
+      "fdc-group-egg",
+      "fdc-group-cheese"
+    ],
+    "fdc-170924": [
+      "fdc-170000",
+      "fdc-170172",
+      "fdc-169231",
+      "fdc-169230",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-group-rice",
+      "fdc-170028",
+      "fdc-172420"
+    ],
+    "fdc-170934": [
+      "fdc-group-rice",
+      "fdc-group-fish",
+      "fdc-169230",
+      "fdc-group-cream",
+      "fdc-170000",
+      "fdc-167747"
+    ],
+    "fdc-175159": [
+      "fdc-167747",
+      "fdc-171413",
+      "fdc-group-tomatoes",
+      "fdc-172238",
+      "fdc-169094",
+      "fdc-group-egg"
+    ],
+    "fdc-174182": [
+      "fdc-169230",
+      "fdc-172238",
+      "fdc-171413",
+      "fdc-167747",
+      "fdc-group-tomatoes",
+      "fdc-170416",
+      "fdc-group-pasta",
+      "fdc-169094"
+    ],
+    "fdc-group-seeds-sesame-butter-tahini": [
+      "fdc-167747",
+      "fdc-169230",
+      "fdc-173756",
+      "fdc-169640",
+      "fdc-170150",
+      "fdc-169228",
+      "fdc-group-yogurt"
+    ],
+    "fdc-group-mayonnaise": [
+      "fdc-167747",
+      "fdc-172234",
+      "fdc-169230",
+      "fdc-group-egg",
+      "fdc-175159",
+      "fdc-170028"
+    ],
+    "fdc-group-pineapple": [
+      "fdc-170172",
+      "fdc-group-peppers-hot-chili",
+      "fdc-168155",
+      "fdc-169231",
+      "fdc-group-pork",
+      "fdc-group-spearmint"
+    ],
+    "fdc-169928": [
+      "fdc-172232",
+      "fdc-173471",
+      "fdc-170568",
+      "fdc-169640",
+      "fdc-167755",
+      "fdc-group-cream"
+    ],
+    "fdc-170917": [
+      "fdc-170000",
+      "fdc-170028",
+      "fdc-group-beans",
+      "fdc-group-soup-stock",
+      "fdc-group-alcoholic-beverage-wine-table",
+      "fdc-172420",
+      "fdc-group-beef"
+    ],
+    "fdc-169994": [
+      "fdc-group-egg",
+      "fdc-170028",
+      "fdc-group-cream-sour",
+      "fdc-group-butter",
+      "fdc-group-fish",
+      "fdc-group-yogurt"
+    ],
+    "fdc-group-soup-stock": [
+      "fdc-170000",
+      "fdc-170393",
+      "fdc-169988",
+      "fdc-group-rice",
+      "fdc-172420",
+      "fdc-170416",
+      "fdc-group-alcoholic-beverage-wine-table"
+    ],
+    "fdc-group-alcoholic-beverage-wine-table": [
+      "fdc-169230",
+      "fdc-170000",
+      "fdc-group-butter",
+      "fdc-group-mushrooms",
+      "fdc-170499",
+      "fdc-group-cream",
+      "fdc-group-beef",
+      "fdc-group-chicken-broilers-or-fryers"
+    ],
+    "fdc-group-sugars": [
+      "fdc-group-butter",
+      "fdc-group-egg",
+      "fdc-173471",
+      "fdc-167747",
+      "fdc-171320",
+      "fdc-group-wheat-flour-white-all-purpose"
+    ],
+    "fdc-173468": [
+      "fdc-group-butter",
+      "fdc-167747",
+      "fdc-group-egg",
+      "fdc-group-tomatoes",
+      "fdc-171413"
+    ],
+    "fdc-168573": [
+      "fdc-169231",
+      "fdc-170172",
+      "fdc-group-peppers-hot-chili",
+      "fdc-168155",
+      "fdc-169997",
+      "fdc-group-chicken-broilers-or-fryers",
+      "fdc-174210"
+    ],
+    "fdc-168156": [
+      "fdc-group-peppers-hot-chili",
+      "fdc-169997",
+      "fdc-169231",
+      "fdc-170172",
+      "fdc-171705",
+      "fdc-group-fish",
+      "fdc-group-spearmint",
+      "fdc-174277",
+      "fdc-171412",
+      "fdc-174210"
+    ]
+  },
+  "reviewedByCook": false
 }

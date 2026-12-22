@@ -47,6 +47,8 @@ export const classicsStrings = {
   seasonNow: (names: string): string => `In season now: ${names}`,
   seasonBasis: 'The app’s judgement, for Germany.',
   sourceHeading: 'Source',
+  /** The one closed disclosure at the end of a dish page: where it comes from and who made it. */
+  aboutHeading: 'About this recipe',
   // The year only once: some titles end with the imprint and its year already.
   sourceLine: (author: string, title: string, year: number): string =>
     `${title}`.includes(`${year}`) ? `${author}, ${title}` : `${author}, ${title}, ${year}`,
@@ -85,6 +87,8 @@ export const classicsStrings = {
   toTaste: 'to taste',
   asNeeded: 'as needed',
   settledMark: 'settled by us',
+  settledStar: 'amount set by us, see About this recipe',
+  settledNote: '* The source gives no amount here; the one shown is a starting point we set.',
   amountRange: (a: string, b: string): string => `${a} to ${b}`,
   optional: 'optional',
   remarksHeading: 'Remarks on the source',
@@ -179,12 +183,28 @@ export const classicsStrings = {
   taughtAgain: (name: string): string => `The note for ${name} is shown again.`,
   // Technique pages (docs/behaviour.md#technique-pages): the list, one technique with its dishes.
   techniques: {
-    title: 'Techniques',
-    listIntro: 'What each technique does, and the dishes that practise it.',
-    listLabel: 'Techniques',
+    title: 'Skills',
+    listIntro: 'The skills in the order a home cook meets them. Open one for what it does.',
+    listLabel: 'Skills',
+    stageNames: {
+      prep: 'Knife and prep',
+      heat: 'Heat: searing, frying, sautéing',
+      wet: 'Wet cooking: boiling, braising',
+      sauces: 'Sauces and emulsions',
+      dough: 'Doughs and baking',
+    },
+    stageProgress: (done: number, total: number): string => `${done} of ${total}`,
+    stateLearned: 'Learned',
+    statePractised: (n: number): string =>
+      n === 1 ? 'Practised in 1 dish' : `Practised in ${n} dishes`,
+    stateNew: 'New',
+    practiseWith: 'Practise with:',
+    nextSkill: 'Skill to practise next:',
+    tryDish: 'try',
+    nextMark: 'Next',
     /** The link from a technique note. */
     pageLink: (name: string): string => `More about ${name}`,
-    backToList: 'All techniques',
+    backToList: 'All skills',
     unknown: 'There is no technique with that address.',
     learnedMark: 'Learned',
     dishCount: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),

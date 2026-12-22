@@ -56,7 +56,7 @@ export const cookEntry = (row: EntryRow, dish: boolean, mixed: boolean): HTMLEle
   head.append(el('span', 'entry-name', row.name));
   const quiet = dish
     ? [
-        ...(mixed ? [t.originWord[row.origin]] : []),
+        ...(mixed && row.origin === 'own' ? [t.originWord.own] : []),
         ...(row.cuisine === undefined ? [] : [cuisineLabel(row.cuisine)]),
       ].join(' · ')
     : t.kind[row.kind];

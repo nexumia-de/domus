@@ -11,11 +11,10 @@ import { MEASURED_TASTES, measuredLevel } from '@culina/engine';
 import { expect, test } from 'vitest';
 import type { IngredientRecord } from '../src/records';
 import { AFFINITIES } from '../src/pairing/affinity';
-import { preparePairings, readLinks, readPairings } from '../src/pairing/load';
 import { stringsDe, stringsEn } from '../src/strings';
 import {
-  HINT_CANDIDATES,
   JUDGED_TABLE,
+  NEED_LISTS,
   MEASURED_IDS,
   MEASURED_ROWS,
   TASTE_EFFECTS_TABLE,
@@ -101,9 +100,9 @@ test('what changes, by example: raw tomatoes, yogurt and onions as the panel rat
   expect(effects('fdc-group-yogurt')).toEqual({ sour: 'high', creamy: 'high' });
   // Raw onions: bitter 31, nothing sweet or savoury.
   expect(effects('fdc-170000')).toEqual({ bitter: 'low' });
-  // Measured foods that bring a hint's effect may be offered; shrimp stays a main item.
-  expect(HINT_CANDIDATES).toContain('fdc-group-yogurt');
-  expect(HINT_CANDIDATES).not.toContain('fdc-174210');
+  // Measured foods may be offered from the curated lists; shrimp stays a main item.
+  expect(NEED_LISTS.sour).toContain('fdc-group-yogurt');
+  expect(Object.values(NEED_LISTS).flat()).not.toContain('fdc-174210');
 });
 
 test('a row cooked with something added stays out: the panel’s brown shrimp were boiled in brine', () => {
@@ -125,11 +124,6 @@ test('23 of the 42 measured foods change in one of the five tastes, 19 keep them
   expect([MEASURED_ROWS.length, changed.length]).toEqual([42, 23]);
 });
 
-const pairingData = readPairings(read('../data/flavour-pairings.json'));
-const linkMap = readLinks(read('../data/flavour-links.json'));
-if (!pairingData || !linkMap) throw new Error('the shipped pairing files cannot be read');
-const loaded = preparePairings(pairingData, linkMap);
-
 test('the section names the measured foods of the pan first, then of the offers', () => {
   const view = tasteView(
     [
@@ -137,7 +131,6 @@ test('the section names the measured foods of the pan first, then of the offers'
       { ingredient: 'fdc-168568', name: 'Baby carrots' },
       { ingredient: 'fdc-171412', name: 'Coconut oil' },
     ],
-    loaded,
     names,
     AFFINITIES,
   );
@@ -151,13 +144,9 @@ test('the section names the measured foods of the pan first, then of the offers'
       name,
     ).toContain(name);
   // A control: a pan of nothing measured names no food when no offer was measured.
-  const none = tasteView(
-    [{ ingredient: 'fdc-171412', name: 'Coconut oil' }],
-    loaded,
-    names,
-    AFFINITIES,
-    () => false,
-  );
+  const none = tasteView([{ ingredient: 'fdc-171412', name: 'Coconut oil' }], names, AFFINITIES, {
+    allowed: () => false,
+  });
   expect(none.measured).toEqual([]);
 });
 

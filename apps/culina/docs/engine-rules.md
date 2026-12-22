@@ -1427,9 +1427,12 @@ after `cuisine`). **Test:** `test/characters.test.ts`, the vector
 For the ingredients in the pan, `pairingFit` (`packages/engine/src/pairing/fit.ts`)
 gives every candidate, not only the best eight of the dish editor's
 "Goes with", with a band, the ingredients of the pan it goes with, and
-whether the project's own table pairs them ("Proven together";
-`data/affinities.json`, read by the app). The order is by score, best
-first, then by FlavorDB entity, then in the order given. Decided by the
+whether the project's own table of kitchen affinities pairs them
+(`data/affinities.json`, [kitchen affinities](kitchen-affinities.md),
+read by the app). The order is by band, then by how many of the pan's
+ingredients the table pairs the candidate with, then by how early the
+table names it (the caller's strength), then by score, then by FlavorDB
+entity, then in the order given. Decided by the
 owner ([daily helper](decisions/daily-helper.md)): the band and the
 reason are shown, the number is not.
 
@@ -1441,21 +1444,30 @@ reason are shown, the number is not.
   ([pairings](decisions/flavordb.md)). A candidate of the same entity
   as an ingredient of the pan (another tomato beside the tomato) is not
   measured against itself; that one counts 0.
-- **The bands**: `strong` from 0.75, `some` from 0.25, `little` below
-  (also at 0 and below 0); the thresholds are inclusive (`FIT_STRONG`,
-  `FIT_SOME`).
-- **`none`, no data**: a candidate without a FlavorDB link (93 of the
+- **The bands** (changed 2026-12-20, [useful first](decisions/useful-first.md)):
+  the caller's table decides first. `strong`: the table pairs the candidate
+  with at least two of the pan's ingredients (with the one, for a pan of
+  one); `some`: with one. Only then the flavour score: `maybe` from 0.25
+  (`FIT_SOME`), `little` below it (also at 0 and below 0). The score
+  no longer gives `strong` or `some` on its own: shared flavour molecules
+  are a tie-breaker and a weaker last band. `bandOf` still gives the old
+  three-way split of a score (`strong` from `FIT_STRONG` 0.75, `some` from
+  0.25, `little`), for the thresholds below; `pairingFit` calls both the
+  score bands `maybe`. The thresholds are inclusive.
+- **`none`, no data**: a candidate the table does not pair and without a FlavorDB link (93 of the
   795 catalogue ingredients, groups included, by their own link or that
   of a group above them), linked to an entity with fewer than 10
   molecules (105 more, cream among them), or without a spread, and
   every candidate when no ingredient of the pan has data. These come
   after every other candidate, in the order given, with nothing named
   as the reason. `none` says the data cannot speak; it is never a bad
-  fit. The proven mark is given to them too.
-- **What a band means**: how far the candidate shares flavour molecules
-  with what is in the pan, more than it usually does with anything.
-  No band calls a pairing right or wrong; `little` says the molecules
-  give no reason, not that it does not go.
+  fit. A candidate the table pairs is never `none`, whatever the flavour
+  data says (cream, with mushrooms, is `some`).
+- **What a band means**: `strong` and `some`, that cooks combine it with
+  what is in the pan (the project's own judgement, unreviewed by a cook);
+  `maybe`, that it shares flavour molecules with the pan, more than it
+  usually does with anything; `little`, that the molecules give no reason,
+  not that it does not go.
 
 **How the thresholds were chosen.** Every shipped dish whose ingredient
 lines have a link (all 135 files) was taken as a pan of its linked
@@ -1474,12 +1486,15 @@ data or rule that moves a percentile off its quarter fails) and by the
 vector `fit-band-thresholds`.
 
 For the owner's pan of 2026-11-27 (carrots, mushrooms, onions, coconut
-oil), of the 769 catalogue ingredients not in it 209 were strong, 120
-some, 245 little and 195 none; ginger strong, garlic some, soy sauce
-little, cream none (proven with mushrooms). The dish editor's eight
-offers stand in the strong band for this pan and for tomato, basil and
-garlic, and are unchanged by this work (the same test, pinned from the
-commit before).
+oil), of the 769 catalogue ingredients not in it, with the flavour data
+alone 209 were strong, 120 some, 245 little and 195 none (milk was strong,
+oranges strong). Since 2026-12-20: 71 strong, 108 some, 204 might work, 217
+little, 184 none (members of the groups the table names count, the screen
+lists the group once); coconut milk, soy sauce, coriander, chili, butter,
+lemon juice, garlic and ginger lead the strong band, milk and oranges are
+"might work" ([the pan test](kitchen-affinities.md#the-pan-that-led-to-this)).
+The editor's "Goes with" is unchanged: it still offers the eight of the
+flavour data, as in `test/pairing-fit-data.test.ts`.
 
 **What the tests do not prove**: that a band matches what a cook
 tastes. The vectors are constructed and check the rule (their expected

@@ -10,6 +10,9 @@ export type OfferRole = 'vegetable' | 'protein' | 'spice' | 'sauce' | 'finish' |
 
 const t = table.offerRoles;
 
+/** A seasoning or a garnish: what a cook adds at the end and does not shop a dish around. */
+export const isMinor = (role: OfferRole): boolean => role === 'spice' || role === 'finish';
+
 /** The roles in the order the groups are shown. */
 export const OFFER_ROLES: readonly OfferRole[] = t.order as OfferRole[];
 

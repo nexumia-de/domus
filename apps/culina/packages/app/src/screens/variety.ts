@@ -45,7 +45,7 @@ const kinds = (): Kind[] => {
       nameOf: cuisineLabel,
       // The dishes of a cuisine are the one list under that choice, the others kept.
       open: (id) => ({
-        href: hashFor('cook'),
+        href: hashFor('browse'),
         onOpen: () => keepDishFilter({ ...currentDishFilter(), cuisine: id }),
       }),
     },

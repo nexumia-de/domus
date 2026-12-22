@@ -6,7 +6,7 @@
 // What it does not prove: a real device, a screen reader, the other shipped dishes (the choice is
 // in test/learning-point.test.ts).
 import { readFileSync } from 'node:fs';
-import { check, watch } from './harness.mjs';
+import { check, watch, startCooking } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const DISH = 'gratin-dauphinois';
@@ -51,6 +51,7 @@ const go = async (page, origin, hash) => {
 };
 
 const cookToEnd = async (page) => {
+  await startCooking(page);
   const next = page.locator('.cook-next');
   for (let i = 0; i < 40 && (await next.isVisible()); i += 1) await next.click();
   await page.locator('.verdict-prompt').waitFor();
@@ -110,6 +111,7 @@ export const learningPoint = async (browser, server) => {
 
     // Cooking: the line at the start, the mark on the note of step 1, none on step 8.
     await go(page, origin, `classic/${DISH}/cook`);
+    await startCooking(page);
     await page.locator('.cook-step').waitFor();
     check(
       (await page.locator('.learning-start').innerText()) === t.start(first, 1),
@@ -117,7 +119,7 @@ export const learningPoint = async (browser, server) => {
     );
     const mark = page.locator('.technique-note .note-today');
     check(
-      (await mark.count()) === 1 && (await mark.innerText()) === t.heading,
+      (await mark.count()) === 1 && (await mark.textContent()) === t.heading,
       `${label}: the note of step 1 is marked as today's point`,
     );
     await layout(page, `${label}, step 1`);
@@ -133,7 +135,7 @@ export const learningPoint = async (browser, server) => {
       `${label}: the line is on the first step only`,
     );
     for (let i = 0; i < 6; i += 1) await page.locator('.cook-next').click();
-    await page.locator('.technique-note[data-technique="bake"]').waitFor();
+    await page.locator('.technique-note[data-technique="bake"]').waitFor({ state: 'attached' });
     check(
       (await page.locator('.technique-note .note-today').count()) === 0,
       `${label}: the other technique's note is not marked`,
@@ -185,6 +187,7 @@ export const learningPoint = async (browser, server) => {
 
     // "Yes" writes the skill; the dish page shows the next point.
     await go(page, origin, `classic/${DISH}/cook`);
+    await startCooking(page);
     await cookToEnd(page);
     await cookedLine(page);
     await page.locator('.verdict-note').fill('Crisp edges');
@@ -213,6 +216,7 @@ export const learningPoint = async (browser, server) => {
 
     // Cooking again: the line points to step 8; "I know this" there leaves no point.
     await go(page, origin, `classic/${DISH}/cook`);
+    await startCooking(page);
     await page.locator('.cook-step').waitFor();
     check(
       (await page.locator('.learning-start').innerText()) === t.start(second, 8),
@@ -223,6 +227,7 @@ export const learningPoint = async (browser, server) => {
       (await page.locator('.technique-note .note-today').count()) === 1,
       `${label}: the note of step 8 is marked`,
     );
+    await page.locator('.cook-learn > summary').click();
     await page.getByRole('button', { name: t.known, exact: true }).click();
     await page.getByRole('button', { name: t.known, exact: true }).waitFor({ state: 'detached' });
     await go(page, origin, `classic/${DISH}`);

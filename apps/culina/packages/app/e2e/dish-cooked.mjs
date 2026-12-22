@@ -12,7 +12,7 @@
 // With the focus on "Cooked today" the page's redraw once the catalogue is read leaves it there.
 // What it does not prove: a real device's clock (the clock is injected), a screen reader, two tabs,
 // the export (test/backup-cooked.test.ts).
-import { check, inSheet, watch } from './harness.mjs';
+import { check, inSheet, watch, startCooking } from './harness.mjs';
 import { layout, listStore } from './editor-helpers.mjs';
 
 const TEXT = {
@@ -81,6 +81,7 @@ const keep = async (page, origin, id, t) => {
 
 /** Cooks the page's dish to its end with Next and Finish. */
 const cookToEnd = async (page) => {
+  await startCooking(page);
   const next = page.locator('.cook-next');
   await next.waitFor();
   for (let i = 0; i < 80 && (await next.isVisible()); i++) await next.click();
@@ -101,7 +102,7 @@ export const dishCooked = async (browser, server) => {
     const origin = server.origin;
 
     // No dish marked yet: "Not cooked for long" is by name and says so (the state on the day it ships).
-    await go(page, at(origin, NOV2, 'cook'));
+    await go(page, at(origin, NOV2, 'browse'));
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
       (await page.locator('.cook-no-days').count()) === 0,
@@ -227,7 +228,7 @@ export const dishCooked = async (browser, server) => {
     );
 
     // Cook: by name in groups (the control), "Not cooked for long" one list, the gratin first.
-    await go(page, at(origin, NOV24, 'cook'));
+    await go(page, at(origin, NOV24, 'browse'));
     await page.locator('.dish-group').first().waitFor();
     check(
       (await page.locator('.dish-group').count()) > 1,
@@ -251,7 +252,7 @@ export const dishCooked = async (browser, server) => {
     );
     await layout(page, `${label}, Cook`);
     // Kept: the order is still chosen after a reload.
-    await go(page, at(origin, NOV24, 'cook'));
+    await go(page, at(origin, NOV24, 'browse'));
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
       (await page.getByLabel(t.order, { exact: true }).inputValue()) === 'not-cooked',

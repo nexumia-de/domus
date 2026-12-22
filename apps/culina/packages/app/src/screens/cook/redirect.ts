@@ -1,7 +1,7 @@
 // The old address #/cook/use-up, the view "Use up first" before docs/decisions/cook-screen.md: it
 // keeps the order "Use up first" of Cook's one list and is replaced by #/cook, without a new history
 // entry (the router's `Redirect`, handed to it in main.ts), so that links and bookmarks keep
-// working. #/start needs no redirect: it is no route any more and opens the default route, Cook.
+// working (now on #/browse, the list whose order it sets). #/start needs no redirect: it is no route any more and opens the default route, Cook.
 import { browserStore, readCookList, writeCookList, type KeyValueStore } from '../../prefs';
 import { hashFor, USE_UP, type Route } from '../../router';
 
@@ -12,7 +12,7 @@ export const cookRedirectWith =
     if (route !== 'cook' || param !== USE_UP) return undefined;
     const kept = store();
     writeCookList(kept, { ...readCookList(kept), order: 'use-up' });
-    return hashFor('cook');
+    return hashFor('browse');
   };
 
 export const cookRedirect = cookRedirectWith(browserStore);

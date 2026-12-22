@@ -77,9 +77,9 @@ const cookList = async (browser, origin) => {
   const where = `${label} list`;
   const { context, page, problems } = await fresh(browser, origin);
   await mineOnly(page);
-  await reopen(page, origin, 'cook');
+  await reopen(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
-  check(await noFieldFocused(page), `${where}: no field is focused when Cook opens`);
+  check(await noFieldFocused(page), `${where}: no field is focused when Dishes opens`);
   check(
     (await page.locator('.section-tabs, .cook-tab').count()) === 0 &&
       !(await have(page).isChecked()) &&
@@ -125,7 +125,7 @@ const cookList = async (browser, origin) => {
   );
   await layout(page, `${where} (use up first)`);
   // Two days later the leek is past its use-by: plain words.
-  await reopen(page, origin, 'cook', '2026-11-20T08:00:00Z');
+  await reopen(page, origin, 'browse', '2026-11-20T08:00:00Z');
   await page.locator('.dish-row').first().waitFor();
   const later = await page
     .locator('.dish-row', { hasText: 'Soup plate' })
@@ -135,18 +135,19 @@ const cookList = async (browser, origin) => {
     later.includes('uses the Leek, past use by'),
     `${where}: the injected clock moves the days; a passed date is plain words (${later})`,
   );
-  // The stock is one tap away and leads back.
+  // The stock is one tap away from Today and leads back.
+  await reopen(page, origin, 'cook');
   await page.getByRole('link', { name: 'Stock', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Stock', exact: true }).waitFor();
   check(
     page.url().endsWith('#/stock') &&
       (await page.getByRole('link', { name: 'Tick what you have' }).count()) === 1 &&
-      (await page.locator('nav [aria-current="page"]').innerText()).trim() === 'Cook',
-    `${where}: the stock is its own screen under Cook, with its tick action`,
+      (await page.locator('nav [aria-current="page"]').innerText()).trim() === 'Mine',
+    `${where}: the stock is its own screen under Mine, with its tick action`,
   );
-  await page.getByRole('link', { name: 'Back to Cook' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
-  check(page.url().endsWith('#/cook'), `${where}: the stock leads back to Cook`);
+  await page.getByRole('link', { name: 'Back to Today' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
+  check(page.url().endsWith('#/cook'), `${where}: the stock leads back to Today`);
   await context.close();
 
   // Nothing ticked: the switch offers the way to tick; no dated item: the order says so.
@@ -155,7 +156,7 @@ const cookList = async (browser, origin) => {
   await empty.page.evaluate(() =>
     localStorage.setItem('culina.cookList', JSON.stringify({ have: true, order: 'use-up' })),
   );
-  await reopen(empty.page, origin, 'cook');
+  await reopen(empty.page, origin, 'browse');
   await empty.page.locator('.cook-list-note .cook-empty').waitFor();
   check(
     (await text(empty.page, '.cook-list-note .cook-empty .empty'))[0].startsWith(
@@ -352,8 +353,8 @@ const start = async (browser, origin) => {
   await page.getByRole('heading', { level: 1, name: 'What uses Leek' }).waitFor();
   check(
     page.url().endsWith('#/cook/cook-leek/with') &&
-      (await page.locator('nav [aria-current="page"]').innerText()).trim() === 'Cook',
-    `${label}: "what uses the leeks" is #/cook/<id>/with, under Cook`,
+      (await page.locator('nav [aria-current="page"]').innerText()).trim() === 'Today',
+    `${label}: "what uses the leeks" is #/cook/<id>/with, under Today`,
   );
   const expected = usesOf('cook-leek', 1);
   const shown = await onScreen(page);
@@ -374,8 +375,8 @@ const start = async (browser, origin) => {
   await layout(page, `${label} (from one ingredient)`);
   // By search, through the German name and an alias.
   await page.getByRole('link', { name: 'Show everything' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Cook', exact: true }).waitFor();
-  check(page.url().endsWith('#/cook'), `${label}: "Show everything" is Cook again`);
+  await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
+  check(page.url().endsWith('#/cook'), `${label}: "Show everything" is Today again`);
   await page.locator('.cook-start summary').click();
   const search = page.getByLabel('Search your ingredients');
   await search.fill('zwiebel');
@@ -488,7 +489,7 @@ const clock = async (browser, origin) => {
 
 const desktop = async (browser, origin) => {
   const { context, page, problems } = await fresh(browser, origin, 1000);
-  for (const hash of ['cook', WITH, 'stock']) {
+  for (const hash of ['cook', 'browse', WITH, 'stock']) {
     await reopen(page, origin, hash);
     const o = await overflow(page);
     await layout(page, `1000px #/${hash}`);
@@ -521,7 +522,7 @@ const offline = async (browser, origin) => {
   await page.goto(`${origin}/?e2e-now=${NOW}#/cook/use-up`);
   await page.locator('.dish-row').first().waitFor();
   check(
-    page.url().endsWith('#/cook') && (await order(page).inputValue()) === 'use-up',
+    page.url().endsWith('#/browse') && (await order(page).inputValue()) === 'use-up',
     `${label}: offline, the old address of use up first opens Cook in that order`,
   );
   await context.close();
@@ -550,7 +551,7 @@ const chosenElsewhere = async (browser, origin) => {
     localStorage.setItem('culina.dishes', JSON.stringify({ origin: 'own', cuisine: 'it' }));
     localStorage.setItem('culina.cookList', JSON.stringify({ have: true, order: 'name' }));
   });
-  await reopen(page, origin, 'cook');
+  await reopen(page, origin, 'browse');
   await page.locator('.dish-show-all').waitFor();
   check(
     (await text(page, '.dish-rows .empty'))[0] === 'No dish fits these choices.',
@@ -608,7 +609,7 @@ const oldEntry = async (browser, origin) => {
     (await lackingSelect(page).inputValue()) === '1',
     `${label}: a broken old entry is the default, not a stumble`,
   );
-  await reopen(page, origin, 'cook');
+  await reopen(page, origin, 'browse');
   await page.locator('.dish-row').first().waitFor();
   await openSheet(page);
   check(

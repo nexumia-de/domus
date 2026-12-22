@@ -40,6 +40,8 @@ export const filterChoiceLabel = (choice: ActiveChoice): string => {
       return courseLabel(choice.value);
     case 'cuisine':
       return cuisineLabel(choice.value);
+    case 'quick':
+      return t.quick;
     case 'meatFree':
       return t.meatFree;
     case 'completeOnly':
@@ -192,6 +194,9 @@ export const dishFilterControls = (
   grid.append(...selects);
   const ticks = el('div', 'tick-choices dish-filter-ticks');
   ticks.append(
+    tick('dish-filter-quick', t.quick, filter.quick === true, (on) =>
+      set('quick', on ? true : undefined),
+    ),
     tick('dish-filter-meat-free', t.meatFree, filter.meatFree === true, (on) =>
       set('meatFree', on ? true : undefined),
     ),
