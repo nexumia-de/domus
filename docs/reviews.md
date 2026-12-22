@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 211 (Culina native app: "Goes with" and "Cooking now", issue 25)
+
+- **Written by**: one agent (Claude Code), continuing uncommitted work of an earlier, interrupted run: the native "Goes with" and "Cooking now" pages, the shared functions moved out of the web screens (`cooking/sections.ts`, `taste/words.ts`, `pairingLinesOf`), the pairing files compiled in, tests, interact checks, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 25 and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:culina`; `npm run smoke -w @culina/linux`; `npm run interact -w @culina/linux` with screenshots; "Goes with" and a pan kept from before retaken at 360 × 720 and looked at.
+- **Findings, fixed**: the cached ranking of "Cooking now" ignored the catalogue, which the session reads after start, so the page opened before that showed an empty list, and the search found nothing, until the pan changed (test 'a catalogue read after the page was first asked is ranked, not the empty one of before' fails on 08dfc1e6, passes after); a pan kept from before that showed only once the catalogue was read never read the flavour data ("loading" stayed); "Proven together" said "written by an AI model" on the closed row of the dish page, against Culina's rule that this stands one tap down, now inside the opened row; "Goes with" showed "Loading" and ranked again on every change of portions.
+- **Findings, left**: each redraw of "Cooking now" compares the whole view as JSON (a few milliseconds); the review's note that the search's `quiet` guard does nothing is wrong (`GtkSearchEntry` sends `search-changed` at once when the text becomes empty).
+- **Not verified by anyone**: a phone, swiping back, a screen reader, the German texts by a native speaker, the pages under the Flatpak's libadwaita.
+
 ## 2026-12-22: review of pull request 209 (Shopping List: recognised words, issues 163 and 202)
 
 - **Written by**: one agent (Claude Code): the household's words in the list package (`categoryWordsOf`, `recognise`, rule 4), Emptio's Recognised words page on the web and natively, Culina's hand-over and KitchenOwl's items with the words, the native Categories page under libadwaita 1.5 (issue 202), tests, vectors, screenshots and docs.

@@ -5,7 +5,7 @@
 // (src/flavour.ts); the data is read when a row is first opened, not before.
 import Adw from 'gi://Adw?version=1';
 import GLib from 'gi://GLib';
-import type { GoesWith, PairingRow } from '@culina/app/core';
+import { pairingLinesOf, type GoesWith, type PairingRow } from '@culina/app/core';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -16,11 +16,9 @@ export function goesWithGroup(ui: Ui): {
 } {
   const t = ui.s.pairing;
   const group = new Adw.PreferencesGroup({ title: t.heading });
-  const proven = new Adw.ExpanderRow({
-    title: t.provenHeading,
-    subtitle: t.provenBasis,
-    use_markup: false,
-  });
+  // The basis ("written by an AI model") is one tap down, in the opened row, as on the web
+  // (Culina's rules: never in a header).
+  const proven = new Adw.ExpanderRow({ title: t.provenHeading, use_markup: false });
   const computed = new Adw.ExpanderRow({
     title: t.computedHeading,
     // The web app's lead-in ends in a colon before its list; as a subtitle it ends without.
@@ -35,6 +33,8 @@ export function goesWithGroup(ui: Ui): {
   ]);
   let lines: readonly { ingredient?: string; name: string }[] = [];
   let drawnFor: string | undefined;
+  // What the ranking reads of the lines: a change of portions alone draws nothing again.
+  const keyOf = (): string => JSON.stringify(pairingLinesOf(lines));
 
   const put = (expander: any, rows: any[]): void => {
     for (const row of added.get(expander) ?? []) expander.remove(row);
@@ -54,17 +54,23 @@ export function goesWithGroup(ui: Ui): {
   };
 
   const fill = (): void => {
-    const key = JSON.stringify(lines);
+    const key = keyOf();
     if (key === drawnFor) return;
     drawnFor = key;
     const loaded = ui.flavour.loaded();
     const found: GoesWith = ui.flavour.goesWith(lines);
-    put(proven, found.proven.length === 0 ? [textRow(t.none)] : found.proven.map(offerRow));
-    const foot = [t.hint, t.limits, `${t.source} ${t.links}`].map((line) => {
+    const dimmed = (line: string): any => {
       const row = textRow(line);
       row.add_css_class('dimmed');
       return row;
-    });
+    };
+    put(
+      proven,
+      found.proven.length === 0
+        ? [textRow(t.none)]
+        : [...found.proven.map(offerRow), dimmed(t.provenBasis)],
+    );
+    const foot = [t.hint, t.limits, `${t.source} ${t.links}`].map(dimmed);
     put(
       computed,
       loaded === undefined
@@ -78,7 +84,7 @@ export function goesWithGroup(ui: Ui): {
   // Opened: the rows are filled after the page has drawn the opening, as reading the data takes a moment.
   const opened = (): void => {
     if (!proven.get_expanded() && !computed.get_expanded()) return;
-    if (drawnFor === JSON.stringify(lines)) return;
+    if (drawnFor === keyOf()) return;
     put(proven, [textRow(t.loading)]);
     put(computed, [textRow(t.loading)]);
     GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {

@@ -84,7 +84,7 @@ export function createCookingNow(options: {
   const { flavour, lang } = options;
   const recordOf = (id: string): IngredientRecord | undefined => options.catalogue().get(id);
   let offered: { catalogue: unknown; meatFree: boolean; value: OfferedIngredients } | undefined;
-  let ranked: { key: string; ranking: Ranking } | undefined;
+  let ranked: { key: string; offer: OfferedIngredients; ranking: Ranking } | undefined;
   let below: { catalogue: unknown; value: ReturnType<typeof belowOf> } | undefined;
 
   const belowNow = (): ReturnType<typeof belowOf> => {
@@ -146,8 +146,9 @@ export function createCookingNow(options: {
         flavour.isRead(),
         loaded !== undefined,
       ]);
-      if (ranked?.key !== key)
-        ranked = { key, ranking: rankPan(lines, offer.records, loaded, names, AFFINITIES) };
+      // The catalogue comes after start (`session.open`): a new one is a new offer, ranked again.
+      if (ranked?.key !== key || ranked.offer !== offer)
+        ranked = { key, offer, ranking: rankPan(lines, offer.records, loaded, names, AFFINITIES) };
       const { ranking } = ranked;
       const listed = listedRows(ranking, query, {
         recordOf,

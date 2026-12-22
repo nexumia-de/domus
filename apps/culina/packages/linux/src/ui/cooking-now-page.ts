@@ -51,6 +51,7 @@ export function cookingNowPage(ui: Ui): Page {
   const draw = (force = false): void => {
     const query = search.get_text();
     const now = cookingNow.view(query);
+    readData();
     const signature = JSON.stringify([query, now, shown, ui.session.dishFilter().meatFree]);
     if (!force && signature === drawn) return;
     drawn = signature;
@@ -154,15 +155,21 @@ export function cookingNowPage(ui: Ui): Page {
     return group;
   }
 
-  /** The flavour data is read once the page shows the pan: the table ranks until then. */
-  const readData = (): void => {
-    if (ui.flavour.isRead() || cookingNow.pan().length === 0) return;
+  /**
+   * The flavour data is read once the page shows the pan, after the page is drawn: the table ranks
+   * until then. Asked on every draw, as a kept pan shows only once the catalogue is read.
+   */
+  let reading = false;
+  function readData(): void {
+    if (reading || ui.flavour.isRead() || cookingNow.pan().length === 0) return;
+    reading = true;
     GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
       ui.flavour.loaded();
+      reading = false;
       draw();
       return GLib.SOURCE_REMOVE;
     });
-  };
+  }
 
   function add(id: string): void {
     cookingNow.add(id);
@@ -175,7 +182,6 @@ export function cookingNowPage(ui: Ui): Page {
     draw();
     // The ranking is new: back to the top, where the pan shows what was added.
     scrolled.get_vadjustment().set_value(0);
-    readData();
   }
   function take(id: string, name: string): void {
     const index = cookingNow.remove(id);
@@ -197,7 +203,6 @@ export function cookingNowPage(ui: Ui): Page {
       run: () => {
         cookingNow.undoStartOver(before);
         draw();
-        readData();
       },
     });
   }
@@ -209,6 +214,5 @@ export function cookingNowPage(ui: Ui): Page {
     draw();
   });
   draw(true);
-  readData();
   return { page, update: () => draw() };
 }

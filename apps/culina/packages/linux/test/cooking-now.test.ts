@@ -171,6 +171,30 @@ describe('what fits', () => {
     expect(control.meatFree).toBeUndefined();
   });
 
+  test('a catalogue read after the page was first asked is ranked, not the empty one of before', () => {
+    // The session's catalogue is empty until `open` resolves; Cook can be shown before that.
+    let shown: ReadonlyMap<string, IngredientRecord> = new Map();
+    const flavour = createFlavour({
+      pairings: PAIRINGS,
+      links: LINKS,
+      catalogue: () => shown,
+      nameOf,
+    });
+    const now = createCookingNow({
+      catalogue: () => shown,
+      flavour,
+      lang: 'en',
+      stages: stringsEn.stages,
+      prefs: prefsFile(),
+      meatFree: () => false,
+      stock: () => [],
+    });
+    expect(now.view('').rows).toEqual([]);
+    shown = catalogue;
+    expect(now.view('').rows).toHaveLength(catalogue.size);
+    expect(now.view('carrot').rows.length).toBeGreaterThan(0);
+  });
+
   test('a damaged pairing file says so; the kitchen table still ranks', () => {
     const { now, flavour } = make({ pairings: '{"format":"other"}' });
     now.add(CARROT);
