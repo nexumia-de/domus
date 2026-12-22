@@ -411,6 +411,7 @@ One stored record is one [version](#version).
 | `course`     | string          | no       | Where it sits in a meal: the course list of a [classic](#classic)             |
 | `cuisine`    | string          | no       | Whose kitchen it is: `de`, `it`, `fr` or `es`                                 |
 | `characters` | object          | no       | The cook's correction of the computed characters: `add`, `remove`; see below  |
+| `basedOn`    | id              | no       | The shipped dish or frame it is the cook's variation of; see below            |
 | `slots`      | array of object | yes      | `role`, `ref` (ingredient or component), optional `amount`, `optional`, `key` |
 | `steps`      | array of object | no       | The assembly: what is done with the fillings; see below                       |
 | `version`    | object          | yes      | See [Version](#version)                                                       |
@@ -472,6 +473,19 @@ migration. It belongs to the version like the other fields.
 **Why a difference and not the whole set:** a stored set would freeze
 the dish; with a difference a changed recipe still changes the
 characters the cook did not touch.
+
+**What a variation is based on (since 2026-12-22, issue 70).** `basedOn`
+is the id of the shipped dish or frame the cook saved this dish from with
+["Save as my variation"](behaviour.md#my-variation), the only action that
+writes it. The options chosen are the dish's own slots and components, so
+nothing else is stored: the shipped page's list "My variations" is every
+own dish (the head of a family) with its id there, derived each time. The
+editor does not change it, and every version keeps it (Save, Restore, Keep
+as my version); "Make a variation" copies it, since the copy is based on
+the same frame. **Not the same as `x-origin`**, which every kept copy has
+and which says where the text came from: a copy kept to change it is no
+variation until the cook says so, and none is guessed for the copies kept
+before. An id this build does not ship is kept and shown nowhere.
 
 **Assembly (since 2026-11-20).** `steps` are [steps](#steps) of the same
 shape as a component's, for what is done once the fillings are made
@@ -1228,7 +1242,7 @@ One JSON file with everything the user entered, validated by
 | Field           | Type     | Required | Meaning                      |
 | --------------- | -------- | -------- | ---------------------------- |
 | `format`        | constant | yes      | `culina-export`              |
-| `formatVersion` | integer  | yes      | `6`                          |
+| `formatVersion` | integer  | yes      | `7`                          |
 | `seedVersion`   | string   | no       | Seed data the ids refer to   |
 | `exportedAt`    | instant  | no       | Supplied by the host         |
 | `ingredients`   | array    | no       | Ingredient records           |
@@ -1245,7 +1259,7 @@ One JSON file with everything the user entered, validated by
 ```json
 {
   "format": "culina-export",
-  "formatVersion": 6,
+  "formatVersion": 7,
   "seedVersion": "0",
   "exportedAt": "2026-11-17T12:00:00Z",
   "components": [],
@@ -1324,6 +1338,16 @@ One JSON file with everything the user entered, validated by
   `parse-an-older-reader-refuses-version-6`, `parse-refuses-a-verdict-that-is-none`,
   `round-trip-everything`. The native Linux app has no export reader
   (it reads no file of this format), so the new version does not touch it.
+- **Version 7 (2026-12-22): `basedOn` of a dish.** The
+  [link of a variation](#dish) is the user's own and is in the dish's
+  record. The migration 6 to 7 changes nothing (no dish written by version 6
+  has it), and an app that reads up to version 6 refuses a version 7 file as
+  newer (`newer-version`) instead of failing on the field. "Replace
+  everything" treats the kinds of a version 6 file as before. Vectors:
+  `parse-reads-based-on-of-version-7`, `parse-reads-version-6-without-based-on`,
+  `parse-an-older-reader-refuses-version-7`,
+  `parse-refuses-a-based-on-that-is-no-id`, `round-trip-everything`. The local
+  store needs no migration: the field is optional and no stored row changes.
 - Identity: importing never overwrites a seed entity, and a user id that
   exists is merged or replaced by the user's choice. Built in issue 18 in
   the engine (`buildExport`, `parseExport`, `planMerge`; [exchange](exchange.md)),

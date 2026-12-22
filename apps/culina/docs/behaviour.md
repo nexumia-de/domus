@@ -2952,11 +2952,16 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   [Dishes like this](#dishes-like-this) (`likeness`); the model with the best
   share names the reason: "Like your Risotto: Creamy, Starchy". The measure
   is conservative: on the shipped content 29 of 121 dishes are like another
-  at all. **Not built**: "the same frame or base with another filling": a
-  frame cooked with another filling is the same dish here (no filling is
-  kept per cooking), and another option of a framework slot and a variation
-  that went well are the later sources of issues 68 and 70; the slot takes
-  further candidates without a change of its rule.
+  at all. **Second source** (since 2026-12-22, issue 70): a frame with a
+  [variation](#my-variation) whose verdict is "Good" is offered with one
+  option of that variation changed for one not cooked yet: "“Sunday salad”
+  went well. This time with: Fresh mint". The tap opens the frame with that
+  filling chosen. Cooked are the options of the variations with a day or a
+  verdict and, when the frame itself was cooked, the shipped ones (its
+  filling is not kept per cooking). The option must fit the filter and the
+  cravings as the frame does; with "Without shopping" on there is none. A
+  slot the cook edited so that its option is not known offers nothing. This
+  source holds also when the frame itself was cooked lately.
 - **In season** (replacing "something different" now that
   [the season table](#in-season) exists): a dish with produce harvested in
   the cook's calendar month, by the table, as the dish page asks it
@@ -3476,6 +3481,42 @@ combinations), `e2e/frame-texts.mjs` (the grain salad in English and
 German at 360 px, the cook screen, the burger plate as a frame without
 a choice). Not proved: that the texts are good cooking (nobody cooked any
 frame), a real phone, a screen reader.
+
+## My variation
+
+Since 2026-12-22 (issue 70, [frameworks](decisions/frameworks.md), point
+3). The page of every shipped dish, frame or not, has **"Save as my
+variation"** ("Als meine Variante speichern") under "Choose what goes in",
+or under the ingredients where nothing can be chosen.
+
+- **Saving.** The button opens a name field in place, offered as the dish's
+  name with the options chosen in place of the shipped ones ("Grain salad
+  (Bulgur)"; without a choice the name alone). A name not touched follows a
+  later choice, a typed one stays. Save copies the dish as Keep does (the
+  chosen fillings in it, the alternatives for Swap beside it, the portions
+  shown), with that name and the link `basedOn`
+  ([data model](data-model.md#dish)), and opens the own dish. An empty name
+  says so and saves nothing. A dish with an ingredient the catalogue lacks
+  has no button, as it has no Keep.
+- **The link, both ways.** The own dish says "Based on: Grain salad" under
+  its version, with the way back. The shipped page lists **"My
+  variations"**, each with its [verdict](#verdict-after-cooking) where it has
+  one; without a variation there is no list. Deleting the dish takes its row
+  away, Undo brings it back. "Copy to my notebook to change it" and "Keep in
+  my notebook" stay as they were and set no link.
+- **A variation is a dish of its own** for the day, the verdict and the
+  ideas: "Not for me" on it leaves the frame on offer, which a plain copy's
+  does not (`dishOf`, `src/dishes/ideas.ts`).
+- **"New, but close"** has it as a second source
+  ([today's ideas](#todays-ideas)).
+- **Files**: `src/classics/variation.ts` (name, list),
+  `src/screens/classics/variation.ts`, `src/dishes/variation-option.ts`. The
+  native Linux app has no notebook and shows none of it.
+- **Tests**: `test/my-variation.test.ts` (saving with controls, edit, restore
+  and "Make a variation" keep the link, delete and Undo, export and import,
+  a version 6 file, the ideas), `e2e/my-variation.mjs` (English and German at
+  360 px). Screenshots `screenshots/my-variation-*`. Not proved: a real
+  phone, a screen reader, two tabs.
 
 # Language
 

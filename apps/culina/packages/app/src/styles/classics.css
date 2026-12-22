@@ -696,3 +696,27 @@
   color: var(--text);
   font-weight: 600;
 }
+
+/* "Save as my variation" and "My variations" (src/screens/classics/variation.ts). */
+.variation-block {
+  margin-block: var(--sp-3);
+}
+
+.variation-form {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.variation-form[hidden],
+.variation-open[hidden] {
+  display: none;
+}
+
+/* Never display: none, or a screen reader may miss the first text put into it. */
+.variation-save [role='status']:empty {
+  margin: 0;
+}
+
+.based-on {
+  margin: 0 0 var(--sp-1);
+}

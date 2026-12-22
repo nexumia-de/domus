@@ -47,13 +47,22 @@ const writeComponents = async (
  * @param classic - A shipped classic.
  * @param portions - Portions of the copy.
  * @param lang - The content language of the copy's names.
+ * @param variation - The name the cook gave, when the copy is saved as their variation: the dish
+ *   then stores which shipped dish it is based on.
  */
 export const keepClassic = async (
   classic: Classic,
   portions: number,
   lang: Lang,
+  variation?: { name: string },
 ): Promise<KeepResult> => {
-  const copied = copyClassic(classic, { portions, lang, date: today(), newId });
+  const copied = copyClassic(classic, {
+    portions,
+    lang,
+    date: today(),
+    newId,
+    ...(variation === undefined ? {} : { variation }),
+  });
   if (!copied.ok) {
     return copied.error.code === 'wanted-ingredient'
       ? { ok: false, reason: 'wanted', names: copied.error.wanted }

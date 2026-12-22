@@ -909,6 +909,89 @@ shots.push(
   ],
 );
 
+// "Save as my variation" on the grain salad with bulgur (issue 70): the name open in place, then the
+// frame with the variation saved and judged, and the own dish with the way back.
+const variationOpen = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption({ index: 1 });
+  await page.locator('.variation-open').click();
+};
+const variationSaved = async (page) => {
+  await variationOpen(page);
+  await page.locator('.variation-form .keep-button').click();
+  await page.locator('.based-on').waitFor();
+};
+const variationListed = async (page) => {
+  await variationSaved(page);
+  await page.locator('.dish-verdict-change').click();
+  await page.locator('.verdict-good').click();
+  await page.locator('.verdict-prompt').waitFor({ state: 'detached' });
+  await page.locator('.based-on a').click();
+  await page.locator('.my-variations').waitFor();
+  await page.locator('.fr-toast, .toast').first().waitFor({ state: 'hidden' });
+  await page.locator('.my-variations').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+};
+const VARIATION = 'classic/grain-salad';
+const VQ = '&e2e-store&e2e-now=2026-12-22T08:00:00Z';
+shots.push(
+  [
+    'my-variation-name-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationOpen,
+    false,
+    false,
+    VQ,
+  ],
+  [
+    'my-variation-dish-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationSaved,
+    false,
+    false,
+    VQ,
+  ],
+  [
+    'my-variation-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+  ],
+  ['my-variation-360x720-dark.png', 360, 720, 'dark', VARIATION, variationListed, false, false, VQ],
+  [
+    'my-variation-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+    'de-DE',
+  ],
+  [
+    'my-variation-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+  ],
+);
+
 buildApp();
 mkdirSync(out, { recursive: true });
 const server = await serve(distDir);

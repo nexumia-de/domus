@@ -552,7 +552,9 @@ it, and so does every list that judges the dish: Cook's row, the
 filter, "Only with what I have", "Use up first" and the random pick
 (since 2026-11-24, [behaviour](behaviour.md#cook)). The choice lasts
 while the app is open and is not stored: after a reload the frame is
-shipped again, on its page and in the lists alike. Keep
+shipped again, on its page and in the lists alike. One action stores it,
+since 2026-12-22: ["Save as my variation"](behaviour.md#my-variation) makes
+an own dish of it, linked back by `basedOn`. Keep
 copies the base with every alternative, so Swap offers them in the
 notebook. A frame's "without meat and fish" follows the parts in the
 dish. A first build listed an alternative among the ingredients, seen in a

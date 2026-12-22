@@ -79,6 +79,8 @@ export const cookStringsDe: typeof cookStrings = {
   ideaProvenFavourite: (ago: string): string => `Ein Favorit, zuletzt gekocht ${ago}`,
   ideaProvenGood: (ago: string): string => `Es ist gut gelaufen, zuletzt gekocht ${ago}`,
   ideaProvenOwn: (ago: string): string => `Eines deiner Gerichte, zuletzt gekocht ${ago}`,
+  ideaCloseOption: (name: string, option: string): string =>
+    `„${name}“ ist gelungen. Diesmal mit: ${option}`,
   ideaCloseLike: (name: string, shared: string): string => `Ähnlich wie „${name}“: ${shared}`,
   ideaSeasonNames: (names: string): string => `Hat Saison: ${names}`,
   tabStock: 'Vorrat',

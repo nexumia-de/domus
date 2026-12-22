@@ -98,6 +98,8 @@ export const cookStrings = {
   ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
   ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
+  ideaCloseOption: (name: string, option: string): string =>
+    `“${name}” went well. This time with: ${option}`,
   ideaCloseLike: (name: string, shared: string): string => `Like your ${name}: ${shared}`,
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */

@@ -66,6 +66,7 @@ import { pairingDetails } from './classics/pairing-block';
 import { pairingLinesOf } from '../pairing/goes-with';
 import { ingredientsBlock, methodBlock } from './classics/recipe';
 import { sourceDetails } from './classics/source-block';
+import { basedOnLine, variationBlock } from './classics/variation';
 import { insteadFor } from './classics/substitute-block';
 import { pageHead, type PageHead, type PageBack } from '../shell/page-head';
 import { backToList } from './list-return';
@@ -331,6 +332,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
   }
   const lang = currentLang();
   let refillKeep: () => void = () => undefined;
+  const variations = variationBlock(classic, () => portionsOf(classic.id), lang);
   const page = dishPage({
     id: classic.id,
     card,
@@ -360,7 +362,9 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       // A frame: why each part is there (docs/behaviour.md#what-a-frame-says), under the choice.
       const why = whyBlock(classic, lang, techniques());
       const choices = fillingChoices(classic, lang);
-      if (choices.length === 0) return why === undefined ? [] : [why];
+      const mine = el('section', 'variation-block');
+      mine.append(...variations());
+      if (choices.length === 0) return why === undefined ? [mine] : [mine, why];
       const box = el('section', 'filling-choices');
       box.append(el('h2', undefined, t.fillingHeading));
       const combinations = combinationRow(classic, lang, (k) => {
@@ -392,7 +396,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
         label.append(el('span', 'field-label', roleLabel(choice.role)), select);
         box.append(label);
       }
-      return why === undefined ? [box] : [box, why];
+      return why === undefined ? [box, mine] : [box, mine, why];
     },
     afterMethod: () => {
       const questions = questionsBlock(classic, lang);
@@ -470,6 +474,7 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
     head: () => [
       ...(dish.note === undefined ? [] : [el('p', 'muted', dish.note)]),
       versionLines('dishes', dish),
+      ...basedOnLine(dish, currentLang()),
       ...(isHead ? [detailActions('dishes', dish.id, dish.name)] : []),
       dishCooklangAction(dish),
       versionSection('dishes', dish),

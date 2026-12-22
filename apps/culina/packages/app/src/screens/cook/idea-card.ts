@@ -4,6 +4,7 @@
 import { characterLabel } from '../../characters/view';
 import { currentLang } from '../../classics/lang';
 import type { Idea } from '../../dishes/ideas';
+import { applyFillings } from '../../dishes/without-shopping';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { courseLabel, cuisineLabel } from '../dish-filter';
@@ -26,6 +27,7 @@ export const reasonOf = (idea: Idea): string => {
     return idea.why === 'good' ? t.ideaProvenGood(when) : t.ideaProvenOwn(when);
   }
   if (idea.kind === 'close') {
+    if (idea.option !== undefined) return t.ideaCloseOption(idea.like.name, idea.option.name);
     const shared = idea.shared.map((id) => characterLabel(id, currentLang())).join(', ');
     return t.ideaCloseLike(idea.like.name, shared);
   }
@@ -45,12 +47,20 @@ const kindOf = (idea: Idea): string =>
     .filter((s) => s !== '')
     .join(' · ');
 
+/** A frame offered with another filling opens with it chosen, as its page would (never stored). */
+const chooseOption = (link: HTMLElement, idea: Idea): void => {
+  if (idea.kind !== 'close' || idea.option === undefined) return;
+  const { filling } = idea.option;
+  link.addEventListener('click', () => applyFillings(new Map([[idea.entry.id, filling]])));
+};
+
 /** One small idea: a row that opens the dish. */
 export const smallIdea = (idea: Idea): HTMLElement => {
   const item = el('li');
   item.dataset.idea = idea.kind;
   const a = el('a', 'entry-row row-link idea-row');
   a.href = idea.entry.href;
+  chooseOption(a, idea);
   a.append(
     el('span', 'idea-kind', KIND_LABEL[idea.kind]),
     el('span', 'entry-name', idea.entry.name),
@@ -71,6 +81,7 @@ export const mainIdea = (idea: Idea, onElse: () => void): HTMLElement => {
   const actions = el('div', 'idea-main-actions');
   const cook = el('a', 'btn idea-cook', t.ideaCook);
   cook.href = idea.entry.href;
+  chooseOption(cook, idea);
   cook.setAttribute('aria-label', `${t.ideaCook}: ${idea.entry.name}`);
   const other = el('button', 'btn quiet idea-else', t.ideaElse);
   other.type = 'button';

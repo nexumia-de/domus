@@ -1,0 +1,40 @@
+{
+  "id": "parse-reads-version-6-without-based-on",
+  "description": "A version 6 file, whose dishes say nothing of the kind, is read through the migration chain",
+  "inputs": {
+    "kind": "export_parse",
+    "file": {
+      "format": "culina-export",
+      "formatVersion": 6,
+      "dishes": [
+        {
+          "id": "u-00000000-0000-4000-8000-000000000014",
+          "name": "Grain salad (Bulgur)",
+          "slots": [
+            {
+              "role": "starch",
+              "ref": {
+                "kind": "ingredient",
+                "id": "bulgur"
+              }
+            }
+          ],
+          "version": {
+            "family": "u-00000000-0000-4000-8000-000000000014",
+            "date": "2026-12-22"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": true,
+    "counts": {
+      "dishes": 1
+    },
+    "formatVersion": 7,
+    "fileVersion": 6
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: the rule is structural (export version 7 lets a dish say what it is based on), no kitchen figure is involved."
+}

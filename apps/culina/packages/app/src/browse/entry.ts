@@ -68,6 +68,11 @@ export interface DishEntry {
    */
   copyOf?: string;
   /**
+   * For a dish saved as the cook's variation of a shipped dish: that dish's id (the record's
+   * `basedOn`). It is judged, cooked and offered as a dish of its own (`dishOf`).
+   */
+  basedOn?: string;
+  /**
    * For a frame, shipped or kept: the ids of the shipped recipes its components are
    * (`from.recipe`, of the file as shipped), the chosen ones and the alternatives, so that "Dishes
    * like this" does not offer a frame as like one of its own parts. Absent on every other dish.
@@ -155,6 +160,7 @@ export const entryOfDish = (
       ? {}
       : { time: timeBandOf(copyOf) as TimeBand }),
     ...(copyOf === undefined ? {} : { copyOf }),
+    ...(dish.basedOn === undefined ? {} : { basedOn: dish.basedOn }),
     ...(from?.frame === true ? { frame: true as const } : {}),
     ...(parts.length === 0 ? {} : { parts }),
   };

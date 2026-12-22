@@ -33,7 +33,7 @@ describe('the day a dish was cooked in the backup', () => {
     await markCooked('own', DISH);
     const text = await exportText();
     expect(JSON.parse(text)).toMatchObject({
-      formatVersion: 6,
+      formatVersion: 7,
       cooked: [{ id: `cooked-own-${DISH}`, origin: 'own', dish: DISH, date: '2026-11-02' }],
     });
     await startWithStock({ examples: false });
