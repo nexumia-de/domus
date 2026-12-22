@@ -772,6 +772,7 @@ const cookingNow =
       await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
     }
     await search.fill('');
+    await page.locator('.cooking-results:not([aria-busy])').waitFor();
     await page.locator('.taste-need').first().waitFor({ state: 'attached' });
     await page.locator('.cooking-section-heading').first().waitFor();
     if (needs) {

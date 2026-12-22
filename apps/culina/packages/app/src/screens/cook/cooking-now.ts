@@ -115,7 +115,8 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', strings.stages.basis),
   );
   const needs = tasteNeeds({ lines: () => panLines(), folded: true });
-  const become = becomeSection(names.nameOf);
+  // The section answers later; its answer redraws the results (declared below).
+  const become = becomeSection(names.nameOf, () => drawResults());
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 
   const prepare = (): void => {
@@ -180,6 +181,8 @@ export const cookingNowScreen = (): HTMLElement => {
       nodes.push(more);
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
+    if (become.busy()) results.setAttribute('aria-busy', 'true');
+    else results.removeAttribute('aria-busy');
     results.replaceChildren(
       ...become.nodes(),
       el('h2', 'cooking-list-heading', t.listHeading),

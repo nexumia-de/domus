@@ -3097,8 +3097,16 @@ without "What it can become" and "Save as dish".
     pan cover half a dish kept it out; the issue's rule shows what it lacks
     instead.
   - **Cost**: the finder over 121 shipped dishes and 151 other fillings takes
-    about half a second on a desktop; it is asked only when the pan changes,
-    not on a key in the search.
+    about half a second on a desktop and about two seconds with the CPU
+    slowed four times (as a slow phone); it is asked only when the pan
+    changes, not on a key in the search. It runs after the tap is drawn, in
+    steps of eight dishes (`panDishesSteps`, `STEP`) and slices of at most
+    30 ms, so the chip, "What fits" and the keys never wait for it; the
+    finder's ranking is a total order, so the steps give the list of one
+    pass. Until the answer is in, the rows of the pan before stay and the
+    results say they are busy (`aria-busy`); a newer pan drops the work for
+    an older one. Found in review on 2026-12-22: as one pass, the tapped
+    chip appeared about 2.1 s after the tap at 4x slowdown.
   - Screenshots: [light](screenshots/cooking-become-360x720-light.png),
     [dark](screenshots/cooking-become-360x720-dark.png),
     [German](screenshots/cooking-become-de-360x720-light.png).
@@ -3187,10 +3195,13 @@ made in memory, the notebook's stock not read and nothing written to it, the
 owner's pan on the shipped data, the ranking, the grain salad with each
 filling and the tap that chooses it, the filter with its control, "Not for
 me", an own dish, the section from two ingredients, the lacking words),
+the steps giving the list of one pass,
 `e2e/cooking-become.mjs` (360 px, English and German: no section for one
 ingredient, rows with what they use and lack, layout, the quiet line, the
-grain salad opened with the tomatoes chosen, nothing in the stock). Not
-proved: a real phone, the time on one.
+grain salad opened with the tomatoes chosen, nothing in the stock, the tapped
+chip drawn while the section is still worked out, no task of a tick of 250 ms
+or more). Not proved: a real phone, the time on one (the bound on a task is
+measured on the machine that runs the check).
 
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
 offered with the filter on and the control without it, the ranking on the

@@ -13,7 +13,17 @@ import { classicOf, loadContent, resetContent } from '../src/classics/content';
 import { loadNames } from '../src/classics/names';
 import { shippedNow } from '../src/cook/entries';
 import type { CookSource } from '../src/cook/input';
-import { MAX_LACKING, panDishesOf, panStock, type PanDish } from '../src/dishes/pan-dishes';
+import {
+  MAX_LACKING,
+  STEP,
+  finished,
+  panDishesOf,
+  panDishesSteps,
+  panStock,
+  type PanDish,
+  type PanDishesInput,
+} from '../src/dishes/pan-dishes';
+import { filled, otherFillings } from '../src/dishes/fillings';
 import { applyFillings, framesNow } from '../src/dishes/without-shopping';
 import { listStock } from '../src/notebook';
 import { reset } from '../src/notebook/state';
@@ -67,28 +77,24 @@ afterAll(() => {
 
 const EMPTY: CookSource = { ingredients: [], components: [], dishes: [], stock: [] };
 
-const become = (
-  pan: readonly string[],
-  over: {
-    staples?: readonly string[];
-    meatFree?: boolean;
-    source?: CookSource;
-    entries?: ReadonlyMap<string, DishEntry>;
-  } = {},
-): PanDish[] =>
-  panDishesOf(
-    {
-      source: over.source ?? EMPTY,
-      pan,
-      staples: over.staples ?? PRESELECTION,
-      today: TODAY,
-      shipped: shippedNow(),
-      frames: framesNow(),
-      entries: over.entries ?? dishEntriesByKey(),
-      meatFree: over.meatFree ?? false,
-    },
-    5,
-  );
+interface Over {
+  staples?: readonly string[];
+  meatFree?: boolean;
+  source?: CookSource;
+  entries?: ReadonlyMap<string, DishEntry>;
+}
+const inputOf = (pan: readonly string[], over: Over = {}): PanDishesInput => ({
+  source: over.source ?? EMPTY,
+  pan,
+  staples: over.staples ?? PRESELECTION,
+  today: TODAY,
+  shipped: shippedNow(),
+  frames: framesNow(),
+  entries: over.entries ?? dishEntriesByKey(),
+  meatFree: over.meatFree ?? false,
+});
+const become = (pan: readonly string[], over: Over = {}): PanDish[] =>
+  panDishesOf(inputOf(pan, over), 5);
 const ids = (found: readonly PanDish[]): string[] => found.map((d) => d.entry.id);
 
 describe('the stock made in memory', () => {
@@ -158,6 +164,40 @@ describe('the owner’s pan on the shipped data', () => {
     expect(lacking(bare, 'dan-chao-fan') ?? MAX_LACKING + 1).toBeGreaterThan(
       must(lacking(become(OWNERS_PAN), 'dan-chao-fan')),
     );
+  });
+});
+
+describe('worked out in steps', () => {
+  // The section runs the steps between frames of the page (src/screens/cook/cooking-become.ts),
+  // so a tap is drawn before the finder has gone through every dish.
+  const steps = (input: PanDishesInput, step?: number): { count: number; found: PanDish[] } => {
+    const work = panDishesSteps(input, 50, step);
+    let count = 0;
+    for (;;) {
+      const next = work.next();
+      if (next.done === true) return { count, found: next.value };
+      count += 1;
+    }
+  };
+
+  test('one step per STEP shipped dishes or fillings; control: one step asks them all at once', () => {
+    const input = inputOf(OWNERS_PAN);
+    const asked =
+      shippedNow().classics.length +
+      framesNow().flatMap((frame) => otherFillings(frame).filter((f) => filled(frame, f))).length;
+    expect(asked).toBeGreaterThan(200);
+    expect(steps(input).count).toBe(Math.ceil(asked / STEP));
+    expect(steps(input, Infinity).count).toBe(1);
+  });
+
+  test('the steps give the list of one pass, in its order, for long lists too', () => {
+    for (const pan of [OWNERS_PAN, [CARROT, ONION], [TOMATO, BARLEY, CUCUMBER]]) {
+      const input = inputOf(pan);
+      const one = steps(input, Infinity).found;
+      expect(one.length).toBeGreaterThan(5);
+      expect(steps(input).found).toEqual(one);
+      expect(finished(panDishesSteps(input, 5))).toEqual(one.slice(0, 5));
+    }
   });
 });
 

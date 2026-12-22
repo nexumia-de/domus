@@ -2,8 +2,10 @@
 // on the shipped dishes and catalogue: one ticked ingredient shows no section (control); two show
 // up to five dishes, each with what of the pan it uses and, where it lacks something, what; a pan
 // nothing uses gets one quiet line and no heading; tomatoes and pearl barley offer the grain salad,
-// and a tap opens it with the tomatoes chosen; nothing was written to the stock. Not proved here:
-// the ranking itself (test/pan-dishes.test.ts), a real phone.
+// and a tap opens it with the tomatoes chosen; nothing was written to the stock; the tapped
+// ingredient is drawn before the section is worked out, and no task of it holds the page long.
+// Not proved here: the ranking itself (test/pan-dishes.test.ts), a real phone (the bound on a task
+// is measured on the machine that runs the check).
 import { check, watch } from './harness.mjs';
 import { layout } from './editor-helpers.mjs';
 import { stockItems } from './stock-helpers.mjs';
@@ -61,6 +63,43 @@ const startOver = async (page, t) => {
   await page.getByRole('button', { name: t.startOver }).click();
   await page.locator('.cooking-chip').first().waitFor({ state: 'detached' });
 };
+/**
+ * Ticks the entry with a tap and reads, in the same task, whether its chip is drawn while the
+ * section is still being worked out; then waits for the answer and gives the longest task the
+ * page ran meanwhile (a tap or a key waits for it).
+ */
+const tickTimed = async (page, t, name) => {
+  const [word, id] = TICK[name];
+  await page.getByLabel(t.search).fill(word);
+  await page.locator(`.cooking-row[data-id="${id}"]`).waitFor();
+  const drawnFirst = await page.evaluate((id) => {
+    globalThis.longest = 0;
+    globalThis.longTasks = new PerformanceObserver((list) => {
+      for (const e of list.getEntries())
+        globalThis.longest = Math.max(globalThis.longest, e.duration);
+    });
+    globalThis.longTasks.observe({ type: 'longtask' });
+    document.querySelector(`.cooking-row[data-id="${id}"]`).click();
+    return (
+      document.querySelector(`.cooking-chip[data-id="${id}"]`) !== null &&
+      document.querySelector('.cooking-results')?.getAttribute('aria-busy') === 'true'
+    );
+  }, id);
+  await page.locator('.cooking-results:not([aria-busy])').waitFor();
+  const longest = await page.evaluate(
+    () =>
+      new Promise((done) =>
+        setTimeout(() => {
+          globalThis.longTasks.disconnect();
+          done(Math.round(globalThis.longest));
+        }, 100),
+      ),
+  );
+  await page.getByLabel(t.search).fill('');
+  return { drawnFirst, longest };
+};
+/** The longest task a tick may hold the page; one pass of the finder at once took about 500 ms. */
+const LONGEST = 250;
 const heading = (page) => page.locator('.cooking-become-heading');
 const rows = (page) => page.locator('.become-row');
 
@@ -85,7 +124,15 @@ export const cookingBecome = async (browser, server) => {
       `${label}: control, one ticked ingredient shows no section`,
     );
 
-    await tick(page, t, 'onions');
+    const timed = await tickTimed(page, t, 'onions');
+    check(
+      timed.drawnFirst,
+      `${label}: the tapped ingredient is drawn while "${t.heading}" is still being worked out`,
+    );
+    check(
+      timed.longest < LONGEST,
+      `${label}: no task of the tick holds the page ${LONGEST} ms or more (${timed.longest} ms)`,
+    );
     await heading(page).waitFor();
     const found = await rows(page).evaluateAll((links) =>
       links.map((a) => ({

@@ -5,8 +5,8 @@
 // filling that uses the most of the pan is the one offered. Ranked by how many pan ingredients a
 // dish uses, then by fewest lacking lines; a dish that uses none or lacks more than `MAX_LACKING`
 // is left out. Every status is the finder's; this file only counts and orders. Pure: `today` and
-// every record come in.
-import { makeable } from '@culina/engine';
+// every record come in. The work comes in steps (`panDishesSteps`), so a screen can draw between.
+import { makeable, rankCandidates } from '@culina/engine';
 import type {
   Classic,
   ClassicCandidate,
@@ -22,12 +22,18 @@ import type { CookSource } from '../cook/input';
 import { classicRow, classicLookup } from '../cook/classic-rows';
 import { lookupOf } from '../cook/lookup';
 import { cookRow } from '../cook/rows';
-import type { StockRecord } from '../records';
+import type { IngredientRecord, StockRecord } from '../records';
 import { filled, otherFillings, type Filling } from './fillings';
 import { dishOf } from './ideas';
 
 /** The most required lines an offered dish may lack (the issue's rule). */
 export const MAX_LACKING = 3;
+
+/**
+ * Shipped dishes and other fillings asked of the finder in one step. One pass over all of them
+ * takes about half a second on a desktop and two on a slow phone; a step of 8 stays near 50 ms.
+ */
+export const STEP = 8;
 
 export interface PanDish {
   entry: DishEntry;
@@ -96,8 +102,16 @@ interface Found extends PanDish {
 const better = (a: Found, b: Found): number =>
   b.uses.length - a.uses.length || a.lacking - b.lacking || a.changes - b.changes;
 
-/** The dishes the pan and the staples allow, best first, at most `limit`. */
-export const panDishesOf = (input: PanDishesInput, limit = 5): PanDish[] => {
+/**
+ * `panDishesOf` in steps: each `next()` asks the finder about at most `step` shipped dishes or
+ * fillings (the own dishes in the first), and the last returns the dishes. The finder ranks by a
+ * total order, so the chunks ranked again are the list of one call (engine `rankCandidates`).
+ */
+export function* panDishesSteps(
+  input: PanDishesInput,
+  limit = 5,
+  step = STEP,
+): Generator<void, PanDish[]> {
   const { pan, entries, shipped } = input;
   if (pan.length === 0) return [];
   const stock = panStock(pan, input.staples);
@@ -131,18 +145,31 @@ export const panDishesOf = (input: PanDishesInput, limit = 5): PanDish[] => {
       asked.set(id, { frame: frame.id, filling });
       variants.push({ ...dish, id });
     });
-  const classics = classicsWithin(
-    [...shipped.classics, ...variants],
-    source,
-    shipped.catalogue,
-    input.today,
-    MAX_LACKING,
-    shipped.lang,
-  );
-  if (classics.ok) {
-    const look = classicLookup(classics.ingredients, lookupOf(source), shipped.lang);
+  const all = [...shipped.classics, ...variants];
+  const candidates: ClassicCandidate[] = [];
+  let ingredients: ReadonlyMap<string, IngredientRecord> | undefined;
+  for (let at = 0; at < all.length; at += step) {
+    yield;
+    const chunk = classicsWithin(
+      all.slice(at, at + step),
+      source,
+      shipped.catalogue,
+      input.today,
+      MAX_LACKING,
+      shipped.lang,
+    );
+    // As one call: a finder error leaves out every shipped dish.
+    if (!chunk.ok) {
+      ingredients = undefined;
+      break;
+    }
+    ingredients = chunk.ingredients;
+    candidates.push(...chunk.candidates);
+  }
+  if (ingredients !== undefined) {
+    const look = classicLookup(ingredients, lookupOf(source), shipped.lang);
     const best = new Map<string, Found>();
-    for (const c of classics.candidates) {
+    for (const c of rankCandidates(candidates)) {
       const variant = asked.get(c.id);
       const id = variant?.frame ?? c.id;
       const entry = entries.get(entryKey('shipped', id));
@@ -184,4 +211,16 @@ export const panDishesOf = (input: PanDishesInput, limit = 5): PanDish[] => {
       lacks: f.lacks,
       ...(f.filling === undefined ? {} : { filling: f.filling }),
     }));
+}
+
+/** Every step of `steps` at once: the result. */
+export const finished = <T>(steps: Generator<void, T>): T => {
+  for (;;) {
+    const step = steps.next();
+    if (step.done === true) return step.value;
+  }
 };
+
+/** The dishes the pan and the staples allow, best first, at most `limit`. */
+export const panDishesOf = (input: PanDishesInput, limit = 5): PanDish[] =>
+  finished(panDishesSteps(input, limit));

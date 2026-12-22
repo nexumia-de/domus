@@ -7,13 +7,13 @@ import { dishEntries } from '../../browse/entries';
 import { currentDishFilter } from '../../browse/filter';
 import { shippedNow } from '../../cook/entries';
 import { cookToday, notebookSource } from '../../cook/source';
-import { panDishesOf, type PanDish } from '../../dishes/pan-dishes';
+import { finished, panDishesSteps, type PanDish } from '../../dishes/pan-dishes';
 import { offeredNow } from '../../dishes/offered-now';
 import { framesNow, staplesOnly, staplesSetUp } from '../../dishes/without-shopping';
 import { STAPLES, stapleIds } from '../../stock/staples';
 
-/** The dishes the pan and the staples allow, best first. */
-export const becomeNow = (pan: readonly string[], limit = 5): PanDish[] => {
+/** The dishes the pan and the staples allow, best first, worked out in steps (`panDishesSteps`). */
+export const becomeSteps = (pan: readonly string[], limit = 5): Generator<void, PanDish[]> => {
   const source = notebookSource();
   const staples = staplesSetUp() ? stapleIds(staplesOnly(source).stock) : STAPLES.map((s) => s.id);
   const notRefused = offeredNow({});
@@ -22,7 +22,7 @@ export const becomeNow = (pan: readonly string[], limit = 5): PanDish[] => {
       .filter(notRefused)
       .map((e) => [e.key, e]),
   );
-  return panDishesOf(
+  return panDishesSteps(
     {
       source,
       pan,
@@ -36,3 +36,7 @@ export const becomeNow = (pan: readonly string[], limit = 5): PanDish[] => {
     limit,
   );
 };
+
+/** The dishes the pan and the staples allow, best first, at once. */
+export const becomeNow = (pan: readonly string[], limit = 5): PanDish[] =>
+  finished(becomeSteps(pan, limit));
