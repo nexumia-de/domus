@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (wrangler 4.176.0, pull request 204)
+
+- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
 ## 2026-12-17 (issue 193)
 
 - **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). English only on the web (`strings.ts`); the native app's words are `@nexumia-de/gjs`' texts. No test of its own (hospes' tests cover `ago`).

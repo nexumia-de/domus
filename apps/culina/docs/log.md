@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (wrangler 4.176.0, pull request 204)
+
+- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+
 ## 2026-12-22 (old stock and a space left meanwhile, review of pull request 197)
 
 - **Review fix, `shared-stock/legacy.ts`**: the shared database now drops a write for a space that is gone, so a move of Culina's old stock into a space left in another tab meanwhile wrote nothing and then cleared Culina's own stock. The move now looks up the space after the write and reports `write` when it is gone: the items stay in Culina's database and move at the next start. Test: `test/stock-legacy.test.ts` › 'the space left in another tab during the move: the old items stay in Culina’s database' (fails without the check; memory store, the leave injected before the write).
