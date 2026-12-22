@@ -1,7 +1,8 @@
 // `npm run interact:messages -w @nexumia-de/gjs`: what the preferences of the native apps say
 // when joining or creating a space fails, at 360x720 in English and German. src/messages-check.ts
 // is a window with the real groups; it prints which field has the focus, which is marked,
-// what is said at a field or in a toast, and whether the whole text shows. Touches and typing go through Broadway. Needs what interact-rows.mjs needs (docs/tooling.md#broadway).
+// what is said at a field or in a toast, and whether the whole text shows. Touches and typing go
+// through Broadway. Needs what interact-rows.mjs needs (docs/tooling.md#broadway).
 // SHOTS=<folder> keeps a screenshot of each message.
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -26,6 +27,7 @@ const WORDS = {
     badRepository: /^Enter the repository/,
     badToken: /^Enter the access token/,
     failed: /Nothing was kept on this device/,
+    readonly: /^The token may read this repository but not write to it$/,
     joined: /^Joined Household$/,
   },
   de: {
@@ -39,6 +41,7 @@ const WORDS = {
     badRepository: /^Das Repository als/,
     badToken: /^Das Zugangstoken des/,
     failed: /Auf diesem Ger.{1,2}t wurde nichts behalten/,
+    readonly: /^Das Token/,
     joined: /^Household beigetreten$/,
   },
 };
@@ -101,6 +104,9 @@ async function run(lang, started) {
     await sleep(400);
     await s.touch(...state().apply[w.link]);
     await checkAt(w.token, w.needsToken, 'needs-token');
+    s.activate('paste-link');
+    let st = await until(({ atField }) => atField?.length === 0);
+    check(st.marked.length === 0 && st.atField?.length === 0, 'another link takes it away', st);
 
     // Create: an empty repository, then an empty token, then a storage that refuses.
     await s.touch(...state().button[w.create]);
@@ -109,7 +115,7 @@ async function run(lang, started) {
     await checkAt(w.repository, w.badRepository, 'create-repository');
     await s.type('me/household');
     await sleep(200);
-    let st = state();
+    st = state();
     check(st.marked.length === 0 && st.atField?.length === 0, 'typing takes the text away', st);
     await s.touch(...state().button[w.button]);
     await checkAt(w.createToken, w.badToken, 'create-token');
@@ -120,7 +126,8 @@ async function run(lang, started) {
     check(whole(st.toasts, w.failed), 'create-failed: the toast shows its whole text', st);
     check(st.marked.length === 0, 'create-failed: no field is marked', st);
 
-    // Back on the first page, where the toast would cover the token field, the token goes in and is applied from its own row.
+    // Back on the first page, where the toast would cover the token field, the token goes in and
+    // is applied from its own row.
     await s.touch(...state().button.back);
     st = await until(({ toasts }) => toasts.length === 0);
     check(st.toasts.length === 0, 'leaving the page takes its toast away', st);
@@ -133,6 +140,23 @@ async function run(lang, started) {
     st = await until((now) => now.spaces === 1);
     await shot('joined');
     check(st.spaces === 1 && whole(st.toasts, w.joined), 'applying the token joins the space', st);
+
+    // The answer about the token comes after its page was left: a toast says it.
+    s.activate('preferences');
+    await sleep(1200);
+    await s.touch(...state().button[w.create]);
+    await sleep(600);
+    // Each refusal focuses the next field to fill and scrolls it into view.
+    await s.touch(...state().button[w.button]);
+    await s.type('me/household');
+    await s.touch(...state().button[w.button]);
+    await s.type('slow');
+    await s.touch(...state().button[w.button]);
+    await s.touch(...state().button.back);
+    check(state().fields[w.repository] === undefined, 'left: the page is gone meanwhile', state());
+    st = await until(({ toasts }) => whole(toasts, w.readonly));
+    await shot('left');
+    check(whole(st.toasts, w.readonly), 'left: a toast says what is wrong with the token', st);
     const errors = s.log.split('\n').filter((l) => /CRITICAL|JS ERROR|WARNING.*Gtk/.test(l));
     check(errors.length === 0, 'no error in the log', errors);
   } catch (error) {

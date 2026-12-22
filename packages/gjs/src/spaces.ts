@@ -193,7 +193,8 @@ function createPage(o: SpacesGroupOptions): any {
           const failures: Record<string, string> = t.status.failures;
           return say(c.errors.failed(failures[done.failure] ?? t.status.failures.other));
         }
-        at[done.error].say(c.errors[done.error]);
+        // The answer can come after the page was left or the other storage was chosen.
+        if (!at[done.error].say(c.errors[done.error])) say(c.errors[done.error]);
       })
       .catch(() => {
         button.set_sensitive(true);

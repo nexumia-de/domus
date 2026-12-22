@@ -11,7 +11,8 @@ import Gtk from 'gi://Gtk?version=4.0';
 export interface FieldMessage {
   /** The line for the text, hidden while there is none: add it to the group right before the field. */
   line: any;
-  say(text: string): void;
+  /** False, with nothing said, when the field is not on the screen: say it another way then. */
+  say(text: string): boolean;
   clear(): void;
 }
 
@@ -47,6 +48,7 @@ export function fieldMessage(field: any): FieldMessage {
     line,
     clear,
     say(text) {
+      if (!field.get_mapped()) return false;
       label.set_label(text);
       line.set_visible(true);
       field.add_css_class('error');
@@ -64,6 +66,7 @@ export function fieldMessage(field: any): FieldMessage {
         viewport?.scroll_to(below ? field : line, null);
         return GLib.SOURCE_REMOVE;
       });
+      return true;
     },
   };
 }

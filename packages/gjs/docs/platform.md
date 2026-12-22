@@ -103,7 +103,10 @@ data of the checks and for tests; it is a separate entry
   the field, `say(text)` shows it whole, marks the field (`error`, and
   invalid for a screen reader), focuses it and scrolls both into view;
   typing into the field or `clear()` takes it away. Not a toast, because a
-  toast covered the very field at the bottom of the page.
+  toast covered the very field at the bottom of the page. `say` returns
+  false and says nothing when the field is not on the screen (the page was
+  left while the storage was asked, the other storage was chosen); the caller
+  then says it in a toast.
 - **`app-menu.ts`** (GTK): `installAppMenu(application, options)` returns the
   main menu and adds its actions: the app's own `entries` (Emptio's Sync Now
   with Ctrl+R and Categories), Preferences, Report a Problem and About. The
@@ -118,7 +121,8 @@ data of the checks and for tests; it is a separate entry
 - **`join-group.ts`** (GTK): `joinGroup(options)`, the preferences' Join a
   Space group: the link and the token, each with an apply button that joins
   (the link's own goes once it is used, so a token entered afterwards needs
-  one). An error is said at the field to change (`field-message.ts`); a
+  one). An error is said at the field to change (`field-message.ts`), and
+  what the token field says goes when the link changes; a
   joined space closes the dialog, is shown and said in the window.
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
@@ -296,7 +300,8 @@ No phone was used.
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under
   libadwaita 1.5: each message is whole and in view, its field marked and
-  focused, and a token applied from its own row joins the space. Not the
+  focused, a token applied from its own row joins the space, and an answer
+  about the token that comes after its page was left is a toast. Not the
   on-screen keyboard, a screen reader or a real phone; the look at GitHub
   is a fake that refuses.
 - `keepFocusOff` is checked by Emptio's interaction check: a key typed

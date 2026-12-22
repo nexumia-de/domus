@@ -44,7 +44,8 @@ export function joinGroup(o: JoinGroupOptions): any {
           atToken.clear();
           if (!done.ok) {
             const at = done.error === 'needs-token' ? atToken : atLink;
-            return at.say(t.join.errors[done.error]);
+            if (!at.say(t.join.errors[done.error])) toasts.say(t.join.errors[done.error]);
+            return;
           }
           o.toast(t.join.joined(done.name ?? t.preferences.unnamedSpace));
           dialog.close();
@@ -55,6 +56,8 @@ export function joinGroup(o: JoinGroupOptions): any {
       )
       .finally(() => (joining = false));
   };
+  // What the token field says is about the link as it was.
+  link.connect('changed', atToken.clear);
   for (const row of [link, token]) {
     row.connect('apply', join);
     // Enter in a field that did not change since its last apply (no apply button then).

@@ -12,7 +12,13 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Graphene from 'gi://Graphene';
 import Gtk from 'gi://Gtk?version=4.0';
-import { createMemoryStore, inviteUrl, newSecret, type SpaceView } from '@nexumia-de/hospes';
+import {
+  createMemoryStore,
+  inviteUrl,
+  newSecret,
+  type GithubConnectionResult,
+  type SpaceView,
+} from '@nexumia-de/hospes';
 import { INVITE_FORMAT, INVITE_VERSION } from '@nexumia-de/materia';
 import { joinGroup } from './join-group';
 import { randomBytes } from './random';
@@ -65,8 +71,13 @@ app.connect('activate', () => {
     adapter: () => {
       throw new RangeError('no storage in this check');
     },
-    // The look at the repository fails, so the form ends in the longest message.
-    testGithub: async () => ({ state: 'unauthorised' as const }),
+    // The look at the repository fails, so the form ends in the longest message. With the token
+    // "slow" it takes 3 s and finds a token that may only read.
+    testGithub: async (_repository: string, token: string): Promise<GithubConnectionResult> => {
+      if (token !== 'slow') return { state: 'unauthorised' };
+      await new Promise((done) => setTimeout(done, 3000));
+      return { state: 'reachable', private: true, canWrite: false, empty: false };
+    },
   };
   const shared = { host, store, texts, dialog, toast: toasts.toast };
   page.add(spacesGroup({ ...shared, setup, intro: '', subtitle: () => '', targetClass: 'target' }));

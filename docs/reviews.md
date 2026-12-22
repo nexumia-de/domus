@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 219 (errors at the field in the native apps, issue 217)
+
+- **Written by**: one agent (Claude Code): `fieldMessage` and `dialogToasts` in `packages/gjs`, Join a Space and Create a Space on them, Emptio's KitchenOwl messages, the check `interact:messages`, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 217 and the rules; a code review (one forked reviewer, no findings); `check:gjs` and the root's `npm run check`; `npm run smoke` of the three native apps; `interact:rows`; `interact:messages` with its screenshots looked at; `npm run interact`: Emptio 49 of 49, Mixtura 30 of 30, Culina 55 of 59 with the four failures of [issue 218](https://github.com/nexumia-de/domus/issues/218). By a throwaway script at 1000 × 700 in dark: an empty link, a wrong one, one already here, an empty name, a token applied with Enter.
+- **Findings, fixed**: an error about a field was said nowhere when Create a Space was left while the storage was asked (a toast before this change); the message about a missing token stayed when another link was put in. Each has a step in `interact:messages` in both languages that fails on 0872226e; the other 22 steps pass there and after the fix (26 of 26).
+- **Findings, left**: none.
+- **Not verified by anyone**: a phone, the on-screen keyboard, a screen reader, the Flatpak's libadwaita (1.5 here), the WebDAV address error and the KitchenOwl messages on the screen, the change of storage during a creation.
+
 ## 2026-12-22: review of pull request 216 (the frame of the native apps, issue 192)
 
 - **Written by**: one agent (Claude Code): `createToasts`, `installAppMenu`, `choiceRow`, `styleRow` and `joinGroup` in `packages/gjs`, `TOAST_MS` in the host package, the three native apps on them, a test, docs.
