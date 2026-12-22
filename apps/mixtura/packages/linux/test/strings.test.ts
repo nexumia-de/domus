@@ -1,5 +1,6 @@
 // The texts of the native app: German has every text English has, no more, and the
 // helper that joins ingredient names does not depend on a language.
+import { trailingPeriods } from '@nexumia-de/gjs/periods';
 import { expect, test } from 'vitest';
 import { joinNames, textsDe, textsEn } from '../src/strings';
 
@@ -44,4 +45,9 @@ test('the status words answer every failure code of a sync cycle in both languag
     expect(textsEn.status.failures).toHaveProperty(code);
     expect(textsDe.status.failures).toHaveProperty(code);
   }
+});
+
+test('no text of one sentence ends with a period (P8)', () => {
+  expect(trailingPeriods(textsEn)).toEqual([]);
+  expect(trailingPeriods(textsDe)).toEqual([]);
 });

@@ -56,6 +56,12 @@ data of the checks and for tests; it is a separate entry
   the retry and support words. All three native apps use it (Emptio and
   Mixtura since step 5 of the [shared shell](../../../docs/decisions/shared-shell.md));
   an app spreads `sharedEn` / `sharedDe` and adds only its own texts.
+- **`periods.ts`** (entry `@nexumia-de/gjs/periods`, pure):
+  `trailingPeriods(texts)` lists the dotted paths of the texts of one
+  sentence that end with a period (the toolkit's page composition rule
+  P8); a function is called with numbers, a text with a line break and
+  the abbreviations "Min." and "Std." are left alone. The strings test of
+  each native app and the shared texts' test call it.
 - **`create.ts`** (pure): `createFromForm(form, deps, { publicAllowed })`
   creates a space from the native form: a name, and a GitHub repository
   with a token or a WebDAV folder (https address, user name and password

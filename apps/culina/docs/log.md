@@ -71,6 +71,7 @@
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
+- **Review fix** (pull request 200, native app): the single-sentence texts of `src/strings.ts` (the stock toasts and hints, the failure texts) have no trailing period (P8). New test in `test/strings.test.ts` (`trailingPeriods` of `@nexumia-de/gjs/periods`): on b25cd2c3 it fails, with the fix it and the other 31 tests pass.
 
 ## 2026-12-17 (issue 147)
 

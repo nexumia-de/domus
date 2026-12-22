@@ -3,6 +3,7 @@
 ## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
 
 - **Fix**: no bottom bar button of the native apps is a `pill` any more (toolkit adaptive rule 10): Culina's `barButton` and its Back and Next while cooking, the shared Create Space page (`packages/gjs/src/spaces.ts`) and the Report a Problem dialog (`report-dialog.ts`); they keep their 44 px (56 px while cooking). Mixtura's native hint "Try another word" has no trailing period (P8). `dim-label`, deprecated in libadwaita 1.7, is `dimmed` in all three native apps. New `npm run gtk-classes` (`scripts/check-gtk-classes.mjs`, in `npm run check` and CI's `root-checks`) fails on a deprecated class ([development](development.md#gtk-classes)). Logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
+- **Review fix** (pull request 200): CI's `format:check` failed on four logs (no blank line before the next entry); `check-gtk-classes.mjs` used `import.meta.main`, which can be missing on Node 22 and then passes silently, and now uses the guard of `check-words.mjs`. P8 is kept in all native texts, not only Mixtura's hint: 66 single-sentence texts of the three apps' `strings.ts` and `packages/gjs/src/texts.ts` lost their period, pinned by `trailingPeriods` ([gjs](../packages/gjs/docs/platform.md)) in each strings test.
 
 ## 2026-12-17 (CI timeouts of the native checks, issue 131)
 

@@ -15,7 +15,8 @@
     "./tooling/interact-spaces": "./tooling/interact-spaces.mjs",
     "./node-files": "./src/node-files.ts",
     "./language": "./src/language.ts",
-    "./texts": "./src/texts.ts"
+    "./texts": "./src/texts.ts",
+    "./periods": "./src/periods.ts"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -7,6 +7,7 @@
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188): the button of the Create Space page (`spaces.ts`) and the two buttons of the Report a Problem dialog's bottom bar (`report-dialog.ts`) are no longer pills (toolkit adaptive rule 10); their size class keeps them 44 px high. No change to an export.
+- **Review fix** (pull request 200): the shared texts (`texts.ts`: joining, creating and leaving a space and their toasts and errors, the token description, the WebDAV hint, the write failure) have no trailing period (P8); "vor 5 Min." keeps its abbreviation. New entry `@nexumia-de/gjs/periods` ([platform](platform.md)): `trailingPeriods(texts)`, used by the strings tests of the three native apps. `test/texts.test.ts` gets a P8 test of the shared texts and one of `trailingPeriods` itself; the first fails on b25cd2c3 (as does the changed `joined` expectation), the helper's test passes there too.
 
 ## 2026-12-17 (issue 131)
 

@@ -7,6 +7,7 @@
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188, native app): the hint below "No drink matches" and "No bottle matches" reads "Try another word" / "Ein anderes Wort versuchen" without a trailing period (toolkit design P8); `dim-label` is `dimmed` (libadwaita 1.7) on the drink and bottles pages.
+- **Review fix** (pull request 200, native app): every other single-sentence text of `src/strings.ts` (the drink page's notes and stock lines, "Cleared n marks", the failure texts) has no trailing period either (P8). New test in `test/strings.test.ts` (`trailingPeriods`): on b25cd2c3 it fails, with the fix it and the other 13 tests pass.
 
 ## 2026-12-07 (issue 100)
 

@@ -3,6 +3,7 @@
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188, native app): `dim-label` is `dimmed` (libadwaita 1.7) on the entry page and for bought entries in the list.
+- **Review fix** (pull request 200, native app): the About text in `src/strings.ts` has no trailing period (P8); new test in `test/strings.test.ts` (`trailingPeriods`): on b25cd2c3 it fails, with the fix it and the other 4 tests pass.
 
 ## 2026-12-17 (issue 125)
 
