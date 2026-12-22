@@ -708,9 +708,13 @@
 }
 
 .variation-form[hidden],
-.variation-open[hidden],
-.variation-save [role='status']:empty {
+.variation-open[hidden] {
   display: none;
+}
+
+/* Never display: none, or a screen reader may miss the first text put into it. */
+.variation-save [role='status']:empty {
+  margin: 0;
 }
 
 .based-on {
