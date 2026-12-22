@@ -122,6 +122,20 @@ describe.each<[string, () => Store]>([
     expect(await s.readCollection('a', 'stock')).toEqual({ records: [] });
     expect((await s.readCollection('ab', 'list')).records).toHaveLength(1);
   });
+
+  test('a write after removeSpace leaves no collection; put again, it is kept', async () => {
+    const s = await withSpace();
+    await s.writeCollection('a', 'list', { records: [rec('x', 1)] });
+    await s.removeSpace('a');
+    // What a cycle or an action that was running at the leave does afterwards.
+    await s.writeCollection('a', 'list', { records: [rec('x', 2)] });
+    await s.changeRecords('a', 'stock', () => ({ records: [rec('y', 3)] }));
+    expect(await s.readCollection('a', 'list')).toEqual({ records: [] });
+    expect(await s.readCollection('a', 'stock')).toEqual({ records: [] });
+    await s.putSpace(sp('a'));
+    await s.writeCollection('a', 'list', { records: [rec('x', 4)] });
+    expect((await s.readCollection('a', 'list')).records).toEqual([rec('x', 4)]);
+  });
 });
 
 describe('IndexedDB store', () => {
