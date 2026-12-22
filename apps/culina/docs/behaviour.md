@@ -2913,25 +2913,15 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   fit); when none does, one line says so and the nearest dishes (fit one,
   the most first) are the ideas, never an empty screen.
 - **"I have …"**: the entry to Cooking now is the one clear second action under
-  the ideas. On Cooking now, **"This can become"** is the first block of the
-  result: up to five dishes (own and shipped) with a line that is a pan
-  ingredient, a group above it or a member below (`src/dishes/become.ts`).
-  Lines the kitchen has anyway (the staples, or their preselection before
-  they are set up, and kitchen water) and a seasoning or garnish the pan does
-  not name (offer role spice or finish: parsley, lemon juice) count for neither
-  side; of the rest
-  the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
-  offer a pot roast. Ranked by the share of the dish covered times the share
-  of the pan used. Dishes marked "Not for me" (the own copy and its shipped
-  dish are one) are left out, and with "Without meat and fish" on every dish
-  not known to be without (`src/dishes/offered.ts`).
-  The pairing bands are unchanged.
+  the ideas. On Cooking now, **"What it can become"** is the first block of the
+  result ([Cooking now](#cooking-now), issue 38); until 2026-12-22 it was "This
+  can become", a share of each dish's lines without the finder, replaced by it.
 - **After "Good"**: the dish page shows "Last time: <note>" above the
   ingredients and one line "Next time, change one thing": for a frame, change
   a filling; for a dish with a swappable slot, swap one ingredient; else the
   closest dish by "Dishes like this" as a link; otherwise nothing
   (`src/dishes/next-time.ts`, `src/screens/dish-learn.ts`).
-- Pinned by `test/cook-ideas.test.ts`, `test/next-time-become.test.ts`,
+- Pinned by `test/cook-ideas.test.ts`, `test/next-time.test.ts`,
   `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not proved: that every dish is
   reached on the real content (unit test only), a real clock, which dishes a chip
   finds on the real content, the verdict line refreshing without a redraw of
@@ -3021,7 +3011,7 @@ in the pan and see what fits." The route is an action of Cook (the
 navigation shows Cook), its own entry in the one back stack; the frame's
 header has the title and the arrow "Back to Cook". The native Linux app
 has it since 2026-12-22 (issue 25, [native app](native-linux.md#screens)),
-without "This can become" and "Save as dish".
+without "What it can become" and "Save as dish".
 
 - **The pan.** Chips at the top under "In the pan", each a button that takes
   the ingredient out (its name says "Remove Carrots from the pan"), with a
@@ -3036,7 +3026,7 @@ without "This can become" and "Save as dish".
   on a row of the list does not open the keyboard (the focus moves to the
   heading "In the pan").
 - **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
-  Under the search field, after "This can become", every ingredient of the
+  Under the search field, after "What it can become", every ingredient of the
   catalogue and of the notebook that is not in the pan, ranked by `fitView`
   ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown in
   sections, each with its heading and at most eight rows and a "Show N more"
@@ -3058,8 +3048,60 @@ without "This can become" and "Save as dish".
   table at once, before the flavour data has come in (and without it when it
   did not load). An ingredient that stands for an ingredient in the pan, or
   for a group of one, is left out (`outsidePan`).
-  The screen reads, top to bottom: the pan, the search, "This can become",
+  The screen reads, top to bottom: the pan, the search, "What it can become",
   "What fits", then the folded "What it may still need" (below).
+- **What it can become (issue 38, 2026-12-22).** From two ingredients in the
+  pan, under the search: up to five dishes, own and shipped, that the finder
+  ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
+  with a stock made in memory of the pan and the staples, and nothing else
+  (`src/dishes/pan-dishes.ts`). Each pan ingredient is an item with no
+  amount, each staple an item marked always there; a staple in the pan
+  counts once, as the pan's. The staples are the ones set up on "Your
+  staples"; before any is set up (none there, none gone) the preselection
+  of that screen, so a pan is not judged against an empty kitchen (decided
+  by the agent, as the old block did). Nothing is written to the stock or
+  anywhere else, and the notebook's own stock is not read (no inventory).
+  - **Which dishes**: those that use at least one pan ingredient (a line of
+    the dish takes its item: its own, a group or a part, a sibling or a
+    declared substitute, as the finder says) and lack at most three required
+    lines (`MAX_LACKING`). Ranked by how many pan ingredients a dish uses,
+    then by fewest lacking lines, then own before shipped in the finder's
+    order. A shipped dish and the own copy of it are one dish.
+  - **Frames** are asked again with every other filling of their slots
+    (`src/dishes/fillings.ts`, as "Without shopping" does): the filling that
+    uses the most of the pan, then lacks least, then changes fewest slots, is
+    the one offered. A tap on such a row chooses that filling first, as the
+    frame's page would (kept while the app is open, never stored), and opens
+    the dish. A slot takes one option, so for cucumber, tomato and pearl
+    barley the grain salad comes with barley and cucumber (as shipped), and
+    for tomato and barley with the tomato chosen.
+  - **A row**: the dish's name, "uses: Carrots, Onions" (the pan's names, in
+    the pan's order), and, when it lacks something, "lacks: Green peas" (one
+    or two lines named, in the finder's words) or "lacks 3 more". No score.
+    German "Was daraus werden kann", "nutzt: …", "braucht noch: …", "noch 3 nötig".
+  - **Nothing found**: one quiet line, "Nothing in the app uses these yet.",
+    and no heading. One ingredient in the pan shows neither.
+  - **Filters**: a dish marked "Not for me" is left out; with "Without meat
+    and fish" on, a dish not known to be without, and a frame whose filling
+    has meat or fish (the flag of that filling, which
+    `test/frame-options.test.ts` pins to the filter).
+  - **What the shipped data gives** (2026-12-22, preselected staples): for
+    the owner's pan of carrots, mushrooms, onions and coconut oil with rice:
+    egg fried rice (lacks nothing), green pea soup (lacks the peas), Mexican
+    red rice (lacks tomatoes), the rice plate with a stir-fry (lacks tomatoes
+    and cucumber) and vegetable broth (lacks 3). Not the rice bowl: each of
+    its 48 fillings lacks at least four lines (salmon or tofu, edamame,
+    cucumber, sake). No shipped dish with mushrooms comes within three
+    lacking lines, so the mushrooms are used by none. Carrots and onions
+    alone offer Sauerbraten, lacking the beef: the old block's rule that the
+    pan cover half a dish kept it out; the issue's rule shows what it lacks
+    instead.
+  - **Cost**: the finder over 121 shipped dishes and 151 other fillings takes
+    about half a second on a desktop; it is asked only when the pan changes,
+    not on a key in the search.
+  - Screenshots: [light](screenshots/cooking-become-360x720-light.png),
+    [dark](screenshots/cooking-become-360x720-dark.png),
+    [German](screenshots/cooking-become-de-360x720-light.png).
 - **One row per flavour entity.** The catalogue has 780 entries and the data
   one entity for, say, twenty kinds of milk; ranked one by one they would
   fill the first pages with one fit. The list shows the entry that names its
@@ -3139,6 +3181,16 @@ flavour compounds, [pairing fit](engine-rules.md#pairing-fit-in-bands)), and
 the first rows are what the data gives, not a recommendation (for the
 owner's pan of carrots, mushrooms, onions and coconut oil they are butter, milk,
 cheddar, pork, beef and chicken). A real phone's keyboard was not tried.
+
+**Test of "What it can become":** `test/pan-dishes.test.ts` (the stock
+made in memory, the notebook's stock not read and nothing written to it, the
+owner's pan on the shipped data, the ranking, the grain salad with each
+filling and the tap that chooses it, the filter with its control, "Not for
+me", an own dish, the section from two ingredients, the lacking words),
+`e2e/cooking-become.mjs` (360 px, English and German: no section for one
+ingredient, rows with what they use and lack, layout, the quiet line, the
+grain salad opened with the tomatoes chosen, nothing in the stock). Not
+proved: a real phone, the time on one.
 
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
 offered with the filter on and the control without it, the ranking on the

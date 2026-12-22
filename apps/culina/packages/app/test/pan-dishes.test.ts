@@ -1,0 +1,265 @@
+// "What it can become" (issue 38, src/dishes/pan-dishes.ts): the dishes the finder allows with the
+// pan and the staples as the whole stock, on the real shipped files and the real catalogue (fetched
+// through a stubbed `fetch`). Not proved: a browser (e2e/cooking-become.mjs), a notebook read from a
+// storage (the source is built by hand), the native app (it has no such section).
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dishEntriesByKey } from '../src/browse/entries';
+import type { DishEntry } from '../src/browse/entry';
+import { resetCatalogue } from '../src/catalogue/load';
+import { asChosen, resetChoices } from '../src/classics/choices';
+import { classicOf, loadContent, resetContent } from '../src/classics/content';
+import { loadNames } from '../src/classics/names';
+import { shippedNow } from '../src/cook/entries';
+import type { CookSource } from '../src/cook/input';
+import { MAX_LACKING, panDishesOf, panStock, type PanDish } from '../src/dishes/pan-dishes';
+import { applyFillings, framesNow } from '../src/dishes/without-shopping';
+import { listStock } from '../src/notebook';
+import { reset } from '../src/notebook/state';
+import type { DishRecord, StockRecord } from '../src/records';
+import { becomeNow } from '../src/screens/cook/can-become';
+import { becomeShown, lacksLine } from '../src/screens/cook/cooking-become';
+import { STAPLES } from '../src/stock/staples';
+import { shippedContent } from '../make-classics.mjs';
+import { must } from './must';
+
+const TODAY = '2026-12-22';
+const CARROT = 'fdc-170393';
+const MUSHROOMS = 'fdc-group-mushrooms';
+const ONION = 'fdc-170000';
+const COCONUT_OIL = 'fdc-171412';
+const RICE = 'fdc-group-rice';
+const CUCUMBER = 'fdc-169225';
+const TOMATO = 'fdc-170457';
+const BARLEY = 'fdc-170284';
+const SALMON = 'fdc-173686';
+const PRESELECTION = STAPLES.map((s) => s.id);
+/** The owner's pan of 2026-11-27 (carrots, mushrooms and onions in coconut oil), with rice. */
+const OWNERS_PAN = [CARROT, MUSHROOMS, ONION, COCONUT_OIL, RICE];
+
+const catalogueFile = JSON.parse(
+  readFileSync(
+    fileURLToPath(new URL('../data/ingredient-catalogue.json', import.meta.url)),
+    'utf8',
+  ),
+) as unknown;
+
+beforeAll(async () => {
+  reset();
+  resetContent();
+  resetCatalogue();
+  const content = shippedContent();
+  await loadContent(() => Promise.resolve({ ok: true, json: () => Promise.resolve(content) }));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(catalogueFile) })),
+  );
+  await loadNames();
+});
+afterEach(() => resetChoices());
+afterAll(() => {
+  reset();
+  resetContent();
+  resetCatalogue();
+  vi.unstubAllGlobals();
+});
+
+const EMPTY: CookSource = { ingredients: [], components: [], dishes: [], stock: [] };
+
+const become = (
+  pan: readonly string[],
+  over: {
+    staples?: readonly string[];
+    meatFree?: boolean;
+    source?: CookSource;
+    entries?: ReadonlyMap<string, DishEntry>;
+  } = {},
+): PanDish[] =>
+  panDishesOf(
+    {
+      source: over.source ?? EMPTY,
+      pan,
+      staples: over.staples ?? PRESELECTION,
+      today: TODAY,
+      shipped: shippedNow(),
+      frames: framesNow(),
+      entries: over.entries ?? dishEntriesByKey(),
+      meatFree: over.meatFree ?? false,
+    },
+    5,
+  );
+const ids = (found: readonly PanDish[]): string[] => found.map((d) => d.entry.id);
+
+describe('the stock made in memory', () => {
+  test('each pan ingredient once, with no amount; each staple as always there', () => {
+    expect(panStock([CARROT, ONION], [ONION, RICE])).toEqual([
+      { id: `pan\u0000${CARROT}`, ref: { kind: 'ingredient', id: CARROT } },
+      { id: `pan\u0000${ONION}`, ref: { kind: 'ingredient', id: ONION } },
+      { id: `staple\u0000${RICE}`, ref: { kind: 'ingredient', id: RICE }, always: true },
+    ]);
+  });
+
+  test('the notebook’s own stock is not read: a ticked salmon there offers nothing of salmon', () => {
+    const stocked: StockRecord = { id: 's1', ref: { kind: 'ingredient', id: SALMON } };
+    const source = { ...EMPTY, stock: [stocked] };
+    const found = become([CARROT, ONION], { source });
+    expect(found.flatMap((d) => d.uses)).not.toContain(SALMON);
+    expect(source.stock).toEqual([stocked]);
+  });
+
+  test('control: nothing ticked here is written to the stock', () => {
+    expect(listStock()).toEqual([]);
+    const found = becomeNow(OWNERS_PAN);
+    expect(found.length).toBeGreaterThan(0);
+    expect(listStock()).toEqual([]);
+  });
+});
+
+describe('the owner’s pan on the shipped data', () => {
+  // What the data really offers (checked 2026-12-22): fried rice with egg, a pea soup, red rice,
+  // the fried-egg rice plate and a vegetable stock. Not the rice bowl: each of its 48 fillings
+  // lacks at least four lines (salmon or tofu, edamame, cucumber, sake). No shipped dish with
+  // mushrooms comes within three lacking lines, so the mushrooms are used by none.
+  test('offers what the finder allows, most of the pan used first', () => {
+    const found = become(OWNERS_PAN);
+    expect(ids(found)).toEqual([
+      'dan-chao-fan',
+      'potage-pois-verts-maigre',
+      'arroz-rojo',
+      'fried-egg-rice-plate',
+      'gemuesebruehe',
+    ]);
+    expect(found[0]).toMatchObject({ uses: [ONION, COCONUT_OIL, RICE], lacking: 0, lacks: [] });
+    expect(must(found[2]).lacks).toEqual(['Tomatoes']);
+    expect(ids(found)).not.toContain('rice-bowl');
+    expect(found.flatMap((d) => d.uses)).not.toContain(MUSHROOMS);
+  });
+
+  test('ranked by how many ticked ingredients a dish uses, then by fewest lacking lines', () => {
+    for (const pan of [OWNERS_PAN, [CARROT, MUSHROOMS, ONION, COCONUT_OIL], [CUCUMBER, TOMATO]]) {
+      const found = become(pan);
+      for (const [a, b] of found.slice(1).map((d, i) => [must(found[i]), d] as const)) {
+        expect(a.uses.length).toBeGreaterThanOrEqual(b.uses.length);
+        if (a.uses.length === b.uses.length) expect(a.lacking).toBeLessThanOrEqual(b.lacking);
+      }
+      for (const d of found) {
+        expect(d.uses.length).toBeGreaterThan(0);
+        expect(d.lacking).toBeLessThanOrEqual(MAX_LACKING);
+        expect(d.uses.every((id) => pan.includes(id))).toBe(true);
+      }
+    }
+  });
+
+  test('without the staples the same pan lacks more, and a dish needing more than three is out', () => {
+    const bare = become(OWNERS_PAN, { staples: [] });
+    expect(bare.every((d) => d.lacking <= MAX_LACKING)).toBe(true);
+    const lacking = (found: PanDish[], id: string) => found.find((d) => d.entry.id === id)?.lacking;
+    expect(lacking(bare, 'dan-chao-fan') ?? MAX_LACKING + 1).toBeGreaterThan(
+      must(lacking(become(OWNERS_PAN), 'dan-chao-fan')),
+    );
+  });
+});
+
+describe('a frame with a choice of filling', () => {
+  test('cucumber, tomato and barley offer the grain salad with barley and a ticked vegetable', () => {
+    const salad = must(
+      become([CUCUMBER, TOMATO, BARLEY]).find((d) => d.entry.id === 'grain-salad'),
+    );
+    // The vegetable slot takes one option: barley and cucumber, as shipped, use two of the three.
+    expect(salad.uses).toEqual([CUCUMBER, BARLEY]);
+    expect(salad.filling).toBeUndefined();
+  });
+
+  test('tomato and barley: the salad is offered with the tomato chosen, and the tap chooses it', () => {
+    const salad = must(become([TOMATO, BARLEY]).find((d) => d.entry.id === 'grain-salad'));
+    expect(salad.uses).toEqual([TOMATO, BARLEY]);
+    const filling = must(salad.filling);
+    expect([...filling]).toEqual([[1, `vegetable-${TOMATO}`]]);
+    const lines = (): string[] =>
+      (asChosen(must(classicOf('grain-salad'))).components ?? []).flatMap((c) =>
+        c.lines.flatMap((l) => (l.ref?.kind === 'ingredient' ? [l.ref.id] : [])),
+      );
+    expect(lines()).not.toContain(TOMATO);
+    applyFillings(new Map([['grain-salad', filling]]));
+    expect(lines()).toContain(TOMATO);
+  });
+});
+
+describe('what may be offered', () => {
+  test('"Without meat and fish": no dish with meat or fish; control: without it, one with', () => {
+    const pan = [SALMON, RICE, CUCUMBER];
+    const all = become(pan);
+    const free = become(pan, { meatFree: true });
+    expect(all.flatMap((d) => d.uses)).toContain(SALMON);
+    expect(free.flatMap((d) => d.uses)).not.toContain(SALMON);
+    const byKey = dishEntriesByKey();
+    for (const d of free) {
+      if (d.filling === undefined) expect(must(byKey.get(d.entry.key)).meatFree).toBe(true);
+      else {
+        applyFillings(new Map([[d.entry.id, d.filling]]));
+        expect(asChosen(must(classicOf(d.entry.id))).vegetarian).toBe(true);
+      }
+    }
+  });
+
+  test('a dish that may not be offered ("Not for me") is left out', () => {
+    const entries = new Map(dishEntriesByKey());
+    entries.delete('shipped:dan-chao-fan');
+    expect(ids(become(OWNERS_PAN, { entries }))).not.toContain('dan-chao-fan');
+  });
+
+  test('an own dish is offered with the shipped ones', () => {
+    const mine = {
+      id: 'mine',
+      name: 'Carrot rice',
+      version: { family: 'mine', date: '2026-12-22', change: '' },
+      slots: [
+        {
+          role: 'main',
+          ref: { kind: 'ingredient', id: CARROT },
+          amount: { value: 200, unit: 'g' },
+        },
+        { role: 'base', ref: { kind: 'ingredient', id: RICE }, amount: { value: 150, unit: 'g' } },
+        { role: 'fat', ref: { kind: 'ingredient', id: COCONUT_OIL } },
+        { role: 'aroma', ref: { kind: 'ingredient', id: MUSHROOMS } },
+      ],
+    } as unknown as DishRecord;
+    const entry: DishEntry = {
+      key: 'own:mine',
+      origin: 'own',
+      id: 'mine',
+      name: 'Carrot rice',
+      href: '#/dishes/mine',
+      characters: [],
+      complete: true,
+      meatFree: true,
+    };
+    const entries = new Map([...dishEntriesByKey(), [entry.key, entry]]);
+    const found = become(OWNERS_PAN, { source: { ...EMPTY, dishes: [mine] }, entries });
+    expect(found[0]).toMatchObject({
+      entry: { key: 'own:mine' },
+      uses: [CARROT, MUSHROOMS, COCONUT_OIL, RICE],
+      lacking: 0,
+    });
+  });
+
+  test('control: an empty pan gives nothing', () => {
+    expect(become([])).toEqual([]);
+  });
+});
+
+describe('the section’s words', () => {
+  test('shown from two ticked ingredients; control: one shows no section', () => {
+    expect(becomeShown([])).toBe(false);
+    expect(becomeShown([CARROT])).toBe(false);
+    expect(becomeShown([CARROT, ONION])).toBe(true);
+  });
+
+  test('two lacking lines are named, more are counted, none says nothing', () => {
+    expect(lacksLine({ lacking: 0, lacks: [] })).toBeUndefined();
+    expect(lacksLine({ lacking: 1, lacks: ['Coconut milk'] })).toBe('lacks: Coconut milk');
+    expect(lacksLine({ lacking: 2, lacks: ['Peas', 'Leeks'] })).toBe('lacks: Peas, Leeks');
+    expect(lacksLine({ lacking: 3, lacks: ['a', 'b', 'c'] })).toBe('lacks 3 more');
+  });
+});

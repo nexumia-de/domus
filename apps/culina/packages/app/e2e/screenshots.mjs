@@ -761,9 +761,9 @@ shots.push(
 
 // "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
 // search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines,
-// `needs` opens the folded "What it may still need".
+// `needs` opens the folded "What it may still need", `become` scrolls to "What it can become".
 const cookingNow =
-  (terms, list = false, needs = false) =>
+  (terms, list = false, needs = false, become = false) =>
   async (page) => {
     const search = page.locator('.cooking-now input[type="search"]');
     for (const [term, id] of terms) {
@@ -778,6 +778,11 @@ const cookingNow =
       const summary = page.locator('.cooking-now .taste-needs summary');
       await summary.click();
       await summary.evaluate((n) => n.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+      return;
+    }
+    if (become) {
+      await page.locator('.cooking-become-heading').evaluate((h) => h.scrollIntoView());
       await page.evaluate(() => globalThis.scrollBy(0, -70));
       return;
     }
@@ -823,6 +828,27 @@ shots.push(
     'de-DE',
   ],
   ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
+);
+// "What it can become" (issue 38) for the owner's pan with rice, ticked first: with the others in
+// the pan the group is past the first rows of its band.
+const BECOME_EN = [['rice', 'fdc-group-rice'], ...PAN_EN];
+const BECOME_DE = [['reis', 'fdc-group-rice'], ...PAN_DE];
+const become = (terms) => cookingNow(terms, false, false, true);
+shots.push(
+  ['cooking-become-360x720-light.png', 360, 720, 'light', 'cook/now', become(BECOME_EN)],
+  ['cooking-become-360x720-dark.png', 360, 720, 'dark', 'cook/now', become(BECOME_EN)],
+  [
+    'cooking-become-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    become(BECOME_DE),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
 );
 
 // Variety (issue 73): five shipped dishes cooked on the days of e2e/variety.mjs, on 3 December 2026.

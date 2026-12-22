@@ -40,7 +40,7 @@ import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { el } from '../../shell/el';
-import { becomeBlock } from './cooking-become';
+import { becomeSection } from './cooking-become';
 import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
 import { showToast } from '../../shell/toast';
@@ -115,6 +115,7 @@ export const cookingNowScreen = (): HTMLElement => {
     el('p', 'muted', strings.stages.basis),
   );
   const needs = tasteNeeds({ lines: () => panLines(), folded: true });
+  const become = becomeSection(names.nameOf);
   const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
 
   const prepare = (): void => {
@@ -180,7 +181,7 @@ export const cookingNowScreen = (): HTMLElement => {
     }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
     results.replaceChildren(
-      ...becomeBlock(panLines().map((l) => l.ingredient)),
+      ...become.nodes(),
       el('h2', 'cooking-list-heading', t.listHeading),
       ...nodes,
       needs.element,
@@ -199,6 +200,7 @@ export const cookingNowScreen = (): HTMLElement => {
     );
     needs.element.hidden = lines.length === 0;
     needs.refresh();
+    become.refresh(lines.map((line) => line.ingredient));
     drawResults();
   };
 

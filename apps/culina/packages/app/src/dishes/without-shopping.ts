@@ -4,12 +4,7 @@
 // to the stock. A frame whose filling as chosen asks for more is asked again with the other
 // fillings of its slots, and the one the staples allow is named. Nothing is judged here: every
 // answer is the finder's.
-import {
-  chooseAlternative,
-  isDishOfItsOwn,
-  slotAlternatives,
-  withoutAlternatives,
-} from '@culina/engine';
+import { isDishOfItsOwn } from '@culina/engine';
 import type { Classic } from '@culina/engine';
 import { entryKey } from '../browse/entry';
 import { chooseFilling, withChoices } from '../classics/choices';
@@ -20,10 +15,8 @@ import type { Shipped } from '../cook/finder';
 import type { CookSource } from '../cook/input';
 import { cookToday, notebookSource } from '../cook/source';
 import { listGoneStaples } from '../notebook';
+import { filled, otherFillings, type Filling } from './fillings';
 import { readyKeysOf } from './ready-now';
-
-/** Slot index to the id of the component that fills it. */
-export type Filling = ReadonlyMap<number, string>;
 
 export interface WithoutShopping {
   /** The keys of the entries whose every required line the staples cover. */
@@ -43,26 +36,6 @@ export const staplesOnly = (source: CookSource): CookSource => ({
 
 /** True when at least one ingredient is marked as always there. */
 export const hasStaples = (source: CookSource): boolean => staplesOnly(source).stock.length > 0;
-
-/** Every other filling of a frame: per slot the component in it or one of its alternatives. */
-const otherFillings = (frame: Classic): Filling[] => {
-  let all: Map<number, string>[] = [new Map()];
-  frame.slots.forEach((slot, index) => {
-    const others = slotAlternatives(frame, slot);
-    if (others.length === 0) return;
-    all = all.flatMap((f) => [f, ...others.map((c) => new Map(f).set(index, c.id))]);
-  });
-  // The fewest slots changed first; the order of the file breaks a tie (the sort is stable).
-  return all.filter((f) => f.size > 0).sort((a, b) => a.size - b.size);
-};
-
-/** The frame as cooked with the filling, or undefined when a slot did not take its component. */
-const filled = (frame: Classic, filling: Filling): Classic | undefined => {
-  let out = frame;
-  for (const [index, id] of filling) out = chooseAlternative(out, index, id);
-  const taken = [...filling].every(([index, id]) => out.slots[index]?.ref?.id === id);
-  return taken ? withoutAlternatives(out) : undefined;
-};
 
 /**
  * What the staples alone allow on `today`; pure.
