@@ -262,10 +262,12 @@ async function main() {
         (await changedSince(s, start, '21-empty-have')) > 0.1,
         'without stock the switch shows an explanation, not an empty list',
       );
-      // The bar's "Stock" is the one way to tick from here (issue 103).
+      // The bar's "Stock" is the one way to tick from here (issue 103). The stock page changes
+      // about 0.10 of the compared area (the explanation and the card go, the bar button's
+      // top rows become the search field); 0.11 while the button was a taller pill.
       await s.click(...BAR_BUTTON);
       check(
-        (await changedSince(s, explained, '22-empty-tick-what')) > 0.1,
+        (await changedSince(s, explained, '22-empty-tick-what')) > 0.05,
         'with nothing ticked, Stock in the bar opens the stock',
       );
       check(records(empty).length === 0, 'looking writes no record');

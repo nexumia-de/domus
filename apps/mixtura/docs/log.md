@@ -4,9 +4,18 @@
 
 - **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
 
+## 2026-12-17 (issue 193)
+
+- **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). English only on the web (`strings.ts`); the native app's words are `@nexumia-de/gjs`' texts. No test of its own (hospes' tests cover `ago`).
+
 ## 2026-12-17 (issue 123)
 
 - **Tests**: `test/tasting.test.ts`, `loaded()` waited a fixed 20 ms for the tasting read it started, the pattern that failed the stock tests on a busy machine (issue 80). It now waits for that read: the read bumps `stockRev` when it is done, and `loaded()` subscribes to the store before it starts the read. (Waiting for `ready` would pass at once, as a re-read keeps showing the previous state.) With the read slowed by 50 ms (a sleep put into `load()` for the run only), on 5279b9f four of the eight tests fail (the four that call `loaded()` after a write) and with the new wait all eight pass; the other four pass before and after. Under 12 busy loops on 4 CPUs the file passed 12 of 12 runs with the old wait too and 12 of 12 with the new one: the failure was not reproduced by load alone. No change to the app.
+
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the hint below "No drink matches" and "No bottle matches" reads "Try another word" / "Ein anderes Wort versuchen" without a trailing period (toolkit design P8); `dim-label` is `dimmed` (libadwaita 1.7) on the drink and bottles pages.
+- **Review fix** (pull request 200, native app): every other single-sentence text of `src/strings.ts` (the drink page's notes and stock lines, "Cleared n marks", the failure texts) has no trailing period either (P8). New test in `test/strings.test.ts` (`trailingPeriods`): on b25cd2c3 it fails, with the fix it and the other 13 tests pass.
 
 ## 2026-12-07 (issue 100)
 

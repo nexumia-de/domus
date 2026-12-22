@@ -211,7 +211,7 @@ export function dishPage(ui: Ui, id: string): Page {
     const top = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
     nameLabel = text(shown.name, 'title-2');
     top.append(nameLabel);
-    top.append(text(s.classics.originalName(shown.originalName), 'dim-label'));
+    top.append(text(s.classics.originalName(shown.originalName), 'dimmed'));
     const season = session.inSeason(
       [...shown.components.flatMap((c) => c.lines), ...shown.slots],
       ui.nameOf,
@@ -219,7 +219,7 @@ export function dishPage(ui: Ui, id: string): Page {
     // Under the name, as on the web (it has no characters here); nothing for a dish with none.
     if (season.length > 0) {
       top.append(text(s.classics.seasonNow(season.join(', '))));
-      top.append(text(s.classics.seasonBasis, 'dim-label'));
+      top.append(text(s.classics.seasonBasis, 'dimmed'));
     }
     body.append(top);
     body.append(portionGroup);
@@ -260,7 +260,7 @@ export function dishPage(ui: Ui, id: string): Page {
           new Gtk.Label({
             label: String(step.number),
             valign: Gtk.Align.START,
-            css_classes: ['heading', 'dim-label'],
+            css_classes: ['heading', 'dimmed'],
             margin_top: 12,
           }),
         );

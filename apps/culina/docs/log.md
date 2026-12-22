@@ -4,6 +4,10 @@
 
 - **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
 
+## 2026-12-22 (old stock and a space left meanwhile, review of pull request 197)
+
+- **Review fix, `shared-stock/legacy.ts`**: the shared database now drops a write for a space that is gone, so a move of Culina's old stock into a space left in another tab meanwhile wrote nothing and then cleared Culina's own stock. The move now looks up the space after the write and reports `write` when it is gone: the items stay in Culina's database and move at the next start. Test: `test/stock-legacy.test.ts` › 'the space left in another tab during the move: the old items stay in Culina’s database' (fails without the check; memory store, the leave injected before the write).
+
 ## 2026-12-20 (useful first, review)
 
 - **CI fix, German part label**: the part of Mine for own dishes reads "Eigene" in German, not "Meine Gerichte", which broke into two lines at 360 px with the fonts of the CI runner (`e2e/variety.mjs`, "the three parts of the Notebook each fit on one line", failed in CI on 01f78d1 and passed locally before and after: the local fonts are narrower, so the local run does not prove the width; "Komponenten / Eigene / Vielfalt" is shorter than the labels that passed on main). `e2e/navigation.mjs` expects the new label.
@@ -67,6 +71,16 @@
 - **Decluttered**: no "The app's judgement, for Germany" on idea cards and the season line, no "Shipped" on dish rows, no "Original name" equal to the title; a dish page ends with the closed disclosure "About this recipe" (origin, season basis, the star's purpose, source and licence); the header title takes two lines.
 - **Changed checks on purpose**: `router-cook`, `router`, `strings`, `classics-view` tests (the navigation and the route list); e2e `navigation`, `smoke`, `cook`, `dish-browse`, `classics`, `classics-finder`, `cook-groups`, `german`, `staples`, `variety` and others moved from `#/cook` (the list) to `#/browse`; the checks of the origin line and the season basis now read the disclosure. None was skipped or loosened.
 - **Left**: the time band on a card (no data), the native Linux app keeps its own navigation, German "Meins" and the screenshots of the changed screens were not all taken again.
+
+## 2026-12-17 (issue 188)
+
+- **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
+- **Review fix** (pull request 200, native app): the single-sentence texts of `src/strings.ts` (the stock toasts and hints, the failure texts) have no trailing period (P8). New test in `test/strings.test.ts` (`trailingPeriods` of `@nexumia-de/gjs/periods`): on b25cd2c3 it fails, with the fix it and the other 31 tests pass.
+- **Review fix** (pull request 200, `scripts/interact.mjs`): "with nothing ticked, Stock in the bar opens the stock" failed after the pill went, although the stock page opens (screenshot `22-empty-tick-what`): the plain bar button covers fewer rows of the compared area, so the change fell from 0.1135 (main, 9ecbce27) to 0.099, under its 0.1. It now needs 0.05, as the other page-opening steps. On main and here "a dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" fail too: `FIRST_DISH` is stale since the list got its groups (not caused here).
+
+## 2026-12-17 (issue 193)
+
+- **Fix**: a sync older than a day shows the local date in words ("Synced 20 Nov 2026", "Abgeglichen 20. Nov. 2026") instead of the UTC date in ISO form; the sync words set `locale` (`en-GB`, `de-DE`) for hospes' `ago` ([hospes log](../../../packages/host/docs/log.md)). Words in `strings-stock.ts` and `de/strings-stock.ts`; no test of its own (hospes' tests cover `ago`).
 
 ## 2026-12-17 (issue 147)
 

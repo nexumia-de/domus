@@ -102,7 +102,8 @@ English and German (the browser's locale decides the language). Each run:
   from a device; joining twice; bad links; the storage made to fail with a 500, a
   rate limit, a 401, a 404 and a dropped connection, each told in words; the same
   again with WebDAV (a fake server inside the browser's routing at
-  `https://dav.example`);
+  `https://dav.example`); last, with A's clock three days ahead (Playwright's
+  fixed time), Home says the day of each space's last sync in words (issue 193);
 - `deviceOnly` in `scenario.mjs`: a space on this device only, made in the page
   by `e2e/seed-entry.mjs` (the host package's `ensureSpace` and a record in
   `stock`, bundled by `run.mjs` and run with `page.evaluate`, because this app

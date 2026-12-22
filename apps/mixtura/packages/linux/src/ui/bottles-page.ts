@@ -154,7 +154,7 @@ export function bottlesPage(ui: Ui): Page {
         new Gtk.Label({
           label: t.bottles.more(found.length - MATCHES),
           wrap: true,
-          css_classes: ['dim-label', 'caption'],
+          css_classes: ['dimmed', 'caption'],
         }),
       );
     }

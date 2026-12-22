@@ -83,6 +83,27 @@ test('the old items move into the used space at the first start and leave Culina
   expect(state.stockSpace?.moved()).toMatchObject({ ok: true, kept: [] });
 });
 
+test('the space left in another tab during the move: the old items stay in Culina’s database', async () => {
+  const factory = await oldDatabase();
+  const shared = createMemoryStore();
+  let left = false;
+  // Another tab leaves the space just before the move writes the stock; the store drops it.
+  const leaving: Store = {
+    ...shared,
+    changeRecords: async (spaceId, name, fn) => {
+      if (name === 'stock' && !left) {
+        left = true;
+        await shared.removeSpace(spaceId);
+      }
+      return shared.changeRecords(spaceId, name, fn);
+    },
+  };
+  await startWithStock({ shared: leaving, factory, examples: false });
+  expect(left).toBe(true);
+  expect(state.stockSpace?.moved()).toEqual({ ok: false, reason: 'write' });
+  expect(await ownStock(factory)).toHaveLength(OLD.length);
+});
+
 test('run twice: the second start finds nothing to move and changes nothing', async () => {
   const factory = await oldDatabase();
   const shared = createMemoryStore();

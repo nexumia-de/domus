@@ -81,11 +81,11 @@ spaces on this device. Each is a card that links to the space: its name, its
 storage in words (`GitHub: owner/name`, `WebDAV: host/path`, never a user name
 or token), and the state of its last cycle:
 
-| State   | Text                                                   | Derived from                                                                    |
-| ------- | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| never   | Never synced                                           | no `syncedAt` stored for the collection `space`                                 |
-| in step | In step · 5 min ago (German: Abgeglichen · vor 5 Min.) | `syncedAt` of the collection, the time of the last successful cycle             |
-| failed  | Last sync failed, and the failure in words below       | the last failure this page saw, when newer than `syncedAt`; kept in memory only |
+| State   | Text                                                                                                                                             | Derived from                                                                    |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| never   | Never synced                                                                                                                                     | no `syncedAt` stored for the collection `space`                                 |
+| in step | In step · 5 min ago (German: Abgeglichen · vor 5 Min.); after a day the local date in words, In step · 20 Nov 2026 (Abgeglichen · 20. Nov. 2026) | `syncedAt` of the collection, the time of the last successful cycle             |
+| failed  | Last sync failed, and the failure in words below                                                                                                 | the last failure this page saw, when newer than `syncedAt`; kept in memory only |
 
 A space **on this device only** (made by an app before sync was set up, see
 [below](#a-space-on-this-device-only)) shows its name and **On this device

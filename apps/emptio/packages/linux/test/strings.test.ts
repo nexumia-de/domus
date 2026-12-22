@@ -1,4 +1,5 @@
 // The texts only the native app has: German has every text English has, no more.
+import { trailingPeriods } from '@nexumia-de/gjs/periods';
 import { expect, test } from 'vitest';
 import { nativeDe, nativeEn } from '../src/strings';
 
@@ -20,4 +21,9 @@ test('no text is empty', () => {
       : value !== null && typeof value === 'object' && Object.values(value).some(empty);
   expect(empty(nativeEn)).toBe(false);
   expect(empty(nativeDe)).toBe(false);
+});
+
+test('no text of one sentence ends with a period (P8)', () => {
+  expect(trailingPeriods(nativeEn)).toEqual([]);
+  expect(trailingPeriods(nativeDe)).toEqual([]);
 });

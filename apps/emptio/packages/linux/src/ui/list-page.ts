@@ -136,7 +136,7 @@ export function listPage(ui: Ui, menu: any): Page {
     });
     line.add_prefix(tick);
     line.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic' }));
-    if (entry.bought !== undefined) line.add_css_class('dim-label');
+    if (entry.bought !== undefined) line.add_css_class('dimmed');
     line.connect('activated', () => ui.nav.push(entryPage(ui, entry.id).page));
     return line;
   }

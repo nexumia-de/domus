@@ -12,7 +12,7 @@ sources:
     title: 'phosh-toolkit: agent rules for Phosh GTK apps'
     url: https://github.com/nexumia-de/phosh-toolkit/blob/main/agents/gtk-app.md
   - id: noble
-    title: '@noble/ciphers and @noble/hashes 2.4.0 (MIT), licence read from their LICENSE files'
+    title: '@noble/ciphers and @noble/hashes 2.5.0 (MIT), licence read from their LICENSE files'
     url: https://github.com/paulmillr/noble-ciphers
 ---
 

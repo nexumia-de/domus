@@ -84,8 +84,8 @@ The native Linux app ([native Linux app](native-linux.md)) bundles what the web 
 
 | Package          | Version | Licence | Use                                      |
 | ---------------- | ------- | ------- | ---------------------------------------- |
-| `@noble/ciphers` | 2.4.0   | MIT     | AES-256-GCM, where GJS has no Web Crypto |
-| `@noble/hashes`  | 2.4.0   | MIT     | HKDF-SHA-256 for the same                |
+| `@noble/ciphers` | 2.5.0   | MIT     | AES-256-GCM, where GJS has no Web Crypto |
+| `@noble/hashes`  | 2.5.0   | MIT     | HKDF-SHA-256 for the same                |
 
 The licence texts of the two libraries (in `packages/gjs/licenses/`), of Ajv and fast-deep-equal (3.1.3, MIT; `packages/linux/data/licenses/`) and of Bar Assistant's data (MIT, from `packages/engine/data/seed/LICENSE-bar-assistant.txt`) are installed by the Flatpak manifest under `/app/share/licenses/de.nexumia.Mixtura/<module>/`; the build job fails without them. The app runs on GJS, GTK 4, libadwaita and libsoup 3 of the GNOME runtime (LGPL), which it uses and does not ship.
 

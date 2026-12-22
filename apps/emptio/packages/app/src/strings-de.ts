@@ -150,6 +150,7 @@ export const stringsDe: Strings = {
     justNow: 'gerade eben',
     minutes: (n) => `vor ${n} Min.`,
     hours: (n) => `vor ${n} Std.`,
+    locale: 'de-DE',
     failures: {
       unauthorised: 'der Speicher hat den Zugang abgelehnt',
       'not-found': 'der Speicher wurde nicht gefunden',

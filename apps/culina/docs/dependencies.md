@@ -31,7 +31,7 @@ sets tags in materia); Dependabot does not follow git tags of this form.
 `packages/linux` (`@culina/linux`) adds no dependency of its own. Its
 bundle contains what the web app uses (the engine, materia, hospes, Ajv's
 two helpers) and what the other native apps bundle:
-`@noble/ciphers` and `@noble/hashes` 2.4.0 (MIT, through
+`@noble/ciphers` and `@noble/hashes` 2.5.0 (MIT, through
 `@nexumia-de/gjs`, [dependencies](../../../packages/gjs/docs/dependencies.md)).
 It runs on GJS, GTK 4, libadwaita and libsoup 3 of the GNOME runtime
 (LGPL), which it uses and does not ship. The data compiled into the bundle

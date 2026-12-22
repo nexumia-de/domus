@@ -29,10 +29,10 @@ export function cookPage(ui: Ui, id: string): Page {
     column_spacing: 12,
     css_classes: ['toolbar'],
   });
-  const back = new Gtk.Button({ label: s.classics.back, css_classes: ['pill', 'culina-big'] });
+  const back = new Gtk.Button({ label: s.classics.back, css_classes: ['culina-big'] });
   const next = new Gtk.Button({
     label: s.classics.next,
-    css_classes: ['pill', 'suggested-action', 'culina-big'],
+    css_classes: ['suggested-action', 'culina-big'],
   });
   bar.attach(back, 0, 0, 1, 1);
   bar.attach(next, 1, 0, 2, 1);
@@ -123,7 +123,7 @@ export function cookPage(ui: Ui, id: string): Page {
     const step = steps[at] as StepView;
     head.title.set_subtitle(t.cook.stepOf(step.number, total));
     body.append(text(s.classics.stepHeading(step.number, total), 'title-2'));
-    body.append(text(s.classics.stepFrom(step.component), 'dim-label'));
+    body.append(text(s.classics.stepFrom(step.component), 'dimmed'));
     body.append(text(step.text, 'title-4'));
     const facts = [
       step.time === undefined ? undefined : s.classics.timeLabel(step.time),
