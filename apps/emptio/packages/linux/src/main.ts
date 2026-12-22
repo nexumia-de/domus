@@ -109,6 +109,12 @@ application.connect('activate', () => {
     height_request: 294,
     content: toasts,
   });
+  /** The pages that are shown or under the shown one; each redraws on a change. */
+  const pages = new Set<Page>();
+  const push = (made: Page): void => {
+    pages.add(made);
+    nav.push(made.page);
+  };
   const ui: Ui = {
     app,
     t,
@@ -117,6 +123,7 @@ application.connect('activate', () => {
     prefs,
     now,
     nav,
+    push,
     window,
     toast(text, undo) {
       const toast = new Adw.Toast({ title: text, use_markup: false, timeout: undo ? 10 : 4 });
@@ -141,12 +148,6 @@ application.connect('activate', () => {
     version: __VERSION__,
     fetch,
   });
-  /** The pages that are shown or under the shown one; each redraws on a change. */
-  const pages = new Set<Page>();
-  const push = (made: Page): void => {
-    pages.add(made);
-    nav.push(made.page);
-  };
   nav.connect('popped', (_view: unknown, gone: unknown) => {
     for (const made of pages) if (made.page === gone) pages.delete(made);
   });

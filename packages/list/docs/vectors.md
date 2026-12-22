@@ -23,10 +23,10 @@ kinds are.
 }
 ```
 
-| Kind                 | Rule | `input`                                         | `expected`                               |
-| -------------------- | ---- | ----------------------------------------------- | ---------------------------------------- |
-| `new-entry-category` | 4    | `name`, optional `catalogue`, `earlier` entries | `categoryId`                             |
-| `add-entry`          | 5    | `entries`, `add` (id and entry)                 | `entries` after adding, and `joinedWith` |
+| Kind                 | Rule | `input`                                                                            | `expected`                               |
+| -------------------- | ---- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
+| `new-entry-category` | 4    | `name`, optional `catalogue`, `earlier` entries, optional `words` of the household | `categoryId`                             |
+| `add-entry`          | 5    | `entries`, `add` (id and entry)                                                    | `entries` after adding, and `joinedWith` |
 
 Entries in vectors carry only the fields the rule reads; an entry is
 written as `{ "id": "...", ...fields of the [entry](entry.md) }`.

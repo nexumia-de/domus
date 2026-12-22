@@ -47,17 +47,29 @@ const UNDO = [268, 672];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
 const TICK_LONG = [43, 193];
-const FIRST_SWITCH = [262, 148];
+const FIRST_SWITCH = [241, 222];
 // The pencils of the categories at 360x720 are one column at the right.
-const PENCIL_X = 315;
+const PENCIL_X = 302;
 // The first category at 1000x700: its name, its pencil; the row that adds one, at the end.
-const WIDE_FIRST_NAME = [243, 130];
-const WIDE_FIRST_PENCIL = [750, 130];
-const WIDE_SECOND_PENCIL = [750, 189];
-const WIDE_ADD = [500, 653];
+const WIDE_FIRST_NAME = [281, 204];
+const WIDE_FIRST_PENCIL = [742, 204];
+const WIDE_SECOND_PENCIL = [742, 263];
+const WIDE_ADD = [500, 649];
 // Scrolled to the end at 1000x700: the remove button of "Garden"; the header bar.
-const WIDE_GARDEN_REMOVE = [672, 525];
+const WIDE_GARDEN_REMOVE = [672, 516];
 const WIDE_HEADER = [300, 22];
+// The recognised words (step 14): their row on the categories page, the bar's button, the fields of
+// the page New Word, the first choice of its open list, the remove button of the first own word.
+const WORDS_AT = {
+  row: [180, 85],
+  bar: [180, 686],
+  word: [120, 85],
+  category: [180, 140],
+  firstChoice: [224, 205],
+  remove: [302, 192],
+  undo: [268, 672],
+  back: [22, 22],
+};
 // The preferences (a bottom sheet at 360x720), the page Create a Space and the confirmation.
 const SPACES_AT = {
   createRow: [180, 410],
@@ -621,6 +633,62 @@ async function main() {
         names().includes('Fruit & vegetablesQVX'),
         'another window in front closes no field: what was typed before and after is applied',
         JSON.stringify(names()),
+      );
+    } finally {
+      await s.stop();
+    }
+  }
+
+  // 14: the recognised words (issue 163): a word of the household is added with a category, taken
+  // away, brought back by Undo, and a new entry that holds it goes to that category.
+  {
+    const wdir = seed('words');
+    const s = forAScreen(360, 720, wdir, gjsFile);
+    try {
+      await s.start();
+      s.activate('categories');
+      await s.page.waitForTimeout(1000);
+      await s.click(...WORDS_AT.row);
+      await s.shot(shotName('14-words'));
+      const wordsOf = () =>
+        JSON.stringify(
+          read(wdir, '.list-categories.json').find((r) => r.key === 'produce')?.value?.words,
+        );
+      await s.click(...WORDS_AT.bar);
+      await s.type('z');
+      await s.click(...WORDS_AT.word);
+      await s.type('Tofu');
+      await sleep(300);
+      await s.shot(shotName('14-new-word'));
+      await s.click(...WORDS_AT.category);
+      await s.click(...WORDS_AT.firstChoice);
+      await s.click(...WORDS_AT.bar);
+      await sleep(500);
+      await s.shot(shotName('14-added'));
+      check(
+        wordsOf() === '["Tofu"]',
+        'a word is added to the chosen category (and a key before the field was tapped goes nowhere)',
+        wordsOf(),
+      );
+      await sleep(4000); // the toast of the add goes first; the next one waits for it
+      await s.click(...WORDS_AT.remove);
+      await sleep(500);
+      await s.shot(shotName('14-removed'));
+      check(wordsOf() === undefined, 'the bin takes the word away', wordsOf());
+      await s.click(...WORDS_AT.undo);
+      await sleep(500);
+      await s.shot(shotName('14-undone'));
+      check(wordsOf() === '["Tofu"]', 'Undo brings the word back', wordsOf());
+      await sleep(4000); // the toast leaves the add bar
+      await s.click(...WORDS_AT.back);
+      await s.click(...WORDS_AT.back);
+      await addTyped(s, 'Smoked tofu');
+      await s.shot(shotName('14-entry'));
+      const entry = list(wdir).find((r) => r.value?.name === 'Smoked tofu');
+      check(
+        entry?.value?.categoryId === 'produce',
+        'a new entry that holds the word gets its category',
+        JSON.stringify(entry),
       );
     } finally {
       await s.stop();

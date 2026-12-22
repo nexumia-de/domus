@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (the household's words, issue 163)
+
+- **Update** ([behaviour](behaviour.md), [rule 4](../../../packages/list/docs/rules.md#words-of-the-household)): what Culina puts on the shopping list gets the category of the household's own words, which it gives in Emptio. The stock space reads the collection `list-categories` too and keeps it in step (`SYNCED`), so the words are there without Emptio open; Culina never writes it. Tests in `test/hand-over.test.ts`: 'the household’s own word, given in Emptio, decides the category (issue 163)'; 'the loops keep the list in step …' now expects the third file.
+
 ## 2026-12-22 (old stock and a space left meanwhile, review of pull request 197)
 
 - **Review fix, `shared-stock/legacy.ts`**: the shared database now drops a write for a space that is gone, so a move of Culina's old stock into a space left in another tab meanwhile wrote nothing and then cleared Culina's own stock. The move now looks up the space after the write and reports `write` when it is gone: the items stay in Culina's database and move at the next start. Test: `test/stock-legacy.test.ts` › 'the space left in another tab during the move: the old items stay in Culina’s database' (fails without the check; memory store, the leave injected before the write).

@@ -7,12 +7,14 @@
 // entry ticked or edited in Emptio in between is left as it is. No screen uses it yet.
 import {
   LIST,
+  categoryWordsOf,
   entryName,
   entriesOf,
   planAdds,
   sameThing,
   type AddInput,
   type Origin,
+  type PlanDeps,
 } from '@nexumia-de/list';
 import type { LocalEdit } from '@nexumia-de/hospes';
 import { liveValue, type Decision, type SyncRecord } from '../shared-stock/edits';
@@ -96,7 +98,7 @@ const sameDish = (stored: Origin, asked: Extract<Origin, { kind: 'recipe' }>): b
 export const handOverEdit = (
   records: readonly SyncRecord[],
   inputs: readonly AddInput[],
-  deps: { now: () => string; newId: () => string },
+  deps: PlanDeps,
 ): Decision<{ lines: HandOverLine[]; writes: ListWrite[] }> => {
   const open = entriesOf(records).filter((e) => e.bought === undefined);
   const lines: HandOverLine[] = [];
@@ -226,6 +228,12 @@ export const undoHandOverEdit = (
   return { edit: { put, remove }, outcome };
 };
 
+/** The household's own words of the used space, as Culina last read them (rule 4). */
+const withWords = (space: StockSpace, deps: PlanDeps): PlanDeps => ({
+  ...deps,
+  words: categoryWordsOf(space.state().categories),
+});
+
 /**
  * Puts what a dish lacks on the list of the space Culina uses, all lines in one atomic change.
  * @returns Per line whether it was added, joined an open entry or was already there for this
@@ -237,7 +245,7 @@ export const handOver = (
   inputs: readonly AddInput[],
   deps: { now: () => string; newId: () => string },
 ): Promise<ChangeResult<HandOver>> =>
-  handOverWith(space, (records) => handOverEdit(records, inputs, deps));
+  handOverWith(space, (records) => handOverEdit(records, inputs, withWords(space, deps)));
 
 /**
  * What "it's gone" puts on the list for a staple: the one entry, as `handOverEdit` makes it, but
@@ -247,7 +255,7 @@ export const handOver = (
 export const goneOnListEdit = (
   records: readonly SyncRecord[],
   input: AddInput,
-  deps: { now: () => string; newId: () => string },
+  deps: PlanDeps,
 ): Decision<{ lines: HandOverLine[]; writes: ListWrite[] }> => {
   const there = entriesOf(records).find((e) => e.bought === undefined && sameThing(e, input));
   if (there === undefined) return handOverEdit(records, [input], deps);
@@ -263,7 +271,7 @@ export const handOverGone = (
   input: AddInput,
   deps: { now: () => string; newId: () => string },
 ): Promise<ChangeResult<HandOver>> =>
-  handOverWith(space, (records) => goneOnListEdit(records, input, deps));
+  handOverWith(space, (records) => goneOnListEdit(records, input, withWords(space, deps)));
 
 const handOverWith = (
   space: StockSpace,

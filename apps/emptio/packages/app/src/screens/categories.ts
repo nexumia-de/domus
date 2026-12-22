@@ -6,6 +6,7 @@ import { button, h } from '../dom';
 import { PENCIL_ICON, TRASH_ICON } from '../icons';
 import { addCategory, removeCategory, renameCategory, setCategoryHidden } from '../list/actions';
 import { categoriesOf, type Category } from '../list/categories';
+import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
 
 export function categoriesScreen(ctx: Ctx): Screen {
@@ -195,6 +196,8 @@ export function categoriesScreen(ctx: Ctx): Screen {
     'div',
     { class: 'screen screen-categories' },
     h('p', { class: 'muted' }, t.categories.intro),
+    // Before the list, which is longer than a phone's screen (issue 163).
+    h('p', {}, h('a', { class: 'plain-link', href: hashFor.words }, t.words.open)),
     list,
     h('label', { class: 'form-label', for: 'new-category' }, t.categories.addLabel),
     form,

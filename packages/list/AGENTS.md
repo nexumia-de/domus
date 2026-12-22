@@ -14,7 +14,8 @@ says "the list package".
 
 - **Pure, no logging, no dependency at run time**, not on hospes either:
   the apps run its plans inside the host package's `localChange`.
-- **Only what two apps that write the list need.** Order, categories,
+- **Only what two apps that write the list need.** Of the categories that
+  is the household's own words (rule 4) and nothing else; order, names,
   stores, suggestions and KitchenOwl stay in Emptio; dishes stay in
   Culina.
 - **A rule change changes the household's list** and is the owner's to

@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "The household's word wins over the same usual item (Tofu is pantry in the list)",
+  "input": {
+    "name": "Tofu",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "produce",
+        "words": ["tofu"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "produce"
+  }
+}

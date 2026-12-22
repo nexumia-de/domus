@@ -87,13 +87,15 @@ async function tabPass(page) {
   });
   await page.evaluate(() => document.activeElement?.blur());
   const count = await page.evaluate(
-    () => document.querySelectorAll('a[href], button, input, select, textarea').length,
+    () => document.querySelectorAll('a[href], button, input, select, textarea, summary').length,
   );
   for (let i = 0; i < count + 3; i += 1) await page.keyboard.press('Tab');
   return page.evaluate(() => {
     const out = [];
     const groups = new Set([...window.__seen].filter((n) => n.type === 'radio').map((n) => n.name));
-    for (const node of document.querySelectorAll('a[href], button, input, select, textarea')) {
+    for (const node of document.querySelectorAll(
+      'a[href], button, input, select, textarea, summary',
+    )) {
       const box = node.getBoundingClientRect();
       if (box.width === 0 || node.disabled) continue;
       // A radio group is one stop of the keyboard; the arrow keys move inside it.

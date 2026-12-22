@@ -68,7 +68,8 @@ the content stays centred and header and add field span the window.
   that is open says "on the list". A tap adds it.
 - **Twice the same** ([rule 5](engine-rules.md#5-twice-the-same)): adding
   what is already open raises that entry and says so.
-- **Category** of a new entry: the one the household last gave the same
+- **Category** of a new entry: the one of the household's own
+  [word](#recognised-words) in its name; otherwise the one it last gave the same
   thing; otherwise the one of the usual item the name means ("Milch",
   "Bio-Tomaten", "Vollkornbrot", "toilet paper"), from a
   [list of the project](categories.md#usual-items); otherwise Other
@@ -140,11 +141,40 @@ Remove): one control column (one grid for all rows), so long and short
 names give rows of one height and every pencil stands in one column (as
 the native page, which keeps its pencil button and has the same bin). A starting category that is as shipped again has no record.
 Entries of a hidden or removed category are listed under Other.
+Above the list a link leads to [Recognised words](#recognised-words).
 The rows are drawn again on every change of the app's state (a change
 here, a cycle, its status); the control that had the keyboard focus gets
 it back (the same part of the same category). When that category is gone
 (removed here or on another device), the row that takes its place gets
 the focus, the add field when no row is left (issue 125).
+
+# Recognised words
+
+Which words in a name give a new entry its category (`#/words`, reached
+from Categories, whose back arrow it has; issue 163, 2026-12-22;
+[rule 4](../../../packages/list/docs/rules.md#words-of-the-household)).
+Natively the same as a page of its own
+([native app](native-linux.md)).
+
+- **New word**: a word (or several) and a category. While it is typed the
+  page says where a new entry of that name goes now, by the same rule as
+  the add field, and the category follows that until one is chosen. Add
+  gives the word to the category; one that had another moves there. One
+  without a letter or digit is refused with a toast.
+- **Your words**: each with its category, in the order of the
+  categories, and a bin that acts at once with Undo.
+- **Built-in words**: the usual items of each category, folded, in the
+  language of the page (the ones of both languages are recognised), to be
+  read. One the household gave a category itself is not listed there.
+- What is on the list keeps its category: a word counts for what is added
+  from then on. A word of a hidden category still counts; the entry is
+  listed under Other, as for every hidden category.
+- Words are the space's: every device of the household has them, Culina's
+  hand-over and KitchenOwl's items use them too.
+
+One page for all words instead of a list inside every category (the
+first plan on the issue): a person knows the word that went wrong, not
+the category it is in, and the rows of Categories stay as they are.
 
 # Settings
 

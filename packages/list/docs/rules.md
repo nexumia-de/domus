@@ -33,9 +33,17 @@ units. No locale of the device is used (`sortKey`, `compareText`).
 # 4. Category of a new entry
 
 Input: the name, the catalogue's match for it if any (an ingredient id
-with a category), and the household's earlier entries
-(`newEntryCategory`).
+with a category), the household's earlier entries, and the household's
+own words ([below](#words-of-the-household)) (`newEntryCategory`).
 
+0. If a word of the household's own decides what the name is recognised
+   as (step 3 with the words, `recognise`), its category. This is before
+   the earlier entries on purpose (2026-12-22, issue 163): an entry's
+   category may only be what was guessed before the household said the
+   guess is wrong, and nothing in the entry tells a guess from a choice.
+   The price: where a word of the household holds a name, a category
+   chosen on one entry of that name is not repeated for the next; a
+   longer word is the way to say it.
 1. If an earlier entry has the same ingredient id, or no ingredient id
    and the same sort key, the category of the latest such entry (by
    `addedAt`). The household's choice wins over the catalogue.
@@ -56,10 +64,35 @@ with a category), and the household's earlier entries
 
 Step 3 is a guess from a short list and is wrong for some names (a
 compound whose head is another department). The household corrects it
-on the entry, and step 1 keeps that choice from then on.
+on the entry, and step 1 keeps that choice while the entry is on the list
+(also bought, until it is cleared); a word of its own keeps it for good.
 
 The category ids are Emptio's starting categories; Emptio's
 `categories-data.test.ts` checks that every usual item belongs to one.
+
+## Words of the household
+
+The household can say itself which words mean which category (issue 163;
+Emptio's page [Recognised words](../../../apps/emptio/docs/behaviour.md#recognised-words)).
+They are the field `words` of a category's record in the collection
+`list-categories` ([data model](../../../apps/emptio/docs/data-model.md#category));
+`categoryWordsOf` reads them from the records. Every app that puts
+something on the list passes them (`words` of `planAdd`'s deps, or of
+`newEntryCategory`).
+
+They are tried in step 3 together with the usual items, by the same
+comparison: a run of whole words first, the longest; then, word by word
+from the last, a plural, then the end of a compound (one word, four
+letters or more), the longest. Of the same length the household's goes
+before the usual one, so the same word is moved to another category, and
+"Tofu" also decides "Räuchertofu". A longer usual item still wins: "Wein"
+given to Drinks does not take "Wildschwein" (Schwein), "Milch" does not
+take "Kokosmilch", which is an item itself.
+
+A word stands under one category. Two devices can give it to two while
+offline; then the record written later has it, on every device
+(`updatedAt`, then the key). What is no text or has no letter or digit is
+not read and left as it is.
 
 ## Usual items
 
@@ -107,6 +140,11 @@ trimmed with runs of spaces as one; an empty name gives nothing; the
 optional texts are trimmed and left out when empty; the priority is
 `soon` unless given; the category is given or decided by rule 4; a
 joined record keeps the fields another app wrote (`valueFor`).
+
+`words` in the deps are the household's own words for rule 4. The caller
+reads them before the change of the list, from another collection, so a
+word given in that moment counts from the next addition on
+([orderings](orderings.md)).
 
 Two inputs beyond what a person types, both optional:
 

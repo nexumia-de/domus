@@ -12,7 +12,7 @@ every app writes it. The name of the package is provisional
 # Specifications
 
 - [The entry](entry.md) - The fields of an entry of the list, its origins, the record in the collection `list` of a space, what counts as an entry; moved from Emptio's data model on 2026-11-24.
-- [Rules](rules.md) - The sort key of a name, rule 4 (category of a new entry) with the usual items, rule 5 (twice the same), putting something on the list as one plan, and the open weaknesses of rule 5; moved from Emptio's engine rules on 2026-11-24.
+- [Rules](rules.md) - The sort key of a name, rule 4 (category of a new entry) with the household's own words and the usual items, rule 5 (twice the same), putting something on the list as one plan, and the open weaknesses of rule 5; moved from Emptio's engine rules on 2026-11-24.
 - [Test vector format](vectors.md) - The two kinds of this package (`new-entry-category`, `add-entry`).
 
 # Reference

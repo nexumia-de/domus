@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "A longer usual item beats the household's shorter word: Schwein is not wine",
+  "input": {
+    "name": "Wildschwein",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "drinks",
+        "words": ["Wein"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "meat"
+  }
+}

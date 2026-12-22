@@ -2221,7 +2221,7 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   toast, "Salt is on the shopping list." and Undo for both: the staple goes
   on the shopping list of the space as one entry (its name in the cook's
   language, its ingredient, no amount, the origin "staple"; the category is
-  the household's earlier choice or the usual item of the name, as for every
+  the household's own word, its earlier choice or the usual item of the name, as for every
   entry), and the staple goes out of the stock and stays a staple. Where the
   list already has an open entry for that ingredient, nothing is written to
   the list (rule 5 would only raise it; it is left as it is). The list is
@@ -2512,7 +2512,9 @@ module with its id changed).
   `{ kind: 'recipe', app: 'culina', title: <dish in the cook's language>, dish: <key> }`
   with the key `shipped:<id>` (and `#<filling>` where one was chosen),
   and the category is rule 4 of the list package with the usual item of
-  the name as the catalogue's category.
+  the name as the catalogue's category; the household's own words, which
+  it gives in Emptio, go before it (`withWords`, from the collection
+  `list-categories`, which Culina keeps in step and only reads).
 - **Free names**: lines the catalogue lacks (a classic's `wanted` names,
   frikandelle's "Nierenfett" and "Wacholderbeeren") come back apart and
   are not put on the list by themselves; `freeListLines` makes list input
