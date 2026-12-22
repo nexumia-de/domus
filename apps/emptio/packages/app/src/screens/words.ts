@@ -70,7 +70,10 @@ export function wordsScreen(ctx: Ctx): Screen {
               if (done === undefined) return ctx.say(t.failure.write);
               ctx.say(t.words.removed(text), {
                 label: t.list.undo,
-                run: () => void app.act((deps, spaceId) => setWord(deps, spaceId, id, text)),
+                run: () =>
+                  void app.act((deps, spaceId) =>
+                    setWord(deps, spaceId, id, text, { ifFree: true }),
+                  ),
               });
             });
         });

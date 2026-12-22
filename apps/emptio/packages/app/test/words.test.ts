@@ -89,7 +89,53 @@ describe('a word of the household', () => {
   });
 });
 
+describe('a word two devices gave to two categories', () => {
+  // Both records are written here in one change, as a sync brings them: the same stamp, so the
+  // larger key ("produce") holds the word. A real second device is not involved.
+  async function both() {
+    const f = await fresh();
+    await localChange(f.d.store, f.space, CATEGORIES, now, () => ({
+      put: [
+        { key: 'frozen', value: { words: ['Tofu'] } },
+        { key: 'produce', value: { words: ['Tofu'] } },
+      ],
+    }));
+    const holder = async () => (await f.state()).words.find((c) => c.words.includes('Tofu'));
+    expect((await holder())?.categoryId).toBe('produce');
+    return { ...f, holder };
+  }
+
+  test('stays where it is when the other category is renamed or hidden', async () => {
+    const { d, space, value, holder } = await both();
+    await renameCategory(d, space, 'frozen', 'Ice', true);
+    await setCategoryHidden(d, space, 'frozen', true);
+    expect((await holder())?.categoryId).toBe('produce');
+    expect(await value('frozen')).toEqual({ name: 'Ice', hidden: true });
+  });
+
+  test('is put back by Undo only while no category has it', async () => {
+    const { d, space, holder } = await both();
+    expect(await setWord(d, space, 'dairy', 'tofu', { ifFree: true })).toBeNull();
+    expect((await holder())?.categoryId).toBe('produce');
+    await removeWord(d, space, 'Tofu');
+    expect(await setWord(d, space, 'dairy', 'Tofu', { ifFree: true })).toBe('Tofu');
+  });
+});
+
 describe('what the page lists', () => {
+  test('a word in a record that is no category is listed under Other, where it can be taken away', async () => {
+    const { d, space, state } = await fresh();
+    // `hidden: false` is no category record (isCategoryValue), as another version might write it.
+    await localChange(d.store, space, CATEGORIES, now, () => ({
+      put: [{ key: 'garden', value: { hidden: false, words: ['Dünger'] } }],
+    }));
+    const s = await state();
+    expect(ownWords(s.words, s.categories).map((w) => [w.word, w.category.id])).toEqual([
+      ['Dünger', 'other'],
+    ]);
+    expect(categoryNow('Dünger', s, s.categories)?.id).toBe('other');
+  });
+
   test('own words by category, then by name; a built-in word the household took is not listed as one', async () => {
     const { d, space, state } = await fresh();
     await setWord(d, space, 'drinks', 'Hafermilch');

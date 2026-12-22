@@ -162,7 +162,12 @@ Natively the same as a page of its own
   gives the word to the category; one that had another moves there. One
   without a letter or digit is refused with a toast.
 - **Your words**: each with its category, in the order of the
-  categories, and a bin that acts at once with Undo.
+  categories, and a bin that acts at once with Undo. Undo puts the word
+  back only while no category has it (another device may have given it
+  one meanwhile). A word in a record that is no category shown here
+  (another app or version wrote it) sends entries to Other and is listed
+  there, so it can be taken away. Natively, Add writes once and goes
+  back only from the new word's page.
 - **Built-in words**: the usual items of each category, folded, in the
   language of the page (the ones of both languages are recognised), to be
   read. One the household gave a category itself is not listed there.

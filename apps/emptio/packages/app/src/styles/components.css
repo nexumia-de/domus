@@ -468,7 +468,11 @@ button.danger {
   overflow-wrap: anywhere;
 }
 
-.category-name /* The words that give a category (issue 163) */
+.category-name .tag {
+  margin-left: 0;
+}
+
+/* The words that give a category (issue 163) */
 
 .word-form {
   margin-bottom: var(--sp-5);
@@ -518,10 +522,6 @@ button.danger {
 .built-in p {
   margin: 0 0 var(--sp-3);
   overflow-wrap: anywhere;
-}
-
-.tag {
-  margin-left: 0;
 }
 
 .category-name svg {

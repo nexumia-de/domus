@@ -69,7 +69,10 @@ export function wordsPage(ui: Ui): Page {
           if (done === undefined) return ui.toast(t.failure.write);
           ui.toast(n.words.removed(word), {
             label: t.list.undo,
-            run: () => void app.act((deps, spaceId) => setWord(deps, spaceId, category.id, word)),
+            run: () =>
+              void app.act((deps, spaceId) =>
+                setWord(deps, spaceId, category.id, word, { ifFree: true }),
+              ),
           });
         });
     });

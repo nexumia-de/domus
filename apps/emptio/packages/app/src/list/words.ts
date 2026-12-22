@@ -6,6 +6,7 @@ import { localChange } from '@nexumia-de/hospes';
 import {
   OTHER_CATEGORY,
   USUAL_ITEMS,
+  categoryWordsOf,
   compareText,
   newEntryCategory,
   sortKey,
@@ -26,18 +27,26 @@ export interface OwnWord {
   category: Category;
 }
 
-/** The household's words in the order of the categories, under each by name. */
-export const ownWords = (
+/**
+ * The household's words in the order of the categories, under each by name. A word in a record
+ * that is no category shown here (another app's or version's) sends an entry to `other`, so it is
+ * listed there, where it can be taken away.
+ */
+export function ownWords(
   words: readonly CategoryWords[],
   categories: readonly Category[],
-): OwnWord[] =>
-  categories.flatMap((category) =>
+): OwnWord[] {
+  const known = new Set(categories.map((c) => c.id));
+  const under = (c: CategoryWords): string =>
+    known.has(c.categoryId) ? c.categoryId : OTHER_CATEGORY;
+  return categories.flatMap((category) =>
     words
-      .filter((c) => c.categoryId === category.id)
+      .filter((c) => under(c) === category.id)
       .flatMap((c) => [...c.words])
       .sort((a, b) => compareText(sortKey(a), sortKey(b)))
       .map((word) => ({ word, category })),
   );
+}
 
 /**
  * The built-in words of each category in one language, without the ones the household gave a
@@ -82,6 +91,7 @@ function without(value: Record<string, unknown>, key: string): Record<string, un
 
 /**
  * Gives a word to a category, in one atomic change: it leaves any other category that had it.
+ * With `ifFree`, only while no category has it.
  * @returns The word as stored; null when it has no letter or digit, or the category is gone.
  */
 export async function setWord(
@@ -89,6 +99,7 @@ export async function setWord(
   spaceId: string,
   categoryId: string,
   word: string,
+  options: { ifFree?: boolean } = {},
 ): Promise<string | null> {
   const stored = word.trim().replace(/\s+/g, ' ');
   const key = wordKey(stored);
@@ -104,6 +115,13 @@ export async function setWord(
     const target = valueOf(categoryId);
     // An own category removed meanwhile (another tab, another device) is not made again.
     if (target === undefined && !startingIds.has(categoryId)) return {};
+    // Undo of a removal: a word given to a category since (another device) keeps that one.
+    if (
+      options.ifFree === true &&
+      categoryWordsOf(records).some((c) => c.words.some((w) => wordKey(w) === key))
+    ) {
+      return {};
+    }
     done = true;
     const others = withoutWord(records, key, categoryId);
     const rest = without(target ?? {}, key);

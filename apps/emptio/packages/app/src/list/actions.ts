@@ -14,9 +14,11 @@ import {
   isEntryValue,
   planAdd,
   valueFor,
+  wordKey,
   type CategoryWords,
   type Entry,
   type Priority,
+  type StoredRecord,
 } from '@nexumia-de/list';
 import { CATEGORIES, isCategoryValue } from './model';
 
@@ -192,6 +194,32 @@ export async function restoreEntries(
   });
 }
 
+/**
+ * A category's value without the words that another category holds now (two devices gave a word
+ * to two while offline; `categoryWordsOf` gives it to the record written later). Written as it was,
+ * a rename or a hide would make this record the later one and move the word back to it.
+ */
+function settled(
+  records: readonly StoredRecord[],
+  id: string,
+  value: Record<string, unknown>,
+): Record<string, unknown> {
+  const stored = value['words'];
+  if (!Array.isArray(stored)) return value;
+  const held = new Set(
+    categoryWordsOf(records)
+      .filter((c) => c.categoryId === id)
+      .flatMap((c) => c.words.map(wordKey)),
+  );
+  // What is no word is left as it is, as `categoryWordsOf` leaves it out.
+  const words = stored.filter(
+    (word) => typeof word !== 'string' || wordKey(word) === '' || held.has(wordKey(word)),
+  );
+  const { words: _words, ...rest } = value;
+  void _words;
+  return words.length === 0 ? rest : { ...rest, words };
+}
+
 /** Changes the record of a category by `change`, which gets the value as stored now. */
 async function changeCategory(
   deps: ListDeps,
@@ -205,7 +233,7 @@ async function changeCategory(
       record !== undefined && isCategoryValue(record.value)
         ? { ...(record.value as Record<string, unknown>) }
         : {};
-    const value = change(stored);
+    const value = change(settled(records, id, stored));
     if (value === null) return {};
     // A starting category that is as shipped again needs no record.
     return Object.keys(value).length === 0 ? { remove: [id] } : { put: [{ key: id, value }] };

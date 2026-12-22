@@ -60,13 +60,17 @@ export function newWordPage(ui: Ui): Page {
     }
     const target = choices[category.get_selected()];
     if (target === undefined) return;
+    // One write per word: a second tap while it is written does nothing.
+    save.set_sensitive(false);
     void app
       .act((deps, spaceId) => setWord(deps, spaceId, target.id, text))
       .then((stored) => {
+        save.set_sensitive(true);
         if (stored === undefined) return ui.toast(t.failure.write);
         if (stored === null) return ui.toast(t.words.gone);
         ui.toast(n.words.added(stored, target.name));
-        ui.nav.pop();
+        // Gone back meanwhile (a swipe), the page shown now stays.
+        if (ui.nav.get_visible_page() === page) ui.nav.pop();
       });
   });
   const bar = new Gtk.Box({ css_classes: ['toolbar'] });
