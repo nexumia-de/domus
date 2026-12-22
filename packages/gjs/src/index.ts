@@ -14,6 +14,7 @@ export { accentCss } from './accent';
 export { installAppMenu, type AppMenuOptions, type MenuEntry } from './app-menu';
 export { STYLES, choiceOf, type Style } from './choice';
 export { choiceRow, styleRow, type ChoiceRowOptions } from './choice-row';
+export { fieldMessage, type FieldMessage } from './field-message';
 export { keepFocusOff } from './focus';
 export { gioFiles } from './gio-files';
 export { joinByLink, type JoinResult } from './join';
@@ -25,7 +26,7 @@ export { soupFetch } from './soup-fetch';
 export { spacesGroup, type SpacesGroupOptions, type SpacesHost } from './spaces';
 export { addStyle, applyStyle } from './style';
 export { installWebPlatform, subtle } from './subtle';
-export { createToasts, type ToastUndo, type Toasts } from './toasts';
+export { createToasts, dialogToasts, type ToastUndo, type Toasts } from './toasts';
 export { createKeyring, type Keyring, type KeyringOptions } from './keyring';
 export {
   GITHUB_TOKEN,

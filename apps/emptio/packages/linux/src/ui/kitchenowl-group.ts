@@ -13,7 +13,7 @@ import {
   type KitchenowlFailure,
   type Named,
 } from '@emptio/app/core';
-import { editOnTap } from '@nexumia-de/gjs';
+import { dialogToasts, editOnTap } from '@nexumia-de/gjs';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -33,8 +33,7 @@ export function kitchenowlGroup(ui: Ui, dialog: any): any {
     title: k.title,
     description: k.intro(space?.name ?? ''),
   });
-  const say = (text: string): void =>
-    dialog.add_toast(new Adw.Toast({ title: text, use_markup: false }));
+  const { say } = dialogToasts(dialog);
   const failed = (error: unknown): void => {
     const failure: KitchenowlFailure = error instanceof KitchenowlError ? error.failure : 'refused';
     say(k.status.failed(k.failures[failure]));
