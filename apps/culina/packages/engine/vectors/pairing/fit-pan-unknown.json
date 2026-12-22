@@ -1,6 +1,6 @@
 {
   "id": "fit-pan-unknown",
-  "description": "A pan the data does not know (an oil without an entity, an entity the data lacks): every candidate has the band none, in the order given; the proven mark still holds",
+  "description": "A pan the data does not know (an oil without an entity, an entity the data lacks): every candidate has the band none, in the order given; the proven mark still holds A proven pair still ranks (`some`) when the flavour data does not know the pan; the rest stay `none`.",
   "inputs": {
     "kind": "pairing_fit",
     "pan": [
@@ -117,18 +117,18 @@
   "expected": {
     "fits": [
       {
+        "key": "d",
+        "entity": 4,
+        "band": "some",
+        "with": [],
+        "proven": ["oil"]
+      },
+      {
         "key": "c",
         "entity": 3,
         "band": "none",
         "with": [],
         "proven": []
-      },
-      {
-        "key": "d",
-        "entity": 4,
-        "band": "none",
-        "with": [],
-        "proven": ["oil"]
       },
       {
         "key": "butter",

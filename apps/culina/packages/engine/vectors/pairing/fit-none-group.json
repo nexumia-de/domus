@@ -1,6 +1,6 @@
 {
   "id": "fit-none-group",
-  "description": "The band none for what the data cannot speak for: a candidate without an entity (oil), with an entity the data lacks (99), with fewer than 10 molecules (I, 6 molecules, though it shares 6 with A), without a spread (G). They come after every scored candidate, in the order given, with no score and no ingredient of the pan named; none of them is called a bad fit",
+  "description": "The band none for what the data cannot speak for: a candidate without an entity (oil), with an entity the data lacks (99), with fewer than 10 molecules (I, 6 molecules, though it shares 6 with A), without a spread (G). They come after every scored candidate, in the order given, with no score and no ingredient of the pan named; none of them is called a bad fit Flavour data alone never gives `strong` or `some`: a score from the `some` threshold on is `maybe`, below it `little`.",
   "inputs": {
     "kind": "pairing_fit",
     "pan": [
@@ -131,7 +131,7 @@
       {
         "key": "c",
         "entity": 3,
-        "band": "strong",
+        "band": "maybe",
         "score": 1.119,
         "with": ["b", "a"],
         "proven": []

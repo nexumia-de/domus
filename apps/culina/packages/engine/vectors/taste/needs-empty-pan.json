@@ -1,0 +1,62 @@
+{
+  "id": "needs-empty-pan",
+  "description": "An empty pan needs nothing told.",
+  "inputs": {
+    "kind": "taste_needs",
+    "table": {
+      "carrot": {
+        "effects": {
+          "sweet": "low"
+        }
+      },
+      "mushroom": {
+        "effects": {
+          "umami": "high"
+        }
+      },
+      "onion": {
+        "effects": {
+          "sweet": "low",
+          "umami": "low"
+        }
+      },
+      "oil": {
+        "effects": {
+          "fat": "high"
+        }
+      },
+      "lime": {
+        "effects": {
+          "sour": "high",
+          "fresh": "high"
+        }
+      },
+      "salt": {
+        "effects": {
+          "salty": "high"
+        }
+      }
+    },
+    "parents": {
+      "baby-carrot": "carrot",
+      "coconut-oil": "oil",
+      "lime-juice": "lime"
+    },
+    "ids": [],
+    "lists": {
+      "sour": [],
+      "salty": [],
+      "umami": [],
+      "fresh": [],
+      "fat": [],
+      "sweet": [],
+      "hot": [],
+      "crunchy": []
+    }
+  },
+  "expected": {
+    "needs": []
+  },
+  "tolerance": 0,
+  "source": "The project's own rule, written by an AI model (docs/taste-effects.md); no external source."
+}

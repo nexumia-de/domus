@@ -91,3 +91,9 @@
     overflow-y: auto;
   }
 }
+
+/* A long dish name takes at most two lines of the header; the page shows the rest of the sentence. */
+.fr-title {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

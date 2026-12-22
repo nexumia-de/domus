@@ -285,10 +285,11 @@ saying so), the buttons "Save as dish" (primary) and "Start over", the
 dish editor's "What it may still need" while the pan holds something, folded
 behind one line (`screens/fold.ts`, the look of the random pick's folds) whose
 quiet text names the effects nothing brings yet, then the
-search field, the list under "What fits": `.rows` with one button per
-ingredient, the name and the band in words in one line, then muted lines for
-what it goes with, "✓ Proven together with …" and when it goes in. The band
-is words, not colour. `styles/cook.css`.
+search field, the list under "What fits": sections with a heading (Strong
+fit, Good fit, Might work, Everything else), each `.rows` with at most eight
+buttons and a quiet "Show N more", the name in one line, then muted lines for
+what it goes with ("goes with …") and when it goes in; under the list the
+folded "What it may still need". The section is words, not colour. `styles/cook.css`.
 Screenshots: `docs/screenshots/cooking-now-*` (the owner's pan; `-list` the
 ranked list with its stage lines).
 

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (pull request 183)
+
+- **Update**: `@noble/hashes` 2.4.0 to 2.5.0 (HKDF-SHA-256 in `subtle.ts`; its SHA-256 was rewritten for speed). The documents now also name `@noble/ciphers` 2.5.0, which pull request 182 had brought in without them. Licence texts unchanged (MIT). No change to an export. [Dependencies](dependencies.md).
+
 ## 2026-12-17 (issue 193)
 
 - **Update**: `sharedEn.status` and `sharedDe.status` set `locale` (`en-GB`, `de-DE`), the new field of hospes' `StatusWords`, so a sync older than a day shows the local date in words. No other change to an export.

@@ -26,15 +26,20 @@ export const cookingStringsDe: typeof cookingStrings = {
     'Alle Zutaten stehen nach Name. Hake eine an, dann ordnet die Liste sie danach, wie gut sie passen.',
   panUnknown: 'Die Aromadaten kennen nichts aus der Pfanne, darum lässt sich kein Passen zeigen.',
   bands: {
-    strong: 'Passt gut',
-    some: 'Passt etwas',
+    strong: 'Passt sehr gut',
+    some: 'Passt gut',
+    maybe: 'Könnte passen',
     little: 'Passt wenig',
     none: 'Keine Daten',
   },
-  noDataHeading: 'Keine Aromadaten',
-  noDataHint: 'Die Daten können nicht sagen, wie diese passen.',
-  rowWith: (names: string): string => `mit ${names}`,
-  rowProven: (names: string): string => `Bewährt mit ${names}`,
+  sections: {
+    strong: 'Passt sehr gut',
+    some: 'Passt gut',
+    maybe: 'Könnte passen',
+    rest: 'Alles andere',
+  },
+  rowWith: (names: string): string => `teilt Aroma mit ${names}`,
+  rowProven: (names: string): string => `passt zu ${names}`,
   addLead: 'In die Pfanne geben:',
   grouped:
     'Lebensmittel, die die Aromadaten nicht unterscheiden, etwa die Sorten Milch, stehen nur einmal da. Die Suche findet jedes davon.',
@@ -45,5 +50,5 @@ export const cookingStringsDe: typeof cookingStrings = {
     `${n} ${n === 1 ? 'Zutat, bei der' : 'Zutaten, bei denen'} der Katalog es nicht sagen kann, ${n === 1 ? 'wird' : 'werden'} ebenfalls nicht angeboten.`,
   filterWhere: 'Du kannst es unter Kochen ändern.',
   basis:
-    'Das Passen wird aus den Aromastoffen berechnet, die zwei Zutaten teilen. Es ist ein Hinweis, keine Regel.',
+    'Passt sehr gut und gut: das kombinieren Köche üblicherweise. „Könnte passen“ kommt aus gemeinsamen Aromastoffen.',
 };

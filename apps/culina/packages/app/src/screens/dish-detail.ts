@@ -71,6 +71,7 @@ import { backToList } from './list-return';
 import { detailActions } from './detail-actions';
 import { courseLabel, cuisineLabel } from './dish-filter';
 import { likeSection } from './dish-like';
+import { learnBlock } from './dish-learn';
 import { slotsSection } from './dish-slots';
 import { storeText } from './editor/store-text';
 import { handOverOffer } from './hand-over/offer';
@@ -81,13 +82,14 @@ import { versionLines, versionSection } from './version-info';
 
 const t = strings.classics;
 
-/** The quiet line under the name: course, cuisine, meat and fish, and where the dish comes from. */
+/** The quiet line under the name: course, cuisine and meat and fish (where it comes from: the About disclosure). */
 export const quietLine = (dish: ShownDish): string =>
   [
     dish.course === undefined ? undefined : courseLabel(dish.course),
     dish.cuisine === undefined ? undefined : cuisineLabel(dish.cuisine),
+    dish.time === undefined ? undefined : strings.cook.timeFull[dish.time],
+    dish.timedMinutes === undefined ? undefined : strings.cook.timedSteps(dish.timedMinutes),
     dish.meatFree === undefined ? undefined : dish.meatFree ? t.withoutMeat : t.withMeat,
-    dish.origin === 'own' ? strings.dishes.originOwn : strings.dishes.originShipped,
   ]
     .filter((part): part is string => part !== undefined)
     .join(' · ');
@@ -130,15 +132,11 @@ const dishPage = (page: DishPage): HTMLElement => {
   const { back } = page;
   const favourite = favouriteToggle(page.favourite.origin, page.favourite.id);
   // The name (and the name in the dish's own language) and the favourite star stand in the header.
-  const headOf = (title: string, subtitle?: string): PageHead => ({
-    title,
-    back,
-    actions: [favourite.button],
-    ...(subtitle === undefined ? {} : { subtitle }),
-  });
+  const headOf = (title: string): PageHead => ({ title, back, actions: [favourite.button] });
   const setHead = pageHead(headOf(page.title));
   const quiet = el('p', 'muted dish-quiet');
-  card.append(quiet, favourite.status);
+  const original = el('p', 'muted dish-original');
+  card.append(quiet, original, favourite.status);
   let portions = portionsOf(page.id, page.startPortions);
   card.append(...page.head(() => portions));
 
@@ -174,12 +172,11 @@ const dishPage = (page: DishPage): HTMLElement => {
       return;
     }
     const { dish } = shown;
-    setHead(
-      headOf(
-        dish.name,
-        dish.originalName === undefined ? undefined : t.originalName(dish.originalName),
-      ),
-    );
+    setHead(headOf(dish.name));
+    // The name in the dish's own language, only where it differs from the one shown.
+    const differs = dish.originalName !== undefined && dish.originalName !== dish.name;
+    original.hidden = !differs;
+    original.textContent = differs ? t.originalName(dish.originalName ?? '') : '';
     quiet.textContent = quietLine(dish);
     const characters = characterRow(characterChips(dish.characters, lang));
     characterHost.replaceChildren(...(characters === undefined ? [] : [characters]));
@@ -199,6 +196,14 @@ const dishPage = (page: DishPage): HTMLElement => {
     const method = methodBlock(dish.steps);
     const point = learningPoint(dish.steps, learnedSkills());
     results.replaceChildren(
+      ...learnBlock(
+        page.favourite.origin,
+        page.favourite.id,
+        likeInput(dish.entry, page.likeKey, dishEntriesByKey().get(page.likeKey)),
+        dish.entry.frame === true,
+        (dish.fillings?.rows.length ?? 0) > 0,
+        dishEntries(),
+      ),
       ingredientsBlock(dish.components, dish.slots, instead),
       ...(page.offer?.(portions, draw) ?? []),
       ...(page.afterIngredients?.(dish, draw) ?? []),
@@ -219,12 +224,29 @@ const dishPage = (page: DishPage): HTMLElement => {
         line.ingredient === undefined ? [] : [{ ingredient: line.ingredient, name: line.name }],
       ),
     );
-    if (dish.source !== undefined) {
-      const wasOpen = sourceHost.querySelector('details')?.open === true;
-      const source = sourceDetails(dish.source);
-      source.open = wasOpen;
-      sourceHost.replaceChildren(source);
+    // "About this recipe": everything on where the dish comes from, closed, one tap down.
+    const wasOpen = sourceHost.querySelector('details')?.open === true;
+    const lead = [
+      el(
+        'p',
+        'muted',
+        dish.origin === 'own' ? strings.dishes.originOwn : strings.dishes.originShipped,
+      ),
+      ...(season === undefined ? [] : [el('p', 'muted', t.seasonBasis)]),
+      ...([...dish.components.flatMap((c) => c.lines), ...dish.slots].some((l) => l.settled)
+        ? [el('p', 'muted recipe-settled-note', t.settledNote)]
+        : []),
+      el('p', 'muted', strings.dishes.favouriteHint),
+    ];
+    let about: HTMLDetailsElement;
+    if (dish.source !== undefined)
+      about = sourceDetails(dish.source, { heading: t.aboutHeading, lead });
+    else {
+      about = el('details', 'source-block foot-block');
+      about.append(el('summary', undefined, t.aboutHeading), ...lead);
     }
+    about.open = wasOpen;
+    sourceHost.replaceChildren(about);
   };
   const control = stepper(
     strings.dishes.portionsLabel,
@@ -285,7 +307,7 @@ const besideCookList = (card: HTMLElement, id: string): HTMLElement => {
   const screen = el('section', 'screen split has-detail classic-screen');
   const pane = el('section', 'split-list cook-pane');
   // Named like the Notebook's pane beside a dish: the frame's header holds the dish's name.
-  pane.setAttribute('aria-label', strings.cook.title);
+  pane.setAttribute('aria-label', strings.cook.listTitle);
   pane.append(
     dishList({
       screen: 'cook',
@@ -305,7 +327,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
   if (classic === undefined) {
     pageHead({
       title: t.classicsTitle,
-      back: { label: strings.cook.backToCook, href: hashFor('cook') },
+      back: { label: strings.browse.backToList, href: hashFor('browse') },
     });
     card.append(el('p', 'note-quiet', t.unknownDish));
     return card;
@@ -315,7 +337,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
   const page = dishPage({
     id: classic.id,
     card,
-    back: backToList('cook', true),
+    back: backToList('browse', true),
     title: classic.id,
     startPortions: portionsOf(classic.id),
     // Shown as it is cooked with the fillings chosen; Keep copies the base with its alternatives.

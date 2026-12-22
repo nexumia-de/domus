@@ -10,10 +10,14 @@ import { citeText } from './cite';
 const t = strings.classics;
 
 /** Author, title, year, place, a link, the persons the source states, how it was checked and the remarks about the source. */
-export const sourceDetails = (view: DishView): HTMLDetailsElement => {
+export const sourceDetails = (
+  view: DishView,
+  /** On a dish page the disclosure is "About this recipe" and starts with `lead` (the page's own notes). */
+  about?: { heading: string; lead: readonly Node[] },
+): HTMLDetailsElement => {
   const { source, persons, sourceRemarks, note } = view;
   const block = el('details', 'source-block foot-block');
-  block.append(el('summary', undefined, t.sourceHeading));
+  block.append(el('summary', undefined, about?.heading ?? t.sourceHeading), ...(about?.lead ?? []));
   if (view.frameParts !== undefined) {
     // A frame: the app's own composition; each part keeps its source and is named with it.
     const parts = el('ul', 'source-remarks');

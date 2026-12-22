@@ -10,7 +10,9 @@ import { componentsShipped } from './components-shipped.mjs';
 import { cook } from './cook.mjs';
 import { cookGroups } from './cook-groups.mjs';
 import { cookIdeas } from './cook-ideas.mjs';
+import { cookToday } from './cook-today.mjs';
 import { cookingNow } from './cooking-now.mjs';
+import { cookingTools } from './cooking-tools.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
 import { dishCooked } from './dish-cooked.mjs';
@@ -77,6 +79,7 @@ try {
   await dishPage(browser, server);
   await dishVerdict(browser, server);
   await learningPoint(browser, server);
+  await cookingTools(browser, server);
   await techniquePages(browser, server);
   await variety(browser, server);
   await amountsWritten(browser, server);
@@ -85,6 +88,7 @@ try {
   await dishPairing(browser, server);
   await dishSeason(browser, server);
   await cookIdeas(browser, server);
+  await cookToday(browser, server);
   await dishLike(browser, server);
   await editorPairing(browser, server);
   await editorPairingRoles(browser, server);

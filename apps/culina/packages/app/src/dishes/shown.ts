@@ -18,6 +18,7 @@ import type { DishRecord, Notebook } from '../records';
 import { strings } from '../strings';
 import { TASTE_EFFECTS_TABLE } from '../taste/table';
 import { dishRaw, expandSlot, type DishRaw } from './raw';
+import { activeMinutes, type TimeBand } from './time';
 import { slotRows, type SlotRow } from './slots';
 
 export interface ShownDish {
@@ -30,6 +31,10 @@ export interface ShownDish {
   /** The course and the cuisine where the dish states them (a word the app does not know stays as it is). */
   course?: string;
   cuisine?: string;
+  /** The time band, as on the dish's entry. */
+  time?: TimeBand;
+  /** The minutes of the steps that carry a time, summed; absent when none does. */
+  timedMinutes?: number;
   /** As on the dish's entry in the lists: set by hand for a shipped dish, derived for an own one; absent when not known. */
   meatFree?: boolean;
   /** The user's note on an own dish. */
@@ -119,6 +124,7 @@ export function shownOfClassic(classic: Classic, portions: number, ctx: ShownCon
       ...(entry.course === undefined ? {} : { course: entry.course }),
       ...(entry.cuisine === undefined ? {} : { cuisine: entry.cuisine }),
       ...(entry.meatFree === undefined ? {} : { meatFree: entry.meatFree }),
+      ...timeOf(entry.time, cooked),
       characters: withoutMeatFlags(entry.characters),
       portions: view.portions,
       components: view.components,
@@ -187,6 +193,7 @@ export function shownOfDish(
     ctx.nameOf,
   );
   const own = parts[parts.length - 1];
+  const ownSteps = partSteps(parts, ctx.lang, ctx.known, ctx.learned);
   return {
     origin: 'own',
     id: dish.id,
@@ -194,6 +201,7 @@ export function shownOfDish(
     ...(course === undefined ? {} : { course }),
     ...(cuisine === undefined ? {} : { cuisine }),
     ...(entry.meatFree === undefined ? {} : { meatFree: entry.meatFree }),
+    ...timeOf(entry.time, ownSteps),
     ...(dish.note === undefined ? {} : { note: dish.note }),
     characters: withoutMeatFlags(entry.characters),
     portions,
@@ -210,9 +218,21 @@ export function shownOfDish(
           ],
     ),
     slots: own === undefined ? [] : [...own.lines],
-    steps: partSteps(parts, ctx.lang, ctx.known, ctx.learned),
+    steps: ownSteps,
     nutrition,
     entry,
     fillings: { rows, raw: dishRaw(nb, rows) },
   };
 }
+
+/** The time band and the summed timed steps of a dish, each only where known. */
+const timeOf = (
+  time: TimeBand | undefined,
+  steps: readonly { seconds?: number }[],
+): { time?: TimeBand; timedMinutes?: number } => {
+  const minutes = activeMinutes(steps);
+  return {
+    ...(time === undefined ? {} : { time }),
+    ...(minutes === 0 ? {} : { timedMinutes: minutes }),
+  };
+};

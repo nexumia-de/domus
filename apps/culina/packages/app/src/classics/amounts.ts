@@ -75,6 +75,10 @@ const figure = (n: number | undefined): string | undefined =>
 export const timeText = (time: StepTime): string =>
   TIME[time.unit](figure(time.value) as string, figure(time.to));
 
+/** The seconds of a step's time for a timer: the lower end of a range (the cook looks then). */
+export const timeSeconds = (time: StepTime): number =>
+  time.value * (time.unit === 'h' ? 3600 : time.unit === 'min' ? 60 : 1);
+
 /** Temperature as the source gives it. */
 export const temperatureText = (temperature: StepTemperature): string =>
   TEMPERATURE[temperature.unit](figure(temperature.value) as string, figure(temperature.to));

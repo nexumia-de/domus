@@ -100,6 +100,7 @@ const run = async (browser, origin, lang, shots) => {
   // No staples: the choice is there with its quiet line, and finds nothing.
   await load(page, origin, 'cook');
   await page.getByRole('button', { name: t.later }).click();
+  await load(page, origin, 'browse');
   await page.locator('.dish-rows .dish-row').first().waitFor();
   const total = (await keys(page)).length;
   await openFilter(page);
@@ -132,7 +133,7 @@ const run = async (browser, origin, lang, shots) => {
   const before = JSON.stringify(await stockRecords(page));
 
   // With staples: the kept choice lists the dishes they allow, and the line is gone.
-  await load(page, origin, 'cook');
+  await load(page, origin, 'browse');
   await page.locator('.dish-rows .dish-row').first().waitFor();
   await page.getByText(t.count, { exact: true }).first().waitFor();
   const found = await keys(page);

@@ -130,7 +130,9 @@ const ticking = async (browser, origin) => {
   );
   // Going to another screen ends the toast.
   await page.waitForTimeout(700);
-  await page.getByRole('link', { name: 'Ratios' }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/ratios';
+  });
   await page.getByRole('heading', { level: 1, name: 'Ratios', exact: true }).waitFor();
   check(
     (await page.locator('.fr-toast-text').count()) === 0 &&

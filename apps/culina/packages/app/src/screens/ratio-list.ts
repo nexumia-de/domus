@@ -40,7 +40,11 @@ export const ratioList = (
   options: { asHeading: boolean; current?: string; note?: string },
 ): HTMLElement => {
   const pane = el('section', 'ratio-list split-list');
-  if (options.asHeading) pageHead({ title: strings.screens.ratios.title });
+  if (options.asHeading)
+    pageHead({
+      title: strings.screens.ratios.title,
+      back: { label: strings.notebook.backToMine, href: hashFor('components') },
+    });
   else pane.setAttribute('aria-label', strings.ratios.listLabel);
   if (options.note !== undefined) pane.append(el('p', 'note-quiet', options.note));
   const techniques = el('a', 'family-link technique-link', strings.classics.techniques.title);

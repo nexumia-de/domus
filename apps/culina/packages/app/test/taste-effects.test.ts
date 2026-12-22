@@ -12,9 +12,9 @@ import { expect, test } from 'vitest';
 import { belowOf } from '../src/characters/classes';
 import type { IngredientRecord } from '../src/records';
 import { AFFINITIES } from '../src/pairing/affinity';
-import { preparePairings, readLinks, readPairings } from '../src/pairing/load';
+import { readLinks } from '../src/pairing/load';
 import { stringsDe, stringsEn } from '../src/strings';
-import { HINT_CANDIDATES, TASTE_EFFECTS_TABLE, TASTE_ROWS } from '../src/taste/table';
+import { NEED_LISTS, TASTE_EFFECTS_TABLE, TASTE_ROWS } from '../src/taste/table';
 import { knownWithoutMeatAndFish, tasteView } from '../src/taste/view';
 
 const read = (path: string): unknown =>
@@ -28,11 +28,8 @@ const catalogue = (
 const byId = new Map(catalogue.map((e) => [e.id, e]));
 const parentOf = (id: string): string | undefined => byId.get(id)?.parentId;
 const names = { parentOf, nameOf: (id: string) => byId.get(id)?.name ?? id };
-
-const pairingData = readPairings(read('../data/flavour-pairings.json'));
 const linkMap = readLinks(read('../data/flavour-links.json'));
-if (!pairingData || !linkMap) throw new Error('the shipped pairing files cannot be read');
-const loaded = preparePairings(pairingData, linkMap);
+if (!linkMap) throw new Error('the shipped link file cannot be read');
 
 const pan = (...lines: [string, string][]) =>
   lines.map(([ingredient, name]) => ({ ingredient, name }));
@@ -144,7 +141,6 @@ test('the shipped table: mushrooms bring umami, lemon juice sour, soy sauce salt
   expect(effects('fdc-173468')).toMatchObject({ salty: 'high' });
   // A variety stands for its group: baby carrots take the carrots' effects.
   expect(tasteOf('fdc-168568', TASTE_EFFECTS_TABLE, parentOf)?.entry).toBe('fdc-170393');
-  expect(HINT_CANDIDATES.length).toBeGreaterThan(40);
 });
 
 test('the doubts of the second reading are settled: ham is salty, ricotta is not, buttermilk is sour', () => {
@@ -187,50 +183,49 @@ test("the owner's pan: nothing sour, nothing salty named, nothing fresh; umami, 
   expect(found.covered).toMatchObject({ umami: 'low', sweet: 'low', fat: 'high' });
   for (const effect of HINT_EFFECTS.filter((e) => e !== 'umami'))
     expect(found.missing, effect).toContain(effect);
-  const view = tasteView(owners, loaded, names, AFFINITIES);
-  expect(view.needs.map((n) => n.effect)).toEqual(['sour', 'salty', 'fresh']);
+  // Changed on purpose: the lines come from a curated list per taste (data/taste-needs.json), at
+  // most four tastes, with sweet, heat and crunch as well; the flavour data plays no part.
+  const view = tasteView(owners, names, AFFINITIES);
+  expect(view.needs.map((n) => n.effect)).toEqual(['sour', 'salty', 'fresh', 'hot']);
   expect(view.unknown).toEqual([]);
   for (const need of view.needs) {
     expect(need.offers.length, need.effect).toBeGreaterThan(0);
     expect(need.offers.length, need.effect).toBeLessThanOrEqual(3);
     for (const offer of need.offers) {
-      // It brings the effect, and is neither in the pan nor named as meat or fish by the table.
-      expect(
-        tasteOf(offer.ingredient, TASTE_EFFECTS_TABLE, parentOf)?.effects[need.effect],
-        `${need.effect}: ${offer.name}`,
-      ).toBeDefined();
+      expect(NEED_LISTS[need.effect], `${need.effect}: ${offer.name}`).toContain(offer.ingredient);
       expect(owners.map((l) => l.ingredient)).not.toContain(offer.ingredient);
       expect(offer.with.length, offer.name).toBeLessThanOrEqual(3);
     }
   }
+  // Salt is not a staple here; soy sauce, which cooks combine with the pan, leads the salty line.
+  expect(view.needs[1]?.offers[0]?.ingredient).toBe('fdc-174277');
+  // With salt a staple it comes first, whatever else is paired.
+  const staples = tasteView(owners, names, AFFINITIES, { staples: new Set(['fdc-173468']) });
+  expect(staples.needs[1]?.offers[0]?.ingredient).toBe('fdc-173468');
 });
 
-test('control: a pan with something sour, salty, savoury and fresh gets no hint', () => {
+test('control: what the pan brings is not told; without the soy sauce salty is', () => {
   const covered = pan(
     ['fdc-group-tomatoes', 'Tomatoes'],
     ['fdc-174277', 'Soy sauce'],
     ['fdc-170416', 'Parsley'],
     ['fdc-group-mushrooms', 'Mushrooms'],
   );
-  expect(tasteView(covered, loaded, names, AFFINITIES)).toEqual({
-    needs: [],
-    unknown: [],
-    measured: ['Tomatoes', 'Mushrooms'],
-  });
-  // And the same without the soy sauce: salty is missing and nothing else.
+  const view = tasteView(covered, names, AFFINITIES);
+  for (const effect of ['sour', 'salty', 'umami', 'fresh'])
+    expect(view.needs.map((n) => n.effect)).not.toContain(effect);
+  expect(view.measured).toEqual(expect.arrayContaining(['Tomatoes', 'Mushrooms']));
   const without = tasteView(
     covered.filter((l) => l.ingredient !== 'fdc-174277'),
-    loaded,
     names,
     AFFINITIES,
   );
-  expect(without.needs.map((n) => n.effect)).toEqual(['salty']);
+  expect(without.needs.map((n) => n.effect)).toContain('salty');
 });
 
 test('an ingredient the table does not name is said to be unknown, not counted as bringing nothing', () => {
   const view = tasteView(
     [...owners, { ingredient: 'u-00000000-0000-0000-0000-000000000000', name: 'My paste' }],
-    loaded,
     names,
     AFFINITIES,
   );
@@ -242,37 +237,43 @@ const below = belowOf(catalogue);
 
 test('"Without meat and fish" set: no meat or fish is suggested, and what the catalogue cannot tell is left out', () => {
   const allowed = (id: string) => knownWithoutMeatAndFish(id, lookup, below);
-  const offered = (filtered: boolean) =>
-    tasteView(owners, loaded, names, AFFINITIES, filtered ? allowed : undefined).needs.flatMap(
-      (n) => n.offers.map((o) => o.ingredient),
-    );
-  // The control: without the filter the salty hint names bacon and salt pork, as the table says.
-  expect(offered(false)).toContain('fdc-168277');
-  const kept = offered(true);
+  // A pan of garlic and tomatoes pairs with anchovy; the list is cut to the salty line.
+  const gt = pan(['fdc-169230', 'Garlic'], ['fdc-group-tomatoes', 'Tomatoes']);
+  const lists = { ...NEED_LISTS, salty: ['fdc-174182', 'fdc-173468', 'fdc-174277'] };
+  const salty = (opts: { allowed?: (id: string) => boolean }) =>
+    tasteView(gt, names, AFFINITIES, { lists, ...opts })
+      .needs.find((n) => n.effect === 'salty')
+      ?.offers.map((o) => o.ingredient);
+  // The control: without the filter anchovy is offered, first, as cooks combine it with both.
+  expect(salty({})?.[0]).toBe('fdc-174182');
+  expect(salty({ allowed })).not.toContain('fdc-174182');
+  expect(salty({ allowed })).toContain('fdc-173468');
+  const kept = tasteView(owners, names, AFFINITIES, { allowed }).needs.flatMap((n) =>
+    n.offers.map((o) => o.ingredient),
+  );
   expect(kept.length).toBeGreaterThan(3);
   for (const id of kept) expect(allowed(id), id).toBe(true);
-  for (const id of ['fdc-168277', 'fdc-168287']) expect(kept).not.toContain(id);
   // Judged as the filter judges a line.
   expect(allowed('fdc-168277')).toBe(false);
   expect(allowed('fdc-group-beef')).toBe(false);
   expect(allowed('fdc-174182')).toBe(false);
   expect(allowed('fdc-167747')).toBe(true);
-  // Every suggestion the table can make is judged one way or the other, never thrown.
-  const judged = HINT_CANDIDATES.map((id) => allowed(id));
+  // Every suggestion the lists can make is judged one way or the other, never thrown.
+  const judged = Object.values(NEED_LISTS).flatMap((ids) => ids.map((id) => allowed(id)));
   expect(judged.some(Boolean) && judged.some((j) => !j)).toBe(true);
 });
 
 test('the words, in English and German', () => {
   const need = (strings: typeof stringsEn, effect: 'sour' | 'umami') => {
     const t = strings.taste;
-    const { none, when } = t.words[effect];
-    return t.hint(none, when, `lime, rice vinegar ${t.or} yogurt`);
+    const { ask, add } = t.words[effect];
+    return t.hint(ask, add, `lime, rice vinegar ${t.or} yogurt`);
   };
   expect(need(stringsEn, 'sour')).toBe(
-    'Nothing sour yet. If it tastes flat or heavy, try lime, rice vinegar or yogurt.',
+    'Flat or heavy? Add something sour: lime, rice vinegar or yogurt.',
   );
   expect(need(stringsDe, 'umami')).toBe(
-    'Noch nichts Herzhaftes (Umami). Wenn es dünn schmeckt, probiere lime, rice vinegar oder yogurt.',
+    'Dünn? Probiere etwas Herzhaftes: lime, rice vinegar oder yogurt.',
   );
   expect(stringsEn.taste.offer('lime', 'carrot, coconut oil')).toBe(
     'lime (goes with carrot, coconut oil)',
@@ -282,4 +283,26 @@ test('the words, in English and German', () => {
   expect(stringsEn.taste.basis).toContain('written by an AI model');
   expect(stringsDe.taste.basis).toContain('KI-Modell');
   expect(stringsEn.taste.unknown('My paste')).toContain('My paste');
+});
+
+test('the curated lists of what a pan may still need: every taste, catalogue ingredients, no repeats', () => {
+  for (const effect of [
+    'sour',
+    'salty',
+    'umami',
+    'fresh',
+    'fat',
+    'sweet',
+    'hot',
+    'crunchy',
+  ] as const) {
+    const ids = NEED_LISTS[effect];
+    expect(ids.length, effect).toBeGreaterThanOrEqual(6);
+    expect(new Set(ids).size, effect).toBe(ids.length);
+    for (const id of ids) expect(byId.has(id), `${effect}: ${id}`).toBe(true);
+  }
+  const header = read('../data/taste-needs.json') as { basis: string; written: string };
+  expect(header.written).toBe('2026-12-20');
+  expect(header.basis).toContain('written by an AI model');
+  expect(header.basis).toContain('checked by no cook');
 });

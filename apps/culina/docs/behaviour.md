@@ -822,6 +822,36 @@ numbers wrap inside their cell and nothing scrolls sideways (tested at 360 px
 with the longest ingredient name, three levels of nesting and 9-digit
 entries). Every link, button and field is at least 44 x 44 px.
 
+## The cooking mode (2026-12-20)
+
+`#/classic/<id>/cook`, `#/dishes/<id>/cook`, `#/components/<id>/cook` (`src/screens/component-cook.ts`
+with `cook-ready.ts`, `cook-step.ts`, `cook-timers.ts`, `cook-rescue.ts`).
+
+- **Get ready** comes before step 1 (once per visit; Back on step 1 returns to it): every
+  ingredient with its amount for the chosen portions, grouped by component, a tick box each
+  (session state only: never stored, never written to the stock), the total of the timed
+  steps, and "Start cooking". A dish with no steps skips it.
+- **A step** shows its text as the largest text, then "You use" (compact, amounts follow the
+  portions), time and temperature, the timer, handling rules, and last the technique note
+  behind one closed line "Learn: <technique>". Today's learning point line stays under it.
+- **Timers**: a step with a time has "Start timer: <time>" (a range runs for its lower end).
+  The countdown is computed from an end time (`cooking/timers.ts`, pure, injected clock), so
+  a throttled tab stays right. Several may run; those of other steps show in a bar under the
+  progress and a tap returns to their step; pause, resume, cancel. **Timers run app-wide**:
+  they live in the app's timer store (`cooking/timer-store.ts`) and the shell ticks them
+  (`shell/timer-alerts.ts`), so one that ends on Whole recipe, Today or a technique page rings
+  there and then: a banner above the screen (the frame's slim banner, `role="alert"`) names the
+  dish and the step ("<dish>: the timer of step 8 is done."), "To the step" goes back to that
+  step on its cooking screen and "OK" dismisses it; where the browser allows without a prompt,
+  vibration and three beeps (Web Audio, no asset; the audio context is made on the tap that
+  starts a timer) ring once per timer. Timers live in memory only, for the session: a reload or
+  closing the app drops them, and a tab the browser suspended rings when it comes back to the
+  front (the end time is kept, not a count of ticks).
+- **Something off?** on every screen of the mode opens a sheet with eleven cases and two or
+  three lines each ([rescue](rescue.md)).
+- Pinned by `test/cook-timers.test.ts`, `test/timer-store.test.ts`, `test/ticker.test.ts`,
+  `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
+
 ## The date a dish was cooked
 
 Built on 2026-11-24 under the owner's answer of 2026-11-23 ("the notebook
@@ -1113,7 +1143,10 @@ roles remain derived on the dish screen. **Test:** `test/notebook.test.ts`,
   own table (`data/affinities.json`, `src/pairing/affinity.ts`; written by
   an AI model, which the section says), there at once without a fetch; then
   **From the flavour data**, the computed offers described next, without
-  what stands above. From the first filling
+  what stands above. Since 2026-12-20 both parts come from one ranking,
+  `goesWith` (`src/pairing/goes-with.ts`): the bands of Cooking now
+  (`fitView`); strong and some fit are "Proven together", maybe is "From
+  the flavour data", on the dish page and here alike. From the first filling
   on it offers up to eight ingredients of the catalogue that stand out
   with what the draft holds: the ingredients that fill a slot and the
   ingredients of the components that fill one, through the components
@@ -1470,6 +1503,30 @@ derived from the steps and the skill state ([data model](data-model.md#skill-sta
   reader, or an own dish (the screen is the same code as the shipped dish's;
   its steps carry the technique as in the existing own-dish checks).
 
+## Skills: the learning path (2026-12-20)
+
+`#/techniques` is the **Skills** screen, under Mine, with the way back to Mine
+in the header ("Back to Mine"), as the Ratios ("Tools") list has; Stock keeps
+its way back to Today. It replaces the plain list of the technique pages below
+([learning path](skills-path.md)).
+
+- **Stages**, a handful a home cook understands, each a heading with a quiet
+  progress ("3 of 7"): Knife and prep; Heat: searing, frying, sautéing; Wet
+  cooking: boiling, braising; Sauces and emulsions; Doughs and baking. Every
+  shipped technique is in one of them (`src/skills/stages.ts`, a test).
+- **A skill row** (a link to its page): the name and where the cook stands:
+  Learned (marked), "Practised in n dishes" (the cook cooked n dishes whose
+  steps use it, derived from the kept cooked days, each dish once) or New.
+- **Next:** the first skill, in the order of the path, that is not learned and
+  that no cooked dish has used; failing that, the first not learned. Under it
+  "Next · Practise with:" and up to three dishes, quick ones first, then those
+  never cooked. Dishes marked "Not for me", and with "Without meat and fish"
+  on every dish not known to be without, are never offered
+  (`src/dishes/offered.ts`); a skill no offered dish uses is passed over.
+  None when everything is learned. No points, no streaks, no badges.
+- **Today** has one quiet line under the ideas: "Skill to practise next:
+  Searing · try <dish>" (one link, to the dish), hidden when there is none.
+
 ## Technique pages
 
 Built on 2026-12-03 (issue 72, [frameworks](decisions/frameworks.md), point 5).
@@ -1665,26 +1722,29 @@ Since 2026-12-02 (issue 21). The table and its rules: [taste effects](taste-effe
   editor, under the slots and above "Goes with", for the ingredients the draft
   holds (a component's lines count). `src/screens/editor/taste-needs.ts`,
   `src/taste/view.ts`.
-- **One sentence per effect nothing brings**, of sour, salty, savoury (umami) and
-  fresh, in that order: "Nothing sour yet. If it tastes flat or heavy, try
-  Yogurt (goes with Mushrooms, Onions) or …" ("Noch nichts Saures. Wenn es flach
-  oder schwer schmeckt, probiere …"). At most three offers, each with up to
-  three of the draft's ingredients it goes with, the project's own pairs first.
-  Where no ingredient fits: "Nothing sour yet. Nothing in the table fits what is
-  in the pan."
+- **One line per taste nothing brings (changed 2026-12-20)**: of sour, salty,
+  savoury, fresh, rich (fat), sweet, hot and crunchy, in that order, the first
+  four only: "Flat or heavy? Add something sour: Lemon juice (goes with
+  Carrots, Mushrooms, Onions), Vinegar or Tomatoes." ("Flach oder schwer?
+  Probiere etwas Saures: …"). The offers come from a short curated list per
+  taste (`data/taste-needs.json`, [kitchen affinities](kitchen-affinities.md#what-it-may-still-need)),
+  at most three, each with up to three of the draft's ingredients cooks
+  combine it with; **ranked** by (a) what is in the staples (salt in the
+  cupboard first), (b) how many of the pan's ingredients cooks combine it with,
+  (c) the order of the list. Flavour data plays no part. Where nothing
+  qualifies: "Flat or heavy? Add something sour."
 - **Presence only**: an ingredient brings an effect at the level `low` or `high`,
   and either covers it; the line under the hints says that the table knows what
   an ingredient brings, not how much of it is in the pan.
 - **Nothing is wrong and nothing must be added**: the wording is a condition and
   a try. No hint adds a slot; text only.
-- **All four there**: "Something sour, salty, savoury and fresh is already in
-  it." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the flavour data and the catalogue are loaded: "Loading the flavour
-  data…"; when it cannot be: "… nothing can be suggested."
+- **All eight there**: "It has something sour, salty, savoury, fresh, rich, sweet,
+  hot and crunchy." An empty draft: "Add an ingredient and it says here what its taste may still want." Until the catalogue is loaded: "Loading the flavour data…" (the flavour data itself is no longer read here).
 - **An ingredient the table does not name** (an ingredient of one's own without a
   parent in the catalogue) is said, "Not in the table, so not counted: …", and is
   never taken for an ingredient that brings nothing.
 - **"Without meat and fish"** (the one filter kept on the device) holds here: with
-  it set, only ingredients known to be without meat and fish are suggested,
+  it set, only ingredients known to be without meat and fish are suggested (anchovy and stock are left out of the salty line),
   judged as the filter judges a line of a dish; one the catalogue cannot place is
   left out, and a line says so.
 - **Measured foods** (since 2026-12-08, issue 112): where a food of the pan or an
@@ -2817,6 +2877,64 @@ uses <ingredient>" only.
   local notebook. No "add to list": shopping lists are the planned sister
   app's.
 
+## Choosing: the walk, the main idea, the cravings (2026-12-20)
+
+Package 3 of [useful first](decisions/useful-first.md); it replaces the
+three-row draw described under "Today's ideas" below (its reasons stay).
+
+- **One walk over every dish** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
+  eligible dish is in one order: proven, new but close and in season take
+  turns, then never-cooked dishes ("Not cooked yet"), then dishes cooked
+  before ("Cooked last week"). Inside a rank the order is seeded by the day and
+  a cycle counter, and spread over the cuisines (round robin), so a first
+  start with no history gives in season first, then a mix of cuisines. "Not
+  for me" dishes are never in it; the filter ("Without meat and fish", others
+  from Dishes) narrows it; a shipped dish and its copy are one. The walk wraps
+  into the next cycle (new seed) only after every dish was shown; a page that crosses the wrap skips a dish it
+  already shows, so two or three dishes never stand twice on one screen.
+- **Today** shows the chips, the **main idea** (large card: kind, name, course
+  and cuisine, one reason line, "Cook this" opening the dish, "Something else"
+  stepping one place on at once) and the next two as rows; "Other ideas" steps
+  three. The place is kept until the page closes, reset on a chip change.
+- **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over
+  the time band, the dish characters and courses): Quick (time band quick,
+  [time of a dish](dish-times.md)), Cosy (creamy, rich, braised), Fresh
+  (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
+  Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
+  some dish fits it. The chips are one row that scrolls sideways inside
+  itself (the page does not; a focused chip scrolls into view), so the main
+  idea stays whole above the bottom bar at 360 x 720. **No "Pasta & rice"**: the data has no pasta or rice
+  character. Dish rows, idea cards and the dish page say the time band; the
+  Dishes filter has "Quick". "Without meat" is the one kept
+  filter setting, shown as a chip; a change redraws the ideas at once (and a
+  change in another tab, `storage` event). Several chips combine (all must
+  fit); when none does, one line says so and the nearest dishes (fit one,
+  the most first) are the ideas, never an empty screen.
+- **"I have …"**: the entry to Cooking now is the one clear second action under
+  the ideas. On Cooking now, **"This can become"** is the first block of the
+  result: up to five dishes (own and shipped) with a line that is a pan
+  ingredient, a group above it or a member below (`src/dishes/become.ts`).
+  Lines the kitchen has anyway (the staples, or their preselection before
+  they are set up, and kitchen water) and a seasoning or garnish the pan does
+  not name (offer role spice or finish: parsley, lemon juice) count for neither
+  side; of the rest
+  the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
+  offer a pot roast. Ranked by the share of the dish covered times the share
+  of the pan used. Dishes marked "Not for me" (the own copy and its shipped
+  dish are one) are left out, and with "Without meat and fish" on every dish
+  not known to be without (`src/dishes/offered.ts`).
+  The pairing bands are unchanged.
+- **After "Good"**: the dish page shows "Last time: <note>" above the
+  ingredients and one line "Next time, change one thing": for a frame, change
+  a filling; for a dish with a swappable slot, swap one ingredient; else the
+  closest dish by "Dishes like this" as a link; otherwise nothing
+  (`src/dishes/next-time.ts`, `src/screens/dish-learn.ts`).
+- Pinned by `test/cook-ideas.test.ts`, `test/next-time-become.test.ts`,
+  `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not proved: that every dish is
+  reached on the real content (unit test only), a real clock, which dishes a chip
+  finds on the real content, the verdict line refreshing without a redraw of
+  the dish page.
+
 ## Today's ideas
 
 Since 2026-12-02 (issue 23; [daily flow](decisions/daily-flow.md)). At the top
@@ -2914,21 +3032,31 @@ Linux app (issue 25).
   and no buttons. No text field is focused when the screen opens, and a tap
   on a row of the list does not open the keyboard (the focus moves to the
   heading "In the pan").
-- **What fits.** Under the search field, every ingredient of the catalogue
-  and of the notebook that is not in the pan, ranked by `fitView`
-  ([engine rules](engine-rules.md#pairing-fit-in-bands), issue 18): the
-  name, the band in words (**Strong fit**, **Some fit**, **Little fit**,
-  **No data**; German "Passt gut", "Passt etwas", "Passt wenig", "Keine
-  Daten"), "goes with Carrots, Onions" (up to three of the pan's
-  ingredients, the strongest first; a little fit may name none) and, where
-  the project's own table of pairs ([affinities](decisions/own-recipes.md))
-  has the pair, "✓ Proven together with Onions"; then when it goes into the
-  pan, as in the dish editor's "Goes with" ([add stages](add-stages.md#what-the-app-shows):
-  "At the start, with the onions", with the table's hint; nothing where the
-  table has no stage). The score is never shown.
-  The list is drawn again on every change of the pan. An ingredient that
-  stands for an ingredient in the pan, or for a group of one, is left out,
-  also while the data loads or when it did not load (`outsidePan`).
+- **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
+  Under the search field, after "This can become", every ingredient of the
+  catalogue and of the notebook that is not in the pan, ranked by `fitView`
+  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown in
+  sections, each with its heading and at most eight rows and a "Show N more"
+  (40 at a time): **Strong fit** (what cooks combine with several of the
+  pan's ingredients, or with the one, for a pan of one), **Good fit** (with
+  one), **Might work** (only shared flavour compounds, FlavorDB, from the
+  `FIT_SOME` score) and **Everything else** (little fit and no data, in the
+  order given). The project's own table decides first, the flavour data only
+  breaks a tie and gives the weaker last band: never "Strong fit" on
+  FlavorDB alone. German "Passt sehr gut", "Passt gut", "Könnte passen",
+  "Alles andere". A row says "goes with Carrots, Onions" (the pan's
+  ingredients the table pairs it with; for "Might work" "shares flavour with
+  …") and when it goes into the pan, as in the dish editor's "Goes with"
+  ([add stages](add-stages.md#what-the-app-shows): "At the start, with the
+  onions"; nothing where the table has no stage). The score is never shown.
+  Of a group the table names ("Peppers, hot chili") only the group is listed,
+  not its red, green and sun-dried kinds (`onePerFamily`; a search finds
+  each). The list is drawn again on every change of the pan, and ranks by the
+  table at once, before the flavour data has come in (and without it when it
+  did not load). An ingredient that stands for an ingredient in the pan, or
+  for a group of one, is left out (`outsidePan`).
+  The screen reads, top to bottom: the pan, the search, "This can become",
+  "What fits", then the folded "What it may still need" (below).
 - **One row per flavour entity.** The catalogue has 780 entries and the data
   one entity for, say, twenty kinds of milk; ranked one by one they would
   fill the first pages with one fit. The list shows the entry that names its
@@ -2942,19 +3070,15 @@ Linux app (issue 25).
   or one the data does not know, the list holds every entry by name.
   The ranking itself (`fitView`) is over every entry. Decided by the agent,
   not by the owner: the issue says "every catalogue ingredient ranked".
-- **No data comes last.** The ingredients the flavour data cannot speak for
-  (no link, or too few molecules) stand after all the ranked ones, under
-  the heading "No flavour data" with "The data cannot say how these fit."
-  (no data is never a poor fit). While the pan is empty nothing can be ranked: the
-  list is by name, without bands, with a line that says so. While the data
-  loads, or when it did not, or when it knows nothing of the pan, a quiet
-  line says so and the list is by name.
-- **Paged.** The first 40 rows are shown, "Show 40 more" adds the next ones;
-  a search shows its matches the same way.
+- **Without a ranking.** While the pan is empty nothing can be ranked: the
+  list is by name, without sections, with a line that says so ("Show 40 more"
+  pages it). With a pan nothing in the data knows, a quiet line says so and
+  the list is by name too. While the flavour data loads, or when it did not,
+  a quiet line says so; the table's rows are there already.
 - **Search in the list.** One search field ("Search an ingredient") filters
   the list by every name, English and German and the aliases
   (`matchesAnyName`, `src/shared/names.ts`; "kase" finds "Käse"). A found
-  ingredient keeps its band and reason, so "ginger" shows at once how well
+  ingredient keeps its section and reason, so "ginger" shows at once how well
   it fits; when it was found through a name other than the shown one, the
   row says "also called …". A tap on a row adds the ingredient to the pan.
   Nothing found: "No ingredient has that name."
@@ -3061,8 +3185,10 @@ view logic is in `src/classics/` (no DOM), the screens in
   quarter or half, no exact count) and for a spoon or cup the source wrote (that
   measure to a quarter, "½ tbsp"; [amounts as a cook writes them](#components)).
   A range is shown as "100 ml to 150 ml" (the
-  source's range, not the middle the engine uses for copies); a settled line is
-  marked "settled by us".
+  source's range, not the middle the engine uses for copies); a settled amount
+  carries a quiet star (a screen reader hears "amount set by us, see About
+  this recipe"), and "About this recipe" says what the star means. The words
+  are no longer in the row (useful first); the native app still shows them.
 - **What a line shows and what is behind the Source tap.** Running text is
   what helps the cook: the name, the amount, the line's cooking `note`
   ("Boiled potatoes, cut into slices."), "optional" and the settled mark. **A
@@ -3340,6 +3466,42 @@ kept in `localStorage` (`culina.lang`) like the theme. English is canonical, Ger
   classics flow at 360 x 720 (no horizontal scroll, targets at least 44 x 44, navigation labels
   inside their entries, no console error), chooses English again, and repeats the walk with the
   browser locale `de` and the setting on Follow device.
+
+# Today, Dishes, Mine (2026-12-20)
+
+[Decision](decisions/useful-first.md). This section replaces the three
+destinations Cook, Notebook, Ratios described below and in
+[Cook](#cook); the rest of those sections still holds for what the
+screens do.
+
+- **Three destinations** (`NAV_ENTRIES`: `today`, `dishes`, `mine`; German
+  Heute, Gerichte, Meins). **Today** is `#/cook`: "Cooking now", the way to
+  the stock, the staples offer, the ideas, "Start from one ingredient" and
+  the link "All dishes". **Dishes** is the new route `#/browse`: the one
+  list with search and filter (`src/screens/cook/browse-screen.ts`, the
+  list that was the lower half of Cook). **Mine** opens the notebook's
+  Components; its tabs are Components, My dishes and Variety, and under
+  them three quiet links: Techniques, Stock, Tools (the ratios).
+- **Old addresses keep working.** `#/start` and an unknown hash open
+  Today; `#/classics[/<country>]` and `#/cook/use-up` are replaced by
+  `#/browse` with the stored filter or order set (no new history entry);
+  `#/ratios`, `#/techniques`, `#/stock` stay routes, shown under Mine.
+  A dish screen keeps the destination it was opened from; opened by
+  address a shipped dish is under Dishes, an own dish under Mine; history
+  entries of an older version (Cook, Notebook, Ratios) map to Dishes and
+  Mine.
+- **Provenance one tap down.** Idea cards and dish rows say what a cook
+  chooses by (course, cuisine, the reason, own dishes marked "My dish");
+  not "Shipped" and not "The app's judgement". A dish page ends with one
+  closed disclosure "About this recipe": where the dish comes from, whose
+  judgement the season line is, what the star is for, and the source with
+  licence, checks and remarks. The original name is shown only where it
+  differs from the title; the header title takes two lines at most.
+  **Tests:** `test/router-cook.test.ts`, `e2e/navigation.mjs`,
+  `e2e/classics.mjs`, `e2e/cook-ideas.mjs`, `e2e/dish-page.mjs`,
+  `e2e/dish-season.mjs`. **Not proven:** the time band on a card (the
+  dishes carry no time yet); a real phone; the ideas on Today do not
+  react to a filter set on Dishes until Today is opened again.
 
 # Navigation
 

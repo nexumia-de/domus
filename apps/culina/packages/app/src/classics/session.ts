@@ -19,3 +19,24 @@ export const stepOf = (id: string): number => steps.get(id) ?? 0;
 export const setStep = (id: string, step: number): void => {
   steps.set(id, step);
 };
+
+const started = new Set<string>();
+
+/** True once the cook left "Get ready" for the steps (or is past the first step); in memory only. */
+export const startedOf = (id: string): boolean => started.has(id) || stepOf(id) > 0;
+export const setStarted = (id: string, value: boolean): void => {
+  if (value) started.add(id);
+  else started.delete(id);
+};
+
+const ticks = new Map<string, Set<string>>();
+
+/** What the cook ticked off in "Get ready"; in memory only, never stored and never in the stock. */
+export const ticksOf = (id: string): Set<string> => {
+  let set = ticks.get(id);
+  if (set === undefined) {
+    set = new Set();
+    ticks.set(id, set);
+  }
+  return set;
+};

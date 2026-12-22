@@ -215,7 +215,7 @@ describe('the routes of the classics', () => {
     expect(actionFromHash('#/classic/example-pan-dish')).toBeUndefined();
     expect(hashFor('classic', 'example-pan-dish', 'cook')).toBe('#/classic/example-pan-dish/cook');
     expect(hashFor('classics', 'de')).toBe('#/classics/de');
-    expect(navEntryFor('classics')).toBe('notebook');
-    expect(navEntryFor('classic', 'example-pan-dish')).toBe('cook');
+    expect(navEntryFor('classics')).toBe('dishes');
+    expect(navEntryFor('classic', 'example-pan-dish')).toBe('dishes');
   });
 });

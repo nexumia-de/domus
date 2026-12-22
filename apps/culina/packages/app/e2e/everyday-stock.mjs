@@ -99,8 +99,8 @@ export const everydayStock = async (browser, server) => {
   // finder gave per entry, the egg group counting for the egg, are on "What uses <ingredient>" and
   // in test/finder-everyday-stock.test.ts; Cook's list shows dishes, not those reasons:
   // docs/decisions/cook-screen.md.)
-  await page.goto(`${origin}/${query}#/cook`);
-  await page.getByRole('heading', { level: 1, name: 'Kochen' }).waitFor();
+  await page.goto(`${origin}/${query}#/browse`);
+  await page.getByRole('heading', { level: 1, name: 'Gerichte' }).waitFor();
   await page.locator('.dish-row').first().waitFor();
   await inSheet(page, () => page.getByLabel('Nur mit dem, was da ist').check());
   await page.locator('.dish-row-shipped').first().waitFor();

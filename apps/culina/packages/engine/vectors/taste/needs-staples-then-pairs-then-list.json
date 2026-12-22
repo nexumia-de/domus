@@ -1,0 +1,187 @@
+{
+  "id": "needs-staples-then-pairs-then-list",
+  "description": "The pan holds carrot, mushroom, onion and coconut oil: sweet, umami and fat are covered. Sour, salty, fresh, hot and crunchy are not; the first four in the order of the tastes are told (sour, salty, fresh, hot). An offer is ranked staple first, then by how many of the pan's ingredients cooks combine it with (more first), then in the order of the list; at most three (lime juice, with the same pairs as lemon, comes after it by the order of the list and before yogurt, which has none).",
+  "inputs": {
+    "kind": "taste_needs",
+    "table": {
+      "carrot": {
+        "effects": {
+          "sweet": "low"
+        }
+      },
+      "mushroom": {
+        "effects": {
+          "umami": "high"
+        }
+      },
+      "onion": {
+        "effects": {
+          "sweet": "low",
+          "umami": "low"
+        }
+      },
+      "oil": {
+        "effects": {
+          "fat": "high"
+        }
+      },
+      "lime": {
+        "effects": {
+          "sour": "high",
+          "fresh": "high"
+        }
+      },
+      "salt": {
+        "effects": {
+          "salty": "high"
+        }
+      }
+    },
+    "parents": {
+      "baby-carrot": "carrot",
+      "coconut-oil": "oil",
+      "lime-juice": "lime"
+    },
+    "ids": ["baby-carrot", "mushroom", "onion", "coconut-oil"],
+    "lists": {
+      "sour": [
+        {
+          "key": "yogurt",
+          "staple": false,
+          "pairs": 0
+        },
+        {
+          "key": "vinegar",
+          "staple": true,
+          "pairs": 0
+        },
+        {
+          "key": "lemon",
+          "staple": false,
+          "pairs": 3
+        },
+        {
+          "key": "lime-juice",
+          "staple": false,
+          "pairs": 3
+        }
+      ],
+      "salty": [
+        {
+          "key": "parmesan",
+          "staple": false,
+          "pairs": 1
+        },
+        {
+          "key": "salt",
+          "staple": true,
+          "pairs": 0
+        },
+        {
+          "key": "soy",
+          "staple": false,
+          "pairs": 4
+        },
+        {
+          "key": "miso",
+          "staple": false,
+          "pairs": 0
+        }
+      ],
+      "umami": [],
+      "fresh": [
+        {
+          "key": "parsley",
+          "staple": false,
+          "pairs": 2
+        },
+        {
+          "key": "coriander",
+          "staple": false,
+          "pairs": 2
+        }
+      ],
+      "fat": [],
+      "sweet": [],
+      "hot": [
+        {
+          "key": "chili",
+          "staple": false,
+          "pairs": 1
+        }
+      ],
+      "crunchy": []
+    }
+  },
+  "expected": {
+    "needs": [
+      {
+        "effect": "sour",
+        "offers": [
+          {
+            "key": "vinegar",
+            "staple": true,
+            "pairs": 0
+          },
+          {
+            "key": "lemon",
+            "staple": false,
+            "pairs": 3
+          },
+          {
+            "key": "lime-juice",
+            "staple": false,
+            "pairs": 3
+          }
+        ]
+      },
+      {
+        "effect": "salty",
+        "offers": [
+          {
+            "key": "salt",
+            "staple": true,
+            "pairs": 0
+          },
+          {
+            "key": "soy",
+            "staple": false,
+            "pairs": 4
+          },
+          {
+            "key": "parmesan",
+            "staple": false,
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "effect": "fresh",
+        "offers": [
+          {
+            "key": "parsley",
+            "staple": false,
+            "pairs": 2
+          },
+          {
+            "key": "coriander",
+            "staple": false,
+            "pairs": 2
+          }
+        ]
+      },
+      {
+        "effect": "hot",
+        "offers": [
+          {
+            "key": "chili",
+            "staple": false,
+            "pairs": 1
+          }
+        ]
+      }
+    ]
+  },
+  "tolerance": 0,
+  "source": "The project's own rule, written by an AI model (docs/taste-effects.md); no external source."
+}

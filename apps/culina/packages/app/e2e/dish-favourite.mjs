@@ -82,7 +82,7 @@ export const dishFavourite = async (browser, server) => {
       );
 
     // Cook with no favourite: the order says it is by name.
-    await go(page, origin, 'cook');
+    await go(page, origin, 'browse');
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
       (await page.locator('.cook-no-favourites').count()) === 0,
@@ -161,7 +161,7 @@ export const dishFavourite = async (browser, server) => {
     );
 
     // Cook: "Favourites only" and "Favourites first".
-    await go(page, origin, 'cook');
+    await go(page, origin, 'browse');
     await page.locator('.dish-rows .entry-name').first().waitFor();
     const total = await rowCount(page);
     await openFilter(page);
@@ -198,7 +198,7 @@ export const dishFavourite = async (browser, server) => {
       `${label}: "${t.first}" puts the three favourites first (${metaOfFirst.join(' | ')})`,
     );
     await layout(page, `${label}, Cook, favourites first`);
-    await go(page, origin, 'cook');
+    await go(page, origin, 'browse');
     await page.locator('.dish-rows .entry-name').first().waitFor();
     check(
       (await page.getByLabel(t.order, { exact: true }).inputValue()) === 'favourites',

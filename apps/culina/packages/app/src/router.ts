@@ -18,6 +18,7 @@ export const ROUTES = [
   'components',
   'dishes',
   'cook',
+  'browse',
   'stock',
   'settings',
 ] as const;
@@ -26,20 +27,20 @@ export type Route = (typeof ROUTES)[number];
 export const DEFAULT_ROUTE: Route = 'cook';
 
 /**
- * The three destinations of the navigation (docs/decisions/cook-screen.md). Settings is not one of
- * them: it is the gear in the header (and the last entry of the side rail). The one list of dishes,
- * the stock screens and the finder from one ingredient belong to Cook, the components and the
- * Notebook's lists to the Notebook. A dish screen (own or shipped, with its cooking mode) keeps the
+ * The three destinations of the navigation (docs/decisions/useful-first.md): Today (the ideas, the
+ * finder, "Cooking now"), Dishes (the one list) and Mine (the notebook: components, dishes, variety,
+ * techniques, stock, ratios as tools). Settings is not one of them: it is the gear in the header
+ * (and the last entry of the side rail). A dish screen (own or shipped, with its cooking mode) keeps the
  * destination it was opened from (`navEntryFor`).
  */
-export const NAV_ENTRIES = ['cook', 'notebook', 'ratios'] as const;
+export const NAV_ENTRIES = ['today', 'dishes', 'mine'] as const;
 export type NavEntry = (typeof NAV_ENTRIES)[number];
 
-/** The route a navigation entry opens; the Notebook opens on its Components section. */
+/** The route a navigation entry opens; Mine opens on the notebook's Components. */
 export const NAV_ROUTE: Record<NavEntry, Route> = {
-  cook: 'cook',
-  notebook: 'components',
-  ratios: 'ratios',
+  today: 'cook',
+  dishes: 'browse',
+  mine: 'components',
 };
 
 /** A dish screen: a shipped dish (with its cooking mode) or an own dish, by its id (edit, history, cook). */
@@ -59,19 +60,21 @@ export const navEntryFor = (
 ): NavEntry | undefined => {
   switch (route) {
     case 'cook':
+      return 'today';
+    case 'browse':
+      return 'dishes';
     case 'stock':
-      return 'cook';
-    case 'classic':
-    case 'dishes':
-      if (!isDishScreen(route, param)) return 'notebook';
-      return openedFrom ?? (route === 'classic' ? 'cook' : 'notebook');
-    case 'classics':
-    case 'components':
-    case 'variety':
-      return 'notebook';
     case 'ratios':
     case 'techniques':
-      return 'ratios';
+    case 'components':
+    case 'variety':
+      return 'mine';
+    case 'classic':
+    case 'dishes':
+      if (!isDishScreen(route, param)) return 'mine';
+      return openedFrom ?? (route === 'classic' ? 'dishes' : 'mine');
+    case 'classics':
+      return 'dishes';
     case 'settings':
       return undefined;
   }

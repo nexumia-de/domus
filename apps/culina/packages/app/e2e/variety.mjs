@@ -30,7 +30,7 @@ const TEXT = {
     fr: 'French',
     us: 'American',
     sear: 'Searing',
-    notebook: 'Notebook',
+    notebook: 'Mine',
     components: 'Components',
     burger: 'Burgers with coleslaw and barbecue sauce',
     cuisineHeading: 'Cuisines',
@@ -52,7 +52,7 @@ const TEXT = {
     fr: 'Französische Küche',
     us: 'Amerikanische Küche',
     sear: 'Scharf anbraten',
-    notebook: 'Notizbuch',
+    notebook: 'Meins',
     components: 'Komponenten',
     burger: 'Burger mit Krautsalat und Barbecuesauce',
     cuisineHeading: 'Küchen',
@@ -216,9 +216,9 @@ export const variety = async (browser, server) => {
     check(
       JSON.stringify(await links(page)) ===
         JSON.stringify([
-          ['cuisines', 'us', '#/cook'],
-          ['cuisines', 'de', '#/cook'],
-          ['cuisines', 'fr', '#/cook'],
+          ['cuisines', 'us', '#/browse'],
+          ['cuisines', 'de', '#/browse'],
+          ['cuisines', 'fr', '#/browse'],
           ['frames', 'burger-plate', '#/classic/burger-plate'],
           ['techniques', 'simmer', '#/techniques/simmer'],
           ['techniques', 'marinate', '#/techniques/marinate'],
@@ -238,7 +238,7 @@ export const variety = async (browser, server) => {
     await page.locator('a.variety-row[data-id="de"]').click();
     await page.getByRole('heading', { level: 1 }).waitFor();
     check(
-      page.url().endsWith('#/cook') &&
+      page.url().endsWith('#/browse') &&
         (await page.evaluate(() => localStorage.getItem('culina.dishes'))) ===
           JSON.stringify({ cuisine: 'de' }),
       `${label}: a cuisine opens Cook under that cuisine (${page.url()})`,

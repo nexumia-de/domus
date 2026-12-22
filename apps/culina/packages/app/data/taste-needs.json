@@ -1,0 +1,84 @@
+{
+  "format": "culina-taste-needs",
+  "formatVersion": 1,
+  "written": "2026-12-20",
+  "basis": "What a cook would reach for when a pan lacks a taste: a short list per taste, written by an AI model as the project's own judgement from general cooking knowledge, from no source, checked by no cook (docs/taste-effects.md, docs/kitchen-affinities.md). The order is the order of preference when nothing else decides.",
+  "licence": "AGPL-3.0-or-later, as the project",
+  "lists": {
+    "sour": [
+      "fdc-167747",
+      "fdc-168156",
+      "fdc-group-vinegar",
+      "fdc-group-yogurt",
+      "fdc-group-tomatoes",
+      "fdc-group-cream-sour"
+    ],
+    "salty": [
+      "fdc-173468",
+      "fdc-174277",
+      "fdc-group-cheese-parmesan",
+      "fdc-172442",
+      "fdc-174182",
+      "fdc-group-soup-stock",
+      "fdc-173420",
+      "fdc-169094",
+      "fdc-172238"
+    ],
+    "umami": [
+      "fdc-174277",
+      "fdc-172442",
+      "fdc-group-cheese-parmesan",
+      "fdc-170459",
+      "fdc-group-mushrooms",
+      "fdc-174182",
+      "fdc-group-soup-stock"
+    ],
+    "fresh": [
+      "fdc-170416",
+      "fdc-169997",
+      "fdc-group-spearmint",
+      "fdc-172232",
+      "fdc-172233",
+      "fdc-169994",
+      "fdc-170005",
+      "fdc-167749"
+    ],
+    "fat": [
+      "fdc-171413",
+      "fdc-group-butter",
+      "fdc-170172",
+      "fdc-group-cream",
+      "fdc-171016",
+      "fdc-171705",
+      "fdc-group-seeds-sesame-butter-tahini",
+      "fdc-172470"
+    ],
+    "sweet": [
+      "fdc-169640",
+      "fdc-169661",
+      "fdc-group-sugars",
+      "fdc-170393",
+      "fdc-group-apples",
+      "fdc-168165",
+      "fdc-group-pineapple"
+    ],
+    "hot": [
+      "fdc-group-peppers-hot-chili",
+      "fdc-170932",
+      "fdc-169231",
+      "fdc-group-spices-pepper",
+      "fdc-172234",
+      "fdc-171319"
+    ],
+    "crunchy": [
+      "fdc-group-nuts",
+      "fdc-group-peanuts",
+      "fdc-170150",
+      "fdc-170556",
+      "fdc-group-bread",
+      "fdc-169276",
+      "fdc-169988",
+      "fdc-169225"
+    ]
+  }
+}

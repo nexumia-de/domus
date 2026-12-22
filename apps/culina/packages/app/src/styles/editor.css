@@ -359,7 +359,7 @@
 
 /* A checkbox whose own area is a full target; the box drawn in it has the size of the radios. The
    ticks of a step, and those of the random pick (`.tick-choices`). */
-:is(.step-uses, .tick-choices) .choice input {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input {
   display: grid;
   place-items: center;
   width: var(--target);
@@ -370,13 +370,13 @@
   appearance: none;
 }
 
-:is(.step-uses, .tick-choices) .choice input::before,
-:is(.step-uses, .tick-choices) .choice input::after {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input::before,
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input::after {
   grid-area: 1 / 1;
   content: '';
 }
 
-:is(.step-uses, .tick-choices) .choice input::before {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input::before {
   box-sizing: border-box;
   width: 1.5rem;
   height: 1.5rem;
@@ -385,12 +385,12 @@
   background: var(--surface);
 }
 
-:is(.step-uses, .tick-choices) .choice input:checked::before {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input:checked::before {
   border-color: var(--accent);
   background: var(--accent);
 }
 
-:is(.step-uses, .tick-choices) .choice input:checked::after {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice input:checked::after {
   width: 0.4rem;
   height: 0.8rem;
   border: solid var(--on-accent);
@@ -398,17 +398,17 @@
   transform: translateY(-0.1rem) rotate(45deg);
 }
 
-:is(.step-uses, .tick-choices) .choice {
+:is(.step-uses, .tick-choices, .cook-ready-line) .choice {
   gap: var(--sp-1);
 }
 
 @media (forced-colors: active) {
-  :is(.step-uses, .tick-choices) .choice input {
+  :is(.step-uses, .tick-choices, .cook-ready-line) .choice input {
     appearance: auto;
   }
 
-  :is(.step-uses, .tick-choices) .choice input::before,
-  :is(.step-uses, .tick-choices) .choice input::after {
+  :is(.step-uses, .tick-choices, .cook-ready-line) .choice input::before,
+  :is(.step-uses, .tick-choices, .cook-ready-line) .choice input::after {
     content: none;
   }
 }

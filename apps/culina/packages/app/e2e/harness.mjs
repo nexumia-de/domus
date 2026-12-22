@@ -107,3 +107,23 @@ export const inSheet = async (page, work) => {
   await work();
   await closeSheet(page);
 };
+
+/**
+ * Leaves "Get ready" of the cooking mode for step 1: clicks "Start cooking" where the screen shows
+ * it, and waits for the first step; a screen already at a step is left as it is.
+ */
+export const startCooking = async (page) => {
+  const start = page.locator('.cook-ready-start');
+  const step = page.locator('.cook-step, .cook-step-heading').first();
+  await start.or(step).first().waitFor();
+  if (await start.isVisible()) {
+    await start.click();
+    await page.locator('.cook-step').first().waitFor();
+  }
+};
+
+/** Opens the closed "Learn: ..." line of the cooking step, where it is closed (the note is behind it). */
+export const openLearn = async (page) => {
+  const closed = page.locator('.cook-learn:not([open]) > summary');
+  for (let i = await closed.count(); i > 0; i -= 1) await closed.first().click();
+};

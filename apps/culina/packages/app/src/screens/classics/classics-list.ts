@@ -6,17 +6,17 @@
 import { keepDishFilter } from '../../browse/filter';
 import { classicsFilter } from '../../browse/list-view';
 import { hashFor, type Route } from '../../router';
-import { cookListScreen } from '../cook/cook-list';
+import { browseScreen } from '../cook/browse-screen';
 
 /** For an address of the classics: stores its filter and gives the address of the list. */
 export const classicsRedirect = (route: Route, param: string | undefined): string | undefined => {
   if (route !== 'classics') return undefined;
   keepDishFilter(classicsFilter(param));
-  return hashFor('cook');
+  return hashFor('browse');
 };
 
 /** Only reached without the router's redirect: the same filter, and the list of dishes. */
 export const classicsScreen = (param?: string): HTMLElement => {
   keepDishFilter(classicsFilter(param));
-  return cookListScreen();
+  return browseScreen();
 };

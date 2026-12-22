@@ -59,8 +59,13 @@ export interface DishPairing {
   flavours: string[];
 }
 
-/** How well an ingredient fits with what is in the pan, in words; the score is not shown. */
-export type FitBand = 'strong' | 'some' | 'little' | 'none';
+/**
+ * How well an ingredient fits with what is in the pan, in words; the score is not shown. `strong`
+ * and `some`: the caller's own table of kitchen affinities pairs it with several / one of the pan's
+ * ingredients. `maybe` and `little`: only shared flavour molecules say so (from `FIT_SOME` on /
+ * below it). `none`: neither can speak for it.
+ */
+export type FitBand = 'strong' | 'some' | 'maybe' | 'little' | 'none';
 
 /** An ingredient as the caller knows it (its key) and the entity it stands for, if any. */
 export interface FitItem {
@@ -73,7 +78,7 @@ export interface IngredientFit {
   key: string;
   /** The entity it stands for; absent when it stands for none. */
   entity?: number;
-  /** `none` when the data cannot say: no entity, too few molecules, or a pan the data does not know. */
+  /** `none` when neither the caller's table nor the flavour data can say. */
   band: FitBand;
   /** The score of `pairingsForDish`, for the order and for tests; absent with `none`. */
   score?: number;
@@ -91,7 +96,11 @@ export interface FitOptions {
   /** As in `PairingOptions`. */
   sameFamily?: boolean;
   /** Whether the caller's own table pairs a candidate with an ingredient of the pan, by key. */
-  proven?: (candidate: string, inPan: string) => boolean;
+  /**
+   * Or how strongly, above 0 to 1: of two candidates with as many pairs the one with the larger
+   * sum comes first, before the flavour score. `true` counts 1, `false` and 0 no pair.
+   */
+  proven?: (candidate: string, inPan: string) => boolean | number;
 }
 
 export interface PairingOptions {

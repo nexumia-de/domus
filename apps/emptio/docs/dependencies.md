@@ -18,8 +18,8 @@ MIT or Apache-2.0, compatible with it.
 
 | Package          | Version | Licence | Use                                                                                               |
 | ---------------- | ------- | ------- | ------------------------------------------------------------------------------------------------- |
-| `@noble/ciphers` | 2.4.0   | MIT     | AES-256-GCM for the native app, where GJS has no Web Crypto ([native Linux app](native-linux.md)) |
-| `@noble/hashes`  | 2.4.0   | MIT     | HKDF-SHA-256 for the same                                                                         |
+| `@noble/ciphers` | 2.5.0   | MIT     | AES-256-GCM for the native app, where GJS has no Web Crypto ([native Linux app](native-linux.md)) |
+| `@noble/hashes`  | 2.5.0   | MIT     | HKDF-SHA-256 for the same                                                                         |
 
 Both are bundled into the native app only; they are a dependency of the
 shared package `packages/gjs` now

@@ -43,7 +43,7 @@ export const dishCharacters = async (browser, server) => {
   );
   await layout(page, `${label}, dish`);
 
-  await open(page, origin, 'cook');
+  await open(page, origin, 'browse');
   // The list holds the shipped dishes too; their characters come from the catalogue, which loads
   // after the first draw. Only the dishes of the notebook are looked at here.
   // The filter is in the sheet behind the Filter button; open it.
