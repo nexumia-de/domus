@@ -72,6 +72,7 @@
 
 - **Fix** (issue 188, native app): the bottom bar buttons (`barButton` in `ui/context.ts`, Back and Next while cooking) are plain buttons, not pills, at 44 px and 56 px as before (toolkit adaptive rule 10); `dim-label` is `dimmed` (libadwaita 1.7) on the cook list, the cooking page, the dish page and the stock.
 - **Review fix** (pull request 200, native app): the single-sentence texts of `src/strings.ts` (the stock toasts and hints, the failure texts) have no trailing period (P8). New test in `test/strings.test.ts` (`trailingPeriods` of `@nexumia-de/gjs/periods`): on b25cd2c3 it fails, with the fix it and the other 31 tests pass.
+- **Review fix** (pull request 200, `scripts/interact.mjs`): "with nothing ticked, Stock in the bar opens the stock" failed after the pill went, although the stock page opens (screenshot `22-empty-tick-what`): the plain bar button covers fewer rows of the compared area, so the change fell from 0.1135 (main, 9ecbce27) to 0.099, under its 0.1. It now needs 0.05, as the other page-opening steps. On main and here "a dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" fail too: `FIRST_DISH` is stale since the list got its groups (not caused here).
 
 ## 2026-12-17 (issue 147)
 
