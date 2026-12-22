@@ -44,8 +44,8 @@ export interface Store {
   readCollection(spaceId: string, name: string): Promise<CollectionState>;
   /**
    * Replaces the stored state atomically. A store may drop the write for a
-   * space that left the device (IndexedDB: not in `spaces`; files: removed
-   * by this store), so a cycle in flight leaves no data behind.
+   * space that left the device (IndexedDB and memory: not in `spaces`;
+   * files: removed by this store), so a cycle in flight leaves no data behind.
    */
   writeCollection(spaceId: string, name: string, state: CollectionState): Promise<void>;
   /**

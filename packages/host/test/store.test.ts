@@ -1,5 +1,5 @@
 // One suite, run against every Store implementation.
-import { IDBFactory } from 'fake-indexeddb';
+import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
 import { describe, expect, test } from 'vitest';
 import { StoreBlocked, StoreOpenError, createIdbStore } from '../src/idb-store';
 import { StoreFileError, createFileStore, createMemoryFiles } from '../src/file-store';
@@ -193,6 +193,28 @@ describe('IndexedDB store', () => {
     await s.putSpace(sp('a'));
     await s.writeCollection('a', 'list', { records: [rec('k', 4)] });
     expect((await other.readCollection('a', 'list')).records).toEqual([rec('k', 4)]);
+  });
+
+  test('a refused put rejects with its own error and writes nothing', async () => {
+    const s = createIdbStore({ factory: new IDBFactory() });
+    await s.putSpace(sp('a'));
+    await s.writeCollection('a', 'list', { records: [rec('k', 1)] });
+    const refused = new DOMException('refused', 'QuotaExceededError');
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = () => {
+      throw refused;
+    };
+    try {
+      await expect(s.writeCollection('a', 'list', { records: [rec('k', 2)] })).rejects.toBe(
+        refused,
+      );
+      await expect(s.changeRecords('a', 'list', () => ({ records: [rec('k', 3)] }))).rejects.toBe(
+        refused,
+      );
+    } finally {
+      IDBObjectStore.prototype.put = put;
+    }
+    expect((await s.readCollection('a', 'list')).records).toEqual([rec('k', 1)]);
   });
 
   test('a space left while its cycle writes to the storage leaves no row behind', async () => {

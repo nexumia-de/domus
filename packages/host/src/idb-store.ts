@@ -133,9 +133,20 @@ export function createIdbStore(options: IdbStoreOptions = {}): Store & { close()
    * otherwise write its row again after `removeSpace`, and the row would stay with no space
    * (docs/sync-orderings.md, spaces coming and going). The file store has the same guard.
    */
-  const whileOnDevice = (tx: IDBTransaction, space: string, put: () => void): void => {
+  const whileOnDevice = (
+    tx: IDBTransaction,
+    space: string,
+    put: () => void,
+    fail: (e: unknown) => void,
+  ): void => {
     request(tx.objectStore('spaces').getKey(space), (key) => {
-      if (key !== undefined) put();
+      if (key === undefined) return;
+      // A refused put (quota) reaches the caller as it was thrown, not as an error of the page.
+      try {
+        put();
+      } catch (e) {
+        fail(e);
+      }
     });
   };
 
@@ -171,8 +182,13 @@ export function createIdbStore(options: IdbStoreOptions = {}): Store & { close()
         ),
       ),
     writeCollection: (space, n, state) =>
-      run<undefined>(['spaces', 'collections'], 'readwrite', (tx) => {
-        whileOnDevice(tx, space, () => tx.objectStore('collections').put(row(space, n, state)));
+      run<undefined>(['spaces', 'collections'], 'readwrite', (tx, _done, fail) => {
+        whileOnDevice(
+          tx,
+          space,
+          () => tx.objectStore('collections').put(row(space, n, state)),
+          fail,
+        );
       }),
     changeRecords: (space, n, fn) =>
       run<CollectionState>(['spaces', 'collections'], 'readwrite', (tx, done, fail) => {
@@ -180,7 +196,7 @@ export function createIdbStore(options: IdbStoreOptions = {}): Store & { close()
         request(store.get([space, n]), (r) => {
           try {
             const next = fn(strip(r as CollectionRow | undefined));
-            whileOnDevice(tx, space, () => store.put(row(space, n, next)));
+            whileOnDevice(tx, space, () => store.put(row(space, n, next)), fail);
             done(copyState(next));
           } catch (e) {
             fail(e);

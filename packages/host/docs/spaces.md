@@ -101,7 +101,12 @@ The `Store` port is small and async:
   what keeps a change made by the user while a cycle runs.
 
 `createMemoryStore()` is in memory, copies what it takes and gives, and
-is for tests (also the apps').
+is for tests (also the apps'). Like the IndexedDB store it keeps a
+collection only while its space is there, so an app's test sees a write
+before `putSpace` or after `removeSpace` dropped. A caller that moves
+data and then removes the source (`movePersonalRecords`, Culina's old
+stock) looks up the target space after the write and stops when it is
+gone.
 
 `createIdbStore({ factory?, name? })` is IndexedDB: database `domus`,
 version 1, shared by all apps on the address (an app keeps what only it
