@@ -42,7 +42,7 @@ function sourceDirs() {
   return dirs;
 }
 
-if (import.meta.main) {
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   let problems = 0;
   for (const dir of sourceDirs()) {
     for (const path of files(dir)) {

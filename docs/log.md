@@ -3,6 +3,7 @@
 ## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
 
 - **Fix**: no bottom bar button of the native apps is a `pill` any more (toolkit adaptive rule 10): Culina's `barButton` and its Back and Next while cooking, the shared Create Space page (`packages/gjs/src/spaces.ts`) and the Report a Problem dialog (`report-dialog.ts`); they keep their 44 px (56 px while cooking). Mixtura's native hint "Try another word" has no trailing period (P8). `dim-label`, deprecated in libadwaita 1.7, is `dimmed` in all three native apps. New `npm run gtk-classes` (`scripts/check-gtk-classes.mjs`, in `npm run check` and CI's `root-checks`) fails on a deprecated class ([development](development.md#gtk-classes)). Logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).
+
 ## 2026-12-17 (CI timeouts of the native checks, issue 131)
 
 - **Update**: `emptio-linux-check`, `mixtura-linux-check` and `culina-linux-check` stop after 10 minutes (were 30). Their successful runs in the last 40 CI runs took 29-68 s (86 jobs, Actions API). The GJS smoke run inside them stops itself after 120 s ([gjs log](../packages/gjs/docs/log.md)).
