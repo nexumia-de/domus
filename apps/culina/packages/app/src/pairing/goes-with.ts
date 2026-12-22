@@ -17,6 +17,14 @@ export interface GoesWith {
 /** How many rows a section offers. */
 export const GOES_WITH_ROWS = 8;
 
+/** The lines of a dish that "Goes with" reads: those with a catalogue ingredient, in the order shown. */
+export const pairingLinesOf = (
+  lines: readonly { ingredient?: string; name: string }[],
+): PairingLine[] =>
+  lines.flatMap((line) =>
+    line.ingredient === undefined ? [] : [{ ingredient: line.ingredient, name: line.name }],
+  );
+
 export function goesWith(
   lines: readonly PairingLine[],
   table: AffinityTable,

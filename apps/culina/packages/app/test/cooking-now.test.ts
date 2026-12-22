@@ -25,6 +25,7 @@ import {
   rankPan,
   searchRows,
 } from '../src/cooking/view';
+import { SECTIONS, listedRows, sectionOf, sectionsOf } from '../src/cooking/sections';
 import { AFFINITIES } from '../src/pairing/affinity';
 import { preparePairings, readLinks, readPairings } from '../src/pairing/load';
 import { namesBetter } from '../src/pairing/view';
@@ -368,5 +369,55 @@ describe('the search over every name', () => {
 
   test('a text no name contains finds nothing', () => {
     expect(searchRows(ranking.rows, lookup, 'zzzz', 'de')).toEqual([]);
+  });
+});
+
+describe('the list as every shell lays it out (cooking/sections.ts)', () => {
+  const offered = offeredIngredients(catalogue, false, lookup, below, 'en').records;
+  const ranking = rankPan(pan, offered, loaded, names, AFFINITIES);
+  const context = {
+    recordOf: lookup,
+    loaded,
+    parentOf: names.parentOf,
+    isOwn: () => false,
+    lang: 'en' as const,
+  };
+
+  test('ranked and not searched: one row per family and per entity, said as grouped', () => {
+    const listed = listedRows(ranking, '', context);
+    expect(listed.rows).toEqual(
+      onePerEntity(onePerFamily(ranking.rows, names.parentOf), loaded, names.parentOf, () => false),
+    );
+    expect(listed.grouped).toBe(true);
+    expect(listed.rows.length).toBeLessThan(ranking.rows.length);
+  });
+
+  test('a search keeps every row whose name matches, and is not said as grouped', () => {
+    const listed = listedRows(ranking, 'ginger', context);
+    expect(listed.rows).toEqual(searchRows(ranking.rows, lookup, 'ginger', 'en'));
+    expect(listed.rows.some((row) => row.ingredient === GINGER)).toBe(true);
+    expect(listed.grouped).toBe(false);
+  });
+
+  test('not ranked (an empty pan): every row by name, nothing folded', () => {
+    const empty = rankPan([], offered, loaded, names, AFFINITIES);
+    const listed = listedRows(empty, '', context);
+    expect(listed.rows).toHaveLength(offered.length);
+    expect(listed.grouped).toBe(false);
+  });
+
+  test('the sections: little and none stand together under the rest, in order, none empty', () => {
+    expect(sectionOf('strong')).toBe('strong');
+    expect(sectionOf('little')).toBe('rest');
+    expect(sectionOf('none')).toBe('rest');
+    const sections = sectionsOf(listedRows(ranking, '', context).rows);
+    expect(sections.map((s) => s.section)).toEqual(
+      SECTIONS.filter((section) => sections.some((s) => s.section === section)),
+    );
+    for (const { section, rows } of sections) {
+      expect(rows.length).toBeGreaterThan(0);
+      for (const row of rows) expect(sectionOf(row.band)).toBe(section);
+    }
+    expect(sections[0]?.section).toBe('strong');
   });
 });

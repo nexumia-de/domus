@@ -2,6 +2,8 @@ import type { Lang } from '@culina/engine';
 import type { Strings } from '@culina/app/core';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import type { CookingNow } from '../cooking-now';
+import type { Flavour } from '../flavour';
 import type { Session } from '../session';
 import type { Texts } from '../strings';
 
@@ -9,6 +11,10 @@ import type { Texts } from '../strings';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Ui {
   session: Session;
+  /** The pairing data and "Goes with" (read on first use). */
+  flavour: Flavour;
+  /** "Cooking now": the pan and what fits with it. */
+  cookingNow: CookingNow;
   /** The native app's own texts. */
   t: Texts;
   /** The web app's texts (dishes, steps, the finder), in the same language. */

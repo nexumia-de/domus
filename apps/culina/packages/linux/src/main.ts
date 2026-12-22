@@ -29,6 +29,8 @@ import {
   soupFetch,
 } from '@nexumia-de/gjs';
 import { displayName, strings } from '@culina/app/core';
+import { createCookingNow } from './cooking-now';
+import { createFlavour } from './flavour';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
 import type { Page, Ui } from './ui/context';
@@ -40,6 +42,8 @@ declare const __VERSION__: string;
 declare const __GITHUB_API__: string;
 declare const __CONTENT__: unknown;
 declare const __CATALOGUE__: unknown;
+declare const __PAIRINGS__: string;
+declare const __PAIRING_LINKS__: string;
 
 installWebPlatform(randomBytes);
 
@@ -114,6 +118,26 @@ application.connect('activate', () => {
     isOnline,
   });
 
+  const nameOf = (id: string): string => {
+    const entry = session.catalogue().get(id);
+    return entry === undefined ? id : displayName(entry, lang);
+  };
+  const flavour = createFlavour({
+    pairings: __PAIRINGS__,
+    links: __PAIRING_LINKS__,
+    catalogue: () => session.catalogue(),
+    nameOf,
+  });
+  const cookingNow = createCookingNow({
+    catalogue: () => session.catalogue(),
+    flavour,
+    lang,
+    stages: strings.stages,
+    prefs,
+    meatFree: () => session.dishFilter().meatFree === true,
+    stock: () => session.state().stock,
+  });
+
   const nav = new Adw.NavigationView();
   const toasts = new Adw.ToastOverlay({ child: nav });
   const window = new Adw.ApplicationWindow({
@@ -134,6 +158,8 @@ application.connect('activate', () => {
   const pages = new Set<Page>();
   const ui: Ui = {
     session,
+    flavour,
+    cookingNow,
     t,
     s: strings,
     lang,
@@ -158,10 +184,7 @@ application.connect('activate', () => {
       // A session without an inhibit service (Broadway) gives 0: there is nothing to undo.
       return () => (cookie > 0 ? application.uninhibit(cookie) : undefined);
     },
-    nameOf(id) {
-      const entry = session.catalogue().get(id);
-      return entry === undefined ? id : displayName(entry, lang);
-    },
+    nameOf,
   };
 
   const menu = new Gio.Menu();

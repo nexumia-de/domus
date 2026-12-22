@@ -100,3 +100,32 @@ export { GROUP_COURSES, groupRows } from './browse/groups';
 export type { GroupId, RowGroup } from './browse/groups';
 export { CHARACTER_TABLE } from './characters/table';
 export { characterLabel } from './characters/view';
+// "Goes with" on a dish and "Cooking now" (issue 25): the ranking, the pan, when to add and what
+// the pan may still need, for the native app; the pairing data files are read with these readers.
+export { AFFINITIES } from './pairing/affinity';
+export type { AffinityTable } from './pairing/affinity';
+export { preparePairings, readLinks, readPairings } from './pairing/load';
+export type { LoadedPairings } from './pairing/load';
+export type { PairingLine, PairingNames, PairingRow } from './pairing/view';
+export { GOES_WITH_ROWS, goesWith, pairingLinesOf } from './pairing/goes-with';
+export type { GoesWith } from './pairing/goes-with';
+export { PAGE as COOKING_PAGE, offeredIngredients, rankPan } from './cooking/view';
+export type { CookingRow, Offered as OfferedIngredients, Ranking } from './cooking/view';
+export {
+  SECTIONS,
+  SECTION_MORE,
+  SECTION_ROWS,
+  listedRows,
+  sectionOf,
+  sectionsOf,
+} from './cooking/sections';
+export type { ListedRows, Section } from './cooking/sections';
+export { panDraft, readPan, withAdded, withRestored, withUndone, withoutId } from './cooking/pan';
+export { ADD_STAGE_TABLE } from './stage/table';
+export { stageText } from './stage/view';
+export type { StageText } from './stage/view';
+export { knownWithoutMeatAndFish, tasteView } from './taste/view';
+export type { TasteNeed, TasteView } from './taste/view';
+export { needText, needsSummary } from './taste/words';
+export { stapleIds } from './stock/staples';
+export { belowOf } from './characters/classes';

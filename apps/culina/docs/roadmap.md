@@ -45,7 +45,7 @@ Cook screen and these documents.
 | Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                            |            |
 | 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
 | 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says (built); then 72 technique pages (built), 73 variety this year (built)                                            | 5, 7, 9    |
-| Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                                       | 8, 10      |
+| Later          | 31 Davidis 1849 (built); the native app (25 built 2026-12-22; its follow-ups); sync of the notebook (goal 10)                                                                                                         | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
@@ -157,12 +157,14 @@ pages (72) and a view of variety without streaks (73).
    (owner, 2026-11-23, [decision](decisions/flavordb.md)), built the
    same day: the data (936 ingredients), its links to the catalogue
    (630 of 720), "Goes with" on the dish screen and, in the dish editor,
-   while a dish is put together (a tap adds an offer as a slot). Not
-   built: in the native app; components as offers. **Offers by role** are
+   while a dish is put together (a tap adds an offer as a slot), and
+   since 2026-12-22 in the native app (issue 25,
+   [native app](native-linux.md#screens)) with "Cooking now". Not
+   built: components as offers. **Offers by role** are
    built in the dish editor (issue 22, 2026-12-02): "Goes with" groups its
    offers as vegetable, protein, spice, sauce and finish, and a tap goes to
-   a slot of that role; the same grouping in "Cooking now" waits for that
-   screen (issue 19). **What a dish still
+   a slot of that role; "Cooking now" groups by fit band, not yet by role
+   (in neither app, issue [210](https://github.com/nexumia-de/domus/issues/210)). **What a dish still
    needs waits for the owner**: where that data comes from
    ([building kit](decisions/building-kit.md), the open point);
    no data set with a usable licence was found
@@ -172,7 +174,8 @@ pages (72) and a view of variety without streaks (73).
    a "Cooking now" screen ranks every ingredient by fit in bands, when to
    add and what the pan still needs come from two tables written by an AI
    model and marked as judgement, and offers by role and the native app
-   follow; issues 18 to 22 and 25 under the tracking issue 26. Fit in
+   follow; issues 18 to 22 and 25 under the tracking issue 26 (25, the
+   native app's "Goes with" and "Cooking now", built 2026-12-22). Fit in
    bands is built (issue 18), and so is the screen "Cooking now" (issue 19,
    [behaviour](behaviour.md#cooking-now), 2026-12-06): the pan ticked by a
    search, every ingredient ranked in bands with when it goes in, kept across

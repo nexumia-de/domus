@@ -17,15 +17,13 @@ import {
   withUndone,
 } from '../../cooking/pan';
 import {
-  PAGE,
-  offeredIngredients,
-  onePerEntity,
-  onePerFamily,
-  rankPan,
-  searchRows,
-  type Offered,
-  type Ranking,
-} from '../../cooking/view';
+  SECTION_MORE,
+  SECTION_ROWS,
+  SECTIONS,
+  listedRows,
+  type Section,
+} from '../../cooking/sections';
+import { PAGE, offeredIngredients, rankPan, type Offered, type Ranking } from '../../cooking/view';
 import { currentDishFilter } from '../../browse/filter';
 import {
   dropDraft,
@@ -53,7 +51,7 @@ import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
 import { nextId } from '../fields';
 import { panSection } from './cooking-pan';
-import { SECTION_MORE, SECTION_ROWS, SECTIONS, rowNodes, type Section } from './cooking-rows';
+import { rowNodes } from './cooking-rows';
 
 const t = strings.cooking;
 
@@ -146,18 +144,13 @@ export const cookingNowScreen = (): HTMLElement => {
     else if (pairState === 'failed') notes.push(el('p', 'muted', strings.pairing.notLoaded));
     else if (pairState !== 'ready') notes.push(el('p', 'muted', strings.pairing.loading));
     else if (!ranking.known) notes.push(el('p', 'muted', t.panUnknown));
-    const searching = query.trim() !== '';
-    const rows = searching
-      ? searchRows(ranking.rows, recordOf, query, appLang)
-      : ranking.known
-        ? onePerEntity(
-            onePerFamily(ranking.rows, names.parentOf),
-            loaded,
-            names.parentOf,
-            (id) => !catalogue.has(id),
-          )
-        : ranking.rows;
-    const grouped = !searching && ranking.known && rows.length < ranking.rows.length;
+    const { rows, grouped } = listedRows(ranking, query, {
+      recordOf,
+      loaded,
+      parentOf: names.parentOf,
+      isOwn: (id) => !catalogue.has(id),
+      lang: appLang,
+    });
     const nodes: HTMLElement[] = [
       ...notes,
       ...rowNodes(rows, count, ranking.known, {
