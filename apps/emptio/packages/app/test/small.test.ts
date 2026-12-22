@@ -59,7 +59,7 @@ describe('the status in words', () => {
       'Synced 3 h ago',
     );
     expect(statusText(t, { kind: 'in-step', at }, '2026-11-25T12:00:00Z', true)).toBe(
-      'Synced 2026-11-20',
+      'Synced 20 Nov 2026',
     );
     expect(statusText(t, { kind: 'syncing' }, later, true)).toBe('Syncing …');
     expect(statusText(t, { kind: 'never' }, later, true)).toBe('Not synced yet');

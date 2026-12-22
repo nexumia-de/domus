@@ -1,6 +1,7 @@
+import { ago } from '@nexumia-de/hospes';
 import { h } from '../dom';
 import type { Problem } from '../logic/failures';
-import { ago, spaceState, lastFailure } from '../logic/status';
+import { spaceState, lastFailure } from '../logic/status';
 import { failureText } from '../logic/words';
 import type { Strings } from '../strings';
 
@@ -22,7 +23,7 @@ export function statusView(
   });
   if (state.kind === 'never') wrap.append(h('p', { class: 'status-line' }, t.status.never));
   else if (state.kind === 'in-step')
-    wrap.append(h('p', { class: 'status-line' }, t.status.inStep(ago(t, state.at, now))));
+    wrap.append(h('p', { class: 'status-line' }, t.status.inStep(ago(t.time, state.at, now))));
   else
     wrap.append(
       h('p', { class: 'status-line' }, t.status.failed),

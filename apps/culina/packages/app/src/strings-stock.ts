@@ -115,6 +115,7 @@ export const stockStrings = {
     justNow: 'just now',
     minutes: (n: number): string => `${n} min ago`,
     hours: (n: number): string => `${n} h ago`,
+    locale: 'en-GB',
     reasons: {
       access: 'the storage refused the access',
       notFound: 'the storage was not found',

@@ -695,6 +695,25 @@ export async function scenario(browser, run) {
     await looked(a, 'dark-home');
   }
 
+  // ---- A sync older than a day: the local day in words (issue 193) ------------------------
+  // A's last use: its clock stays three days ahead. The day is said in the browser's time zone,
+  // which is this machine's, as is the day expected here; a run across midnight would fail.
+  const today = new Intl.DateTimeFormat(locale.startsWith('de') ? 'de-DE' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date());
+  await a.clock.setFixedTime(Date.now() + 3 * 24 * 60 * 60 * 1000);
+  await a.goto(`${origin}/`);
+  await a.reload();
+  await a.waitForSelector('[data-testid=space-card]');
+  const old = await a.locator('[data-testid=status][data-state=in-step]').allInnerTexts();
+  ok(
+    old.length > 0 && old.every((line) => line.trim() === t.status.inStep(today)),
+    `home: a sync three days ago says the day in words, ${t.status.inStep(today)} (${old.join('; ')})`,
+  );
+  await looked(a, 'home-old-sync');
+
   // ---- The address of the API was never an input -----------------------------------------
   const apiLog = fake.log.filter((entry) => entry.token !== undefined);
   const tokens = [...Object.keys(TOKENS), WRONG];

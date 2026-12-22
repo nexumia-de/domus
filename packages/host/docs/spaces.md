@@ -320,11 +320,16 @@ the first. Mixtura counts several spaces at once and has its own rules.
 
 `statusText(words, status, now, online)` turns a `SyncStatus` into one
 line and `ago(words, at, now)` into "just now", minutes, hours, then the
-date. The words are the app's (`StatusWords`: one text per kind, the
-failure texts by code with `other` for an unknown code); the file only
-picks and joins them, and offline hides a failure or "not synced yet"
-behind "Offline". Used by Emptio (web and native) and Mixtura's native
-app; tested in `test/status-text.test.ts`.
+device's local day in words in the app's language ("20 Nov 2026",
+"20. Nov. 2026"; never the ISO form or the UTC day). The words are the
+app's (`StatusWords`: one text per kind, the failure texts by code with
+`other` for an unknown code, and `locale`, `en-GB` or `de-DE`, for the
+date); the file only picks and joins them, and offline hides a failure
+or "not synced yet" behind "Offline". `ago` needs only `AgoWords`
+(`justNow`, `minutes`, `hours`, `locale`), so Household passes its own
+time words. Used by every app (web and native) and Household; tested in
+`test/status-text.test.ts` with a fixed time zone (the ICU data of the
+GNOME runtime is not tested).
 
 ## Limits
 
