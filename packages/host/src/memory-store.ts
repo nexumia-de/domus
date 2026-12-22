@@ -11,7 +11,10 @@ export function createMemoryStore(): Store {
     const hit = collections.get(key(space, name));
     return hit ? copyState(hit) : emptyState();
   };
+  // Like the IndexedDB store the web apps use: a collection is kept only while its space is here,
+  // so an app's test that writes before `putSpace` or after `removeSpace` sees the write dropped.
   const write = (space: string, name: string, state: CollectionState): void => {
+    if (!spaces.has(space)) return;
     collections.set(key(space, name), copyState(state));
   };
   return {

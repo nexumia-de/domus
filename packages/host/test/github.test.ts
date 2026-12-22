@@ -438,8 +438,14 @@ describe('a sync cycle against a fake Contents API', () => {
   test('two devices converge; the file is ciphertext; messages carry no data', async () => {
     const space = await deriveSpace(newSecret());
     const github = fakeGithub();
-    const device = (start: string) => {
+    const device = async (start: string) => {
       const store = createMemoryStore();
+      // A store keeps collections only of a space on the device.
+      await store.putSpace({
+        id: space.id,
+        secret: '',
+        storage: { type: 'github', address: 'me/store' },
+      });
       let t = Date.parse(start);
       const now = (): string => new Date((t += 1000)).toISOString();
       const adapter = createGithubAdapter({
@@ -461,8 +467,8 @@ describe('a sync cycle against a fake Contents API', () => {
           ),
       };
     };
-    const a = device('2026-01-01T00:00:00Z');
-    const b = device('2026-01-01T00:01:00Z');
+    const a = await device('2026-01-01T00:00:00Z');
+    const b = await device('2026-01-01T00:01:00Z');
     await a.put('milk', 'Vollmilch');
     await b.put('eggs', 2);
     expect(await a.sync()).toMatchObject({ ok: true, wrote: true });

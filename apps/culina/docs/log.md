@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (old stock and a space left meanwhile, review of pull request 197)
+
+- **Review fix, `shared-stock/legacy.ts`**: the shared database now drops a write for a space that is gone, so a move of Culina's old stock into a space left in another tab meanwhile wrote nothing and then cleared Culina's own stock. The move now looks up the space after the write and reports `write` when it is gone: the items stay in Culina's database and move at the next start. Test: `test/stock-legacy.test.ts` › 'the space left in another tab during the move: the old items stay in Culina’s database' (fails without the check; memory store, the leave injected before the write).
+
 ## 2026-12-20 (useful first, review)
 
 - **CI fix, German part label**: the part of Mine for own dishes reads "Eigene" in German, not "Meine Gerichte", which broke into two lines at 360 px with the fonts of the CI runner (`e2e/variety.mjs`, "the three parts of the Notebook each fit on one line", failed in CI on 01f78d1 and passed locally before and after: the local fonts are narrower, so the local run does not prove the width; "Komponenten / Eigene / Vielfalt" is shorter than the labels that passed on main). `e2e/navigation.mjs` expects the new label.

@@ -42,15 +42,20 @@ export interface Store {
   removeSpace(id: string): Promise<void>;
   /** Empty records when the collection is unknown. */
   readCollection(spaceId: string, name: string): Promise<CollectionState>;
-  /** Replaces the stored state atomically. */
+  /**
+   * Replaces the stored state atomically. A store may drop the write for a
+   * space that left the device (IndexedDB and memory: not in `spaces`;
+   * files: removed by this store), so a cycle in flight leaves no data behind.
+   */
   writeCollection(spaceId: string, name: string, state: CollectionState): Promise<void>;
   /**
    * Atomic read-modify-write: `fn` gets the current state (empty when
    * unknown) and returns the new one. It must be synchronous, so no other
    * change can come between the read and the write. An app uses it for a
    * change the user made, so a sync cycle running at the same time does
-   * not lose it; the cycle uses it to store its result.
-   * @returns The state as stored.
+   * not lose it; the cycle uses it to store its result. Dropped like
+   * `writeCollection` for a space that left the device.
+   * @returns The new state (also when the write was dropped).
    */
   changeRecords(
     spaceId: string,

@@ -62,9 +62,20 @@ function fakeAdapter(): FakeAdapter {
   return a;
 }
 
+/** A memory store with the space on it: a store keeps collections only of a space on the device. */
+async function storeWith(id: string): Promise<Store> {
+  const store = createMemoryStore();
+  await store.putSpace({
+    id,
+    secret: '',
+    storage: { type: 'webdav', address: 'https://dav.example/x' },
+  });
+  return store;
+}
+
 /** One device: its own store and clock, a shared adapter and space. */
-function device(adapter: StorageAdapter, clock = { at: day(0) }, sp: Space = space) {
-  const store: Store = createMemoryStore();
+async function device(adapter: StorageAdapter, clock = { at: day(0) }, sp: Space = space) {
+  const store = await storeWith(sp.id);
   const now = (): string => clock.at;
   return {
     store,
@@ -86,7 +97,7 @@ function device(adapter: StorageAdapter, clock = { at: day(0) }, sp: Space = spa
 describe('syncCollection', () => {
   test('the first cycle writes; the second finds nothing to do', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 1);
     const first = await a.sync();
     expect(first).toEqual({
@@ -108,7 +119,7 @@ describe('syncCollection', () => {
 
   test('the file in the storage is ciphertext at <space id>/<collection>.json', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 'Vollmilch');
     await a.sync();
     expect([...adapter.files.keys()]).toEqual([`${space.id}/list.json`]);
@@ -117,8 +128,8 @@ describe('syncCollection', () => {
 
   test('two devices converge after each made a change', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
-    const b = device(adapter, { at: day(0, 5000) });
+    const a = await device(adapter);
+    const b = await device(adapter, { at: day(0, 5000) });
     await a.put('milk', 1);
     await b.put('eggs', 2);
     await a.sync();
@@ -131,8 +142,8 @@ describe('syncCollection', () => {
 
   test('a removal on one device removes on the other', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
-    const b = device(adapter, { at: day(1) });
+    const a = await device(adapter);
+    const b = await device(adapter, { at: day(1) });
     await a.put('milk', 1);
     await a.put('eggs', 2);
     await a.sync();
@@ -145,8 +156,8 @@ describe('syncCollection', () => {
 
   test('a conflict on write starts over and converges', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
-    const b = device(adapter, { at: day(0, 5000) });
+    const a = await device(adapter);
+    const b = await device(adapter, { at: day(0, 5000) });
     await a.put('milk', 1);
     await a.sync();
     await b.sync();
@@ -167,7 +178,7 @@ describe('syncCollection', () => {
 
   test('a conflict every time gives conflict after the attempts and stores nothing', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 1);
     adapter.alwaysConflict = true;
     const before = await a.store.readCollection(space.id, 'list');
@@ -179,7 +190,7 @@ describe('syncCollection', () => {
 
   test('an unreadable remote file is not overwritten', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 1);
     const other = await deriveSpace(newSecret());
     const foreign = await sealCollection(other, {
@@ -204,7 +215,7 @@ describe('syncCollection', () => {
 
   test('a file of another collection put in its place is wrong-key, not overwritten', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     const stockText = await sealCollection(space, {
       format: 'materia-collection',
       version: 1,
@@ -219,7 +230,7 @@ describe('syncCollection', () => {
 
   test('a change made during a cycle is not lost and gives pending', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 1);
     adapter.beforeWrite = async () => {
       adapter.beforeWrite = undefined;
@@ -234,15 +245,15 @@ describe('syncCollection', () => {
     // The next cycle carries both changes to the file and is not pending.
     a.clock.at = day(0, 2000);
     expect(await a.sync()).toMatchObject({ ok: true, wrote: true, pending: false });
-    const b = device(adapter, { at: day(0, 3000) });
+    const b = await device(adapter, { at: day(0, 3000) });
     await b.sync();
     expect(await b.live()).toEqual({ eggs: 2 });
   });
 
   test('a device away longer than the horizon drops what was removed meanwhile, keeps what it edited', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter, { at: day(0) });
-    const b = device(adapter, { at: day(1) });
+    const a = await device(adapter, { at: day(0) });
+    const b = await device(adapter, { at: day(1) });
     await a.put('x', 'removed elsewhere');
     await a.put('y', 'edited here');
     await a.put('z', 'untouched');
@@ -263,8 +274,8 @@ describe('syncCollection', () => {
 
   test('a change made with the clock behind the last cycle survives a prune elsewhere', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter, { at: day(0) });
-    const b = device(adapter, { at: day(0) });
+    const a = await device(adapter, { at: day(0) });
+    const b = await device(adapter, { at: day(0) });
     await a.put('x', 'removed elsewhere');
     await a.sync();
     await b.sync();
@@ -284,7 +295,7 @@ describe('syncCollection', () => {
 
   test('adapter failures are returned unchanged', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     await a.put('milk', 1);
     adapter.failRead = { failure: 'unreachable', detail: 'offline' };
     expect(await a.sync()).toEqual({ ok: false, failure: 'unreachable', detail: 'offline' });
@@ -298,13 +309,13 @@ describe('syncCollection', () => {
   });
 
   test('a bad clock is bad-now', async () => {
-    const a = device(fakeAdapter(), { at: 'yesterday' });
+    const a = await device(fakeAdapter(), { at: 'yesterday' });
     expect(await a.sync()).toEqual({ ok: false, failure: 'bad-now' });
   });
 
   test('a file of another space inside a valid seal is other-space', async () => {
     const adapter = fakeAdapter();
-    const a = device(adapter);
+    const a = await device(adapter);
     adapter.files.set(PATH, {
       etag: '"x"',
       body: await sealCollection(space, {
@@ -321,7 +332,7 @@ describe('syncCollection', () => {
 
 describe('localChange', () => {
   test('stamps are later than everything in the collection, even with a clock in the past', async () => {
-    const store = createMemoryStore();
+    const store = await storeWith('sp');
     let at = day(10);
     const now = (): string => at;
     const s1 = await localChange(store, 'sp', 'list', now, () => ({
@@ -341,7 +352,7 @@ describe('localChange', () => {
   });
 
   test('removing makes tombstones; an absent or already removed key is skipped; put wins over remove', async () => {
-    const store = createMemoryStore();
+    const store = await storeWith('sp');
     const now = (): string => day(0);
     await localChange(store, 'sp', 'list', now, () => ({
       put: [
@@ -367,7 +378,7 @@ describe('localChange', () => {
   });
 
   test('edit sees the current records; syncedAt and etag are kept', async () => {
-    const store = createMemoryStore();
+    const store = await storeWith('sp');
     await store.writeCollection('sp', 'list', { records: [], syncedAt: day(0), etag: '"e"' });
     let seen = -1;
     await localChange(
@@ -388,7 +399,7 @@ describe('localChange', () => {
   });
 
   test('an unreadable clock throws BadClock and changes nothing', async () => {
-    const store = createMemoryStore();
+    const store = await storeWith('sp');
     await expect(
       localChange(
         store,
