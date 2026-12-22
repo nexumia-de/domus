@@ -56,6 +56,17 @@ export default tseslint.config(
               group: ['**/packages/app/**', '@emptio/app', '@emptio/app/*'],
               message: 'The engine does not depend on the app.',
             },
+            {
+              group: [
+                '@nexumia-de/hospes',
+                '@nexumia-de/hospes/*',
+                '@nexumia-de/gjs',
+                '@nexumia-de/gjs/*',
+                '**/packages/host/**',
+                '**/packages/gjs/**',
+              ],
+              message: 'The engine does not depend on a host package.',
+            },
           ],
         },
       ],

@@ -71,7 +71,8 @@ commands, each with `-w` and the package:
 ## The purity rule
 
 The engine has no clock, no randomness, no logging, no host API and no
-import from the app. `eslint.config.js` forbids these for
+import from the app or a host package (`@nexumia-de/hospes`,
+`@nexumia-de/gjs`). `eslint.config.js` forbids these for
 `packages/engine/src`; `packages/engine/test/purity.test.ts` runs
 ESLint with the repository's configuration on small probes and fails if
 one of the rules is no longer in force. The app may import

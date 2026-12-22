@@ -1,7 +1,8 @@
 // Keeps the parts of this repository apart (docs/decisions/one-repository.md):
 // an app imports nothing of another app, and a shared package imports nothing
-// of an app; a pure shared package (materia, the list package) imports no host
-// package either. Reads every import and export specifier of the source files.
+// of an app; a pure part (materia, the list package, an app's engine) imports no
+// host package either. Reads every import and export specifier of the source
+// files.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
@@ -30,49 +31,69 @@ function* files(dir) {
   }
 }
 
-/** The shared packages that are pure: their `src/` uses no host API, so no host package either. */
-const PURE = new Set(['packages/model', 'packages/list']);
+const PURE_PACKAGES = new Set(['packages/model', 'packages/list']);
 const HOST_PACKAGES = ['@nexumia-de/hospes', '@nexumia-de/gjs'];
 
-/** Why `spec`, imported by a file of `part` in `dir`, crosses a boundary; null if it does not. */
-export function problem(part, dir, spec, scopes, source = true) {
+/**
+ * The pure part a path belongs to: a pure shared package or an app's engine
+ * (`apps/<name>/packages/engine`), else null. Its `src/` uses no host API, so
+ * no host package either.
+ */
+export function purePartOf(path) {
+  const part = partOf(path);
+  if (PURE_PACKAGES.has(part)) return part;
+  const [kind, , packages, name] = relative(root, path).split(sep);
+  return kind === 'apps' && packages === 'packages' && name === 'engine'
+    ? `${part}/packages/engine`
+    : null;
+}
+
+/** Why `spec`, imported by `file`, crosses a boundary; null if it does not. */
+export function problem(file, spec, scopes) {
+  const part = partOf(file);
+  const pure = purePartOf(file);
+  // Only the source of a pure part is pure: its tests may use the host.
+  const pureSource = pure !== null && relative(join(root, pure), file).startsWith(`src${sep}`);
   if (spec.startsWith('.')) {
-    const target = partOf(resolve(dir, spec));
-    return target === part ? null : `leaves ${part} by a relative path`;
+    const target = resolve(dirname(file), spec);
+    if (partOf(target) !== part) return `leaves ${part} by a relative path`;
+    if (pureSource && purePartOf(target) !== pure) {
+      return `is pure and leaves ${pure} by a relative path`;
+    }
+    return null;
   }
-  if (
-    source &&
-    PURE.has(part) &&
-    HOST_PACKAGES.some((h) => spec === h || spec.startsWith(`${h}/`))
-  ) {
+  if (pureSource && HOST_PACKAGES.some((h) => spec === h || spec.startsWith(`${h}/`))) {
     return `is pure and imports the host package ${spec}`;
   }
   for (const { part: app, scope } of scopes) {
     const named = spec === scope || spec.startsWith(`@${scope}/`) || spec.startsWith(`${scope}/`);
-    if (named && app !== part) return `imports ${app}`;
+    if (!named) continue;
+    if (app !== part) return `imports ${app}`;
+    // The app's other packages use the host packages, so they are no way round.
+    const itself = spec === `@${scope}/engine` || spec.startsWith(`@${scope}/engine/`);
+    if (pureSource && !itself) return `is pure and imports ${spec} of its own app`;
   }
   return null;
 }
 
-const scopes = appScopes();
-const found = [];
-for (const top of ['apps', 'packages']) {
-  for (const file of files(join(root, top))) {
-    const part = partOf(file);
-    if (!part) continue;
-    for (const match of readFileSync(file, 'utf8').matchAll(specifier)) {
-      const source = relative(join(root, part), file).startsWith(`src${sep}`);
-      const why = problem(part, dirname(file), match[2], scopes, source);
-      if (why) found.push(`${relative(root, file)}: '${match[2]}' ${why}`);
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const scopes = appScopes();
+  const found = [];
+  for (const top of ['apps', 'packages']) {
+    for (const file of files(join(root, top))) {
+      if (!partOf(file)) continue;
+      for (const match of readFileSync(file, 'utf8').matchAll(specifier)) {
+        const why = problem(file, match[2], scopes);
+        if (why) found.push(`${relative(root, file)}: '${match[2]}' ${why}`);
+      }
     }
   }
+  if (found.length > 0) {
+    console.error(found.join('\n'));
+    console.error(`\n${found.length} import(s) cross a boundary.`);
+    process.exit(1);
+  }
+  console.log(
+    'boundaries: no app imports another app, no shared package imports an app, no pure part imports a host package',
+  );
 }
-
-if (found.length > 0) {
-  console.error(found.join('\n'));
-  console.error(`\n${found.length} import(s) cross a boundary.`);
-  process.exit(1);
-}
-console.log(
-  'boundaries: no app imports another app, no shared package imports an app, no pure package imports a host package',
-);
