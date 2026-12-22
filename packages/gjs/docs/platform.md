@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Platform pieces
-description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
+description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the toasts, the app menu with the About dialog, the preferences' choice rows and join group, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
 tags: [gjs, platform, crypto, fetch, files, native]
 generated: { by: claude-code, at: 2026-11-21 }
 sources:
@@ -88,6 +88,27 @@ data of the checks and for tests; it is a separate entry
   [Spaces in the preferences](#spaces-in-the-preferences).
 - **`rows.ts`** (GTK): `editOnTap(row)`.
   [Text fields in a scrolling list](#text-fields-in-a-scrolling-list).
+- **`toasts.ts`** (GTK): `createToasts(nav)`, the `AdwToastOverlay` that is
+  the window's content and `toast(text, undo)` for the app's pages: 5 s, 8 s
+  with Undo, the web frame's timing (`TOAST_MS` of the host package, one
+  constant for both). The text is never read as markup. A toast that comes
+  while another shows waits for it, which is libadwaita's rule; the web
+  frame replaces the old one.
+- **`app-menu.ts`** (GTK): `installAppMenu(application, options)` returns the
+  main menu and adds its actions: the app's own `entries` (Emptio's Sync Now
+  with Ctrl+R and Categories), Preferences, Report a Problem and About. The
+  About dialog's developer, licence, website, `issue_url` and support link
+  are the same in every app; the comments and a legal section for data that
+  is not the project's own are parameters.
+- **`choice.ts`** (pure): `STYLES` and `choiceOf(list, stored)`, the stored
+  choice or the first of the list. **`choice-row.ts`** (GTK):
+  `choiceRow(options)`, a combo row that keeps a choice in the preferences
+  file at once (Mixtura's units), and `styleRow({ texts, prefs, key })`,
+  Follow System, Light or Dark, drawn at once.
+- **`join-group.ts`** (GTK): `joinGroup(options)`, the preferences' Join a
+  Space group: the link with its apply button and the token. An error is a
+  toast in the dialog; a joined space closes the dialog, is shown and said
+  in the window.
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
   stylesheet (its accent colour and the 44 px controls).
@@ -255,6 +276,11 @@ No phone was used.
   refused colours. Not that libadwaita draws them: the apps' screenshots
   and Emptio's interaction check (its add and Save buttons measured in
   the accent) show that, under libadwaita 1.7 in Broadway.
+- `test/choice.test.ts`: `choiceOf` with a known choice, none and an
+  unknown one.
+- `toasts.ts`, `app-menu.ts`, `choice-row.ts` and `join-group.ts` have no
+  test of their own: the apps' interaction checks use the toast with Undo and
+  open Preferences and About through their actions.
 - `keepFocusOff` is checked by Emptio's interaction check: a key typed
   on the opened entry page goes into no field (fails without it: the
   name became "x").

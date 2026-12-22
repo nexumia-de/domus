@@ -26,7 +26,7 @@ export type { Category } from './list/categories';
 export { CATEGORIES, COLLECTIONS } from './list/model';
 export { LIST } from '@nexumia-de/list';
 export { ago, statusText } from './list/status';
-export { KEYS, THEMES, autoSyncOf, themeOf } from './prefs';
+export { KEYS, autoSyncOf } from './prefs';
 export type { Lang, Prefs, Theme } from './prefs';
 export { stringsEn } from './strings';
 export type { Strings } from './strings';

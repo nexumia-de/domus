@@ -327,7 +327,7 @@ async function main() {
         'Undo restores the bought records',
         bought.map((n) => named(dir, n)?.deleted).join(),
       );
-      await sleep(11000); // the toast goes
+      await sleep(9000); // the toast goes (8 s with Undo)
       beforeStop = shotName('09-before-restart');
       await s.shot(beforeStop ?? join(root, 'before.png'));
       beforeStop ??= join(root, 'before.png');
@@ -670,7 +670,7 @@ async function main() {
         'a word is added to the chosen category (and a key before the field was tapped goes nowhere)',
         wordsOf(),
       );
-      await sleep(4000); // the toast of the add goes first; the next one waits for it
+      await sleep(5000); // the toast of the add goes first (5 s); the next one waits for it
       await s.click(...WORDS_AT.remove);
       await sleep(500);
       await s.shot(shotName('14-removed'));

@@ -43,7 +43,8 @@ pieces that were the same in every app.
   the large text sizes (WCAG 1.4.4, 1.4.10) without a tall header (two and three lines cut "Daiquiri: versions" at 320 px and 200 % text, where the title column is 148 px wide and needs four, found by Mixtura's `e2e/reflow.mjs`). Mixtura's own
   override (unlimited wrapping) is gone.
 - `createToaster()`: one toast at a time, in the colours of the theme,
-  gone after 5 s (8 s when it has an action), with an optional Undo.
+  gone after 5 s (8 s when it has an action; `TOAST_MS` of the main entry,
+  which the native apps' toasts read too), with an optional Undo.
   The same in every app. It stays while focus is in it and the time
   starts again afterwards (WCAG 2.2.1: a keyboard user on Undo is not
   cut off; 8 s is the time for a hand to reach Undo, where Emptio's

@@ -3,7 +3,6 @@
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Gtk from 'gi://Gtk?version=4.0';
 import { exit, programArgs } from 'system';
 import {
   adapterFor,
@@ -13,20 +12,22 @@ import {
   testGithub,
 } from '@nexumia-de/hospes';
 import {
+  STYLES,
   accentCss,
   addStyle,
   applyStyle,
+  choiceOf,
+  createToasts,
   filePrefs,
   gioFiles,
   type CreateDeps,
+  installAppMenu,
   installWebPlatform,
   keepFocusOff,
   randomBytes,
-  installReport,
-  reportIssueUrl,
   soupFetch,
 } from '@nexumia-de/gjs';
-import { KEYS, createApp, stringsDe, stringsEn, themeOf, type Lang } from '@emptio/app/core';
+import { KEYS, createApp, stringsDe, stringsEn, type Lang } from '@emptio/app/core';
 import { nativeDe, nativeEn } from './strings';
 import { categoriesPage } from './ui/categories-page';
 import type { Page, Ui } from './ui/context';
@@ -71,7 +72,7 @@ application.connect('activate', () => {
   addStyle(STYLE);
 
   const prefs = filePrefs(files);
-  applyStyle(themeOf(prefs.get(KEYS.theme)));
+  applyStyle(choiceOf(STYLES, prefs.get(KEYS.theme)));
   const now = (): string => new Date().toISOString();
   const fetch = soupFetch(`Emptio/${__VERSION__}`);
   const monitor = Gio.NetworkMonitor.get_default();
@@ -99,7 +100,7 @@ application.connect('activate', () => {
   });
 
   const nav = new Adw.NavigationView();
-  const toasts = new Adw.ToastOverlay({ child: nav });
+  const toasts = createToasts(nav);
   const window = new Adw.ApplicationWindow({
     application,
     title: t.appName,
@@ -107,7 +108,7 @@ application.connect('activate', () => {
     default_height: 720,
     width_request: 360,
     height_request: 294,
-    content: toasts,
+    content: toasts.overlay,
   });
   /** The pages that are shown or under the shown one; each redraws on a change. */
   const pages = new Set<Page>();
@@ -125,54 +126,30 @@ application.connect('activate', () => {
     nav,
     push,
     window,
-    toast(text, undo) {
-      const toast = new Adw.Toast({ title: text, use_markup: false, timeout: undo ? 10 : 4 });
-      if (undo) {
-        toast.set_button_label(undo.label);
-        toast.connect('button-clicked', undo.run);
-      }
-      toasts.add_toast(toast);
-    },
+    toast: toasts.toast,
   };
 
-  const menu = new Gio.Menu();
-  menu.append(t.settings.syncNow, 'app.sync');
-  menu.append(n.menu.categories, 'app.categories');
-  menu.append(n.menu.preferences, 'app.preferences');
-  menu.append(feedback.open, 'app.report-problem');
-  menu.append(n.menu.about, 'app.about');
-  installReport(application, {
-    texts: feedback,
-    appName: t.appName,
-    app: REPORT_APP,
-    version: __VERSION__,
-    fetch,
+  const menu = installAppMenu(application, {
+    window,
+    labels: n.menu,
+    entries: [
+      {
+        label: t.settings.syncNow,
+        action: 'sync',
+        run: () => void app.syncNow(),
+        accels: ['<Control>r'],
+      },
+      { label: n.menu.categories, action: 'categories', run: () => push(categoriesPage(ui)) },
+    ],
+    showPreferences: () => showPreferences(ui, store, setup),
+    report: { texts: feedback, appName: t.appName, app: REPORT_APP, version: __VERSION__, fetch },
+    about: {
+      comments: n.comments,
+      support: n.support,
+    },
   });
   nav.connect('popped', (_view: unknown, gone: unknown) => {
     for (const made of pages) if (made.page === gone) pages.delete(made);
-  });
-  const action = (name: string, run: () => void): void => {
-    const made = new Gio.SimpleAction({ name });
-    made.connect('activate', run);
-    application.add_action(made);
-  };
-  action('sync', () => void app.syncNow());
-  application.set_accels_for_action('app.sync', ['<Control>r']);
-  action('categories', () => push(categoriesPage(ui)));
-  action('preferences', () => showPreferences(ui, store, setup));
-  action('about', () => {
-    const about = new Adw.AboutDialog({
-      application_name: t.appName,
-      application_icon: __APP_ID__,
-      version: __VERSION__,
-      developer_name: 'nexumia',
-      comments: n.comments,
-      license_type: Gtk.License.AGPL_3_0,
-      website: 'https://github.com/nexumia-de/domus',
-      issue_url: reportIssueUrl(REPORT_APP, __VERSION__),
-    });
-    about.add_link(n.support, 'https://liberapay.com/suitably');
-    about.present(window);
   });
 
   const list = listPage(ui, menu);

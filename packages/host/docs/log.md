@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (one timing for toasts, issue 192)
+
+- **Update**: new export `TOAST_MS` (`src/toast-time.ts`: 5000 ms, 8000 ms with an action) from the main entry, so the native apps' toasts (`packages/gjs`) take the frame's timing without its DOM code; `createToaster` reads its defaults from it. No change of behaviour, other exports unchanged. [Frame](frame.md).
+
 ## 2026-12-22 (leaving a space during a cycle, review of pull request 197)
 
 - **Review fix, a refused put**: the guard ran the put in the callback of the space lookup, outside the `try` that hands a throw to the caller, so a refused put (`QuotaExceededError`) escaped as an error of the page and the caller got a bare abort (Culina's browser check `e2e/hand-over.mjs`, "no console errors or foreign requests", failed in CI). The throw reaches the caller again. Test: `test/store.test.ts` › 'a refused put rejects with its own error and writes nothing' (fails without the `try`; `fake-indexeddb` with `put` patched to throw).

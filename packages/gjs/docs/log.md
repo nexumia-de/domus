@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 192)
+
+- **Update** (issue 192): the frame pieces the three native apps each had a copy of live here now ([platform](platform.md#around-the-pieces)). **New exports**: `createToasts` (`Toasts`, `ToastUndo`), `installAppMenu` (`AppMenuOptions`, `MenuEntry`), `STYLES`, `choiceOf`, `choiceRow` (`ChoiceRowOptions`), `styleRow`, `joinGroup` (`JoinGroupOptions`). `Style` is defined in `choice.ts` now and exported as before; no other export changed. **Changed for users**: a toast stays 5 s (was 4 s), one with Undo 8 s (was 10 s), as on the web. Test: `test/choice.test.ts` (1); the GTK parts are covered by the apps' interaction checks only.
+
 ## 2026-12-22 (pull request 183)
 
 - **Update**: `@noble/hashes` 2.4.0 to 2.5.0 (HKDF-SHA-256 in `subtle.ts`; its SHA-256 was rewritten for speed). The documents now also name `@noble/ciphers` 2.5.0, which pull request 182 had brought in without them. Licence texts unchanged (MIT). No change to an export. [Dependencies](dependencies.md).

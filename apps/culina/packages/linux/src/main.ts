@@ -15,17 +15,19 @@ import {
   testGithub,
 } from '@nexumia-de/hospes';
 import {
+  STYLES,
   accentCss,
   addStyle,
   applyStyle,
+  choiceOf,
+  createToasts,
   filePrefs,
   gioFiles,
   type CreateDeps,
+  installAppMenu,
   installWebPlatform,
   keepFocusOff,
   randomBytes,
-  installReport,
-  reportIssueUrl,
   soupFetch,
 } from '@nexumia-de/gjs';
 import { displayName, strings } from '@culina/app/core';
@@ -34,7 +36,7 @@ import { createFlavour } from './flavour';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
 import type { Page, Ui } from './ui/context';
-import { STYLES, choiceOf, showPreferences } from './ui/preferences';
+import { showPreferences } from './ui/preferences';
 import { cookListPage } from './ui/cook-list-page';
 
 declare const __APP_ID__: string;
@@ -139,7 +141,7 @@ application.connect('activate', () => {
   });
 
   const nav = new Adw.NavigationView();
-  const toasts = new Adw.ToastOverlay({ child: nav });
+  const toasts = createToasts(nav);
   const window = new Adw.ApplicationWindow({
     application,
     title: t.appName,
@@ -147,7 +149,7 @@ application.connect('activate', () => {
     default_height: 720,
     width_request: 360,
     height_request: 294,
-    content: toasts,
+    content: toasts.overlay,
   });
   window.connect('close-request', () => {
     session.stop();
@@ -171,14 +173,7 @@ application.connect('activate', () => {
       nav.push(made.page);
     },
     window,
-    toast(text, undo) {
-      const toast = new Adw.Toast({ title: text, use_markup: false, timeout: undo ? 10 : 4 });
-      if (undo) {
-        toast.set_button_label(undo.label);
-        toast.connect('button-clicked', undo.run);
-      }
-      toasts.add_toast(toast);
-    },
+    toast: toasts.toast,
     keepAwake(reason) {
       const cookie = application.inhibit(window, Gtk.ApplicationInhibitFlags.IDLE, reason);
       // A session without an inhibit service (Broadway) gives 0: there is nothing to undo.
@@ -187,38 +182,17 @@ application.connect('activate', () => {
     nameOf,
   };
 
-  const menu = new Gio.Menu();
-  menu.append(t.menu.preferences, 'app.preferences');
-  menu.append(feedback.open, 'app.report-problem');
-  menu.append(t.menu.about, 'app.about');
-  installReport(application, {
-    texts: feedback,
-    appName: t.appName,
-    app: REPORT_APP,
-    version: __VERSION__,
-    fetch,
-  });
-  const action = (name: string, run: () => void): void => {
-    const made = new Gio.SimpleAction({ name });
-    made.connect('activate', run);
-    application.add_action(made);
-  };
-  action('preferences', () => showPreferences(ui, store, setup));
-  action('about', () => {
-    const about = new Adw.AboutDialog({
-      application_name: t.appName,
-      application_icon: __APP_ID__,
-      version: __VERSION__,
-      developer_name: 'nexumia',
+  const menu = installAppMenu(application, {
+    window,
+    labels: t.menu,
+    showPreferences: () => showPreferences(ui, store, setup),
+    report: { texts: feedback, appName: t.appName, app: REPORT_APP, version: __VERSION__, fetch },
+    about: {
       comments: t.about.comments,
-      license_type: Gtk.License.AGPL_3_0,
-      website: 'https://github.com/nexumia-de/domus',
-      issue_url: reportIssueUrl(REPORT_APP, __VERSION__),
-    });
-    about.add_link(t.support, 'https://liberapay.com/suitably');
-    // The data is not ours alone: its sources and licences are named here and on each dish.
-    about.add_legal_section(t.about.data, null, Gtk.License.CUSTOM, t.about.dataNotice);
-    about.present(window);
+      support: t.support,
+      // The data is not ours alone: its sources and licences are named here and on each dish.
+      legal: { title: t.about.data, notice: t.about.dataNotice },
+    },
   });
 
   nav.connect('popped', (_view: unknown, gone: unknown) => {

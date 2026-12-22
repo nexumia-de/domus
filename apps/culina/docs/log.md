@@ -4,6 +4,10 @@
 
 - **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
 
+## 2026-12-22 (issue 192)
+
+- **Update** (native app, issue 192): toast, main menu, About dialog, style row and join group come from `@nexumia-de/gjs`; the app's copies are gone. A toast stays 5 s, one with Undo 8 s (was 4 s and 10 s), as in the web app.
+
 ## 2026-12-22 (my variation, issue 70)
 
 - **Built** ([behaviour](behaviour.md#my-variation), [data model](data-model.md#dish)): "Save as my variation" on every shipped dish and frame stores the choice as an own dish with the name the cook gives and `basedOn`; the shipped page lists "My variations" with their verdicts, the own dish says "Based on: …" with the link. Engine: `copyClassic` takes `variation`, vector `copy-variation`. **Export format 7** (`basedOn` of a dish), migration 6 to 7 changes nothing; the local store needs none. Today's ideas: a frame with a variation that went well is "New, but close" with one other option (issue 23 is closed, so the wiring is here).

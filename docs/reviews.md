@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-22: review of pull request 216 (the frame of the native apps, issue 192)
+
+- **Written by**: one agent (Claude Code): `createToasts`, `installAppMenu`, `choiceRow`, `styleRow` and `joinGroup` in `packages/gjs`, `TOAST_MS` in the host package, the three native apps on them, a test, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 192 and the rules, each removed copy compared with its replacement; a code review (one forked reviewer); `check:gjs`, `check:host`, `check:culina`, `check:emptio`, `check:mixtura`; `npm run smoke` of the three native apps; `npm run interact` with screenshots: Emptio 49 of 49, Mixtura 30 of 30, Culina 55 of 59 with the same four failures on `main` (2ed27af3). By a throwaway script in Broadway at 360 × 720, in all three apps: the choice Dark drawn and kept, a wrong link refused, a valid one joined against a fake GitHub (a space named "Tom & Ada", shown as written), the joined toast gone after 5.0 to 5.1 s; in Emptio the toast with Undo gone after about 8 s.
+- **Findings, fixed**: none; no code was changed.
+- **Findings, left**: the error for an invitation without access is cut off at 360 px, as before this change ([issue 217](https://github.com/nexumia-de/domus/issues/217)). With four interaction checks running at once Emptio's failed two steps of the category rename; with two at once it passed, on the branch and on `main`.
+- **Not verified by anyone**: a phone, the pages under the Flatpak's libadwaita (1.5 here), the web frame's toast by hand (its defaults are the same numbers).
+
 ## 2026-12-22: review of pull request 213 (Culina: "Save as my variation", issue 70)
 
 - **Written by**: one agent (Claude Code): `basedOn` in the dish record and export format 7, the form and "My variations" on the shipped page, "Based on" on the own dish, the second source of "New, but close", tests, e2e, screenshots and docs.
