@@ -63,6 +63,10 @@ a flicked list still moves. A touch after the double click
 that maximizes the window is not eaten; a CDP touch was, by Broadway's
 move-resize handling.
 
+`session.shot(file)` first moves the pointer to the bottom right corner,
+in steps: after a single jump GTK sometimes kept the hover shade of the
+widget the pointer had left, until the next motion.
+
 `interact-pixels.mjs` has `scrolledBy(session, before, after)`: how far
 the content moved up between two screenshots (the shift at which a band
 of the first matches the second best), for a step that proves a page
