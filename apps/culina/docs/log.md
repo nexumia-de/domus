@@ -3,6 +3,7 @@
 ## 2026-12-22 (issue 207)
 
 - **Fix** (native app, [no trailing period](native-linux.md#one-sentence-without-its-period)): one sentence from the web app's texts or the content stands without its period in rows, notes, titles and toasts ("Cold from the fridge", "Written for 4 persons"). `src/without-period.ts` takes it off where a page draws the text; the web app, the content and the steps of a recipe keep theirs. Test: `packages/linux/test/without-period.test.ts`. Checked in GJS (GTK 4.14, Xvfb): every label drawn on a dish, a frame, its cooking pages and Cooking now, before and after the change; what still ends with a period is a step or has two sentences.
+- **Fix** (engine, found in the review of the above): the first ingredient put in the pan on the native "Cooking now" froze the page for about 5 s while the flavour data was read; before the change above it was 0.6 s, now 0.3 s (GJS 1.80, x86_64). `pairingBaselines` weighed every ingredient and worked out its family anew for each pair; it does both once per ingredient. The numbers are the same to the last digit on the shipped data. Why GJS ran the old loop slower once the pages took periods off was not found: garbage collection was ruled out. Seen by `npm run interact -w @culina/linux` › "the minus takes it out of the pan" (fails on b52a39a1; not part of CI).
 
 ## 2026-12-22 (issue 191)
 
