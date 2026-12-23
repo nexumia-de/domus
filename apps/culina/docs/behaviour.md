@@ -2318,28 +2318,40 @@ false`). The list's rules and usual items are in the hand-over module
 Built on 2026-11-24 in two steps ([roadmap](roadmap.md), goal 11): the
 engine's reading of a dish, the lines as the list will hold them and
 the write into the list; then the offer on the page of a **shipped dish
-or frame** in the web app. Culina keeps no shopping list of its own
+or frame** in the web app; since 2026-12-23 (issue 226) also without a
+stock and for own dishes. Culina keeps no shopping list of its own
 (`AGENTS.md`). The native Linux app has no screen for it
 ([native app](native-linux.md)).
 
 ## The offer on a dish's page
 
-- **Where and when.** Right under the ingredients of a shipped dish
-  (a frame with the filling the cook chose, at the portions shown), one
-  quiet line and a button: "The stock lacks 6 ingredients for this." /
-  "Put on the shopping list" ("Laut Vorrat sind dafür noch 6 Zutaten
-  nötig." / "Auf die Einkaufsliste"; 1: "The stock lacks 1 ingredient
-  for this.", "Laut Vorrat ist dafür noch 1 Zutat nötig."). It counts
-  the catalogue ingredients that lack (`lackingItems`, the same reading
-  `lackingLines` writes from), and follows a change of portions or
+- **Where and when.** Right under the ingredients of every dish, shipped
+  (a frame with the filling the cook chose) or own, at the portions
+  shown, one quiet line and a button: "The stock lacks 6 ingredients for
+  this." / "Put on the shopping list" ("Laut Vorrat sind dafür noch 6
+  Zutaten nötig." / "Auf die Einkaufsliste"; 1: "The stock lacks 1
+  ingredient for this.", "Laut Vorrat ist dafür noch 1 Zutat nötig.").
+  It counts the catalogue ingredients that lack (`lackingItems`, the same
+  reading `lackingLines` writes from), and follows a change of portions or
   filling at once. **Nothing at all** when nothing lacks, when the
-  shared database cannot be opened, before the catalogue is loaded, and
-  when the stock holds **no item at all**: with an empty stock every
-  line lacks, so every dish would offer its whole list, which is noise
-  for a household that does not keep its stock in the app, not help
-  (an owner question, [roadmap](roadmap.md) goal 11). The names the
-  catalogue lacks (frikandelle's kidney suet) are not counted: no stock
-  can hold them, so they would lack on every visit.
+  shared database cannot be opened, and before the catalogue is loaded.
+  The names the catalogue lacks (frikandelle's kidney suet) are not
+  counted: no stock can hold them, so they would lack on every visit.
+- **With nothing in stock** (issue 226; no item there and no staple that
+  is out) the offer stands too, so that the way to the list asks for no
+  setting up. The line says what the dish needs, not what a stock lacks:
+  "This needs 16 ingredients." ("Dafür braucht es 16 Zutaten."). The
+  confirmation has two groups: "Untick what you have." ("Nimm den Haken
+  weg, wo du etwas schon hast.") over the lines, ticked, and "Usually in
+  the kitchen: tick what you need" ("Meist schon in der Küche: hake an,
+  was du brauchst") over what most kitchens have, unticked. That is the list
+  "Your staples" starts from and the plain oils a dish may name instead
+  (canola, vegetable: `USUAL_IN_KITCHEN`), read by the finder with those
+  things as the only stock and without siblings or substitutes
+  (`usualIds`): the staple "Flour" stands for a dish's plain flour, but
+  butter does not stand for its lard. An optional line is not asked for,
+  as with a stock. Nothing is written to the stock. One item in stock is
+  a stock: the offer then says what lacks, as above.
 - **What this page put on the list counts.** After a hand-over the line
   says "The stock lacks 6 ingredients for this; 4 of them on the
   shopping list as needed now." ("…, 4 davon wie jetzt gebraucht auf
@@ -2358,12 +2370,16 @@ or frame** in the web app. Culina keeps no shopping list of its own
   the page offers again, and a second hand-over says "already". An
   entry ticked or removed in Emptio while the page is open is not seen
   by the line.
-- **Own dishes are not offered.** The finder can report one
-  (`dishReport`), but only at the dish's stored portions and without
-  the fillings swapped on its page, and its amounts have no spoon of a
-  source; the list would get other amounts than the page shows. A
-  later step, with the portions and the swaps passed to the report
-  (owner question).
+- **Own dishes** (issue 226) are asked for at the portions shown and with
+  the fillings swapped for now (`ownDishLines`,
+  `src/shared-list/own-dish.ts`): the ingredients of every component the
+  dish makes, by the runs its page shows (`dishRuns`), and its own
+  ingredients. Grams are the page's; pieces stay pieces ("3 pcs" where
+  the page says 150 g of egg), since a shop sells eggs; a line that
+  cannot be weighed goes as written. A component of which a batch is in
+  stock is not bought for, as the page does not cook it. The dish's key
+  is `own:<family>`, so a later version is the same dish, with
+  `#<slot>=<component>` for each filling swapped.
 - **The confirmation** opens in place under the offer (an inline
   section, as Swap and the closed sections of the dish page open; the
   app has no dialog): "For the shopping list", one checkbox per line
@@ -2473,8 +2489,7 @@ in Emptio in between …', `packages/engine/test/handover-lacking.test.ts`
 › 'lackingItems …' (the count is the lines written),
 `test/build.test.ts` (the module of its own; the same build id in both
 files), `e2e/hand-over.mjs` (English at 360 px, German at 1280 px, the
-real shipped files and four eggs in stock: no offer with an empty
-stock; the dish reached from the Cook list, by its address and by Back,
+real shipped files and four eggs in stock: the dish reached from the Cook list, by its address and by Back,
 each opened with one click; the offer under the ingredients, portions
 4 → 8 → 4 and the burrito's sauce, focus and Escape, one line unticked
 and a free name ticked by hand, the message and its focus without a
@@ -2483,7 +2498,12 @@ on, a hand-over that writes nothing keeping Undo, one Undo for two, a
 refused write, other portions with the differing amount listed apart;
 in English the module that does not load and one of another build), and
 the site e2e (`scripts/site-e2e.mjs`: Emptio shows the entries with
-their amounts and the dish; Undo leaves the entry ticked there). Not
+their amounts and the dish; Undo leaves the entry ticked there). Without
+a stock and for an own dish: `e2e/hand-over-fresh.mjs` (360 x 720,
+English and German: both groups, the list read from the database, Undo,
+the stock still empty, an own dish's grams on its page),
+`test/hand-over-lines.test.ts` › 'usualIds …', `test/hand-over-own.test.ts`
+(portions, a swap, a batch in stock, the grams of the page). Not
 proved: a screen reader, a real phone, two spaces and a failed list
 sync on the screen (both drawn from values the unit tests of the write
 pin, not seen in a browser), the installed app's link, a refused write

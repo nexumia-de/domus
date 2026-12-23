@@ -9,15 +9,19 @@ type Words = typeof handOverStrings;
 /**
  * The offer under the ingredients, or nothing when nothing lacks (or it cannot be judged).
  * `listed` of the `count` lines are on the list from this page; all of them: no button.
+ * `stocked` is false while the household keeps nothing in its stock: every line lacks then, so
+ * the words say what the dish needs, not what the stock lacks.
  */
 export const offerText = (
   count: number | undefined,
   w: Words,
   listed = 0,
+  stocked = true,
 ): { text: string; button: boolean } | undefined => {
   if (count === undefined || count <= 0) return undefined;
-  if (listed >= count) return { text: w.offerDone(count), button: false };
-  return { text: listed > 0 ? w.offerSome(count, listed) : w.offer(count), button: true };
+  const said = stocked ? w.lacking : w.needed;
+  if (listed >= count) return { text: said.done(count), button: false };
+  return { text: listed > 0 ? said.some(count, listed) : said.none(count), button: true };
 };
 
 /** The message after a hand-over: the sentence for the status line and the amounts that differ. */

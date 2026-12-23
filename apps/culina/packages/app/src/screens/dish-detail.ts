@@ -77,6 +77,7 @@ import { learnBlock } from './dish-learn';
 import { slotsSection } from './dish-slots';
 import { storeText } from './editor/store-text';
 import { handOverOffer } from './hand-over/offer';
+import { offeredClassic, offeredOwn } from './hand-over/offered-dish';
 import { rawBlock } from './raw-table';
 import { seasonLine } from './season-line';
 import { stepper } from './stepper';
@@ -111,10 +112,10 @@ interface DishPage {
   /** Under the name: the version and its actions, or Keep in my notebook. */
   head: (portions: () => number) => HTMLElement[];
   /**
-   * Right under the ingredients: the offer to put what the stock lacks on the shopping list (a
-   * shipped dish, ./hand-over/offer.ts).
+   * Right under the ingredients: the offer to put what the stock lacks on the shopping list
+   * (./hand-over/offer.ts).
    */
-  offer?: (portions: number, redraw: () => void) => HTMLElement[];
+  offer: (portions: number, redraw: () => void) => HTMLElement[];
   /** Under the ingredients: the slots of an own dish with Swap. */
   afterIngredients?: (dish: ShownDish, redraw: () => void) => HTMLElement[];
   /** Under the method: what goes in, all the way down, for an own dish. */
@@ -207,7 +208,7 @@ const dishPage = (page: DishPage): HTMLElement => {
         dishEntries(),
       ),
       ingredientsBlock(dish.components, dish.slots, instead),
-      ...(page.offer?.(portions, draw) ?? []),
+      ...page.offer(portions, draw),
       ...(page.afterIngredients?.(dish, draw) ?? []),
       ...(point === undefined ? [] : [pointBlock(point, lang)]),
       ...(method === undefined ? [] : [method]),
@@ -356,7 +357,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       refillKeep = fill;
       return [box];
     },
-    offer: (portions, redraw) => handOverOffer(classic, portions, lang, redraw),
+    offer: (portions, redraw) => handOverOffer(offeredClassic(classic, portions), lang, redraw),
     cooked: cookedSection('shipped', classic.id),
     afterIngredients: (_dish, redraw) => {
       // A frame: why each part is there (docs/behaviour.md#what-a-frame-says), under the choice.
@@ -479,6 +480,12 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
       dishCooklangAction(dish),
       versionSection('dishes', dish),
     ],
+    offer: (portions, draw) =>
+      handOverOffer(
+        offeredOwn(nb, dish, current().dish, portions, stockOptions.ready),
+        currentLang(),
+        draw,
+      ),
     afterIngredients: (view, draw) => {
       redraw = draw;
       const { dish: shown, swapped } = current();
