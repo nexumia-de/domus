@@ -1,10 +1,11 @@
 // "Ideas for today" on Today (main idea plus two smaller ones) in a browser, at 360 x 720 in English and German, on an injected clock
-// (`?e2e-now=`, 15 May 2026) over the shipped dishes: the shipped gratin as a favourite cooked on 1 April and an
+// (`?e2e-now=`, 15 May 2026) over the shipped dishes: the shipped cheese soufflé as a favourite cooked on 1 April and an
 // own asparagus dish give the section with a proven, a new-but-close and an in-season row; a tap
 // opens the dish and the way back finds the same ideas; a reload on the same day gives the same
 // ideas; "Other ideas" changes them; a "Not for me" verdict on the close dish keeps it out; the dish
-// filter narrows them and a line says so; with nothing known the section shows what it can (an
-// in-season idea) and with an empty notebook of days no proven or close row.
+// filter narrows them and a line says so; with nothing known the section shows
+// one idea in season, one well-known dish and one quick one, the main idea a main course, each
+// with its reason once and its time in minutes.
 // What it does not prove: a real device's clock (injected), which dish the likeness picks on the
 // real content (only that it is a never cooked dish like the favourite), a screen reader.
 import { check, watch } from './harness.mjs';
@@ -13,9 +14,10 @@ import { layout, putStore } from './editor-helpers.mjs';
 const TEXT = {
   en: {
     heading: 'Ideas for today',
-    kinds: { proven: 'Proven', close: 'New, but close', season: 'In season' },
+    start: [/^In season: .+/, 'A well-known classic', 'For when time is short'],
+    meta: /^Main course · .+ · (under 30|30 to 60) min$/,
     proven: 'A favourite, last cooked 6 weeks ago',
-    close: /^Like your .+: .+/,
+    close: /^New, like your .+: .+/,
     season: /^In season: .+/,
     basis: 'The app’s judgement, for Germany.',
     other: 'Other ideas',
@@ -23,9 +25,10 @@ const TEXT = {
   },
   de: {
     heading: 'Ideen für heute',
-    kinds: { proven: 'Bewährt', close: 'Neu, aber nah dran', season: 'Hat Saison' },
+    start: [/^Hat Saison: .+/, 'Ein bekannter Klassiker', 'Wenn es schnell gehen soll'],
+    meta: /^Hauptgericht · .+ · (unter 30|30 bis 60) Min\.$/,
     proven: 'Ein Favorit, zuletzt gekocht vor 6 Wochen',
-    close: /^Ähnlich wie „.+“: .+/,
+    close: /^Neu, ähnlich wie „.+“: .+/,
     season: /^Hat Saison: .+/,
     basis: 'Einschätzung der App, für Deutschland.',
     other: 'Andere Ideen',
@@ -34,9 +37,9 @@ const TEXT = {
 };
 
 const MAY = '2026-05-15T10:00:00Z';
-const FAVOURITE = 'gratin-dauphinois';
-// The dishes the measure of "Dishes like this" finds like the gratin on the shipped content.
-const LIKE_THE_GRATIN = ['baked-potatoes-cheese', 'cavolfiore-balsamella', 'gnocchi-di-semolino'];
+const FAVOURITE = 'souffle-parmesan';
+// The dishes the measure of "Dishes like this" finds like the soufflé on the shipped content.
+const LIKE_THE_FAVOURITE = ['macaroni-and-cheese', 'oeufs-brouilles-au-fromage'];
 const DISH = 'e2e-asparagus';
 
 const slot = (key, role, id, value) => ({
@@ -55,12 +58,13 @@ const go = async (page, origin, hash = 'cook') => {
   await page.locator('.cook-ideas[data-drawn="true"]').waitFor({ state: 'attached' });
 };
 
-/** The rows of the ideas: kind, name, reason and address. */
+/** The rows of the ideas: kind, name, reason, course with cuisine and time, and address. */
 const ideas = (page) =>
   page.evaluate(() =>
     [...document.querySelectorAll('.idea-main, .cook-ideas-list li')].map((li) => ({
       idea: li.dataset.idea,
-      kind: li.querySelector('.idea-kind')?.textContent?.trim(),
+      meta: li.querySelector('.idea-meta')?.textContent?.trim(),
+      reasons: li.querySelectorAll('.idea-kind, .idea-reason').length,
       name: li.querySelector('.entry-name, .idea-main-name')?.textContent?.trim(),
       reason: li.querySelector('.idea-reason')?.textContent?.replace(/\s+/g, ' ').trim(),
       basis: li.querySelector('.season-basis')?.textContent?.trim(),
@@ -87,12 +91,20 @@ export const cookIdeas = async (browser, server) => {
     const page = await context.newPage();
     const { origin } = server;
 
-    // Nothing cooked and no favourite: no proven and no close idea, the section is by season only.
+    // Nothing cooked and no favourite: one in season, one well known, one quick, no more.
     await go(page, origin);
     const bare = await ideas(page);
     check(
-      bare.every((i) => i.idea === 'season'),
-      `${label}: with nothing cooked no proven or close row (${bare.map((i) => i.idea)})`,
+      bare.map((i) => i.idea).join() === 'season,known,quick',
+      `${label}: with nothing cooked one in season, one well known, one quick (${bare.map((i) => i.idea)})`,
+    );
+    check(
+      bare.every((i, n) => new RegExp(t.start[n]).test(i.reason ?? '') && i.reasons === 1),
+      `${label}: each says its reason once (${bare.map((i) => i.reason)})`,
+    );
+    check(
+      t.meta.test(bare[0]?.meta ?? ''),
+      `${label}: the main idea is a main course with its time in minutes (${bare[0]?.meta})`,
     );
 
     await put(page, 'ingredients', {
@@ -173,25 +185,23 @@ export const cookIdeas = async (browser, server) => {
     );
     const [proven, close, season] = first;
     check(
-      proven?.kind === t.kinds.proven && proven.href === `#/classic/${FAVOURITE}`,
-      `${label}: the proven row is the favourite (${proven?.kind} ${proven?.href})`,
+      proven?.href === `#/classic/${FAVOURITE}`,
+      `${label}: the proven row is the favourite (${proven?.href})`,
     );
     check(
       proven?.reason === t.proven,
       `${label}: the proven reason says "${t.proven}" (${proven?.reason})`,
     );
     check(
-      close?.kind === t.kinds.close && t.close.test(close.reason ?? ''),
-      `${label}: the close row says what it is like (${close?.kind}: ${close?.reason})`,
+      t.close.test(close?.reason ?? ''),
+      `${label}: the close row says what it is like (${close?.reason})`,
     );
     check(
-      LIKE_THE_GRATIN.some((id) => close?.href === `#/classic/${id}`),
-      `${label}: the close dish is one the measure finds like the gratin (${close?.href})`,
+      LIKE_THE_FAVOURITE.some((id) => close?.href === `#/classic/${id}`),
+      `${label}: the close dish is one the measure finds like the soufflé (${close?.href})`,
     );
     check(
-      season?.kind === t.kinds.season &&
-        t.season.test(season.reason ?? '') &&
-        season.basis === undefined,
+      t.season.test(season?.reason ?? '') && season?.basis === undefined,
       `${label}: the season row names the produce and carries no line about whose judgement it is (${season?.reason})`,
     );
     check(

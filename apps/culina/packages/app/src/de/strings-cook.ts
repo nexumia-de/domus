@@ -33,9 +33,6 @@ export const cookStringsDe: typeof cookStrings = {
   favouritesNone: 'Noch kein Gericht ist als Favorit markiert, die Liste steht nach Name.',
   ideasHeading: 'Ideen für heute',
   ideasListLabel: 'Ideen für heute',
-  ideaProven: 'Bewährt',
-  ideaClose: 'Neu, aber nah dran',
-  ideaSeason: 'Hat Saison',
   ideasOther: 'Andere Ideen',
   ideasOtherLabel: 'Andere Ideen für heute zeigen',
   ideasFilter: (choices: string): string => `Nur Gerichte, die zu deiner Lust passen: ${choices}`,
@@ -47,8 +44,9 @@ export const cookStringsDe: typeof cookStrings = {
   becomeLacksMore: (n: number): string => `noch ${n} nötig`,
   becomeNone: (ticked: number): string =>
     `Noch nichts in der App verwendet diese ${ticked === 1 ? 'Zutat' : 'Zutaten'}.`,
-  ideaAgainKind: 'Schon gekocht',
   ideaNew: 'Noch nicht gekocht',
+  ideaQuick: 'Wenn es schnell gehen soll',
+  ideaKnown: 'Ein bekannter Klassiker',
   agoRecent: (days: number): string =>
     days < 7 ? 'diese Woche' : days < 14 ? 'letzte Woche' : `vor ${Math.floor(days / 7)} Wochen`,
   ideaAgain: (ago: string): string => `Gekocht ${ago}`,
@@ -57,6 +55,7 @@ export const cookStringsDe: typeof cookStrings = {
   ideaElseLabel: 'Eine andere Idee statt dieser zeigen',
   cravingsLabel: 'Wonach ist dir?',
   timeShort: { quick: 'Schnell', medium: 'Mittel', long: 'Aufwendig' },
+  timeSpan: { quick: 'unter 30 Min.', medium: '30 bis 60 Min.', long: 'über 60 Min.' },
   timeFull: {
     quick: 'Schnell · unter 30 Min.',
     medium: 'Mittel · 30 bis 60 Min.',
@@ -82,7 +81,7 @@ export const cookStringsDe: typeof cookStrings = {
   ideaProvenOwn: (ago: string): string => `Eines deiner Gerichte, zuletzt gekocht ${ago}`,
   ideaCloseOption: (name: string, option: string): string =>
     `„${name}“ ist gelungen. Diesmal mit: ${option}`,
-  ideaCloseLike: (name: string, shared: string): string => `Ähnlich wie „${name}“: ${shared}`,
+  ideaCloseLike: (name: string, shared: string): string => `Neu, ähnlich wie „${name}“: ${shared}`,
   ideaSeasonNames: (names: string): string => `Hat Saison: ${names}`,
   tabStock: 'Vorrat',
   backToCook: 'Zurück zu Heute',

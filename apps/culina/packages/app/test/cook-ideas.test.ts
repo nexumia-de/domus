@@ -1,6 +1,6 @@
 // Today's ideas (docs/behaviour.md, Today's ideas): `walkIdeas` (src/dishes/walk.ts) over entries written by hand, the
 // days, verdicts and season answer as arguments (src/dishes/ideas.ts). Not proved here: the section in a
-// browser (e2e/cook-ideas.mjs), the real content, a real clock.
+// browser (e2e/cook-ideas.mjs), the real content (test/idea-dishes.test.ts), a real clock.
 import { describe, expect, test } from 'vitest';
 import type { Verdict } from '@culina/engine';
 import type { DishEntry } from '../src/browse/entry';
@@ -304,6 +304,86 @@ describe('the walk reaches every eligible dish', () => {
   });
 });
 
+describe('dinner on a weekday (2026-12-02 is a Wednesday, 2026-12-05 a Saturday)', () => {
+  const dish = (id: string, over: Partial<DishEntry> = {}): DishEntry =>
+    entry({ origin: 'shipped', id, name: id, course: 'main', ...over });
+  const none = { cooked: new Map<string, string>() };
+
+  test('a side dish, a sauce and a single part are no idea, a favourite neither', () => {
+    const entries = [
+      dish('salad', { course: 'side', favourite: true }),
+      dish('mayonnaise', { course: 'sauce' }),
+      dish('hamburger-patties'),
+      dish('curry'),
+    ];
+    const cooked = new Map([['shipped:salad', WEEKS_5]]);
+    expect(kinds(todaysIdeas(input({ entries, cooked })))).toEqual(['new:curry']);
+    // Control: the filter of Dishes set to side dishes asks for them.
+    const sides = todaysIdeas(input({ entries, cooked, filter: { course: 'side' } }));
+    expect(kinds(sides)).toEqual(['proven:salad']);
+  });
+
+  test('a long dish comes after every other from Monday to Friday, not at the weekend', () => {
+    const entries = [
+      dish('stew', { time: 'long', favourite: true }),
+      dish('curry', { time: 'medium' }),
+      dish('own-time'),
+    ];
+    const cooked = new Map([['shipped:stew', WEEKS_5]]);
+    const ids = (today: string): string[] =>
+      todaysIdeas(input({ entries, cooked, today })).map((i) => i.entry.id);
+    expect(ids(TODAY)[2]).toBe('stew');
+    expect(ids('2026-12-05')[0]).toBe('stew');
+  });
+
+  test('without history: one in season, one well known, one quick; with the chip Quick no "quick"', () => {
+    const entries = [
+      dish('leeks', { cuisine: 'fr' }),
+      dish('tacos', { cuisine: 'mx' }),
+      dish('eggs', { cuisine: 'de', time: 'quick' }),
+      dish('other', { cuisine: 'es' }),
+    ];
+    const inSeason = (e: DishEntry): string[] => (e.id === 'leeks' ? ['Leeks'] : []);
+    const ideas = todaysIdeas(input({ entries, ...none, inSeason }));
+    expect(kinds(ideas)).toEqual(['season:leeks', 'known:tacos', 'quick:eggs', 'new:other']);
+    const quick = todaysIdeas(input({ entries, ...none, inSeason, cravings: ['quick'] }));
+    expect(kinds(quick)).toEqual(['new:eggs']);
+  });
+
+  test('the first idea is a main course where there is one, not the soup in season', () => {
+    const soup = dish('leek-soup', { course: 'soup' });
+    const inSeason = (e: DishEntry): string[] => (e.id === 'leek-soup' ? ['Leeks'] : []);
+    const ideas = todaysIdeas(input({ entries: [soup, dish('curry')], ...none, inSeason }));
+    expect(kinds(ideas)).toEqual(['new:curry', 'season:leek-soup']);
+    // Control: with soups alone the soup is it.
+    expect(kinds(todaysIdeas(input({ entries: [soup], ...none, inSeason })))).toEqual([
+      'season:leek-soup',
+    ]);
+  });
+
+  test('three in a row share no season food and no course of a cuisine, as long as others are left', () => {
+    const entries = [
+      ...['l1', 'l2', 'l3'].map((id) => dish(id)),
+      ...['i1', 'i2', 'i3'].map((id) => dish(id, { cuisine: 'it' })),
+      ...['m1', 'm2', 'm3'].map((id, n) => dish(id, { cuisine: ['de', 'fr', 'es'][n] as string })),
+    ];
+    const inSeason = (e: DishEntry): string[] => (e.id.startsWith('l') ? ['Leeks'] : []);
+    for (const today of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']) {
+      const ids = todaysIdeas(input({ entries, ...none, inSeason, today })).map((i) => i.entry.id);
+      expect([...ids].sort()).toEqual(entries.map((e) => e.id).sort());
+      const three = ids.slice(0, 3);
+      expect(three.filter((id) => id.startsWith('l')).length, ids.join()).toBe(1);
+      expect(three.filter((id) => id.startsWith('i')).length, ids.join()).toBeLessThan(2);
+    }
+  });
+
+  test('no dish is lost when nothing differs', () => {
+    const entries = ['l1', 'l2', 'l3'].map((id) => dish(id, { cuisine: 'fr' }));
+    const ideas = todaysIdeas(input({ entries, ...none, inSeason: () => ['Leeks'] }));
+    expect(ideas).toHaveLength(3);
+  });
+});
+
 describe('the cravings', () => {
   const COSY = entry({
     origin: 'shipped',
@@ -320,6 +400,9 @@ describe('the cravings', () => {
     expect(cravingsOffered([COSY, FRESH, BROTH])).toEqual(['cosy', 'fresh', 'oven', 'soup']);
     expect(CRAVINGS[0]?.id).toBe('quick');
     expect(cravingsOffered([{ ...FRESH, time: 'quick' }])).toEqual(['quick', 'fresh']);
+    // A chip only side dishes fit is not offered; Sweet asks for the dessert itself.
+    expect(cravingsOffered([{ ...FRESH, course: 'side' }])).toEqual([]);
+    expect(cravingsOffered([{ ...FRESH, course: 'dessert' }])).toEqual(['sweet']);
   });
 
   test('one craving narrows, several combine', () => {

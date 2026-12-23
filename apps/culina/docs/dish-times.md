@@ -48,7 +48,9 @@ a judgement beside it.
 
 ## Where it shows
 
-The dish row and the idea card say "Quick", "Medium" or "Long"; the dish page
-says "Quick · under 30 min" in its quiet line. The Dishes filter has the
+The dish row says "Quick", "Medium" or "Long", the idea card on Today the
+minutes ("under 30 min", "30 to 60 min", "over 60 min") and the dish page both,
+"Quick · under 30 min", in its quiet line. From Monday to Friday the ideas hold
+back the long dishes ([behaviour](behaviour.md#todays-ideas)). The Dishes filter has the
 choice **Quick** (`DishFilter.quick`), and **Quick** is the first craving chip
 of Today (`src/dishes/cravings.ts`).

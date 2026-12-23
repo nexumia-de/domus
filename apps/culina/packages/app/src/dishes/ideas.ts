@@ -1,7 +1,8 @@
 // The types and helpers of today's ideas (docs/behaviour.md, Today's ideas); the walk over every
 // dish is ./walk.ts. An idea carries the reason it is offered: proven (a favourite or a dish that
 // went well, not cooked for long; else an own dish not cooked for long), new but close (never
-// cooked, like a dish cooked or a favourite: `likeness`), in season, new, or cooked before.
+// cooked, like a dish cooked or a favourite: `likeness`), in season, quick, well known, new, or
+// cooked before.
 // Pure: the entries, the days, the verdicts, the filter and the season answer come in; no clock
 // and no `Math.random`.
 import type { Verdict } from '@culina/engine';
@@ -31,6 +32,8 @@ export type Idea =
       option?: OptionToTry;
     }
   | { kind: 'season'; entry: DishEntry; names: string[] }
+  | { kind: 'quick'; entry: DishEntry }
+  | { kind: 'known'; entry: DishEntry }
   | { kind: 'new'; entry: DishEntry }
   | { kind: 'again'; entry: DishEntry; daysAgo: number };
 
@@ -57,6 +60,12 @@ export interface IdeasInput {
    */
   optionOf?: (entry: DishEntry) => { like: DishEntry; option: OptionToTry } | undefined;
 }
+
+/** Whether the calendar day is one from Monday to Friday. */
+export const isWeekday = (day: string): boolean => {
+  const n = new Date(`${day}T00:00:00Z`).getUTCDay();
+  return n >= 1 && n <= 5;
+};
 
 /** The seed's number from 0 to 1 for a text (FNV-1a over the text, then one mix). */
 export const unit = (seed: string): number => {
