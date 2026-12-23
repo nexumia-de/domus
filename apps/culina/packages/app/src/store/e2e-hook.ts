@@ -36,6 +36,8 @@ const live = async (): Promise<{ key: string; value: unknown }[]> => {
 };
 
 (globalThis as Record<string, unknown>).__culinaStock = {
+  /** The id of the space this page uses now. */
+  space: usedSpace,
   /** The stored items as Culina shows them, read from the shared database. */
   items: async () =>
     (await live()).flatMap(({ key, value }) => {
