@@ -71,9 +71,12 @@ export const ideasSection = (after: HTMLElement): IdeasSection => {
     filterLine.hidden = choices.length === 0;
     filterLine.textContent = choices.length === 0 ? '' : t.ideasFilter(choices.join(' · '));
     const [first, ...rest] = walked.ideas;
-    main.replaceChildren(...(first === undefined ? [] : [mainIdea(first, step(1, true))]));
+    const more = walked.total > 1;
+    main.replaceChildren(
+      ...(first === undefined ? [] : [mainIdea(first, more ? step(1, true) : undefined)]),
+    );
     list.replaceChildren(...rest.map(smallIdea));
-    other.hidden = walked.total <= 1;
+    other.hidden = !more;
     skill.update();
   };
   /** A click handler moving along the walk by `n` places; `keep` puts the focus on the new card's button. */

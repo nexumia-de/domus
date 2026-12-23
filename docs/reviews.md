@@ -21,6 +21,13 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 252 (Culina: today's ideas are dinners, issue 229)
+
+- **Written by**: one agent (Claude Code): which dishes can be an idea (`idea-dishes.ts`), the order of the walk and `spread.ts`, the idea card, tests, screenshots, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 229 and the rules; a code review (one forked reviewer, 5 findings, each checked against the code or on the shipped dishes); the walk printed for the tenth of every month with Soup, for five days without a chip and under seven filters. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: `culina-check` was red (`walk.ts` not formatted). A filter that keeps only side dishes (cuisine Great Britain, character "crisp") hid the whole section with its chips. With Soup, a light soup in season led from June on (white flour soup on 10 June). A dish cooked last week came before new ones where it alone differed. A saved variation counted as the dish it came from (never an idea, or "A well-known classic"). Six cases of `test/idea-dishes.test.ts` and `test/cook-ideas.test.ts` fail on 4e95ccc4, the other 37 pass before and after. "Something else" did nothing where one idea is left (`e2e/cook-ideas.mjs`).
+- **Not verified by anyone**: a phone, a screen reader, whether a cook would sort the three lists the same way.
+
 ## 2026-12-23: review of pull request 249 (Culina: "What I have", issue 228)
 
 - **Written by**: one agent (Claude Code): the screen "What I have" on the web and in the native app, the common foods, the order of the search (`name-rank.ts`), the ranking of "What it can become", tests, screenshots, docs.

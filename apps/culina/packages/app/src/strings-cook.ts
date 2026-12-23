@@ -44,9 +44,6 @@ export const cookStrings = {
   // Today's ideas (docs/behaviour.md, Today's ideas)
   ideasHeading: 'Ideas for today',
   ideasListLabel: 'Ideas for today',
-  ideaProven: 'Proven',
-  ideaClose: 'New, but close',
-  ideaSeason: 'In season',
   ideasOther: 'Other ideas',
   ideasOtherLabel: 'Show other ideas for today',
   /** A quiet line while the dish filter narrows the ideas: "Only dishes that fit what you feel like: Without meat and fish". */
@@ -64,8 +61,9 @@ export const cookStrings = {
   /** @param ticked - How many ingredients are ticked. */
   becomeNone: (ticked: number): string =>
     `Nothing in the app uses ${ticked === 1 ? 'this' : 'these'} yet.`,
-  ideaAgainKind: 'Cooked before',
   ideaNew: 'Not cooked yet',
+  ideaQuick: 'For when time is short',
+  ideaKnown: 'A well-known classic',
   /** How long ago a dish was cooked, under four weeks. */
   agoRecent: (days: number): string =>
     days < 7 ? 'this week' : days < 14 ? 'last week' : `${Math.floor(days / 7)} weeks ago`,
@@ -74,8 +72,9 @@ export const cookStrings = {
   ideaElse: 'Something else',
   ideaElseLabel: 'Show another idea instead of this one',
   cravingsLabel: 'What do you feel like?',
-  /** The time bands: the short word of a row or card, and the full line of the dish page. */
+  /** The time bands: the short word of a row, the minutes of an idea card and the full line of the dish page. */
   timeShort: { quick: 'Quick', medium: 'Medium', long: 'Long' },
+  timeSpan: { quick: 'under 30 min', medium: '30 to 60 min', long: 'over 60 min' },
   timeFull: {
     quick: 'Quick · under 30 min',
     medium: 'Medium · 30 to 60 min',
@@ -102,7 +101,7 @@ export const cookStrings = {
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
   ideaCloseOption: (name: string, option: string): string =>
     `“${name}” went well. This time with: ${option}`,
-  ideaCloseLike: (name: string, shared: string): string => `Like your ${name}: ${shared}`,
+  ideaCloseLike: (name: string, shared: string): string => `New, like your ${name}: ${shared}`,
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
   /** The way from Cook to the stock screen, and that screen's title. */
   tabStock: 'Stock',

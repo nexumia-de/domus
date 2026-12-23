@@ -80,8 +80,8 @@ comes in, the engine has no clock), with vectors in
   given; a dish with none is left out. The caller says what is
   characteristic. Today's ideas (issue 23) do not call it: they ask
   `inSeason` for every dish through `seasonNames`, as the dish page does,
-  and pick one by the seed, so a dish with one seasonal line is as likely as
-  one with four ([behaviour](behaviour.md#todays-ideas)).
+  and pick by the seed, so a dish with one seasonal line is as likely as
+  one with four; no two of the three on the screen share a food in season ([behaviour](behaviour.md#todays-ideas)).
 
 ## In the app
 

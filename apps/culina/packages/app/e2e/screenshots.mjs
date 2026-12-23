@@ -172,7 +172,7 @@ const filterOpen = async (page) => {
   await page.locator('.dish-filter-open').click();
   await page.getByLabel('Course', { exact: true }).selectOption({ index: 1 });
 };
-// Cook with today's ideas (docs/behaviour.md, Today's ideas): the gratin a favourite cooked six weeks
+// Cook with today's ideas (docs/behaviour.md, Today's ideas): the cheese soufflé a favourite cooked six weeks
 // before the clock (15 May 2026), an own asparagus dish, as e2e/cook-ideas.mjs sets them.
 const IDEAS_NOW = '&e2e-store&e2e-now=2026-05-15T10:00:00Z';
 const withIdeas = async (page) => {
@@ -202,14 +202,14 @@ const withIdeas = async (page) => {
     ],
   });
   await put('favourites', {
-    id: 'favourite-shipped-gratin-dauphinois',
+    id: 'favourite-shipped-souffle-parmesan',
     origin: 'shipped',
-    dish: 'gratin-dauphinois',
+    dish: 'souffle-parmesan',
   });
   await put('cooked', {
-    id: 'cooked-shipped-gratin-dauphinois',
+    id: 'cooked-shipped-souffle-parmesan',
     origin: 'shipped',
-    dish: 'gratin-dauphinois',
+    dish: 'souffle-parmesan',
     date: '2026-04-01',
   });
   await page.reload();

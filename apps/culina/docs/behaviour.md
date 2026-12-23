@@ -2911,29 +2911,56 @@ uses <ingredient>" only.
 Package 3 of [useful first](decisions/useful-first.md); it replaces the
 three-row draw described under "Today's ideas" below (its reasons stay).
 
-- **One walk over every dish** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
-  eligible dish is in one order: proven, new but close and in season take
-  turns, then never-cooked dishes ("Not cooked yet"), then dishes cooked
-  before ("Cooked last week"). Inside a rank the order is seeded by the day and
-  a cycle counter, and spread over the cuisines (round robin), so a first
-  start with no history gives in season first, then a mix of cuisines. "Not
-  for me" dishes are never in it; the filter ("Without meat and fish", others
-  from Dishes) narrows it; a shipped dish and its copy are one. The walk wraps
-  into the next cycle (new seed) only after every dish was shown; a page that crosses the wrap skips a dish it
-  already shows, so two or three dishes never stand twice on one screen.
-- **Today** shows the chips, the **main idea** (large card: kind, name, course
-  and cuisine, one reason line, "Cook this" opening the dish, "Something else"
-  stepping one place on at once) and the next two as rows; "Other ideas" steps
-  three. The place is kept until the page closes, reset on a chip change.
+- **What can be an idea** (`src/dishes/idea-dishes.ts`, since 2026-12-23, issue
+  229): a main course, a soup that is a meal, and an own dish that states no
+  course. Side dishes, sauces, starters, breakfast, snacks, desserts and
+  baking are none, a favourite neither, unless a chip or the filter of Dishes
+  asks for the course: **Soup** brings the light soups (miso soup, milk soups)
+  after the others, **Sweet** desserts and baking. A single part with a course
+  of its own (burger patties, broth, pizza dough) is never one. Which soups are
+  light, which recipes are single parts and which dishes are well known are
+  three short lists by id, a judgement of the project; a kept copy counts as
+  its dish, a [variation](#my-variation) as a dish of its own. **A filter no
+  meal passes** (a cuisine or a character only side dishes have) gives the
+  dishes it keeps, so that the section and its chips never go because of it.
+- **One walk over these dishes** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
+  one is in one order. The reasons take turns: proven, new but close, in
+  season, well known, quick; then never-cooked dishes ("Not cooked yet"), then
+  dishes cooked before ("Cooked last week") and light soups. **Without history** the first
+  three are so one in season, one well-known dish and one under 30 minutes.
+  Inside a reason the order is seeded by the day and a cycle counter, and
+  spread over the cuisines (round robin). "Not for me" dishes are never in it;
+  the filter ("Without meat and fish", others from Dishes) narrows it; a
+  shipped dish and its copy are one. The walk wraps into the next cycle (new
+  seed) only after every dish was shown; a page that crosses the wrap skips a
+  dish it already shows, so two or three dishes never stand twice on one screen.
+- **The first idea of the day is a main course** where one is left that was not
+  cooked lately (a soup in season comes second), unless a chip or the filter
+  asks for a course.
+- **From Monday to Friday the long dishes** (over 60 minutes) come after all
+  others, so "Something else" does not bring one until every shorter dish was
+  shown; at the weekend they stand among the others. The weekday is that of
+  the app's clock (`isWeekday` of `today()`). An own dish has no time and is
+  never held back; a copy kept from a shipped dish has that dish's time.
+- **The three on the screen differ** (`src/dishes/spread.ts`): any three in a row
+  share no food in season and are not twice the same course of the same
+  cuisine, as long as another dish is left; a dish cooked before does not come
+  forward for it (across the wrap this is not looked at).
+- **Today** shows the chips, the **main idea** (large card: name, course,
+  cuisine and time, one reason line, "Cook this" opening the dish, "Something
+  else" stepping one place on at once) and the next two as rows; "Other ideas"
+  steps three. With one idea alone neither button is there. The time is in minutes ("over 60 min"), the reason stands once:
+  the word above the name ("In season", "Proven") is gone since 2026-12-23. The
+  place is kept until the page closes, reset on a chip change.
 - **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over
   the time band, the dish characters and courses): Quick (time band quick,
   [time of a dish](dish-times.md)), Cosy (creamy, rich, braised), Fresh
   (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
   Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
-  some dish fits it. The chips are one row that scrolls sideways inside
+  some dish that can be an idea fits it. The chips are one row that scrolls sideways inside
   itself (the page does not; a focused chip scrolls into view), so the main
   idea stays whole above the bottom bar at 360 x 720. **No "Pasta & rice"**: the data has no pasta or rice
-  character. Dish rows, idea cards and the dish page say the time band; the
+  character. Dish rows and the dish page say the time band, idea cards its minutes; the
   Dishes filter has "Quick". "Without meat" is the one kept
   filter setting, shown as a chip; a change redraws the ideas at once (and a
   change in another tab, `storage` event). Several chips combine (all must
@@ -2951,21 +2978,24 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   a filling; for a dish with a swappable slot, swap one ingredient; else the
   closest dish by "Dishes like this" as a link; otherwise nothing
   (`src/dishes/next-time.ts`, `src/screens/dish-learn.ts`).
-- Pinned by `test/cook-ideas.test.ts`, `test/next-time.test.ts`,
-  `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not proved: that every dish is
-  reached on the real content (unit test only), a real clock, which dishes a chip
-  finds on the real content, the verdict line refreshing without a redraw of
+- Pinned by `test/cook-ideas.test.ts`, `test/idea-dishes.test.ts` (the shipped
+  dishes without history, every fifth day of a year; Quick, Soup and Sweet),
+  `test/next-time.test.ts`, `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not
+  proved: that every dish is reached on the real content (unit test only), a
+  real clock, whether a cook would sort the three lists the same way, the verdict line refreshing without a redraw of
   the dish page.
 
 ## Today's ideas
 
+The rules for the kinds of idea; which dishes can be one, their order and
+the card are in [the walk](#choosing-the-walk-the-main-idea-the-cravings-2026-12-20)
+above, which wins where the two differ.
+
 Since 2026-12-02 (issue 23; [daily flow](decisions/daily-flow.md)). At the top
 of Cook, under the title, the staples offer and above the search, a section
 **"Ideas for today"** (German "Ideen für heute") shows up to three dishes,
-own or shipped, frames included, with no input and no stock. Each row has
-the kind of idea ("Proven" / "Bewährt", "New, but close" / "Neu, aber nah
-dran", "In season" / "Hat Saison"), the dish as a link to its page, and one
-line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
+own or shipped, frames included, with no input and no stock. Each has the
+dish as a link to its page and one line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
 `src/dishes/ideas.ts` (`todaysIdeas`).
 
 - **Proven**: a favourite, or a dish whose verdict is "Good" (the day it was
@@ -2980,7 +3010,7 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   are one dish: either's day counts for both) that is like a dish the cook
   cooked or marked as a favourite, by the measure of
   [Dishes like this](#dishes-like-this) (`likeness`); the model with the best
-  share names the reason: "Like your Risotto: Creamy, Starchy". The measure
+  share names the reason: "New, like your Risotto: Creamy, Starchy". The measure
   is conservative: on the shipped content 29 of 121 dishes are like another
   at all. **Second source** (since 2026-12-22, issue 70): a frame with a
   [variation](#my-variation) whose verdict is "Good" is offered with one
@@ -2999,8 +3029,12 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   optional line not counted). Reason: "In season: Asparagus" and, on its own
   line, "The app's judgement, for Germany." Left out in a month when no dish
   has any. It does not need a day: a dish cooked yesterday may be in season.
+- **Well known** and **quick** (since 2026-12-23): a never-cooked dish of the
+  start set (`WELL_KNOWN`: Thai red curry, burgers, tacos, pizza …), "A
+  well-known classic", and one under 30 minutes, "For when time is short".
+  With the chip or the filter Quick on, no reason says "quick": all are.
 - **A "Not for me" verdict** ([verdict](#verdict-after-cooking)) keeps a dish
-  out of all three and out of the models of "like"; on a shipped dish or on
+  out of all ideas and out of the models of "like"; on a shipped dish or on
   its copy in the notebook it wins over another verdict on the other. No idea
   draws on the dated stock or "Use up first".
 - **The one dish filter applies** to what is offered (origin, course,
@@ -3022,7 +3056,7 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   that the ideas do not change before the eyes; where the catalogue is there
   already (the way back from a dish) it is drawn at once, so that the list
   below keeps the place the list-place scroll restores.
-- **Layout**: three rows of the list style, the kind in muted text above the
+- **Layout**: a card and two rows of the list style, the reason under the
   name; at 360 px every target is at least 44 px and nothing scrolls
   sideways.
 

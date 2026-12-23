@@ -1,6 +1,6 @@
 // The cards of today's ideas: the main idea (a large card with course and cuisine, the reason in
 // plain words, "Cook this" and "Something else") and the smaller rows below it. The reason is the
-// one line a cook chooses by; where the data comes from is not shown here.
+// one line a cook chooses by and stands once; where the data comes from is not shown here.
 import { characterLabel } from '../../characters/view';
 import { currentLang } from '../../classics/lang';
 import type { Idea } from '../../dishes/ideas';
@@ -10,14 +10,6 @@ import { strings } from '../../strings';
 import { courseLabel, cuisineLabel } from '../dish-filter';
 
 const t = strings.cook;
-
-const KIND_LABEL = {
-  proven: t.ideaProven,
-  close: t.ideaClose,
-  season: t.ideaSeason,
-  new: t.ideaNew,
-  again: t.ideaAgainKind,
-} as const;
 
 /** The reason an idea is offered, in plain words. */
 export const reasonOf = (idea: Idea): string => {
@@ -32,17 +24,19 @@ export const reasonOf = (idea: Idea): string => {
     return t.ideaCloseLike(idea.like.name, shared);
   }
   if (idea.kind === 'season') return t.ideaSeasonNames(idea.names.join(', '));
+  if (idea.kind === 'quick') return t.ideaQuick;
+  if (idea.kind === 'known') return t.ideaKnown;
   if (idea.kind === 'again')
     return t.ideaAgain(idea.daysAgo >= 28 ? t.ago(idea.daysAgo) : t.agoRecent(idea.daysAgo));
   return t.ideaNew;
 };
 
-/** Course and cuisine of the dish, as the list rows say them. */
+/** Course and cuisine of the dish, as the list rows say them, and its time in minutes. */
 const kindOf = (idea: Idea): string =>
   [
     idea.entry.course === undefined ? '' : courseLabel(idea.entry.course),
     idea.entry.cuisine === undefined ? '' : cuisineLabel(idea.entry.cuisine),
-    idea.entry.time === undefined ? '' : strings.cook.timeShort[idea.entry.time],
+    idea.entry.time === undefined ? '' : t.timeSpan[idea.entry.time],
   ]
     .filter((s) => s !== '')
     .join(' · ');
@@ -62,7 +56,6 @@ export const smallIdea = (idea: Idea): HTMLElement => {
   a.href = idea.entry.href;
   chooseOption(a, idea);
   a.append(
-    el('span', 'idea-kind', KIND_LABEL[idea.kind]),
     el('span', 'entry-name', idea.entry.name),
     el('span', 'entry-meta idea-reason', reasonOf(idea)),
   );
@@ -72,8 +65,11 @@ export const smallIdea = (idea: Idea): HTMLElement => {
   return item;
 };
 
-/** The main idea: the dish, why, and the two actions. */
-export const mainIdea = (idea: Idea, onElse: () => void): HTMLElement => {
+/**
+ * The main idea: the dish, why, and the two actions.
+ * @param onElse - "Something else"; without it (no other dish is left) the button is not there.
+ */
+export const mainIdea = (idea: Idea, onElse?: () => void): HTMLElement => {
   const card = el('article', 'idea-main');
   card.dataset.idea = idea.kind;
   const name = el('h3', 'idea-main-name', idea.entry.name);
@@ -83,12 +79,15 @@ export const mainIdea = (idea: Idea, onElse: () => void): HTMLElement => {
   cook.href = idea.entry.href;
   chooseOption(cook, idea);
   cook.setAttribute('aria-label', `${t.ideaCook}: ${idea.entry.name}`);
-  const other = el('button', 'btn quiet idea-else', t.ideaElse);
-  other.type = 'button';
-  other.setAttribute('aria-label', t.ideaElseLabel);
-  other.addEventListener('click', onElse);
-  actions.append(cook, other);
-  card.append(el('span', 'idea-kind', KIND_LABEL[idea.kind]), name);
+  actions.append(cook);
+  if (onElse !== undefined) {
+    const other = el('button', 'btn quiet idea-else', t.ideaElse);
+    other.type = 'button';
+    other.setAttribute('aria-label', t.ideaElseLabel);
+    other.addEventListener('click', onElse);
+    actions.append(other);
+  }
+  card.append(name);
   if (meta !== '') card.append(el('p', 'muted idea-meta', meta));
   card.append(el('p', 'idea-reason', reasonOf(idea)), actions);
   return card;
