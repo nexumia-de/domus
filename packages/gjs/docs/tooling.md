@@ -74,7 +74,11 @@ scrolled. `interact-spaces.mjs` has `createAndLeave(options)`, the steps
 every native app runs on its preferences' Spaces group: create a space
 against the fake GitHub (the app built with that address compiled in),
 leave it, leave the last space (the app makes a new one on this device), and read the spaces file, the app's files and the fake's
-files after each step; the coordinates are the app's.
+files after each step; the coordinates are the app's. Its
+`chooseTakesUndo(options)`, also run by every native app, gets a toast
+with Undo, chooses a second space in the preferences and taps where Undo
+was: neither space's records change (issue 236). A control before it
+opens and closes the preferences only, and the same tap does undo.
 
 Not driven: swipe back, the on-screen keyboard, a real compositor.
 Broadway is not Phosh. For issue 164 the touches of `editOnTap` were

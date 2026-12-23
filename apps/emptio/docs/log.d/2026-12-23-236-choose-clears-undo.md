@@ -1,0 +1,2 @@
+- **Fix** ([issue 236](https://github.com/nexumia-de/domus/issues/236), [native app](../native-linux.md)): Undo of "Clear bought", of a removed entry or word, and of a KitchenOwl connection no longer works on the space chosen after it: choosing another space in the preferences takes the toast away, as the web Shopping List does. The change is in the shared Spaces group ([platform](../../../../packages/gjs/docs/platform.md#around-the-pieces)).
+- Test: the shared step `chooseTakesUndo` of `npm run interact -w @emptio/linux`. GTK's Broadway with libadwaita 1.5, no phone.

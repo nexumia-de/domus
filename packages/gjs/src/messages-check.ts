@@ -80,7 +80,16 @@ app.connect('activate', () => {
     },
   };
   const shared = { host, store, texts, dialog, toast: toasts.toast };
-  page.add(spacesGroup({ ...shared, setup, intro: '', subtitle: () => '', targetClass: 'target' }));
+  page.add(
+    spacesGroup({
+      ...shared,
+      clearToast: toasts.clear,
+      setup,
+      intro: '',
+      subtitle: () => '',
+      targetClass: 'target',
+    }),
+  );
   page.add(joinGroup(shared));
   dialog.add(page);
 

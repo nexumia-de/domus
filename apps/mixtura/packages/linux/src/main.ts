@@ -140,6 +140,7 @@ application.connect('activate', () => {
     window,
     units: () => choiceOf(UNIT_SYSTEMS, prefs.get(PREFS.units)) as DisplaySystem,
     toast: toasts.toast,
+    clearToast: toasts.clear,
   };
 
   const menu = installAppMenu(application, {
