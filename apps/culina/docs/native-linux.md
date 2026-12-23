@@ -413,7 +413,7 @@ On purpose, for the first release:
 | `gjs -m dist/de.nexumia.Culina.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `CULINA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs <folder> [en\|de] [staples]`; `staples` marks salt, pepper, flour, sugar, eggs and butter as always there, for "Without shopping")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `npm test -w @culina/linux`         | The session on the real content and the shared database in memory (the filter, Cook's switch and order against the web app's `readyKeysOf` and `useUpFrom`, a `bestBefore` the web app wrote, the kept choices, the day the answers are kept for, Cook's groups, a frame as it is cooked and its choice of filling with the step set back, "Without shopping" against the web app's `withoutShoppingOf` with staples, ticks only, a staple that is out and a frame's filling), the filter's choices and words, the group headings, the texts, and "Goes with" and "Cooking now" on the shipped files (the pan as the web app's draft, the ranking before and after the flavour data against the web app's `rankPan` and `goesWith`, the search, "Without meat and fish" with a control, when to add, what the pan may still need, a damaged data file, a catalogue read after start; `test/cooking-now.test.ts`) (45 tests); part of `npm run check:culina` |
 | `npm run smoke -w @culina/linux`    | In real GJS: the fixed vector, random bytes, the file store and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost (17 checks)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step (46 checks of its own, 11 of them for "Goes with" and "Cooking now", the 10 shared create-and-leave steps of the Spaces group and two at 1000 x 700; "a dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" fail on stale coordinates, issue 130; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step (57 checks of its own, 11 of them for "Goes with" and "Cooking now", the 10 shared create-and-leave steps of the Spaces group and three at 1000 x 700; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 # Releases
 
@@ -519,26 +519,15 @@ interact` were run; the bundle was built (`npm run build`) and the
   did not exist; the first half of "a frame is shown as it is cooked"
   (the full burrito lists the guacamole) passes before and after and
   shows the defect.
-- **`scripts/interact.mjs` is out of date since the groups.** Its
-  coordinates were read from screenshots of the flat list. With the
-  count above the groups, `FIRST_DISH = [180, 325]` now lands on a
-  heading, a gap or the first frame. If it misses a dish, `PLUS [312,
-150]` hits the switch "Only with what I have" on Cook and check 04
-  ("one more portion changes the amounts") passes falsely, `BAR_BUTTON`
-  opens the stock and check 05 ("Cook step by step opens the first
-  step") passes falsely, and check 08 ("the back button returns to the
-  list as it was") then fails. The same y is used in the German block
-  (shot 31) and at 1000 x 700 (shot 42). Check 13 ("Use up first names
-  the dated item …") now compares a grouped list with a flat one and
-  passes for the headings alone. What a person with a desktop has to do
-  before the next release: run `SHOTS=<dir> npm run interact -w
-@culina/linux`; read the first dish row's y from `01-start.png` and set
-  `FIRST_DISH` (and decide which dish the flow opens: now the first frame,
-  "Put together" being first); look at shots 30/31 and 40/42; give check
-  13 a flat baseline (the order "Use up first" with the switch off, or
-  compare the rows below the headings); add a step that opens a frame,
-  picks the second option of its combo row and checks that the
-  ingredients change; and look at every screen at 360 x 720.
+- **`scripts/interact.mjs` reads the grouped list since 2026-12-22**
+  (issues 218 and 130). The coordinates of the first dish and of the
+  portions' plus are from current screenshots, and a step that names a
+  page also reads which page is there off its bottom bar (`pageOf`): the
+  steps used to pass on Cook after a click that missed the dish. Not
+  proven by it: which dish opened and which step is shown (a bar and a
+  pixel difference, no text), that "Use up first" names the dated item
+  (the screen is only seen to change; the session tests prove the rows),
+  and the choice of filling ([issue 220](https://github.com/nexumia-de/domus/issues/220)).
 - **On the phone (2026-12-01, an agent)**: the bundle 0.2.0 from the shared
   Flatpak repository, installed on the Fairphone 6, starts in a headless
   cage at 360 x 720 and at 720 x 360 with empty data directories and

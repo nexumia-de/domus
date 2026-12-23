@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 218)
+
+- **Fix** (native interaction check, [issue 218](https://github.com/nexumia-de/domus/issues/218), [issue 130](https://github.com/nexumia-de/domus/issues/130)): the 4 failing steps of `interact.mjs` were the check's, not the app's. "A dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" clicked a group heading instead of the first dish and went on clicking on Cook; "one more portion" and "Cook step by step" passed there by accident, and the plus was 25 px off as well. "The back button returns to Cook as it was" compared with a screenshot in which the switch kept its hover shade ([gjs log](../../../packages/gjs/docs/log.md)). The coordinates are read again, and steps that name a page read it off the bottom bar (`pageOf`), also in German, in the season steps and at 1000 x 700, where the dish had never opened either. No change to the app. What the check still does not prove: [native app](native-linux.md).
+
 ## 2026-12-22 (issue 207)
 
 - **Fix** (native app, [no trailing period](native-linux.md#one-sentence-without-its-period)): one sentence from the web app's texts or the content stands without its period in rows, notes, titles and toasts ("Cold from the fridge", "Written for 4 persons"). `src/without-period.ts` takes it off where a page draws the text; the web app, the content and the steps of a recipe keep theirs. Test: `packages/linux/test/without-period.test.ts`. Checked in GJS (GTK 4.14, Xvfb): every label drawn on a dish, a frame, its cooking pages and Cooking now, before and after the change; what still ends with a period is a step or has two sentences.

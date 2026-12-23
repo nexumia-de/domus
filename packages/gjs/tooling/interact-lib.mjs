@@ -250,8 +250,10 @@ export class Session {
     await this.page.waitForTimeout(600);
   }
 
+  /** A screenshot with the pointer in the corner, so no widget is drawn as hovered. */
   async shot(file) {
-    await this.page.mouse.move(this.o.width - 1, this.o.height - 1);
+    // In steps: after one jump out of a widget GTK kept its hover shade now and then, for seconds.
+    await this.page.mouse.move(this.o.width - 1, this.o.height - 1, { steps: 5 });
     await this.page.waitForTimeout(300);
     if (file) await this.page.screenshot({ path: file });
   }

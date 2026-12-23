@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
-import { difference } from '@nexumia-de/gjs/tooling/interact-pixels';
+import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
 
 const shots = process.env.SHOTS;
@@ -42,16 +42,17 @@ const PROVEN_ROW = [180, 465];
 const FLAVOUR_ROW = [180, 527];
 const BACK_ARROW = [23, 22];
 // Cook: the filter row, the switch "Only with what I have", the order row and its popover's
-// "Use up first" and the first dish below the count.
+// "Use up first".
 const FILTER_ROW = [180, 85];
 const HAVE_SWITCH = [311, 140];
 const ORDER_ROW = [180, 194];
 const USE_UP = [259, 295];
-const FIRST_DISH = [180, 325];
-// The burgers, the first row of the "Put together" group with the switch off (as of 2026-12-04;
-// FIRST_DISH above is from the flat list and stale, docs/native-linux.md).
+// The first dish by name: the burgers, the first row of the "Put together" group with the switch
+// off, and the first row of the first group with it on (20 px lower: "Show all" beside the count).
 const BURGERS = [180, 365];
-const PLUS = [312, 150];
+const FIRST_DISH_HAVE = [180, 385];
+// The burgers' page: "One more" of the portions, under the name in two lines.
+const PLUS = [312, 175];
 const COOK_BACK = [57, 675];
 const COOK_NEXT = [240, 675];
 const FIRST_SWITCH = [311, 176];
@@ -112,6 +113,19 @@ const changedSince = async (s, earlier, name) => {
   await s.shot(now);
   return difference(s, earlier, now);
 };
+const isBeet = isNear('#a02b45');
+/**
+ * The page on the screen, read off its bottom bar at three places: "Cook step by step" fills it on
+ * a dish, Next its right two thirds on a step, "Stock" its right half on Cook; the search field of
+ * "Cooking now" and the stock has no accent. A click that missed leaves another page's bar, so a
+ * step that names a page cannot pass on the wrong one. `x0` and `y` are for a wider window.
+ */
+const pageOf = async (s, x0 = 0, y = 700) => {
+  await s.shot();
+  const bar = [];
+  for (const x of [30, 160, 330]) bar.push(isBeet(await pixelAt(s, x0 + x, y)) ? 'x' : '-');
+  return { xxx: 'dish', '-xx': 'step', '--x': 'cook', '---': 'search' }[bar.join('')] ?? 'unknown';
+};
 /** A line of the app's own log that names a defect (JS errors, GTK criticals). */
 const defects = (s) =>
   s.log
@@ -145,28 +159,43 @@ async function main() {
         (await changedSince(s, start, '02-filter-closed')) < 0.002,
         'and closes again to the list as it was',
       );
-      await s.click(...FIRST_DISH);
+      check((await pageOf(s)) === 'cook', 'the bottom bar is read as Cook’s');
+      await s.click(...BURGERS);
       const dish = shotName('03-dish');
-      check((await changedSince(s, start, '03-dish')) > 0.1, 'a dish opens its page');
-      await s.click(...PLUS);
       check(
-        (await changedSince(s, dish, '04-more-portions')) > 0.0005,
+        (await changedSince(s, start, '03-dish')) > 0.1 && (await pageOf(s)) === 'dish',
+        'a dish opens its page',
+      );
+      await s.click(...PLUS);
+      const portions = shotName('04-more-portions');
+      const amounts = await changedSince(s, dish, '04-more-portions');
+      // Measured 0.0085; the count alone is 0.0004. A wrong page can change as little: pageOf tells.
+      check(
+        amounts > 0.002 && amounts < 0.03 && (await pageOf(s)) === 'dish',
         'one more portion changes the amounts',
+        String(amounts),
       );
       await s.click(...BAR_BUTTON);
       const step1 = shotName('05-step-1');
       check(
-        (await changedSince(s, dish, '05-step-1')) > 0.1,
+        (await changedSince(s, portions, '05-step-1')) > 0.1 && (await pageOf(s)) === 'step',
         'Cook step by step opens the first step',
       );
       await s.click(...COOK_NEXT);
-      check((await changedSince(s, step1, '06-step-2')) > 0.01, 'Next shows the next step');
+      check(
+        (await changedSince(s, step1, '06-step-2')) > 0.01 && (await pageOf(s)) === 'step',
+        'Next shows the next step',
+      );
       await s.click(...COOK_BACK);
       check(
-        (await changedSince(s, step1, '07-step-1-again')) < 0.02,
-        'Back shows the first step again (the buttons may differ in hover)',
+        (await changedSince(s, step1, '07-step-1-again')) < 0.002,
+        'Back shows the first step again',
       );
       await s.click(...BACK_ARROW);
+      check(
+        (await changedSince(s, portions, '08-back-to-dish')) < 0.002,
+        'the back button returns to the dish with its portions',
+      );
       await s.click(...BACK_ARROW);
       check(
         (await changedSince(s, start, '08-back-to-list')) < 0.002,
@@ -203,7 +232,7 @@ async function main() {
       await sleep(600);
       check(
         (await changedSince(s, have, '13-cook-have-use-up')) > 0.02,
-        'Use up first names the dated item under each dish that uses it',
+        'Use up first draws the list anew (flat, without the groups)',
       );
       check(
         cookList(dir)?.order === 'use-up' && cookList(dir)?.have === true,
@@ -219,7 +248,7 @@ async function main() {
       check(cookList(dir)?.have === false, 'the switch off is kept');
       await s.click(...STOCK_BUTTON);
       check(
-        (await changedSince(s, all, '15-stock')) > 0.1,
+        (await changedSince(s, all, '15-stock')) > 0.1 && (await pageOf(s)) === 'search',
         'Stock in the bottom bar opens the stock',
       );
       await s.click(...BACK_ARROW);
@@ -286,7 +315,8 @@ async function main() {
       await s.click(...COOKING_NOW_BUTTON);
       await sleep(800);
       check(
-        (await changedSince(s, cook, '51-cooking-now-empty')) > 0.1,
+        (await changedSince(s, cook, '51-cooking-now-empty')) > 0.1 &&
+          (await pageOf(s)) === 'search',
         'Cooking now in the bottom bar opens it',
       );
       check(panOf(dir) === undefined, 'opening it keeps no pan');
@@ -324,6 +354,7 @@ async function main() {
       );
       await s.click(...BURGERS);
       await sleep(1200);
+      check((await pageOf(s)) === 'dish', 'the first dish opens');
       await toEnd(s);
       const foot = shotName('57-dish-foot');
       await s.shot(foot);
@@ -364,7 +395,8 @@ async function main() {
       // top rows become the search field); 0.11 while the button was a taller pill.
       await s.click(...STOCK_BUTTON);
       check(
-        (await changedSince(s, explained, '22-empty-tick-what')) > 0.05,
+        (await changedSince(s, explained, '22-empty-tick-what')) > 0.05 &&
+          (await pageOf(s)) === 'search',
         'with nothing ticked, Stock in the bar opens the stock',
       );
       check(records(empty).length === 0, 'looking writes no record');
@@ -379,8 +411,9 @@ async function main() {
     try {
       await s.start();
       await s.shot(shotName('30-german'));
-      await s.click(...FIRST_DISH);
+      await s.click(...BURGERS);
       await s.shot(shotName('31-german-dish'));
+      check((await pageOf(s)) === 'dish', 'German: a dish opens its page');
       s.activate('preferences');
       await s.page.waitForTimeout(1000);
       await s.shot(shotName('32-preferences'));
@@ -435,6 +468,7 @@ async function main() {
         await s.click(...BURGERS);
         const shot = shotName(`50-season-${day}-${lang}`);
         await s.shot(shot);
+        check((await pageOf(s)) === 'dish', `the dish opens (season, ${day}, ${lang})`);
         if (january === undefined) january = shot;
         else if (lang === 'en')
           check(
@@ -463,8 +497,10 @@ async function main() {
         (await changedSince(s, wide, '41-wide-have')) > 0.02,
         '1000x700: the switch narrows the list',
       );
-      await s.click(500, FIRST_DISH[1]);
+      await s.click(500, FIRST_DISH_HAVE[1]);
       await s.shot(shotName('42-wide-dish'));
+      // The bar's button is centred, 600 px wide from x = 200.
+      check((await pageOf(s, 200, 680)) === 'dish', '1000x700: a dish opens its page');
       // "Cooking now" at desktop size with carrots in the pan: the bar is centred like the column.
       await s.click(...BACK_ARROW);
       await sleep(600);

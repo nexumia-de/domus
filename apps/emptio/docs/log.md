@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 218)
+
+- **Fix** (native interaction check, found with [issue 218](https://github.com/nexumia-de/domus/issues/218)): step 13 taps the pencil in the middle of a row, worked out from how far the list moved. It tapped at a fixed height, but the flicked list comes to rest a few px differently in each run (206 to 210 px seen), and at 206 and 208 px the tap missed the pencil: "the pencil opens the name" and "renaming keeps the list where it was scrolled to" failed. No change to the app.
+
 ## 2026-12-22 (issue 207)
 
 - **Fix** ([copy](../../../docs/design.md#copy)): the 28 single-sentence texts of `strings.ts` and `strings-de.ts` end without a period, on the web and natively ("Nothing on the list"). The line on the entry screen that says why something is on the list parts its reasons with a dot ("Added by hand on 24 Nov 2026 · Bought today"), worded once for both apps by the new `whyText` (`src/list/origin.ts`). Tests: `packages/linux/test/strings.test.ts` › "nor does one of the web app …" (fails on dc60a125), `packages/app/test/origin.test.ts` › "several reasons …". Older screenshots still show the periods.

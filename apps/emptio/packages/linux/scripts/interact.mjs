@@ -442,8 +442,12 @@ async function main() {
         categories() === kept,
         'the drag focused no field: typing and Enter afterwards rename no category',
       );
+      // The middle of the row nearest to the middle of the screen, from how far the list moved: rows
+      // are 59 px apart, one had its middle at 424 after 210 px. A fixed y = 400 was the very edge of
+      // that pencil and missed it after 206 or 208 px (issue 218).
+      const row = 385 + ((((634 - moved.dy - 385) % 59) + 59) % 59);
       // The proof: a tap on a name, then a key and Enter.
-      await s.touch(120, 400);
+      await s.touch(120, row);
       await s.type('y');
       await s.press('Enter');
       await sleep(500);
@@ -452,14 +456,14 @@ async function main() {
       // The pencil of the same row opens its field with the cursor at the end; Escape closes it.
       const atRest = join(root, 'pencil-before.png');
       await s.shot(atRest);
-      await s.touch(PENCIL_X, 400);
+      await s.touch(PENCIL_X, row);
       await sleep(500);
       await s.shot(shotName('13-categories-pencil'));
       await s.type('W');
       await s.press('Escape');
       await sleep(500);
       check(categories() === kept, 'Escape closes the field of a pencil without renaming');
-      await s.touch(PENCIL_X, 400);
+      await s.touch(PENCIL_X, row);
       await sleep(500);
       await s.type('Z');
       await s.press('Enter');

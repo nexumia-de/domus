@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-22 (issue 218)
+
+- **Fix** (interaction checks, issue 218): `Session.shot` moves the pointer to the corner in 5 steps instead of one jump. After a jump out of a switch GTK now and then kept drawing it as hovered until the next motion (2 of 8 screenshots in Culina's order of steps, 0 of 8 with the steps; GTK 4.14, Broadway), and a later comparison failed. The cause in GTK or Broadway is not known. No export changed. [Tooling](tooling.md#broadway).
+
 ## 2026-12-22 (issue 207)
 
 - **Update**: new export `hasTrailingPeriod` in `@nexumia-de/gjs/periods`; `trailingPeriods` uses it. It knows "Sek." as an abbreviation, and an initial ("E. Smith") no longer counts as the end of a sentence. `test/texts.test.ts` also checks the Report a Problem dialog's texts ([platform](platform.md)).
