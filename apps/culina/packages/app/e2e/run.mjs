@@ -61,6 +61,7 @@ import { stock } from './stock.mjs';
 import { store } from './store.mjs';
 import { tapDuringAnswer } from './tap-during-answer.mjs';
 import { techniquePages } from './technique-pages.mjs';
+import { titleWords } from './title-words.mjs';
 import { variety } from './variety.mjs';
 import { versions } from './versions.mjs';
 import { whatIHave } from './what-i-have.mjs';
@@ -85,6 +86,7 @@ try {
   await dishCooked(browser, server);
   await dishFavourite(browser, server);
   await dishName(browser, server);
+  await titleWords(browser, server);
   await dishPage(browser, server);
   await dishVerdict(browser, server);
   await dishVerdictToday(browser, server);

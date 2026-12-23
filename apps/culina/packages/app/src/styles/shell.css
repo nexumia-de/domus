@@ -92,8 +92,10 @@
   }
 }
 
-/* A long dish name takes at most two lines of the header; the dish page has it in full. */
-.fr-title {
+/* A long dish name takes at most two lines of the header; the dish page has it in full.
+   Also one with hyphens, which the frame gives five. */
+.fr-title,
+.fr-title[data-wrap] {
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }

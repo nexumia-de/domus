@@ -1,0 +1,1 @@
+- **The header keeps its two lines** also for a dish name with hyphens ([issue 152](https://github.com/nexumia-de/domus/issues/152)): the frame now hyphenates a title with a word wider than its line and gives it five lines; `src/styles/shell.css` keeps two here, because the dish page has the name in full. Tests: `e2e/title-words.mjs`, `e2e/dish-name.mjs`.

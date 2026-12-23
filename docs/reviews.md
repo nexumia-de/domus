@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 272 (Frame: header titles and hyphens, issue 152)
+
+- **Written by**: one agent (Claude Code): `packages/host/src/frame/title-fit.ts`, `testing/title.mjs`, the four apps' browser checks, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 152 and the rules, the two red jobs on 96f91d30, and all shipped dish and drink names (about 1390 per language) laid out at 104 and 148 px in DejaVu Sans and Liberation Sans with the old CSS, the first version and the fixed one. The reviewer wrote the fixes; nobody else has checked those.
+- **Findings, fixed**: with CI's font (DejaVu Sans) hyphens made "Daiquiri: Versionen" a line longer at 320 px and 200 % text, so its end was cut off (`mixtura-e2e`, `reflow.mjs`), hence a fifth line (not in Culina, whose header keeps its two); "Sauerb-ra-ten" was too wide for its line and broke without a hyphen (`culina-e2e`, `title-words.mjs`), hence pairs such as "br" stay together; "Whiskey Peach Smash" holds a no-break space and broke inside a word (new route in `reflow.mjs`). All three fail on 96f91d30 in that font and pass now; in Liberation Sans `reflow.mjs` passed there too. At 100 % text no shipped name is broken without a hyphen in either font.
+- **Findings, left**: at 200 % text a few names that four lines broken at any letter held now need a sixth line; in all, fewer are cut off than before.
+- **Counts**: host 298 tests; the browser suites of all four apps in CI's font.
+- **Not verified by anyone**: a real phone, Firefox, Safari, a screen reader reading a title with soft hyphens.
+
 ## 2026-12-23: review of pull request 264 (Culina: the dish page's name and verdict, one name per food, issue 258)
 
 - **Written by**: one agent (Claude Code): `src/screens/dish-name.ts`, `src/notebook/verdict-today.ts`, `step-names.mjs`, the step texts of 30 recipes, their tests, docs.
