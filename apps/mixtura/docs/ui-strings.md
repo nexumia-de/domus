@@ -380,6 +380,8 @@ does not match the format stays technical and is marked as such.
 
 Tests: `test/strings-de.test.ts` (same keys, same arguments, every
 built-in word), `test/german.test.ts` (view models on a German device),
+`test/german-write-failed.test.ts` (why the stock or the choice of spaces
+could not be stored),
 `e2e/german.mjs` (every screen walked in both languages: no text of the
 German walk is the English one, nothing cut off, targets 44 px; the choice in
 Settings), `e2e/reflow.mjs` (both languages at 320 px and at 200 % text). Not
