@@ -2,9 +2,8 @@
 // (./cooking-now.ts), the
 // finder's list of the own components and dishes that use it or something it can stand in for, in
 // the engine's one ranking, each entry with its reason, and the finder's own two choices, role and
-// how much may lack (`culina.cook`). The dish filter of Cook's list does not narrow it. The rest of
-// the former finder screen went with docs/decisions/cook-screen.md: Cook is the one list
-// (./cook-list.ts). No arithmetic here: statuses and numbers are the engine's.
+// how much may lack (`culina.cook`). The filter of Dishes does not narrow it. The rest of the
+// former finder screen went with docs/decisions/cook-screen.md. No arithmetic here: statuses and numbers are the engine's.
 import { loadNames } from '../../classics/names';
 import { dishEntriesByKey } from '../../browse/entries';
 import { shippedNow } from '../../cook/entries';

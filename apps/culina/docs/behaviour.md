@@ -28,7 +28,7 @@ Mixtura[^mixtura].
 | Screen   | Route                                                                                              | Today                                                                                                                                                                                                                                                                                                              | Source                                               |
 | -------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
 | Ratios   | `#/ratios`, `#/ratios/<id>`                                                                        | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                              | `src/screens/ratios.ts`                              |
-| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety`   | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                      | `src/screens/components.ts`, `src/screens/dishes.ts` |
+| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety`   | Called Mine since 2026-12-20. Three parts, My dishes, Components and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; My dishes lists the favourites and the own dishes ([below](#mine-says-where-one-is-2026-12-23), [components](#components), [dishes](#dishes))               | `src/screens/components.ts`, `src/screens/dishes.ts` |
 | Cook     | `#/cook`, `#/cook/have`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook` | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, and the way to "What I have"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
 | Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                      | Reached from Cook, "Stock": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                 | `src/screens/stock/`                                 |
 | Settings | `#/settings` (the gear in the header)                                                              | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                    | `src/screens/settings.ts`                            |
@@ -224,7 +224,7 @@ with `aria-current`. **Test:** `e2e/components.mjs` at 360 and 1000 px.
 
 **Shipped components in the same list** (since 2026-11-22, issue 44 point 4,
 decided by the owner). The list (`src/screens/notebook-list.ts`, the same
-pane as the Notebook's Dishes; rows in `src/components/list.ts`) holds the notebook's components and every component
+pane as My dishes; rows in `src/components/list.ts`) holds the notebook's components and every component
 of every shipped dish and base, a base's alternatives included
 (`shippedEntries` in `src/components/shipped.ts`): 82 from the 68 dishes on
 2026-11-23. Two groups, each under a heading: "In my notebook" first (in its
@@ -409,8 +409,9 @@ serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
 column of at most `--content-w` (720 px, `.dish-card`), so its rows do not
 run the width of a wide window (the name and the star stand in the frame's
 header). From 720 px
-it stands beside a list as an own dish stands beside the Notebook's Dishes: a
-shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`, named
+it stands beside a list as an own dish stands beside My dishes: a
+shipped dish (`#/classic/<id>`), unless it is a favourite opened from My
+dishes, beside Cook's one list (`.cook-pane`, named
 "Cook" for assistive technology like the Notebook's pane beside a dish: the
 dish list with its filter, the dish shown marked `aria-current`; the arrow back
 in the header is hidden there); on a phone the list is hidden and the dish is
@@ -1619,8 +1620,8 @@ the techniques the steps of each dish name ([technique pages](#technique-pages))
 filter. Culina's goal is more varied, not more often, so the page shows breadth and what was left
 aside, and rewards nothing.
 
-- **Where.** `#/variety`, the third part of the Notebook next to Components and Dishes (the bar
-  and the rail mark Notebook). The owner's issue named the Notebook or the profile place of issue
+- **Where.** `#/variety`, the third part of Mine next to My dishes and Components (the bar
+  and the rail mark Mine). The owner's issue named the Notebook or the profile place of issue
   50, which does not exist yet; moving the part there later is a link, not a rebuild.
 - **The window** (`packages/engine/src/variety/variety.ts`, pure, `today` comes in from the host):
   "In the last 12 months" is every day after the same day a year ago; "Not for a long time" is
@@ -1673,8 +1674,8 @@ cooked ([data model](data-model.md#favourite), no food diary).
   stays as it was. The focus stays on the star. A second tap while a write is
   running does nothing.
 - **What the star is for** is said in one quiet line under the quiet line
-  (the status line's place) until the star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
-  Favorit für Kochen."); the button under it on a shipped dish is named for
+  (the status line's place) until the star is tapped ("The star marks a favourite.", German "Der Stern
+  markiert einen Favoriten."); the button under it on a shipped dish is named for
   what it does, "Copy to my notebook to change it" (German "In mein Notizbuch
   kopieren, um es zu ändern"), and the note "It becomes version 1 of your own
   dish, with its source named" stays at the end of cooking. Two actions, each
@@ -1687,6 +1688,9 @@ cooked ([data model](data-model.md#favourite), no food diary).
   line ("Favourite", German "Favorit"). The row has no toggle of its own: it is
   one link, and a second target of 44 px on a 360 px row would crowd the name
   and the quiet line. The toggle is one tap away on the dish page.
+- **Under Mine** (since 2026-12-23, issue 257) My dishes begins with the list
+  **Favourites** ("Favoriten"): every marked dish, shipped or own, by name,
+  absent when there is none ([Mine](#mine-says-where-one-is-2026-12-23)).
 - **"Favourites only"** ("Nur Favoriten") is a tick of the one dish filter,
   with the other choices (it narrows like they do, shows in the folded
   filter's summary and is kept with the filter on this device).
@@ -1706,9 +1710,10 @@ cooked ([data model](data-model.md#favourite), no food diary).
 `test/cook-favourites.test.ts` (filter, order, kept choices),
 `test/store-favourites.test.ts` (the store kind and the migration of a database
 from before it), `test/backup-favourites.test.ts` (export, import, older file,
-a mark without its dish), `e2e/dish-favourite.mjs` (360 px, English and
-German). Not verified: a screen reader on the star and the status line, a real
-device, desktop width.
+a mark without its dish), `test/dishes-notebook-list.test.ts` (the rows under
+Mine), `e2e/dish-favourite.mjs` (360 px, and 1280 px with My dishes beside a
+favourite, English and German). Not verified: a screen reader on the star and
+the status line, a real device.
 
 ## In season
 
@@ -2085,16 +2090,18 @@ own; the origin is only a choice of the filter.
   page is closed; the filter is the stored one, shared with the random pick,
   and survives a reload. Where the browser cannot store it, it holds until
   the page is closed.
-- **The Notebook's Dishes are the user's own (since 2026-11-23,
-  [decision](decisions/sauces-are-parts.md)).** `#/dishes` is a plain list
+- **My dishes are the user's own (since 2026-11-23,
+  [decision](decisions/sauces-are-parts.md)), below the favourites (since 2026-12-23,
+  [Mine](#mine-says-where-one-is-2026-12-23)).** `#/dishes` is a plain list
   (`src/screens/notebook-list.ts`, rows in `src/dishes/list.ts`, search in
   `src/shared/notebook-rows.ts`): the user's own dishes in their order; a
   row has the name and a quiet line (course, cuisine); the search by name,
-  "Add a dish" and "Put a dish together at random". No shipped dish and no
-  choice of origin: the shipped dishes are on Cook, and "Keep in my
+  "Add a dish" and "Put a dish together at random". No shipped dish but the
+  favourites and no
+  choice of origin: the shipped dishes are on Dishes, and "Keep in my
   notebook" on one brings a copy here. No dish filter, no "Only with what I
-  have", no "Use up first": those are Cook's. A notebook without a dish of
-  its own says so, names Cook as the place to keep one from, and offers its
+  have", no "Use up first": those are on Dishes. A notebook without a dish of
+  its own says so, names Dishes as the place to keep one from, and offers its
   example data. Until 2026-11-23 the shipped dishes stood here too, under
   "Shipped with the app", with a select "From". **Test:**
   `test/dishes-notebook-list.test.ts`, `e2e/dish-browse.mjs`,
@@ -2108,8 +2115,8 @@ own; the origin is only a choice of the filter.
   Cook, it is the browser's back to Cook, so the list is as the user left it
   (also after the cook screen and back); opened any other way (a bookmark, a
   link from elsewhere) it leads to the list the dish belongs to: an own dish
-  to `#/dishes`, a shipped one to `#/cook`. Opened from a row of the
-  Notebook's Dishes (own or shipped), it is the browser's back to that list. A history
+  to `#/dishes`, a shipped one to `#/cook`. Opened from a row of
+  My dishes (own or a shipped favourite), it is the browser's back to that list. A history
   entry marked by an older version (from Start or the old Dishes list) is
   still a way back. It never changes the filter. The own dish's link hides
   from 720 px, where the list stands beside it. Since 2026-11-24 the way
@@ -3340,7 +3347,7 @@ without "What it can become" and "Save as dish".
   the cook made up), as the filter leaves out a dish it cannot tell. One
   quiet line says so: "Without meat and fish is on: meat and fish are not
   offered. 5 ingredients the catalogue cannot tell are left out too. You
-  can change it on Cook." What the catalogue cannot know (a plant food that
+  can change it in the filter of the dishes." What the catalogue cannot know (a plant food that
   holds meat in fact, stock, fish sauce) is as above: not judged. The pan
   itself is not edited by the filter.
 - **What it may still need.** Under the pan's buttons, while the pan holds
@@ -3418,7 +3425,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   origins since 2026-11-21, [dishes](#dishes)). In this order, so that the
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
-  app"); what the star is for ("The star marks a favourite for Cook.") and the
+  app"); what the star is for ("The star marks a favourite.") and the
   copy button, **Copy to my notebook to change it**, which keeps the dish as
   version 1 of an own dish (the end of cooking still says "Keep in my
   notebook"); the characters; a portions stepper, default 2; the ingredient lines per component and
@@ -3776,8 +3783,8 @@ screens do.
   ideas with "I have … what can it become?" right under the first, and the
   links "All dishes" and "Stock". **Dishes** is the new route `#/browse`: the one
   list with search and filter (`src/screens/cook/browse-screen.ts`, the
-  list that was the lower half of Cook). **Mine** opens the notebook's
-  Components; its tabs are Components, My dishes and Variety, and under
+  list that was the lower half of Cook). **Mine** opens on
+  My dishes (until 2026-12-23 on Components); its tabs are My dishes, Components and Variety, and under
   them three quiet links: Techniques, Stock, Tools (the ratios).
 - **Old addresses keep working.** `#/start` and an unknown hash open
   Today; `#/classics[/<country>]` and `#/cook/use-up` are replaced by
@@ -3799,6 +3806,36 @@ screens do.
   `e2e/dish-season.mjs`. **Not proven:** the time band on a card (the
   dishes carry no time yet); a real phone; the ideas on Today do not
   react to a filter set on Dishes until Today is opened again.
+
+# Mine says where one is (2026-12-23)
+
+[Issue 257](https://github.com/nexumia-de/domus/issues/257).
+
+- **The header says "Mine"** ("Meins") on My dishes, Components and Variety;
+  the tab says which of them it is. The document's title names both ("My
+  dishes - Mine - Cook's Workbench"), so that browser tabs and the history can
+  be told apart. An entry opened from a list has its own name in the header, as
+  before. Skills, Tools and Stock keep their own titles and the arrow back.
+- **My dishes is the first tab and the one that opens** (`NAV_ROUTE`); "Back to
+  Mine" leads there too.
+- **Favourites** stand at the top of My dishes, above "In my notebook":
+  shipped and own, by name, with course, cuisine and the day last cooked. While
+  both kinds are listed an own one says "My dish", because a copy kept from a
+  shipped dish has its name. An own favourite stands in both lists. The search
+  narrows both. Without a favourite there is no such list and no heading.
+- **A favourite opened there** stays under Mine, "Back to the list" leads back
+  to My dishes, and from 720 px My dishes stands beside it, not the one list
+  of Dishes; the list follows the star and the day it was cooked.
+- **Components** lists the own ones, then the shipped ones, as before.
+- **The tabs** never break inside a word: each is at least as wide as its
+  longest word, and "My dishes" takes two lines where the column is narrow.
+- **Test:** `test/router-cook.test.ts`, `test/strings.test.ts` (no part has the
+  name of a destination), `test/dishes-notebook-list.test.ts`,
+  `e2e/navigation.mjs` (header, first tab, document title; the tabs at 320, 360,
+  720, 1000 and 1280 px in both languages, also with the wide font),
+  `e2e/dish-favourite.mjs`, `e2e/components-shipped.mjs` (the order of the two
+  groups). **Not proven:** a screen reader, which hears "Mine" on each of the
+  three tabs; a real device.
 
 # Navigation
 
@@ -3835,7 +3872,7 @@ screens do.
   up first", `#/classics` and `#/classics/<country>` open Cook with the
   shipped dishes chosen; `#/components`, `#/dishes`, `#/stock`, `#/stock/add`,
   `#/stock/<id>/edit`, `#/cook/<id>/with` and `#/settings` are as before. The
-  Notebook entry opens on Components.
+  Notebook entry opened on Components (Mine opens on My dishes since 2026-12-23).
 - **The header is the frame's** (`@nexumia-de/hospes/frame`, [frame](../../../packages/host/docs/frame.md);
   issue 49, step 3 of the [shared shell](../../../docs/decisions/shared-shell.md)): on every page it
   shows the page's title (the one `<h1>` of the page; the app's name is not in it, only in the document

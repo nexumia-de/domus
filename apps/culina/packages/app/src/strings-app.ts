@@ -33,8 +33,9 @@ export const appStrings = {
       guidanceSummary: 'What belongs here',
       guidance: 'Parts you make once and use in many dishes, with their yield.',
     },
+    // The tab of Mine; "Dishes" is the destination with the one list.
     dishes: {
-      title: 'Dishes',
+      title: 'My dishes',
       empty: 'No dish has that name.',
       guidanceSummary: 'What belongs here',
       guidance: 'A dish is a set of components and parts, with tasting notes on each version.',
@@ -74,12 +75,11 @@ export const appStrings = {
     starch: 'a starch',
   },
   notebook: {
-    sectionsLabel: 'Parts of the Notebook',
+    sectionsLabel: 'Parts of Mine',
     backToMine: 'Back to Mine',
-    /** The tab of the notebook's own dishes; "Dishes" is the navigation entry of the one list. */
-    tabDishes: 'My dishes',
     searchLabel: 'Search by name',
-    /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
+    /** The groups of the lists of Mine: the favourites (My dishes), the own, the shipped ones (Components). */
+    groupFavourites: 'Favourites',
     groupOwn: 'In my notebook',
     groupShipped: 'Shipped with the app',
     toTaste: 'to taste',
@@ -435,7 +435,7 @@ export const appStrings = {
   },
   empty: {
     components: 'Nothing here yet. Write your first component, or start from a ratio.',
-    dishes: 'Nothing of yours yet. Write a dish, or keep one from Cook to change it.',
+    dishes: 'Nothing of yours yet. Write a dish, or keep one from Dishes to change it.',
     addExamples: 'Add example data',
     examplesHint: 'Example records, marked as examples; edit or delete them like your own.',
   },
@@ -1036,15 +1036,15 @@ export const appStrings = {
     count: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),
     /** Where a row's dish comes from, said when the list holds both. */
     rowOrigin: { own: 'My dish', shipped: 'Shipped' },
-    /** Cook's one list of every dish under the one filter (docs/decisions/cook-screen.md). */
+    /** Dishes: the one list of every dish under the one filter (docs/decisions/cook-screen.md). */
     startListLabel: 'Dishes that fit',
-    /** The heading of Cook's group of frames, the app's own compositions (tacos, ramen, pizza). */
+    /** The heading of the group of frames, the app's own compositions (tacos, ramen, pizza). */
     groupFrames: 'Put together',
-    /** The heading of Cook's group of dishes that state no course. */
+    /** The heading of the group of dishes that state no course. */
     groupNoCourse: 'No course given',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Mine', shipped: 'Shipped' },
-    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    /** The list of Dishes: the button that opens the sheet with the filter and the order. */
     filterButton: 'Filter',
     /** Its name for assistive technology, with the number of active choices. */
     filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} chosen`),

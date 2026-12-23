@@ -96,7 +96,7 @@ export const select = (
   return wrap;
 };
 
-/** A tick of 44 px with its label; also Cook's "Only with what I have" (dish-list.ts). */
+/** A tick of 44 px with its label; also "Only with what I have" (dish-list.ts). */
 export const tick = (
   className: string,
   label: string,
@@ -112,7 +112,7 @@ export const tick = (
   return choice;
 };
 
-/** The filter without one of its choices; a chip of Cook's list drops its choice by it. */
+/** The filter without one of its choices; a chip of the list of Dishes drops its choice by it. */
 export const without = (filter: DishFilter, key: keyof DishFilter): DishFilter =>
   Object.fromEntries(Object.entries(filter).filter(([k]) => k !== key)) as DishFilter;
 

@@ -1,4 +1,4 @@
-// The one list of dishes as Cook shows it (docs/decisions/cook-screen.md): which entries pass the
+// The one list of every dish, as Dishes shows it (docs/decisions/cook-screen.md): which entries pass the
 // filter, the search and "Only with what I have", in which order (by name, "Use up first" or "Not
 // cooked for long"), and
 // what the quiet line under each name says. Pure: no DOM and no texts; the screen turns the meta
@@ -61,7 +61,7 @@ const metaOf = (
   ...(entry.favourite === true ? { favourite: true as const } : {}),
 });
 
-/** What Cook adds to the filter and the search, each from the finder (src/dishes/). */
+/** What Dishes adds to the filter and the search, each from the finder (src/dishes/). */
 export interface CookNarrowing {
   /** "Only with what I have": the keys of the dishes the stock covers (`readyNowKeys`). */
   ready?: ReadonlySet<string>;

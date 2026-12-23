@@ -34,11 +34,13 @@ export const componentsScreen = (param?: string): HTMLElement =>
       pane: (options) =>
         notebookList(
           'components-pane',
-          componentRows(listComponents(), shippedEntries(classics(), currentLang())),
+          () => ({
+            rows: componentRows(listComponents(), shippedEntries(classics(), currentLang())),
+          }),
           state,
           text(),
           options,
-        ),
+        ).pane,
       detail: (id) => {
         const component = getComponent(id);
         if (component !== undefined) return componentDetail(notebook(component), component);

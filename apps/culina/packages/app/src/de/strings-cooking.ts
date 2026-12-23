@@ -63,7 +63,7 @@ export const cookingStringsDe: typeof cookingStrings = {
   filterOn: 'Ohne Fleisch und Fisch ist an: Fleisch und Fisch werden nicht angeboten.',
   filterUnknown: (n: number): string =>
     `${n} ${n === 1 ? 'Zutat, bei der' : 'Zutaten, bei denen'} der Katalog es nicht sagen kann, ${n === 1 ? 'wird' : 'werden'} ebenfalls nicht angeboten.`,
-  filterWhere: 'Du kannst es unter Kochen ändern.',
+  filterWhere: 'Du kannst es im Filter der Gerichte ändern.',
   basis:
     'Passt sehr gut und gut: das kombinieren Köche üblicherweise. „Könnte passen“ kommt aus gemeinsamen Aromastoffen.',
 };

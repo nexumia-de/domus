@@ -1,4 +1,4 @@
-// The groups of Cook's list in the order by name (docs/behaviour.md, Cook): first the frames, the
+// The groups of the list of Dishes in the order by name (docs/behaviour.md, Cook): first the frames, the
 // app's own compositions (tacos, ramen, pizza), then the other dishes by course in a cook's order,
 // main courses first, then the dishes that state no course. The order within a group is the order
 // the rows come in (by name, from `dishListView`). Pure: no DOM and no texts; the screen names the

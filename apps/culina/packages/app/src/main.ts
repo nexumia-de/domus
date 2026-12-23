@@ -35,7 +35,7 @@ if (root) {
     startRouter(
       window,
       ({ route, param, action, initial }) => shell.show(route, param, !initial, action),
-      // The old addresses: the classics' lists, and #/cook/use-up (#/start opens the default, Cook).
+      // The old addresses: the classics' lists, and #/cook/use-up (#/start opens the default, Today).
       (route, param) => classicsRedirect(route, param) ?? cookRedirect(route, param),
     );
   });

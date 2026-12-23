@@ -1,4 +1,4 @@
-// Texts of Cook and the finder: the one list's switch and order, what uses one ingredient. Wording never
+// Texts of Today, Dishes and the finder: the one list's switch and order, what uses one ingredient. Wording never
 // judges: a recipe lacks a line, it is not wrong; an item with days left is information.
 const MONTHS = [
   'Jan',
@@ -103,7 +103,7 @@ export const cookStrings = {
     `“${name}” went well. This time with: ${option}`,
   ideaCloseLike: (name: string, shared: string): string => `New, like your ${name}: ${shared}`,
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
-  /** The way from Cook to the stock screen, and that screen's title. */
+  /** The way from Today to the stock screen, and that screen's title. */
   tabStock: 'Stock',
   backToCook: 'Back to Today',
   /** "As of 18 Nov 2026": the day the ranking was made for, `YYYY-MM-DD` in. */

@@ -48,7 +48,9 @@ test.each([
   expect(set.nav.dishes).toBe(set.cook.listTitle);
   expect(set.stock.title).toBe(set.cook.tabStock);
   expect(set.nav.settings).toBe(set.settings.title);
-  // The parts of the Notebook are titled like the screens they open.
+  // The parts of Mine: none has the name of a destination.
+  for (const part of [set.screens.components.title, set.screens.dishes.title, set.variety.title])
+    expect([set.nav.today, set.nav.dishes, set.nav.mine]).not.toContain(part);
   expect(set.screens.components.title).not.toBe(set.screens.dishes.title);
   // Three destinations, one word each: nothing in the labels to break at.
   expect(Object.keys(set.nav).sort()).toEqual(

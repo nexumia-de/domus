@@ -15,6 +15,8 @@ export interface PageBack {
 
 export interface PageHead {
   title: string;
+  /** The document's title, where the page is one of several under the same header title. */
+  documentTitle?: string;
   /** Small, under the title. */
   subtitle?: string;
   back?: PageBack;

@@ -101,7 +101,7 @@ export const staplesScreen = (): HTMLElement => {
       try {
         browserStore()?.setItem(STAPLES_OFFER_KEY, 'done');
       } catch {
-        // The offer on Cook then comes again; nothing else depends on it.
+        // The offer on Today then comes again; nothing else depends on it.
       }
       location.hash = hashFor('stock');
       showToast(t.staplesSaved, {

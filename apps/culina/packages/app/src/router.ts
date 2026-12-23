@@ -1,6 +1,6 @@
 /**
- * Hash router: Cook #/cook, the one list of every dish (docs/decisions/cook-screen.md), which is
- * also the default route; the old addresses #/start, #/cook/use-up and #/classics[/<country>]
+ * Hash router: Today #/cook, which is also the default route; Dishes #/browse, the one list of every
+ * dish (docs/decisions/useful-first.md); the old addresses #/start, #/cook/use-up and #/classics[/<country>]
  * (redirected by main.ts, without a new history entry), the classic #/classic/<id>[/cook], #/ratios[/<templateId>], the technique pages #/techniques[/<id>], the variety view #/variety, #/components[/<id>], #/dishes[/<id>], #/settings, and the
  * editors #/components/new, #/components/<id>/edit, #/dishes/new, #/dishes/<id>/edit, the random pick
  * #/dishes/random, and the
@@ -24,7 +24,7 @@ export const ROUTES = [
   'settings',
 ] as const;
 export type Route = (typeof ROUTES)[number];
-/** An empty or unknown hash, and the old start screen #/start (no route any more), open Cook. */
+/** An empty or unknown hash, and the old start screen #/start (no route any more), open Today. */
 export const DEFAULT_ROUTE: Route = 'cook';
 
 /**
@@ -37,11 +37,11 @@ export const DEFAULT_ROUTE: Route = 'cook';
 export const NAV_ENTRIES = ['today', 'dishes', 'mine'] as const;
 export type NavEntry = (typeof NAV_ENTRIES)[number];
 
-/** The route a navigation entry opens; Mine opens on the notebook's Components. */
+/** The route a navigation entry opens; Mine opens on My dishes. */
 export const NAV_ROUTE: Record<NavEntry, Route> = {
   today: 'cook',
   dishes: 'browse',
-  mine: 'components',
+  mine: 'dishes',
 };
 
 /** A dish screen: a shipped dish (with its cooking mode) or an own dish, by its id (edit, history, cook). */
@@ -50,9 +50,9 @@ export const isDishScreen = (route: Route, param: string | undefined): boolean =
 
 /**
  * The destination a route is shown under; Settings (the gear) is none of them. A dish screen is
- * shown under the destination it was opened from (`openedFrom`: Cook, the Notebook); opened any
+ * shown under the destination it was opened from (`openedFrom`); opened any
  * other way (an address, a reload of an entry that knows none) under the one whose list its back
- * link leads to: a shipped dish under Cook, an own dish under the Notebook.
+ * link leads to: a shipped dish under Dishes, an own dish under Mine.
  */
 export const navEntryFor = (
   route: Route,
@@ -81,7 +81,7 @@ export const navEntryFor = (
   }
 };
 
-/** The second segment of the old address #/cook/use-up: Cook in the order "Use up first". */
+/** The second segment of the old address #/cook/use-up: Dishes in the order "Use up first". */
 export const USE_UP = 'use-up';
 /**
  * The second segments of #/cook/have ("What I have") and #/cook/now ("Cooking now"): words, not
