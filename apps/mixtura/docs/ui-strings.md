@@ -309,6 +309,14 @@ rows "Have: {name}", "Made from your stock: {name}", "Substitute: {a} for {b}",
 (accessible name "Mark {name} as in stock") and "Buy Next"; toast "{name}
 marked as in stock" with Undo.
 
+# On the shopping list, as built (#244)
+
+The list package's words (`handOverTexts`, English and German, the same in
+Culina) with one of Mixtura's in `shopping/strings.ts`: buttons "Put on the
+shopping list" ("Auf die Einkaufsliste") and "Put {n} on the shopping list"
+("{n} auf die Einkaufsliste"), accessible name with ": {names}"; toasts and the
+line with the space: [on the shopping list](screens-stock-settings.md#on-the-shopping-list-244).
+
 # Batch card and variants, as built (#37)
 
 Fixed texts in `screens/spec/shelf-strings.ts` and `variant-strings.ts`. Batch

@@ -155,10 +155,31 @@ Two inputs beyond what a person types, both optional:
   from an earlier entry, so step 1 decides). Culina passes the usual
   item of the name as the category, so that its butter lands in Dairy
   and not in Other when the household never had butter on the list.
+  Its `ingredientId` may be left out (since 2026-12-23): then it is only
+  a category for a free name, step 1 looks for the name, and the entry
+  gets no id. Mixtura passes `alcohol` so for whatever has alcohol
+  ("Crème de cassis" would be a cream of the bathroom by step 3).
 
 `planAdds` puts several things in one change, each on the records as
 the ones before left them, so two lines of the same thing make one
-entry. Culina's `handOver` uses it; Emptio's `addToList` uses `planAdd`.
+entry. `handOverEdit` uses it; Emptio's `addToList` uses `planAdd`.
+
+## Handing over and Undo
+
+What Culina and Mixtura do when they put things on the list
+(`src/hand-over.ts`; in Culina until 2026-12-23, moved when Mixtura
+needed it):
+
+- `handOverEdit(records, inputs, deps)` gives the edit and, per line,
+  what happened: `added`, `joined` (an open entry was raised, rule 5),
+  `already` (its open entry names this recipe: nothing is written) or
+  `empty`; and the records written with their values before and after.
+- `undoHandOverEdit(records, writes)` takes back what is still exactly
+  as written: a new entry goes, a joined one gets its value before; one
+  ticked, edited or removed since is left and named.
+- `handOverTexts`, `handOverSummary` and `undoSaid` are the words for
+  both, in English and German, so that the apps say them alike. What
+  only one app says (Culina's amounts that differ) stays there.
 
 # Open weaknesses
 

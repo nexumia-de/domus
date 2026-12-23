@@ -1,7 +1,9 @@
 // What the cook reads of a hand-over (the dish page's offer, the message after it and Undo), from
 // the counts and the result of `handOver` and `undoHandOver`. Words only, in the language of the
 // strings passed in; no rule of the list here. Every sentence says what the list holds afterwards.
-import type { HandOverLine, UndoOutcome } from './hand-over';
+// The summary and Undo's sentence are the shared list package's, which Mixtura says too; the offer
+// and the amounts that differ are Culina's.
+import { handOverSummary, type HandOverLine } from '@nexumia-de/list';
 import type { handOverStrings } from '../strings-handover';
 
 type Words = typeof handOverStrings;
@@ -32,47 +34,14 @@ export interface HandOverSaid {
 }
 
 export const handOverSaid = (lines: readonly HandOverLine[], w: Words): HandOverSaid => {
-  const put = lines.filter((l) => l.outcome === 'added' || l.outcome === 'joined').length;
-  const joined = lines.filter((l) => l.outcome === 'joined').length;
-  const already = lines.filter((l) => l.outcome === 'already');
-  const differences = already.flatMap((l) =>
-    l.asked !== undefined && l.asked !== l.listed ? [w.difference(l.name, l.listed, l.asked)] : [],
+  const differences = lines.flatMap((l) =>
+    l.outcome === 'already' && l.asked !== undefined && l.asked !== l.listed
+      ? [w.difference(l.name, l.listed, l.asked)]
+      : [],
   );
-  const text = w.summary(put, joined, already.length, already[0]?.name);
+  const text = handOverSummary(lines, w);
   return {
     text: differences.length === 0 ? text : `${text} ${w.differ(differences.length)}`,
     differences,
   };
 };
-
-/**
- * What Undo says, by the entries it wrote (`names`: entry id to the line's name; an `already`
- * line is not among them, as Undo never touches it): taken off the list, back as before this
- * dish, left because ticked or changed since, no longer on the list.
- */
-export const undoSaid = (
-  names: ReadonlyMap<string, string>,
-  done: UndoOutcome,
-  w: Words,
-): string => {
-  const of = (keys: readonly string[]): string =>
-    [...new Set(keys.map((key) => names.get(key) ?? key))].join('; ');
-  const restored = new Set(done.restored);
-  const gone = new Set(done.gone);
-  return w.undone(
-    of(done.undone.filter((k) => !restored.has(k))),
-    of(done.restored),
-    of(done.kept.filter((k) => !gone.has(k))),
-    of(done.gone),
-  );
-};
-
-/** The names of the entries a hand-over wrote: added or joined lines, never `already` ones. */
-export const writtenNames = (lines: readonly HandOverLine[]): Map<string, string> =>
-  new Map(
-    lines.flatMap((l) =>
-      l.id !== undefined && (l.outcome === 'added' || l.outcome === 'joined')
-        ? [[l.id, l.name] as const]
-        : [],
-    ),
-  );

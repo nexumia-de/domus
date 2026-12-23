@@ -67,7 +67,8 @@ export type {
   StockSpaceState,
 } from './shared-stock/space';
 export { handOver, undoHandOver } from './shared-list/hand-over';
-export type { HandOver, HandOverLine, HandOverOutcome, ListUndo } from './shared-list/hand-over';
+export type { HandOver, ListUndo } from './shared-list/hand-over';
+export type { HandOverLine, HandOverOutcome } from '@nexumia-de/list';
 export {
   classicListLines,
   freeListLines,

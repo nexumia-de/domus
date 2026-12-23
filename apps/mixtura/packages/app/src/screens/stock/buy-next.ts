@@ -10,6 +10,9 @@ import { formatHash } from '../../router';
 import { type ScreenContext, type ScreenView } from '../../screen';
 import { deriveStock, hasStock } from '../../stock/derived';
 import { rankedStock } from '../../stock/rank-async';
+import { buyNextLine } from '../../shopping/lines';
+import { listSpace, putOnList } from '../../shopping/put-on-list';
+import { shoppingStrings } from '../../shopping/strings';
 import { changeStock, stockState, withPresent } from '../../stock/state';
 import { listKey } from '../../shell/scroll';
 import { strings } from '../../strings';
@@ -48,6 +51,7 @@ export function buyNextView(context: ScreenContext): ScreenView {
     ...(context.state.buyNextRetired === 'no' ? (['retired'] as const) : []),
   ];
   const open = context.route.query.get('open');
+  const space = listSpace(state.selection);
   const stocked = hasStock(model, records);
   // The ranking comes from a worker; the previous one is drawn until the new one is in.
   const ranked = rankedStock(
@@ -129,15 +133,31 @@ export function buyNextView(context: ScreenContext): ScreenView {
             ),
         ),
         h(
-          'button',
-          {
-            class: 'btn btn--tonal buy-have',
-            type: 'button',
-            disabled: !writable,
-            'aria-label': strings.buyNext.haveItName(c.name),
-            onclick: () => haveIt(c),
-          },
-          strings.buyNext.haveIt,
+          'div',
+          { class: 'buy-actions' },
+          h(
+            'button',
+            {
+              class: 'btn btn--tonal',
+              type: 'button',
+              disabled: !writable,
+              'data-focus': `buy-list:${c.id}`,
+              'aria-label': `${shoppingStrings.offerButton}: ${c.name}`,
+              onclick: () => void putOnList(context, [buyNextLine(model, c, title)]),
+            },
+            shoppingStrings.offerButton,
+          ),
+          h(
+            'button',
+            {
+              class: 'btn btn--tonal buy-have',
+              type: 'button',
+              disabled: !writable,
+              'aria-label': strings.buyNext.haveItName(c.name),
+              onclick: () => haveIt(c),
+            },
+            strings.buyNext.haveIt,
+          ),
         ),
       ),
       isOpen &&
@@ -201,6 +221,9 @@ export function buyNextView(context: ScreenContext): ScreenView {
     views('buy-next'),
     modeBox,
     h('p', { class: 'note' }, strings.buyNext.explain),
+    space !== undefined &&
+      ranking.length > 0 &&
+      h('p', { class: 'note', 'data-buy-space': '' }, shoppingStrings.space(space)),
     !stocked && h('p', { class: 'note buy-empty' }, strings.empty.buyNext),
     ...list,
   );

@@ -72,8 +72,8 @@ Stock, URL `#/stock/buy-next`. Mock-up: [html](mockups/buy-next.html),
   need only a substitute from the same class" (on by default; the
   substitution by role of goal 5); a one-line explanation of the
   ranking; a ranked list: rank, ingredient name, "Unlocks N drinks"
-  (bold), up to three drink names and "and N more", and a **Have It**
-  button.
+  (bold), up to three drink names and "and N more", and the buttons
+  **Put on the shopping list** and **Have It**.
 - **Actions.** Have It: marks the ingredient in stock at once, the row
   leaves the list, the ranking is recomputed, toast "Added {name} to
   stock" with Undo. Tap the row body: the list of the drinks it
@@ -87,6 +87,46 @@ Stock, URL `#/stock/buy-next`. Mock-up: [html](mockups/buy-next.html),
 - **Data.** Nothing stored but the stock records written by Have It.
   The ranking, counts and drink lists are derived from specs, stock and
   the ingredient tree.
+
+# On the shopping list (#244)
+
+What Mixtura says to buy goes on the household's shopping list (the
+sister app Emptio) with one tap. Code in `packages/app/src/shopping/`;
+what is written, Undo and the words are the
+[list package's](../../../packages/list/docs/rules.md#handing-over-and-undo),
+the same as Culina's.
+
+- **Buy Next**: "Put on the shopping list" on each row, beside Have It
+  (on a phone both stand under the text). The row stays: the bottle is
+  not in stock yet.
+- **A drink's page**, stock panel: one button for all required
+  ingredients that are missing, the missing parts of a prepared one
+  included: "Put on the shopping list", for several "Put 3 on the
+  shopping list". What is at hand after all is marked in stock first.
+  Water is never asked for. Without anything in stock there is no
+  button: what is missing is not known, and the panel leads to Stock.
+- **At once, with Undo** ([behaviour](behaviour.md)), not with Culina's
+  confirmation: there are no amounts or staples to choose. The toast
+  says "Put 1 on the shopping list.", "Put 1 on the shopping list, added
+  to an entry already there." or "Gin: on the shopping list already.";
+  Undo says what it took off, put back or left.
+- **Which list**: the one of the space new stock goes to. With more than
+  one space the screen names it ("Goes on the shopping list of the space
+  “Garden”.").
+- **The entry**: the name as shown, no amount (Mixtura knows bottles, not
+  amounts), no ingredient id (they are Culina's), the origin
+  "From Drink Builder: Negroni" or "… Buy Next"
+  ([entry](../../../packages/list/docs/entry.md#origins)). Whatever has
+  alcohol goes to the category `alcohol` unless the household chose
+  another; the list sorts the rest.
+- **Sync**: `list` and, read only, `list-categories` are among the
+  collections of Mixtura's loops (`data.ts`), so an entry leaves the
+  device without Emptio open.
+- **Tests**: `test/put-on-list.test.ts`, `test/stock-panel-vm.test.ts`,
+  `e2e/shopping-list.mjs` (both sizes, English and German, screenshots
+  `shopping-list-*`), `scripts/site-e2e.mjs` (Emptio shows the entry).
+  Orderings: [the list package's table](../../../packages/list/docs/orderings.md#mixtura).
+- **Not built**: the native app has neither Buy Next nor the button.
 
 # As built (#30, #33)
 

@@ -10,7 +10,7 @@
 # uses the host package; a change to it runs Mixtura, Culina and Emptio (their native
 # packages), a change to the host package runs it. Emptio does not use the model yet. The list
 # package (packages/list, pure: the entry of the shopping list and the rules for putting something
-# on it) is used by Emptio and Culina, so a change to it runs both. Domus (the Household
+# on it) is used by Emptio, Culina and Mixtura, so a change to it runs all three. Domus (the Household
 # app at the root of the address) uses the model and the host package, so a
 # change to either runs it too, and a change to it runs the site check.
 #
@@ -78,7 +78,7 @@ jobs:
                 apps/culina/*) culina=true ;;
                 apps/emptio/*) emptio=true ;;
                 apps/domus/*) domus=true ;;
-                packages/list/*) list=true; culina=true; emptio=true ;;
+                packages/list/*) list=true; mixtura=true; culina=true; emptio=true ;;
                 packages/gjs/*) gjs=true; mixtura=true; culina=true; emptio=true ;;
                 packages/host/*) host=true; gjs=true; mixtura=true; culina=true; emptio=true; domus=true ;;
                 packages/model/*) model=true; host=true; gjs=true; mixtura=true; culina=true; emptio=true; domus=true ;;

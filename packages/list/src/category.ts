@@ -14,7 +14,8 @@ export interface EarlierEntry {
 }
 
 export interface CatalogueMatch {
-  ingredientId: string;
+  /** Absent when the app knows the category of a free name but no ingredient of the catalogue. */
+  ingredientId?: string;
   categoryId: string;
 }
 
@@ -45,7 +46,7 @@ export function newEntryCategory(input: {
   const recognised = recognise(input.name, input.words);
   if (recognised?.own === true) return recognised.categoryId;
   const wanted =
-    input.catalogue === undefined
+    input.catalogue?.ingredientId === undefined
       ? { name: input.name }
       : { name: input.name, ingredientId: input.catalogue.ingredientId };
   let latest: EarlierEntry | undefined;

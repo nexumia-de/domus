@@ -50,3 +50,11 @@ test('wording uses no verdict words', () => {
   const text = [vm.tag, ...vm.rows.map((r) => r.text)].join(' ').toLowerCase();
   expect(text).not.toMatch(/error|wrong|fail|bad|invalid/);
 });
+
+test('what to buy is every required ingredient that is missing, by name; nothing without a stock', () => {
+  const lacking = stockPanelVM(model, spec('Daiquiri'), rec('rum'))!;
+  expect(lacking.toBuy.map((i) => i.id).sort()).toEqual(['lime', 'simple']);
+  expect(lacking.toBuy.every((i) => i.name !== '')).toBe(true);
+  expect(stockPanelVM(model, spec('Daiquiri'), rec('rum', 'lime', 'simple'))!.toBuy).toEqual([]);
+  expect(stockPanelVM(model, spec('Daiquiri'), rec())!.toBuy).toEqual([]);
+});
