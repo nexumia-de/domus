@@ -97,6 +97,8 @@ export function listScreen(ctx: Ctx): Screen {
   );
 
   async function add(what: { name: string; ingredientId?: string }): Promise<void> {
+    // Nothing to add is no action: an Undo on the screen stays.
+    if (what.name.trim() === '') return;
     const done = await app.act((deps, spaceId) =>
       addToList(deps, spaceId, { ...what, priority, amount: amount.value }),
     );
@@ -200,7 +202,14 @@ export function listScreen(ctx: Ctx): Screen {
       void app
         .act((deps, spaceId) => setBought(deps, spaceId, entry.id, bought))
         .then((done) => {
-          if (done === undefined) ctx.say(t.failure.write);
+          if (done === undefined) return ctx.say(t.failure.write);
+          // Another device or tab did it before: nothing was changed, so nothing to undo.
+          if (!done) return;
+          if (!bought) return ctx.say(t.list.unticked(entry.name));
+          ctx.say(t.list.ticked(entry.name), {
+            label: t.list.undo,
+            run: () => void app.act((deps, spaceId) => setBought(deps, spaceId, entry.id, false)),
+          });
         });
     });
     return h(

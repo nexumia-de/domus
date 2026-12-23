@@ -95,9 +95,14 @@ data of the checks and for tests; it is a separate entry
 - **`toasts.ts`** (GTK): `createToasts(nav)`, the `AdwToastOverlay` that is
   the window's content and `toast(text, undo)` for the app's pages: 5 s, 8 s
   with Undo, the web frame's timing (`TOAST_MS` of the host package, one
-  constant for both). The text is never read as markup. A toast that comes
-  while another shows waits for it, which is libadwaita's rule; the web
-  frame replaces the old one. `dialogToasts(dialog)` is for a preferences
+  constant for both). The text is never read as markup. A new toast takes
+  the place of the one before, as in the web frame (libadwaita would let
+  it wait, and the Undo on the screen would belong to an older action,
+  issue 227); `clear()` takes it away for an action that says nothing, and
+  `notice(text)` says what is no action of the person ("Syncing …") only
+  while no Undo shows. The overlay has the style class `has-toast` while a
+  toast shows, so an app's stylesheet can leave room under its last row
+  (Emptio does). `dialogToasts(dialog)` is for a preferences
   dialog: `say(text)` shows the whole text on as many lines as it needs
   (a toast's own title has one line and ends in "…" at 360 px, issue 217)
   for 8 s, a new one replaces the old one, and `dismiss()` takes it away.
@@ -299,7 +304,8 @@ No phone was used.
   unknown one.
 - `createToasts`, `app-menu.ts` and `choice-row.ts` have no test of their
   own: the apps' interaction checks use the toast with Undo and open
-  Preferences and About through their actions.
+  Preferences and About through their actions; Emptio's step 3b pins that
+  a new toast replaces the old one and `clear()`, its step 13c `has-toast`. `notice` is not pinned.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under

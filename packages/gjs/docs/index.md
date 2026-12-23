@@ -20,4 +20,4 @@ package used from this repository. Rules for agents:
 
 # History
 
-- [Log](log.md) - What changed and when.
+- [Log](log.md) - What changed and when. Entries since 2026-12-23 are files in `log.d/`.

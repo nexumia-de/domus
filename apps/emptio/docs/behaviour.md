@@ -47,7 +47,12 @@ the list, bottom = the input.**
   the content, above the add field, in the theme's tokens (`--surface-2`,
   `--text`, accent for Undo), gone after 5 s (8 s with Undo, held while focus is on it). Adding an
   entry offers Undo (removes it); raising one that was there, clearing
-  and removing offer Undo as before. A toast is a live region.
+  and removing offer Undo as before. [Ticking](#the-list) offers it too.
+  **Undo always means the last thing done**: a new toast replaces the one
+  before, and an action that says nothing itself (Save on an entry, a
+  category renamed) takes the older one away as soon as it starts, as
+  does showing another space's list (in the header or in Settings); Add
+  with an empty field is no action. A toast is a live region.
 - **Dock**: the add field is the only permanent element at the bottom.
 
 Only the content scrolls, so header and add field are always there; the
@@ -79,7 +84,12 @@ the content stays centred and header and add field span the window.
 - **Open entries** by priority, under each priority by category, then by
   name ([rule 1](engine-rules.md#1-order-at-home)), as chosen under
   [filter and sort](#filter-and-sort). A tick box of 44 px marks an
-  entry as bought; the rest of the row opens it.
+  entry as bought; the rest of the row opens it. Ticking says "Bread
+  bought" with Undo, which opens the entry again at its place
+  ([screenshot](screenshots/web-list-ticked-360x720-light.png)); taking a
+  tick away says "Bread is back on the list", without Undo (one more tap
+  ticks it). Of several ticks in a row the message, and Undo, is about
+  the last.
 - **Bought** entries stand below, the latest first, with their count.
   "Clear bought" removes them and offers Undo.
 - What was done last is a [toast](#the-frame).

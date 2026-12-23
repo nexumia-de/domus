@@ -69,6 +69,11 @@ export interface AppOptions extends ListDeps {
   /** For tests: the loops' timers. */
   setTimer?: CollectionSyncOptions['setTimer'];
   clearTimer?: CollectionSyncOptions['clearTimer'];
+  /**
+   * Called when a person's action starts, before anything is written: the page takes the message
+   * of the action before away, so an Undo on the screen always belongs to the last one.
+   */
+  onAct?: () => void;
 }
 
 export interface App {
@@ -289,6 +294,7 @@ export function createApp(options: AppOptions): App {
     async act(action) {
       const space = current.space;
       if (space === undefined) return undefined;
+      options.onAct?.();
       let result;
       try {
         result = await action(deps, space.id);

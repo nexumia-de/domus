@@ -64,6 +64,20 @@ test('the first start makes a space on this device only, and nothing is sent', a
   app.stop();
 });
 
+test('an action tells the page before it writes, so the message of the one before goes', async () => {
+  const seen: string[] = [];
+  const app = appOn(createMemoryStore(), undefined, undefined, undefined, {
+    onAct: () => seen.push('told'),
+  });
+  await app.act(async () => seen.push('no space yet'));
+  await app.load();
+  await app.syncNow();
+  expect(seen).toEqual([]);
+  await app.act(async () => seen.push('acted'));
+  expect(seen).toEqual(['told', 'acted']);
+  app.stop();
+});
+
 test('listeners are told of a change, and no longer after they left', async () => {
   const app = appOn(createMemoryStore());
   let told = 0;

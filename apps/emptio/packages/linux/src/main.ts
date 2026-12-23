@@ -61,9 +61,15 @@ const application = new Adw.Application({
 
 // The app's whole stylesheet: its own accent colour (Green, the same as the web app's, white on
 // it) and controls a finger taps at least 44 px (the toolkit's rules); libadwaita draws
-// buttons and fields lower than that.
+// buttons and fields lower than that. The toast stands above the bottom bar as on the web: there
+// is one after every tick now, and over the bar it would keep the add field from being tapped for
+// 8 s (issue 227). The bar is 66 px high, the toast 46 px. What scrolls has room under its last
+// row while a toast shows (root docs/design.md, "A toast leaves room"), more on a page without a bar.
 const STYLE = `${accentCss('#1f6b4a')}
 .emptio-target { min-height: 44px; min-width: 44px; }
+.emptio-toasts > toast { margin-bottom: 78px; }
+.has-toast .emptio-scrolls { padding-bottom: 46px; }
+.has-toast .emptio-scrolls.emptio-no-bar { padding-bottom: 112px; }
 `;
 
 application.connect('activate', () => {
@@ -97,10 +103,13 @@ application.connect('activate', () => {
     isOnline,
     // Only to the KitchenOwl server a space was connected to (docs/kitchenowl.md).
     fetch: (url, init) => fetch(url, init),
+    // The toast of the action before goes, so an Undo always belongs to the last one.
+    onAct: () => toasts.clear(),
   });
 
   const nav = new Adw.NavigationView();
   const toasts = createToasts(nav);
+  toasts.overlay.add_css_class('emptio-toasts');
   const window = new Adw.ApplicationWindow({
     application,
     title: t.appName,
@@ -127,6 +136,7 @@ application.connect('activate', () => {
     push,
     window,
     toast: toasts.toast,
+    notice: toasts.notice,
   };
 
   const menu = installAppMenu(application, {

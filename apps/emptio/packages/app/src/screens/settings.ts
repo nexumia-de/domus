@@ -43,7 +43,7 @@ export function settingsScreen(ctx: Ctx): Screen {
             checked: space.id === state.space?.id,
           });
           input.addEventListener('change', () => {
-            if (input.checked) void app.choose(space.id);
+            if (input.checked) ctx.showSpace(space.id);
           });
           return h(
             'div',

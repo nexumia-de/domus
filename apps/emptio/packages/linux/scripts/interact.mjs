@@ -43,10 +43,12 @@ const TICK_BREAD_BOUGHT = [43, 570];
 const REMOVE = [180, 416];
 const SAVE = [180, 686];
 const NAME = [180, 90];
-const UNDO = [268, 672];
+const UNDO = [268, 618];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
 const TICK_LONG = [43, 193];
+// The last row of that list, scrolled to its end while a toast shows (its room is 46 px).
+const TICK_LAST = [43, 557];
 const FIRST_SWITCH = [241, 222];
 // The pencils of the categories at 360x720 are one column at the right.
 const PENCIL_X = 302;
@@ -67,7 +69,7 @@ const WORDS_AT = {
   category: [180, 140],
   firstChoice: [224, 205],
   remove: [302, 192],
-  undo: [268, 672],
+  undo: UNDO,
   back: [22, 22],
 };
 // The preferences (a bottom sheet at 360x720), the page Create a Space and the confirmation.
@@ -227,6 +229,72 @@ async function main() {
         `${milks.length} milk records, ${live(dir).length - before} new`,
       );
       await s.shot(shotName('03-milk'));
+    } finally {
+      await s.stop();
+    }
+  }
+
+  // 3b (issue 227): the toast with Undo belongs to the last action. An older one used to stay, and
+  // a new one waited behind it.
+  {
+    const tdir = seed('tick');
+    const s = forAScreen(360, 720, tdir, gjsFile);
+    const bought = (name) => named(tdir, name)?.value?.bought !== undefined;
+    const said = () => live(tdir).map((r) => [r.value.name, r.value.bought !== undefined]);
+    try {
+      await s.start();
+      const start = join(root, 'tick-start.png');
+      await s.shot(start);
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.shot(shotName('03b-ticked-toast'));
+      const ticked = bought('Bread');
+      await s.click(...UNDO);
+      await sleep(500);
+      check(ticked && !bought('Bread'), 'Undo after a tick opens the entry again', said());
+      await sleep(500);
+      const back = shotName('03b-tick-undone') ?? join(root, 'tick-back.png');
+      await s.shot(back);
+      const diff = await difference(s, start, back);
+      check(diff < 0.002, 'the entry is back at its place, the toast is gone', diff);
+
+      await addTyped(s, 'Soap');
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        !bought('Bread') && named(tdir, 'Soap')?.deleted !== true,
+        'add, tick, Undo: the ticked entry is open again and the added one stays',
+        said(),
+      );
+
+      // Two ticks at once: Toilet paper is the first row once Bread is bought.
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.click(...TICK_BREAD);
+      await sleep(700);
+      await s.shot(shotName('03b-second-tick'));
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        bought('Bread') && !bought('Toilet paper'),
+        'a second tick replaces the toast: Undo is for the last one',
+        said(),
+      );
+
+      // An action that says nothing (adding, natively) takes the toast away: no Undo to press.
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await addTyped(s, 'Salt');
+      await s.shot(shotName('03b-added-no-toast'));
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        bought('Toilet paper') && named(tdir, 'Salt')?.deleted !== true,
+        'an action without a message takes the older toast away',
+        said(),
+      );
     } finally {
       await s.stop();
     }
@@ -520,6 +588,20 @@ async function main() {
         'ticking an entry keeps the list where it was scrolled to',
         `the list above the tick moved ${kept.dy} px, ${(kept.rest * 100).toFixed(1)} % differ`,
       );
+      // The toast of that tick covers no row: the list scrolls on until its last row is above it.
+      // (Without the room the last row ends under the toast and this tap is on the row before.)
+      await s.touch(180, 500, 180, 200);
+      await sleep(500);
+      await s.shot(shotName('13c-room-for-the-toast'));
+      const last = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      await s.touch(...TICK_LAST);
+      await sleep(700);
+      const still = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      check(
+        last.length === 2 && still.join() === 'Rice',
+        'while a toast shows, the last row can be scrolled above it and tapped',
+        `still bought: ${still.join(', ')}`,
+      );
     } finally {
       await s.stop();
     }
@@ -674,7 +756,6 @@ async function main() {
         'a word is added to the chosen category (and a key before the field was tapped goes nowhere)',
         wordsOf(),
       );
-      await sleep(5000); // the toast of the add goes first (5 s); the next one waits for it
       await s.click(...WORDS_AT.remove);
       await sleep(500);
       await s.shot(shotName('14-removed'));
