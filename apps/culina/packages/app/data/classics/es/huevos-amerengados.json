@@ -59,12 +59,12 @@
             "de": "Orangenblütenwasser"
           },
           "note": {
-            "en": "One spoonful for the whites and two spoonfuls for the cream.",
-            "de": "Ein Löffel für den Eischnee und zwei Löffel für die Sahne."
+            "en": "Half a spoonful per egg: a third of it for the whites, the rest for the cream.",
+            "de": "Ein halber Löffel pro Ei: ein Drittel davon für den Eischnee, der Rest für die Sahne."
           },
           "sourceNote": {
-            "en": "The source gives no size for the spoon.",
-            "de": "Die Quelle nennt keine Größe für den Löffel."
+            "en": "The source gives no size for the spoon. The source takes one spoonful for the whites and two for the cream.",
+            "de": "Die Quelle nennt keine Größe für den Löffel. Die Quelle nimmt einen Löffel für den Eischnee und zwei für die Sahne."
           }
         },
         {
@@ -127,8 +127,8 @@
             "original": "cuatro yemas"
           },
           "note": {
-            "en": "Four yolks, stirred in at the end.",
-            "de": "Vier Eigelb, am Ende eingerührt."
+            "en": "Stirred in at the end.",
+            "de": "Am Ende eingerührt."
           },
           "sourceNote": {
             "en": "The source does not say whether they come from the six eggs.",

@@ -123,12 +123,12 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "Three tablespoonfuls of boiling water.",
-            "de": "Drei Esslöffel kochendes Wasser."
+            "en": "Half a tablespoonful per egg yolk, boiling.",
+            "de": "Ein halber Esslöffel pro Eigelb, kochend."
           },
           "sourceNote": {
-            "en": "The units table holds only US tablespoons, and the book does not state its size, so the line has no amount.",
-            "de": "Die Einheitentabelle enthält nur US-Esslöffel, und das Buch nennt seine Größe nicht; die Zeile hat daher keine Menge."
+            "en": "The units table holds only US tablespoons, and the book does not state its size, so the line has no amount. The source takes three tablespoonfuls for its six yolks.",
+            "de": "Die Einheitentabelle enthält nur US-Esslöffel, und das Buch nennt seine Größe nicht; die Zeile hat daher keine Menge. Die Quelle nimmt drei Esslöffel auf ihre sechs Eigelb."
           }
         }
       ],

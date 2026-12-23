@@ -1,12 +1,20 @@
-// The steps of the shipped dishes name no amount of their own: the ingredient list follows the
-// portions and a step's text does not (issue 225: 450 ml of water in the rice's step, 225 ml in
-// the list). What this does not prove: a word the check does not know as a number or a measure
-// ("a ladle", "a glass") passes, and that a share or an amount per person is the right one is
-// checked here for the burgers only; the others were worked out by hand from the recipe's lines.
+// The steps of the shipped dishes and the notes beside their ingredients name no amount of their
+// own: the ingredient list follows the portions and a text does not (issue 225: 450 ml of water in
+// the rice's step, 225 ml in the list; issue 233: "about 600 g" beside 2½ tomatoes). What this does
+// not prove: a word the check does not know as a number or a measure ("a small pot", in a step also
+// "a ladle") passes, and that a share, a weight per piece or an amount per person is the right one
+// is checked here for the burgers, the salmon and the notes "for every 4 persons" and "for every 2
+// egg yolks" only; the others were worked out by hand from the recipe's lines.
 import { TECHNIQUES } from '@culina/engine';
 import type { Classic, Lang } from '@culina/engine';
 import { describe, expect, test } from 'vitest';
-import { fixedAmounts, MARKED_AMOUNTS, stepAmountProblems } from '../step-amounts.mjs';
+import {
+  fixedAmounts,
+  fixedNoteAmounts,
+  MARKED_AMOUNTS,
+  noteAmountProblems,
+  stepAmountProblems,
+} from '../step-amounts.mjs';
 import { CLASSICS, FRAMES, PACK, classicById } from '../src/classics';
 import { cookView } from '../src/classics/cook-view';
 import { must } from './must';
@@ -64,6 +72,86 @@ describe('no step of a shipped dish fixes an amount', () => {
     const perPerson = must(beef.amount?.value) / burgers.persons.value;
     expect(must(shown(burgers, 3, 'en')[0]).text).toContain(`${perPerson} g per person`);
     expect(must(shown(burgers, 3, 'de')[0]).text).toContain(`${perPerson} g pro Person`);
+  });
+});
+
+describe('no note beside an ingredient fixes an amount', () => {
+  const notes = SHIPPED.flatMap((dish) =>
+    (dish.components ?? []).flatMap((component) =>
+      component.lines.flatMap((line) => (line.note ? [{ dish, component, note: line.note }] : [])),
+    ),
+  );
+
+  test('in every recipe, frame and pack dish, English and German', () => {
+    expect(notes.length).toBeGreaterThan(400);
+    expect(
+      SHIPPED.flatMap((dish) =>
+        noteAmountProblems(dish).map((problem) => `${dish.id}: ${problem}`),
+      ),
+    ).toEqual([]);
+  });
+
+  test('"for every 4 persons" and "for every 2 egg yolks" name the number of the recipe itself', () => {
+    let seen = 0;
+    for (const { dish, component, note } of notes) {
+      const [, count, what] = /for every (\d+) (persons|eggs|egg yolks)/i.exec(note.en) ?? [];
+      if (count === undefined) continue;
+      seen += 1;
+      const lines = component.lines.filter((l) =>
+        what === 'eggs' ? l.key === 'egg' : /yolk/.test(l.key ?? ''),
+      );
+      expect(
+        what === 'persons' ? [dish.persons.value] : lines.map((l) => l.amount?.value),
+        `${dish.id}: ${note.en}`,
+      ).toContain(Number(count));
+      expect(note.de, dish.id).toMatch(new RegExp(`für je ${count} `, 'i'));
+    }
+    expect(seen).toBeGreaterThan(10);
+  });
+
+  test('a fillet per person of the size the note says is the salmon of the list', () => {
+    const salmon = must(classicById('sake-no-shioyaki'));
+    const line = must(must(salmon.components?.[0]).lines.find((l) => l.key === 'salmon'));
+    const perPerson = must(line.amount?.value) / salmon.persons.value;
+    expect(must(line.note).en).toContain(`per person, about ${perPerson} g each`);
+    expect(must(line.note).de).toContain(`pro Person, je etwa ${perPerson} g`);
+  });
+});
+
+describe('what the check finds in a note', () => {
+  test.each([
+    ['Ripe; about 600 g.', ['600 g']],
+    ['Four fillets with skin, about 150 g each.', ['Four fillets']],
+    ['Three cloves, sliced.', ['Three cloves']],
+    ['One clove.', ['One clove']],
+    ['Eine Zehe.', ['Eine Zehe']],
+    ['A deep plate full, grated.', ['A deep plate']],
+    ['Eine Handvoll Spinat.', ['Eine Handvoll']],
+    ['A piece the size of an egg.', ['A piece']],
+    ['Ein eigroßes Stück.', ['Ein eigroßes Stück']],
+    ['Crumb of half a loaf.', ['half a loaf']],
+    [
+      'One spoonful for the whites and two spoonfuls for the cream.',
+      ['One spoonful', 'two spoonfuls'],
+    ],
+  ])('refuses %s', (text, found) => {
+    expect(fixedNoteAmounts(text)).toEqual(expect.arrayContaining(found));
+  });
+
+  test.each([
+    'Ripe, about 120 g each.',
+    'Reif, je etwa 120 g.',
+    'Freshly squeezed, about 40 ml per lemon.',
+    'One fillet with skin per person, about 150 g each.',
+    'For every 4 persons the crumb of half a loaf, soaked in water beforehand.',
+    'Für je 2 Eigelb ein eigroßes Stück.',
+    'Half a spoonful per egg: a third of it for the whites, the rest for the cream.',
+    'Hot water, added a ladle at a time.',
+    'A good pinch.',
+    'Ein wenig.',
+    'Cut into pieces of 2 cm.',
+  ])('lets through %s', (text) => {
+    expect(fixedNoteAmounts(text)).toEqual([]);
   });
 });
 
