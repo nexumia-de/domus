@@ -321,7 +321,7 @@ try {
   await list.locator('.origins').waitFor();
   const why = await list.locator('.origins').innerText();
   check(
-    why.includes("From Cook's Workbench: Pan-fried meat loaf (Frikandelle)."),
+    why.includes("From Cook's Workbench: Pan-fried meat loaf (Frikandelle)"),
     `emptio: the entry says it came from the dish in Culina (${why})`,
   );
   await list.goBack();

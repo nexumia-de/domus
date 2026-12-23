@@ -15,18 +15,18 @@ afterEach(() => {
 test('the same day is today: no date, and the words say "today"', () => {
   const now = '2026-12-01T18:00:00.000Z';
   expect(dayText('2026-12-01T09:00:00.000Z', now, 'en')).toBeUndefined();
-  expect(stringsEn.entry.typed(undefined)).toBe('Added by hand today.');
-  expect(stringsEn.entry.boughtOn(undefined)).toBe('Bought today.');
-  expect(stringsDe.entry.typed(undefined)).toBe('Heute von Hand hinzugefügt.');
-  expect(stringsDe.entry.boughtOn(undefined)).toBe('Heute gekauft.');
+  expect(stringsEn.entry.typed(undefined)).toBe('Added by hand today');
+  expect(stringsEn.entry.boughtOn(undefined)).toBe('Bought today');
+  expect(stringsDe.entry.typed(undefined)).toBe('Heute von Hand hinzugefügt');
+  expect(stringsDe.entry.boughtOn(undefined)).toBe('Heute gekauft');
 });
 
 test('another day is a short date in the language of the app, not ISO', () => {
   const now = '2026-12-02T12:00:00.000Z';
   expect(dayText('2026-12-01T12:00:00.000Z', now, 'en')).toBe('1 Dec 2026');
   expect(dayText('2026-12-01T12:00:00.000Z', now, 'de')).toBe('1. Dez. 2026');
-  expect(stringsEn.entry.typed('1 Dec 2026')).toBe('Added by hand on 1 Dec 2026.');
-  expect(stringsDe.entry.boughtOn('1. Dez. 2026')).toBe('Gekauft am 1. Dez. 2026.');
+  expect(stringsEn.entry.typed('1 Dec 2026')).toBe('Added by hand on 1 Dec 2026');
+  expect(stringsDe.entry.boughtOn('1. Dez. 2026')).toBe('Gekauft am 1. Dez. 2026');
 });
 
 test('the day is the local day: late at night in Berlin is already the next day', () => {

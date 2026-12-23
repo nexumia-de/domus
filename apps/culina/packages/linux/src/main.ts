@@ -35,6 +35,7 @@ import { createCookingNow } from './cooking-now';
 import { createFlavour } from './flavour';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
+import { withoutPeriod } from './without-period';
 import type { Page, Ui } from './ui/context';
 import { showPreferences } from './ui/preferences';
 import { cookListPage } from './ui/cook-list-page';
@@ -173,7 +174,7 @@ application.connect('activate', () => {
       nav.push(made.page);
     },
     window,
-    toast: toasts.toast,
+    toast: (text, undo) => toasts.toast(withoutPeriod(text), undo),
     keepAwake(reason) {
       const cookie = application.inhibit(window, Gtk.ApplicationInhibitFlags.IDLE, reason);
       // A session without an inhibit service (Broadway) gives 0: there is nothing to undo.

@@ -7,7 +7,16 @@
 const SAMPLE = [2, 3, 4];
 
 /** Abbreviations whose period stays ("vor 5 Min."). */
-const ABBREVIATIONS = ['Min.', 'Std.'];
+const ABBREVIATIONS = ['Min.', 'Std.', 'Sek.'];
+
+/** Where a second sentence begins; the period of an initial ("E. Smith") is none. */
+const NEXT_SENTENCE = /(?<!(?<!\p{L})\p{Lu})[.!?] [\p{Lu}„“"]/u;
+
+/** Whether `text` is one sentence and ends with a period that P8 leaves out. */
+export function hasTrailingPeriod(text: string): boolean {
+  if (text.includes('\n') || NEXT_SENTENCE.test(text) || !/[^.]\.$/.test(text)) return false;
+  return !ABBREVIATIONS.some((word) => text.endsWith(` ${word}`));
+}
 
 /** The dotted paths of the texts in `texts` that are one sentence and end with a period. */
 export function trailingPeriods(texts: unknown): string[] {
@@ -16,9 +25,7 @@ export function trailingPeriods(texts: unknown): string[] {
     if (typeof value === 'function') {
       walk((value as (...args: unknown[]) => unknown)(...SAMPLE), path);
     } else if (typeof value === 'string') {
-      const oneSentence = !value.includes('\n') && !/[.!?] [\p{Lu}„“"]/u.test(value);
-      const abbreviation = ABBREVIATIONS.some((word) => value.endsWith(` ${word}`));
-      if (oneSentence && /[^.]\.$/.test(value) && !abbreviation) found.push(path);
+      if (hasTrailingPeriod(value)) found.push(path);
     } else if (value !== null && typeof value === 'object') {
       for (const [key, inner] of Object.entries(value))
         walk(inner, path === '' ? key : `${path}.${key}`);

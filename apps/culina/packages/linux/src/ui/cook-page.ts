@@ -6,7 +6,17 @@ import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { pickText, type Classic } from '@culina/engine';
 import { cookView, portionsOf, setStep, stepOf, techniques, type StepView } from '@culina/app/core';
-import { clear, column, text, titled, type Page, type Ui } from './context';
+import {
+  clear,
+  column,
+  prose,
+  statusPage,
+  text,
+  textRow,
+  titled,
+  type Page,
+  type Ui,
+} from './context';
 import { lineList } from './lines';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -44,7 +54,7 @@ export function cookPage(ui: Ui, id: string): Page {
   });
 
   if (classic === undefined) {
-    body.append(new Adw.StatusPage({ title: s.classics.unknownDish, vexpand: true }));
+    body.append(statusPage({ title: s.classics.unknownDish, vexpand: true }));
     bar.set_visible(false);
     return { page, update: () => undefined };
   }
@@ -78,24 +88,18 @@ export function cookPage(ui: Ui, id: string): Page {
     const group = new Adw.PreferencesGroup({
       title: s.classics.noteHeading(pickText(tech.name, ui.lang)),
     });
-    const watch = new Adw.ActionRow({ use_markup: false });
-    watch.set_title(pickText(tech.watch, ui.lang));
-    group.add(watch);
+    group.add(textRow(pickText(tech.watch, ui.lang)));
     const more = new Adw.ExpanderRow({ title: s.classics.noteMore, use_markup: false });
-    const why = new Adw.ActionRow({ use_markup: false });
-    why.set_title(pickText(tech.why, ui.lang));
-    more.add_row(why);
+    more.add_row(textRow(pickText(tech.why, ui.lang)));
     for (const source of tech.sources) {
-      const row = new Adw.ActionRow({ use_markup: false });
       const line = s.classics.noteSource(
         s.classics.noteLevel[source.level ?? tech.level],
         source.title,
         source.place,
       );
-      row.set_title(
-        source.isbn === undefined ? line : s.classics.noteSourceBook(line, source.isbn),
+      more.add_row(
+        textRow(source.isbn === undefined ? line : s.classics.noteSourceBook(line, source.isbn)),
       );
-      more.add_row(row);
     }
     group.add(more);
     return group;
@@ -111,10 +115,10 @@ export function cookPage(ui: Ui, id: string): Page {
     if (at >= total) {
       head.title.set_subtitle(t.cook.done);
       body.append(
-        new Adw.StatusPage({
+        statusPage({
           icon_name: 'emblem-ok-symbolic',
           title: s.classics.doneHeading,
-          description: total === 0 ? s.classics.noSteps : null,
+          description: total === 0 ? s.classics.noSteps : undefined,
           vexpand: true,
         }),
       );
@@ -124,7 +128,7 @@ export function cookPage(ui: Ui, id: string): Page {
     head.title.set_subtitle(t.cook.stepOf(step.number, total));
     body.append(text(s.classics.stepHeading(step.number, total), 'title-2'));
     body.append(text(s.classics.stepFrom(step.component), 'dimmed'));
-    body.append(text(step.text, 'title-4'));
+    body.append(prose(step.text, 'title-4'));
     const facts = [
       step.time === undefined ? undefined : s.classics.timeLabel(step.time),
       step.temperature === undefined ? undefined : s.classics.temperatureLabel(step.temperature),

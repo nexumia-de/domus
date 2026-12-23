@@ -6,6 +6,7 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import type { LineView } from '@culina/app/core';
+import { withoutPeriod } from '../without-period';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -27,7 +28,7 @@ export function lineList(
       line.optional ? ui.s.classics.optional : undefined,
       line.settled ? ui.s.classics.settledMark : undefined,
     ].filter((note): note is string => note !== undefined);
-    if (notes.length > 0) row.set_subtitle(notes.join(' · '));
+    if (notes.length > 0) row.set_subtitle(notes.map(withoutPeriod).join(' · '));
     // A line without an amount keeps an empty cell, so every name stands in one column.
     const label = new Gtk.Label({
       label: line.amount ?? line.amountWord ?? '',

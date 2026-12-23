@@ -200,6 +200,15 @@ display, toast or banner of its own.
   [Culina's table](../apps/culina/docs/design.md#german).
 - **The same choice has the same words in every app.** The theme: Follow
   device / Light / Dark (German: Wie das Gerät / Hell / Dunkel).
+- **A period stands between sentences.** One sentence that stands alone
+  (a title, a hint, a row, a banner, a toast) ends without one in every
+  native app (the toolkit's rule P8), in Emptio on the web, whose strings
+  its native app shows, and in the shared Report a Problem dialog.
+  Culina, Mixtura and Household keep the period on the web, where such
+  texts stand beside each other in paragraphs; Culina's native app takes
+  it off where it draws a text, all but the steps of a recipe
+  ([#207](https://github.com/nexumia-de/domus/issues/207)). The check is
+  [`trailingPeriods`](../packages/gjs/docs/platform.md).
 - Capitalisation is an [open question](#questions-for-the-owner).
 
 # Words

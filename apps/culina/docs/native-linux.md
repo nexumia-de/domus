@@ -336,6 +336,18 @@ corrected to an open question; here the column is natural (an empty label
 in the size group), so it was chosen. To follow the web instead, drop the
 empty cell in `src/ui/lines.ts`: one line.
 
+## One sentence without its period
+
+The web app's texts and the content write sentences with a period; on a
+native page one sentence that stands alone has none (issue 207, the
+[copy rule](../../../docs/design.md#copy)). `withoutPeriod`
+(`src/without-period.ts`) takes it off where a page draws the text, after
+joining, so the period between two sentences stays. `text`, `textRow` and
+`statusPage` of `src/ui/context.ts` and every toast do it; a group's
+description, a subtitle and the notes of an ingredient line call it
+themselves. A recipe's steps are drawn as written (`prose`, and the rows
+of the method): they are its running text, not labels.
+
 # Stock
 
 The stock is the collection `stock` of the shown space, the same

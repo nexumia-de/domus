@@ -18,7 +18,17 @@ import {
   type DishView,
   type StepView,
 } from '@culina/app/core';
-import { barButton, clear, column, text, titled, type Page, type Ui } from './context';
+import {
+  barButton,
+  clear,
+  column,
+  statusPage,
+  text,
+  textRow,
+  titled,
+  type Page,
+  type Ui,
+} from './context';
 import { cookPage } from './cook-page';
 import { goesWithGroup } from './goes-with';
 import { lineList } from './lines';
@@ -37,7 +47,7 @@ export function dishPage(ui: Ui, id: string): Page {
   view.add_top_bar(head.header);
   const page = new Adw.NavigationPage({ title, tag: `dish-${id}`, child: view });
   if (classic === undefined) {
-    body.append(new Adw.StatusPage({ title: s.classics.unknownDish, vexpand: true }));
+    body.append(statusPage({ title: s.classics.unknownDish, vexpand: true }));
     return { page, update: () => undefined };
   }
 
@@ -143,12 +153,7 @@ export function dishPage(ui: Ui, id: string): Page {
   function sourceGroup(shown: DishView): any {
     const { source, persons } = shown;
     const group = new Adw.ExpanderRow({ title: t.dish.source, use_markup: false });
-    const line = (title: string, subtitle?: string): void => {
-      const row = new Adw.ActionRow({ use_markup: false });
-      row.set_title(title);
-      if (subtitle !== undefined) row.set_subtitle(subtitle);
-      group.add_row(row);
-    };
+    const line = (title: string): void => group.add_row(textRow(title));
     if (shown.frameParts !== undefined) {
       const framework = shown.frameOptions === true;
       line(framework ? s.classics.frameworkSource : s.classics.frameSource);
@@ -202,7 +207,7 @@ export function dishPage(ui: Ui, id: string): Page {
     clear(body);
     const result = dishView(dish, portions, ui.lang, ui.nameOf);
     if (!result.ok) {
-      body.append(new Adw.StatusPage({ title: s.classics.portionsUnknown, vexpand: true }));
+      body.append(statusPage({ title: s.classics.portionsUnknown, vexpand: true }));
       return;
     }
     const shown = result.view;

@@ -11,6 +11,7 @@ import {
   type CookingRow,
   type Section,
 } from '@culina/app/core';
+import { withoutPeriod } from '../without-period';
 import type { Ui } from './context';
 
 export interface ListShown {
@@ -47,7 +48,11 @@ export function cookingList(
     ];
     const stage = ui.cookingNow.stageOf(item.ingredient);
     if (stage !== undefined)
-      parts.push(stage.note === undefined ? stage.text : `${stage.text} · ${stage.note}`);
+      parts.push(
+        stage.note === undefined
+          ? withoutPeriod(stage.text)
+          : [stage.text, stage.note].map(withoutPeriod).join(' · '),
+      );
     const subtitle = parts.filter((part): part is string => part !== undefined).join('\n');
     if (subtitle !== '') line.set_subtitle(subtitle);
     line.add_suffix(new Gtk.Image({ icon_name: 'list-add-symbolic', valign: Gtk.Align.CENTER }));
