@@ -2,84 +2,25 @@
 // ticked (the ones already set up on a later visit); the cook unticks what is not there and adds
 // others from the catalogue. Saving writes each ticked entry as a stock item that is there and
 // always there, nothing else: no amount, no date. One Undo takes the whole save back.
-import { adoptEntry } from '../../catalogue/adopt';
 import { loadCatalogue } from '../../catalogue/load';
-import {
-  listGoneStaples,
-  listStock,
-  restoreStock,
-  saveStockItem,
-  stockName,
-  stockOf,
-  tick,
-  untick,
-} from '../../notebook';
+import { listGoneStaples, listStock, stockName } from '../../notebook';
 import { browserStore, STAPLES_OFFER_KEY } from '../../prefs';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
 import { displayName } from '../../shared/names';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
-import { initialStaples, isBareStaple, listedStaples, stapleIds } from '../../stock/staples';
+import { initialStaples, listedStaples } from '../../stock/staples';
 import type { IngredientRecord } from '../../records';
 import { strings } from '../../strings';
 import { catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
 import { nextId } from '../fields';
 import { pageHead } from '../../shell/page-head';
+import { saveStaples } from './staples-save';
+import { sayFailedUndo } from './undo-failed';
 
 const t = strings.stock;
-
-type Undo = () => Promise<unknown>;
-
-/** Writes the difference between the saved staples and the ticked ones; the undo steps come back. */
-const apply = async (
-  chosen: ReadonlySet<string>,
-  byId: ReadonlyMap<string, IngredientRecord>,
-): Promise<{ undo: Undo[] } | { error: string }> => {
-  const undo: Undo[] = [];
-  const before = new Set([...stapleIds(listStock()), ...listGoneStaples().map((g) => g.id)]);
-  for (const id of before) {
-    if (chosen.has(id)) continue;
-    const ref = { kind: 'ingredient' as const, id };
-    const items = stockOf(ref);
-    if (items.every(isBareStaple)) {
-      const done = await untick(ref);
-      if (!done.ok) return { error: storeText(done.error.code) };
-      const removed = done.removed;
-      undo.push(() => restoreStock(removed));
-      continue;
-    }
-    // Something was entered for it (an amount, a date): it stays, only "always there" goes.
-    for (const item of items.filter((i) => i.always === true)) {
-      const plain = { ...item };
-      delete plain.always;
-      const done = await saveStockItem(plain);
-      if (!done.ok) return { error: storeText(done.error.code) };
-      undo.push(() => saveStockItem(item));
-    }
-  }
-  for (const id of chosen) {
-    if (before.has(id)) continue;
-    const ref = { kind: 'ingredient' as const, id };
-    const entry = byId.get(id);
-    if (entry !== undefined && stockOf(ref).length === 0) {
-      const adopted = await adoptEntry(entry, byId);
-      if (!adopted.ok) return { error: storeText(adopted.error.code) };
-    }
-    const [there] = stockOf(ref);
-    if (there !== undefined) {
-      const done = await saveStockItem({ ...there, always: true });
-      if (!done.ok) return { error: storeText(done.error.code) };
-      undo.push(() => saveStockItem(there));
-    } else {
-      const done = await tick(ref, true);
-      if (!done.ok) return { error: storeText(done.error.code) };
-      undo.push(() => untick(ref));
-    }
-  }
-  return { undo };
-};
 
 export const staplesScreen = (): HTMLElement => {
   const section = el('section', 'screen staples-screen');
@@ -152,10 +93,10 @@ export const staplesScreen = (): HTMLElement => {
   save.disabled = true;
   save.addEventListener('click', () => {
     save.disabled = true;
-    void apply(chosen, byId).then((done) => {
-      if ('error' in done) {
+    void saveStaples(chosen, byId).then((done) => {
+      if (!done.ok) {
         save.disabled = false;
-        return showToast(done.error);
+        return showToast(storeText(done.error.code));
       }
       try {
         browserStore()?.setItem(STAPLES_OFFER_KEY, 'done');
@@ -165,7 +106,7 @@ export const staplesScreen = (): HTMLElement => {
       location.hash = hashFor('stock');
       showToast(t.staplesSaved, {
         label: t.undo,
-        run: () => void Promise.all(done.undo.map((step) => step())),
+        run: () => void done.undo().then(sayFailedUndo),
       });
     });
   });

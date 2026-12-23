@@ -2197,7 +2197,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   no amount, no date; the catalogue entry is copied into the notebook first,
   as the picker does) and takes away the ones unticked since (one with an
   amount, state or date keeps it and loses only "always there"); the toast
-  has Undo for the whole save. The list names only what the catalogue or the
+  has Undo for the whole save (`src/screens/stock/staples-save.ts`), each
+  entry in the space it was saved in. The list names only what the catalogue or the
   notebook can name: nothing while the catalogue loads, and an entry it
   cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
   the rest of the list stays offered. Nothing is assumed silently: an
@@ -2211,7 +2212,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   detail), then "Other things", the stock as before, shown only when it has
   rows. **Test:** `test/staples.test.ts` (ids exist, none twice, first visit
   and later visit, a staple counts as there in the finder and an unticked one
-  does not), `e2e/staples.mjs` (360 px, English and German: the offer, set
+  does not), `test/staples-save.test.ts` (the save and its Undo, with two
+  spaces), `e2e/staples.mjs` (360 px, English and German: the offer, set
   up, untick two, written fields, Undo, the hand-over offer asks for salt
   until it is a staple and not for the eggs the staple "Egg" covers; an
   amount kept on untick; no id while the catalogue loads; nothing written
@@ -2283,7 +2285,8 @@ false`). The list's rules and usual items are in the hand-over module
   is shown; with more than one space on the device a choice ("Stock of")
   that the device remembers (`culina.space`). Choosing another space takes a
   toast and its Undo away at once (issue 241, `e2e/stock-undo-space.mjs`): the
-  Undo is about the space before. Below it the sync status in
+  Undo is about the space before. When another tab chose it, the toast stays
+  and its Undo writes to the space the action wrote to (issue 242). Below it the sync status in
   a few words (on this device only, not synced yet, syncing, in step with
   the household, not in step and why), updated in place, and a link to the
   space in the Household app, where spaces are made, shared and given a

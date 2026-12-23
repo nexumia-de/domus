@@ -23,6 +23,7 @@ import { nextId } from '../fields';
 import { catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
 import { pageHead } from '../../shell/page-head';
+import { sayFailedUndo } from './undo-failed';
 
 const t = strings.stock;
 
@@ -53,16 +54,15 @@ export const stockAddScreen = (): HTMLElement => {
   const quiet = el('p', 'picker-empty');
   const catalogue = catalogueSection(
     () => search.value,
-    (ref) => void tick(ref).then(() => offerUndo(ref)),
+    (ref) =>
+      void tick(ref).then((done) => {
+        if (!done.ok) return showToast(storeText(done.error.code));
+        showToast(t.ticked(stockName({ ref }) ?? ''), {
+          label: t.undo,
+          run: () => void untick(ref, done.spaceId).then(sayFailedUndo),
+        });
+      }),
   );
-
-  const offerUndo = (ref: ComponentRef): void => {
-    const name = stockName({ ref }) ?? '';
-    showToast(t.ticked(name), {
-      label: t.undo,
-      run: () => void untick(ref),
-    });
-  };
 
   const pick = (c: Candidate): HTMLElement => {
     const item = el('li', 'stock-pick');
@@ -82,7 +82,7 @@ export const stockAddScreen = (): HTMLElement => {
           if (!done.ok) return showToast(storeText(done.error.code));
           showToast(t.unticked(c.name), {
             label: t.undo,
-            run: () => void restoreStock(done.removed),
+            run: () => void restoreStock(done.removed).then(sayFailedUndo),
           });
         });
       } else void tick(c.ref);
