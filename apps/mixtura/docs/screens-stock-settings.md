@@ -271,20 +271,31 @@ guide [#22](https://github.com/nexumia-de/mixtura/issues/22). URL
 `#/about`, pushed from Settings.
 
 - **Purpose.** Say what the app is, where the data comes from, and thank
-  the sources as their licences require.
-- **Content.** App name (Drink Builder) and version, a line on the
-  licence (AGPL-3.0-or-later, source link), **Data sources** with the
-  attribution text of the seed data ([seed data](seed-data.md),
-  Bar Assistant's dataset, MIT) and of every other source in use; **Notes
-  on the numbers**: the balance formulas, the dilution model and the
-  status of the usual ranges (verified or "model, not yet checked
-  against a source", from [balance](balance.md#evidence)); install help
-  (Android, Linux); support link; "Updates are checked when you are
-  online."
-- **Actions.** Open a source link (external, opens in the browser).
-  Back.
-- **States.** _Offline_: external links are shown with "needs a
-  connection" in the accessible name and fail quietly; the page itself is
-  unchanged. _Empty, error_: none.
-- **Data.** Static text from the build; version and seed version
-  derived from the build.
+  the sources as their licences require. The source line under a built-in
+  drink links here.
+- **Content.** Three cards (`src/screens/settings/about.ts`):
+  - App name (Drink Builder) and version, the licence (AGPL-3.0-or-later),
+    "Updates are checked when you are online.", the links **Source Code**
+    and **Support Development**, and Report a Problem.
+  - **Data sources**: `attribution.notice` of the seed
+    ([seed data](seed-data.md#attribution)), one paragraph per source and
+    in English in both languages, a link to the data's website, and
+    **Licence text**, folded, with `attribution.licenceText`: the whole
+    MIT licence with Bar Assistant's copyright line.
+  - **Notes on the numbers**: what balance is calculated from, that the
+    water from the ice is an estimate, and that the usual ranges are a
+    model not yet checked against a source
+    ([balance](balance.md#evidence)). `test/about-notes.test.ts` fails
+    when the evidence in the data changes, so the texts follow it.
+- **Not here: install help.** The steps on Android and Linux are not
+  checked on a device ([install](install.md)), and the browser offers
+  installing itself; the guide stays in the repository.
+- **Actions.** Open a link (external, in a new tab), open the licence
+  text, report a problem. Back.
+- **States.** _Offline_: the page is unchanged, notice and licence text
+  included; the accessible name of every external link ends in "needs a
+  connection". _Loading, or the built-in data did not load_: no Data
+  sources card (the banner says why), because no built-in drink is shown
+  either.
+- **Data.** Version from the build, notice and licence text from the
+  seed, the rest static text. Check: `e2e/about.mjs`.

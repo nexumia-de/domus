@@ -3,7 +3,7 @@
     "source": "Mixtura",
     "holder": "Mixtura contributors",
     "licence": "AGPL-3.0-or-later",
-    "notice": "Acid values of citrus juices read from Penniston et al. (2008), of pineapple juice from Yusufali et al. (2024, CC BY 4.0), and acid 0 assumed for spirits and simple syrup, written for Drink Builder; each value names its own source on the ingredient (valueSources)."
+    "notice": "Acid values of citrus juices read from Penniston et al. (2008), of pineapple juice from Yusufali et al. (2024, CC BY 4.0), and acid 0 assumed for spirits and simple syrup, written for Drink Builder; the data names the source of each value."
   },
   "values": [
     {

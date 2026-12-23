@@ -18,14 +18,17 @@ export interface Vocabulary {
   glasses: { id: string; name: string }[];
 }
 
-/** Where the seed data comes from; `notice` is the text About shows. */
+/** Where the seed data comes from; `notice` and `licenceText` are the texts About shows. */
 export interface Attribution {
   source: string;
   repository: string;
   commit: string;
   licence: string;
   holder: string;
+  /** One paragraph per source, with an empty line between them. */
   notice: string;
+  /** The full licence of the data, which the source asks to go with every copy. */
+  licenceText?: string;
 }
 
 export interface Seed {

@@ -245,7 +245,8 @@ their `dilution_percentage` (6 values above) as input to
 
 ## Attribution
 
-For the About screen:
+For the About screen ([content](screens-stock-settings.md#about)), with
+the notices of Mixtura's own additions and values as further paragraphs:
 
 > Recipes and ingredient data: Bar Assistant public data
 > (https://github.com/bar-assistant/data), MIT License, Copyright (c) 2026
@@ -254,7 +255,8 @@ For the About screen:
 
 For `docs/dependencies.md`, and for the full notice shipped with the app
 (the MIT text and the copyright line above are included unchanged in
-the app's licence page):
+the app: `seed-assemble.mjs` puts `LICENSE-bar-assistant.txt` into the seed
+as `attribution.licenceText`, and About shows it, offline too):
 
 | Data                         | Source                                      | Licence | Use                                  |
 | ---------------------------- | ------------------------------------------- | ------- | ------------------------------------ |
@@ -443,7 +445,7 @@ by the engine package as `@mixtura/engine/seed/<file>`:
 | `ingredients.json`          | `{ attribution, ingredients: Ingredient[] }`, sorted by id    | 86 kB  |
 | `specs.json`                | `{ attribution, specs: Spec[] }`, sorted by id                | 384 kB |
 | `vocabulary.json`           | `{ attribution, glasses: {id,name}[], methods: {id,name}[] }` | 1 kB   |
-| `LICENSE-bar-assistant.txt` | The source's licence text, for the licence page               | 1 kB   |
+| `LICENSE-bar-assistant.txt` | The source's licence text, shown in About                     | 1 kB   |
 
 Every file but the licence has `attribution`: `source`, `repository`,
 `commit`, `licence`, `holder`, `notice` (the text for About). Objects

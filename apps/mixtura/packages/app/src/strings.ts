@@ -302,6 +302,20 @@ export const stringsEn = {
     version: 'Version',
     licence: 'Licence: AGPL-3.0-or-later',
     updates: 'Updates are checked when you are online.',
+    sourceCode: 'Source Code',
+    support: 'Support Development',
+    /** The accessible name of a link that leaves the app. */
+    externalLink: (label: string) => `${label}, needs a connection`,
+    dataSources: 'Data sources',
+    dataWebsite: (source: string) => `Website: ${source}`,
+    licenceText: (licence: string, holder: string) => `Licence text: ${licence}, ${holder}`,
+    numbers: 'Notes on the numbers',
+    // How well they are known follows the data; test/about-notes.test.ts pins it.
+    numbersNotes: [
+      'ABV, sugar and acid of a drink are calculated from the amounts and the values of each ingredient, after the water from the ice.',
+      'The water from the ice is an estimate for each method. For stirring and shaking it follows published figures at second hand, for building and blending it is an assumption.',
+      'The usual ranges are calculated from one typical recipe for each template. They are a model, not yet checked against a source.',
+    ],
   },
   browse: {
     // The hint must fit the field at 360 px; the label says what is searched.

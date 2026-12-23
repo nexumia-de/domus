@@ -138,13 +138,17 @@ test('no external URL appears in the built output', () => {
     // GitHub's issue form and token form: pages the Report a Problem dialog opens in a new tab
     // when the user asks (docs/feedback.md in the root), never requested by the app.
     const reportPage = /^https:\/\/github\.com\//;
+    // The support link of About: opened in a new tab when the user taps it, never requested by
+    // the app (e2e/walk.mjs opens About and checks that no request leaves the origin).
+    const supportPage = 'https://liberapay.com/suitably';
     const urls = (read(file).match(/https?:\/\/[^\s"'<>)]+/g) ?? []).filter(
       (u) =>
         u !== namespace &&
         u !== GITHUB_API &&
         !identifier.test(u) &&
         !policySource.test(u) &&
-        !reportPage.test(u),
+        !reportPage.test(u) &&
+        u !== supportPage,
     );
     expect(urls, file).toEqual([]);
   }
