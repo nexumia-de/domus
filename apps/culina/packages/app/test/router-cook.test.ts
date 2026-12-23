@@ -25,6 +25,14 @@ test('the cook routes: Cook, the old use-up address and one ingredient', () => {
   expect(actionFromHash('#/cook/use-up/with')).toBeUndefined();
 });
 
+test('"What I have" is #/cook/have: an action of Cook, no ingredient', () => {
+  expect(hashFor('cook', undefined, 'have')).toBe('#/cook/have');
+  expect(routeFromHash('#/cook/have')).toBe('cook');
+  expect(actionFromHash('#/cook/have')).toBe('have');
+  expect(paramFromHash('#/cook/have')).toBeUndefined();
+  expect(actionFromHash('#/cook/have/with')).toBe('with');
+});
+
 test('"Cooking now" is #/cook/now: an action of Cook, no ingredient', () => {
   expect(hashFor('cook', undefined, 'now')).toBe('#/cook/now');
   expect(routeFromHash('#/cook/now')).toBe('cook');

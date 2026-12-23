@@ -1,10 +1,11 @@
-// The pan of "Cooking now": a chip per ingredient, each one to take out again, "Start over" and
-// "Save as dish". The chips come in the order the cook adds them (the add-stage table, issue 20);
-// under them is the place for "What it may still need" (issue 21).
+// The ticked ingredients: a chip per ingredient, each one to take out again, and "Start over". In
+// "What I have" they stand as ticked, with "Cook with these" on to "Cooking now"; there they come in
+// the order the cook adds them (the add-stage table, issue 20), with "Save as dish"; under them is
+// the place for "What it may still need" (issue 21).
+import { phaseWords, type Phase } from '../../cooking/words';
+import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
-
-const t = strings.cooking;
 
 export interface PanLine {
   id: string;
@@ -21,11 +22,16 @@ export interface PanSection {
   focusHeading(): void;
 }
 
-export const panSection = (handlers: {
-  onRemove(id: string): void;
-  onStartOver(): void;
-  onSave(): void;
-}): PanSection => {
+export const panSection = (
+  phase: Phase,
+  handlers: {
+    onRemove(id: string): void;
+    onStartOver(): void;
+    onSave(): void;
+  },
+): PanSection => {
+  const t = phaseWords(strings.cooking, phase);
+  const cooking = phase === 'cooking';
   const node = el('section', 'cooking-pan');
   const heading = el('h2', 'cooking-pan-heading', t.panHeading);
   heading.tabIndex = -1;
@@ -39,7 +45,9 @@ export const panSection = (handlers: {
   save.type = 'button';
   save.addEventListener('click', handlers.onSave);
   const actions = el('div', 'cooking-pan-actions');
-  actions.append(save, startOver);
+  const cookWith = el('a', 'btn primary cooking-cook-with', t.cookWith);
+  cookWith.href = hashFor('cook', undefined, 'now');
+  actions.append(cooking ? save : cookWith, startOver);
   const order = el('p', 'muted cooking-pan-order', t.panOrder);
   const needs = el('div', 'cooking-slot cooking-needs');
   node.append(heading, chips, order, empty, actions, needs);
@@ -65,7 +73,9 @@ export const panSection = (handlers: {
         }),
       );
       chips.hidden = lines.length === 0;
-      order.hidden = lines.length < 2;
+      order.hidden = !cooking || lines.length < 2;
+      // Nothing is ticked: the foods to tick come first, not an empty heading.
+      node.hidden = !cooking && lines.length === 0;
       empty.hidden = lines.length > 0;
       actions.hidden = lines.length === 0;
     },

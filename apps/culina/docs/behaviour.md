@@ -29,7 +29,7 @@ Mixtura[^mixtura].
 | -------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Ratios   | `#/ratios`, `#/ratios/<id>`                                                                      | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
 | Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
-| Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
+| Cook     | `#/cook`, `#/cook/have`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, and the way to "What I have"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
 | Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "Stock": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                             | `src/screens/stock/`                                 |
 | Settings | `#/settings` (the gear in the header)                                                            | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                | `src/screens/settings.ts`                            |
 
@@ -2109,10 +2109,9 @@ own; the origin is only a choice of the filter.
   a screen reader announcing the row, a real phone, scrolling by touch
   (the check scrolls by script), the German texts (the mechanism has
   none).
-- **The first screen at 360 x 720** (issue 102). On Cook "Cooking now" and
-  the way to the stock in one row, the one-time staples offer in one line,
-  today's ideas, then the search and Filter in one row, the chips and the
-  rows ("Start from one ingredient" follows the list). The first dish, an
+- **The first screen at 360 x 720** (issue 102). On Today the one-time
+  staples offer in one line, then the ideas; the entry "I have …" under the
+  first idea is on the first screen too (issue 228). The first dish, an
   idea or else the first row, starts in the upper half of the screen, with
   the staples offer still showing (`e2e/dish-browse.mjs`: 354 of 720 with
   the two fictional dishes, in Chromium with the local font; not measured
@@ -2746,8 +2745,9 @@ shipped, under the one filter, with:
   build reads the order `not-cooked` as by name).
 - **The stock** is one tap away: "Stock" (German "Vorrat") beside
   the title opens `#/stock`, its own screen under Cook, with "Back to Cook".
-- **Start from one ingredient**, a closed section under the list, opens
-  "What uses <ingredient>" (`#/cook/<id>/with`, below).
+- **Start from one ingredient**, a closed section here until 2026-12-23, went
+  into [What I have](#what-i-have) (issue 228), which leads on to "What uses
+  <ingredient>" (`#/cook/<id>/with`, below).
 - **The old addresses** keep working, without a new history entry:
   `#/start` is no route any more and opens the default route, Cook;
   `#/cook/use-up` keeps the order "Use up first" and is replaced by `#/cook`
@@ -2860,10 +2860,10 @@ uses <ingredient>" only.
   read; the two old fields fall away the next time the finder writes its
   choices. An unreadable entry is the default, never an error. **Test:**
   `test/cook-old-entry.test.ts`, `e2e/cook.mjs`.
-- **Start from one ingredient** (`#/cook/<ingredientId>/with`, heading
-  "What uses Leek"): a section at the top lists the ticked ingredients and
-  a search over the notebook's ingredients by every name (English and
-  German, through `shared/names.ts`). The list keeps the engine's order and
+- **What uses one ingredient** (`#/cook/<ingredientId>/with`, heading
+  "What uses Leek"): reached from [What I have](#what-i-have) with that one
+  ingredient of the notebook ticked ("What of mine uses Leek"), and back
+  there by the arrow. The list keeps the engine's order and
   only own components and dishes that use the ingredient or one it can
   stand in for (`usesIngredient`); "Show everything" leaves it. No shipped
   dish is listed here: the engine has no "uses" question for them yet. The
@@ -2936,9 +2936,12 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   change in another tab, `storage` event). Several chips combine (all must
   fit); when none does, one line says so and the nearest dishes (fit one,
   the most first) are the ideas, never an empty screen.
-- **"I have …"**: the entry to Cooking now is the one clear second action under
-  the ideas. On Cooking now, **"What it can become"** is the first block of the
-  result ([Cooking now](#cooking-now), issue 38); until 2026-12-22 it was "This
+- **"I have … what can it become?"** stands right under the main idea (issue
+  228; before, under all three ideas) and opens [What I have](#what-i-have). It
+  is the one entry of its kind on Today: "Start from one ingredient" went into
+  it, and "All dishes" and "Stock" follow the ideas as two quiet buttons.
+  There, **"What it can become"** is the first block of the
+  result ([below](#what-i-have), issue 38); until 2026-12-22 it was "This
   can become", a share of each dish's lines without the finder, replaced by it.
 - **After "Good"**: the dish page shows "Last time: <note>" above the
   ingredients and one line "Next time, change one thing": for a frame, change
@@ -3030,16 +3033,72 @@ real device's clock, a screen reader, whether 28 days is the right "long",
 whether the cook finds the reasons enough (a judgement of the agent, for
 the owner's review).
 
+# What I have
+
+`#/cook/have` (German "Was ich habe"; issue 228, 2026-12-23), opened by
+"I have … what can it become?" on Today: the cook ticks what is at hand and
+sees which dishes it can become and what fits with it. The ticked foods are
+the same set as the pan of [Cooking now](#cooking-now), which "Cook with
+these" opens; one screen module draws both (`cookingNowScreen(phase)`,
+`src/screens/cook/cooking-now.ts`), and the words that differ stand under
+`have` in `src/strings-cooking.ts` (`phaseWords`, `src/cooking/words.ts`).
+Everything under [Cooking now](#cooking-now) holds here too, but for this:
+
+- **No pan yet.** The heading is "Ticked", the chips stand in the order
+  ticked, no row says when to add, and "What it may still need" and "Save as
+  dish" are not here: they come with "Cooking now".
+- **Before anything is ticked** there is no list of the catalogue (it began
+  with Abiyuch and Acerola) but sixteen common foods as buttons under "Common foods" (`src/cooking/starters.ts`: chicken, minced beef, fish, eggs,
+  potatoes, carrots, tomatoes, bell peppers, zucchini, broccoli, cauliflower,
+  mushrooms, spinach, leeks, cabbage, cheese). The choice is the project's
+  own, not from a source; staples (rice, pasta, onions) are taken to be there
+  and are found by the search. After a tap on one the others stay, to pick
+  from; they go once something is ticked another way. "Without meat and fish"
+  takes out the chicken, the beef and the fish. The same in Cooking now with
+  an empty pan.
+- **The search** ("Search an ingredient") lists the food itself first
+  (`nameRank`, `src/shared/name-rank.ts`): the exact name, singular and plural
+  alike ("potato", "Potatoes"); a name that begins with the word ("Egg
+  whites"); one that begins with the letters ("Eggplant"); one with the words
+  in it in any order ("coconut oil", "Oil, coconut"); the letters anywhere.
+  Within a rank a hit in the shown name comes before one in another name, and
+  short names before long ones. Of a group and its kinds under the very same
+  shown name ("Tomatoes" twice, ten times "Milch") only the group is listed,
+  as nothing on the row tells them apart and the finder counts the group for
+  each kind. While a word is typed the results stand alone right under the
+  field.
+- **A tap on a result** ticks it, empties the field and leaves the focus
+  there, so the next word can be typed at once; a screen reader is told
+  "Chicken is ticked." A tap on a common food or on a fit does not open the
+  keyboard.
+- **One ticked food** already shows what it can become (from two on until
+  2026-12-23). With one ingredient of the notebook ticked, "What of mine uses
+  Leek" opens the own components and dishes with it
+  ([What uses one ingredient](#cook)).
+
+**Test:** `test/have-search.test.ts` (search order and common foods on the
+shipped catalogue), `test/pan-dishes.test.ts` (the ranking for the three
+foods of the issue), `e2e/what-i-have.mjs` (the walkthrough at 360 x 720 in
+English and German and at 1000 x 700), `e2e/cook.mjs` (on to "What uses
+Leek"). Not proved: a real phone's keyboard, a screen reader, whether these
+sixteen foods are the ones a cook has. Screenshots:
+[nothing ticked](screenshots/what-i-have-empty-360x720-light.png),
+[three foods](screenshots/what-i-have-360x720-light.png),
+[dark](screenshots/what-i-have-360x720-dark.png),
+[German](screenshots/what-i-have-de-360x720-light.png),
+[desktop](screenshots/what-i-have-1000x700-light.png).
+
 # Cooking now
 
 `#/cook/now` (German "Ich koche gerade"; issue 19, phase 2 of the
-[daily flow](decisions/daily-flow.md)): the cook ticks what is in the pan
-and sees every ingredient ranked by how well it fits with it. Reached from
-Cook by one link under the title, "Cooking now" with the line "Tick what is
-in the pan and see what fits." The route is an action of Cook (the
-navigation shows Cook), its own entry in the one back stack; the frame's
-header has the title and the arrow "Back to Cook". The native Linux app
-has it since 2026-12-22 (issue 25, [native app](native-linux.md#screens)),
+[daily flow](decisions/daily-flow.md)): the same ticked ingredients once they
+are in the pan: the order they go in, when to add another, what the pan may
+still need, and every ingredient ranked by how well it fits. Reached from
+[What I have](#what-i-have) by "Cook with these" (until 2026-12-23 from Today
+directly). The route is an action of Cook (the
+navigation shows Today), its own entry in the one back stack; the frame's
+header has the title and the arrow "Back to What I have". The native Linux app
+has both since 2026-12-23 ([native app](native-linux.md#screens)),
 without "What it can become" and "Save as dish".
 
 - **The pan.** Chips at the top under "In the pan", each a button that takes
@@ -3052,8 +3111,8 @@ without "What it can become" and "Save as dish".
   knows." Nothing in the
   pan: "Nothing in the pan yet. Tap an ingredient below or search for one."
   and no buttons. No text field is focused when the screen opens, and a tap
-  on a row of the list does not open the keyboard (the focus moves to the
-  heading "In the pan").
+  on a fit does not open the keyboard (the focus moves to the
+  heading "In the pan"); after a tap on a search result it stays in the field.
 - **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
   Under the search field, after "What it can become", every ingredient of the
   catalogue and of the notebook that is not in the pan, ranked by `fitView`
@@ -3079,8 +3138,8 @@ without "What it can become" and "Save as dish".
   for a group of one, is left out (`outsidePan`).
   The screen reads, top to bottom: the pan, the search, "What it can become",
   "What fits", then the folded "What it may still need" (below).
-- **What it can become (issue 38, 2026-12-22).** From two ingredients in the
-  pan, under the search: up to five dishes, own and shipped, that the finder
+- **What it can become (issue 38, 2026-12-22).** From one ingredient in the
+  pan (two until 2026-12-23), under the search: up to five dishes, own and shipped, that the finder
   ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
   with a stock made in memory of the pan and the staples, and nothing else
   (`src/dishes/pan-dishes.ts`). Each pan ingredient is an item with no
@@ -3093,8 +3152,14 @@ without "What it can become" and "Save as dish".
   - **Which dishes**: those that use at least one pan ingredient (a line of
     the dish takes its item: its own, a group or a part, a sibling or a
     declared substitute, as the finder says) and lack at most three required
-    lines (`MAX_LACKING`). Ranked by how many pan ingredients a dish uses,
-    then by fewest lacking lines, then own before shipped in the finder's
+    lines (`MAX_LACKING`). Only when no such dish puts the foods together (uses
+    two of them, or the one that is ticked) may one that does lack up to five
+    (`MAX_LACKING_TOGETHER`, issue 228): chicken, cauliflower and rice have no
+    dish of two within three lines, and the rice plate with chicken lacks
+    five. A dish of two foods that lacks six or more is still not offered.
+    Ranked by how many pan ingredients a dish uses, then a dish that is
+    nothing but the food itself with water and salt last (plain steamed rice,
+    a boiled egg), then by fewest lacking lines, then own before shipped in the finder's
     order. A shipped dish and the own copy of it are one dish.
   - **Frames** are asked again with every other filling of their slots
     (`src/dishes/fillings.ts`, as "Without shopping" does): the filling that
@@ -3109,7 +3174,7 @@ without "What it can become" and "Save as dish".
     or two lines named, in the finder's words) or "lacks 3 more". No score.
     German "Was daraus werden kann", "nutzt: …", "braucht noch: …", "noch 3 nötig".
   - **Nothing found**: one quiet line, "Nothing in the app uses these yet.",
-    and no heading. One ingredient in the pan shows neither.
+    and no heading. With one ingredient no row says what it uses.
   - **Filters**: a dish marked "Not for me" is left out; with "Without meat
     and fish" on, a dish not known to be without, and a frame whose filling
     has meat or fish (the flag of that filling, which
@@ -3149,20 +3214,18 @@ without "What it can become" and "Save as dish".
   milk, are listed once. A search finds each of them."). A search shows every
   entry that matches, so "buttermilk" finds all its kinds. Entries without an
   entity and the cook's own ingredients (not in the catalogue) are all shown.
-  Only a ranked list is folded: with an empty pan (also after "Start over")
-  or one the data does not know, the list holds every entry by name.
   The ranking itself (`fitView`) is over every entry. Decided by the agent,
   not by the owner: the issue says "every catalogue ingredient ranked".
 - **Without a ranking.** While the pan is empty nothing can be ranked: the
-  list is by name, without sections, with a line that says so ("Show 40 more"
-  pages it). With a pan nothing in the data knows, a quiet line says so and
-  the list is by name too. While the flavour data loads, or when it did not,
+  common foods stand there instead of a list ([above](#what-i-have)). With a
+  pan nothing in the data knows, a quiet line says so and there is no list
+  either; the search finds everything (by name until 2026-12-23). While the flavour data loads, or when it did not,
   a quiet line says so; the table's rows are there already.
 - **Search in the list.** One search field ("Search an ingredient") filters
   the list by every name, English and German and the aliases
-  (`matchesAnyName`, `src/shared/names.ts`; "kase" finds "Käse"). A found
-  ingredient keeps its section and reason, so "ginger" shows at once how well
-  it fits; when it was found through a name other than the shown one, the
+  (`nameRank`, [the order](#what-i-have); "kase" finds "Käse"), "Show 40
+  more" at a time. What it finds is one list without the sections; each row
+  keeps its reason, so "ginger" shows at once what it goes with; when it was found through a name other than the shown one, the
   row says "also called …". A tap on a row adds the ingredient to the pan.
   Nothing found: "No ingredient has that name."
 - **Kept across a reload.** The pan is a draft in the drafts store
@@ -3623,9 +3686,9 @@ destinations Cook, Notebook, Ratios described below and in
 screens do.
 
 - **Three destinations** (`NAV_ENTRIES`: `today`, `dishes`, `mine`; German
-  Heute, Gerichte, Meins). **Today** is `#/cook`: "Cooking now", the way to
-  the stock, the staples offer, the ideas, "Start from one ingredient" and
-  the link "All dishes". **Dishes** is the new route `#/browse`: the one
+  Heute, Gerichte, Meins). **Today** is `#/cook`: the staples offer, the
+  ideas with "I have … what can it become?" right under the first, and the
+  links "All dishes" and "Stock". **Dishes** is the new route `#/browse`: the one
   list with search and filter (`src/screens/cook/browse-screen.ts`, the
   list that was the lower half of Cook). **Mine** opens the notebook's
   Components; its tabs are Components, My dishes and Variety, and under

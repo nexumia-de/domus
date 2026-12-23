@@ -1,6 +1,6 @@
 // "What it can become" on Cooking now (issue 38) in a browser, at 360 x 720 in English and German,
-// on the shipped dishes and catalogue: one ticked ingredient shows no section (control); two show
-// up to five dishes, each with what of the pan it uses and, where it lacks something, what; a pan
+// on the shipped dishes and catalogue: one ticked ingredient shows its dishes; two show
+// up to five, each with what of the pan it uses and, where it lacks something, what; a pan
 // nothing uses gets one quiet line and no heading; tomatoes and pearl barley offer the grain salad,
 // and a tap opens it with the tomatoes chosen; nothing was written to the stock; the tapped
 // ingredient is drawn before the section is worked out, and no task of it holds the page long.
@@ -39,7 +39,7 @@ const TEXT = {
 const TICK = {
   carrots: ['carrots', 'fdc-170393'],
   onions: ['onions', 'fdc-170000'],
-  tomatoes: ['tomatoes', 'fdc-170457'],
+  tomatoes: ['tomatoes', 'fdc-group-tomatoes'],
   barley: ['pearl barley', 'fdc-170284'],
   acerola: ['acerola', 'fdc-171686'],
   amaranth: ['amaranth leaves', 'fdc-168385'],
@@ -118,10 +118,10 @@ export const cookingBecome = async (browser, server) => {
     await page.locator('.cooking-pan').waitFor();
 
     await tick(page, t, 'carrots');
+    await rows(page).first().waitFor();
     check(
-      (await heading(page).count()) === 0 &&
-        (await page.locator('.cooking-become-none').count()) === 0,
-      `${label}: control, one ticked ingredient shows no section`,
+      !(await rows(page).allInnerTexts()).some((r) => r.split('\n').some((l) => t.uses.test(l))),
+      `${label}: one ticked ingredient shows its dishes, without saying on each what it uses`,
     );
 
     const timed = await tickTimed(page, t, 'onions');
@@ -172,7 +172,8 @@ export const cookingBecome = async (browser, server) => {
     check((await heading(page).count()) === 0, `${label}: Start over takes the section away`);
     await tick(page, t, 'acerola');
     await tick(page, t, 'amaranth');
-    await page.locator('.cooking-become-none').waitFor();
+    // The line of the acerola alone stands until the answer for both is in.
+    await page.locator('.cooking-results:not([aria-busy]) .cooking-become-none').waitFor();
     check(
       (await page.locator('.cooking-become-none').innerText()).trim() === t.none &&
         (await heading(page).count()) === 0,

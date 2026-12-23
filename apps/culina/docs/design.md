@@ -242,18 +242,19 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top (issue 102): the h1 in the frame's header; one row
-with "Cooking now" and a quiet 44 px button "Stock" (the stock); the
+and no views at the top (issue 102): the h1 in the frame's header; the
 one-time staples offer as one line (a quiet "Set up your staples" on
-`--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
+`--accent-soft` and a 44 px cross named "Not now"); today's ideas, with "I
+have … what can it become?" (the name and a muted line, full width) right
+under the first; "All dishes" and "Stock" as two quiet 44 px buttons; on
+Dishes one row
 with the search field (its label read, not shown: the placeholder says it)
 and the **Filter** button (a line icon, the word and, while choices are
 active, their number in an `--accent` pill); under it the active choices as
 chips (`.filter-chips`, the look of the pan's chips in Cooking now: a pill
 with the name and a ×, 44 px high, a tap drops the choice; an order other
 than by name is a chip too); the count and the rows of the one list, whose
-quiet line adds "uses the Leek with 1 day left" in the order Use up first;
-then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
+quiet line adds "uses the Leek with 1 day left" in the order Use up first. **The sheet** (`.filter-sheet`, a
 modal `<dialog>`: from the bottom at full width on a phone, a centred panel
 of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
 `--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
@@ -274,10 +275,15 @@ view links at the top (until 2026-11-22) are gone. Screenshots:
 first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
 on top, [behaviour](behaviour.md#todays-ideas)).
 
-**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
-link under the title, the first in its row and as wide as the row leaves
-beside "Stock" (the name and a muted line; owner's answer A on issue
-19 kept it its own link, issue 102 put "Stock" beside it), and on its
+**What I have** (`#/cook/have`, [behaviour](behaviour.md#what-i-have)): one
+muted line, the search field, then "Common foods": sixteen foods as pills
+(`.cooking-starter`, the chip's shape without a ×, 44 px high, wrapping; all
+on the first screen at 360 x 720). With something ticked: "Ticked" and the
+chips, "Cook with these" (primary) and "Start over", the search field, "What
+it can become", "What fits". A search replaces everything under the field by
+"Ingredients found". Screenshots: `docs/screenshots/what-i-have-*`.
+
+**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): on its
 screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line

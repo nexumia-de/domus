@@ -15,6 +15,7 @@ import { shippedNow } from '../src/cook/entries';
 import type { CookSource } from '../src/cook/input';
 import {
   MAX_LACKING,
+  MAX_LACKING_TOGETHER,
   STEP,
   finished,
   panDishesOf,
@@ -30,6 +31,7 @@ import { reset } from '../src/notebook/state';
 import type { DishRecord, StockRecord } from '../src/records';
 import { becomeNow } from '../src/screens/cook/can-become';
 import { becomeShown, lacksLine } from '../src/screens/cook/cooking-become';
+import { STARTERS } from '../src/cooking/starters';
 import { STAPLES } from '../src/stock/staples';
 import { shippedContent } from '../make-classics.mjs';
 import { must } from './must';
@@ -42,6 +44,8 @@ const COCONUT_OIL = 'fdc-171412';
 const RICE = 'fdc-group-rice';
 const CUCUMBER = 'fdc-169225';
 const TOMATO = 'fdc-170457';
+const CHICKEN = 'fdc-group-chicken';
+const CAULIFLOWER = 'fdc-169986';
 const BARLEY = 'fdc-170284';
 const SALMON = 'fdc-173686';
 const PRESELECTION = STAPLES.map((s) => s.id);
@@ -165,6 +169,49 @@ describe('the owner’s pan on the shipped data', () => {
       must(lacking(become(OWNERS_PAN), 'dan-chao-fan')),
     );
   });
+});
+
+describe('"I have chicken, cauliflower and rice" (issue 228)', () => {
+  test('a dish that uses two of the three comes first, though it lacks more than one that uses the rice', () => {
+    const found = become([CHICKEN, CAULIFLOWER, RICE]);
+    expect(found[0]?.uses).toEqual([CHICKEN, RICE]);
+    expect(must(found[0]).lacking).toBeGreaterThan(MAX_LACKING);
+    expect(must(found[0]).lacking).toBeLessThanOrEqual(MAX_LACKING_TOGETHER);
+    // Each of the three is used by one of the five; no dish is only the rice.
+    expect(new Set(found.flatMap((d) => d.uses))).toEqual(new Set([CHICKEN, CAULIFLOWER, RICE]));
+    for (const plain of ['bai-mi-fan', 'gohan', 'khao-suai', 'basmati-chawal'])
+      expect(ids(found)).not.toContain(plain);
+  });
+
+  test('the same with the long-grain rice ticked instead of rice', () => {
+    const long = 'fdc-group-rice-white-long-grain-regular';
+    expect(become([CHICKEN, CAULIFLOWER, long])[0]?.uses).toEqual([CHICKEN, long]);
+  });
+
+  test('chicken, tomatoes and rice: every one of the five uses two, none lacks more than three; "Chicken" counts for the breast a dish names', () => {
+    const found = become([CHICKEN, 'fdc-group-tomatoes', RICE]);
+    expect(found.map((d) => d.uses.length)).toEqual([2, 2, 2, 2, 2]);
+    expect(found.every((d) => d.lacking <= MAX_LACKING)).toBe(true);
+    expect(ids(found)).toContain('pollo-deshebrado-en-jitomate');
+  });
+
+  test('the food by itself is offered last, after what makes a dish of it', () => {
+    const found = ids(panDishesOf(inputOf([RICE]), 50));
+    const plain = ['bai-mi-fan', 'gohan', 'khao-suai', 'basmati-chawal'];
+    expect(found.slice(-plain.length).sort()).toEqual([...plain].sort());
+    expect(found).toContain('risotto-alla-milanese');
+  });
+
+  test('one food no dish within three lines uses: the nearest with a longer list, not "nothing"', () => {
+    const found = become(['fdc-169291']); // zucchini
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.every((d) => d.lacking > MAX_LACKING)).toBe(true);
+    expect(found.every((d) => d.lacking <= MAX_LACKING_TOGETHER)).toBe(true);
+  });
+
+  test('each food offered at the start becomes something', () => {
+    expect(STARTERS.filter((s) => become([s.id]).length === 0)).toEqual([]);
+  }, 60_000);
 });
 
 describe('worked out in steps', () => {
@@ -294,9 +341,9 @@ describe('what may be offered', () => {
 });
 
 describe('the section’s words', () => {
-  test('shown from two ticked ingredients; control: one shows no section', () => {
+  test('shown from one ticked ingredient; control: none shows no section', () => {
     expect(becomeShown([])).toBe(false);
-    expect(becomeShown([CARROT])).toBe(false);
+    expect(becomeShown([CARROT])).toBe(true);
     expect(becomeShown([CARROT, ONION])).toBe(true);
   });
 

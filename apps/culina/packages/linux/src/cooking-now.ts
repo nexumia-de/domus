@@ -1,4 +1,5 @@
-// "Cooking now" without a screen (the web app's #/cook/now, docs/behaviour.md#cooking-now): the pan,
+// "What I have" and "Cooking now" without a screen (the web app's #/cook/have and #/cook/now,
+// docs/behaviour.md#what-i-have, #cooking-now): one set of ticked ingredients, the pan,
 // kept in the preferences file as the web app's draft (`panDraft`, never in the stock), every
 // ingredient of the catalogue ranked by its fit with the pan (`rankPan`, the web app's ranking),
 // the search and the sections (`listedRows`, `sectionsOf`), when to add (`stageText`) and what
@@ -17,6 +18,7 @@ import {
   readPan,
   stageText,
   stapleIds,
+  startersOf,
   tasteView,
   withAdded,
   withRestored,
@@ -25,8 +27,10 @@ import {
   type CookingRow,
   type IngredientRecord,
   type OfferedIngredients,
+  type Phase,
   type Ranking,
   type StageText,
+  type StarterChoice,
   type StockRecord,
   type Strings,
   type TasteView,
@@ -37,19 +41,21 @@ import type { Flavour } from './flavour';
 export const PAN_PREF = 'culina.cookingNow';
 
 export interface CookingNowView {
-  /** What is in the pan, in the order it goes in (the add-stage table), else as ticked. */
+  /** What is ticked: in "Cooking now" in the order it goes in (the add-stage table), else as ticked. */
   pan: { id: string; name: string }[];
-  /** Whether the list is ranked: the pan holds something the data or the kitchen table knows. */
+  /** Whether the rows stand in sections: the pan holds something known, and nothing is searched. */
   ranked: boolean;
   /** The quiet line above the list, if any. */
-  note?: 'empty-pan' | 'loading' | 'not-loaded' | 'unknown';
+  note?: 'loading' | 'not-loaded' | 'unknown';
   /** With "Without meat and fish" set: how many ingredients the catalogue cannot tell were left out. */
   meatFree?: { unknown: number };
-  /** The rows the list shows, ranked or by name; a search keeps only what matches. */
+  /** The rows the list shows: ranked, or what a search found, the food itself first. */
   rows: CookingRow[];
   /** Foods of one family or flavour entity are listed once (said under the list). */
   grouped: boolean;
-  /** What the pan may still need; undefined with an empty pan. */
+  /** The common foods to offer before anything is ticked, without the ticked ones. */
+  starters: StarterChoice[];
+  /** "Cooking now" only: what the pan may still need; undefined with an empty pan. */
   needs?: TasteView;
 }
 
@@ -65,7 +71,7 @@ export interface CookingNow {
   startOver(): string[];
   /** Undo of `startOver`: the pan from before, then what was ticked since. */
   undoStartOver(before: readonly string[]): void;
-  view(query: string): CookingNowView;
+  view(query: string, phase: Phase): CookingNowView;
   /** When an ingredient goes into the pan; undefined where the table has no stage. */
   stageOf(id: string): StageText | undefined;
 }
@@ -132,7 +138,7 @@ export function createCookingNow(options: {
       return before;
     },
     undoStartOver: (before) => keep(withUndone(before, read())),
-    view(query) {
+    view(query, phase) {
       const names = flavour.names();
       const lines = pan().map((id) => ({ ingredient: id, name: names.nameOf(id) }));
       const meatFree = options.meatFree();
@@ -160,7 +166,7 @@ export function createCookingNow(options: {
       });
       const note: CookingNowView['note'] =
         lines.length === 0
-          ? 'empty-pan'
+          ? undefined
           : !flavour.isRead()
             ? 'loading'
             : loaded === undefined
@@ -168,19 +174,18 @@ export function createCookingNow(options: {
               : !ranking.known
                 ? 'unknown'
                 : undefined;
-      const order = inStageOrder(
-        lines.map((line) => line.ingredient),
-        ADD_STAGE_TABLE,
-        names.parentOf,
-      );
+      const ticked = lines.map((line) => line.ingredient);
+      const order =
+        phase === 'cooking' ? inStageOrder(ticked, ADD_STAGE_TABLE, names.parentOf) : ticked;
       return {
         pan: order.map((id) => ({ id, name: names.nameOf(id) })),
-        ranked: ranking.known,
+        ranked: ranking.known && query.trim() === '',
         ...(note === undefined ? {} : { note }),
         ...(meatFree ? { meatFree: { unknown: offer.unknown } } : {}),
         rows: listed.rows,
         grouped: listed.grouped,
-        ...(lines.length === 0
+        starters: startersOf(offer.records, ticked, lang),
+        ...(lines.length === 0 || phase === 'have'
           ? {}
           : {
               needs: tasteView(lines, names, AFFINITIES, {

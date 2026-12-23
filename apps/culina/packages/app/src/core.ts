@@ -101,7 +101,7 @@ export { GROUP_COURSES, groupRows } from './browse/groups';
 export type { GroupId, RowGroup } from './browse/groups';
 export { CHARACTER_TABLE } from './characters/table';
 export { characterLabel } from './characters/view';
-// "Goes with" on a dish and "Cooking now" (issue 25): the ranking, the pan, when to add and what
+// "Goes with" on a dish, "What I have" and "Cooking now" (issues 25 and 228): the ranking, the pan, when to add and what
 // the pan may still need, for the native app; the pairing data files are read with these readers.
 export { AFFINITIES } from './pairing/affinity';
 export type { AffinityTable } from './pairing/affinity';
@@ -122,6 +122,10 @@ export {
 } from './cooking/sections';
 export type { ListedRows, Section } from './cooking/sections';
 export { panDraft, readPan, withAdded, withRestored, withUndone, withoutId } from './cooking/pan';
+export { startersOf } from './cooking/starters';
+export type { StarterChoice } from './cooking/starters';
+export { phaseWords } from './cooking/words';
+export type { Phase } from './cooking/words';
 export { ADD_STAGE_TABLE } from './stage/table';
 export { stageText } from './stage/view';
 export type { StageText } from './stage/view';

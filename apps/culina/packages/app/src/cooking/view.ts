@@ -15,10 +15,11 @@ import {
 } from '../pairing/view';
 import type { Below, Lookup } from '../characters/classes';
 import type { IngredientRecord } from '../records';
-import { displayName, foundThrough, matchesAnyName } from '../shared/names';
+import { compareNameRank, nameRank } from '../shared/name-rank';
+import { displayName, foundThrough } from '../shared/names';
 import { ingredientMeatFree } from '../characters/ingredient-meat-free';
 
-/** How many rows the list shows at first and adds with each "Show more". */
+/** How many rows a search shows at first and adds with each "Show more". */
 export const PAGE = 40;
 
 export interface Offered {
@@ -107,8 +108,11 @@ export const rankPan = (
 };
 
 /**
- * The rows whose ingredient has a name that contains the text, in every language; the row of a
- * name found through another language says which. An empty text keeps every row.
+ * The rows whose ingredient has a name that matches the text, in every language, the food itself
+ * first (`nameRank`), whatever its fit; the row of a name found through another language says which.
+ * Of a group and the kinds shown under its very name ("Tomatoes", the many "Milch" of the
+ * catalogue) only the group is listed: nothing on the row tells them apart, and in the finder the
+ * group counts for each. An empty text keeps every row, in the order given.
  */
 export const searchRows = (
   rows: readonly CookingRow[],
@@ -117,14 +121,34 @@ export const searchRows = (
   lang: Lang,
 ): CookingRow[] => {
   if (text.trim() === '') return [...rows];
-  return rows.flatMap((row) => {
+  const found = rows.flatMap((row) => {
     const record = recordOf(row.ingredient);
-    if (record === undefined || !matchesAnyName(record, text)) return [];
-    const through = foundThrough(record, text);
-    return through !== undefined && through.name !== displayName(record, lang)
-      ? [{ ...row, alias: through.name }]
-      : [row];
+    const at = record === undefined ? undefined : nameRank(record, text, lang);
+    return record === undefined || at === undefined ? [] : [{ row, record, at }];
   });
+  const nameOf = new Map(found.map((f) => [f.row.ingredient, displayName(f.record, lang)]));
+  const parentOf = (id: string): string | undefined => recordOf(id)?.parentId;
+  return found
+    .filter(
+      ({ record }) =>
+        !chainOf(record.id, parentOf)
+          .slice(1)
+          .some((id) => nameOf.get(id) === nameOf.get(record.id)),
+    )
+    .sort(
+      (a, b) =>
+        compareNameRank(a.at, b.at) ||
+        // Alike so far ("Äpfel" and "Apfel"): the group, which counts for each of its kinds.
+        Number(a.record.parentId !== undefined) - Number(b.record.parentId !== undefined) ||
+        displayName(a.record, lang).localeCompare(displayName(b.record, lang), lang) ||
+        (a.record.id < b.record.id ? -1 : 1),
+    )
+    .map(({ row, record }) => {
+      const through = foundThrough(record, text);
+      return through !== undefined && through.name !== displayName(record, lang)
+        ? { ...row, alias: through.name }
+        : row;
+    });
 };
 
 /**

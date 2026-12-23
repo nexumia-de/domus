@@ -1,23 +1,10 @@
 /* Cook (docs/decisions/cook-screen.md): the one list's switch and order, the way to the stock,
    and the finder from one ingredient with its filters and entries. */
-.cook-title-row {
+.cook-more-row {
   display: flex;
-  align-items: stretch;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   margin-bottom: var(--sp-3);
-}
-
-.cook-title-row .cooking-entry {
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-  padding-inline: var(--sp-3);
-}
-
-.cook-title-row .cook-stock-link {
-  flex: 0 1 auto;
-  max-width: 7rem;
-  padding-inline: var(--sp-3);
 }
 
 .cook-list-choices {
@@ -44,22 +31,9 @@
   margin-top: var(--sp-3);
 }
 
-.cook-start {
-  margin-bottom: var(--sp-3);
-}
-
-.cook-start-heading,
 .cook-nearest-heading {
   margin: var(--sp-3) 0 var(--sp-2);
   font-size: var(--fs-md);
-}
-
-.cook-picks {
-  margin-bottom: var(--sp-3);
-}
-
-.cook-pick {
-  justify-content: space-between;
 }
 
 .cook-head {
@@ -147,7 +121,8 @@
   margin-top: var(--sp-2);
 }
 
-/* "Cooking now": the way in from Cook, the pan with its chips, and the ranked list. */
+/* "What I have" and "Cooking now": the way in from Today, the ticked foods as chips, the foods
+   offered at the start, and the ranked list. */
 .cooking-entry {
   display: flex;
   flex-direction: column;
@@ -171,6 +146,7 @@
 }
 
 .cooking-pan-heading,
+.cooking-starters-heading,
 .cooking-list-heading {
   margin: 0 0 var(--sp-2);
   font-size: var(--fs-md);
@@ -197,6 +173,7 @@
 }
 
 .cooking-chip,
+.cooking-starter,
 .filter-chip {
   display: inline-flex;
   align-items: center;
@@ -217,6 +194,14 @@
 
 .cooking-slot:empty {
   display: none;
+}
+
+.cooking-starters {
+  margin: var(--sp-3) 0;
+}
+
+.cooking-mine-with {
+  margin-bottom: var(--sp-4);
 }
 
 .cooking-results {

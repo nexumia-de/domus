@@ -1,14 +1,17 @@
-// The list of "Cooking now" (the web app's src/screens/cook/cooking-rows.ts): one row per
-// ingredient with what in the pan it goes with and when it goes in; a tap on a row puts it in the
-// pan. Ranked, the rows stand in the web app's sections (strong fit, good fit, might work,
-// everything else), each showing a few and a "Show N more"; not ranked, one list by name.
+// The list of "What I have" and "Cooking now" (the web app's src/screens/cook/cooking-rows.ts): one row per
+// ingredient with what in the pan it goes with and when it goes in; a tap on a row ticks it.
+// Ranked, the rows stand in the web app's sections (strong fit, good fit, might work, everything
+// else), each showing a few and a "Show N more"; what a search found is one list. When to add is
+// said in "Cooking now" only.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import {
   COOKING_PAGE,
   SECTION_MORE,
   sectionsOf,
+  phaseWords,
   type CookingRow,
+  type Phase,
   type Section,
 } from '@culina/app/core';
 import { withoutPeriod } from '../without-period';
@@ -17,19 +20,20 @@ import type { Ui } from './context';
 export interface ListShown {
   /** How many rows each section shows now. */
   sections: Record<Section, number>;
-  /** How many rows the list by name shows now. */
+  /** How many rows a search shows now. */
   plain: number;
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function cookingList(
   ui: Ui,
+  phase: Phase,
   rows: readonly CookingRow[],
   ranked: boolean,
   shown: ListShown,
   on: { add(id: string): void; more(section: Section | 'plain'): void },
 ): any[] {
-  const t = ui.s.cooking;
+  const t = phaseWords(ui.s.cooking, phase);
   const row = (item: CookingRow): any => {
     const line = new Adw.ActionRow({
       use_markup: false,
@@ -46,7 +50,7 @@ export function cookingList(
           ? t.rowWith(item.with.join(', '))
           : undefined,
     ];
-    const stage = ui.cookingNow.stageOf(item.ingredient);
+    const stage = phase === 'cooking' ? ui.cookingNow.stageOf(item.ingredient) : undefined;
     if (stage !== undefined)
       parts.push(
         stage.note === undefined
@@ -72,7 +76,7 @@ export function cookingList(
   const out: any[] = [];
   if (!ranked) {
     if (rows.length === 0) return out;
-    const group = new Adw.PreferencesGroup({ title: t.listHeading });
+    const group = new Adw.PreferencesGroup({ title: t.foundHeading });
     for (const item of rows.slice(0, shown.plain)) group.add(row(item));
     out.push(group);
     if (rows.length > shown.plain) out.push(more(rows.length - shown.plain, COOKING_PAGE, 'plain'));

@@ -3,8 +3,9 @@
 // one presence-only item per pan ingredient and one always-there item per staple; nothing is
 // written to the stock. A frame is asked again with each other filling of its slots, and the
 // filling that uses the most of the pan is the one offered. Ranked by how many pan ingredients a
-// dish uses, then by fewest lacking lines; a dish that uses none or lacks more than `MAX_LACKING`
-// is left out. Every status is the finder's; this file only counts and orders. Pure: `today` and
+// dish uses, then what is only the food itself last, then by fewest lacking lines; a dish that uses
+// none is left out, and so is one that lacks more than `MAX_LACKING`, unless nothing within that
+// puts the pan's foods together (`offerable`). Every status is the finder's; this file only counts and orders. Pure: `today` and
 // every record come in. The work comes in steps (`panDishesSteps`), so a screen can draw between.
 import { makeable, rankCandidates } from '@culina/engine';
 import type {
@@ -26,8 +27,19 @@ import type { IngredientRecord, StockRecord } from '../records';
 import { filled, otherFillings, type Filling } from './fillings';
 import { dishOf } from './ideas';
 
-/** The most required lines an offered dish may lack (the issue's rule). */
+/** The most required lines an offered dish may lack (the rule of issue 38). */
 export const MAX_LACKING = 3;
+
+/**
+ * The most it may lack when no dish within `MAX_LACKING` puts the foods together, that is uses two
+ * of them, or the one that is ticked (issue 228): a dish of both with a longer list says more than
+ * "nothing". Chicken, cauliflower and rice have no dish of two within three lines; the rice plate
+ * with chicken lacks five.
+ */
+export const MAX_LACKING_TOGETHER = 5;
+
+/** Salt: like water, it does not make a dish of a food. */
+const SALT = 'fdc-173468';
 
 /**
  * Shipped dishes and other fillings asked of the finder in one step. One pass over all of them
@@ -94,13 +106,38 @@ const usesOf = (c: MakeableCandidate | ClassicCandidate, pan: readonly string[])
   return pan.filter((id) => items.has(`${PAN}${id}`));
 };
 
+/** The lines a cook reads: of a sub-component its own lines. */
+const leaves = (lines: readonly MakeableLineReport[]): MakeableLineReport[] =>
+  lines.flatMap((l) => (l.parts === undefined ? [l] : leaves(l.parts)));
+
+/** The food by itself: nothing but one food, water and salt ("Plain steamed rice", a boiled egg). */
+const plainOf = (c: MakeableCandidate | ClassicCandidate): boolean => {
+  const foods = leaves(c.lines).filter((l) => l.source !== 'kitchen' && l.ref?.id !== SALT);
+  return new Set(foods.map((l) => l.ref?.id)).size <= 1;
+};
+
+/**
+ * What may be offered: within `MAX_LACKING`, and, where nothing there puts the pan's foods together,
+ * what does so within `MAX_LACKING_TOGETHER`.
+ */
+const offerable = (found: readonly Found[], pan: readonly string[]): Found[] => {
+  const together = (f: Found): boolean => f.uses.length >= Math.min(2, pan.length);
+  const near = found.filter((f) => f.lacking <= MAX_LACKING);
+  return near.some(together) ? near : found.filter((f) => f.lacking <= MAX_LACKING || together(f));
+};
+
 interface Found extends PanDish {
+  /** Nothing but the ticked food itself: last. */
+  plain: boolean;
   /** How many slots the filling changes; fewer first on a tie. */
   changes: number;
 }
 
 const better = (a: Found, b: Found): number =>
-  b.uses.length - a.uses.length || a.lacking - b.lacking || a.changes - b.changes;
+  b.uses.length - a.uses.length ||
+  Number(a.plain) - Number(b.plain) ||
+  a.lacking - b.lacking ||
+  a.changes - b.changes;
 
 /**
  * `panDishesOf` in steps: the first `next()` does nothing, the next asks about the own dishes,
@@ -123,7 +160,7 @@ export function* panDishesSteps(
   };
   const found: Found[] = [];
   yield;
-  const own = makeable(cookInput(source, input.today, { maxMissing: MAX_LACKING }));
+  const own = makeable(cookInput(source, input.today, { maxMissing: MAX_LACKING_TOGETHER }));
   if (own.ok) {
     const look = lookupOf(source);
     for (const c of own.candidates) {
@@ -133,7 +170,7 @@ export function* panDishesSteps(
       const uses = usesOf(c, pan);
       if (uses.length === 0) continue;
       const { lacks } = cookRow(c, look, () => []);
-      found.push({ entry, uses, lacking: c.lacking, lacks, changes: 0 });
+      found.push({ entry, uses, lacking: c.lacking, lacks, plain: plainOf(c), changes: 0 });
     }
   }
   // Each frame with each other filling, under a name of its own, so the finder is asked once.
@@ -159,7 +196,7 @@ export function* panDishesSteps(
       source,
       shipped.catalogue,
       input.today,
-      MAX_LACKING,
+      MAX_LACKING_TOGETHER,
       shipped.lang,
     );
     // As one call: a finder error leaves out every shipped dish.
@@ -172,7 +209,6 @@ export function* panDishesSteps(
   }
   if (ingredients !== undefined) {
     const look = classicLookup(ingredients, lookupOf(source), shipped.lang);
-    const best = new Map<string, Found>();
     for (const c of rankCandidates(candidates)) {
       const variant = asked.get(c.id);
       const id = variant?.frame ?? c.id;
@@ -184,22 +220,20 @@ export function* panDishesSteps(
       if (input.meatFree && !free) continue;
       const uses = usesOf(c, pan);
       if (uses.length === 0) continue;
-      const one: Found = {
+      found.push({
         entry,
         uses,
         lacking: c.lacking,
         lacks: classicRow(c, look).lacks,
+        plain: plainOf(c),
         changes: variant?.filling.size ?? 0,
         ...(variant === undefined ? {} : { filling: variant.filling }),
-      };
-      const before = best.get(id);
-      if (before === undefined || better(one, before) < 0) best.set(id, one);
+      });
     }
-    found.push(...best.values());
   }
-  // A shipped dish and the own copy of it are one dish: the better of the two is offered.
+  // A shipped dish, its other fillings and the own copy of it are one dish: the best is offered.
   const seen = new Set<string>();
-  return found
+  return offerable(found, pan)
     .sort(better)
     .filter((f) => {
       const dish = dishOf(f.entry);

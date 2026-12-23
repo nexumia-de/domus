@@ -60,6 +60,7 @@ import { store } from './store.mjs';
 import { techniquePages } from './technique-pages.mjs';
 import { variety } from './variety.mjs';
 import { versions } from './versions.mjs';
+import { whatIHave } from './what-i-have.mjs';
 import { withoutShopping } from './without-shopping.mjs';
 
 buildApp();
@@ -106,6 +107,7 @@ try {
   await handOver(browser, server);
   await handOverFresh(browser, server);
   await cookGroups(browser, server);
+  await whatIHave(browser, server);
   await cookingNow(browser, server);
   await cookingBecome(browser, server);
   await listPlace(browser, server);
