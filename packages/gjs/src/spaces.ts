@@ -36,6 +36,11 @@ export interface SpacesGroupOptions {
   dialog: any;
   /** A toast in the main window, for what is said after the dialog closed. */
   toast: (text: string) => void;
+  /**
+   * Takes the main window's toast away (`Toasts.clear`): an Undo offered in the space shown before
+   * would work on the one chosen now (issue 236).
+   */
+  clearToast: () => void;
   /** The app's CSS class for a control a finger taps (at least 44 px). */
   targetClass: string;
 }
@@ -223,7 +228,10 @@ export function spacesGroup(o: SpacesGroupOptions): any {
     if (first === null) first = choose;
     else choose.set_group(first);
     choose.connect('toggled', () => {
-      if (choose.get_active() && space.id !== host.state().space?.id) void host.choose(space.id);
+      if (!choose.get_active() || space.id === host.state().space?.id) return;
+      // Here and not in `choose`: joining and creating say so in a toast first and choose after.
+      o.clearToast();
+      void host.choose(space.id);
     });
     line.add_prefix(choose);
     line.set_activatable_widget(choose);

@@ -28,6 +28,7 @@ export function showPreferences(ui: Ui, store: Store, setup: CreateDeps): void {
       subtitle: (space) => statusText(n.status, app.status(space.id), ui.now(), true),
       dialog,
       toast: (text) => ui.toast(text),
+      clearToast: ui.clearToast,
       targetClass: 'emptio-target',
     }),
   );

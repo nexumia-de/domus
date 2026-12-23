@@ -136,6 +136,7 @@ application.connect('activate', () => {
     push,
     window,
     toast: toasts.toast,
+    clearToast: toasts.clear,
     notice: toasts.notice,
   };
 

@@ -30,6 +30,8 @@ export interface Ui {
   window: any;
   /** A toast at the bottom; `undo` adds its button. */
   toast(text: string, undo?: { label: string; run: () => void }): void;
+  /** Takes the toast away, with its Undo. */
+  clearToast(): void;
   /** Keeps the screen on while cooking; returns the way to let it sleep again. */
   keepAwake(reason: string): () => void;
   /** The name of a catalogue ingredient in the content language. */

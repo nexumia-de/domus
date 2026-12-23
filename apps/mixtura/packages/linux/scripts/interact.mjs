@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
-import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
+import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
 
@@ -253,6 +253,18 @@ async function main() {
       leaveFirst: [301, 442],
       confirmShort: [254, 443],
     },
+  });
+
+  // Undo after another space was chosen (issue 236): "Clear all" of the bottles.
+  await chooseTakesUndo({
+    dir: seed('choose'),
+    collection: 'stock',
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    open: (s) => s.click(...BOTTLES),
+    act: (s) => s.click(...CLEAR_ALL),
+    shot: shotName,
+    check,
+    at: { chooseSecond: [180, 466], undo: UNDO },
   });
 
   // Desktop size, one screenshot.

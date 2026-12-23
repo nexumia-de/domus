@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
 import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
-import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
+import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import {
   heightOf,
   isNear,
@@ -790,6 +790,17 @@ async function main() {
     shot: shotName,
     check,
     at: SPACES_AT,
+  });
+
+  // Undo after another space was chosen (issue 236): "Clear bought" would write its entries there.
+  await chooseTakesUndo({
+    dir: seed('choose'),
+    collection: 'list',
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    act: (s) => s.click(...CLEAR_BOUGHT),
+    shot: shotName,
+    check,
+    at: { chooseSecond: [180, 407], undo: UNDO },
   });
 
   // Desktop size, one screenshot.
