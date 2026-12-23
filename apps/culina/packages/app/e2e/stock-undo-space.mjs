@@ -3,17 +3,21 @@
 // written by it. For Remove, "It's gone" and "It's there again". Every space's records are read with
 // IndexedDB alone. Run by stock.mjs. Not proved here: an action still being written when the space
 // is chosen, whose toast comes after the choice (its Undo writes where the action wrote:
-// test/stock-notebook.test.ts and test/staples-gone.test.ts), a second tab, a real phone.
+// test/stock-notebook.test.ts and test/staples-gone.test.ts), a real phone.
+// Then the choice made in a second tab (issue 242): the toast stays here, and the Undo of a tick from
+// the catalogue and of "Save staples" writes to the space the action wrote to. The page is told
+// that it came to the front by the event alone; a headless browser hides no tab.
 import { check, until, watch } from './harness.mjs';
 import { seed } from './seed.mjs';
+import { rowNamed } from './catalogue-helpers.mjs';
 import { putStock } from './stock-helpers.mjs';
 
 const CABIN = 'c'.repeat(32);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-const open = async (page, origin) => {
+const open = async (page, origin, hash = 'stock') => {
   await page.goto('about:blank');
-  await page.goto(`${origin}/?no-sw&e2e-store#/stock`);
+  await page.goto(`${origin}/?no-sw&e2e-store#/${hash}`);
   await page.getByRole('heading', { level: 1 }).waitFor();
 };
 
@@ -43,6 +47,14 @@ const putCabin = (page) =>
     CABIN,
   );
 
+/** Waits until the page uses Cabin (or, with `cabin` false, the other space). */
+const uses = (page, cabin) =>
+  until(
+    `${cabin ? 'Cabin' : 'Home'} used`,
+    () => page.evaluate(() => globalThis.__culinaStock.space()),
+    (id) => (id === CABIN) === cabin,
+  );
+
 /** The live records of the stock and the list, of Home and of Cabin: `{ home, cabin }`. */
 const stored = async (page) => {
   const rows = await page.evaluate(
@@ -68,6 +80,78 @@ const stored = async (page) => {
       .flatMap((row) => row.records.filter((r) => r.deleted !== true))
       .map((r) => [r.key, r.value]);
   return { home: of(false), cabin: of(true) };
+};
+
+const EGG = rowNamed('Egg, whole, fresh');
+/** What each action does here, up to its toast. */
+const otherTabActions = [
+  {
+    what: 'a tick from the catalogue',
+    hash: 'stock/add',
+    said: 'is in stock',
+    act: async (page) => {
+      await page.getByLabel('Search your notebook to tick').fill(EGG.name);
+      await page
+        .locator('.stock-add .picker-catalogue')
+        .getByRole('button', { name: new RegExp(`^${EGG.name} by `) })
+        .first()
+        .click();
+    },
+  },
+  {
+    what: '"Save staples"',
+    hash: 'stock/staples',
+    said: 'Staples saved.',
+    act: async (page) => {
+      await page.locator('.staples-save:enabled').click();
+    },
+  },
+];
+
+const otherTab = async (browser, origin) => {
+  const found = [];
+  for (const { what, hash, said, act } of otherTabActions) {
+    const label = `360px two tabs, two spaces, ${what}`;
+    const context = await browser.newContext({ viewport: { width: 360, height: 720 } });
+    const problems = watch(context, origin);
+    const page = await context.newPage();
+    page.setDefaultTimeout(8_000);
+    await seed(page, origin);
+    await open(page, origin);
+    await putCabin(page);
+    const other = await context.newPage();
+    await open(other, origin);
+    // Both are empty: without a choice the app takes either.
+    const choice = other.getByLabel('Stock of', { exact: true });
+    await choice.selectOption({ label: 'Home' });
+    await uses(other, false);
+    await open(page, origin, hash);
+    await uses(page, false);
+    await act(page);
+    await page.locator('.fr-toast-text', { hasText: said }).waitFor();
+    const { home } = await stored(page);
+
+    // The other tab chooses Cabin, where the same things are in stock.
+    await choice.selectOption({ label: 'Cabin' });
+    await uses(other, true);
+    await putStock(other, Object.fromEntries(home));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await uses(page, true);
+    await page.getByRole('button', { name: 'Undo' }).click();
+    const gone = (rows) => rows.every(([, value]) => value.present === false);
+    const after = await until(
+      'one space without the things after Undo',
+      () => stored(page),
+      (now) => gone(now.home) || gone(now.cabin),
+    );
+    check(
+      home.length > 0 && gone(after.home) && same(after.cabin, home),
+      `${label}: Undo takes ${home.length} back in Home; Cabin, chosen in the other tab, is not written`,
+    );
+    await context.close();
+    found.push(...problems);
+  }
+  return found;
 };
 
 export const undoSpace = async (browser, origin) => {
@@ -123,5 +207,5 @@ export const undoSpace = async (browser, origin) => {
     );
   }
   await context.close();
-  return problems;
+  return [...problems, ...(await otherTab(browser, origin))];
 };

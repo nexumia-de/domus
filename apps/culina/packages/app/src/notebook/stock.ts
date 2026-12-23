@@ -101,9 +101,12 @@ export const stockName = (item: { ref: ComponentRef }): string | undefined =>
     ? ingredientNameOrUndefined(item.ref.id)
     : headOfFamily('components', item.ref.id)?.name;
 
+/** What a write that an Undo can take back gives: the space it went to. */
+type Written = Result<{ spaceId: string }>;
+
 /**
- * Runs a decision on the used space, or on the one named (an Undo, issue 241: the used one may be
- * another by then); a gone item is `not-found`.
+ * Runs a decision on the used space, or on the one named (an Undo, issues 241 and 242: the used one
+ * may be another by then); a gone item is `not-found`.
  */
 const change = async <T>(
   decide: (records: readonly SyncRecord[]) => Decision<T>,
@@ -123,19 +126,28 @@ const detailOfItem = (item: StockRecord): Detail => {
   return detail;
 };
 
-/** Ticks: says that this is there, with nothing else. Does nothing if it already is. */
-export const tick = async (ref: ComponentRef, always = false): Promise<Result> => {
-  const done = await change((records) => tickEdit(records, stockKeyOf(ref), always));
-  return done.ok ? { ok: true } : done;
-};
+const written = (done: Written): Written => (done.ok ? { ok: true, spaceId: done.spaceId } : done);
+
+/**
+ * Ticks: says that this is there, with nothing else. Does nothing if it already is. Its Undo is
+ * `untick` in the space it gives.
+ */
+export const tick = async (ref: ComponentRef, always = false): Promise<Written> =>
+  written(await change((records) => tickEdit(records, stockKeyOf(ref), always)));
 
 /** A change that can be undone: what its Undo needs. */
 const undoable = (done: Result<{ outcome: RecordUndo; spaceId: string }>) =>
   done.ok ? { ok: true as const, removed: { ...done.outcome, spaceId: done.spaceId } } : done;
 
-/** Unticks: `present: false` for the thing; the result carries what Undo needs. */
-export const untick = async (ref: ComponentRef): Promise<Result<{ removed: StockUndo }>> => {
-  return undoable(await change((records) => untickEdit(records, stockKeyOf(ref))));
+/**
+ * Unticks: `present: false` for the thing; the result carries what Undo needs. As the Undo of a
+ * tick it names the space the tick went to.
+ */
+export const untick = async (
+  ref: ComponentRef,
+  spaceId?: string,
+): Promise<Result<{ removed: StockUndo }>> => {
+  return undoable(await change((records) => untickEdit(records, stockKeyOf(ref)), spaceId));
 };
 
 /** Removes one item; the last one of a thing unticks it. */
@@ -152,11 +164,12 @@ export const restoreStock = async (undo: StockUndo): Promise<Result> => {
   return done.ok ? { ok: true } : done;
 };
 
-/** Stores the detail of an item the caller built from the shown one. */
-export const saveStockItem = async (item: StockRecord): Promise<Result> => {
-  const done = await change((records) => saveEdit(records, item.id, detailOfItem(item)));
-  return done.ok ? { ok: true } : done;
-};
+/**
+ * Stores the detail of an item the caller built from the shown one. Its Undo stores the former
+ * item in the space it gives.
+ */
+export const saveStockItem = async (item: StockRecord, spaceId?: string): Promise<Written> =>
+  written(await change((records) => saveEdit(records, item.id, detailOfItem(item)), spaceId));
 
 /** Adds an item (a new batch of a made component); gives the id it is shown by. */
 export const addStockItem = async (
