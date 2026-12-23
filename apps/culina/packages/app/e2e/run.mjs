@@ -57,6 +57,7 @@ import { smoke } from './smoke.mjs';
 import { stepsKit } from './steps-kit.mjs';
 import { stock } from './stock.mjs';
 import { store } from './store.mjs';
+import { tapDuringAnswer } from './tap-during-answer.mjs';
 import { techniquePages } from './technique-pages.mjs';
 import { variety } from './variety.mjs';
 import { versions } from './versions.mjs';
@@ -108,6 +109,7 @@ try {
   await handOverFresh(browser, server);
   await cookGroups(browser, server);
   await whatIHave(browser, server);
+  await tapDuringAnswer(browser, server);
   await cookingNow(browser, server);
   await cookingBecome(browser, server);
   await listPlace(browser, server);
