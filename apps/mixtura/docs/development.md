@@ -392,6 +392,26 @@ eutils.ncbi.nlm.nih.gov
 www.ebi.ac.uk
 ```
 
+For the acid of liqueurs, vermouth, bitters and cranberry juice (#171),
+blocked on 2026-12-23 (`CONNECT tunnel failed, response 403`; `WebFetch`
+did not resolve the first and the last one), among them hosts that
+answered on 2026-11-17:
+
+```
+pmc.ncbi.nlm.nih.gov
+pubmed.ncbi.nlm.nih.gov
+eutils.ncbi.nlm.nih.gov
+www.ebi.ac.uk
+doi.org
+www.mdpi.com
+link.springer.com
+pubs.rsc.org
+dergipark.org.tr
+www.managementjournal.usamv.ro
+cookingissues.com
+www.popsci.com
+```
+
 Needed for [non-alcoholic](non-alcoholic.md), reachable on 2026-11-17
 (PubMed, PMC and E-utilities; the page of each paper):
 

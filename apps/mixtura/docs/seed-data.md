@@ -533,8 +533,8 @@ no table is copied; the two pineapple papers are CC BY 4.0. The values
 reached the checked classics only until 2026-12-07: seed records carry
 one `source` (Bar Assistant), so writing a value from another source into
 them would have misattributed it. Since issue 101 an ingredient carries
-`valueSources` ([data model](data-model.md)), and the four citrus values
-reach the app's seed through [own property values](#own-property-values);
+`valueSources` ([data model](data-model.md)), and the read values (citrus;
+pineapple since issue 171) reach the app's seed through [own property values](#own-property-values);
 the converter output itself still has no acid (100 % of lines unknown).
 
 Why these: well known, in the dataset with units the amounts module
@@ -554,14 +554,14 @@ licence AGPL-3.0-or-later; the variant templates are in
 `data/template-variants/`. The app's `seed-assemble.mjs` merges them after
 the converted data (ingredients 296 + 23 = 319, specs 635 + 4 = 639,
 templates 6 + 4 = 10) and appends Mixtura's notice to the Bar Assistant notice
-that About shows; the corrections of `corrections.json` are applied to the parents first, then the [own property values](#own-property-values); the seed version becomes `bar-assistant-5a504d4+mixtura-3` (`-2` before issue 101).
+that About shows; the corrections of `corrections.json` are applied to the parents first, then the [own property values](#own-property-values); the seed version becomes `bar-assistant-5a504d4+mixtura-4` (`-3` before issue 171, `-2` before issue 101).
 Tests: `non-alcoholic-data.test.ts` (schemas, evidence of every value, merge
 without id clash, examples). Alcohol classes of the 635 converted drinks:
 [counts](non-alcoholic.md#as-built-36).
 
 ### Own property values
 
-`packages/engine/data/mixtura/values.json` (issue 101, 2026-12-07): values
+`packages/engine/data/mixtura/values.json` (issues 101 and 171): values
 Mixtura adds to converted ingredients that have none, applied by the app's
 `seed-values.mjs` after the corrections. Each entry names the ingredient,
 the property, the value and its evidence; the ingredient gets the value,
@@ -575,18 +575,38 @@ Children inherit as for every value of the tree.
 | `lime-juice`       | 4.58 | secondary, as above                                                                        |
 | `orange-juice`     | 0.91 | secondary, as above, fresh juice; `blood-orange-juice` inherits                            |
 | `grapefruit-juice` | 2.50 | secondary, as above, one ready-to-consume juice                                            |
+| `pineapple-juice`  | 0.57 | secondary, Yusufali 2024 Table 2, titratable acidity of fresh juice[^yusufali]             |
 | `spirits`          | 0    | assumption, unverified: distilled spirits taken as acid free, as for the checked classics  |
 | `simple-syrup`     | 0    | assumption, unverified: sugar in water; its children (honey syrup, orgeat, ...) inherit it |
 
 The read values are those of the curated `classics` (a test keeps them
-equal); pineapple juice (read, not citrus) and the classics' other
-assumptions (bitters, liqueurs, fortified wine, ...) are not added. With
-them 40 of the 639 drinks have an acid figure (25 of the 127 Daiquiri
-drinks, among them the Daiquiri at 0.79 %, inside its assumed range
-0.75–0.82 %); 31 have no line with an acid value and show "Acid is not
-known for these ingredients."; the other 568 show "No figure" naming the
-lines without a value (counted with the app's model on 2026-12-07).
-Tests: `engine/test/seed-values.test.ts`, `app/test/store-seed.test.ts`.
+equal); the classics' other assumptions (bitters, liqueurs, fortified
+wine, ...) are not added. What the balance panel shows for the 639 drinks,
+counted with the app's model on 2026-12-23:
+
+| Panel                                                       | Before pineapple juice | Now |
+| ----------------------------------------------------------- | ---------------------- | --- |
+| Acid figure                                                 | 37                     | 42  |
+| of these with the Daiquiri template (127 drinks)            | 25                     | 28  |
+| "No figure", naming the lines without a value or the method | 571                    | 567 |
+| "Acid is not known for these ingredients."                  | 31                     | 30  |
+
+Three more drinks (`basil-julep`, `ti-punch`, `wisconsin-old-fashioned`)
+have a value on every measured line but no method, so no figure after
+dilution; the count of 2026-12-07 (40 and 568) included them. The Daiquiri
+shows 0.79 %, inside its assumed range 0.75–0.82 %.
+
+**Still without a value**, because no source was read: liqueurs (so no
+Sidecar drink has an acid figure), vermouth and other fortified wine,
+bitters, cranberry juice and grenadine ([issue 274](https://github.com/nexumia-de/domus/issues/274)). On 2026-12-23 every host tried
+was blocked ([hosts](development.md#network-hosts)) and web
+searches gave summaries only, which are no source here. The ingredients
+that most drinks wait for: Angostura (97 drinks), sweet vermouth (67),
+club soda (65), Campari (62), orange bitters (51), dry vermouth (41),
+maraschino (34), grenadine (32), Cointreau (31).
+
+Tests: `engine/test/seed-values.test.ts`, `app/test/store-seed.test.ts`,
+`app/test/spec-view-model.test.ts`.
 
 ## Network hosts
 
