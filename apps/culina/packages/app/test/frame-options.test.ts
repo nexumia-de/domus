@@ -271,21 +271,22 @@ describe('a frame of recipe parts only builds as before', () => {
   // 2026-12-03 (before this change) from the same recipes and frame files. Since issue 71 the
   // texts around the slots (`framework`) are added; everything else stays these bytes.
   // Taken again on 2026-12-23 (issue 225), when step texts and line notes of the recipes changed
-  // and the build did not: without those texts the frames were the same bytes as before.
+  // and the build did not: without those texts the frames were the same bytes as before. Once more
+  // the same day for the notes beside the ingredients (issue 233), with the same control.
   const BEFORE: Record<string, string> = {
     'burger-plate': '1e09f81f8883a414',
-    burrito: '192353ef2b7f10a8',
-    'chana-masala-plate': '188b72c5081e2479',
-    'fried-egg-rice-plate': 'c245c15e7f8fff96',
-    'kofte-plate': '562fe9cfd5e07008',
-    'miso-ramen': 'b05037a569a3d0d8',
-    'pizza-margherita': '6b5105e23803180a',
-    'rice-bowl': '97013b8790105e0c',
+    burrito: '9e1a73115ea2e194',
+    'chana-masala-plate': 'd57a27ee9a83413a',
+    'fried-egg-rice-plate': '2d5f5add6bba0edb',
+    'kofte-plate': 'a9c82b0287cdc921',
+    'miso-ramen': '2634ca7347462e29',
+    'pizza-margherita': 'd4a5852c1d42dcf3',
+    'rice-bowl': '81fc065ebf3c0b0e',
     risotto: '51cdff0400c5c7ce',
-    'souvlaki-plate': '379a589b80093d7a',
+    'souvlaki-plate': 'aff585fa0dce7815',
     'suppe-mit-einlage': '0164f05de0e130b5',
-    tacos: '7da7f86a760ae712',
-    teishoku: 'ff79ab20e4d3dd49',
+    tacos: '413294b0b3d5f8c8',
+    teishoku: '81f869393c455bbf',
   };
 
   test('the thirteen frames of 2026-12-03 are the same bytes', () => {

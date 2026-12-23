@@ -104,8 +104,12 @@
             "original": "40 grammes de beurre"
           },
           "note": {
-            "en": "Cut into 6 pieces.",
-            "de": "In 6 Stücke geschnitten."
+            "en": "Cut into pieces.",
+            "de": "In Stücke geschnitten."
+          },
+          "sourceNote": {
+            "en": "The source cuts the butter into 6 pieces.",
+            "de": "Die Quelle schneidet die Butter in 6 Stücke."
           }
         },
         {

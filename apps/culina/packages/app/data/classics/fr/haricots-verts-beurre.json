@@ -50,9 +50,9 @@
             "unit": "l",
             "original": "3 litres d'eau"
           },
-          "note": {
-            "en": "Boiled in a pan that holds 4 litres.",
-            "de": "In einem Topf mit 4 Litern Inhalt gekocht."
+          "sourceNote": {
+            "en": "The source boils them in a pan that holds 4 litres.",
+            "de": "Die Quelle kocht sie in einem Topf mit 4 Litern Inhalt."
           }
         },
         {

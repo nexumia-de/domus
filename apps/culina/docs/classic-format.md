@@ -458,8 +458,31 @@ rest; `test/step-amounts.test.ts` holds every shipped dish, frame and pack dish
 to it, and `npm run validate:content` says it for one file. A number that is no
 amount ("two forks") is listed in `MARKED_AMOUNTS` there, with the reason. The
 check knows numbers, masses, volumes and spoons; "a ladle of broth" or "a pinch"
-passes, so read for those. The same holds for the `note` of a line, which no
-check reads yet ([issue 233](https://github.com/nexumia-de/domus/issues/233)).
+passes, so read for those.
+
+#### Nor in the note beside an ingredient
+
+Since 2026-12-23 ([issue 233](https://github.com/nexumia-de/domus/issues/233)).
+"About 600 g" stood beside 2½ tomatoes: it was the weight of five. The `note` of
+a line follows the same rule, in both languages:
+
+- **The weight or measure of one piece**: "about 120 g each", "about 40 ml per
+  lemon", "about 17 g per tablespoon", "about 7 g per sachet".
+- **No count that the list shows anyway**: "Cloves, sliced.", not "Three
+  cloves, sliced."; also not for one ("Clove.").
+- **An amount that is only in the note**, because the source measures with a
+  spoon or a size nobody knows, is said per something the list has: "one
+  spoonful per egg", "for every 2 egg yolks a piece the size of an egg"; where
+  nothing fits, "for every 4 persons a handful", with the number of persons of
+  the recipe. In German "pro Ei", "für je 2 Eigelb". One use of several is a
+  share ("a third of it for the whites").
+- **How the source measured** ("the décilitre is 0.1 litre", "a pan that holds
+  4 litres") is a `sourceNote`.
+
+The same test and `npm run validate:content` read the notes. Beside the numbers
+they know one piece, vessel or handful ("one clove", "a deep plate full", "a
+piece the size of an egg"); "a pinch", "a little" and "a few leaves" pass, as
+they name no amount.
 
 ## What was settled
 

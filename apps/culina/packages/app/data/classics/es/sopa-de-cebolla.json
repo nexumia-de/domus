@@ -42,8 +42,8 @@
             "id": "fdc-170000"
           },
           "note": {
-            "en": "Half a libra (\"media libra\"), chopped very fine.",
-            "de": "Eine halbe Libra („media libra“), sehr fein gehackt."
+            "en": "Half a libra per litre of water (\"media libra\"), chopped very fine.",
+            "de": "Eine halbe Libra pro Liter Wasser („media libra“), sehr fein gehackt."
           },
           "sourceNote": {
             "en": "The book gives half a libra of onions. The libra is not sized in the book, so the line has no amount.",
@@ -81,8 +81,8 @@
             "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "One spoonful (\"una cucharada de harina\").",
-            "de": "Ein Löffel („una cucharada de harina“)."
+            "en": "One spoonful per litre of water (\"una cucharada de harina\").",
+            "de": "Ein Löffel pro Liter Wasser („una cucharada de harina“)."
           },
           "sourceNote": {
             "en": "The spoon is not sized in the book, so the line has no amount.",
@@ -138,8 +138,8 @@
             "id": "fdc-171242"
           },
           "note": {
-            "en": "A cuarterón (\"un cuarterón de queso de Gruyère rallado\"), grated.",
-            "de": "Ein Cuarterón („un cuarterón de queso de Gruyère rallado“), gerieben."
+            "en": "A cuarterón per litre of water (\"un cuarterón de queso de Gruyère rallado\"), grated.",
+            "de": "Ein Cuarterón pro Liter Wasser („un cuarterón de queso de Gruyère rallado“), gerieben."
           },
           "sourceNote": {
             "en": "The book sizes neither the cuarterón nor the libra, so the line has no amount.",

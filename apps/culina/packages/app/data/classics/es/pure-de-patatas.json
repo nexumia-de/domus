@@ -78,8 +78,8 @@
             "original": "hasta medio cuartillo de leche de vacas"
           },
           "note": {
-            "en": "Cow's milk, boiled beforehand, added up to half a cuartillo.",
-            "de": "Kuhmilch, vorher gekocht, bis zu einem halben Cuartillo zugegeben."
+            "en": "Cow's milk, boiled beforehand, added up to this amount.",
+            "de": "Kuhmilch, vorher gekocht, bis zu dieser Menge zugegeben."
           }
         },
         {
@@ -121,8 +121,8 @@
             "id": "fdc-group-milk"
           },
           "note": {
-            "en": "Two spoonfuls of milk, to beat the yolk (\"dos cucharadas de leche\").",
-            "de": "Zwei Löffel Milch, um das Eigelb zu schlagen („dos cucharadas de leche“)."
+            "en": "Two spoonfuls of milk per egg yolk, to beat it with (\"dos cucharadas de leche\").",
+            "de": "Zwei Löffel Milch pro Eigelb, um es damit zu schlagen („dos cucharadas de leche“)."
           },
           "sourceNote": {
             "en": "The spoon is not sized in the book, so no amount.",
