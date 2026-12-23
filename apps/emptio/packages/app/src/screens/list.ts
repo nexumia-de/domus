@@ -4,6 +4,7 @@ import { categoryPosition, homeOrder, suggest } from '@emptio/engine';
 import { DEFAULT_PRIORITY, PRIORITIES, type Entry, type Priority } from '@nexumia-de/list';
 import { button, h } from '../dom';
 import { addToList, clearBought, removeEntries, restoreEntries, setBought } from '../list/actions';
+import { typedEntry } from '../list/typed';
 import { categoriesOf, orderOf } from '../list/categories';
 import {
   SORTS,
@@ -51,6 +52,10 @@ export function listScreen(ctx: Ctx): Screen {
     maxlength: 100,
     placeholder: t.list.amountPlaceholder,
   });
+  /** Whether a person wrote or cleared the amount; until then it shows what the name starts with. */
+  let ownAmount = false;
+  const typed = (): ReturnType<typeof typedEntry> =>
+    typedEntry(name.value, { text: amount.value, own: ownAmount }, app.state().entries);
   const suggestions = h('div', { class: 'suggestions' });
   const radios = PRIORITIES.map((step) => {
     const input = h('input', {
@@ -99,8 +104,11 @@ export function listScreen(ctx: Ctx): Screen {
   async function add(what: { name: string; ingredientId?: string }): Promise<void> {
     // Nothing to add is no action: an Undo on the screen stays.
     if (what.name.trim() === '') return;
+    // Read with the name, not from the field: the list may have changed since the last letter, and
+    // a number that left the name then must not be lost.
+    const said = typed().amount ?? '';
     const done = await app.act((deps, spaceId) =>
-      addToList(deps, spaceId, { ...what, priority, amount: amount.value }),
+      addToList(deps, spaceId, { ...what, priority, amount: said }),
     );
     if (done === undefined) return ctx.say(t.failure.write);
     if (done === null) return;
@@ -117,6 +125,7 @@ export function listScreen(ctx: Ctx): Screen {
     }
     name.value = '';
     amount.value = '';
+    ownAmount = false;
     priority = DEFAULT_PRIORITY;
     for (const radio of radios) radio.input.checked = radio.step === priority;
     drawSuggestions();
@@ -125,12 +134,12 @@ export function listScreen(ctx: Ctx): Screen {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    void add({ name: name.value });
+    void add({ name: typed().name });
   });
 
   function drawSuggestions(): void {
     more.hidden = name.value.trim() === '';
-    const hits = suggest(name.value, app.state().entries, 6);
+    const hits = suggest(typed().name, app.state().entries, 6);
     suggestions.replaceChildren(
       ...(hits.length === 0
         ? []
@@ -150,7 +159,16 @@ export function listScreen(ctx: Ctx): Screen {
           ]),
     );
   }
-  name.addEventListener('input', drawSuggestions);
+  name.addEventListener('input', () => {
+    // An emptied amount spoke about the name that is gone now.
+    if (name.value.trim() === '' && amount.value.trim() === '') ownAmount = false;
+    if (!ownAmount) amount.value = typed().amount ?? '';
+    drawSuggestions();
+  });
+  amount.addEventListener('input', () => {
+    ownAmount = true;
+    drawSuggestions();
+  });
 
   // The urgencies shown and the order: one slim row above the list.
   const filterChips = PRIORITIES.map((step) => {

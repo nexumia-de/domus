@@ -102,9 +102,14 @@ data of the checks and for tests; it is a separate entry
   it wait, and the Undo on the screen would belong to an older action,
   issue 227); `clear()` takes it away for an action that says nothing, and
   `notice(text)` says what is no action of the person ("Syncing …") only
-  while no Undo shows. The overlay has the style class `has-toast` while a
-  toast shows, so an app's stylesheet can leave room under its last row
-  (Emptio does). `dialogToasts(dialog)` is for a preferences
+  while no Undo shows. The toast stands 12 px above
+  the bottom bar of the shown page, whatever its height
+  (`toast-place.ts` follows the `bottom-bar-height` of the page's
+  `AdwToolbarView`, also while a toast shows), and a scrolling column with
+  the style class `TOAST_ROOM` gets room under its last row meanwhile, so
+  a toast covers nothing (issue 232). The overlay is around the
+  navigation view and not inside a page, so a toast outlives the page it
+  was said on (Remove on an entry goes back to the list). `dialogToasts(dialog)` is for a preferences
   dialog: `say(text)` shows the whole text on as many lines as it needs
   (a toast's own title has one line and ends in "…" at 360 px, issue 217)
   for 8 s, a new one replaces the old one, and `dismiss()` takes it away.
@@ -307,7 +312,8 @@ No phone was used.
 - `createToasts`, `app-menu.ts` and `choice-row.ts` have no test of their
   own: the apps' interaction checks use the toast with Undo and open
   Preferences and About through their actions; Emptio's step 3b pins that
-  a new toast replaces the old one and `clear()`, its step 13c `has-toast`. `notice` is not pinned.
+  a new toast replaces the old one and `clear()`, its step 13c the room under the last row, its step 3c a bar
+  that grows; Mixtura's and Culina's use the search field while a toast shows (issue 232). `notice` is not pinned.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under

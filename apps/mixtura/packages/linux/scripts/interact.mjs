@@ -34,7 +34,8 @@ const BACK = [23, 28];
 const CLEAR_ALL = [208, 32];
 const FIRST_GROUP = [180, 105];
 const FIRST_SWITCH = [311, 160];
-const UNDO = [268, 672];
+// Above the bottom bar (issue 232).
+const UNDO = [268, 618];
 
 const seed = (name, lang = 'en') => {
   const dir = join(root, name);
@@ -158,6 +159,9 @@ async function main() {
       await sleep(600);
       check(present(dir).length === bar, 'Undo marks them in again', `${present(dir).length}`);
 
+      // The toast covers nothing (issue 232): the search can be used while it shows.
+      await s.click(...CLEAR_ALL);
+      await sleep(500);
       await s.click(...SEARCH);
       await s.type('gin');
       await sleep(800);
@@ -165,8 +169,8 @@ async function main() {
       await s.click(180, 125);
       await sleep(500);
       check(
-        present(dir).length !== bar,
-        'a switch in the search results marks a bottle too',
+        present(dir).length === 1,
+        'a search typed while the toast shows finds a bottle, and its switch marks it',
         `${present(dir).length}`,
       );
       check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));

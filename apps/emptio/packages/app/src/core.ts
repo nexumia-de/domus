@@ -17,6 +17,8 @@ export {
   setPriority,
 } from './list/actions';
 export type { EntryEdit, ListDeps, NewEntry } from './list/actions';
+export { typedEntry } from './list/typed';
+export type { AmountField } from './list/typed';
 export { categoriesOf, orderOf } from './list/categories';
 export { builtInWords, categoryNow, ownWords, removeWord, setWord } from './list/words';
 export type { OwnWord } from './list/words';

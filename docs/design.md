@@ -157,7 +157,10 @@ display, toast or banner of its own.
   app adds its own sections (its data, export and erase).
 - **A toast leaves room**: the page keeps space under its last row while
   a toast shows, so it covers nothing. The frame's toaster sets
-  `--toast-space`; what scrolls adds it to its bottom padding.
+  `--toast-space`; what scrolls adds it to its bottom padding. In a
+  native app `createToasts` of `packages/gjs` puts the toast above the
+  bottom bar of the shown page, and what scrolls has the class
+  `TOAST_ROOM`.
 - **The sync icon "on this device only"** is a screen with a slash (not
   shared), never a phone; from 720 px the words "On this device only"
   stand beside it. Its toast offers **Set up sync** (Household's Connect

@@ -2,6 +2,7 @@
 // ingredients, how it is made and its balance as numbers (the engine's figures, no verdict).
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import { amountText, fixed, noLineHas, type SpecLine } from '@mixtura/app/core';
 import type { Figure } from '@mixtura/engine';
 import { joinNames } from '../strings';
@@ -29,6 +30,7 @@ export function drinkPage(ui: Ui, specId: string): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   const availability = note('', ['heading']);
   body.append(availability);

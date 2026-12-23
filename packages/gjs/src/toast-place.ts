@@ -1,0 +1,51 @@
+// Where a toast of the window stands: above the bottom bar of the shown page, with room under the
+// last row of what scrolls (root docs/design.md, "A toast covers nothing"). The overlay is around the
+// navigation view, so that a toast outlives a page; the bar belongs to the page. So the bar is
+// measured: apps and pages have bars of other heights, and one can grow while a toast shows.
+import Adw from 'gi://Adw?version=1';
+import Gdk from 'gi://Gdk?version=4.0';
+import Gtk from 'gi://Gtk?version=4.0';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+/** The style class of a page's scrolling column: it gets room under its last row. */
+export const TOAST_ROOM = 'toast-room';
+const PLACED = 'toast-place';
+/** Between the toast and the bar, or the window's edge on a page without one. */
+const GAP = 12;
+/** The height of a toast with a button of 34 px (libadwaita 1.5 to 1.7). */
+const TOAST = 46;
+
+const cssFor = (bar: number): string => `
+.${PLACED} > toast { margin-bottom: ${bar + GAP}px; }
+.has-toast .${TOAST_ROOM} { padding-bottom: ${TOAST}px; }
+`;
+
+/** Keeps the toasts of `overlay` above the bottom bar of the page `nav` shows. */
+export function placeToasts(overlay: any, nav: any): void {
+  const provider = new Gtk.CssProvider();
+  Gtk.StyleContext.add_provider_for_display(
+    Gdk.Display.get_default(),
+    provider,
+    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+  );
+  overlay.add_css_class(PLACED);
+  let view: any = null;
+  let handler = 0;
+  let placed = -1;
+  const place = (): void => {
+    const bar: number = view === null ? 0 : view.get_bottom_bar_height();
+    if (bar === placed) return;
+    placed = bar;
+    provider.load_from_string(cssFor(bar));
+  };
+  const follow = (): void => {
+    if (view !== null) view.disconnect(handler);
+    const child = nav.get_visible_page()?.get_child() ?? null;
+    view = child instanceof Adw.ToolbarView ? child : null;
+    if (view !== null) handler = view.connect('notify::bottom-bar-height', place);
+    place();
+  };
+  nav.connect('notify::visible-page', follow);
+  follow();
+}

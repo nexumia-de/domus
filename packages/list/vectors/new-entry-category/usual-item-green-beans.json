@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Green beans are vegetables; the longer item wins over the tinned \"Beans\"",
+  "input": {
+    "name": "Green beans",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "produce"
+  }
+}

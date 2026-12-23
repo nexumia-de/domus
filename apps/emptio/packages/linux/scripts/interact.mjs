@@ -34,6 +34,8 @@ const check = (good, text, detail = '') => {
 
 // Coordinates at 360x720, from the screenshots.
 const FIELD = [100, 686];
+/** The amount, above the add field while a name is typed. */
+const AMOUNT = [180, 636];
 const PRESSING = [240, 686];
 const ADD = [322, 686];
 const NOW_CHOICE = [246, 540];
@@ -294,6 +296,54 @@ async function main() {
         bought('Toilet paper') && named(tdir, 'Salt')?.deleted !== true,
         'an action without a message takes the older toast away',
         said(),
+      );
+    } finally {
+      await s.stop();
+    }
+  }
+
+  // 3c (issue 232): an amount typed before the name shows in the field above it before Add, and
+  // becomes the entry's amount; the same thing joins the entry then.
+  {
+    const adir = seed('amount');
+    const s = forAScreen(360, 720, adir, gjsFile);
+    const thing = (name) => live(adir).filter((r) => r.value.name === name);
+    const said = () => live(adir).map((r) => [r.value.name, r.value.amount]);
+    try {
+      await s.start();
+      await s.click(...FIELD);
+      await s.type('2 kg Potatoes');
+      await sleep(500);
+      await s.shot(shotName('03c-amount-read'));
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        thing('Potatoes')[0]?.value.amount === '2 kg',
+        'an amount typed before the name is the amount of the entry',
+        JSON.stringify(said()),
+      );
+      await addTyped(s, 'potatoes');
+      await s.shot(shotName('03c-joined'));
+      check(
+        thing('Potatoes').length === 1 && thing('potatoes').length === 0,
+        'the same thing without an amount joins it',
+        JSON.stringify(said()),
+      );
+      // The toast "already on the list" is on the screen now.
+      await s.click(...FIELD);
+      await s.type('3x Lemons');
+      await sleep(300);
+      await s.shot(shotName('03c-toast-over-taller-bar'));
+      await s.click(...AMOUNT);
+      await s.press('End');
+      for (let i = 0; i < 2; i++) await s.press('Backspace');
+      await s.type('4');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        thing('Lemons')[0]?.value.amount === '4',
+        'an amount changed in its field wins; a toast covers neither field',
+        JSON.stringify(said()),
       );
     } finally {
       await s.stop();

@@ -3,6 +3,7 @@
 // is on this page, so a drag that starts anywhere scrolls it (issue 162); adding opens a page.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import {
   builtInWords,
   categoriesOf,
@@ -28,7 +29,7 @@ export function wordsPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
-    css_classes: ['emptio-scrolls'],
+    css_classes: [TOAST_ROOM],
   });
   view.set_content(
     new Gtk.ScrolledWindow({

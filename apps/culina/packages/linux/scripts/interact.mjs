@@ -60,7 +60,8 @@ const COOK_BACK = [57, 675];
 const COOK_NEXT = [240, 675];
 const FIRST_SWITCH = [311, 176];
 const SEARCH = [180, 690];
-const UNDO = [268, 672];
+// Above the bottom bar (issue 232).
+const UNDO = [268, 618];
 const FIRST_RESULT_SWITCH = [311, 126];
 
 const seed = (name, lang = 'en') => {
@@ -334,7 +335,8 @@ async function main() {
         JSON.stringify(panOf(dir)),
       );
       await s.click(...PAN_REMOVE);
-      await sleep(9000); // until the toast leaves the field
+      await sleep(800);
+      // The toast covers nothing (issue 232): the field takes the tap while it shows.
       await s.click(...SEARCH);
       await s.type('carrot');
       await sleep(1500);
@@ -365,7 +367,7 @@ async function main() {
       check(panOf(dir)?.ids?.length === 2, 'Undo puts it back');
       // Down to one, for the place of the button under the list.
       await s.click(...PAN_REMOVE);
-      await sleep(9000); // until the toast leaves the field
+      await sleep(9000); // until the toast is gone
       await s.click(...COOK_WITH);
       await sleep(1500);
       const ranked = shotName('55-cooking-now');

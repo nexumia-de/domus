@@ -53,7 +53,9 @@ app.connect('activate', () => {
   const window = new Adw.ApplicationWindow({ application: app, default_width: 360 });
   const view = new Adw.ToolbarView({ content: new Gtk.Box() });
   view.add_top_bar(new Adw.HeaderBar());
-  const toasts = createToasts(view);
+  const nav = new Adw.NavigationView();
+  nav.add(new Adw.NavigationPage({ title: 'Check', child: view }));
+  const toasts = createToasts(nav);
   window.set_content(toasts.overlay);
 
   const store = createMemoryStore();

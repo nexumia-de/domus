@@ -2,6 +2,7 @@
 // a bottom bar within reach of the thumb.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import { homeOrder } from '@emptio/engine';
 import { DEFAULT_PRIORITY, PRIORITIES, type Entry } from '@nexumia-de/list';
 import {
@@ -12,6 +13,7 @@ import {
   restoreEntries,
   setBought,
   statusText,
+  typedEntry,
 } from '@emptio/app/core';
 import type { Page, Ui } from './context';
 import { entryPage } from './entry-page';
@@ -37,7 +39,7 @@ export function listPage(ui: Ui, menu: any): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
-    css_classes: ['emptio-scrolls'],
+    css_classes: [TOAST_ROOM],
   });
   const viewport = new Gtk.Viewport({ child: new Adw.Clamp({ maximum_size: 600, child: body }) });
   const scrolled = new Gtk.ScrolledWindow({
@@ -78,30 +80,69 @@ export function listPage(ui: Ui, menu: any): Page {
     css_classes: ['suggested-action', 'emptio-target'],
   });
   add.update_property([Gtk.AccessibleProperty.LABEL], [t.list.add]);
-  const bar = new Gtk.Box({ spacing: 6, css_classes: ['toolbar'] });
-  bar.append(name);
-  bar.append(pressing);
-  bar.append(add);
+  const line = new Gtk.Box({ spacing: 6 });
+  line.append(name);
+  line.append(pressing);
+  line.append(add);
+  // The amount belongs to what is being typed; it shows above the field once there is a name.
+  const amount = new Gtk.Entry({
+    placeholder_text: t.list.amountPlaceholder,
+    visible: false,
+    css_classes: ['emptio-target'],
+  });
+  amount.update_property([Gtk.AccessibleProperty.LABEL], [t.list.amountLabel]);
+  const bar = new Gtk.Box({
+    orientation: Gtk.Orientation.VERTICAL,
+    spacing: 6,
+    css_classes: ['toolbar'],
+  });
+  bar.append(amount);
+  bar.append(line);
+
+  /** Whether a person wrote or cleared the amount; until then it shows what the name starts with. */
+  let ownAmount = false;
+  /** The amount is being set from the name, not typed. */
+  let filling = false;
+  const typed = (): ReturnType<typeof typedEntry> =>
+    typedEntry(name.get_text(), { text: amount.get_text(), own: ownAmount }, app.state().entries);
+  const fillAmount = (text: string): void => {
+    filling = true;
+    amount.set_text(text);
+    filling = false;
+  };
+  name.connect('changed', () => {
+    const empty = name.get_text().trim() === '';
+    // An emptied amount spoke about the name that is gone now.
+    if (empty && amount.get_text().trim() === '') ownAmount = false;
+    if (!ownAmount) fillAmount(typed().amount ?? '');
+    amount.set_visible(!empty);
+  });
+  amount.connect('changed', () => {
+    if (!filling) ownAmount = true;
+  });
 
   const submit = (): void => {
-    const text: string = name.get_text();
-    if (text.trim() === '') return;
+    const what = typed();
+    if (what.name === '') return;
     const priority = PRIORITIES[pressing.get_selected()] ?? DEFAULT_PRIORITY;
     void app
-      .act((deps, spaceId) => addToList(deps, spaceId, { name: text, priority }))
+      .act((deps, spaceId) => addToList(deps, spaceId, { ...what, priority }))
       .then((done) => {
         if (done === undefined) return ui.toast(t.failure.write);
         if (done === null) return;
         // Named as the entry on the list is ("Milk"), not as typed ("milk").
         if (done.joined) {
-          const there = app.state().entries.find((e) => e.id === done.id)?.name ?? text.trim();
+          const there = app.state().entries.find((e) => e.id === done.id)?.name ?? what.name;
           ui.toast(t.list.raised(there));
         }
+        ownAmount = false;
         name.set_text('');
+        fillAmount('');
         pressing.set_selected(PRIORITIES.indexOf(DEFAULT_PRIORITY));
       });
   };
   name.connect('activate', submit);
+  amount.connect('activate', submit);
   add.connect('clicked', submit);
 
   const view = new Adw.ToolbarView({ content: stack });

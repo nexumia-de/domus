@@ -5,6 +5,7 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { TOAST_MS } from '@nexumia-de/hospes';
+import { placeToasts } from './toast-place';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -16,7 +17,7 @@ export interface ToastUndo {
 export interface Toasts {
   /**
    * The `Adw.ToastOverlay` around the content: the window's content. It has the style class
-   * `has-toast` while a toast shows, so an app's stylesheet can leave room under its last row.
+   * `has-toast` while a toast shows, which gives a column with the class `TOAST_ROOM` its room.
    */
   overlay: any;
   /**
@@ -30,8 +31,10 @@ export interface Toasts {
   clear(): void;
 }
 
-export function createToasts(child: any): Toasts {
-  const overlay = new Adw.ToastOverlay({ child });
+/** The toasts over `nav`, the window's `Adw.NavigationView`: above the shown page's bottom bar. */
+export function createToasts(nav: any): Toasts {
+  const overlay = new Adw.ToastOverlay({ child: nav });
+  placeToasts(overlay, nav);
   /** The toast on the screen and whether it offers Undo. */
   let shown: { toast: any; undo: boolean } | null = null;
   const clear = (): void => shown?.toast.dismiss();

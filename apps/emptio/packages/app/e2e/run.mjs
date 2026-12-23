@@ -16,6 +16,7 @@ import {
   newDevice,
   serveDir,
 } from '@nexumia-de/hospes/testing/browser';
+import { amountStage } from './amount-scenario.mjs';
 import { categoriesStage, entryStage } from './entry-scenario.mjs';
 import { syncIconStage, toastStage, viewStage } from './frame-scenario.mjs';
 import { clearStage, listStage } from './scenario.mjs';
@@ -65,6 +66,7 @@ const stages = [
   toastStage,
   tickStage,
   switchStage,
+  amountStage,
   syncIconStage,
   viewStage,
   entryStage,

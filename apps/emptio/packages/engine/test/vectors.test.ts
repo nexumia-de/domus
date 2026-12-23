@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   categoryOrder,
   homeOrder,
+  splitAmount,
   suggest,
   type CategoryChange,
   type OrderEntry,
@@ -26,6 +27,9 @@ const kinds: Record<string, (input: never) => unknown> = {
   }),
   suggest: (input: { query: string; earlier: SuggestEntry[]; limit?: number }) => ({
     suggestions: suggest(input.query, input.earlier, input.limit),
+  }),
+  'split-amount': (input: { typed: string[]; earlier?: string[] }) => ({
+    entries: input.typed.map((typed) => splitAmount(typed, input.earlier)),
   }),
 };
 

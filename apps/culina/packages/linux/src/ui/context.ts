@@ -2,6 +2,7 @@ import type { Lang } from '@culina/engine';
 import type { Strings } from '@culina/app/core';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import type { CookingNow } from '../cooking-now';
 import type { Flavour } from '../flavour';
 import type { Session } from '../session';
@@ -60,6 +61,7 @@ export function column(): { scrolled: any; body: any } {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   const scrolled = new Gtk.ScrolledWindow({
     hscrollbar_policy: Gtk.PolicyType.NEVER,

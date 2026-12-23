@@ -26,6 +26,7 @@ export { soupFetch } from './soup-fetch';
 export { spacesGroup, type SpacesGroupOptions, type SpacesHost } from './spaces';
 export { addStyle, applyStyle } from './style';
 export { installWebPlatform, subtle } from './subtle';
+export { TOAST_ROOM } from './toast-place';
 export { createToasts, dialogToasts, type ToastUndo, type Toasts } from './toasts';
 export { createKeyring, type Keyring, type KeyringOptions } from './keyring';
 export {

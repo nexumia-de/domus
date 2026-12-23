@@ -3,7 +3,7 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { categoriesOf, categoryNow, setWord } from '@emptio/app/core';
-import { editOnTap } from '@nexumia-de/gjs';
+import { TOAST_ROOM, editOnTap } from '@nexumia-de/gjs';
 import { wordKey } from '@nexumia-de/list';
 import type { Page, Ui } from './context';
 
@@ -83,7 +83,7 @@ export function newWordPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
-    css_classes: ['emptio-scrolls'],
+    css_classes: [TOAST_ROOM],
   });
   body.append(fields);
   body.append(now);

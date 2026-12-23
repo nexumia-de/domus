@@ -2,6 +2,7 @@
 // allow; the search and the two buttons are in a bottom bar within reach of the thumb.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import { statusText } from '@nexumia-de/hospes';
 import {
   hasStock,
@@ -39,6 +40,7 @@ export function drinksPage(ui: Ui, menu: any): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   const scrolled = new Gtk.ScrolledWindow({
     hscrollbar_policy: Gtk.PolicyType.NEVER,
