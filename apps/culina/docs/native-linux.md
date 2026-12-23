@@ -85,8 +85,11 @@ dishes, ingredients and notes come in both languages from the data.
   sync status. Start and **What can I cook** are gone; the cuisine is the
   way to one country.
 - **Dish**: the name, the original name, a portions stepper (minus and
-  plus, 44 px, 1 to 99, default 2), the ingredients per component and for
-  the dish with the amounts for those portions (the engine's numbers,
+  plus, 44 px, 1 to 99, default 2), the ingredients per component and, where
+  something is left for it, for the dish
+  ([no part twice](behaviour.md#no-part-twice); an optional part says so in its
+  heading, "Fresh tomato salsa · optional"; a dish of a single list has no
+  heading) with the amounts for those portions (the engine's numbers,
   rounded once for display), for a frame **Choose what goes in** (see
   [a choice of filling](#a-choice-of-filling)), the method, and **Source** (author, title,
   year, place, licence where there is one, the link, the persons the

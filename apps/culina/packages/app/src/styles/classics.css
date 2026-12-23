@@ -95,6 +95,12 @@
   margin: var(--sp-3) 0 var(--sp-1);
 }
 
+/* "optional" beside the name of a part the dish does without. */
+.part-optional {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
 /* The hand-over under the ingredients: the quiet offer, the confirmation opened in place, the
    message after it (src/screens/hand-over). */
 .handover {

@@ -136,8 +136,13 @@ describe('the dish view', () => {
     expect(must(view.components[0]).lines[2]?.amountWord).toBe('to taste');
   });
   test('names a component slot by its component and a wanted line by its name', () => {
-    expect(shown(2).slots[0]?.name).toBe('Example sauce');
-    expect(shown(2).slots[0]?.amountWord).toBeUndefined();
+    // With an amount of its own; without one the slot only repeats the heading (dish-slots.test.ts).
+    const measured = structuredClone(PAN_DISH);
+    must(measured.slots[0]).amount = { value: 400, unit: 'g' };
+    const view = dishView(measured, 2, 'en', NAMES);
+    expect(view.ok && view.view.slots.map((l) => [l.name, l.amount])).toEqual([
+      ['Example sauce', '200 g'],
+    ]);
     const second = dishView(SECOND_DISH, 2, 'en', NAMES);
     expect(second.ok && second.view.components[0]?.lines[0]?.name).toBe('Example broth stock');
   });
