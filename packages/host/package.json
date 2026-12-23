@@ -10,6 +10,7 @@
     "./service-worker": "./src/service-worker.ts",
     "./testing/browser": "./testing/browser.mjs",
     "./testing/fake-github": "./testing/fake-github.mjs",
+    "./testing/title": "./testing/title.mjs",
     "./frame": "./src/frame/index.ts",
     "./frame.css": "./src/frame/frame.css",
     "./report-dialog.css": "./src/frame/report-dialog.css",

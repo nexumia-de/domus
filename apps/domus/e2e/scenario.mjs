@@ -15,6 +15,7 @@ import {
   WRONG,
 } from '@nexumia-de/hospes/testing/fake-github';
 import { audit, check, everything, newDevice } from '@nexumia-de/hospes/testing/browser';
+import { titleFault } from '@nexumia-de/hospes/testing/title';
 
 const DAV = 'https://dav.example';
 
@@ -1156,6 +1157,12 @@ export async function narrow(browser, run) {
     check(
       found.small.length === 0,
       `${label} at 320: ${name}: every tap target is at least 44 px (${found.small.join('; ')})`,
+    );
+    // Issue 152, also with a system font wider than this computer's.
+    const faults = [await titleFault(page), await titleFault(page, { wide: true })];
+    check(
+      faults.every((fault) => fault === undefined),
+      `${label} at 320: ${name}: no word of the title is broken without a hyphen (${faults.join('; ')})`,
     );
   };
   await walk('', '[data-testid=empty]', 'home');

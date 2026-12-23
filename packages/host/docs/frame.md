@@ -42,6 +42,27 @@ pieces that were the same in every app.
   (`-webkit-line-clamp: 4`), in every app: a long title stays whole at
   the large text sizes (WCAG 1.4.4, 1.4.10) without a tall header (two and three lines cut "Daiquiri: versions" at 320 px and 200 % text, where the title column is 148 px wide and needs four, found by Mixtura's `e2e/reflow.mjs`). Mixtura's own
   override (unlimited wrapping) is gone.
+- No word of the title is broken without a hyphen
+  ([issue 152](https://github.com/nexumia-de/domus/issues/152): "Einstellunge/n"
+  in Emptio at 320 px). `src/frame/title-fit.ts` measures the title when it
+  is shown and when its width or the text size changes. A title whose words
+  fit is left alone. Otherwise the heading gets `data-wrap="hyphens"`
+  (`hyphens: auto`, by the page's `lang`), and while a word is still too
+  wide the longest words get soft hyphens in front of the last consonant
+  before a vowel (`softHyphens`): Chromium leaves a capitalised English
+  word whole ("Mayonnaise") and no dictionary has "Humuhumunukunukuapua'a".
+  These places are not always the ones of a dictionary ("Scramb-led").
+  Only when even a syllable is wider than the line, `data-wrap="anywhere"`
+  breaks at any letter (short words at 320 px and more than 200 % text).
+  The text of the `h1` then holds soft hyphens (U+00AD).
+  [Before and after](screenshots/title-hyphens-320-de.png) in Emptio (title
+  drawn a quarter larger, for a wider system font), Culina and Mixtura.
+  **Test:**
+  `test/title-fit.test.ts` (the places); `testing/title.mjs`
+  (`titleFault`), at 320 px in English and German in Emptio's
+  `e2e/title-scenario.mjs`, Culina's `e2e/title-words.mjs`, Mixtura's
+  `e2e/reflow.mjs` and Household's `narrow` in `e2e/scenario.mjs`. Not
+  checked: a real phone, Firefox, Safari, a screen reader.
 - `createToaster()`: one toast at a time, in the colours of the theme,
   gone after 5 s (8 s when it has an action; `TOAST_MS` of the main entry,
   which the native apps' toasts read too), with an optional Undo.

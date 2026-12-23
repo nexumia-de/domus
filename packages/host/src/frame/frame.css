@@ -43,10 +43,21 @@
   font-size: var(--fs-lg);
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-clamp: 4;
+}
+
+/* A word wider than the line, set by title-fit.ts: with a hyphen; at any letter only when even a
+   syllable is too wide. */
+.fr-title[data-wrap] {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.fr-title[data-wrap='anywhere'] {
+  overflow-wrap: anywhere;
 }
 
 .fr-title:focus {
