@@ -92,8 +92,14 @@
   }
 }
 
-/* A long dish name takes at most two lines of the header; the page shows the rest of the sentence. */
+/* A long dish name takes at most two lines of the header; the dish page has it in full. */
 .fr-title {
   -webkit-line-clamp: 2;
   line-clamp: 2;
+}
+
+/* While the page's own line with the name is in view (screens/dish-name.ts), the header does not
+   repeat it right above. Not painted only: it stays the page's h1 for a screen reader. */
+body:has(.dish-name[data-in-view]) .fr-title {
+  opacity: 0;
 }

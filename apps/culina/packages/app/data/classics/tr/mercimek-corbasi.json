@@ -149,7 +149,7 @@
         {
           "text": {
             "en": "Chop the onion and the carrot. Rinse the lentils in a sieve under cold water.",
-            "de": "Zwiebel und Möhre klein würfeln. Die Linsen in einem Sieb kalt abspülen."
+            "de": "Zwiebel und Karotte klein würfeln. Die Linsen in einem Sieb kalt abspülen."
           },
           "action": "prepare",
           "uses": ["onion", "carrot", "lentils"]
@@ -157,7 +157,7 @@
         {
           "text": {
             "en": "Melt the butter in a large pot and cook the onion and the carrot in it over medium heat for about 5 minutes, without colour.",
-            "de": "Die Butter in einem großen Topf schmelzen und Zwiebel und Möhre darin bei mittlerer Hitze etwa 5 Minuten dünsten, ohne dass sie Farbe nehmen."
+            "de": "Die Butter in einem großen Topf schmelzen und Zwiebel und Karotte darin bei mittlerer Hitze etwa 5 Minuten dünsten, ohne dass sie Farbe nehmen."
           },
           "technique": "sweat",
           "uses": ["butter", "onion", "carrot"],

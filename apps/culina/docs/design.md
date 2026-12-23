@@ -325,7 +325,9 @@ that sticks above the bottom navigation like Cooking's Back and Next
 it is on every screen of the page (issue 102); a dish without steps has no
 bar. Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
 plain list. What was left out of the nutrition is a second `<details>` inside it. The whole recipe is a `<details>` too. Nutrition is a two-column list (names left, numbers right, bold, a `--divider` line between rows) in plain text colour: no colour, bar or icon carries a meaning. Tokens only, in
-`styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`.
+`styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`. The name in full on the page's
+first line and the section after a verdict ([behaviour](behaviour.md#the-name-of-the-dish)):
+`docs/screenshots/dish-name-*`, `docs/screenshots/dish-judged-*`.
 
 # Stock screens
 

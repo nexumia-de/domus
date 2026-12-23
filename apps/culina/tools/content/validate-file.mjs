@@ -14,6 +14,7 @@ import { build } from 'esbuild';
 import { compileSchemas } from '../../packages/app/compile-schemas.mjs';
 import { makeClassics } from '../../packages/app/make-classics.mjs';
 import { noteAmountProblems, stepAmountProblems } from '../../packages/app/step-amounts.mjs';
+import { stepNameProblems } from '../../packages/app/step-names.mjs';
 import { makeSubstitutes } from '../../packages/engine/scripts/make-substitutes.mjs';
 import { makeTechniques } from '../../packages/engine/scripts/make-techniques.mjs';
 
@@ -106,6 +107,16 @@ try {
     for (const f of findings(engine.validateClassic(doc, context))) say(show(f));
     for (const problem of stepAmountProblems(doc)) say(`step ${problem}`);
     for (const problem of noteAmountProblems(doc)) say(`note ${problem}`);
+    const entries = new Map(catalogue.ingredients.map((i) => [i.id, i]));
+    // As the app shows it (displayName in packages/app/src/shared/names.ts).
+    const nameOf = (id, lang) => {
+      const entry = entries.get(id);
+      return (
+        entry?.['x-kitchen']?.[lang] ??
+        (lang === 'de' ? (entry?.names?.de?.name ?? entry?.name) : entry?.name)
+      );
+    };
+    for (const problem of stepNameProblems(doc, nameOf)) say(`step ${problem}`);
     const derived = engine.deriveClassic(doc, { lang: 'en' });
     if (!derived.ok) say(`derive: ${derived.error.code} at ${derived.error.path ?? '-'}`);
     const wanted = engine.wantedLines(doc);

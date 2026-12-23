@@ -1,6 +1,6 @@
 // #/dishes/<id> and #/classic/<id>: one dish, whatever its origin, drawn from one view model
-// (`src/dishes/shown.ts`). Top to bottom: the name with the favourite toggle, the original name
-// where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
+// (`src/dishes/shown.ts`). Top to bottom: the name in full (./dish-name.ts; the header has
+// it cut to two lines, with the favourite toggle), the original name where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
 // version, Edit and the rest; a shipped dish: Keep in my notebook); the characters; the portions
 // (kept in memory per dish, so the cook screen cooks them); the ingredient lines per component
 // and for the dish; for an own dish the role slots with Swap; today's learning point (the first
@@ -58,6 +58,7 @@ import { dishCooklangAction } from './cooklang-action';
 import { dishList } from './dish-list';
 import { favouriteToggle } from './favourite-toggle';
 import { cookedSection } from './dish-cooked';
+import { dishName } from './dish-name';
 import { keepButton } from './classics/finish';
 import { combinationRow, questionsBlock, whyBlock } from './classics/framework-blocks';
 import { pointBlock } from './classics/learning-point';
@@ -134,12 +135,13 @@ const dishPage = (page: DishPage): HTMLElement => {
   const lang = currentLang();
   const { back } = page;
   const favourite = favouriteToggle(page.favourite.origin, page.favourite.id);
-  // The name (and the name in the dish's own language) and the favourite star stand in the header.
+  // The name and the favourite star stand in the header, the name in full on the page's first line.
   const headOf = (title: string): PageHead => ({ title, back, actions: [favourite.button] });
   const setHead = pageHead(headOf(page.title));
   const quiet = el('p', 'muted dish-quiet');
   const original = el('p', 'muted dish-original');
-  card.append(quiet, original, favourite.status);
+  const name = dishName(page.title);
+  card.append(name.element, quiet, original, favourite.status);
   let portions = portionsOf(page.id, page.startPortions);
   card.append(...page.head(() => portions));
 
@@ -176,6 +178,7 @@ const dishPage = (page: DishPage): HTMLElement => {
     }
     const { dish } = shown;
     setHead(headOf(dish.name));
+    name.set(dish.name);
     // The name in the dish's own language, only where it differs from the one shown.
     const differs = dish.originalName !== undefined && dish.originalName !== dish.name;
     original.hidden = !differs;

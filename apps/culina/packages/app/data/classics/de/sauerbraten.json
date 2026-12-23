@@ -228,7 +228,7 @@
         {
           "text": {
             "en": "Beat the meat well and rub it with salt, pepper and allspice.",
-            "de": "Das Fleisch gut klopfen und mit Salz, Pfeffer und Nelkenpfeffer einreiben."
+            "de": "Das Fleisch gut klopfen und mit Salz, Pfeffer und Piment einreiben."
           },
           "action": "season",
           "uses": ["beef", "salt", "pepper", "allspice"]
@@ -244,7 +244,7 @@
         {
           "text": {
             "en": "Pour in boiling water so that the meat is covered by a good half, add the onions, the carrots and the bay leaves, and cover the pot quickly and tightly.",
-            "de": "So viel kochendes Wasser zugießen, dass das Fleisch reichlich zur Hälfte bedeckt ist, Zwiebeln, Möhren und Lorbeerblätter dazugeben und den Topf schnell fest zudecken."
+            "de": "So viel kochendes Wasser zugießen, dass das Fleisch reichlich zur Hälfte bedeckt ist, Zwiebeln, Karotten und Lorbeerblätter dazugeben und den Topf schnell fest zudecken."
           },
           "action": "pour",
           "uses": ["water", "onion", "carrot", "bay"],

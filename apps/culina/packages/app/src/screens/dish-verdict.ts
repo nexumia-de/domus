@@ -1,11 +1,13 @@
 // The verdict after cooking (docs/behaviour.md#verdict-after-cooking): a small prompt with three
 // buttons, "Good" / "Okay" / "Not for me", and an optional one-line note. A tap on a button keeps the
 // verdict with the note as it stands; "Skip" writes nothing. Used at the end of cooking step by
-// step, after "Cooked today" and for changing it on the dish page.
+// step, where Finish has kept the day, and on the dish page (./dish-cooked.ts), where the verdict
+// keeps the day too: how it is kept is the caller's (`give`).
 import { VERDICT_NOTE_MAX, type FavouriteOrigin, type Verdict } from '@culina/engine';
 import { giveVerdict, verdictOf } from '../notebook';
 import { el } from '../shell/el';
 import { strings } from '../strings';
+import type { Result } from '../store/types';
 import { storeText } from './editor/store-text';
 
 const t = strings.dishes;
@@ -29,11 +31,14 @@ let counter = 0;
  * @param id - The id of the dish; for an own dish any of its versions stands for the dish.
  * @param onDone - Called with the sentence to say when a verdict was kept (or the store's reason it
  *   was not), and with undefined when the prompt was skipped.
+ * @param give - Keeps the verdict; the verdict alone unless the caller says otherwise.
  */
 export const verdictPrompt = (
   origin: FavouriteOrigin,
   id: string,
   onDone: (text: string | undefined, kept: boolean) => void,
+  give: (verdict: Verdict, note: string) => Promise<Result> = (verdict, note) =>
+    giveVerdict(origin, id, verdict, note),
 ): HTMLElement => {
   const box = el('section', 'verdict-prompt');
   const heading = el('p', 'verdict-heading', t.verdictHeading);
@@ -53,7 +58,7 @@ export const verdictPrompt = (
   const choose = (verdict: Verdict): void => {
     if (busy) return;
     busy = true;
-    void giveVerdict(origin, id, verdict, field.value).then((done) => {
+    void give(verdict, field.value).then((done) => {
       busy = false;
       if (done.ok) onDone(t.verdictSaved, true);
       else status.textContent = storeText(done.error.code);

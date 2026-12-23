@@ -1039,6 +1039,46 @@ shots.push(
   ],
 );
 
+// The dish page (issue 258): a long name in full on the first screen, and the section after a
+// verdict, with the day it set and the Undo.
+const LONG_NAME = 'classic/cocido-ordinario';
+const judged = async (page) => {
+  await page.locator('.dish-verdict-change').click();
+  await page.locator('.verdict-good').click();
+  await page.locator('.fr-toast-action').waitFor();
+  await page.locator('.dish-cooked').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+};
+const named = (page) => page.locator('.recipe-line').first().waitFor();
+for (const [width, height] of [
+  [360, 720],
+  [1000, 700],
+])
+  for (const scheme of ['light', 'dark'])
+    shots.push(
+      [
+        `dish-name-${width}x${height}-${scheme}.png`,
+        width,
+        height,
+        scheme,
+        LONG_NAME,
+        named,
+        false,
+        false,
+        VQ,
+      ],
+      [
+        `dish-judged-${width}x${height}-${scheme}.png`,
+        width,
+        height,
+        scheme,
+        LONG_NAME,
+        judged,
+        false,
+        false,
+        VQ,
+      ],
+    );
+
 buildApp();
 mkdirSync(out, { recursive: true });
 const server = await serve(distDir);

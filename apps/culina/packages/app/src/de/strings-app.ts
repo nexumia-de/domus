@@ -222,6 +222,9 @@ export const appStringsDe: typeof appStrings = {
     verdictNoteLabel: 'Eine Zeile dazu (optional)',
     verdictSkip: 'Überspringen',
     verdictSaved: 'Gespeichert.',
+    verdictKeptToday: 'Gespeichert und als heute gekocht vermerkt.',
+    verdictKept: 'Urteil gespeichert.',
+    verdictUndone: 'Rückgängig gemacht.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Letztes Mal: ${label}` : `Letztes Mal: ${label} – ${note}`,
     lastNote: (note: string): string => `Letztes Mal: ${note}`,

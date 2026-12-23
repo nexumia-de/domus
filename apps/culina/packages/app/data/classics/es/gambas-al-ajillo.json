@@ -108,7 +108,7 @@
       "steps": [
         {
           "text": {
-            "en": "Pat the prawns dry and sprinkle them with the salt. Cut the garlic into thin slices.",
+            "en": "Pat the shrimp dry and sprinkle them with the salt. Cut the garlic into thin slices.",
             "de": "Die Garnelen trocken tupfen und mit dem Salz bestreuen. Den Knoblauch in dünne Scheiben schneiden."
           },
           "action": "dry",
@@ -129,7 +129,7 @@
         },
         {
           "text": {
-            "en": "Add the prawns in one layer and cook them, turning once, until they are pink all through.",
+            "en": "Add the shrimp in one layer and cook them, turning once, until they are pink all through.",
             "de": "Die Garnelen in einer Lage dazugeben und unter einmaligem Wenden garen, bis sie durchgehend rosa sind."
           },
           "action": "cook",

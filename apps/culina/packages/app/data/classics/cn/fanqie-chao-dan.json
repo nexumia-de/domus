@@ -104,8 +104,8 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the tomatoes into wedges and the scallions into thin rings. Beat the eggs with a quarter of the salt.",
-            "de": "Die Tomaten in Spalten und die Lauchzwiebeln in feine Ringe schneiden. Die Eier mit einem Viertel des Salzes verquirlen."
+            "en": "Cut the tomatoes into wedges and the spring onions into thin rings. Beat the eggs with a quarter of the salt.",
+            "de": "Die Tomaten in Spalten und die Frühlingszwiebeln in feine Ringe schneiden. Die Eier mit einem Viertel des Salzes verquirlen."
           },
           "action": "prepare",
           "uses": ["tomato", "scallion", "egg", "salt"]
@@ -157,8 +157,8 @@
         },
         {
           "text": {
-            "en": "Sprinkle with the scallions and serve with rice.",
-            "de": "Mit den Lauchzwiebeln bestreuen und zu Reis servieren."
+            "en": "Sprinkle with the spring onions and serve with rice.",
+            "de": "Mit den Frühlingszwiebeln bestreuen und zu Reis servieren."
           },
           "action": "sprinkle",
           "uses": ["scallion"]

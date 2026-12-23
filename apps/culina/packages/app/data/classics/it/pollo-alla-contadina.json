@@ -139,7 +139,7 @@
         {
           "text": {
             "en": "Put the chicken on the heat in the lard.",
-            "de": "Das Huhn mit dem Schweinefett in den Topf geben und auf den Herd stellen."
+            "de": "Das Huhn mit dem Schweineschmalz in den Topf geben und auf den Herd stellen."
           },
           "action": "heat",
           "uses": ["chicken", "lard"]

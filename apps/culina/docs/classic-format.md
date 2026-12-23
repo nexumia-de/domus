@@ -484,6 +484,29 @@ they know one piece, vessel or handful ("one clove", "a deep plate full", "a
 piece the size of an egg"); "a pinch", "a little" and "a few leaves" pass, as
 they name no amount.
 
+### One food, one name
+
+Since 2026-12-23 ([issue 258](https://github.com/nexumia-de/domus/issues/258)).
+The list said "Eggplant" and the steps of the same recipe "aubergine". A step
+calls a food what the ingredient list calls it, which is the catalogue's
+[kitchen name](ingredient-catalogue.md#kitchen-names), in both languages: spring
+onions, not scallions; "Karotten", not "Möhren"; "Eigelb", not "Dotter".
+
+- **Shorter is fine**: "the oil" for "Olive oil", "the rice", "the meat".
+- **The kind is fine** where the list has only the general name: "the spaghetti"
+  for "Dried pasta", "die Champignons" for "Pilze"; so is the general word
+  ("das Huhn").
+- **The source's own word** goes into the note beside the line ("Ghee.",
+  "Carnesecca is salted pork belly"), not into the steps.
+- **What the pot holds** has its own name: the broth of a pot-au-feu is no
+  ingredient of it.
+
+`packages/app/step-names.mjs` has the table of second names;
+`test/step-names.test.ts` holds every shipped step to it, and `npm run
+validate:content` says it for one file. It looks only at the foods a step
+`uses` and knows only the words of the table: add a pair when you meet a new one.
+The name of a dish is not a step: "Garlic prawns" stays.
+
 ## What was settled
 
 Where the source is vague, we settle and say so. Every settled thing is an

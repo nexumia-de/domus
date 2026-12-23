@@ -546,6 +546,15 @@
   max-width: var(--content-w);
 }
 
+/* The name in full, the first line of the page. */
+.dish-name {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
 /* What the star is for, one quiet line under the name; and the copy button's long name on one line. */
 .favourite-status {
   margin-block: 0 var(--sp-1);

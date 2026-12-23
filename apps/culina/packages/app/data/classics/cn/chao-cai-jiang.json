@@ -82,7 +82,7 @@
           },
           "note": {
             "en": "Chicken stock; water works too, but the sauce is then thinner in taste.",
-            "de": "Hühnerfond; Wasser geht auch, die Sauce schmeckt dann aber dünner."
+            "de": "Hühnerbrühe; Wasser geht auch, die Sauce schmeckt dann aber dünner."
           }
         },
         {
@@ -101,7 +101,7 @@
         {
           "text": {
             "en": "Stir the cornstarch with about a third of the stock until smooth.",
-            "de": "Die Stärke mit etwa einem Drittel des Fonds glatt rühren."
+            "de": "Die Stärke mit etwa einem Drittel der Brühe glatt rühren."
           },
           "action": "stir",
           "uses": ["cornstarch", "stock"]
@@ -109,7 +109,7 @@
         {
           "text": {
             "en": "Add the rest of the stock, the soy sauce, the oyster sauce, the sugar and the sesame oil and stir until the sugar has dissolved.",
-            "de": "Den übrigen Fond, Sojasauce, Austernsauce, Zucker und Sesamöl zugeben und rühren, bis sich der Zucker gelöst hat."
+            "de": "Die übrige Brühe, Sojasauce, Austernsauce, Zucker und Sesamöl zugeben und rühren, bis sich der Zucker gelöst hat."
           },
           "action": "mix",
           "uses": ["stock", "soy-sauce", "oyster-sauce", "sugar", "sesame-oil"]
