@@ -88,7 +88,9 @@ data of the checks and for tests; it is a separate entry
   group of every native app: a row per space with a check button to show
   it and a button to leave it, and a row **Create a Space** that pushes a
   page onto the preferences dialog (swipe back leaves it; Create sits in
-  the bottom bar, within reach of the thumb).
+  the bottom bar, within reach of the thumb). Choosing another space takes
+  the window's toast away first (`clearToast`): its Undo would work on the
+  space chosen (issue 236).
   [Spaces in the preferences](#spaces-in-the-preferences).
 - **`rows.ts`** (GTK): `editOnTap(row)`.
   [Text fields in a scrolling list](#text-fields-in-a-scrolling-list).
@@ -319,8 +321,8 @@ No phone was used.
   name became "x").
 - `rows.ts` is checked by the package's own interaction check
   (`tooling/interact-rows.mjs`, above); `spaces.ts` by each app's
-  interaction check: create a space against the fake GitHub and leave
-  it ([tooling](tooling.md#broadway)).
+  interaction check: choose another space while a toast offers Undo,
+  create a space against the fake GitHub and leave it ([tooling](tooling.md#broadway)).
 - `src/smoke.ts` (run by each app, [tooling](tooling.md#smoke)): in real
   GJS, the fixed vector, random bytes, the file store, and two folders as
   two devices through sync cycles against the fake of GitHub's API on

@@ -39,6 +39,7 @@ export function showPreferences(ui: Ui, store: Store, setup: CreateDeps): void {
       subtitle: (space) => statusText(t.status, session.status(space.id), ui.now(), true),
       dialog,
       toast: (text) => ui.toast(text),
+      clearToast: ui.clearToast,
       targetClass: 'mixtura-target',
     }),
   );

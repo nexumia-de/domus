@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
-import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
+import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
 
@@ -449,6 +449,18 @@ async function main() {
       leaveFirst: [301, 442],
       confirmShort: [254, 443],
     },
+  });
+
+  // Undo after another space was chosen (issue 236): a thing marked out in the stock.
+  await chooseTakesUndo({
+    dir: seed('choose'),
+    collection: 'stock',
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    open: (s) => s.click(...STOCK_BUTTON),
+    act: (s) => s.click(...FIRST_SWITCH),
+    shot: shotName,
+    check,
+    at: { chooseSecond: [180, 441], undo: UNDO },
   });
 
   // "In season now" on a dish page: the app's clock is fixed by CULINA_TODAY. The burgers (the

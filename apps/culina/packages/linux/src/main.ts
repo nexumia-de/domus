@@ -175,6 +175,7 @@ application.connect('activate', () => {
     },
     window,
     toast: (text, undo) => toasts.toast(withoutPeriod(text), undo),
+    clearToast: toasts.clear,
     keepAwake(reason) {
       const cookie = application.inhibit(window, Gtk.ApplicationInhibitFlags.IDLE, reason);
       // A session without an inhibit service (Broadway) gives 0: there is nothing to undo.

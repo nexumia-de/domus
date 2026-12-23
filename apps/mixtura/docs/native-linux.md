@@ -88,7 +88,8 @@ language); the drinks' and ingredients' names are the built-in data's own
   ingredients as one list in the same order, also those that belong to no
   group (Beer, Salt). A switch writes the stock record of the shown
   space at once and the drinks follow. "Clear all" acts at once with a
-  toast offering Undo.
+  toast offering Undo; choosing another space in the preferences takes
+  the toast away.
 - **Preferences**: style (Follow System, Light, Dark), units (metric,
   US, imperial), the spaces with their status, which one is shown, **Leave** per space
   (asks first; [what it does](../../../packages/gjs/docs/platform.md#spaces-in-the-preferences))
@@ -115,13 +116,13 @@ space; the web app can tick several).
 
 # Build, run, checks
 
-| Command                              | What it does                                                                                                                                                                                                                                    |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build -w @mixtura/linux`    | Builds the engine and the validators, then esbuild makes `dist/de.nexumia.Mixtura.js` (about 0.9 MB with the seed); `gi://` stays imported. The GitHub address is compiled in                                                                   |
-| `gjs -m dist/de.nexumia.Mixtura.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `MIXTURA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                          |
-| `npm test -w @mixtura/linux`         | The session on the real seed and the shared database in memory (13 tests, with the texts); part of `npm run check:mixtura`                                                                                                                      |
-| `npm run smoke -w @mixtura/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost                                                                  |
-| `npm run interact -w @mixtura/linux` | Drives the app through GTK's Broadway backend with Playwright (18 checks, the shared create-and-leave steps of the Spaces group, and a wide screenshot) and checks the data files after each step; `SHOTS=<folder>` keeps a screenshot per step |
+| Command                              | What it does                                                                                                                                                                                                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build -w @mixtura/linux`    | Builds the engine and the validators, then esbuild makes `dist/de.nexumia.Mixtura.js` (about 0.9 MB with the seed); `gi://` stays imported. The GitHub address is compiled in                                                                                                                 |
+| `gjs -m dist/de.nexumia.Mixtura.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `MIXTURA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                        |
+| `npm test -w @mixtura/linux`         | The session on the real seed and the shared database in memory (13 tests, with the texts); part of `npm run check:mixtura`                                                                                                                                                                    |
+| `npm run smoke -w @mixtura/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost                                                                                                                |
+| `npm run interact -w @mixtura/linux` | Drives the app through GTK's Broadway backend with Playwright (18 checks, the shared steps of the Spaces group (choosing another space takes the Undo away, create and leave), and a wide screenshot) and checks the data files after each step; `SHOTS=<folder>` keeps a screenshot per step |
 
 # Releases
 

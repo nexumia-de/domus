@@ -18,6 +18,8 @@ export interface Ui {
   window: any;
   /** A toast at the bottom in place of the one before; `undo` adds its button. */
   toast(text: string, undo?: { label: string; run: () => void }): void;
+  /** Takes the toast away, with its Undo. */
+  clearToast(): void;
   /** A toast about something that is no action of the person; not said while an Undo shows. */
   notice(text: string): void;
 }
