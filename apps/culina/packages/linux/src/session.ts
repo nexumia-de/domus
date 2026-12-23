@@ -26,7 +26,6 @@ import {
   fillingChoices,
   framesNow,
   groupRows,
-  hasStaples,
   createStockSpace,
   dishListView,
   entryOfClassic,
@@ -36,7 +35,6 @@ import {
   matchesFilter,
   monthOf,
   offeredBy,
-  outStapleOf,
   parseCookList,
   parseDishFilter,
   readyKeysOf,
@@ -64,6 +62,7 @@ import {
   type StockUndo,
   type UseUpNow,
 } from '@culina/app/core';
+import { createStaples, type Staples } from './staples';
 
 /** The keys of the preferences file; the style is the app's, the others are the web app's. */
 export const PREFS = {
@@ -115,6 +114,8 @@ export interface SessionOptions {
   /** The day the finder ranks for, `YYYY-MM-DD`. */
   today: () => string;
   now: () => string;
+  /** A new id, for an entry of the shopping list ("It's gone"). */
+  newId: () => string;
   prefs: { get(key: string): string | null; set(key: string, value: string): boolean };
   names: { home: string; unnamed: string };
   adapter: StockSpaceOptions['adapter'];
@@ -190,6 +191,8 @@ export interface Session {
   untick(ingredientId: string): Promise<StockUndo | undefined>;
   /** Takes an untick back. */
   restore(undo: StockUndo): Promise<boolean>;
+  /** "Your staples" of the shown space. */
+  staples: Staples;
   status(): SyncStatus | undefined;
   /** The window came to the front or the connection is back. */
   wake(): void;
@@ -226,8 +229,6 @@ export function createSession(options: SessionOptions): Session {
         noShopping?: Set<string>;
       }
     | undefined;
-  /** An item of the shown space is a staple that is out (`present: false`, `always: true`). */
-  let staplesOut = false;
   /** The entries, made once the catalogue is read (the characters need it). */
   const allEntries = (): DishEntry[] => {
     const now = dishClassics();
@@ -266,12 +267,6 @@ export function createSession(options: SessionOptions): Session {
       new Set(itemsFromRecords(records, resolve).map((item) => item.ref.id)).size,
     onRecords: () => {
       const read = space.state();
-      staplesOut = read.records.some(
-        (record) =>
-          record.deleted !== true &&
-          resolve(record.key) !== undefined &&
-          outStapleOf(record.value) !== undefined,
-      );
       current = {
         phase: content ? read.phase : 'no-content',
         spaces: read.spaces,
@@ -285,6 +280,15 @@ export function createSession(options: SessionOptions): Session {
     ...(options.isOnline ? { isOnline: options.isOnline } : {}),
     ...(options.setTimer ? { setTimer: options.setTimer } : {}),
     ...(options.clearTimer ? { clearTimer: options.clearTimer } : {}),
+  });
+
+  const staples = createStaples({
+    space,
+    catalogue: () => names,
+    stock: () => current.stock,
+    lang,
+    now: options.now,
+    newId: options.newId,
   });
 
   const asFetch = (value: unknown) => () =>
@@ -425,7 +429,7 @@ export function createSession(options: SessionOptions): Session {
         total: view.total,
         ...(useUp === undefined ? {} : { useUp }),
         noStock: list.have && current.stock.length === 0,
-        noStaples: !hasStaples(source) && !staplesOut,
+        noStaples: staples.now().length === 0,
       };
     },
     dish(id) {
@@ -459,6 +463,7 @@ export function createSession(options: SessionOptions): Session {
     async restore(undo) {
       return (await change((records) => restoreEdit(records, undo))).ok;
     },
+    staples,
     status: () => space.status(),
     wake: () => space.wake(),
     stop() {

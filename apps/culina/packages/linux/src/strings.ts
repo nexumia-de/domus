@@ -25,8 +25,12 @@ export interface Texts extends SharedTexts {
     undo: string;
   };
   preferencesText: { spacesIntro: string };
-  /** Under "Without shopping" when no staple is set up: where staples come from. */
-  filter: { staplesWhere: string };
+  /** "Your staples": the row on Stock and what "It's gone" does (the rest is the web app's text). */
+  staples: {
+    count: (n: number, gone: number) => string;
+    gone: string;
+    goneOnDevice: string;
+  };
   failure: SharedTexts['failure'] & { store: string; content: string };
   about: { comments: string; data: string; dataNotice: string };
 }
@@ -63,9 +67,11 @@ export const textsEn: Texts = {
     spacesIntro:
       'A space is a household, or this device alone. Each space has its own stock. A space can be created here; it is shared from the Household app in a browser, and this app joins one by its invitation link.',
   },
-  filter: {
-    staplesWhere:
-      'Staples are set up in the web app under “Your staples” and come here through a shared space',
+  staples: {
+    count: (n, gone) => (gone === 0 ? `${n} set up` : `${n} set up, ${gone} gone`),
+    gone: '“It’s gone” puts a staple on the shopping list; once it is bought there it counts as there again',
+    goneOnDevice:
+      '“It’s gone” takes a staple out until you say it is there again. In a shared space it also goes on the shopping list.',
   },
   failure: {
     ...sharedEn.failure,
@@ -112,9 +118,11 @@ export const textsDe: Texts = {
     spacesIntro:
       'Ein Raum ist ein Haushalt oder dieses Gerät allein. Jeder Raum hat seinen eigenen Vorrat. Ein Raum kann hier angelegt werden; geteilt wird er in der App Haushalt im Browser, und diese App tritt einem über seinen Einladungslink bei.',
   },
-  filter: {
-    staplesWhere:
-      'Der Grundvorrat wird in der Web-App unter „Dein Grundvorrat“ eingerichtet und kommt über einen geteilten Raum hierher',
+  staples: {
+    count: (n, gone) => (gone === 0 ? `${n} eingerichtet` : `${n} eingerichtet, ${gone} alle`),
+    gone: '„Ist alle“ setzt etwas auf die Einkaufsliste; ist es dort gekauft, gilt es wieder als da',
+    goneOnDevice:
+      '„Ist alle“ nimmt etwas heraus, bis du sagst, dass es wieder da ist. In einem geteilten Raum kommt es auch auf die Einkaufsliste.',
   },
   failure: {
     ...sharedDe.failure,

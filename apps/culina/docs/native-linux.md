@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Native Linux app
-description: Cook's Workbench as a GTK 4 and libadwaita app on GJS for Phosh and the desktop (packages/linux, app id de.nexumia.Culina) - what it shares with the web app, which screens it has (Cook, the one list with the switch and the order, since 2026-11-23, in groups, a frame's choice of filling, since 2026-11-24, and "Goes with" and "Cooking now", since 2026-12-22, "What I have", since 2026-12-23) and what version 0.1 leaves out, the ingredient list's alignment, the stock of the shown space, joining a space by invitation link, how it is built, run, released and packaged, what the checks prove and what nobody verified.
+description: Cook's Workbench as a GTK 4 and libadwaita app on GJS for Phosh and the desktop (packages/linux, app id de.nexumia.Culina) - what it shares with the web app, which screens it has (Cook, the one list with the switch and the order, since 2026-11-23, in groups, a frame's choice of filling, since 2026-11-24, and "Goes with" and "Cooking now", since 2026-12-22, "What I have" and "Your staples", since 2026-12-23) and what version 0.1 leaves out, the ingredient list's alignment, the stock of the shown space, joining a space by invitation link, how it is built, run, released and packaged, what the checks prove and what nobody verified.
 tags: [linux, gtk, libadwaita, gjs, phosh, flatpak, native]
 generated: { by: claude-code, at: 2026-11-23 }
 sources:
@@ -156,7 +156,8 @@ dishes, ingredients and notes come in both languages from the data.
   Back and Next are 56 px high in a 1:2 grid in the bottom bar, "Finish"
   on the last step. The screen is kept on while the page is shown
   (`Gtk.Application.inhibit`; nobody saw it work, see below).
-- **Stock** (pushed from Cook, so swiping back returns): the stock of the shown space: what is in stock with a
+- **Stock** (pushed from Cook, so swiping back returns): the stock of the shown space: on top the way to
+  [Your staples](#your-staples), then what else is in stock ("Other things" once there are staples) with a
   switch each, and a search over the ingredient catalogue (all names and
   aliases, in both languages, folded as in the web app). A switch writes
   the shared collection `stock` at once with the web app's own edits
@@ -175,6 +176,38 @@ The accent colour is Beet (`#a02b45`, white on it) set in the app's one
 stylesheet with the shared `accentCss` ([design](design.md),
 [platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
 44 px.
+
+## Your staples
+
+Since 2026-12-23 (issue 143; the owner chose a page like the web app's), as
+the web app's [staples](behaviour.md#stock), with its words, preselection
+and edits (`src/staples.ts` joins them and is tested in Node). Two pages,
+because one writes at once and the other is a draft:
+
+- **Set up your staples** / **Change staples** (`ui/staples-setup-page.ts`),
+  from the row under "Without shopping" while no staple is set up, from
+  Stock, and from the page below: a check row for each of the 31 of the
+  preselection, all ticked on a first visit, later the ones set up. The
+  search in the bottom bar finds other foods of the catalogue, the food
+  itself first (`searchRows`); a tap ticks one, puts it at the top of the list
+  and empties the field. **Save** writes the whole in one change
+  (`staplesEdit`), only what the cook changed since the page opened, goes back and offers one Undo. Leaving without Save
+  changes nothing. Choosing another space starts the draft again.
+- **Your staples** (`ui/staples-page.ts`), from Stock once there are some:
+  each by name with **It's gone** or, when it is out, **It's there again**,
+  each with Undo. A row keeps its place. A staple with an amount or a date is
+  here too (the web app has it among the other things): the native app shows no
+  details.
+
+"It's gone" follows the web app (`markGoneIn`: on the shopping list, then
+out, still a staple; back when bought there) in a shared space. **In a space
+on this device only it writes no list entry** (decided by the agent): every
+native app has files of its own, so no app would show that list and
+"is on the shopping list" would be untrue. The page says so. The web app
+writes the list there too, as Emptio on the same address reads it.
+
+The quiet offer on the web app's Today is not here: the filter's row and Stock
+are the ways to the page.
 
 ## Cook's list
 
@@ -321,11 +354,9 @@ entries are read and kept with the other answers for one stock, day and
 set of dishes (`session.cookView`, `session.dishes`). While no item of the
 space is a staple, there or out (`CookView.noStaples`, the web app's
 `staplesSetUp`), a row under the switches says the web app's line
-"“Without shopping” needs your staples: what you always have." with the
-native note that staples are set up in the web app under "Your staples"
-and come here through a shared space: the native app cannot mark a staple
-itself (its switches write `{ present: true }`; how it should is the
-owner's question in issue 143). The texts are the web
+"“Without shopping” needs your staples: what you always have." and leads
+to the page that [sets them up](#your-staples) (since 2026-12-23, issue
+143). The texts are the web
 app's (`strings.browse`). There is no origin row: every dish here is a
 shipped one (the notebook is not in the native app). When something is
 chosen, **Show all** stands beside the list's title, and in the place of
@@ -482,6 +513,15 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
 `culina-flatpak` (x86_64 and aarch64), `culina-release`.
 
 # What is not checked
+
+- **"Your staples" (2026-12-23, issue 143)** was run in GTK 4.14 and
+  libadwaita 1.5 through Broadway at 360 x 720 in English, light, and German,
+  dark, and at 1000 x 700 (`screenshots/native-staples-*.png`). `npm run interact`
+  (`scripts/interact-staples.mjs`) sets them up from the filter and from
+  Stock and reads Save, Undo, "It's gone" and "It's there again" from the data
+  files, in a space on this device only. The shared space with its list and
+  "back when bought" are proven in Node (`test/staples.test.ts`), not on a
+  screen and not against a real storage. No phone.
 
 - **"Dishes" and the filled "What I have" (2026-12-23, issue 259)** were
   run in GTK 4.14 and libadwaita 1.5 through Broadway at 360 x 720 and

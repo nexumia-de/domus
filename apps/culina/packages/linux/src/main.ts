@@ -115,6 +115,7 @@ application.connect('activate', () => {
     lang,
     today,
     now,
+    newId: () => `u-${crypto.randomUUID()}`,
     prefs,
     names: { home: t.preferences.homeSpace, unnamed: t.preferences.unnamedSpace },
     adapter,

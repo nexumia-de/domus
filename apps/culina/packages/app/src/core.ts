@@ -37,7 +37,7 @@ export { findClassics } from './cook/classic-finder';
 export type { Shipped } from './cook/finder';
 export { useUpWords } from './cook/rows';
 export { readyKeysOf } from './dishes/ready-now';
-export { applyFillings, framesNow, hasStaples, withoutShoppingOf } from './dishes/without-shopping';
+export { applyFillings, framesNow, withoutShoppingOf } from './dishes/without-shopping';
 export type { Filling } from './dishes/fillings';
 export type { WithoutShopping } from './dishes/without-shopping';
 export { useUpFrom, useUpNote } from './dishes/use-up-order';
@@ -76,11 +76,14 @@ export {
   shippedDishKey,
 } from './shared-list/lines';
 export type { ClassicLinesInput } from './shared-list/lines';
+export { goneListing } from './shared-list/gone';
 export { itemsFromRecords } from './shared-stock/items';
 export type { ResolveKey } from './shared-stock/items';
-export { restoreEdit, saveEdit, tickEdit, untickEdit } from './shared-stock/edits';
+export { goneEdit, restoreEdit, saveEdit, tickEdit, untickEdit } from './shared-stock/edits';
 export type { Decision, StockUndo, SyncRecord } from './shared-stock/edits';
-export { STOCK, outStapleOf } from './shared-stock/value';
+export { markGoneIn } from './shared-stock/mark-gone';
+export { restoreStaplesEdit, staplesEdit } from './shared-stock/staples-edit';
+export { STOCK } from './shared-stock/value';
 export { displayName, matchesAnyName } from './shared/names';
 export { strings, stringsDe, stringsEn } from './strings';
 export type { Strings } from './strings';
@@ -111,7 +114,7 @@ export type { LoadedPairings } from './pairing/load';
 export type { PairingLine, PairingNames, PairingRow } from './pairing/view';
 export { GOES_WITH_ROWS, goesWith, pairingLinesOf } from './pairing/goes-with';
 export type { GoesWith } from './pairing/goes-with';
-export { PAGE as COOKING_PAGE, offeredIngredients, rankPan } from './cooking/view';
+export { PAGE as COOKING_PAGE, offeredIngredients, rankPan, searchRows } from './cooking/view';
 export type { CookingRow, Offered as OfferedIngredients, Ranking } from './cooking/view';
 export {
   SECTIONS,
@@ -133,5 +136,8 @@ export type { StageText } from './stage/view';
 export { knownWithoutMeatAndFish, tasteView } from './taste/view';
 export type { TasteNeed, TasteView } from './taste/view';
 export { needText, needsSummary } from './taste/words';
-export { stapleIds } from './stock/staples';
+// "Your staples" (issue 143): the preselection, which are set up and which are out.
+export { STAPLES, initialStaples, listedStaples, stapleIds } from './stock/staples';
+export { outStaples } from './stock/gone-staples';
+export type { OutStaple } from './stock/gone-staples';
 export { belowOf } from './characters/classes';

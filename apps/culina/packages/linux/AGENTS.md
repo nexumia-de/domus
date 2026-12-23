@@ -32,7 +32,8 @@ too; the toolkit's GTK rules above apply to this package only.
   ([Culina](../../AGENTS.md)).
 - **Stock is switches**: a switch writes the stock record of the shown
   space at once with the web app's edits (`tickEdit`, `untickEdit`); the
-  fields of other apps in a record are kept.
+  fields of other apps in a record are kept. Setting up the staples is a
+  draft with check boxes and one Save (`src/staples.ts`).
 - **Own accent colour** (Beet) only through `@define-color` and
   `--accent-*` in the stylesheet in `src/main.ts`
   ([design](../../docs/design.md)); controls a finger taps are at least

@@ -74,7 +74,8 @@ export const untickEdit = (records: readonly SyncRecord[], key: string): Decisio
 
 /**
  * "It's gone": a staple that is there goes out and stays a staple (`present: false`, `always:
- * true`, `goneAt`); its amount and dates go, as with an untick. `missing` when the thing is no
+ * true`, `goneAt`); its amount, dates and batches go, as with an untick, whichever batch says "always
+ * there". `missing` when the thing is no
  * staple that is there now (another device was first, or it was unticked meanwhile).
  */
 export const goneEdit = (
@@ -83,7 +84,7 @@ export const goneEdit = (
   goneAt: string,
 ): Decision<StockUndo> => {
   const before = liveValue(records, key);
-  if (!isStockValue(before) || !before.present || before.always !== true) {
+  if (!detailsOf(before).some((detail) => detail.always === true)) {
     return { edit: NOTHING, missing: true };
   }
   return { edit: put(key, goneValue(before, goneAt)), outcome: { key, before } };
