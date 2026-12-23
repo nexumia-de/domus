@@ -255,6 +255,45 @@ describe('it is gone', () => {
     expect(listStock()).toHaveLength(1);
   });
 
+  test('another space chosen before Undo: both go back in the space of the staple', async () => {
+    const { shared } = await setUp();
+    const home = usedId();
+    const cabin = { id: 'c'.repeat(32), secret: 's', name: 'Cabin', storage: { type: 'device' } };
+    await shared.putSpace(cabin as never);
+    await state.stockSpace?.load();
+    const gone = worked(await markGone(CARROT, goneListing));
+    await state.stockSpace?.choose(cabin.id);
+    expect(usedId()).toBe(cabin.id);
+    expect((await gone.undo()).ok).toBe(true);
+    expect(await liveStock(shared, cabin.id)).toEqual({});
+    expect(await liveStock(shared, home)).toEqual({ carrot: { present: true, always: true } });
+    const list = (await shared.readCollection(home, LIST)).records;
+    expect(list.filter((r) => r.deleted !== true)).toEqual([]);
+  });
+
+  test('another space chosen while the entry is written: the staple goes out where the entry is', async () => {
+    const mem = createMemoryStore();
+    const cabin = { id: 'c'.repeat(32), secret: 's', name: 'Cabin', storage: { type: 'device' } };
+    let choosing = false;
+    const shared: Store = {
+      ...mem,
+      changeRecords: async (id, name, fn) => {
+        const done = await mem.changeRecords(id, name, fn);
+        if (choosing && name === LIST) await state.stockSpace?.choose(cabin.id);
+        return done;
+      },
+    };
+    await setUp({ shared });
+    const home = usedId();
+    await mem.putSpace(cabin as never);
+    await state.stockSpace?.load();
+    choosing = true;
+    expect((await markGone(CARROT, goneListing)).ok).toBe(true);
+    expect(usedId()).toBe(cabin.id);
+    expect(await liveStock(mem, cabin.id)).toEqual({});
+    expect(await liveStock(mem, home)).toMatchObject({ carrot: { present: false, always: true } });
+  });
+
   test('Undo leaves an entry that was bought in the meantime', async () => {
     const { shared } = await setUp();
     const gone = worked(await markGone(CARROT, goneListing));

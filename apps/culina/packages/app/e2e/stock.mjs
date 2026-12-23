@@ -10,6 +10,7 @@ import { overflow, smallTargets } from './measure.mjs';
 import { rowNamed } from './catalogue-helpers.mjs';
 import { seed } from './seed.mjs';
 import { controlled } from './smoke.mjs';
+import { undoSpace } from './stock-undo-space.mjs';
 
 const NOW = '2026-11-18T08:00:00Z';
 const EGG = rowNamed('Egg, whole, fresh');
@@ -488,6 +489,7 @@ export const stock = async (browser, server) => {
     ...(await detail(browser, origin)),
     ...(await remaining(browser, origin)),
     ...(await shared(browser, origin)),
+    ...(await undoSpace(browser, origin)),
     ...(await offline(browser, origin)),
   ];
   check(
