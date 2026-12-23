@@ -13,6 +13,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { columnSteps } from './interact-columns.mjs';
 import { frameSteps } from './interact-frame.mjs';
 import { staplesSteps } from './interact-staples.mjs';
 
@@ -476,6 +477,9 @@ async function main() {
     pageOf,
     isOn: async (s, x, y) => isBeet(await pixelAt(s, x, y)),
   });
+
+  // The names of the ingredients in one column on every dish page (issue 174).
+  await columnSteps({ dir: join(root, 'columns'), check });
 
   // "Your staples" (issue 143) on a device that has nothing yet.
   {

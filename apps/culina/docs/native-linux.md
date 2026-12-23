@@ -407,6 +407,13 @@ corrected to an open question; here the column is natural (an empty label
 in the size group), so it was chosen. To follow the web instead, drop the
 empty cell in `src/ui/lines.ts`: one line.
 
+**A long amount is broken into lines by the app** (since 2026-12-23, issue
+174; `src/amount-lines.ts`): at most 12 characters a line, a number stays
+with its unit and brackets stay whole, so "¼ tsp" stands over "(0.6 ml)".
+A label that wraps by itself may be given less than its natural width, row
+by row, and then its name left the column; how often depended on the GTK
+version. A label with its own line breaks has one width.
+
 ## One sentence without its period
 
 The web app's texts and the content write sentences with a period; on a
@@ -479,7 +486,7 @@ On purpose, for the first release:
 | `gjs -m dist/de.nexumia.Culina.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `CULINA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs <folder> [en\|de] [staples]`; `staples` marks salt, pepper, flour, sugar, eggs and butter as always there, for "Without shopping")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `npm test -w @culina/linux`         | The session on the real content and the shared database in memory (the filter, Cook's switch and order against the web app's `readyKeysOf` and `useUpFrom`, a `bestBefore` the web app wrote, the kept choices, the day the answers are kept for, Cook's groups, a frame as it is cooked and its choice of filling with the step set back, "Without shopping" against the web app's `withoutShoppingOf` with staples, ticks only, a staple that is out and a frame's filling), the filter's choices and words, the group headings, the texts, and "Goes with", "What I have" and "Cooking now" on the shipped files (the common foods, the pan as the web app's draft, the ranking before and after the flavour data against the web app's `rankPan` and `goesWith`, the search, "Without meat and fish" with a control, when to add, what the pan may still need, a damaged data file, a catalogue read after start; `test/cooking-now.test.ts`) ; part of `npm run check:culina` |
 | `npm run smoke -w @culina/linux`    | In real GJS: the fixed vector, random bytes, the file store and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost (17 checks)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step ("Goes with", "What I have" and "Cooking now" among them, the shared steps of the Spaces group (3 for choosing another space while a toast offers Undo, 10 to create and leave) and three at 1000 x 700; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `npm run interact -w @culina/linux` | Drives the app through GTK's Broadway backend with Playwright and checks the data files after each step ("Goes with", "What I have" and "Cooking now" among them, the shared steps of the Spaces group (3 for choosing another space while a toast offers Undo, 10 to create and leave) and three at 1000 x 700, and where the ingredient names of every dish page start; screenshots at 360 x 720 and 1000 x 700 to look at); `SHOTS=<folder>` keeps a screenshot per step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 # Releases
 
@@ -531,6 +538,15 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
 
 # What is not checked
 
+- **The column of the ingredient names (2026-12-23, issue 174)** was
+  measured in GTK 4.14 and libadwaita 1.5 through Broadway:
+  `npm run interact` (`scripts/interact-columns.mjs`,
+  `src/columns-check.ts`) opens the app's page of every shipped dish and
+  reads from the widgets where each name starts, at 360 x 720 in English
+  for two and in German for three portions and at 1000 x 700 in English.
+  The step lists while cooking use the same rows and are not measured. No
+  phone, no larger text size, not the GTK of the Flatpak
+  (`screenshots/native-amount-column-*.png`).
 - **What a frame says (2026-12-23, issue 153)** was run in GTK 4.14 and
   libadwaita 1.5 through Broadway at 360 x 720 in English, light, and
   German, dark, and at 1000 x 700 (`screenshots/native-frame-*.png`).
