@@ -1,7 +1,7 @@
 // Finds the amounts a step's text or the note beside an ingredient fixes: "the 450 ml of water",
 // "4 portions", "the ten egg yolks", "about 600 g" beside 5 tomatoes. The ingredient list follows
 // the portions and the text does not, so such a number is right at the recipe's own number of
-// persons only (docs/classic-format.md, "No amount in a step or a note"). What stays right at every
+// persons only (docs/classic-format.md, "No amount in a step"). What stays right at every
 // number of persons is let through: times, temperatures, lengths, shares ("half of the butter") and
 // what is said per person, per piece or per litre. Pure; the test of every shipped step and note
 // and `npm run validate:content` both use it.
