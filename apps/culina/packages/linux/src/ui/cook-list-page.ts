@@ -1,4 +1,5 @@
-// Cook, the first page (the web app's Cook screen, apps/culina/docs/decisions/cook-screen.md):
+// Cook, the first page (the web app's Cook screen, apps/culina/docs/decisions/cook-screen.md), titled
+// "Dishes" as the web app's page of this list is: today's ideas are not here (issue 259):
 // every dish in one list under the one filter "what you feel like", with the switch "Only with what
 // I have" (the finder's judgement for complete dishes) and the order "By name" or "Use up first"
 // (the dishes that use a stock item with a use-by date first, in the engine's ranking). Which dishes
@@ -32,7 +33,7 @@ const ORDERS: readonly CookList['order'][] = ['name', 'use-up'];
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function cookListPage(ui: Ui, menu: any): Page {
   const { session, t, s } = ui;
-  const head = titled(s.cook.title);
+  const head = titled(s.cook.listTitle);
   head.header.pack_end(
     new Gtk.MenuButton({
       icon_name: 'open-menu-symbolic',
@@ -46,12 +47,21 @@ export function cookListPage(ui: Ui, menu: any): Page {
   view.add_top_bar(head.header);
   const openStock = (): void => ui.push(stockPage(ui));
   const bar = new Gtk.Box({ spacing: 6, css_classes: ['toolbar'] });
-  // "What I have" first, as on the web it stands before the stock; the stock stays the suggested
-  // action.
-  bar.append(barButton(s.cooking.have.title, false, () => ui.push(cookingNowPage(ui, 'have'))));
-  bar.append(barButton(s.cook.tabStock, true, openStock));
+  // "What I have" first, as on the web it stands before the stock, and the suggested action: it is
+  // the daily way to a dish, which does without the stock (issue 259).
+  const haveButton = barButton(s.cooking.have.title, true, () =>
+    ui.push(cookingNowPage(ui, 'have')),
+  );
+  const stockButton = barButton(s.cook.tabStock, false, openStock);
+  bar.append(haveButton);
+  bar.append(stockButton);
+  /** The stock is the suggested action only while the list is empty for want of it. */
+  const suggestStock = (stock: boolean): void => {
+    (stock ? haveButton : stockButton).remove_css_class('suggested-action');
+    (stock ? stockButton : haveButton).add_css_class('suggested-action');
+  };
   view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
-  const page = new Adw.NavigationPage({ title: s.cook.title, tag: 'cook', child: view });
+  const page = new Adw.NavigationPage({ title: s.cook.listTitle, tag: 'cook', child: view });
 
   let shown = '';
   let filterRow: DishFilterRow | undefined;
@@ -173,10 +183,12 @@ export function cookListPage(ui: Ui, menu: any): Page {
     const noDates = useUpNote(cook.useUp) === 'no-dates';
     if (noDates) note.append(text(s.cook.useUpNoDates, 'dimmed'));
     note.set_visible(noDates);
+    suggestStock(cook.noStock);
     if (cook.noStock) {
       // "Only with what I have" with nothing ticked: why the list is empty, not an empty list.
-      // The way to tick is the bar's "Stock" right below; a second button for it here
-      // was one too many (issue 103).
+      // The way to tick is the bar's "Stock" right below, the filled button meanwhile (what is
+      // ticked in "What I have" does not fill this list); a second button for it here was one too
+      // many (issue 103).
       const none = statusPage({
         title: s.cook.emptyNothingTicked,
         icon_name: 'edit-find-symbolic',

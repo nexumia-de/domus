@@ -120,15 +120,23 @@ const changedSince = async (s, earlier, name) => {
 const isBeet = isNear('#a02b45');
 /**
  * The page on the screen, read off its bottom bar at three places: "Cook step by step" fills it on
- * a dish, Next its right two thirds on a step, "Stock" its right half on Cook; the search field of
- * "Cooking now" and the stock has no accent. A click that missed leaves another page's bar, so a
- * step that names a page cannot pass on the wrong one. `x0` and `y` are for a wider window.
+ * a dish, Next its right two thirds on a step, "What I have" its left half on Cook, "Stock" its right
+ * half on Cook when the list is empty for want of a stock (issue 259); the search field of "Cooking now" and the stock has no accent. A click
+ * that missed leaves another page's bar, so a step that names a page cannot pass on the wrong one.
+ * `x0` and `y` are for a wider window.
  */
 const pageOf = async (s, x0 = 0, y = 700) => {
   await s.shot();
   const bar = [];
   for (const x of [30, 160, 330]) bar.push(isBeet(await pixelAt(s, x0 + x, y)) ? 'x' : '-');
-  return { xxx: 'dish', '-xx': 'step', '--x': 'cook', '---': 'search' }[bar.join('')] ?? 'unknown';
+  const pages = {
+    xxx: 'dish',
+    '-xx': 'step',
+    'xx-': 'cook',
+    '--x': 'cook without stock',
+    '---': 'search',
+  };
+  return pages[bar.join('')] ?? 'unknown';
 };
 /** A line of the app's own log that names a defect (JS errors, GTK criticals). */
 const defects = (s) =>
@@ -163,7 +171,10 @@ async function main() {
         (await changedSince(s, start, '02-filter-closed')) < 0.002,
         'and closes again to the list as it was',
       );
-      check((await pageOf(s)) === 'cook', 'the bottom bar is read as Cook’s');
+      check(
+        (await pageOf(s)) === 'cook',
+        'the bottom bar is read as Cook’s: What I have is the filled button, not Stock',
+      );
       await s.click(...BURGERS);
       const dish = shotName('03-dish');
       check(
@@ -428,6 +439,15 @@ async function main() {
         (await changedSince(s, start, '21-empty-have')) > 0.1,
         'without stock the switch shows an explanation, not an empty list',
       );
+      check(
+        (await pageOf(s)) === 'cook without stock',
+        'and Stock is the filled button, the way out of it',
+      );
+      await s.click(...HAVE_SWITCH);
+      await sleep(600);
+      check((await pageOf(s)) === 'cook', 'the switch off: What I have is the filled button again');
+      await s.click(...HAVE_SWITCH);
+      await sleep(600);
       // The bar's "Stock" is the one way to tick from here (issue 103). The stock page changes
       // about 0.10 of the compared area (the explanation and the card go, the bar button's
       // top rows become the search field); 0.11 while the button was a taller pill.

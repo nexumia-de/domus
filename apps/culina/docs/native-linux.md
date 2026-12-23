@@ -73,7 +73,11 @@ pushed, so swiping back works. Texts are English and German. The names of
 dishes, ingredients and notes come in both languages from the data.
 
 - **Cook** (German "Kochen"; since 2026-11-23, issue 44, as the web app's
-  Cook screen, [decision](decisions/cook-screen.md)): the first page.
+  Cook screen, [decision](decisions/cook-screen.md)): the first page,
+  titled **Dishes** (German "Gerichte") since 2026-12-23, issue 259: the
+  web app's title of the page with this list (`strings.cook.listTitle`).
+  **Today** stays the web app's name of the page with today's ideas, which
+  are not here.
   Every dish in one list (the number of dishes is the title above it), by
   name in the web app's groups (since 2026-11-24, see
   [Cook's list](#cooks-list)), each with its course, its cuisine and
@@ -81,7 +85,10 @@ dishes, ingredients and notes come in both languages from the data.
   like** (see [the filter](#the-filter-over-the-dishes)), a switch row
   **Only with what I have** and a combo row **Order** (**By name**, **Use
   up first**); see [Cook's list](#cooks-list). The bottom bar has
-  **What I have** (since 2026-12-23, issue 228; Cooking now before) and **Stock**. The header's subtitle is the shown space and its
+  **What I have** (since 2026-12-23, issue 228; Cooking now before), the
+  filled button since issue 259, and **Stock**, the inventory the daily
+  way to a dish does without, a plain one; only while the list is empty
+  because nothing is ticked in the stock is Stock the filled one. The header's subtitle is the shown space and its
   sync status. Start and **What can I cook** are gone; the cuisine is the
   way to one country.
 - **Dish**: the name, the original name, a portions stepper (minus and
@@ -476,6 +483,12 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
 
 # What is not checked
 
+- **"Dishes" and the filled "What I have" (2026-12-23, issue 259)** were
+  run in GTK 4.14 and libadwaita 1.5 through Broadway at 360 x 720 and
+  1000 x 700, light and dark, in English, and in German at 360 x 720
+  (`screenshots/native-dishes-*.png`). `npm run interact` reads off the
+  bar's colour which of the two buttons is filled; the title is only looked
+  at in the screenshots, no check reads it.
 - **"What I have" (2026-12-23, issue 228)** was run in GTK 4.14 and
   libadwaita 1.5 through Broadway, at 360 x 720 in English and German and at
   1000 x 700 (`screenshots/native-what-i-have-*.png`). `npm run interact`
