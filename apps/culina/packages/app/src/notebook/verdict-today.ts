@@ -1,6 +1,7 @@
 // A verdict given on a dish's page says that the dish was cooked: it keeps the verdict and today as
 // the day (docs/behaviour.md#verdict-after-cooking), and gives one Undo for what it wrote. Both or
-// neither: when the store refuses the verdict, the day goes back to what it was.
+// neither: when the store refuses the verdict, the day goes back to what it was; when it refuses to
+// take the day back in an Undo, the verdict given stays too.
 import { cookedId, verdictId, type FavouriteOrigin, type Verdict } from '@culina/engine';
 import { fail, type Result } from '../store/types';
 import { clearCooked, dishKey, markCooked, restoreCooked } from './cooked';
@@ -11,7 +12,10 @@ import { clearVerdict, giveVerdict, restoreVerdict } from './verdicts';
 export interface VerdictToday {
   /** False when the dish was marked for today already: the day was not written again. */
   marked: boolean;
-  /** Takes back the verdict and, when it was written with it, the day: both as they were before. */
+  /**
+   * Takes back the verdict and, when it was written with it, the day: both as they were before, or,
+   * with the store's reason, neither.
+   */
   undo: () => Promise<Result>;
 }
 
@@ -44,6 +48,7 @@ export const giveVerdictToday = async (
     await dayBack();
     return given;
   }
+  const verdictGiven = state.verdicts.find((v) => v.id === verdictId(origin, dish));
   return {
     ok: true,
     marked,
@@ -52,7 +57,10 @@ export const giveVerdictToday = async (
         verdictBefore === undefined
           ? await clearVerdict(origin, id)
           : await restoreVerdict(verdictBefore);
-      return back.ok ? dayBack() : back;
+      if (!back.ok) return back;
+      const day = await dayBack();
+      if (!day.ok && verdictGiven !== undefined) await restoreVerdict(verdictGiven);
+      return day;
     },
   };
 };

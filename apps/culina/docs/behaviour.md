@@ -1473,7 +1473,10 @@ dish, own or shipped, frames included: the latest verdict and note only
   and the day go back to what they were before. The focus goes to the verdict's
   line, after Undo to the status line ("Undone."). Anything else done in the
   section takes the Undo away. Both or neither: when the store refuses the
-  verdict, the day goes back (`src/notebook/verdict-today.ts`). At the end of
+  verdict, the day goes back, and when it refuses the day in an Undo, the
+  verdict stays (`src/notebook/verdict-today.ts`). When the page is drawn anew
+  under the toast (the stock is read again when the page comes to the front), it follows the Undo and a
+  toast says "Undone." At the end of
   cooking the verdict keeps no day of its own: Finish has kept it, and a verdict
   after midnight does not move it.
 - **Shown as one quiet line** on the dish page, own or shipped: "Last time:

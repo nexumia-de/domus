@@ -112,6 +112,36 @@ describe('a store that refuses', () => {
     expect(cookedOn('own', OWN)).toBe(before);
   });
 
+  test.each([
+    ['no day before', false],
+    ['a day before', true],
+  ])('the day, in an Undo: the verdict given stays too (%s)', async (_name, marked) => {
+    const clock = await start();
+    if (marked) {
+      await markCooked('own', OWN);
+      await giveVerdict('own', OWN, 'okay', 'too dry');
+    }
+    const before = [cookedOn('own', OWN), verdictOf('own', OWN)];
+    clock.now = '2026-12-23T12:00:00.000Z';
+    const done = await kept('own', OWN, 'good');
+    const real = must(state.store);
+    const refused = { ok: false, error: { code: 'quota-exceeded' } } as const;
+    state.store = {
+      ...real,
+      put: (kind, record) =>
+        kind === 'cooked' ? Promise.resolve(refused) : real.put(kind, record),
+      remove: (kind, id) => (kind === 'cooked' ? Promise.resolve(refused) : real.remove(kind, id)),
+    } as Store;
+    const back = await done.undo();
+    state.store = real;
+    expect(back.ok === false && back.error.code).toBe('quota-exceeded');
+    expect(cookedOn('own', OWN)).toBe('2026-12-23');
+    expect(verdictOf('own', OWN)).toEqual({ verdict: 'good' });
+    // The way back is still there once the store writes again.
+    expect((await done.undo()).ok).toBe(true);
+    expect([cookedOn('own', OWN), verdictOf('own', OWN)]).toEqual(before);
+  });
+
   test('a dish that is not there gets neither', async () => {
     await start();
     const done = await giveVerdictToday('own', 'u-nothing', 'good');

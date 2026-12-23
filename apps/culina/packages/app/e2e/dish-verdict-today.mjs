@@ -3,7 +3,9 @@
 // never marked sets both lines and writes one record of each kind; one Undo takes back both, with
 // the focus on the sentence that says so; a dish cooked on an earlier day gets its earlier day and
 // verdict back; a dish marked with "Cooked today" is not marked twice and keeps the day after Undo;
-// another action takes the Undo away. The day is the device's (New York late in the evening, Berlin
+// another action takes the Undo away; an action tapped while the verdict is written does nothing, a
+// verdict tapped while an Undo runs waits for it; the page drawn anew under the toast follows its
+// Undo. The day is the device's (New York late in the evening, Berlin
 // after midnight, where the UTC day differs).
 // What it does not prove: a real phone's clock, a screen reader reading the toast, two tabs.
 import { check, watch } from './harness.mjs';
@@ -25,6 +27,7 @@ const TEXT = {
     undone: 'Undone.',
     today: 'Cooked today',
     remove: 'Remove the verdict',
+    clear: 'Clear the date',
     zone: 'America/New_York',
     // 23:30 on 23 Dec and 20:00 on 24 Dec in New York.
     first: ['2026-12-24T04:30:00Z', '2026-12-23', 'Last cooked: 23 Dec 2026'],
@@ -45,6 +48,7 @@ const TEXT = {
     undone: 'Rückgängig gemacht.',
     today: 'Heute gekocht',
     remove: 'Urteil entfernen',
+    clear: 'Datum entfernen',
     zone: 'Europe/Berlin',
     // 00:30 on 24 Dec and 00:30 on 25 Dec in Berlin.
     first: ['2026-12-23T23:30:00Z', '2026-12-24', 'Zuletzt gekocht: 24.12.2026'],
@@ -84,11 +88,9 @@ export const dishVerdictToday = async (browser, server) => {
     };
     const undo = async () => {
       await button(t.undo).click();
-      await page.waitForFunction(
-        (want) => document.activeElement?.textContent === want,
-        t.undone,
-        { timeout: 5000 },
-      );
+      await page.waitForFunction((want) => document.activeElement?.textContent === want, t.undone, {
+        timeout: 5000,
+      });
     };
     const same = (got, want) => JSON.stringify(got) === JSON.stringify(want);
 
@@ -143,7 +145,10 @@ export const dishVerdictToday = async (browser, server) => {
     await button(t.today).click();
     await button(t.okay).click();
     await toast.waitFor();
-    check((await toast.innerText()) === t.only, `${label}: marked before, only the verdict is said`);
+    check(
+      (await toast.innerText()) === t.only,
+      `${label}: marked before, only the verdict is said`,
+    );
     await undo();
     check(
       same(await lines(), [secondLine, t.lastGood]) &&
@@ -162,6 +167,55 @@ export const dishVerdictToday = async (browser, server) => {
       same(await lines(), [secondLine, t.noVerdict]) &&
         (await page.locator('.fr-toast-action').count()) === 0,
       `${label}: "${t.remove}" ends the Undo (${await lines()})`,
+    );
+
+    // Two taps in one go, before the first is written.
+    const both = (...names) =>
+      page.evaluate((wanted) => {
+        const buttons = wanted.map((name) =>
+          [...document.querySelectorAll('button')].find((b) => b.textContent === name),
+        );
+        for (const node of buttons) node.click();
+      }, names);
+    await go(firstNow);
+    await button(t.today).click();
+    await button(t.okay).click();
+    await toast.waitFor();
+    await go(secondNow);
+    await button(t.change).click();
+    await both(t.good, t.clear);
+    await toast.waitFor();
+    check(
+      same(await lines(), [secondLine, t.lastGood]) && (await toast.innerText()) === t.both,
+      `${label}: "${t.clear}" while the verdict is written does nothing (${await lines()})`,
+    );
+    await button(t.change).click();
+    await both(t.undo, t.good);
+    await page.waitForFunction(
+      (want) => document.querySelector('.dish-verdict-line')?.textContent === want,
+      t.lastGood,
+    );
+    await toast.waitFor();
+    check(
+      same(await lines(), [secondLine, t.lastGood]) && (await toast.innerText()) === t.both,
+      `${label}: a verdict tapped while the Undo runs comes after it (${await lines()})`,
+    );
+
+    // The stock, read again when the page comes to the front, draws it anew; toast and Undo stay.
+    await page.locator('.dish-cooked').evaluate((node) => node.setAttribute('data-before', ''));
+    await page.evaluate(() =>
+      globalThis.__culinaStock.add([{ ref: { kind: 'ingredient', id: 'fdc-169228' } }]),
+    );
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.locator('.dish-cooked[data-before]').waitFor({ state: 'detached' });
+    await button(t.undo).click();
+    await page.waitForFunction(
+      (want) => document.querySelector('.fr-toast-text')?.textContent === want,
+      t.undone,
+    );
+    check(
+      same(await lines(), [firstLine, t.lastOkay]),
+      `${label}: the page drawn anew under the toast follows the Undo (${await lines()})`,
     );
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();

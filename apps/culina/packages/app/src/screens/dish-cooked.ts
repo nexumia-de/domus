@@ -3,9 +3,20 @@
 // the date". The day is the dish's (its family's), whichever version is on screen. After either
 // action the box is drawn again and the status line, which says what was done, takes the focus.
 // A verdict given here keeps today as the day too; a toast says so and its Undo takes back both.
-// The verdict's line then takes the focus, since the toast is read out by itself.
-import type { FavouriteOrigin } from '@culina/engine';
-import { clearCooked, clearVerdict, cookedOn, giveVerdictToday, markCooked } from '../notebook';
+// The verdict's line then takes the focus, since the toast is read out by itself. One write at a
+// time: a verdict tapped while another action runs waits for it, an action tapped meanwhile does
+// nothing. The page can be drawn anew under the toast (the stock read again); its Undo
+// then runs from the section that is gone, and the one on screen follows the notebook.
+import type { FavouriteOrigin, Verdict } from '@culina/engine';
+import {
+  clearCooked,
+  clearVerdict,
+  cookedOn,
+  giveVerdictToday,
+  markCooked,
+  onCookedChange,
+  onVerdictChange,
+} from '../notebook';
 import type { VerdictToday } from '../notebook';
 import { formatDate } from '../shared/locale';
 import { el } from '../shell/el';
@@ -19,19 +30,29 @@ const t = strings.dishes;
 export const cookedSection = (origin: FavouriteOrigin, dishId: string): HTMLElement => {
   const box = el('section', 'dish-cooked');
   let message: string | undefined;
-  let busy = false;
+  /** The write that runs now; settled when what it wrote is on screen. */
+  let running: Promise<void> | undefined;
   let asking = false;
 
   const act = (work: () => Promise<{ ok: boolean; text: string }>): void => {
-    if (busy) return;
-    busy = true;
+    if (running !== undefined) return;
     // An Undo of an earlier verdict would take back what is done now.
     clearToast();
-    void work().then((done) => {
-      busy = false;
+    running = work().then((done) => {
+      running = undefined;
       message = done.text;
       draw('status');
     });
+  };
+
+  const give = async (verdict: Verdict, note: string): ReturnType<typeof giveVerdictToday> => {
+    while (running !== undefined) await running;
+    clearToast();
+    const giving = giveVerdictToday(origin, dishId, verdict, note);
+    running = giving.then(() => {
+      running = undefined;
+    });
+    return giving;
   };
 
   /** Says that the verdict is kept, and the day when it came with it; Undo takes back what was written. */
@@ -42,9 +63,10 @@ export const cookedSection = (origin: FavouriteOrigin, dishId: string): HTMLElem
         act(async () => {
           asking = false;
           const back = await given.undo();
-          return back.ok
-            ? { ok: true, text: t.verdictUndone }
-            : { ok: false, text: storeText(back.error.code) };
+          const text = back.ok ? t.verdictUndone : storeText(back.error.code);
+          // Drawn anew since: this section's status line is not on screen, so a toast says it.
+          if (!box.isConnected) showToast(text);
+          return { ok: back.ok, text };
         }),
     });
 
@@ -100,7 +122,7 @@ export const cookedSection = (origin: FavouriteOrigin, dishId: string): HTMLElem
             if (given !== undefined) offerUndo(given);
           },
           async (choice, note) => {
-            const done = await giveVerdictToday(origin, dishId, choice, note);
+            const done = await give(choice, note);
             if (done.ok) given = done;
             return done;
           },
@@ -142,6 +164,16 @@ export const cookedSection = (origin: FavouriteOrigin, dishId: string): HTMLElem
     if (focus === 'status') status.focus();
     if (focus === 'verdict') box.querySelector<HTMLElement>('.dish-verdict-line')?.focus();
   }
+
+  // What this section writes it draws itself; the rest is an Undo of a section drawn before.
+  const follow = (): void => {
+    if (!box.isConnected) stops.forEach((stop) => stop());
+    else if (running === undefined) {
+      asking = false;
+      draw();
+    }
+  };
+  const stops = [onCookedChange(follow), onVerdictChange(follow)];
 
   draw();
   return box;

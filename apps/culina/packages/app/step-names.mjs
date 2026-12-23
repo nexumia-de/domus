@@ -29,7 +29,7 @@ export const SECOND_NAMES = {
     { second: word('ghee'), list: /clarified butter/i },
     { second: word('ground rice'), list: /rice flour/i },
     { second: word('cornflour'), list: /cornstarch/i },
-    { second: word('icing sugar|confectioners?[’\']? sugar'), list: /powdered sugar/i },
+    { second: word("icing sugar|confectioners?[’']? sugar"), list: /powdered sugar/i },
     { second: word('broths?'), list: /stock/i },
   ],
   de: [
@@ -74,7 +74,9 @@ export function stepNameProblems(dish, nameOf) {
           if (name === undefined) return [];
           return [...(step.text?.[lang] ?? '').matchAll(second)]
             .filter(([found]) => !name.toLowerCase().includes(found.toLowerCase()))
-            .map(([found]) => `${component.id}/${i} (${lang}): "${found}", the list says "${name}"`);
+            .map(
+              ([found]) => `${component.id}/${i} (${lang}): "${found}", the list says "${name}"`,
+            );
         });
       }),
     ),
