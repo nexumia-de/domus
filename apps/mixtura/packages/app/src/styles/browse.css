@@ -336,12 +336,31 @@
   display: none;
 }
 
+/* The input fills the field, so its own focus ring goes around the field's border
+   and not through it; the icon and the clear button lie on top of its end. */
 .search-input {
-  padding-right: var(--sp-3);
+  position: relative;
+  align-items: stretch;
+  padding: 0;
+}
+
+.search-input .input-bare {
+  padding: 0 52px 0 var(--sp-3);
+  border-radius: calc(var(--radius-sm) - 1px);
+  outline-offset: 3px;
+}
+
+.search-input > .i {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: var(--sp-3);
+  pointer-events: none;
 }
 
 .search-input .btn--icon {
-  margin-right: calc(-1 * var(--sp-2));
+  position: absolute;
+  top: calc(50% - 22px);
+  right: 2px;
 }
 
 button.chip {

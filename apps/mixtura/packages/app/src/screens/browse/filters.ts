@@ -7,7 +7,7 @@ import { ALCOHOL_THRESHOLDS, isA, type AlcoholThresholds } from '@mixtura/engine
 import type { Availability } from '../../stock/derived';
 import { alcoholOf } from './alcohol';
 import type { BrowseModel, Drink } from './model';
-import { normalise } from './normalise';
+import { searchWords } from './search';
 import { bandOf, inBand } from './strength';
 import { RATINGS, type Rating } from '../../ratings/source';
 
@@ -98,8 +98,7 @@ export function activeFilters(filters: Filters): FilterKey[] {
 
 /** Search words are all required, each as a substring of the drink's search text. */
 export function matchesSearch(drink: Drink, q: string): boolean {
-  const words = normalise(q).split(' ').filter(Boolean);
-  return words.every((word) => drink.search.includes(word));
+  return searchWords(q).every((word) => drink.search.includes(word));
 }
 
 export function matchesFilters(

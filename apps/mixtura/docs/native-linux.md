@@ -71,7 +71,8 @@ language); the drinks' and ingredients' names are the built-in data's own
   off; on, it is darker and shows a tick (a tick on an off toggle reads
   as on). At 360 px in German the search's placeholder is cut to
   "Drinks suc…" while the tick shows. 60 rows per group at first, then "Show
-  more". Space name and sync status are the header's subtitle.
+  more". A search lists the best match first, as in the web app
+  ([search order](screens-browse.md#search-order)). Space name and sync status are the header's subtitle.
 - **Drink**: whether the bottles at hand allow it, its ingredients with
   amounts in the chosen units (substitutes, "optional" and notes in the
   subtitle), method, glass, garnish and notes, and the balance as the
@@ -84,7 +85,8 @@ language); the drinks' and ingredients' names are the built-in data's own
   verdict.
 - **Bottles**: one group per kind of ingredient with a switch per
   ingredient and "n of m in stock"; a search shows the matching
-  ingredients as one list. A switch writes the stock record of the shown
+  ingredients as one list in the same order, also those that belong to no
+  group (Beer, Salt). A switch writes the stock record of the shown
   space at once and the drinks follow. "Clear all" acts at once with a
   toast offering Undo.
 - **Preferences**: style (Follow System, Light, Dark), units (metric,

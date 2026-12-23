@@ -6,7 +6,7 @@
 import { strings } from '../../strings';
 import { fixed } from '../spec/format';
 import { trackGeometry, type TrackGeometry } from '../../components/track';
-import { normalise } from '../browse/normalise';
+import { searchText } from '../browse/search';
 import type { BrowseModel } from '../browse/model';
 import type { Template } from '../browse/types';
 
@@ -48,7 +48,7 @@ export function templateRows(model: BrowseModel, q: string): TemplateRow[] {
   const known = new Set(model.templates.map((t) => t.id));
   const roots = model.templates.filter((t) => !t.parentId || !known.has(t.parentId)).sort(byName);
   const counts = model.templateCounts();
-  const needle = normalise(q);
+  const needle = searchText(q);
   const row = (t: Template, variant: boolean): TemplateRow => ({
     id: t.id,
     name: t.name,
@@ -66,7 +66,7 @@ export function templateRows(model: BrowseModel, q: string): TemplateRow[] {
       .sort(byName)
       .map((t) => row(t, true)),
   ]);
-  return rows.filter((r) => normalise(r.name).includes(needle));
+  return rows.filter((r) => searchText(r.name).includes(needle));
 }
 
 export interface SlotVM {
