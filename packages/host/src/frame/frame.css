@@ -50,10 +50,13 @@
 }
 
 /* A word wider than the line, set by title-fit.ts: with a hyphen; at any letter only when even a
-   syllable is too wide. */
+   syllable is too wide. A fifth line, because hyphens leave lines shorter and the end of the title
+   must not be cut off for them. */
 .fr-title[data-wrap] {
   -webkit-hyphens: auto;
   hyphens: auto;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
 }
 
 .fr-title[data-wrap='anywhere'] {

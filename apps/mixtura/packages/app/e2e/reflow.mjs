@@ -31,9 +31,13 @@ const routes = [
   ['about', '#/about'],
   ['not-found', '#/nowhere'],
 ];
-// No dictionary knows this name, so the frame divides it itself. Not at 200 %:
-// it needs more than the four lines a title has (packages/host/docs/frame.md).
-const longName = ['long-name', '#/drinks/humuhumunukunukuapuaa'];
+// Names the frame has to help with: one no dictionary knows, and one with a no-break
+// space. Not at 200 %: the first needs more lines than a title has
+// (packages/host/docs/frame.md).
+const names = [
+  ['long-name', '#/drinks/humuhumunukunukuapuaa'],
+  ['no-break-space', '#/drinks/whiskey-peach-smash'],
+];
 const sizes = [
   ['360 px, text 200 %', 360, 720, true],
   ['320 px, text 100 %', 320, 640, false],
@@ -53,7 +57,7 @@ const walk = async (locale, [label, width, height, text]) => {
   page.on('pageerror', (error) => {
     throw error;
   });
-  for (const [name, address] of text ? routes : [...routes, longName]) {
+  for (const [name, address] of text ? routes : [...routes, ...names]) {
     await page.goto('about:blank');
     await page.goto(`${site.url}${address}`, { waitUntil: 'load' });
     await page.locator('.fr-header h1').last().waitFor({ timeout: 5000 });

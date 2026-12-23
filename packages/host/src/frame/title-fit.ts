@@ -3,22 +3,25 @@
 // none for some words (names, words of another language) and Chromium leaves a capitalised English
 // word whole, so those get soft hyphens here.
 
-/** Letters a line keeps before and after a hyphen. */
-const MIN_PART = 3;
+/** Letters a line keeps before a hyphen, and after it. */
+const MIN_BEFORE = 2;
+const MIN_AFTER = 3;
 const VOWEL = 'aeiouyäöüàáâãåæèéêëìíîïòóôõøœùúûýÿ';
-/** Vowel, consonants, then the last consonant (or one sound of several letters) before a vowel. */
+/** What starts a syllable: one sound of several letters, a pair like "br" or "fl", a consonant. */
+const ONSET = `(?:sch|ch|ck|ph|sh|th|[bcdfgkpt]r|[bcfgkp]l|[^${VOWEL}'’])`;
+/** Vowel, consonants ("ck" is never parted), then what starts the next syllable, before a vowel. */
 const SYLLABLE = new RegExp(
-  `([${VOWEL}][^${VOWEL}'’]*?)(?=(?:sch|ch|ck|ph|sh|th|[^${VOWEL}'’])[${VOWEL}])`,
+  `([${VOWEL}](?:ck|c(?!k)|[^c${VOWEL}'’])*?)(?=${ONSET}[${VOWEL}])`,
   'gi',
 );
-const WORD = new RegExp(`[\\p{L}'’]{${2 * MIN_PART},}`, 'gu');
+const WORD = new RegExp(`[\\p{L}'’]{${MIN_BEFORE + MIN_AFTER},}`, 'gu');
 const SOFT_HYPHEN = '\u00ad';
 
 /** The word with a soft hyphen at every place it may be divided. */
 export const softHyphens = (word: string): string =>
   word.replace(SYLLABLE, (part: string, _head: string, at: number) => {
     const before = at + part.length;
-    return before >= MIN_PART && word.length - before >= MIN_PART ? part + SOFT_HYPHEN : part;
+    return before >= MIN_BEFORE && word.length - before >= MIN_AFTER ? part + SOFT_HYPHEN : part;
   });
 
 /** The words of a title that can be divided, the longest first. */
@@ -33,10 +36,12 @@ const fit = (heading: HTMLElement, title: string): void => {
   };
   const fits = (): boolean => heading.scrollWidth <= heading.clientWidth;
   delete heading.dataset['wrap'];
-  let text = title.normalize('NFC');
+  // A no-break space (some names have one) gives way before a word does.
+  let text = title.normalize('NFC').replaceAll('\u00a0', ' ');
   write(title);
   if (fits()) return;
   heading.dataset['wrap'] = 'hyphens';
+  write(text);
   for (const word of longWords(title)) {
     if (fits()) return;
     text = text.replaceAll(word, softHyphens(word));
