@@ -10,7 +10,7 @@ import { formatHash } from '../../router';
 import { type ScreenContext, type ScreenView } from '../../screen';
 import { deriveStock, hasStock } from '../../stock/derived';
 import { rankedStock } from '../../stock/rank-async';
-import { buyNextLine } from '../../shopping/lines';
+import { buyNextLine, isBought } from '../../shopping/lines';
 import { listSpace, putOnList } from '../../shopping/put-on-list';
 import { shoppingStrings } from '../../shopping/strings';
 import { changeStock, stockState, withPresent } from '../../stock/state';
@@ -135,18 +135,20 @@ export function buyNextView(context: ScreenContext): ScreenView {
         h(
           'div',
           { class: 'buy-actions' },
-          h(
-            'button',
-            {
-              class: 'btn btn--tonal',
-              type: 'button',
-              disabled: !writable,
-              'data-focus': `buy-list:${c.id}`,
-              'aria-label': `${shoppingStrings.offerButton}: ${c.name}`,
-              onclick: () => void putOnList(context, [buyNextLine(model, c, title)]),
-            },
-            shoppingStrings.offerButton,
-          ),
+          // Water is ranked like anything else, but it is not bought.
+          isBought(c.id) &&
+            h(
+              'button',
+              {
+                class: 'btn btn--tonal',
+                type: 'button',
+                disabled: !writable,
+                'data-focus': `buy-list:${c.id}`,
+                'aria-label': `${shoppingStrings.offerButton}: ${c.name}`,
+                onclick: () => void putOnList(context, [buyNextLine(model, c, title)]),
+              },
+              shoppingStrings.offerButton,
+            ),
           h(
             'button',
             {

@@ -124,6 +124,26 @@ const walk = async (lang) => {
   await says(w.off(bottle));
   expect((await readList(page)).length === 0, `${lang}: Undo after the second tap takes it off`);
 
+  // ---- Water is ranked, but never asked for: the Grog lacks nothing else ----
+  await seedStock(
+    page,
+    ['overproof-rum', 'lime-juice', 'simple-syrup', 'angostura-aromatic-bitters'],
+    { replace: true },
+  );
+  await open('#/stock/buy-next');
+  const water = page.locator('.buy-item').filter({ has: page.getByText('Water', { exact: true }) });
+  await water.waitFor();
+  expect(
+    (await water.locator('.buy-actions button').count()) === 1,
+    `${lang}: Buy Next offers water no place on the list, only Have It`,
+  );
+  await open('#/drinks/grog');
+  await page.locator('[data-stock-panel] .stock-rows').waitFor();
+  expect(
+    (await page.locator('[data-action="shopping-list"]').count()) === 0,
+    `${lang}: a drink that lacks only water has no button`,
+  );
+
   // ---- What a drink lacks: two at once, one of them on the list already ----
   await seedStock(page, ['light-rum'], { replace: true });
   await open('#/drinks/daiquiri');

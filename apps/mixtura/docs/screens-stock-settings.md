@@ -98,7 +98,7 @@ the same as Culina's.
 
 - **Buy Next**: "Put on the shopping list" on each row, beside Have It
   (on a phone both stand under the text). The row stays: the bottle is
-  not in stock yet.
+  not in stock yet. Water is ranked too, but has only Have It.
 - **A drink's page**, stock panel: one button for all required
   ingredients that are missing, the missing parts of a prepared one
   included: "Put on the shopping list", for several "Put 3 on the
