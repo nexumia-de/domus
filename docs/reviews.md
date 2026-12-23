@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 249 (Culina: "What I have", issue 228)
+
+- **Written by**: one agent (Claude Code): the screen "What I have" on the web and in the native app, the common foods, the order of the search (`name-rank.ts`), the ranking of "What it can become", tests, screenshots, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 228 and the rules, read by itself without further reviewers; some sixty common words typed into the search order by a throwaway script in both languages; Culina's checks, web e2e and native interaction check, with six of the screenshots looked at. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: `culina-check` was red (four files not formatted). Three words gave a wrong first row: "ham" Parsnips (German alias Hammelmöhre), "Paprika" the powder, "Eis" the eggs (three cases of `test/have-search.test.ts` fail on 3862ec76; the other search cases pass before and after).
+- **Findings, left**: the search does not know "minced beef", which the screen offers as a button ([issue 251](https://github.com/nexumia-de/domus/issues/251)).
+- **Not verified by anyone**: a phone and whether its keyboard stays open between two words, a screen reader, Firefox and WebKit, the Flatpak, whether the sixteen foods are the ones a cook has.
+
 ## 2026-12-23: review of pull request 235 (Shopping List: ticking offers Undo, issue 227)
 
 - **Written by**: one agent (Claude Code): the toast of a tick, `onAct` of `createApp`, `createToasts` replacing the old toast, the raised toast of the native app, `tick-scenario.mjs`, step 3b of the native interaction check, docs.
