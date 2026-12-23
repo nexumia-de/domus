@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 256 (Culina: a tap during a late answer, issue 255)
+
+- **Written by**: one agent (Claude Code): `src/shell/press-hold.ts`, its use in "What I have" and "Cooking now", `e2e/tap-during-answer.mjs`, `test/press-hold.test.ts`, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 255 and the rules; a code review (one forked reviewer, 1 finding); the new browser check with the fix and with the `cooking-now.ts` of 191f60e2; all 60 parts of Culina's e2e in three parallel groups. The commands run on the head are in the pull request's last comment.
+- **Findings, fixed**: `e2e/tap-during-answer.mjs` could pass without the fix. On a busy machine the slices of "What it can become" outlasted its wait of 1.5 s, so the dishes came after the release ("What I have", mouse, passed once on the old code). All slices now run within the press: in four runs, two at a time beside two with the fix, the same five taps and the scroll fail on the old code.
+- **Findings, left**: a click ends the hold also while a second finger is down. The tap that clicks redraws the rows itself, so holding on would save nothing, and a lost release would hold the answers back for good.
+- **Not verified by anyone**: a real phone, a real slow connection, Firefox and WebKit; that the red `culina-e2e` on `main` of 2026-12-23 had this cause.
+
 ## 2026-12-23: review of pull request 252 (Culina: today's ideas are dinners, issue 229)
 
 - **Written by**: one agent (Claude Code): which dishes can be an idea (`idea-dishes.ts`), the order of the walk and `spread.ts`, the idea card, tests, screenshots, docs.

@@ -19,9 +19,9 @@ const holdSlices = () => {
       ? window.heldSlices.push(run)
       : later(run, ms, ...rest);
   window.releaseSlices = () => {
-    const held = window.heldSlices ?? [];
+    // Every slice to the last one, at once: on a busy machine they outlast any fixed wait.
+    for (const run of window.heldSlices) run();
     window.heldSlices = undefined;
-    for (const run of held) run();
   };
 };
 
