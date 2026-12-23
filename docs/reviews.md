@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 281 (Culina: "Cooking now" by role, issue 210)
+
+- **Written by**: one agent (Claude Code): `src/cooking/role-groups.ts`, both shells' lists, two rows of `ingredient-roles.json`, tests, docs, screenshots.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, by itself without further reviewers: the diff against issue 210 and the rules; the groups of the owner's pan read food by food; the two new role rows (coriander leaves to finish, lime juice for the sauce, both agreed with); over 21 pans, that every row with a fit has a reason to say it with (3601 rows); the committed screenshots.
+- **Findings, fixed**: none in the code; this entry was missing.
+- **Findings, left**: none.
+- **Counts**: Culina 1367 engine, 1991 app and 65 native tests; all 63 browser suites, those of the pairing lists also in CI's font; 101 native interaction checks; the site check.
+- **Not verified by anyone**: a real phone, a screen reader, whether a cook would sort every food into the same role.
+
 ## 2026-12-23: review of pull request 275 (Mixtura: acid value for pineapple juice, issue 171)
 
 - **Written by**: one agent (Claude Code): the value in `packages/engine/data/mixtura/values.json`, the seed version, two tests, the counts in `seed-data.md`.
