@@ -99,7 +99,8 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   muted status (text, no border or fill: it cannot be tapped):
   **Can make** with a check in the accent, or "Missing X" (one missing
   ingredient named; "Missing 3" when more). With the filter "Can make
-  now" or "With a substitute" on, no row says it. Sorted by name; the sort
+  now" or "With a substitute" on, no row says it. Sorted by name, a search by
+  [best match](#search-order); the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.
@@ -270,8 +271,9 @@ template) forced some of it.
   list address so Back restores the scroll position (also after a reload,
   session storage). Balance is computed per row when the row is drawn, and for
   all drinks only when a strength filter or the filters sheet asks.
-- **Search** is case- and accent-insensitive over name, ingredient names
-  (substitutes too) and tags; every word must be found as a substring.
+- **Search** covers name, ingredient names (substitutes too) and tags; every
+  word must be found as a substring, and the best match comes first
+  ([search order](#search-order)).
   Typing is debounced by 200 ms and rewrites the current history entry.
 - **Filters** (one value per group, tap again to clear): Template, Method,
   Base (the families of the base-role ingredients, matched with `isA`) and
@@ -471,7 +473,10 @@ after the WAI-ARIA Authoring Practices.
   `sort=template`; Name has none), kept when filters change and carried to
   the spec address, so the list beside a drink keeps its order. A
   non-default order is said in a line under the count ("Sorted by Recently
-  changed"), the button's name says it too. Order is
+  changed"), the button's name says it too. While a search is typed the
+  list has [its own order](#search-order), so the button and the line are
+  not there; the choice stays in the address and applies again when the
+  search is cleared. Order is
   `screens/browse/sort.ts`; the button is `components/menu-button.ts`. The
   menu is drawn in place: Enter, Space, click or Arrow Down open it (focus on
   the marked choice; Arrow Up opens it at the last), Arrow Up and Down wrap,
@@ -512,3 +517,25 @@ after the WAI-ARIA Authoring Practices.
   as kept, at New Drink; an untouched start leaves nothing behind. (Before,
   one `new` draft was reused, so New Drink on a template could open an empty
   editor.)
+
+# Search order
+
+Since 2026-12-23 ([issue 230](https://github.com/nexumia-de/domus/issues/230)):
+one order for every search by name, in `screens/browse/search.ts`
+(`searchBy`). The drinks list, the stock, the editor's "Choose ingredient",
+the swap sheet and the native app's Drinks and Bottles use it.
+
+1. The exact name: "negroni" lists Negroni first of 32.
+2. Names that start with the query.
+3. Names in which every word of the query starts a word.
+4. Names that contain every word somewhere ("gin" in Virgin).
+5. Found by something else: a drink by its ingredients and tags, a stock
+   entry by the name of a group it is in.
+
+Within a rank by name. What does not matter (`searchText`): case, accents,
+punctuation with hyphens ("old-fashioned"), apostrophes of either shape
+("bees knees", "bee's knees" for Bee’s Knees); "&" is "and", "№" is "no". A
+query without a letter or digit is no search. The chosen sort applies only
+when nothing is searched for.
+
+Vectors: `packages/app/test/search-rank.test.ts`, on the built-in data.

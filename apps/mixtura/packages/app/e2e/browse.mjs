@@ -209,6 +209,38 @@ expect(
   'a drink is found by name',
 );
 expect((await page.evaluate(() => history.length)) < 10, 'typing adds no history entries');
+const ring = await input.evaluate((el) => {
+  const style = window.getComputedStyle(el);
+  const own = el.getBoundingClientRect();
+  const field = el.parentElement.getBoundingClientRect();
+  const out = parseFloat(style.outlineOffset);
+  return {
+    drawn: style.outlineStyle !== 'none',
+    gaps: [
+      field.left - own.left + out,
+      own.right - field.right + out,
+      field.top - own.top + out,
+      own.bottom - field.bottom + out,
+    ],
+  };
+});
+expect(
+  ring.drawn && ring.gaps.every((gap) => gap >= 0),
+  `the focus ring is around the search field, not inside its border: ${ring.gaps}`,
+);
+for (const [typed, wanted] of [
+  ['negroni', 'Negroni'],
+  ['martini', 'Martini'],
+  ['margarita', 'Margarita'],
+  ['old fashioned', 'Old Fashioned'],
+  ['gin and tonic', 'Gin & Tonic'],
+]) {
+  await input.fill(typed);
+  await inHash(`q=${typed.replaceAll(' ', '+')}`);
+  await rows().first().waitFor();
+  const first = await rows().first().locator('.row-title').innerText();
+  expect(first === wanted, `"${typed}" lists ${wanted} first: ${first}`);
+}
 
 await input.fill('');
 await input.pressSequentially('CREME');

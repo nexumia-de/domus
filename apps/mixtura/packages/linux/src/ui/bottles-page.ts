@@ -140,7 +140,8 @@ export function bottlesPage(ui: Ui): Page {
     resultRows = [];
     clear(resultsBox);
     const { matches } = viewRows(roots, { q: query, show: 'all', expanded: new Set() });
-    const found = matches.filter((node) => model.tree.byId.get(node.id)?.parentId !== undefined);
+    // The groups have no switch here; what belongs to none (Beer, Salt) does.
+    const found = matches.filter((node) => !expanders.has(node.id));
     if (found.length === 0) return 0;
     const group = new Adw.PreferencesGroup();
     for (const node of found.slice(0, MATCHES)) {
@@ -169,12 +170,7 @@ export function bottlesPage(ui: Ui): Page {
       for (const node of roots) {
         expanders
           .get(node.id)
-          ?.set_subtitle(
-            t.bottles.count(
-              descendants(node).filter((n) => n.present).length,
-              descendants(node).length,
-            ),
-          );
+          ?.set_subtitle(t.bottles.count(node.marked, descendants(node).length));
       }
       if (query.trim() === '') {
         stack.set_visible_child_name('groups');

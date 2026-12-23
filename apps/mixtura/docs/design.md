@@ -56,7 +56,8 @@ this file wins and the mock-up is fixed.
   the on-screen keyboard; bottom bars stay visible; nothing is focused
   when a screen opens.
 - **Visible focus.** Every focusable element shows a 3 px outline in
-  `--focus` with 2 px offset; never removed. Tab order follows reading
+  `--focus` with 2 px offset; never removed. A search field has it around
+  the whole field, not around the input inside its border. Tab order follows reading
   order.
 - **Labels.** Every icon-only button has an accessible name and a
   tooltip on desktop; icons are `aria-hidden`.

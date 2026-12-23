@@ -125,6 +125,13 @@ expect(
   names.includes('Gin') && names.length < 40,
   `the search narrows the tree to ${names.length}`,
 );
+expect(names[0] === 'Gin', `"gin" lists Gin first: ${names.slice(0, 4)}`);
+expect(
+  (await page.locator('[data-row="gin"] .row-sub').innerText()).startsWith('Spirits · In '),
+  'a search hit says its group and its drinks, nothing else',
+);
+await docShot('stock-search');
+await shot('stock-search');
 await enter();
 await toast().filter({ hasText: 'Marked Gin in stock' }).waitFor();
 expect(
@@ -166,8 +173,12 @@ await spirits.click();
 await page.getByRole('button', { name: 'Hide Spirits contents' }).waitFor();
 const spiritsRow = page.locator('[data-row="spirits"]');
 expect(
-  /\d+ of \d+/.test(await spiritsRow.locator('.row-end').innerText()),
-  'a group shows its count of marked products',
+  (await spiritsRow.locator('.row-end').innerText()) === '1 in stock',
+  'a marked type (Gin) counts in its group',
+);
+expect(
+  /^In \d+ drinks?$/.test(await page.locator('[data-row="vodka"] .row-sub').innerText()),
+  'a bottle row says only how many drinks use it',
 );
 const vodka = page.getByRole('checkbox', { name: 'Vodka, in stock' });
 await vodka.click();

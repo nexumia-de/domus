@@ -124,6 +124,10 @@ await page.goto(`${site.url}#/drinks?sort=template&q=martini`, { waitUntil: 'loa
 await waitRows();
 const afterReload = await rowNames();
 expect(afterReload.length > 1, 'a sorted search finds drinks');
+expect(
+  afterReload[0] === 'Martini' && (await page.locator('[data-focus="sort"]').count()) === 0,
+  'a search lists the best match first and offers no other order',
+);
 await page.locator('.pane.list .list-rows .row').first().click();
 await page.waitForFunction(() => location.hash.startsWith('#/drinks/'));
 expect((await hash()).includes('sort=template'), 'the order rides along to the spec');
