@@ -187,8 +187,8 @@
         },
         {
           "text": {
-            "en": "Take the chicken out and keep 150 ml of the cooking liquid.",
-            "de": "Das Hähnchen herausnehmen und 150 ml der Kochflüssigkeit aufheben."
+            "en": "Take the chicken out and keep about 40 ml of the cooking liquid per person.",
+            "de": "Das Hähnchen herausnehmen und etwa 40 ml der Kochflüssigkeit pro Person aufheben."
           },
           "action": "take-out",
           "uses": ["chicken"]
@@ -235,8 +235,8 @@
         },
         {
           "text": {
-            "en": "Add the chicken, the 150 ml of cooking liquid, the cumin, the oregano and the salt for the sauce.",
-            "de": "Das Hähnchen, die 150 ml Kochflüssigkeit, Kreuzkümmel, Oregano und das Salz für die Sauce dazugeben."
+            "en": "Add the chicken, the cooking liquid you kept, the cumin, the oregano and the salt for the sauce.",
+            "de": "Das Hähnchen, die aufgehobene Kochflüssigkeit, Kreuzkümmel, Oregano und das Salz für die Sauce dazugeben."
           },
           "action": "add",
           "uses": ["chicken", "cumin", "oregano", "salt-sauce"]

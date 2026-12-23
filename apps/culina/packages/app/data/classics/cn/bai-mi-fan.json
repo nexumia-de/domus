@@ -64,8 +64,8 @@
         },
         {
           "text": {
-            "en": "Put the rice and the 450 ml of water into a pot with a tight lid and bring to the boil without the lid.",
-            "de": "Reis und die 450 ml Wasser in einen Topf mit gut schließendem Deckel geben und ohne Deckel aufkochen."
+            "en": "Put the rice and the water into a pot with a tight lid and bring to the boil without the lid.",
+            "de": "Reis und Wasser in einen Topf mit gut schließendem Deckel geben und ohne Deckel aufkochen."
           },
           "technique": "cook-rice",
           "uses": ["rice", "water"]

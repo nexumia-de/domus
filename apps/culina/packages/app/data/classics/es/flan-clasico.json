@@ -248,8 +248,8 @@
         },
         {
           "text": {
-            "en": "Add the six yolks, the sugar, the orange-flower water, the lemon peel and the milk.",
-            "de": "Die sechs Eigelb, den Zucker, das Orangenblütenwasser, die Zitronenschale und die Milch zugeben."
+            "en": "Add the yolks, the sugar, the orange-flower water, the lemon peel and the milk.",
+            "de": "Die Eigelbe, den Zucker, das Orangenblütenwasser, die Zitronenschale und die Milch zugeben."
           },
           "action": "add",
           "uses": ["yolk", "sugar", "orange-water", "lemon", "milk"]

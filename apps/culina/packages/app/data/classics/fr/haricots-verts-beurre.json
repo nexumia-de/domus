@@ -79,8 +79,8 @@
         },
         {
           "text": {
-            "en": "Bring the water to the boil in a pan of 4 litres.",
-            "de": "Das Wasser in einem Topf mit 4 Litern Inhalt zum Kochen bringen."
+            "en": "Bring the water to the boil in a pan that it fills to three quarters.",
+            "de": "Das Wasser in einem Topf, den es zu drei Vierteln füllt, zum Kochen bringen."
           },
           "technique": "boil",
           "uses": ["water"]

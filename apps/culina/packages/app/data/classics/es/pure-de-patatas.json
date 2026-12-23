@@ -214,8 +214,8 @@
         },
         {
           "text": {
-            "en": "Beat the yolk with two spoonfuls of milk. Stir it into the purée to bind it, and season with salt and pepper as needed.",
-            "de": "Das Eigelb mit zwei Löffeln Milch verquirlen. Unter das Püree rühren, um es zu binden, und nach Bedarf mit Salz und Pfeffer würzen."
+            "en": "Beat the yolk with a little milk. Stir it into the purée to bind it, and season with salt and pepper as needed.",
+            "de": "Das Eigelb mit etwas Milch verquirlen. Unter das Püree rühren, um es zu binden, und nach Bedarf mit Salz und Pfeffer würzen."
           },
           "technique": "thicken-with-egg",
           "uses": ["yolk", "milk-yolk", "salt", "pepper"]

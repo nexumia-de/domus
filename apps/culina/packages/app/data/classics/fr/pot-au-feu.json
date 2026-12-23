@@ -207,8 +207,8 @@
         },
         {
           "text": {
-            "en": "Pour in the filtered water: 3 litres for the small pot.",
-            "de": "Das gefilterte Wasser eingießen: 3 Liter für den kleinen Topf."
+            "en": "Pour in the filtered water.",
+            "de": "Das gefilterte Wasser eingießen."
           },
           "technique": "stock-cold-start",
           "uses": ["water"]
@@ -222,8 +222,8 @@
         },
         {
           "text": {
-            "en": "Add the salt: 30 g for the small pot.",
-            "de": "Das Salz zugeben: 30 g für den kleinen Topf."
+            "en": "Add the salt.",
+            "de": "Das Salz zugeben."
           },
           "action": "season",
           "uses": ["salt"]
@@ -237,8 +237,8 @@
         },
         {
           "text": {
-            "en": "As soon as the scum rises, add 1.5 decilitres of cold water.",
-            "de": "Sobald der Schaum aufsteigt, 1,5 Deziliter kaltes Wasser zugeben."
+            "en": "As soon as the scum rises, add a little cold water.",
+            "de": "Sobald der Schaum aufsteigt, etwas kaltes Wasser zugeben."
           },
           "action": "add"
         },

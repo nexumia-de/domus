@@ -168,8 +168,8 @@
         },
         {
           "text": {
-            "en": "Put the slices into a pan of 2 litres and add the milk.",
-            "de": "Die Scheiben in einen Topf mit 2 Litern Inhalt geben und die Milch zugeben."
+            "en": "Put the slices into a pan that leaves room to stir and add the milk.",
+            "de": "Die Scheiben in einen Topf geben, der Platz zum Rühren lässt, und die Milch zugeben."
           },
           "action": "add",
           "uses": ["potatoes", "milk"]

@@ -192,8 +192,8 @@
         },
         {
           "text": {
-            "en": "At serving, squeeze the juice of half a lemon over the beans. Use plenty of chopped parsley.",
-            "de": "Beim Anrichten den Saft einer halben Zitrone über die Bohnen träufeln. Reichlich gehackte Petersilie verwenden."
+            "en": "At serving, squeeze the lemon juice over the beans. Use plenty of chopped parsley.",
+            "de": "Beim Anrichten den Zitronensaft über die Bohnen träufeln. Reichlich gehackte Petersilie verwenden."
           },
           "action": "season",
           "uses": ["beans", "lemon", "parsley"]

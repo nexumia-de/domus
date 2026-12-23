@@ -111,8 +111,8 @@
       "steps": [
         {
           "text": {
-            "en": "Boil the milk with the 100 g of sugar for one full hour.",
-            "de": "Die Milch mit den 100 g Zucker eine volle Stunde kochen."
+            "en": "Boil the milk with the first measure of sugar for one full hour.",
+            "de": "Die Milch mit der ersten Zuckermenge eine volle Stunde kochen."
           },
           "technique": "boil",
           "time": {
@@ -131,8 +131,8 @@
         },
         {
           "text": {
-            "en": "Melt the 80 g of sugar in a pan on its own.",
-            "de": "Die 80 g Zucker in einer Pfanne für sich schmelzen."
+            "en": "Melt the second measure of sugar in a pan on its own.",
+            "de": "Die zweite Zuckermenge in einer Pfanne für sich schmelzen."
           },
           "action": "melt",
           "uses": ["sugar-caramel"]
@@ -155,8 +155,8 @@
         },
         {
           "text": {
-            "en": "Stop it with a ladle of water: you will hear it hiss and clump. Keep stirring over the heat until it is a thick, dark liquid.",
-            "de": "Mit einer Kelle Wasser ablöschen: Es zischt, und der Zucker ballt sich zusammen. Auf der Hitze weiter rühren, bis eine dicke, dunkle Flüssigkeit entsteht."
+            "en": "Stop it with a little water: you will hear it hiss and clump. Keep stirring over the heat until it is a thick, dark liquid.",
+            "de": "Mit etwas Wasser ablöschen: Es zischt, und der Zucker ballt sich zusammen. Auf der Hitze weiter rühren, bis eine dicke, dunkle Flüssigkeit entsteht."
           },
           "action": "stir",
           "uses": ["water", "sugar-caramel"]

@@ -117,8 +117,8 @@
       "steps": [
         {
           "text": {
-            "en": "Pound the salt, the sweet pepper and the two tomatoes thoroughly in a mortar.",
-            "de": "Salz, die Paprikaschote und die zwei Tomaten im Mörser gründlich zerstoßen."
+            "en": "Pound the salt, the sweet pepper and the tomatoes thoroughly in a mortar.",
+            "de": "Salz, die Paprikaschote und die Tomaten im Mörser gründlich zerstoßen."
           },
           "action": "crush",
           "uses": ["pepper", "tomato", "salt"]

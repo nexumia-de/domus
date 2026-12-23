@@ -127,8 +127,8 @@
         },
         {
           "text": {
-            "en": "Put the lemon juice, the same amount of water and the salt into a pan of two litres.",
-            "de": "Zitronensaft, dieselbe Menge Wasser und das Salz in einen Topf mit zwei Litern Inhalt geben."
+            "en": "Put the lemon juice, the same amount of water and the salt into a pan with room to toss the mushrooms.",
+            "de": "Zitronensaft, dieselbe Menge Wasser und das Salz in einen Topf geben, in dem sich die Pilze schwenken lassen."
           },
           "action": "add",
           "uses": ["lemon-juice", "water", "salt"]
@@ -347,8 +347,8 @@
         },
         {
           "text": {
-            "en": "Cut the chicken into pieces, as the book's fricassée does; the book illustrates the cut in two figures.",
-            "de": "Das Huhn wie bei der Fricassée des Buches in Stücke schneiden; das Buch zeigt den Schnitt in zwei Abbildungen."
+            "en": "Cut the chicken into pieces, as the book's fricassée does; the book illustrates the cut.",
+            "de": "Das Huhn wie bei der Fricassée des Buches in Stücke schneiden; das Buch bildet den Schnitt ab."
           },
           "action": "prepare",
           "uses": ["chicken"]
@@ -465,16 +465,16 @@
         },
         {
           "text": {
-            "en": "Arrange the pieces on the dish: the two back pieces in the middle, the two legs on them, the two neck pieces on the legs, the two wing tips on the necks. Lean the two wings and the two thighs against this tall square, and put the two breast pieces on top.",
-            "de": "Die Stücke auf der Platte anordnen: die zwei Rückenstücke in die Mitte, darauf die zwei Beine, auf den Beinen die zwei Halsstücke, auf den Hälsen die zwei Flügelspitzen. Die zwei Flügel und die zwei Schenkel an dieses hohe Viereck lehnen; oben darauf die zwei Brustteile legen."
+            "en": "Arrange the pieces on the dish: the back pieces in the middle, the legs on them, the neck pieces on the legs, the wing tips on the necks. Lean the wings and the thighs against this tall square, and put the breast pieces on top.",
+            "de": "Die Stücke auf der Platte anordnen: die Rückenstücke in die Mitte, darauf die Beine, auf den Beinen die Halsstücke, auf den Hälsen die Flügelspitzen. Die Flügel und die Schenkel an dieses hohe Viereck lehnen; oben darauf die Brustteile legen."
           },
           "action": "serve",
           "uses": ["chicken"]
         },
         {
           "text": {
-            "en": "Pour the sauce over the pieces and set the mushrooms in the four corners.",
-            "de": "Die Sauce über die Stücke gießen und die Champignons in die vier Ecken setzen."
+            "en": "Pour the sauce over the pieces and set the mushrooms in the corners.",
+            "de": "Die Sauce über die Stücke gießen und die Champignons in die Ecken setzen."
           },
           "action": "pour",
           "uses": ["mushrooms"]

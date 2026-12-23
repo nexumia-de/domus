@@ -104,16 +104,16 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the tomatoes into wedges and the scallions into thin rings. Beat the eggs with a quarter teaspoon of the salt.",
-            "de": "Die Tomaten in Spalten und die Lauchzwiebeln in feine Ringe schneiden. Die Eier mit einem Viertel Teelöffel des Salzes verquirlen."
+            "en": "Cut the tomatoes into wedges and the scallions into thin rings. Beat the eggs with a quarter of the salt.",
+            "de": "Die Tomaten in Spalten und die Lauchzwiebeln in feine Ringe schneiden. Die Eier mit einem Viertel des Salzes verquirlen."
           },
           "action": "prepare",
           "uses": ["tomato", "scallion", "egg", "salt"]
         },
         {
           "text": {
-            "en": "Heat a wok or a large pan over high heat with 2 tablespoons of the oil.",
-            "de": "Einen Wok oder eine große Pfanne mit 2 Esslöffeln des Öls stark erhitzen."
+            "en": "Heat a wok or a large pan over high heat with two thirds of the oil.",
+            "de": "Einen Wok oder eine große Pfanne mit zwei Dritteln des Öls stark erhitzen."
           },
           "action": "heat",
           "uses": ["oil"]

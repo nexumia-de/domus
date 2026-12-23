@@ -163,8 +163,8 @@
         },
         {
           "text": {
-            "en": "Add the Parmesan, the butter and the ten egg yolks.",
-            "de": "Parmesan, Butter und die zehn Eigelb einrühren."
+            "en": "Add the Parmesan, the butter and the egg yolks.",
+            "de": "Parmesan, Butter und die Eigelbe einrühren."
           },
           "action": "add",
           "uses": ["parmesan", "butter", "yolk"]
@@ -178,8 +178,8 @@
         },
         {
           "text": {
-            "en": "Whisk the ten egg whites to a stiff froth.",
-            "de": "Die zehn Eiweiß zu steifem Schnee schlagen."
+            "en": "Whisk the egg whites to a stiff froth.",
+            "de": "Die Eiweiße zu steifem Schnee schlagen."
           },
           "technique": "whip-egg-whites",
           "uses": ["white"]
