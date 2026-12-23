@@ -3388,8 +3388,10 @@ the steps giving the list of one pass,
 ingredient, rows with what they use and lack, layout, the quiet line, the
 grain salad opened with the tomatoes chosen, nothing in the stock, the tapped
 chip drawn while the section is still worked out, no task of a tick of 250 ms
-or more, "uses" in the order of the chips). Not proved: a real phone, the time on one (the bound on a task is
-measured on the machine that runs the check).
+or more in at least one of up to three readings, "uses" in the order of the
+chips). Not proved: a real phone, the time on one (the bound on a task is
+measured on the machine that runs the check), a tick that is slow only now and
+then.
 
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
 offered with the filter on and the control without it, the ranking on the
