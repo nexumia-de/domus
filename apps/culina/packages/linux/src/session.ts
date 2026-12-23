@@ -6,7 +6,8 @@
 // finder with `readyKeysOf` and `useUpFrom`, kept under the web app's `culina.cookList`), in the
 // web app's groups (`groupRows`), "Without shopping" (the web app's `withoutShoppingOf` on the
 // staples of the stock, with the filling it names for a frame), and a shipped dish as it is cooked
-// with the cook's choice of filling (the web app's `classics/choices.ts`). The screens read
+// with the cook's choice of filling (the web app's `classics/choices.ts`) and what a frame says
+// (`shownOfClassic`, `classics/combinations.ts`). The screens read
 // `state()` and are told when it changed.
 // No `gi://` here, so Node tests run it.
 import type { Classic, Lang } from '@culina/engine';
@@ -20,8 +21,10 @@ import {
   SPACE_KEY,
   applyFillings,
   asChosen,
+  chooseCombination,
   chooseFilling,
   classics,
+  combinationChoices,
   dishClassics,
   fillingChoices,
   framesNow,
@@ -41,10 +44,13 @@ import {
   restoreEdit,
   SEASONS,
   seasonNames,
+  shownOfClassic,
+  techniques,
   tickEdit,
   untickEdit,
   useUpFrom,
   withoutShoppingOf,
+  type CombinationChoice,
   type CookList,
   type CookSource,
   type DishEntry,
@@ -56,6 +62,7 @@ import {
   type Offered,
   type RowGroup,
   type SeasonLine,
+  type ShownResult,
   type StockRecord,
   type StockSpace,
   type StockSpaceOptions,
@@ -171,6 +178,12 @@ export interface Session {
    */
   dish(id: string): Classic | undefined;
   /**
+   * The same dish for some portions, as the web app's dish and cook screens show it
+   * (`shownOfClassic`): the lines, the source and the steps, a frame's with "Taste and adjust" last.
+   * No technique counts as learned (no skills store here). Undefined for an id the content lacks.
+   */
+  shown(id: string, portions: number, nameOf: (id: string) => string): ShownResult | undefined;
+  /**
    * What of a dish's lines is harvested in the month of the app's clock, by the season table: the
    * names of the table's entries in the order of the lines, each once, an optional line not counted;
    * empty when there is none (the web app's line "In season now").
@@ -185,6 +198,13 @@ export interface Session {
    * Cook's list judge the frame as chosen, and the subscribers are told. @returns whether it changed.
    */
   chooseFilling(id: string, slotIndex: number, componentId: string): boolean;
+  /** A frame's named combinations and which one the dish shows now; empty for a dish without any. */
+  combinations(id: string): CombinationChoice[];
+  /**
+   * Fills every slot with a choice as the combination at `index` says (the web app's
+   * `chooseCombination`); told once, otherwise as `chooseFilling`. @returns whether it changed.
+   */
+  chooseCombination(id: string, index: number): boolean;
   /** Marks an ingredient as there. @returns false when nothing could be written. */
   tick(ingredientId: string): Promise<boolean>;
   /** Marks it as not there. @returns what Undo needs, or undefined when it was not there or nothing could be written. */
@@ -343,6 +363,13 @@ export function createSession(options: SessionOptions): Session {
     return found.keys;
   };
 
+  /** A dish as shipped, its alternatives still in it. */
+  const shipped = (id: string): Classic | undefined => classics().find((c) => c.id === id);
+  const dish = (id: string): Classic | undefined => {
+    const classic = shipped(id);
+    return classic === undefined ? undefined : asChosen(classic);
+  };
+
   return {
     async open() {
       const shipped = await loadContent(asFetch(options.content));
@@ -432,18 +459,32 @@ export function createSession(options: SessionOptions): Session {
         noStaples: staples.now().length === 0,
       };
     },
-    dish(id) {
-      const classic = classics().find((c) => c.id === id);
-      return classic === undefined ? undefined : asChosen(classic);
+    dish,
+    shown(id, portions, nameOf) {
+      const classic = dish(id);
+      if (classic === undefined) return undefined;
+      const lookup = (key: string): IngredientRecord | undefined => names.get(key);
+      const known = techniques();
+      return shownOfClassic(classic, portions, { lang, nameOf, lookup, known, learned: new Set() });
     },
     fillings(id) {
-      const classic = classics().find((c) => c.id === id);
+      const classic = shipped(id);
       return classic === undefined ? [] : fillingChoices(classic, lang);
     },
     chooseFilling(id, slotIndex, componentId) {
-      const classic = classics().find((c) => c.id === id);
+      const classic = shipped(id);
       if (classic === undefined || !chooseFilling(classic, slotIndex, componentId)) return false;
       // Cook's list judges the frame as chosen (`dishClassics`): the pages that show it draw again.
+      tell();
+      return true;
+    },
+    combinations(id) {
+      const classic = shipped(id);
+      return classic === undefined ? [] : combinationChoices(classic, lang);
+    },
+    chooseCombination(id, index) {
+      const classic = shipped(id);
+      if (classic === undefined || !chooseCombination(classic, lang, index)) return false;
       tell();
       return true;
     },

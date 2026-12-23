@@ -1,25 +1,16 @@
 // Cooking one step at a time: the step, the lines it uses with their amounts, its time and
 // temperature as the source gives them, the note of a technique the first time it comes, and
 // large Back and Next buttons in the bottom bar. The screen stays on while the page is open. The
-// dish is the one the dish page shows: as it is cooked, with the cook's choice of filling.
+// dish is the one the dish page shows: as it is cooked, with the cook's choice of filling;
+// a frame ends with "Taste and adjust".
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { pickText, type Classic } from '@culina/engine';
-import { cookView, portionsOf, setStep, stepOf, techniques, type StepView } from '@culina/app/core';
-import {
-  clear,
-  column,
-  prose,
-  statusPage,
-  text,
-  textRow,
-  titled,
-  type Page,
-  type Ui,
-} from './context';
+import { portionsOf, setStep, stepOf, type StepView } from '@culina/app/core';
+import { clear, column, prose, statusPage, text, titled, type Page, type Ui } from './context';
 import { lineList } from './lines';
+import { techniqueGroup } from './technique';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export function cookPage(ui: Ui, id: string): Page {
   const { t, s } = ui;
   const classic = ui.session.dish(id);
@@ -59,10 +50,8 @@ export function cookPage(ui: Ui, id: string): Page {
     return { page, update: () => undefined };
   }
   const dish: Classic = classic;
-  const steps: StepView[] = (() => {
-    const made = cookView(classic, portions, ui.lang, ui.nameOf, techniques(), new Set());
-    return made.ok ? made.steps : [];
-  })();
+  const made = ui.session.shown(classic.id, portions, ui.nameOf);
+  const steps: StepView[] = made?.ok === true ? made.dish.steps : [];
   const total = steps.length;
 
   let release: (() => void) | undefined;
@@ -81,29 +70,6 @@ export function cookPage(ui: Ui, id: string): Page {
   };
   back.connect('clicked', () => go(stepOf(classic.id) - 1));
   next.connect('clicked', () => go(stepOf(classic.id) + 1));
-
-  function technique(step: StepView): any {
-    const tech = step.technique;
-    if (tech === undefined) return null;
-    const group = new Adw.PreferencesGroup({
-      title: s.classics.noteHeading(pickText(tech.name, ui.lang)),
-    });
-    group.add(textRow(pickText(tech.watch, ui.lang)));
-    const more = new Adw.ExpanderRow({ title: s.classics.noteMore, use_markup: false });
-    more.add_row(textRow(pickText(tech.why, ui.lang)));
-    for (const source of tech.sources) {
-      const line = s.classics.noteSource(
-        s.classics.noteLevel[source.level ?? tech.level],
-        source.title,
-        source.place,
-      );
-      more.add_row(
-        textRow(source.isbn === undefined ? line : s.classics.noteSourceBook(line, source.isbn)),
-      );
-    }
-    group.add(more);
-    return group;
-  }
 
   function draw(): void {
     clear(body);
@@ -139,10 +105,7 @@ export function cookPage(ui: Ui, id: string): Page {
       uses.add(lineList(ui, step.lines));
       body.append(uses);
     }
-    if (step.note) {
-      const note = technique(step);
-      if (note !== null) body.append(note);
-    }
+    if (step.note && step.technique !== undefined) body.append(techniqueGroup(ui, step.technique));
   }
   // Cooking starts at the first step, as on the web.
   setStep(classic.id, 0);
