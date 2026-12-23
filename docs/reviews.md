@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 264 (Culina: the dish page's name and verdict, one name per food, issue 258)
+
+- **Written by**: one agent (Claude Code): `src/screens/dish-name.ts`, `src/notebook/verdict-today.ts`, `step-names.mjs`, the step texts of 30 recipes, their tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 258 and the rules, every changed recipe text, four of the eight new screenshots; a code review (one forked reviewer, 4 findings, all confirmed). The reviewer wrote the fixes; nobody else has checked those.
+- **Findings, fixed**: an action tapped while a verdict was being written ran in between, so the toast could say "marked as cooked today" with no day kept; an Undo the store refused half way took back the verdict and left the day; a page drawn anew under the toast kept showing what its Undo had taken back; three files were not formatted, which made `culina-check` red. The two new cases of `test/verdict-today.test.ts` and the new checks of `e2e/dish-verdict-today.mjs` fail on 69112b85; its earlier cases pass before and after.
+- **Counts**: Culina 1367 engine, 1970 app and 50 native tests (with `main` at d87c4086); 62 browser scenarios in four parallel parts.
+- **Not verified by anyone**: a real phone, a screen reader, two real tabs, the Flatpak builds, second names of foods the table does not know.
+
 ## 2026-12-23: review of pull request 256 (Culina: a tap during a late answer, issue 255)
 
 - **Written by**: one agent (Claude Code): `src/shell/press-hold.ts`, its use in "What I have" and "Cooking now", `e2e/tap-during-answer.mjs`, `test/press-hold.test.ts`, docs.

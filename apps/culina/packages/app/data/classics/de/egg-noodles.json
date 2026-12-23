@@ -233,8 +233,8 @@
         },
         {
           "text": {
-            "en": "Brown the crushed rusk golden in butter.",
-            "de": "Den gestoßenen Zwieback in Butter goldbraun braten."
+            "en": "Brown the breadcrumbs golden in butter.",
+            "de": "Die Semmelbrösel in Butter goldbraun braten."
           },
           "action": "heat",
           "uses": ["crumbs", "crumb-butter"]

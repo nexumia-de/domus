@@ -143,8 +143,8 @@
             "id": "fdc-group-soup-stock"
           },
           "note": {
-            "en": "For every 5 persons a small pot of broth. Beef or chicken stock.",
-            "de": "Für je 5 Personen ein Töpfchen Brühe. Rinder- oder Hühnerbrühe."
+            "en": "For every 5 persons a small pot of it. Beef or chicken stock.",
+            "de": "Für je 5 Personen ein Töpfchen davon. Rinder- oder Hühnerbrühe."
           },
           "sourceNote": {
             "en": "Source wording: 'Un pentolino di brodo'. The book gives no size for the small pot, so no amount. The book names no meat for the broth.",
@@ -158,8 +158,8 @@
             "id": "fdc-173468"
           },
           "note": {
-            "en": "Very little or none: the carnesecca and the broth are savoury.",
-            "de": "Sehr wenig oder keines: Carnesecca und Brühe sind würzig."
+            "en": "Very little or none: the salt pork and the stock are savoury.",
+            "de": "Sehr wenig oder keines: Salzspeck und Brühe sind würzig."
           }
         },
         {
@@ -196,8 +196,8 @@
         },
         {
           "text": {
-            "en": "Mince the carnesecca with a rocking knife and chop the onion, the carrot and the celery finely.",
-            "de": "Die Carnesecca mit dem Wiegemesser fein wiegen und Zwiebel, Karotte und Sellerie fein hacken."
+            "en": "Mince the salt pork with a rocking knife and chop the onion, the carrot and the celery finely.",
+            "de": "Den Salzspeck mit dem Wiegemesser fein wiegen und Zwiebel, Karotte und Sellerie fein hacken."
           },
           "technique": "knife-cuts",
           "uses": ["carnesecca", "onion", "carrot", "celery"]
@@ -220,7 +220,7 @@
         },
         {
           "text": {
-            "en": "Moisten with the broth until the meat is cooked through.",
+            "en": "Moisten with the stock until the meat is cooked through.",
             "de": "Mit der Brühe angießen, bis das Fleisch ganz gar ist."
           },
           "action": "pour",

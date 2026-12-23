@@ -13,6 +13,8 @@ export {
   onCookedChange,
 } from './cooked';
 export { clearVerdict, giveVerdict, onVerdictChange, verdictOf } from './verdicts';
+export { giveVerdictToday } from './verdict-today';
+export type { VerdictToday } from './verdict-today';
 export { isFavourite, markedDishes, onFavouriteChange, setFavourite } from './favourites';
 export type { Marked } from './favourites';
 export { addExamples } from './examples';

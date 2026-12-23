@@ -1071,7 +1071,8 @@ kind `verdicts`. Schema: `verdict.schema.json`. Built on 2026-11-28.
   [date a dish was cooked](#date-a-dish-was-cooked) is, with the origin in the
   id for the same reason.
 - **Who writes it**: the prompt at the end of cooking step by step and after
-  "Cooked today", and the dish page ([behaviour](behaviour.md#verdict-after-cooking)).
+  "Cooked today", and the dish page, where the verdict also keeps today as the
+  [day](#date-a-dish-was-cooked) ([behaviour](behaviour.md#verdict-after-cooking)).
 - **Read through two pure functions** of the engine: `cookedDishes(records)`
   (which dishes have a day) and `verdictOf(records, origin, dish)`; the
   notebook offers them without the store (`cookedDishes()`, `verdictOf(origin,

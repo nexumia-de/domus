@@ -420,7 +420,8 @@ German: the column at most 720 px beside the list, the star in the header,
 the list hidden on a phone, the onion as a figure and its noun, the two texts).
 Not proved: a real desktop window, a screen reader, the pane with a long list.
 
-- **Top to bottom, for both:** Back; the name; the original name (only a
+- **Top to bottom, for both:** Back; the name in full
+  ([below](#the-name-of-the-dish)); the original name (only a
   shipped dish has one); the **quiet line**: course, cuisine, "Without
   meat and fish" or "With meat or fish", and the origin ("In my notebook",
   "Shipped with the app"), each part only where it is known (an own
@@ -854,6 +855,21 @@ with `cook-ready.ts`, `cook-step.ts`, `cook-timers.ts`, `cook-rescue.ts`).
 - Pinned by `test/cook-timers.test.ts`, `test/timer-store.test.ts`, `test/ticker.test.ts`,
   `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
 
+## The name of the dish
+
+Since 2026-12-23 ([issue 258](https://github.com/nexumia-de/domus/issues/258)).
+The header has room for two lines of a name at most ("Ordinary cocido (boil…"),
+so the first line of a dish's page is its name in full, on as many lines as it
+takes (`src/screens/dish-name.ts`), own and shipped, on a phone and beside the
+list. As in the native app the name stands there once: while that line is in view
+the header does not paint its title, and once it has scrolled away the header
+names the dish. The header's title stays the page's `h1` for a screen reader
+throughout, and the line is not read a second time. A browser without
+`IntersectionObserver` or `:has()` shows both.
+**Test:** `e2e/dish-name.mjs` (two long names and a short one, 360 and 1000 px,
+English and German; control: the header alone cuts the long ones off at 360 px).
+Not proved: a real phone, a screen reader.
+
 ## The date a dish was cooked
 
 Built on 2026-11-24 under the owner's answer of 2026-11-23 ("the notebook
@@ -891,7 +907,8 @@ no time, no list of earlier days and no count, so it is no food diary
   line, which says what was done ("Date removed.", "Datum entfernt."), takes
   the focus. A
   store that refuses the write says why there (the store's sentence) and the
-  day stays as it was.
+  day stays as it was. A verdict given on the page sets the day too
+  ([below](#verdict-after-cooking)).
 - **Shown where own dishes are listed**: the Notebook's Dishes and Cook's
   list end the quiet line of an own dish with a kept day with "cooked 3 Nov
   2026" (German "gekocht am 03.11.2026"), in every order; a dish with no day
@@ -1445,11 +1462,28 @@ dish, own or shipped, frames included: the latest verdict and note only
 - **After "Cooked today".** The dish page's "Cooked today" opens the same
   prompt under the day's line (the focus stays on the status line, as
   before); it closes after a verdict or "Skip".
+- **A verdict on the dish page marks the dish as cooked today** (since
+  2026-12-23, [issue 258](https://github.com/nexumia-de/domus/issues/258);
+  before, "Good" left "Not marked as cooked yet." above "Last time: good"). The
+  day is the device's, as with "Cooked today", and replaces an earlier one, also
+  when the verdict is changed on a later day; a dish marked for today already is
+  not written again. The toast says "Kept, and marked as cooked today."
+  ("Gespeichert und als heute gekocht vermerkt."), or "Verdict kept." when the
+  day was there, and its one **Undo** takes back what was written: the verdict
+  and the day go back to what they were before. The focus goes to the verdict's
+  line, after Undo to the status line ("Undone."). Anything else done in the
+  section takes the Undo away. Both or neither: when the store refuses the
+  verdict, the day goes back, and when it refuses the day in an Undo, the
+  verdict stays (`src/notebook/verdict-today.ts`). When the page is drawn anew
+  under the toast (the stock is read again when the page comes to the front), it follows the Undo and a
+  toast says "Undone." At the end of
+  cooking the verdict keeps no day of its own: Finish has kept it, and a verdict
+  after midnight does not move it.
 - **Shown as one quiet line** on the dish page, own or shipped: "Last time:
   good – less salt" ("Letztes Mal: gut – weniger Salz"), or "No verdict yet."
   ("Noch kein Urteil."). **Change** ("Ändern", "Give a verdict" / "Urteil
   geben" while none is given) opens the prompt with the note filled in; a new
-  verdict replaces the old one, note included. "Remove the verdict" ("Urteil
+  verdict replaces the old one, note included, and marks today. "Remove the verdict" ("Urteil
   entfernen") takes it away. The line says nothing about when.
 - **Store refuses:** the prompt says the store's sentence and stays open.
 - **Read by others** through `cookedDishes()` and `verdictOf(origin, id)` of
@@ -1458,6 +1492,8 @@ dish, own or shipped, frames included: the latest verdict and note only
 - **Not here:** the verdict is not in the lists' rows (today's ideas use it), the
   native Linux app neither shows nor writes it (it has no export reader, so format 6
   does not touch it).
+- **Test:** `test/notebook-verdicts.test.ts`, `test/verdict-today.test.ts`,
+  `e2e/dish-verdict.mjs`, `e2e/dish-verdict-today.mjs`.
 
 ## Today's learning point
 

@@ -86,8 +86,8 @@
       "steps": [
         {
           "text": {
-            "en": "Cut the tofu into cubes of 1.5 cm and the scallions into thin rings.",
-            "de": "Den Tofu in 1,5-cm-Würfel und die Lauchzwiebeln in feine Ringe schneiden."
+            "en": "Cut the tofu into cubes of 1.5 cm and the spring onions into thin rings.",
+            "de": "Den Tofu in 1,5-cm-Würfel und die Frühlingszwiebeln in feine Ringe schneiden."
           },
           "technique": "knife-cuts",
           "uses": ["tofu", "scallion"]
@@ -122,8 +122,8 @@
         },
         {
           "text": {
-            "en": "Serve at once in bowls, with the scallions on top. Do not boil the soup again after the miso is in.",
-            "de": "Sofort in Schalen servieren, die Lauchzwiebeln darüberstreuen. Die Suppe nach dem Miso nicht mehr kochen."
+            "en": "Serve at once in bowls, with the spring onions on top. Do not boil the soup again after the miso is in.",
+            "de": "Sofort in Schalen servieren, die Frühlingszwiebeln darüberstreuen. Die Suppe nach dem Miso nicht mehr kochen."
           },
           "action": "sprinkle",
           "uses": ["scallion"]

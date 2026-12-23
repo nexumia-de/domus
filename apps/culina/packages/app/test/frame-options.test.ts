@@ -272,16 +272,17 @@ describe('a frame of recipe parts only builds as before', () => {
   // texts around the slots (`framework`) are added; everything else stays these bytes.
   // Taken again on 2026-12-23 (issue 225), when step texts and line notes of the recipes changed
   // and the build did not: without those texts the frames were the same bytes as before. Once more
-  // the same day for the notes beside the ingredients (issue 233), with the same control.
+  // the same day for the notes beside the ingredients (issue 233), with the same control, and for
+  // the names of foods in the steps (issue 258): apart from texts and notes the recipes are the same.
   const BEFORE: Record<string, string> = {
-    'burger-plate': '1e09f81f8883a414',
+    'burger-plate': 'a29c3363a0d4ff28',
     burrito: '9e1a73115ea2e194',
-    'chana-masala-plate': 'd57a27ee9a83413a',
-    'fried-egg-rice-plate': '2d5f5add6bba0edb',
+    'chana-masala-plate': '17c1fcf77831b409',
+    'fried-egg-rice-plate': 'a56c0015ae6bb8d0',
     'kofte-plate': 'a9c82b0287cdc921',
     'miso-ramen': '2634ca7347462e29',
     'pizza-margherita': 'd4a5852c1d42dcf3',
-    'rice-bowl': '81fc065ebf3c0b0e',
+    'rice-bowl': '313dbf74f17605d0',
     risotto: '51cdff0400c5c7ce',
     'souvlaki-plate': 'aff585fa0dce7815',
     'suppe-mit-einlage': '0164f05de0e130b5',

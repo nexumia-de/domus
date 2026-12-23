@@ -136,7 +136,7 @@
         {
           "text": {
             "en": "Put the raw egg yolks in a basin, after removing the cores.",
-            "de": "Die rohen Dotter in eine Schüssel geben, vorher die Hagelschnüre entfernen."
+            "de": "Das rohe Eigelb in eine Schüssel geben, vorher die Hagelschnüre entfernen."
           },
           "action": "prepare",
           "uses": ["egg-yolk"]
@@ -144,7 +144,7 @@
         {
           "text": {
             "en": "Season the yolks with the salt and a little cayenne.",
-            "de": "Die Dotter mit Salz und ein wenig Cayennepfeffer würzen."
+            "de": "Das Eigelb mit Salz und ein wenig Cayennepfeffer würzen."
           },
           "action": "season",
           "uses": ["egg-yolk", "salt", "cayenne"]

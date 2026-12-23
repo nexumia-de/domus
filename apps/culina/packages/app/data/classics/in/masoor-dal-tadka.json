@@ -257,8 +257,8 @@
       "steps": [
         {
           "text": {
-            "en": "Heat the ghee in a small pan over medium heat.",
-            "de": "Das Ghee in einer kleinen Pfanne bei mittlerer Hitze erhitzen."
+            "en": "Heat the clarified butter in a small pan over medium heat.",
+            "de": "Das Butterschmalz in einer kleinen Pfanne bei mittlerer Hitze erhitzen."
           },
           "action": "heat",
           "uses": ["ghee"]

@@ -232,7 +232,7 @@
         {
           "text": {
             "en": "For the liaison, put the yolks into a bowl, add the cold milk and the second measure of butter and stir it all together.",
-            "de": "Für die Liaison die Dotter in eine Schüssel geben, die kalte Milch und die zweite Buttermenge zugeben und alles verrühren."
+            "de": "Für die Liaison das Eigelb in eine Schüssel geben, die kalte Milch und die zweite Buttermenge zugeben und alles verrühren."
           },
           "action": "mix",
           "uses": ["egg-yolk", "milk", "butter-liaison"]

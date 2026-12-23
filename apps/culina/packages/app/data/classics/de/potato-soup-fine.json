@@ -86,7 +86,7 @@
           },
           "note": {
             "en": "Plenty of leek.",
-            "de": "Recht viel Porree."
+            "de": "Recht viel."
           },
           "sourceNote": {
             "en": "The source says \"recht viel Purree\"; no amount.",
@@ -137,7 +137,7 @@
         {
           "text": {
             "en": "Add the potatoes, the onions, plenty of leek and the celeriac, cover everything tightly and cook it hard and well for 3 hours. Take the celeriac out as soon as it is soft.",
-            "de": "Kartoffeln, Zwiebeln, recht viel Porree und die Sellerieknollen hineingeben, alles fest zudecken und stark und gut 3 Stunden kochen. Die Sellerieknollen herausnehmen, sobald sie weich sind."
+            "de": "Kartoffeln, Zwiebeln, recht viel Lauch und die Sellerieknollen hineingeben, alles fest zudecken und stark und gut 3 Stunden kochen. Die Sellerieknollen herausnehmen, sobald sie weich sind."
           },
           "action": "cook",
           "uses": ["potatoes", "onion", "leek", "celeriac"],

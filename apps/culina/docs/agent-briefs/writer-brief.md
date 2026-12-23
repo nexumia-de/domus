@@ -30,7 +30,7 @@ amount given, for a stated number of persons.
   peanut butter, fish sauce, oyster sauce, hoisin, miso, firm tofu, sake, laver (nori),
   pak-choi, Chinese cabbage, lemon grass, chicken breast skinless boneless, chicken thigh meat
   only, chicken stock, beef stock, vegetable broth, pinto beans, capers, cashews, walnuts,
-  raisins, dark chocolate, sweet potato, aubergine, broccoli, fresh dill, chives, sour cream,
+  raisins, dark chocolate, sweet potato, eggplant, broccoli, fresh dill, chives, sour cream,
   mozzarella, Romano (pecorino romano).
 - If a food the dish really needs is still not in the catalogue (after trying synonyms in
   English and German), do NOT substitute something else silently. For a minor thing keep the
@@ -40,7 +40,8 @@ amount given, for a stated number of persons.
   catalogue or anything under `tools/`.
 - Both languages (en, de) for every text; German with real umlauts, natural kitchen German.
   Method in plain imperative steps, each with the kit's `technique` or `action` and `uses`
-  as the format demands; times and temperatures where a cook needs them.
+  as the format demands; times and temperatures where a cook needs them. A step calls a food
+  what the catalogue calls it ("One food, one name" in the format doc).
 - Proportions must be the usual ones a careful home cook would recognise; amounts must add up
   for the persons stated. Do not invent exotic variants.
 - `check` stays `{ "method": "second-reader", "note": "second reading pending, to be done by another agent" }`.

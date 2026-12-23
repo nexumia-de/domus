@@ -219,6 +219,10 @@ export const appStrings = {
     verdictNoteLabel: 'A line about it (optional)',
     verdictSkip: 'Skip',
     verdictSaved: 'Kept.',
+    // Given on the dish page: the toast with Undo; the first when the dish was marked for today with it.
+    verdictKeptToday: 'Kept, and marked as cooked today.',
+    verdictKept: 'Verdict kept.',
+    verdictUndone: 'Undone.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Last time: ${label}` : `Last time: ${label} – ${note}`,
     lastNote: (note: string): string => `Last time: ${note}`,

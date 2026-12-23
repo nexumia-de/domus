@@ -150,8 +150,8 @@
         },
         {
           "text": {
-            "en": "Break up the cold rice with your fingers so that no lumps remain. Cut the scallions into thin rings and keep the white and the green parts apart. Beat the eggs.",
-            "de": "Den kalten Reis mit den Fingern zerteilen, bis keine Klumpen mehr da sind. Die Lauchzwiebeln in feine Ringe schneiden, weiße und grüne Teile getrennt halten. Die Eier verquirlen."
+            "en": "Break up the cold rice with your fingers so that no lumps remain. Cut the spring onions into thin rings and keep the white and the green parts apart. Beat the eggs.",
+            "de": "Den kalten Reis mit den Fingern zerteilen, bis keine Klumpen mehr da sind. Die Frühlingszwiebeln in feine Ringe schneiden, weiße und grüne Teile getrennt halten. Die Eier verquirlen."
           },
           "action": "prepare",
           "uses": ["rice", "scallion", "egg"]
@@ -178,8 +178,8 @@
         },
         {
           "text": {
-            "en": "Add the white scallion parts and the rice and fry for 3 to 4 minutes, stirring and pressing the rice apart, until the grains are hot and loose.",
-            "de": "Die weißen Lauchzwiebelteile und den Reis dazugeben und 3 bis 4 Minuten braten, dabei rühren und den Reis auseinanderdrücken, bis die Körner heiß und locker sind."
+            "en": "Add the white parts of the spring onions and the rice and fry for 3 to 4 minutes, stirring and pressing the rice apart, until the grains are hot and loose.",
+            "de": "Die weißen Teile der Frühlingszwiebeln und den Reis dazugeben und 3 bis 4 Minuten braten, dabei rühren und den Reis auseinanderdrücken, bis die Körner heiß und locker sind."
           },
           "action": "add",
           "uses": ["scallion", "rice"],
@@ -191,8 +191,8 @@
         },
         {
           "text": {
-            "en": "Season with the soy sauce, the salt and the white pepper, stir in the green scallion parts and serve.",
-            "de": "Mit Sojasauce, Salz und weißem Pfeffer würzen, die grünen Lauchzwiebelteile unterrühren und servieren."
+            "en": "Season with the soy sauce, the salt and the white pepper, stir in the green parts of the spring onions and serve.",
+            "de": "Mit Sojasauce, Salz und weißem Pfeffer würzen, die grünen Teile der Frühlingszwiebeln unterrühren und servieren."
           },
           "action": "season",
           "uses": ["soy-sauce", "salt", "pepper", "scallion"]

@@ -51,8 +51,8 @@
             "id": "fdc-group-soup-stock"
           },
           "note": {
-            "en": "The beans and the soup are cooked in broth. Beef or chicken stock.",
-            "de": "Bohnen und Suppe werden in Brühe gegart. Rinder- oder Hühnerbrühe."
+            "en": "The beans and the soup are cooked in it. Beef or chicken stock.",
+            "de": "Bohnen und Suppe werden darin gegart. Rinder- oder Hühnerbrühe."
           },
           "sourceNote": {
             "en": "No amount is given. The source names no meat for the broth.",
@@ -274,7 +274,7 @@
         },
         {
           "text": {
-            "en": "Cook the beans separately in the broth.",
+            "en": "Cook the beans separately in the stock.",
             "de": "Die Bohnen getrennt in der Brühe garen."
           },
           "technique": "simmer",
@@ -370,7 +370,7 @@
         },
         {
           "text": {
-            "en": "Cook everything in the broth.",
+            "en": "Cook everything in the stock.",
             "de": "Alles in der Brühe garen."
           },
           "technique": "simmer",
