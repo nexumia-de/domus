@@ -25,6 +25,11 @@ package's[^host]. Today the second writer is Culina's hand-over
 the page of a shipped dish since 2026-11-24). The tests are in `apps/culina/packages/app/test/hand-over.test.ts`
 and named as 'name'.
 
+Mixtura is the third writer since 2026-12-23
+(`apps/mixtura/packages/app/src/shopping/put-on-list.ts`), with the same
+decisions (`handOverEdit`, `undoHandOverEdit`). The rows on Culina's
+write and Undo hold for it; its own are after the table.
+
 | Ordering                                                                                                           | Intended behaviour                                                                                                                                                                                                                                                                                                                                                                                                               | Pinned by                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Culina hands a dish over while a sync cycle of the list runs (after its read, before its write)                    | The hand-over is kept; the cycle says `pending`; the next cycle sends it, and a second device reads both lines                                                                                                                                                                                                                                                                                                                   | 'a hand-over during a sync cycle is kept and sent with the next cycle'                                                                                                                                                                                         |
@@ -76,6 +81,22 @@ and named as 'name'.
 As in the host package's table: a fix of an ordering adds its row here
 in the same commit, naming the test that pins it; an ordering that
 matters and has no test is added as **not pinned**.
+
+# Mixtura
+
+Tests in `apps/mixtura/packages/app/test/put-on-list.test.ts`, on the
+memory store with an injected clock; no real browser database, no two
+devices.
+
+| Ordering                                                              | Intended behaviour                                                                                          | Test                                                                                                                                                                                           |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A second tap on the same button, before or after the first is written | One entry; the second says "on the shopping list already" and its toast keeps the first one's Undo          | 'a bottle from Buy Next twice is one entry; the second toast keeps the Undo of the first'                                                                                                      |
+| An entry is ticked in Emptio before Undo                              | Left as it is, and said                                                                                     | 'an entry ticked in Emptio before Undo is left'                                                                                                                                                |
+| Another space is chosen before Undo                                   | Undo goes to the space written                                                                              | 'two spaces: the list of the space new stock goes to, named; Undo stays with the space written'                                                                                                |
+| The store refuses the write, or Undo                                  | Nothing is written and that is said; a refused Undo is offered again                                        | 'a list that cannot be written: nothing is put on it, and that is said'                                                                                                                        |
+| The entry has to leave the device without Emptio open                 | Each write asks for a cycle of its space, and `list` is among the collections of Mixtura's loops            | the request: 'what a drink lacks lands on the list as entries Emptio reads, and Undo takes it off'; the loops with a storage: not pinned for Mixtura (the host's tests and Culina's row above) |
+| The page goes away a moment after the tap                             | The entry may be lost: a hand-over has no note as a stock mark has; the toast has not said it was put there | not pinned                                                                                                                                                                                     |
+| The list file cannot be read, the stock file is fine                  | Mixtura's sync icon says failed: it shows the space's collections together, as for ratings                  | not pinned                                                                                                                                                                                     |
 
 [^host]: hospes, sync orderings, ../../host/docs/sync-orderings.md
 

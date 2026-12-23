@@ -6,7 +6,7 @@ import { addEntry } from './add-entry';
 import { newEntryCategory, type CatalogueMatch } from './category';
 import type { CategoryWords } from './category-words';
 import { DEFAULT_PRIORITY, type Priority } from './priority';
-import { entriesOf, type StoredRecord } from './record';
+import { entriesOf, storedValue, type StoredRecord } from './record';
 import { OTHER_CATEGORY, type Entry, type Origin } from './types';
 
 /** What a person or an app asks to put on the list. */
@@ -20,7 +20,8 @@ export interface AddInput {
   categoryId?: string;
   /**
    * The catalogue's match for rule 4, step 2. Absent with an `ingredientId`: the ingredient with
-   * the category `other` (what Emptio has always passed); absent without one: no match.
+   * the category `other` (what Emptio has always passed); absent without one: no match. Without
+   * an id of its own it is only a category for a free name (Mixtura: a bottle is `alcohol`).
    */
   catalogue?: CatalogueMatch;
   /** Why it is on the list; default: typed by a person. */
@@ -119,9 +120,8 @@ export function planAdd(
   const id = joinedWith ?? add.id;
   const entry = after.find((e) => e.id === id);
   if (entry === undefined) return null;
-  const stored = records.find((r) => r.key === id && r.deleted !== true)?.value;
   return {
-    put: { key: id, value: valueFor(entry, stored) },
+    put: { key: id, value: valueFor(entry, storedValue(records, id)) },
     id,
     joined: joinedWith !== null,
     entry,

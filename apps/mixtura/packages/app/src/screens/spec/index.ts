@@ -44,6 +44,8 @@ import type { StockFields } from '../../store';
 import { changeStock, stockState, withPresent } from '../../stock/state';
 import { say } from '../../shell/frame';
 import { shareParts } from './share';
+import { drinkLines } from '../../shopping/lines';
+import { listSpace, putOnList } from '../../shopping/put-on-list';
 import { ratingCard } from '../../components/rating-card';
 import { myRating, rate, ratingsState } from '../../ratings/state';
 import { shownVersion } from '../../tasting/source';
@@ -257,6 +259,8 @@ export const screens: Screen[] = [
       const records = stockNow.kind === 'ready' ? stockNow.records : null;
       // Marks and batches are written to the entry space, so they start from its own record.
       const own = stockNow.kind === 'ready' ? stockNow.entryRecords : new Map();
+      const stockVm =
+        records && !swapState ? stockPanelVM(state.model, drink.spec, records) : undefined;
       const stockActions: StockPanelActions = {
         ...(stockNow.kind === 'ready' &&
           stockNow.writable && {
@@ -266,6 +270,12 @@ export const screens: Screen[] = [
               ]);
               say(stockStrings.marked(name), () => changeStock(context, undo));
             },
+            buy: () =>
+              void putOnList(
+                context,
+                drinkLines(state.model, stockVm?.toBuy ?? [], { lineageId: id, name: vm.name }),
+              ),
+            buySpace: listSpace(stockNow.selection),
           }),
       };
       const shelfVm =
@@ -310,7 +320,7 @@ export const screens: Screen[] = [
         swap,
         lineUnit,
         {
-          vm: records && !swapState ? stockPanelVM(state.model, drink.spec, records) : undefined,
+          vm: stockVm,
           actions: stockActions,
         },
         { vm: shelfVm, actions: shelfActions },

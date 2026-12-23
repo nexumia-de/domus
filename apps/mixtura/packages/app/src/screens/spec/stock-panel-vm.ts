@@ -13,6 +13,7 @@ import {
 import type { BrowseModel } from '../browse/model';
 import type { SpecData } from '../browse/types';
 import { hasStock } from '../../stock/derived';
+import { isBought } from '../../shopping/lines';
 import type { StockRecords } from '../../stock/state';
 import { stockStrings as t } from './stock-strings';
 
@@ -33,6 +34,8 @@ export interface StockPanelVM {
   kind: 'none' | 'makeable' | 'substitute' | 'missing' | 'unknown';
   tag: string;
   rows: StockRowVM[];
+  /** What the shopping list is asked for: every required ingredient that is missing. */
+  toBuy: { id: string; name: string }[];
 }
 
 interface PerModel {
@@ -122,7 +125,7 @@ export function stockPanelVM(
 ): StockPanelVM | undefined {
   const result = resultsFor(model, records).get(spec.id);
   if (!result) return undefined;
-  if (!hasStock(model, records)) return { kind: 'none', tag: '', rows: [] };
+  if (!hasStock(model, records)) return { kind: 'none', tag: '', rows: [], toBuy: [] };
   const rows = result.lines.map((line, i) => rowOf(model, line, i));
   const missing = result.missing;
   const kind: StockPanelVM['kind'] =
@@ -143,5 +146,6 @@ export function stockPanelVM(
           : missing.length === 1
             ? t.tagMissing(nameOf(model, missing[0] as string))
             : t.tagMissingMany(missing.length);
-  return { kind, tag, rows };
+  const toBuy = missing.filter(isBought).map((id) => ({ id, name: nameOf(model, id) }));
+  return { kind, tag, rows, toBuy };
 }

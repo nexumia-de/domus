@@ -2470,12 +2470,12 @@ stock and for own dishes. Culina keeps no shopping list of its own
   the burrito's salt, made by the shipped sauce and joined by the
   guacamole's, is "taken off", not "back as before".
 - **Undo** says what is true of the list afterwards: "Taken off the
-  list: Beef; Butter." (entries it had added), "Back as before, without
-  this dish: Salt." (an entry it had added this dish's amount to, which
+  list: Beef; Butter." (entries it had added), "Back as before:
+  Salt." (an entry it had added this dish's amount to, which
   stays), "Left on the list, ticked or changed since: Cream.", "No
   longer on the list: Eggs." (removed in the shopping list since);
   "Nothing was taken back." first when it took nothing. German: "Von
-  der Liste genommen: …", "Wieder wie vorher, ohne dieses Gericht: …",
+  der Liste genommen: …", "Wieder wie vorher: …",
   "Auf der Liste gelassen, seither abgehakt oder geändert: …", "Nicht
   mehr auf der Liste: …", "Es wurde nichts zurückgenommen.". A refused
   Undo says "The shopping list could not be written. Nothing was taken

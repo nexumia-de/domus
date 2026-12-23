@@ -11,8 +11,10 @@ Knowledge of this part: [docs/index.md](docs/index.md); the
 
 - **No sync of its own.** Spaces, storages, invites and the sync loop are
   the host package's; Mixtura reads and writes the collection `stock` of
-  a space and starts the host's loop
-  ([decision](docs/decisions/stock-in-spaces.md)). The collection is
+  a space, puts entries into `list` through the list package
+  ([on the shopping list](docs/screens-stock-settings.md#on-the-shopping-list-244))
+  and starts the host's loop
+  ([decision](docs/decisions/stock-in-spaces.md)). The collections are
   shared: keep the fields you do not know.
 - **Stock is taps, not bookkeeping**: at hand or not, no amounts.
 - **Computed every time**: what can be made, balance, cost and "what

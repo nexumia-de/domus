@@ -20,15 +20,11 @@
 import { freeLines, lackingLines } from '@culina/engine';
 import type { Amount, HouseholdMeasure, LackingReport } from '@culina/engine';
 import type { SpaceView, SyncStatus } from '@nexumia-de/hospes';
-import {
-  finalOutcome,
-  handOver,
-  undoHandOver,
-  type UndoOutcome,
-} from '../../shared-list/hand-over';
+import { undoSaid, writtenNames, type UndoOutcome } from '@nexumia-de/list';
+import { finalOutcome, handOver, undoHandOver } from '../../shared-list/hand-over';
 import type { StockSpace } from '../../shared-stock/space';
 export { goneListing } from '../../shared-list/gone';
-import { handOverSaid, undoSaid, writtenNames } from '../../shared-list/words';
+import { handOverSaid } from '../../shared-list/words';
 import { el } from '../../shell/el';
 import type { handOverStrings } from '../../strings-handover';
 import type { HandOverSession } from './session';
