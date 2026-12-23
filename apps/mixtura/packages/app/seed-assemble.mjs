@@ -24,7 +24,7 @@ export function assembleSeed() {
   const values = read('values.json', own);
   const { attribution } = ingredients;
   return {
-    seedVersion: `bar-assistant-${attribution.commit.slice(0, 7)}+mixtura-3`,
+    seedVersion: `bar-assistant-${attribution.commit.slice(0, 7)}+mixtura-4`,
     attribution: {
       ...attribution,
       notice: `${attribution.notice} ${mixturaIngredients.attribution.notice} ${values.attribution.notice}`,

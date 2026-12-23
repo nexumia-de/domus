@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 275 (Mixtura: acid value for pineapple juice, issue 171)
+
+- **Written by**: one agent (Claude Code): the value in `packages/engine/data/mixtura/values.json`, the seed version, two tests, the counts in `seed-data.md`.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, by itself without further reviewers: the diff against issue 171 and the rules; the value against the one the checked classics already use; the table of counts, counted again over all 639 drinks with the app's model, with and without the value; both tests with the `values.json` of 3aad1916, where they fail and the other cases of their two files pass.
+- **Findings, fixed**: none.
+- **Findings, left**: the notice that names the paper is shown in the native app's About only; the web app's About never showed the seed's notice ([issue 277](https://github.com/nexumia-de/domus/issues/277)).
+- **Counts**: Mixtura 1769 engine, 579 app and 14 native tests.
+- **Not verified by anyone in this pull request**: the paper itself. Its page was read on 2026-11-17 for the classics and was blocked for the writer and the reviewer. It does not say which acid the 0.57 % is expressed as, while the citrus values are citric acid.
+
 ## 2026-12-23: review of pull request 272 (Frame: header titles and hyphens, issue 152)
 
 - **Written by**: one agent (Claude Code): `packages/host/src/frame/title-fit.ts`, `testing/title.mjs`, the four apps' browser checks, docs.
