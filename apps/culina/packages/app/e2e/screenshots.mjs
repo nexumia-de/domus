@@ -855,7 +855,7 @@ const cookingNow =
     await search.fill('');
     await page.locator('.cooking-results:not([aria-busy])').waitFor();
     await page.locator('.taste-need').first().waitFor({ state: 'attached' });
-    await page.locator('.cooking-section-heading').first().waitFor();
+    await page.locator('.cooking-group').first().waitFor();
     if (needs) {
       const summary = page.locator('.cooking-now .taste-needs summary');
       await summary.click();
@@ -889,6 +889,34 @@ shots.push(
   ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  ['cooking-now-list-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-list-de-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'cook/now',
+    cookingNow(PAN_DE, true),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  [
+    'cooking-now-one-list-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    async (page) => {
+      await cookingNow(PAN_EN)(page);
+      const oneList = page.locator('.cooking-one-list input');
+      await oneList.check();
+      await oneList.evaluate((n) => n.blur());
+      await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+    },
+  ],
   [
     'cooking-now-needs-360x720-light.png',
     360,
@@ -921,7 +949,7 @@ const ticked = (words) => async (page) => {
     await page.locator('.cooking-row').first().click();
   }
   await page.locator('.cooking-results:not([aria-busy]) .become-row').first().waitFor();
-  await page.locator('.cooking-section-heading').first().waitFor();
+  await page.locator('.cooking-group').first().waitFor();
   await search.evaluate((n) => n.blur());
   await page.evaluate(() => globalThis.scrollTo(0, 0));
 };

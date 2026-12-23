@@ -163,8 +163,9 @@ pages (72) and a view of variety without streaks (73).
    built: components as offers. **Offers by role** are
    built in the dish editor (issue 22, 2026-12-02): "Goes with" groups its
    offers as vegetable, protein, spice, sauce and finish, and a tap goes to
-   a slot of that role; "Cooking now" groups by fit band, not yet by role
-   (in neither app, issue [210](https://github.com/nexumia-de/domus/issues/210)). **What a dish still
+   a slot of that role; "Cooking now" and "What I have" group what fits
+   in the same way in both apps, with a switch to one list by fit (issue 210,
+   2026-12-23, [behaviour](behaviour.md#cooking-now)). **What a dish still
    needs waits for the owner**: where that data comes from
    ([building kit](decisions/building-kit.md), the open point);
    no data set with a usable licence was found

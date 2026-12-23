@@ -745,14 +745,14 @@ line's `role` is the slot's, as before.
 `src/pairing/roles.ts`, 2026-12-02, issue 22) are a second vocabulary on the
 same ingredients: the roles a cook looks for while cooking, `vegetable`,
 `protein`, `spice`, `sauce` and `finish`, and `other` for what none of them
-places. They group the offers of "Goes with" (and, later, of "Cooking now"); no
+places. They group the offers of "Goes with" and "Cooking now"; no
 ratio card and no dish asks for them, so they are not in the `roles` of an
 entry and the finder does not list them. The section holds the order of the
 groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
 for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
 legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
-nuts and seeds), 38 rows for single groups or foods that the category gets
-wrong (the dried beans below groups that also hold green ones, cheese, milk,
+nuts and seeds), 40 rows for single groups or foods that the category gets
+wrong (coriander leaves and lime juice, since 2026-12-23; the dried beans below groups that also hold green ones, cheese, milk,
 vinegar, mustard, wine, nut butters and coconut milk; garlic, onions, shallots
 and fresh ginger are aromatics, the owner's decision of 2026-12-02) and `slotRoles`, the role of a dish an offer of each
 role goes to. Every row says why in `basis`; all are judgements written by an

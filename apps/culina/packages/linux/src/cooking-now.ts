@@ -2,18 +2,21 @@
 // docs/behaviour.md#what-i-have, #cooking-now): one set of ticked ingredients, the pan,
 // kept in the preferences file as the web app's draft (`panDraft`, never in the stock), every
 // ingredient of the catalogue ranked by its fit with the pan (`rankPan`, the web app's ranking),
-// the search and the sections (`listedRows`, `sectionsOf`), when to add (`stageText`) and what
+// the search and the groups by role or the one list by fit (`listedRows`, `partsOf`), when to add (`stageText`) and what
 // the pan may still need (`tasteView`). The filter "Without meat and fish" holds as on the web.
 // Nothing is judged here. No `gi://`, so Node tests run it.
 import { inStageOrder, type Lang } from '@culina/engine';
 import {
   ADD_STAGE_TABLE,
   AFFINITIES,
+  COOKING_LIST_KEY,
   belowOf,
   knownWithoutMeatAndFish,
   listedRows,
   offeredIngredients,
   panDraft,
+  parseCookingList,
+  partsOf,
   rankPan,
   readPan,
   stageText,
@@ -26,6 +29,7 @@ import {
   withoutId,
   type CookingRow,
   type IngredientRecord,
+  type ListPart,
   type OfferedIngredients,
   type Phase,
   type Ranking,
@@ -43,7 +47,7 @@ export const PAN_PREF = 'culina.cookingNow';
 export interface CookingNowView {
   /** What is ticked: in "Cooking now" in the order it goes in (the add-stage table), else as ticked. */
   pan: { id: string; name: string }[];
-  /** Whether the rows stand in sections: the pan holds something known, and nothing is searched. */
+  /** Whether the rows stand in groups or sections: the pan holds something known, and nothing is searched. */
   ranked: boolean;
   /** The quiet line above the list, if any. */
   note?: 'loading' | 'not-loaded' | 'unknown';
@@ -72,6 +76,11 @@ export interface CookingNow {
   /** Undo of `startOver`: the pan from before, then what was ticked since. */
   undoStartOver(before: readonly string[]): void;
   view(query: string, phase: Phase): CookingNowView;
+  /** The ranked rows as they stand on the page: by role, or all in one list by fit. */
+  parts(rows: readonly CookingRow[]): { part: ListPart; rows: CookingRow[] }[];
+  /** Whether what fits stands in one list; kept in the preferences file under the web app's key. */
+  oneList(): boolean;
+  setOneList(on: boolean): void;
   /** When an ingredient goes into the pan; undefined where the table has no stage. */
   stageOf(id: string): StageText | undefined;
 }
@@ -123,8 +132,13 @@ export function createCookingNow(options: {
     return offered.value;
   };
 
+  const oneList = (): boolean => parseCookingList(options.prefs.get(COOKING_LIST_KEY)).oneList;
+
   return {
     pan,
+    parts: (rows) => partsOf(rows, oneList(), recordOf),
+    oneList,
+    setOneList: (on) => void options.prefs.set(COOKING_LIST_KEY, JSON.stringify({ oneList: on })),
     add: (id) => keep(withAdded(read(), id)),
     remove(id) {
       const ids = read();

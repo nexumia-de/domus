@@ -62,6 +62,12 @@ export const cookingStrings = {
     maybe: 'Might work',
     rest: 'Everything else',
   },
+  /** By role: the last group, closed at first, under "Something else" (a role). */
+  restHeading: 'Little fit or no data',
+  /** The switch from the groups by role to one list by fit; kept on the device. */
+  oneList: 'All in one list, by fit',
+  /** Beside the heading of a group. */
+  groupCount: (n: number): string => `${n} ${n === 1 ? 'ingredient' : 'ingredients'}`,
   rowWith: (names: string): string => `shares flavour with ${names}`,
   rowProven: (names: string): string => `goes with ${names}`,
   /** Read before each row's name by a screen reader: a tap on the row puts it in the pan. */

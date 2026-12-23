@@ -1,13 +1,17 @@
 // The list of "What I have" and "Cooking now": one row per ingredient with what in the pan it goes with and when it
-// goes into the pan (issue 20); a tap on a row ticks it. Banded, the rows stand in sections (strong
-// fit, good fit, might work, everything else), each showing a few and a "More"; what a search found
-// is one list, the food itself first.
-import { SECTION_MORE, sectionsOf, type Section } from '../../cooking/sections';
+// goes into the pan (issue 20); a tap on a row ticks it. Ranked, the rows stand in groups by role
+// (issue 210: another vegetable, a protein …), each a fold, or all in one list by fit (strong fit,
+// good fit, might work, everything else); each part shows a few and a "More"
+// (src/cooking/role-groups.ts). What a search found is one list, the food itself first.
+import { fitWord, partHeading, partsOf, type ListPart } from '../../cooking/role-groups';
+import { SECTION_MORE } from '../../cooking/sections';
 import type { phaseWords } from '../../cooking/words';
 import type { CookingRow } from '../../cooking/view';
 import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
+import type { IngredientRecord } from '../../records';
 import { strings } from '../../strings';
+import { fold } from '../fold';
 
 const t = strings.cooking;
 
@@ -19,7 +23,8 @@ export interface RowHandlers {
   stageOf(id: string): StageText | undefined;
 }
 
-const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
+/** `fit`: the row says its fit itself, as no heading does. */
+const rowItem = (row: CookingRow, on: RowHandlers, fit: boolean): HTMLElement => {
   const item = el('li', 'cooking-row-item');
   const button = el('button', 'entry-row row-link picker-choice cooking-row');
   button.type = 'button';
@@ -31,10 +36,16 @@ const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
     head.append(el('span', 'entry-meta', strings.cook.startFoundThrough(row.alias)));
   button.append(head);
   // What cooks combine it with, else what shares flavour with it.
-  if (row.proven.length > 0)
-    button.append(el('span', 'entry-meta cooking-proven', t.rowProven(row.proven.join(', '))));
-  else if (row.with.length > 0)
-    button.append(el('span', 'entry-meta cooking-with', t.rowWith(row.with.join(', '))));
+  const reason =
+    row.proven.length > 0
+      ? el('span', 'entry-meta cooking-proven', t.rowProven(row.proven.join(', ')))
+      : row.with.length > 0
+        ? el('span', 'entry-meta cooking-with', t.rowWith(row.with.join(', ')))
+        : undefined;
+  const word = fit ? fitWord(row, t) : undefined;
+  if (word !== undefined && reason !== undefined)
+    reason.prepend(el('span', 'cooking-band', word), ' · ');
+  if (reason !== undefined) button.append(reason);
   // When it goes into the pan: nothing where the table has no stage.
   const stage = on.stageOf(row.ingredient);
   if (stage !== undefined) {
@@ -47,10 +58,10 @@ const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
   return item;
 };
 
-const list = (rows: readonly CookingRow[], on: RowHandlers): HTMLElement => {
+const list = (rows: readonly CookingRow[], on: RowHandlers, fit = false): HTMLElement => {
   const ul = el('ul', 'rows cooking-list');
   ul.setAttribute('aria-label', on.words.listLabel);
-  ul.append(...rows.map((row) => rowItem(row, on)));
+  ul.append(...rows.map((row) => rowItem(row, on, fit)));
   return ul;
 };
 
@@ -64,33 +75,43 @@ export const moreButton = (n: number, onMore: () => void): HTMLButtonElement => 
 
 /** What the screen asks of the list besides the rows. */
 export interface ListOptions extends RowHandlers {
-  /** How many rows each section shows now. */
-  shown: Readonly<Record<Section, number>>;
-  onMore(section: Section): void;
+  /** All in one list by fit, instead of grouped by role. */
+  oneList: boolean;
+  recordOf(id: string): IngredientRecord | undefined;
+  /** How many rows each part shows now. */
+  shown: Readonly<Record<ListPart, number>>;
+  onMore(part: ListPart): void;
+  /** The groups by role that are folded. */
+  closed: ReadonlySet<ListPart>;
+  onFold(part: ListPart, open: boolean): void;
 }
 
-/**
- * The nodes of the list. Not banded (a search): one plain list of the first `plain` rows. Banded: a heading, the first rows and a "More" for each section.
- */
-export const rowNodes = (
+/** The nodes of what a search found: one plain list of the first `count` rows. */
+export const foundNodes = (
   rows: readonly CookingRow[],
-  plain: number,
-  banded: boolean,
-  on: ListOptions,
-): HTMLElement[] => {
-  if (!banded) return rows.length === 0 ? [] : [list(rows.slice(0, plain), on)];
-  const out: HTMLElement[] = [];
-  for (const { section, rows: own } of sectionsOf(rows)) {
-    const count = on.shown[section];
-    out.push(
-      el('h3', 'cooking-section-heading', t.sections[section]),
-      list(own.slice(0, count), on),
-    );
+  count: number,
+  on: RowHandlers,
+): HTMLElement[] => (rows.length === 0 ? [] : [list(rows.slice(0, count), on)]);
+
+/** The nodes of the ranked list: a heading (by role a fold), the first rows and a "More" for each part. */
+export const rankedNodes = (rows: readonly CookingRow[], on: ListOptions): HTMLElement[] =>
+  partsOf(rows, on.oneList, on.recordOf).flatMap(({ part, rows: own }) => {
+    const heading = partHeading(part, on.oneList, strings);
+    const count = on.shown[part];
+    const items = list(own.slice(0, count), on, !on.oneList);
+    items.setAttribute('aria-label', heading);
+    const nodes = [items];
     if (own.length > count) {
-      const more = moreButton(Math.min(SECTION_MORE, own.length - count), () => on.onMore(section));
-      more.dataset['section'] = section;
-      out.push(more);
+      const more = moreButton(Math.min(SECTION_MORE, own.length - count), () => on.onMore(part));
+      more.dataset['section'] = part;
+      nodes.push(more);
     }
-  }
-  return out;
-};
+    if (on.oneList) return [el('h3', 'cooking-section-heading', heading), ...nodes];
+    const group = fold('cooking-group', heading, !on.closed.has(part), (open) =>
+      on.onFold(part, open),
+    );
+    group.element.dataset['part'] = part;
+    group.setChoices(t.groupCount(own.length));
+    group.body.append(...nodes);
+    return [group.element];
+  });

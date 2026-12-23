@@ -19,13 +19,8 @@ import {
   withRestored,
   withUndone,
 } from '../../cooking/pan';
-import {
-  SECTION_MORE,
-  SECTION_ROWS,
-  SECTIONS,
-  listedRows,
-  type Section,
-} from '../../cooking/sections';
+import { freshClosed, freshCounts, type ListPart } from '../../cooking/role-groups';
+import { SECTION_MORE, listedRows } from '../../cooking/sections';
 import { startersOf } from '../../cooking/starters';
 import { PAGE, offeredIngredients, rankPan, type Offered, type Ranking } from '../../cooking/view';
 import { phaseWords, type Phase } from '../../cooking/words';
@@ -41,6 +36,7 @@ import {
 import { AFFINITIES } from '../../pairing/affinity';
 import { loadPairings, type LoadedPairings } from '../../pairing/load';
 import type { PairingNames } from '../../pairing/view';
+import { browserStore, readCookingList, writeCookingList } from '../../prefs';
 import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
@@ -55,14 +51,12 @@ import { stageText } from '../../stage/view';
 import { strings } from '../../strings';
 import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
+import { tick } from '../dish-filter';
 import { nextId } from '../fields';
 import { panSection } from './cooking-pan';
 import { listNotes } from './cooking-notes';
-import { moreButton, rowNodes } from './cooking-rows';
+import { foundNodes, moreButton, rankedNodes } from './cooking-rows';
 import { starterSection } from './cooking-starters';
-
-const freshShown = (): Record<Section, number> =>
-  Object.fromEntries(SECTIONS.map((section) => [section, SECTION_ROWS])) as Record<Section, number>;
 
 export const cookingNowScreen = (phase: Phase): HTMLElement => {
   const t = phaseWords(strings.cooking, phase);
@@ -90,7 +84,10 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
   let ranking: Ranking = { known: false, rows: [] };
   let query = '';
   let count = PAGE;
-  let shown = freshShown();
+  let shown = freshCounts();
+  /** The groups folded, kept while the screen is open; the choice of one list is kept on the device. */
+  const closed = new Set<ListPart>(freshClosed());
+  let { oneList } = readCookingList(browserStore());
   let started = false;
   /** The last tick was one of the common foods: they stay to pick from. */
   let picking = false;
@@ -127,8 +124,10 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
   const starters = starterSection((id) => add(id, true));
   const results = el('div', 'cooking-results');
   const footer = el('div', 'cooking-basis');
+  const roleBasis = el('p', 'muted', strings.pairing.roleBasis);
   footer.append(
     el('p', 'muted', t.basis),
+    roleBasis,
     el('p', 'muted', strings.pairing.limits),
     el('p', 'muted', `${strings.pairing.source} ${strings.pairing.links}`),
     ...(cooking ? [el('p', 'muted', strings.stages.basis)] : []),
@@ -140,6 +139,17 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
   const become = becomeSection(names.nameOf, () => press.run(() => drawResults()));
   const stageOf = (id: string) =>
     cooking ? stageText(id, names.parentOf, strings.stages, appLang) : undefined;
+
+  const oneListTick = tick('cooking-one-list-tick', t.oneList, oneList, (on) => {
+    oneList = on;
+    writeCookingList(browserStore(), { oneList });
+    shown = freshCounts();
+    drawResults();
+    // The list was put in anew with the tick in it.
+    oneListTick.querySelector('input')?.focus();
+  });
+  const oneListRow = el('div', 'tick-choices cooking-one-list');
+  oneListRow.append(oneListTick);
 
   const prepare = (): void => {
     const records = new Map<string, IngredientRecord>(catalogue);
@@ -172,6 +182,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
       isOwn: (id) => !catalogue.has(id),
       lang: appLang,
     });
+    const handlers = { words: t, onAdd: add, stageOf };
     const nodes: HTMLElement[] = [
       ...listNotes({
         words: t,
@@ -181,17 +192,24 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
         pairings: pairState,
         known: ranking.known,
       }),
-      ...rowNodes(rows, count, ranking.known && !searching, {
-        words: t,
-        onAdd: add,
-        stageOf,
-        shown,
-        onMore: (section) => {
-          shown = { ...shown, [section]: shown[section] + SECTION_MORE };
-          drawResults();
-        },
-      }),
     ];
+    if (searching || !ranking.known) nodes.push(...foundNodes(rows, count, handlers));
+    else
+      nodes.push(
+        oneListRow,
+        ...rankedNodes(rows, {
+          ...handlers,
+          oneList,
+          recordOf,
+          shown,
+          onMore: (part) => {
+            shown = { ...shown, [part]: shown[part] + SECTION_MORE };
+            drawResults();
+          },
+          closed,
+          onFold: (part, open) => void (open ? closed.delete(part) : closed.add(part)),
+        }),
+      );
     if (rows.length === 0 && searching && started)
       nodes.push(el('p', 'muted cooking-none', t.noMatch));
     if (searching && rows.length > count)
@@ -202,6 +220,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
         }),
       );
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
+    roleBasis.hidden = oneList;
     if (become.busy()) results.setAttribute('aria-busy', 'true');
     else results.removeAttribute('aria-busy');
     const heading = searching ? t.foundHeading : lines.length > 0 ? t.listHeading : undefined;
@@ -290,7 +309,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
   search.addEventListener('input', () => {
     query = search.value;
     count = PAGE;
-    shown = freshShown();
+    shown = freshCounts();
     drawResults();
   });
   // A press on a found row leaves the focus in the field, so the keyboard does not close and open.
