@@ -38,13 +38,11 @@ export function staplesSetupPage(ui: Ui): Page {
   let spaceId: string | undefined;
   let offered: string[] = [];
   let chosen = new Set<string>();
+  let setUp: string[] = [];
 
   async function keep(): Promise<void> {
     save.set_sensitive(false);
-    const takeBack = await session.staples.save(
-      [...chosen],
-      offered.filter((id) => !chosen.has(id)),
-    );
+    const takeBack = await session.staples.save([...chosen], setUp);
     save.set_sensitive(true);
     if (takeBack === undefined) return ui.toast(t.failure.write);
     if (ui.nav.get_visible_page() === page) ui.nav.pop();
@@ -108,6 +106,7 @@ export function staplesSetupPage(ui: Ui): Page {
     const start = session.staples.start();
     offered = start.offered;
     chosen = new Set(start.chosen);
+    setUp = start.setUp;
     draw();
   }
   search.connect('search-changed', draw);

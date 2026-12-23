@@ -44,16 +44,17 @@ export interface FoundFood {
 export interface Staples {
   /** The staples of the shown space that the catalogue knows, there and out, in record order. */
   now(): StapleNow[];
-  /** What the set-up page lists and what is ticked at first. */
-  start(): { offered: string[]; chosen: string[] };
+  /** What the set-up page lists, what is ticked at first, and which staples are set up then. */
+  start(): { offered: string[]; chosen: string[]; setUp: string[] };
   /** The catalogue's foods with a name that matches, the food itself first; none for an empty text. */
   find(query: string): FoundFood[];
   /**
-   * "Save staples": every id of `chosen` is always there, every one of `dropped` no staple any more
-   * (one with an amount or a date stays in the stock), in one change. @returns the way back, or
-   * undefined when nothing could be written.
+   * "Save staples": writes only what the cook changed since `setUp` (the staples set up when the page
+   * started), so what another device did to the others meanwhile stays: an id new in `chosen` is
+   * always there, one missing from it no staple any more (one with an amount or a date stays in the
+   * stock), in one change. @returns the way back, or undefined when nothing could be written.
    */
-  save(chosen: readonly string[], dropped: readonly string[]): Promise<TakeBack | undefined>;
+  save(chosen: readonly string[], setUp: readonly string[]): Promise<TakeBack | undefined>;
   /**
    * "It's gone": out of the stock, still a staple, and in a shared space on its shopping list. In a
    * space on this device only nothing is put on the list: each native app has files of its own, so no
@@ -104,6 +105,7 @@ export function createStaples(options: {
       return {
         offered: known(listedStaples(stock(), gone)),
         chosen: known([...new Set(initialStaples(stock(), gone))]),
+        setUp: known([...new Set([...stapleIds(stock()), ...gone])]),
       };
     },
     find(query) {
@@ -121,8 +123,10 @@ export function createStaples(options: {
         ...(row.alias === undefined ? {} : { alias: row.alias }),
       }));
     },
-    async save(chosen, dropped) {
-      const done = await space.change((records) => staplesEdit(records, known(chosen), dropped));
+    async save(chosen, setUp) {
+      const added = known(chosen).filter((id) => !setUp.includes(id));
+      const dropped = setUp.filter((id) => !chosen.includes(id));
+      const done = await space.change((records) => staplesEdit(records, added, dropped));
       if (!done.ok) return undefined;
       return async () =>
         (

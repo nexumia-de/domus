@@ -2241,7 +2241,7 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   amount, state or date keeps it and loses only "always there"); the toast
   has Undo for the whole save. Save is one change of the stock
   (`src/shared-stock/staples-edit.ts`, since 2026-12-23), whole or not at all,
-  and Undo goes to the space it was made in. The list names only what the catalogue or the
+  and it and its Undo go to the space used when Save was tapped. The list names only what the catalogue or the
   notebook can name: nothing while the catalogue loads, and an entry it
   cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
   the rest of the list stays offered. Nothing is assumed silently: an

@@ -120,6 +120,12 @@ describe('the decisions on the stored record', () => {
     });
   });
 
+  test('a thing in batches is gone as a whole, also when only a later batch says "always there"', () => {
+    const batches = { present: true, note: 'a', batches: [{ always: true }] };
+    const done = goneEdit([rec('carrot', batches)], 'carrot', '2026-12-02T10:00:00.000Z');
+    expect('outcome' in done && done.edit.put?.[0]?.value).toEqual(OUT);
+  });
+
   test('gone does nothing to what is no staple or is not there (another device was first)', () => {
     const at = '2026-12-02T10:00:00.000Z';
     for (const value of [{ present: true }, OUT, { present: false }, undefined]) {

@@ -16,6 +16,7 @@ const catalogue = JSON.parse(
 ) as unknown;
 const SALT = 'fdc-173468';
 const RICE = 'fdc-group-rice';
+const BUTTER = 'fdc-group-butter';
 const TOFU = 'fdc-172475';
 const NO_SHOPPING = { noShopping: true } as const;
 const LIST_ALL = { have: false, order: 'name' } as const;
@@ -81,7 +82,7 @@ const must = <T>(value: T | undefined): T => {
 test('a first visit starts from the preselection, every one in the catalogue, and writes nothing', async () => {
   const { session, live } = await make();
   expect(session.staples.now()).toEqual([]);
-  expect(session.staples.start()).toEqual({ offered: PRESELECTED, chosen: PRESELECTED });
+  expect(session.staples.start()).toEqual({ offered: PRESELECTED, chosen: PRESELECTED, setUp: [] });
   expect(PRESELECTED).toHaveLength(31);
   expect(await live(STOCK)).toEqual({});
 });
@@ -90,7 +91,7 @@ test('Save marks them always there, "Without shopping" then finds dishes, Undo t
   const { session, live } = await make();
   expect(session.cookView(NO_SHOPPING, LIST_ALL).noStaples).toBe(true);
   const chosen = PRESELECTED.filter((id) => id !== SALT);
-  const undo = must(await session.staples.save([...chosen, TOFU, 'no-such-food'], [SALT]));
+  const undo = must(await session.staples.save([...chosen, TOFU, 'no-such-food'], []));
   const stock = await live(STOCK);
   expect(Object.keys(stock).sort()).toEqual([...chosen, TOFU].sort());
   expect(stock[RICE]).toEqual({ present: true, always: true });
@@ -104,6 +105,25 @@ test('Save marks them always there, "Without shopping" then finds dishes, Undo t
   expect(await undo()).toBe(true);
   expect(session.staples.now()).toEqual([]);
   expect(session.state().stock).toEqual([]);
+});
+
+test('Save writes only what the cook changed: what another device did meanwhile stays', async () => {
+  const { session, live, put } = await make(true);
+  await session.staples.save([SALT, RICE], []);
+  const { chosen, setUp, offered } = session.staples.start();
+  expect(setUp.sort()).toEqual([SALT, RICE].sort());
+  // While the page is open: butter, listed and not ticked, becomes a staple, and rice stops being one.
+  expect(offered).toContain(BUTTER);
+  await put(STOCK, BUTTER, { present: true, always: true });
+  await put(STOCK, RICE, { present: false });
+  await session.load();
+  await session.staples.save([...chosen.filter((id) => id !== SALT), TOFU], setUp);
+  expect(await live(STOCK)).toEqual({
+    [BUTTER]: { present: true, always: true },
+    [RICE]: { present: false },
+    [SALT]: { present: false },
+    [TOFU]: { present: true, always: true },
+  });
 });
 
 test('Undo of a save goes to the space it was made in', async () => {

@@ -233,13 +233,15 @@ export const markGone = async (
 
 /**
  * "Save staples": every ingredient of `chosen` is a staple and every one of `dropped` is none, in
- * one change (`staplesEdit`). `undo` takes the whole save back in the space it went to.
+ * one change (`staplesEdit`) of the space named, which they were worked out for. `undo` takes the
+ * whole save back there.
  */
 export const writeStaples = async (
   chosen: Iterable<string>,
   dropped: Iterable<string>,
+  spaceId: string | undefined,
 ): Promise<Result<{ undo: () => Promise<Result> }>> => {
-  const done = await change((records) => staplesEdit(records, chosen, dropped));
+  const done = await change((records) => staplesEdit(records, chosen, dropped), spaceId);
   if (!done.ok) return done;
   return {
     ok: true,

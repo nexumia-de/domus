@@ -191,7 +191,7 @@ because one writes at once and the other is a draft:
   search in the bottom bar finds other foods of the catalogue, the food
   itself first (`searchRows`); a tap ticks one, puts it at the top of the list
   and empties the field. **Save** writes the whole in one change
-  (`staplesEdit`), goes back and offers one Undo. Leaving without Save
+  (`staplesEdit`), only what the cook changed since the page opened, goes back and offers one Undo. Leaving without Save
   changes nothing. Choosing another space starts the draft again.
 - **Your staples** (`ui/staples-page.ts`), from Stock once there are some:
   each by name with **It's gone** or, when it is out, **It's there again**,

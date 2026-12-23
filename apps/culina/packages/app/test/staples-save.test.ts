@@ -9,6 +9,7 @@ import { expect, test } from 'vitest';
 import { chooseStockSpace, listIngredients, stockSpaces } from '../src/notebook';
 import { state } from '../src/notebook/state';
 import { saveStaples } from '../src/screens/stock/staples-save';
+import type { IngredientRecord } from '../src/records';
 import { must } from './must';
 import { liveStock, NOW, startWithStock } from './stock-helpers';
 
@@ -103,4 +104,31 @@ test('another space is chosen while the save is written: the whole save stays in
   expect(usedId()).toBe(CABIN.id);
   expect(Object.keys(await liveStock(shared, home)).sort()).toEqual([...ids].sort());
   expect(await liveStock(shared, CABIN.id)).toEqual({});
+});
+
+test('another space is chosen while new foods are copied into the notebook: Home is saved, Cabin stays', async () => {
+  const { shared } = await startWithStock({ shared: createMemoryStore() });
+  const home = usedId();
+  const like = must(listIngredients()[0]);
+  const salt = must(listIngredients()[1]).id;
+  const food: IngredientRecord = { ...like, id: 'new-food' };
+  const always = { present: true, always: true };
+  await put(shared, home, { [salt]: always });
+  await shared.putSpace(CABIN as never);
+  await put(shared, CABIN.id, { [salt]: always });
+  await state.stockSpace?.load();
+  // The copy of the food into the notebook waits until Cabin is chosen.
+  const store = must(state.store);
+  const write = store.put.bind(store);
+  store.put = async (...args: Parameters<typeof write>) => {
+    await chooseStockSpace(CABIN.id);
+    return write(...args);
+  };
+  expect((await saveStaples(new Set([food.id]), new Map([[food.id, food]]))).ok).toBe(true);
+  expect(usedId()).toBe(CABIN.id);
+  expect(await liveStock(shared, home)).toEqual({
+    [salt]: { present: false },
+    [food.id]: always,
+  });
+  expect(await liveStock(shared, CABIN.id)).toEqual({ [salt]: always });
 });
