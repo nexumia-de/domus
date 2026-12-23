@@ -56,9 +56,9 @@ and licence files in `node_modules` and compatible with AGPL-3.0-or-later.
 
 ## Deploy time only
 
-Not in `package.json` and not installed in the workspace: the deploy job
-installs it from `tools/wrangler/package.json` (the one place its version is
-pinned; Dependabot updates it).
+Not in `package.json` and not installed in the workspace: the deploy job runs
+it with `npx` at the version in the root `tools/wrangler/package.json` (the one
+place it is pinned; Dependabot updates it).
 
 | Package    | Version | Licence           | Use                                                                                                                                             |
 | ---------- | ------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -115,15 +115,16 @@ package.
 
 ## GitHub Actions
 
-| Action                       | Version | Use                                                      |
-| ---------------------------- | ------- | -------------------------------------------------------- |
-| `actions/checkout`           | v7.0.1  | Checkout in CI                                           |
-| `actions/setup-node`         | v7.1.0  | Node and npm cache in CI                                 |
-| `actions/upload-artifact`    | v7.0.2  | Hands the build of `check` to the deploy job             |
-| `actions/download-artifact`  | v8.0.2  | The deploy job takes that build                          |
-| `cloudflare/wrangler-action` | v4.1.3  | Runs wrangler for the deploy job (licence not read here) |
+| Action                      | Version | Use                                                                                                                           |
+| --------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `actions/checkout`          | v7.0.1  | Checkout in every job, the deploy jobs too                                                                                    |
+| `actions/setup-node`        | v7.2.0  | Node and npm cache in CI, the deploy jobs too                                                                                 |
+| `actions/upload-artifact`   | v7.0.2  | Keeps the web build of `mixtura-check`; hands the native bundle to the Flatpak job and the Flatpak bundles to the release job |
+| `actions/download-artifact` | v8.0.2  | The native app's Flatpak and release jobs take those bundles                                                                  |
 
-All are pinned to a commit SHA in `.github/workflows/ci.yml`.
+All are pinned to a commit SHA in `.github/workflows/ci.yml` and the composite
+actions of `.github/actions/`. No action deploys: the job `site-deploy` runs
+wrangler with `npx` ([the deploy job](deployment.md#the-deploy-job)).
 
 ## Data
 
