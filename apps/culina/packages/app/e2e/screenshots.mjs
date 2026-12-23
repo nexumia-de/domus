@@ -634,6 +634,19 @@ shots.push(
   ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
 );
 
+// The parts of a frame named once (issue 142): the end of the burrito's ingredients, with the
+// optional salsa marked in its heading and no "For the dish" under it.
+const lastPart = async (page) => {
+  await page
+    .locator('.recipe-block:not(.method-block) h3')
+    .last()
+    .evaluate((h) => h.scrollIntoView({ block: 'center' }));
+};
+shots.push(
+  ['dish-parts-360x720-light.png', 360, 720, 'light', 'classic/burrito', lastPart, false],
+  ['dish-parts-360x720-dark.png', 360, 720, 'dark', 'classic/burrito', lastPart, false],
+);
+
 // What a framework says (issue 71): a combination tapped and why each part is there; then the
 // last step "Taste and adjust" and a question opened.
 const frameCombination = async (page) => {

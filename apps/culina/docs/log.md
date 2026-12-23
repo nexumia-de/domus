@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-23 (issue 142)
+
+- **Fix** ([no part twice](behaviour.md#no-part-twice)): "For the dish" no longer lists the parts of a dish a second time, on the web and in the native app. A slot whose component is listed above and that has nothing to add to the name is left out (`withoutRepeats`, `src/classics/dish-slots.ts`); "optional" moves to the part's heading (the burrito's salsa, the teishoku's sauce).
+- **Decided by the agent**: the rule holds for every dish, not only for frames: a recipe of one component repeated its name in the same way, and so did a kept frame. An own dish whose slot has an amount keeps the line, which says the total. The native page now shows headings as soon as there are two lists, so that the pizza's dough is still named.
+- **Checks**: `test/dish-slots.test.ts` and `e2e/dish-parts.mjs` (English and German, 360 px) fail on 31d5a2bc, their controls (a total, an empty or missing component) pass there. Screenshots `dish-parts-*` are new; `classics-dish-360x720-light`, `classics-instead-*` and `cook-ready-*` were taken again. The native burrito and pizza were looked at in GJS (GTK 4.14, Broadway, 360 x 720). Not proved: a real phone, a screen reader.
+
 ## 2026-12-22 (issue 218)
 
 - **Fix** (native interaction check, [issue 218](https://github.com/nexumia-de/domus/issues/218), [issue 130](https://github.com/nexumia-de/domus/issues/130)): the 4 failing steps of `interact.mjs` were the check's, not the app's. "A dish opens its page", "Next shows the next step" and "the back button returns to the list as it was" clicked a group heading instead of the first dish and went on clicking on Cook; "one more portion" and "Cook step by step" passed there by accident, and the plus was 25 px off as well. "The back button returns to Cook as it was" compared with a screenshot in which the switch kept its hover shade ([gjs log](../../../packages/gjs/docs/log.md)). The coordinates are read again, and steps that name a page read it off the bottom bar (`pageOf`), also in German, in the season steps and at 1000 x 700, where the dish had never opened either. No change to the app. What the check still does not prove: [native app](native-linux.md).
