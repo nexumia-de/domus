@@ -506,6 +506,78 @@ test('a slot with alternatives offers its recipes, and a choice changes the dish
   }
 });
 
+test('a frame says its combinations, and one fills every slot, told once', async () => {
+  resetChoices();
+  const { session } = await make();
+  try {
+    const current = () => session.fillings('grain-salad').map((c) => c.current);
+    const shipped = current();
+    expect(session.combinations('grain-salad')).toEqual([
+      { name: 'Fresh and Mediterranean', shown: false },
+      { name: 'Crunchy and light', shown: false },
+      { name: 'Chewy and peppery', shown: false },
+    ]);
+    let told = 0;
+    const stop = session.subscribe(() => told++);
+    setStep('grain-salad', 3);
+    expect(session.chooseCombination('grain-salad', 0)).toBe(true);
+    expect(told).toBe(1);
+    expect(stepOf('grain-salad')).toBe(0);
+    expect(current()).toEqual(['starch-fdc-170688', 'vegetable-fdc-170457', 'herb-fdc-170416']);
+    expect(session.combinations('grain-salad').map((c) => c.shown)).toEqual([true, false, false]);
+    // The same again changes nothing and tells nobody; nor does one the frame lacks.
+    expect(session.chooseCombination('grain-salad', 0)).toBe(false);
+    expect(session.chooseCombination('grain-salad', 9)).toBe(false);
+    expect(told).toBe(1);
+    // By hand to another starch: no combination is shown any more.
+    expect(session.chooseFilling('grain-salad', 0, must(shipped[0]))).toBe(true);
+    expect(session.combinations('grain-salad').some((c) => c.shown)).toBe(false);
+    stop();
+    // Controls: a frame without a choice and an unknown dish have none.
+    expect(session.combinations('burger-plate')).toEqual([]);
+    expect(session.combinations('no-such-dish')).toEqual([]);
+    expect(session.chooseCombination('no-such-dish', 0)).toBe(false);
+  } finally {
+    resetChoices();
+    session.stop();
+  }
+});
+
+test('the steps of every frame end with "Taste and adjust", with the lines of the dish as chosen; no other dish has it', async () => {
+  resetChoices();
+  const { session } = await make();
+  try {
+    const nameOf = (id: string): string => session.catalogue().get(id)?.name ?? id;
+    const stepsOf = (id: string) => {
+      const shown = must(session.shown(id, 2, nameOf));
+      if (!shown.ok) throw new Error(shown.code);
+      return shown.dish.steps;
+    };
+    const label = stringsEn.classics.framework.tasteStep;
+    let frames = 0;
+    for (const { id, framework } of classics()) {
+      const at = stepsOf(id).findIndex((step) => step.component === label);
+      if (framework?.taste === undefined) expect(at, id).toBe(-1);
+      else {
+        frames++;
+        expect(at, id).toBe(stepsOf(id).length - 1);
+      }
+    }
+    expect(frames).toBeGreaterThan(10);
+    const last = must(stepsOf('grain-salad').at(-1));
+    expect(last.number).toBe(stepsOf('grain-salad').length);
+    expect(last.text).toContain('Taste a forkful');
+    expect(last.lines.map((line) => line.name).join()).toMatch(/vinegar/i);
+    expect(session.shown('grain-salad', 0, nameOf)).toEqual({
+      ok: false,
+      code: 'invalid-portions',
+    });
+    expect(session.shown('no-such-dish', 2, nameOf)).toBeUndefined();
+  } finally {
+    session.stop();
+  }
+});
+
 test("a choice of filling reaches Cook's list: the row's line, the filter and Only with what I have judge the frame as chosen", async () => {
   // On the real content and catalogue; the stock is ticked through the session. Not proved: the
   // GTK pages (the list page draws again when told; nobody looked at it on a screen).

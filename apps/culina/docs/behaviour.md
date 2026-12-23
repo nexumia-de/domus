@@ -3671,9 +3671,10 @@ screen says, besides its parts:
   shows its answer and, under it, "A judgement of this app, written by an
   AI model. Nobody has cooked it." (or "Source: …" for a sourced one).
 
-The native Linux app shows none of these yet
-([153](https://github.com/nexumia-de/domus/issues/153)).
-Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
+The native Linux app shows the same since 2026-12-23
+([native](native-linux.md#what-a-frame-says)). Which combination the dish
+shows and filling the slots from one are `src/classics/combinations.ts`,
+for both apps. Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
 frame has the texts, the wording rule in both languages, the step and the
 combinations), `e2e/frame-texts.mjs` (the grain salad in English and
 German at 360 px, the cook screen, the burger plate as a frame without

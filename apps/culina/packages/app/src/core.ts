@@ -28,6 +28,14 @@ export {
   withChoices,
 } from './classics/choices';
 export type { FillingChoice } from './classics/choices';
+// What a frame says (issues 71 and 153): the named combinations, why each part is there and the
+// questions; its last step "Taste and adjust" is among the steps of `shownOfClassic`.
+export { chooseCombination, combinationChoices } from './classics/combinations';
+export type { CombinationChoice } from './classics/combinations';
+export { questionViews, whyViews } from './classics/framework-view';
+export type { QuestionView, WhyView } from './classics/framework-view';
+export { shownOfClassic } from './dishes/shown';
+export type { ShownDish, ShownResult } from './dishes/shown';
 export { roleLabel } from './components/names';
 export { monthOf, seasonNames } from './season/dish';
 export type { SeasonLine, SeasonNames } from './season/dish';

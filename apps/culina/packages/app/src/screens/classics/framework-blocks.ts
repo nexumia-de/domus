@@ -1,16 +1,12 @@
 // What a framework says, drawn on the dish screen of a frame (docs/behaviour.md#what-a-frame-says):
 // the row of named combinations inside "Choose what goes in", the parts and why each is there with
 // a link to its technique's page, and the questions behind a tap each. The step "Taste and adjust"
-// is a step of the method (dishes/shown.ts). The views are ../../classics/framework-view.ts.
+// is a step of the method (dishes/shown.ts). The views are ../../classics/framework-view.ts, the
+// combinations against the choice ../../classics/combinations.ts.
 import { pickText } from '@culina/engine';
 import type { Classic, Lang, Technique } from '@culina/engine';
-import { chooseFilling, fillingChoices } from '../../classics/choices';
-import {
-  combinationFilling,
-  combinationViews,
-  questionViews,
-  whyViews,
-} from '../../classics/framework-view';
+import { chooseCombination, combinationChoices } from '../../classics/combinations';
+import { questionViews, whyViews } from '../../classics/framework-view';
 import { roleLabel } from '../../components/names';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
@@ -29,13 +25,8 @@ export const combinationRow = (
   lang: Lang,
   onChosen: (index: number) => void,
 ): HTMLElement | undefined => {
-  const combinations = combinationViews(classic, lang);
+  const combinations = combinationChoices(classic, lang);
   if (combinations.length === 0) return undefined;
-  const choices = fillingChoices(classic, lang);
-  const shippedOf = (slot: number): string => {
-    const ref = classic.slots[slot]?.ref;
-    return ref?.kind === 'component' ? ref.id : '';
-  };
   const row = el('div', 'frame-combinations');
   row.setAttribute('role', 'group');
   const label = el('p', 'field-label', t.combinationsLabel);
@@ -44,23 +35,12 @@ export const combinationRow = (
   row.append(label);
   const buttons = el('div', 'actions');
   combinations.forEach((combination, k) => {
-    const pressed = choices.every(
-      (c) => c.current === combinationFilling(combination, c.slotIndex, shippedOf(c.slotIndex)),
-    );
     const button = el('button', 'btn quiet frame-combination', combination.name);
     button.type = 'button';
     button.dataset['combination'] = String(k);
-    button.setAttribute('aria-pressed', String(pressed));
+    button.setAttribute('aria-pressed', String(combination.shown));
     button.addEventListener('click', () => {
-      let changed = false;
-      for (const c of choices)
-        changed =
-          chooseFilling(
-            classic,
-            c.slotIndex,
-            combinationFilling(combination, c.slotIndex, shippedOf(c.slotIndex)),
-          ) || changed;
-      if (changed) onChosen(k);
+      if (chooseCombination(classic, lang, k)) onChosen(k);
     });
     buttons.append(button);
   });

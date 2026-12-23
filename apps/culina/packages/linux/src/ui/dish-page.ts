@@ -1,23 +1,15 @@
 // A classic: the portions, the ingredients with the amounts for them (the engine's numbers), the
 // method, and the source. "Cook step by step" is in the bottom bar. A shipped dish is shown as it
-// is cooked (the session's `dish`: without the alternatives of its slots); a slot with
-// alternatives (a frame: the beans in place of the chicken) has a combo row under the ingredients,
-// and choosing draws the dish again as chosen; the cook page reads the same choice. Nutrition and
-// the handling and substitute notes of the web app are not here (docs/native-linux.md). "Goes
-// with" is above the source, closed (./goes-with.ts).
-import { pickText, type Classic } from '@culina/engine';
+// is cooked (the session's `shown`: without the alternatives of its slots). A frame has more: under
+// the ingredients "Choose what goes in" (./frame-choice.ts; choosing draws the dish again as chosen,
+// and the cook page reads the same choice) and "What each part brings", "Taste and adjust" at the
+// end of the method and the questions under it (./frame-says.ts). Nutrition and the handling and
+// substitute notes of the web app are not here (docs/native-linux.md). "Goes with" is above the
+// source, closed (./goes-with.ts).
+import { pickText } from '@culina/engine';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
-import {
-  cookView,
-  dishView,
-  portionsOf,
-  roleLabel,
-  setPortions,
-  techniques,
-  type DishView,
-  type StepView,
-} from '@culina/app/core';
+import { portionsOf, setPortions, type DishView } from '@culina/app/core';
 import {
   barButton,
   clear,
@@ -30,6 +22,8 @@ import {
   type Ui,
 } from './context';
 import { cookPage } from './cook-page';
+import { frameChoice } from './frame-choice';
+import { questionsGroup, whyGroup } from './frame-says';
 import { goesWithGroup } from './goes-with';
 import { lineList } from './lines';
 
@@ -51,8 +45,6 @@ export function dishPage(ui: Ui, id: string): Page {
     return { page, update: () => undefined };
   }
 
-  /** The dish with the cook's choices of filling; read again after a choice. */
-  let dish: Classic = classic;
   /** The page's own title (the dish's name in full), once drawn. */
   let nameLabel: any;
   // The header names the dish only once the page's own title has scrolled away: while both show,
@@ -60,10 +52,9 @@ export function dishPage(ui: Ui, id: string): Page {
   // (course, with or without meat) stays.
   const headerTitle = (): void => {
     const [drawn, bounds] = nameLabel?.compute_bounds(scrolled) ?? [false];
-    // Before the first allocation the bounds are empty: the title counts as shown.
-    const away =
-      drawn === true && bounds.size.height > 0 && bounds.origin.y + bounds.size.height <= 0;
-    head.title.set_title(away ? title : '');
+    // Before the title is allocated, also after a redraw, its bounds are empty: the header stays.
+    if (drawn !== true || bounds.size.height === 0) return;
+    head.title.set_title(bounds.origin.y + bounds.size.height <= 0 ? title : '');
   };
   scrolled.get_vadjustment().connect('value-changed', headerTitle);
   const cook = barButton(t.dish.cook, true, () => ui.push(cookPage(ui, classic.id)));
@@ -75,10 +66,6 @@ export function dishPage(ui: Ui, id: string): Page {
   const portionGroup = new Adw.PreferencesGroup();
   portionGroup.add(stepper.row);
   let portions = portionsOf(classic.id);
-  const stepsOf = (): StepView[] => {
-    const steps = cookView(dish, portions, ui.lang, ui.nameOf, techniques(), new Set());
-    return steps.ok ? steps.steps : [];
-  };
 
   function portionsRow(): { row: any; set(n: number): void; minus: any; plus: any } {
     const row = new Adw.ActionRow({ use_markup: false });
@@ -103,51 +90,22 @@ export function dishPage(ui: Ui, id: string): Page {
     row.add_suffix(plus);
     return { row, set: (n) => count.set_label(String(n)), minus, plus };
   }
-  // A redraw unparents the focused button (GTK 4 then unsets the window's focus): it takes it back.
   stepper.minus.connect('clicked', () => change(portions - 1, stepper.minus));
   stepper.plus.connect('clicked', () => change(portions + 1, stepper.plus));
 
   const pairing = goesWithGroup(ui);
 
-  /** "Choose what goes in": a combo row per slot with alternatives, titled with its role. */
-  const fillingGroup = ((): any => {
-    const choices = session.fillings(classic.id);
-    if (choices.length === 0) return undefined;
-    const group = new Adw.PreferencesGroup({ title: s.classics.fillingHeading });
-    for (const choice of choices) {
-      const row = new Adw.ComboRow({
-        title: roleLabel(choice.role),
-        use_markup: false,
-        model: Gtk.StringList.new(choice.options.map((option) => option.name)),
-        // `fillingChoices` puts the recipe in the dish first. The model is made once, so the
-        // options keep their places after a choice.
-        selected: 0,
-      });
-      row.connect('notify::selected', () => {
-        const option = choice.options[row.get_selected()];
-        if (option === undefined) return;
-        if (!session.chooseFilling(classic.id, choice.slotIndex, option.id)) return;
-        dish = session.dish(classic.id) ?? dish;
-        draw();
-        // The redraw unparented the group and with it the focus; the row takes it back.
-        row.grab_focus();
-      });
-      group.add(row);
-    }
-    return group;
-  })();
+  const choice = frameChoice(ui, classic.id, draw);
+  const why = whyGroup(ui, classic);
+  const questions = questionsGroup(ui, classic);
 
   function change(next: number, button: any): void {
     portions = Math.max(1, Math.min(MAX_PORTIONS, next));
-    setPortions(dish.id, portions);
+    setPortions(id, portions);
     draw();
     // At 1 or 99 the button is insensitive and cannot hold the focus: the other one takes it.
-    (button.get_sensitive()
-      ? button
-      : button === stepper.minus
-        ? stepper.plus
-        : stepper.minus
-    ).grab_focus();
+    if (!button.get_sensitive())
+      (button === stepper.minus ? stepper.plus : stepper.minus).grab_focus();
   }
 
   function sourceGroup(shown: DishView): any {
@@ -203,21 +161,42 @@ export function dishPage(ui: Ui, id: string): Page {
     return group;
   }
 
+  // The page from top to bottom. A redraw fills only the four boxes again; the groups between them
+  // stay where they are, so a tapped control keeps the focus and an opened row stays open.
+  const section = (): any => new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
+  const [top, ingredientBox, methodBox, foot] = [section(), section(), section(), section()];
+  top.set_spacing(6);
+  for (const part of [
+    top,
+    portionGroup,
+    ingredientBox,
+    // Under the ingredients, as on the web.
+    choice?.widget,
+    why,
+    methodBox,
+    questions,
+    // "Goes with", closed, above the source, as the first of the web app's closed sections.
+    pairing.group,
+    foot,
+  ])
+    if (part !== undefined) body.append(part);
+
   function draw(): void {
-    clear(body);
-    const result = dishView(dish, portions, ui.lang, ui.nameOf);
-    if (!result.ok) {
+    // The dish with the cook's choices of filling as they are now.
+    const result = session.shown(id, portions, ui.nameOf);
+    const shown = result?.ok === true ? result.dish.source : undefined;
+    if (result?.ok !== true || shown === undefined) {
+      clear(body);
       body.append(statusPage({ title: s.classics.portionsUnknown, vexpand: true }));
       return;
     }
-    const shown = result.view;
     head.title.set_subtitle(
       `${s.classics.course[shown.course]} · ${shown.vegetarian ? s.classics.withoutMeat : s.classics.withMeat}`,
     );
     stepper.set(portions);
     stepper.minus.set_sensitive(portions > 1);
     stepper.plus.set_sensitive(portions < MAX_PORTIONS);
-    const top = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
+    for (const box of [top, ingredientBox, methodBox, foot]) clear(box);
     nameLabel = text(shown.name, 'title-2');
     top.append(nameLabel);
     top.append(text(s.classics.originalName(shown.originalName), 'dimmed'));
@@ -230,15 +209,13 @@ export function dishPage(ui: Ui, id: string): Page {
       top.append(text(s.classics.seasonNow(season.join(', '))));
       top.append(text(s.classics.seasonBasis, 'dimmed'));
     }
-    body.append(top);
-    body.append(portionGroup);
 
     const ingredients = new Adw.PreferencesGroup({ title: t.dish.ingredients });
     const lists = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
     // One amount column for every group of the dish, not one width per group (issue 103).
     const amounts = new Gtk.SizeGroup({ mode: Gtk.SizeGroupMode.HORIZONTAL });
     ingredients.add(lists);
-    body.append(ingredients);
+    ingredientBox.append(ingredients);
     // One list needs no heading; the pizza's dough and what goes on it do.
     const several = shown.components.length + (shown.slots.length > 0 ? 1 : 0) > 1;
     // A framework's ingredient parts: lines without a heading, first, as on the web.
@@ -259,12 +236,16 @@ export function dishPage(ui: Ui, id: string): Page {
       box.append(lineList(ui, shown.slots, amounts));
       lists.append(box);
     }
-    // Under the ingredients, as on the web; the same widget after a redraw.
-    if (fillingGroup !== undefined) body.append(fillingGroup);
+    choice?.sync();
 
-    const steps = stepsOf();
-    if (steps.length > 0) {
-      const method = new Adw.PreferencesGroup({ title: t.dish.method });
+    // "Taste and adjust", a frame's last step, stands under its own heading, as on the web.
+    const last = s.classics.framework.tasteStep;
+    for (const [heading, steps] of [
+      [t.dish.method, result.dish.steps.filter((step) => step.component !== last)],
+      [last, result.dish.steps.filter((step) => step.component === last)],
+    ] as const) {
+      if (steps.length === 0) continue;
+      const method = new Adw.PreferencesGroup({ title: heading });
       for (const step of steps) {
         const row = new Adw.ActionRow({ use_markup: false });
         row.set_title(step.text);
@@ -278,19 +259,19 @@ export function dishPage(ui: Ui, id: string): Page {
         );
         method.add(row);
       }
-      body.append(method);
+      methodBox.append(method);
     }
-    // "Goes with", closed, above the source, as the first of the web app's closed sections; the
-    // same widget after a redraw, told the lines as chosen.
+    methodBox.set_visible(result.dish.steps.length > 0);
+    // "Goes with" is told the lines as chosen.
     pairing.show([...shown.components.flatMap((c) => c.lines), ...shown.slots]);
-    body.append(pairing.group);
-    const foot = new Adw.PreferencesGroup();
-    foot.add(sourceGroup(shown));
-    body.append(foot);
+    const source = new Adw.PreferencesGroup();
+    source.add(sourceGroup(shown));
+    foot.append(source);
   }
 
   draw();
-  headerTitle();
+  // The page opens at its top, where its own title shows.
+  head.title.set_title('');
   // The catalogue's names are the same for the whole run, so nothing else redraws the page.
   return { page, update: () => undefined };
 }

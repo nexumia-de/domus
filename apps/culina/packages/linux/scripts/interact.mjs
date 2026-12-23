@@ -13,6 +13,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { frameSteps } from './interact-frame.mjs';
 import { staplesSteps } from './interact-staples.mjs';
 
 const shots = process.env.SHOTS;
@@ -464,6 +465,17 @@ async function main() {
       await s.stop();
     }
   }
+
+  // What a frame says (issue 153).
+  await frameSteps({
+    session: () => forAScreen(360, 720, seed('frame'), gjsFile),
+    shot: shotName,
+    check,
+    defects,
+    changedSince,
+    pageOf,
+    isOn: async (s, x, y) => isBeet(await pixelAt(s, x, y)),
+  });
 
   // "Your staples" (issue 143) on a device that has nothing yet.
   {
