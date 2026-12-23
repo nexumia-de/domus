@@ -16,7 +16,7 @@ import {
   type IngredientTree,
   type PreparedSpec,
 } from '@mixtura/engine';
-import { normalise } from './normalise';
+import { searchText } from './search';
 import { preparedLookup } from './prepared';
 import type { Ingredient, SpecData, Template } from './types';
 
@@ -38,7 +38,7 @@ export interface ModelInput {
 export interface Drink {
   spec: SpecData;
   origin: 'seed' | 'user';
-  /** Normalised name, ingredient names and tags, for search. */
+  /** Name, ingredient names and tags as `searchText`, for search. */
   search: string;
 }
 
@@ -167,7 +167,7 @@ export function buildModel(input: ModelInput): ModelResult {
           if (name) words.push(name);
         }
       }
-      return { spec, origin, search: normalise(words.join(' | ')) };
+      return { spec, origin, search: searchText(words.join(' | ')) };
     })
     .sort((a, b) => byName(a.spec, b.spec));
   // The recipe of a prepared ingredient opens by its address but is not a drink in the list.

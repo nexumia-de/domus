@@ -38,22 +38,24 @@ test('groups are the roots with children by name; childless roots go into one gr
   expect(all.at(-1)!.synthetic).toBe(true);
 });
 
-test('counts are over leaves: marked of total, a marked type is not a leaf', () => {
-  const spirits = roots(rec('london-gin', 'cognac')).find((n) => n.id === 'spirits')!;
-  // leaves: london-gin, rum (type without children), cognac
-  expect([spirits.marked, spirits.leaves]).toEqual([2, 3]);
-  const typeOnly = roots(rec('gin')).find((n) => n.id === 'spirits')!;
-  expect([typeOnly.marked, typeOnly.leaves]).toEqual([0, 3]);
-  expect(typeOnly.children.find((n) => n.id === 'gin')!.present).toBe(true);
+test('a group counts everything marked in it, a type like a product', () => {
+  const group = (...marked: string[]) => roots(rec(...marked)).find((n) => n.id === 'spirits')!;
+  expect(group().marked).toBe(0);
+  expect(group('gin').marked).toBe(1);
+  expect(group('london-gin', 'cognac').marked).toBe(2);
+  expect(group('gin', 'london-gin', 'cognac').marked).toBe(3);
+  expect(group('spirits').marked).toBe(0); // its own tick says it
+  expect(group('gin').children.find((n) => n.id === 'gin')!.present).toBe(true);
+  expect(roots(rec('soda')).at(-1)!.marked).toBe(1);
   expect(countPresent(roots(rec('gin', 'cognac', 'lime')))).toBe(3);
+  expect(countPresent(roots(rec('spirits', 'gin', 'soda')))).toBe(3);
 });
 
-test('a record with present false is known to be out, no record is not tracked', () => {
+test('a record with present false is not in stock, like no record', () => {
   const records: StockRecords = new Map([['cognac', { ingredientId: 'cognac', present: false }]]);
   const spirits = roots(records).find((n) => n.id === 'spirits')!;
-  const cognac = spirits.children.find((n) => n.id === 'cognac')!;
-  expect([cognac.present, cognac.tracked]).toEqual([false, true]);
-  expect(spirits.children.find((n) => n.id === 'rum')!.tracked).toBe(false);
+  expect(spirits.children.map((n) => n.present)).toEqual([false, false, false]);
+  expect(spirits.marked).toBe(0);
 });
 
 test('without a search the groups are closed until opened', () => {
@@ -72,13 +74,33 @@ test('without a search the groups are closed until opened', () => {
   expect(open.find((r) => r.node.id === 'gin')!.expanded).toBe(false);
 });
 
-test('a search shows the matches with their groups open, and everything below a matching name', () => {
+test('a search is one flat list, best match first, each row with its place', () => {
   const { rows, matches } = view(rec(), 'gin');
-  expect(ids(rows)).toEqual(['spirits', 'gin', 'london-gin']);
+  expect(rows.map((r) => [r.node.id, r.path])).toEqual([
+    ['gin', 'Spirits'],
+    ['london-gin', 'Spirits › Gin'],
+  ]);
   expect(matches.map((n) => n.id)).toEqual(['gin', 'london-gin']);
-  expect(rows.every((r) => r.expanded !== false)).toBe(true);
-  expect(ids(view(rec(), 'CREME').rows)).toEqual(['__other', 'creme']);
+  expect(rows.every((r) => r.expanded === null && r.depth === 0)).toBe(true);
+  expect(view(rec(), 'CREME').rows.map((r) => r.path)).toEqual(['Other']);
   expect(view(rec(), 'zzz').rows).toEqual([]);
+});
+
+test('a group found by its name brings what is in it, after the hits by name', () => {
+  expect(ids(view(rec(), 'spirits').rows)).toEqual([
+    'spirits',
+    'cognac',
+    'gin',
+    'london-gin',
+    'rum',
+  ]);
+  // The words are not spread over an ingredient and its group: this can still be created.
+  expect(view(rec(), 'rum spirits').rows).toEqual([]);
+});
+
+test('the show choice narrows a search too', () => {
+  expect(ids(view(rec('gin'), 'gin', 'in').rows)).toEqual(['gin']);
+  expect(ids(view(rec('gin'), 'gin', 'out').rows)).toEqual(['london-gin']);
 });
 
 test('the show choice keeps what is in stock or not, with the groups above it', () => {
@@ -94,6 +116,7 @@ test('quick entry: an exact name beats a prefix, a prefix beats other hits', () 
   expect(firstMatch(roots(rec()), 'london')!.id).toBe('london-gin');
   expect(firstMatch(roots(rec()), 'soda')!.id).toBe('soda');
   expect(firstMatch(roots(rec()), 'nothing')).toBeUndefined();
+  expect(firstMatch(roots(rec()), '-')).toBeUndefined();
 });
 
 test('Mark All Visible takes leaves not yet marked; Clear Visible takes every marked match', () => {

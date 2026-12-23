@@ -26,7 +26,8 @@ import {
 } from '../browse/filters';
 import { alcoholOf, thresholdsFor, unknownGroups } from '../browse/alcohol';
 import type { BrowseModel } from '../browse/model';
-import { parseSort, sortDrinks, SORT_IDS, sortParams, type SortId } from '../browse/sort';
+import { searchWords } from '../browse/search';
+import { orderDrinks, parseSort, SORT_IDS, sortParams, type SortId } from '../browse/sort';
 import { status } from '../status';
 import { whileHere } from '../still-here';
 import { filtersSheet, ratingWord } from './filters-sheet';
@@ -145,9 +146,12 @@ export function drinksListPane(
   const thresholds = thresholdsFor(context.state.alcoholWithout, context.state.alcoholLow);
   const pool = poolOf(model, filters);
   const sort = parseSort(context.route.query);
-  const hits = sortDrinks(
+  // A search lists the best match first, so there is no order to choose while one is typed.
+  const searching = searchWords(filters.q).length > 0;
+  const hits = orderDrinks(
     model,
     applyFilters(model, filters, pool, derived?.states, thresholds, ratedOf(ratingsState(context))),
+    filters.q,
     sort,
   );
   // Drinks that match everything but the alcohol filter, and whose class is unknown.
@@ -223,7 +227,7 @@ export function drinksListPane(
             replace(context.store, hashWith(now, { ...parseFilters(now.query), q })),
           ),
       }),
-      sortMenu(context, sort),
+      !searching && sortMenu(context, sort),
       filtersButton(context, filters),
     ),
     chipRow(context, model, filters),
@@ -232,7 +236,8 @@ export function drinksListPane(
       { class: 'note list-count', role: 'status' },
       strings.browse.count(hits.length, model.drinks.length),
     ),
-    sort !== 'name' &&
+    !searching &&
+      sort !== 'name' &&
       h('p', { class: 'note' }, strings.browse.sort.sortedBy(strings.browse.sort.words[sort])),
     unclassifiedCount > 0 && unknownDetails(unclassified, unclassifiedCount, filters, sort),
     ...rows,
