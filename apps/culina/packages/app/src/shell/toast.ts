@@ -22,6 +22,9 @@ export const dismissToast = (): void => {
   frame?.clearToast();
 };
 
+/** What the toast speaks of is no longer what is shown (another space was chosen): it goes at once, however new. */
+export const clearToast = (): void => frame?.clearToast();
+
 export const showToast = (message: string, action?: ToastAction): void => {
   shownAt = Date.now();
   frame?.say(message, action);

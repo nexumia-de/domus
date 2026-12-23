@@ -2281,7 +2281,9 @@ false`). The list's rules and usual items are in the hand-over module
   and Undo.
 - **The space** (on the list). "Stock of Home" names the space whose stock
   is shown; with more than one space on the device a choice ("Stock of")
-  that the device remembers (`culina.space`). Below it the sync status in
+  that the device remembers (`culina.space`). Choosing another space takes a
+  toast and its Undo away at once (issue 241, `e2e/stock-undo-space.mjs`): the
+  Undo is about the space before. Below it the sync status in
   a few words (on this device only, not synced yet, syncing, in step with
   the household, not in step and why), updated in place, and a link to the
   space in the Household app, where spaces are made, shared and given a
@@ -3834,7 +3836,7 @@ the rail from 720 px, with an optional action such as "Undo". **It goes by itsel
 8 seconds with Undo** (the same in every app; until 2026-12-06 Culina's own took 10 seconds), it
 stays while focus is in it, **and it goes when the user goes to another screen** (the shell dismisses it on every navigation; a navigation within half a second of
 the toast belongs to the action that showed it, such as Save followed by the opened record, and
-keeps it). Undo after that is gone, as the [import](#the-import-screen) text says for a
+keeps it). It also goes, however new, when another space is chosen on the Stock screen. Undo after that is gone, as the [import](#the-import-screen) text says for a
 reload. While a toast shows, the page has room under its last row (`--toast-space` on the
 root, the bottom padding of the main area), so the toast never covers the last row of a list.
 **Test:** `e2e/stock.mjs`.

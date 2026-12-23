@@ -240,6 +240,30 @@ describe('which space is used', () => {
     state.stockSpace?.stop();
   });
 
+  test('Undo writes to the space the thing was unticked in, whichever is used by then', async () => {
+    const { shared } = await startWithStock();
+    const home = usedId();
+    const cabin = { id: 'c'.repeat(32), secret: 's', name: 'Cabin', storage: { type: 'device' } };
+    await shared.putSpace(cabin as never);
+    await state.stockSpace?.load();
+    await tick(CARROT);
+    const done = await untick(CARROT);
+    if (!done.ok) throw new Error('untick');
+    await chooseStockSpace(cabin.id);
+    expect(usedId()).toBe(cabin.id);
+    expect(await restoreStock(done.removed)).toEqual({ ok: true });
+    expect(await liveStock(shared, cabin.id)).toEqual({});
+    expect(await liveStock(shared, home)).toEqual({ carrot: { present: true } });
+    // The space is gone from the device: said, and nothing is written anywhere else.
+    await shared.removeSpace(home);
+    await state.stockSpace?.load();
+    expect(await restoreStock(done.removed)).toMatchObject({
+      ok: false,
+      error: { code: 'unavailable' },
+    });
+    expect(await liveStock(shared, cabin.id)).toEqual({});
+  });
+
   test('a device-only space with stock is not hidden behind an empty shared one', async () => {
     // The notebook (with the carrot) is in Culina's own database before the stock is read.
     const { factory } = await startWithStock();
