@@ -65,3 +65,22 @@
 .card--flush > .row:last-child {
   border-bottom: 0;
 }
+
+/* ---- About ---- */
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-4);
+}
+
+.about-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.disclosure .about-text + .about-text {
+  margin-top: var(--sp-3);
+}

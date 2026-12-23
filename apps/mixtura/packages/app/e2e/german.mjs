@@ -286,7 +286,10 @@ const names = [
   SYRUP,
   'Drink Builder',
   'Cocktail Codex',
-  'Bar Assistant public data',
+  // The sources' own words, shown as they are (About).
+  ...`${seed.attribution.notice}\n\n${seed.attribution.licenceText}`.split('\n\n'),
+  seed.attribution.source,
+  seed.attribution.holder,
   ...seed.specs.map((s) => s.name),
   ...seed.ingredients.map((i) => i.name),
   ...seed.templates.filter((t) => !t.alcohol).map((t) => t.name),

@@ -23,11 +23,16 @@ export function assembleSeed() {
   const { corrections } = read('corrections.json', own);
   const values = read('values.json', own);
   const { attribution } = ingredients;
+  const licenceText = readFileSync(new URL('LICENSE-bar-assistant.txt', engineData), 'utf8');
   return {
     seedVersion: `bar-assistant-${attribution.commit.slice(0, 7)}+mixtura-4`,
     attribution: {
       ...attribution,
-      notice: `${attribution.notice} ${mixturaIngredients.attribution.notice} ${values.attribution.notice}`,
+      // One paragraph for each source; About shows them as they are.
+      notice: [attribution, mixturaIngredients.attribution, values.attribution]
+        .map(({ notice }) => notice)
+        .join('\n\n'),
+      licenceText,
     },
     vocabulary: { methods: vocabulary.methods, glasses: vocabulary.glasses },
     ingredients: [

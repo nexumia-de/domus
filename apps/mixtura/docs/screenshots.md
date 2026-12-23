@@ -25,7 +25,7 @@ Build first (`npm run build`), then in `packages/app`, with
 ([development](development.md)):
 
 ```sh
-for s in walk exchange browse list-keys stock spaces swap editor alcohol german dark; do for size in "360 720" "1200 800"; do node e2e/$s.mjs $size --docs; done; done
+for s in walk about exchange browse list-keys stock spaces swap editor alcohol german dark; do for size in "360 720" "1200 800"; do node e2e/$s.mjs $size --docs; done; done
 ```
 
 `e2e/spaces.mjs` writes `app-stock-spaces-*`. Those files were not made
@@ -46,6 +46,17 @@ Bottom bar at 360 px, rail from 720 px, the update banner and the theme setting.
 | `shell`               | <a href="screenshots/shell-360x720.png"><img src="screenshots/shell-360x720.png" alt="shell at 360x720" width="180"></a>                                           | <a href="screenshots/shell-1200x800.png"><img src="screenshots/shell-1200x800.png" alt="shell at 1200x800" width="400"></a>                                           |
 | `shell-update`        | <a href="screenshots/shell-update-360x720.png"><img src="screenshots/shell-update-360x720.png" alt="shell-update at 360x720" width="180"></a>                      | <a href="screenshots/shell-update-1200x800.png"><img src="screenshots/shell-update-1200x800.png" alt="shell-update at 1200x800" width="400"></a>                      |
 | `shell-settings-dark` | <a href="screenshots/shell-settings-dark-360x720.png"><img src="screenshots/shell-settings-dark-360x720.png" alt="shell-settings-dark at 360x720" width="180"></a> | <a href="screenshots/shell-settings-dark-1200x800.png"><img src="screenshots/shell-settings-dark-1200x800.png" alt="shell-settings-dark at 1200x800" width="400"></a> |
+
+## About
+
+What the app is, the data sources with their notice, the licence text of Bar
+Assistant's data, notes on the numbers (`e2e/about.mjs`).
+
+| Screen             | 360x720                                                                                                                                                   | 1200x800                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `about-en`         | <a href="screenshots/about-en-360x720.png"><img src="screenshots/about-en-360x720.png" alt="about-en at 360x720" width="180"></a>                         | <a href="screenshots/about-en-1200x800.png"><img src="screenshots/about-en-1200x800.png" alt="about-en at 1200x800" width="400"></a>                         |
+| `about-licence-en` | <a href="screenshots/about-licence-en-360x720.png"><img src="screenshots/about-licence-en-360x720.png" alt="about-licence-en at 360x720" width="180"></a> | <a href="screenshots/about-licence-en-1200x800.png"><img src="screenshots/about-licence-en-1200x800.png" alt="about-licence-en at 1200x800" width="400"></a> |
+| `about-de`         | <a href="screenshots/about-de-360x720.png"><img src="screenshots/about-de-360x720.png" alt="about-de at 360x720" width="180"></a>                         | <a href="screenshots/about-de-1200x800.png"><img src="screenshots/about-de-1200x800.png" alt="about-de at 1200x800" width="400"></a>                         |
 
 ## German
 

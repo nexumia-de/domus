@@ -159,6 +159,16 @@ drinks · Swap dropped · Swap reset · Imported {counts} · Import undone · Ex
 | Storage                            | Checking · Not requested yet. Asked after you first save something. · Kept: the browser will not clear your data on its own. · Not guaranteed: the browser may clear your data when space is short. · This browser cannot promise to keep your data. · Not available while your data cannot be saved. | Answer to the persistent-storage request                                                                                                                                           |
 | Backup reminder                    | (banner; buttons Export Everything and Dismiss)                                                                                                                                                                                                                                                       | You have {n} changes since your last export. Export Everything                                                                                                                     |
 
+# About
+
+`strings.about` ([screen](screens-stock-settings.md#about)). The notice and the licence text are the seed's and stay English.
+
+| Where          | Text                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| Links          | Source Code · Support Development · Website: {source} (accessible name: "{label}, needs a connection") |
+| Cards          | Data sources · Notes on the numbers                                                                    |
+| Folded licence | Licence text: {licence}, {holder}                                                                      |
+
 # Spaces
 
 `strings.spaces`. **Home** is the name of the space made on a device that has none; it is on this device only. **Space** is what a space without a name is called. Header capitalisation for buttons and titles, sentence capitalisation for descriptions. Since 2026-11-20 there are no texts for adding, renaming or removing a space and none for a Sync page: both are in the Household app ([spaces](screens-stock-settings.md#spaces)).

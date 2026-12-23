@@ -154,7 +154,7 @@ export const stringsDe: Texts<typeof stringsEn> = {
     shortcutsHint:
       'Einzelne Tasten in der Drinkliste: / sucht, n beginnt einen neuen Drink, die Pfeiltasten wechseln zwischen Drinks. Schalte sie aus, wenn sie einer Bedienungshilfe in die Quere kommen.',
     about: 'Info',
-    aboutHint: 'Version, Lizenz, Rückmeldung',
+    aboutHint: 'Version, Quellen, Hinweise',
     household: 'Haushalt',
     householdHint: 'Räume, Abgleich und Teilen, für alle Apps',
     dataHint: (n) => `${changes(n)} seit dem letzten Export.`,
@@ -350,6 +350,18 @@ export const stringsDe: Texts<typeof stringsEn> = {
     version: 'Version',
     licence: 'Lizenz: AGPL-3.0-or-later',
     updates: 'Neue Versionen werden gesucht, wenn du online bist.',
+    sourceCode: 'Quellcode',
+    support: 'Entwicklung unterstützen',
+    externalLink: (label) => `${label}, braucht eine Verbindung`,
+    dataSources: 'Datenquellen',
+    dataWebsite: (source) => `Webseite: ${source}`,
+    licenceText: (licence, holder) => `Lizenztext: ${licence}, ${holder}`,
+    numbers: 'Hinweise zu den Zahlen',
+    numbersNotes: [
+      'Alkohol, Zucker und Säure eines Drinks werden aus den Mengen und den Werten jeder Zutat berechnet, mit dem Wasser aus dem Eis.',
+      'Das Wasser aus dem Eis ist für jede Methode geschätzt. Beim Rühren und Schütteln folgt es veröffentlichten Zahlen aus zweiter Hand, beim Bauen und Mixen ist es eine Annahme.',
+      'Die üblichen Bereiche sind aus einem typischen Rezept je Vorlage berechnet. Sie sind ein Modell und noch nicht an einer Quelle geprüft.',
+    ],
   },
   browse: {
     searchLabel: 'Drinks nach Name, Zutat oder Schlagwort suchen',

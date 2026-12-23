@@ -19,6 +19,7 @@ const OWN = [[]];
 /** Every script with the sizes it runs at, in the order of the run. */
 const SCRIPTS = [
   ['walk', BOTH],
+  ['about', BOTH],
   ['store', BOTH],
   ['exchange', BOTH],
   ['share', BOTH],

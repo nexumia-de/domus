@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { assembleSeed } from '../seed-assemble.mjs';
 import { loadSeed, parseSeed, StoreError } from '../src/store';
@@ -34,6 +35,12 @@ test('the assembled seed (what the build ships) has the expected shape and valid
   expect(real.vocabulary.methods.length).toBeGreaterThan(3);
   expect(real.attribution?.notice).toContain('Bar Assistant');
   expect(real.attribution?.notice).toContain('Penniston');
+  expect(real.attribution?.licenceText).toBe(
+    readFileSync(
+      new URL('../../engine/data/seed/LICENSE-bar-assistant.txt', import.meta.url),
+      'utf8',
+    ),
+  );
   const lime = real.ingredients.find((i) => i.id === 'lime-juice');
   expect(lime).toMatchObject({
     acid: 4.58,
