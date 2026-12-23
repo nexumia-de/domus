@@ -41,10 +41,10 @@ An origin is one of:
 - `{ kind: 'typed' }`: a person added it;
 - `{ kind: 'recipe', app, title, dish? }`: handed over by a sister app
   (`app` is `culina` or `mixtura`) for the recipe or drink of that
-  title; Culina writes it since 2026-11-24 (no screen offers it yet).
+  title; Culina writes it since 2026-11-24.
   `dish`, optional, since 2026-11-24: what the dish is in that app, the
-  same in every language (Culina: `shipped:<id>`, `#<filling>` where one
-  was chosen). The title is in the cook's language and two dishes may
+  same in every language (Culina: `shipped:<id>` or `own:<family>`,
+  `#<filling>` where one was chosen). The title is in the cook's language and two dishes may
   share one, so rule 5 and Culina's hand-over know a dish by `dish`
   where both origins carry one, else by the title;
 - `{ kind: 'staple' }`: a staple that is gone, put on the list by

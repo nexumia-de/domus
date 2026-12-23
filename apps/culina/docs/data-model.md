@@ -683,10 +683,11 @@ entries of the shared collection `list` of the used space, in the shape
 of the list package's [entry](../../../packages/list/docs/entry.md), with the origin
 `{ kind: 'recipe', app: 'culina', title, dish }` (`title` in the cook's
 language; `dish` the key of the dish, `shipped:<id>` with `#<filling>`
-where one was chosen, the same in every language) and Culina's catalogue
-id as `ingredientId`
+where one was chosen, or `own:<family>` of an own dish with
+`#<slot>=<component>` for a filling swapped for now, the same in every
+language) and the ingredient's id in Culina as `ingredientId`
 ([behaviour](behaviour.md#handing-what-a-dish-lacks-to-the-shopping-list)).
-The amount is text as the dish's page writes it. The portions a dish was
+The amount is text as the dish's page writes it, pieces as whole pieces. The portions a dish was
 handed over at are not kept. A staple that is gone ("It's gone",
 [stock item](#a-staple-that-is-out)) is written as an entry with the origin
 `{ kind: 'staple' }`, its name in the cook's language, its catalogue id as

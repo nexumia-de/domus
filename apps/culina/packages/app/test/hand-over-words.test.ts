@@ -74,6 +74,33 @@ describe('the offer', () => {
   });
 });
 
+describe('the offer while the stock holds nothing', () => {
+  const text = (count: number, w: typeof en, listed = 0) => offerText(count, w, listed, false);
+  test('says what the dish needs, not what the stock lacks', () => {
+    expect(text(0, en)).toBeUndefined();
+    expect(text(1, en)).toEqual({ text: 'This needs 1 ingredient.', button: true });
+    expect(text(6, en)?.text).toBe('This needs 6 ingredients.');
+    expect(text(1, de)?.text).toBe('Dafür braucht es 1 Zutat.');
+    expect(text(6, de)?.text).toBe('Dafür braucht es 6 Zutaten.');
+  });
+  test('some and all of them on the list from this page', () => {
+    expect(text(6, en, 4)).toEqual({
+      text: 'This needs 6 ingredients; 4 of them on the shopping list as needed now.',
+      button: true,
+    });
+    expect(text(6, de, 4)?.text).toBe(
+      'Dafür braucht es 6 Zutaten, 4 davon wie jetzt gebraucht auf der Einkaufsliste.',
+    );
+    expect(text(6, en, 6)).toEqual({
+      text: 'The 6 ingredients this needs are on the shopping list.',
+      button: false,
+    });
+    expect(text(1, en, 1)?.text).toBe('The 1 ingredient this needs is on the shopping list.');
+    expect(text(6, de, 6)?.text).toBe('Die 6 Zutaten dafür stehen auf der Einkaufsliste.');
+    expect(text(1, de, 1)?.text).toBe('Die 1 Zutat dafür steht auf der Einkaufsliste.');
+  });
+});
+
 describe('the message after a hand-over', () => {
   test('so many put on the list; an empty name is not counted', () => {
     const lines = [line('Butter', 'added'), line('Salt', 'added'), line('', 'empty')];

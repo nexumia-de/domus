@@ -149,7 +149,7 @@
   white-space: nowrap;
 }
 
-.handover-free-heading {
+.handover-group {
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-sm);
 }

@@ -244,10 +244,10 @@ pages (72) and a view of variety without streaks (73).
     place (lines with amounts, free names unticked, the space when there
     are several, a word when the list could not be synced), then a
     message with Undo and a link to Emptio
-    ([behaviour](behaviour.md#the-offer-on-a-dishs-page)); no offer with
-    an empty stock; the code and the usual items load with the
-    confirmation (`hand-over.js`). Left: the offer for own dishes (the
-    finder reports them only at their stored portions, without swaps);
+    ([behaviour](behaviour.md#the-offer-on-a-dishs-page)); the code and
+    the usual items load with the confirmation (`hand-over.js`). Since
+    2026-12-23 (issue 226) also with nothing in stock, the usual staples
+    unticked, and for own dishes as their page shows them. Left:
     the screen in the native Linux app; the page closing right after a
     hand-over can still lose it (list orderings). Open for the owner: the name of
     the package; the two weaknesses of rule 5 a hand-over meets
@@ -258,13 +258,10 @@ pages (72) and a view of variety without streaks (73).
     Culina's, and the result names it); the same frame handed again
     with another filling (now another dish: its lines join the open
     entries, where "instead" is probably meant); pieces without a word
-    for the thing's form (garlic "6 pcs": cloves or heads); whether an
-    empty stock should offer the whole dish after all (now: no offer);
+    for the thing's form (garlic "6 pcs": cloves or heads);
     whether the link to Emptio should open in the same tab, as the
     links to the Household app do (now: a new tab, so Undo stays);
-    whether own dishes get the offer once the finder can report them
-    at the portions and swaps of their page (now: shipped dishes and
-    frames only); whether the offer should read the list on every draw
+    whether the offer should read the list on every draw
     (now: it counts only what the page itself put on it).
 
 # Later

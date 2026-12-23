@@ -1,4 +1,4 @@
-// What a shipped dish lacks, as lines for the household's shopping list, in the cook's language
+// What a dish lacks, as lines for the household's shopping list, in the cook's language
 // and written as the dish's page writes the amounts: grams as on the page, a spoon or cup where the
 // source wrote one (to the quarter, as on the page), and pieces rounded up to whole ones, since a
 // shop sells no half onion. No base-unit figure goes to the list. A spoon-sized amount of a staple

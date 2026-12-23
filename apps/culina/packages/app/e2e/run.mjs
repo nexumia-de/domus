@@ -39,6 +39,7 @@ import { frameChoice } from './frame-choice.mjs';
 import { grainSalad } from './grain-salad.mjs';
 import { frameTexts } from './frame-texts.mjs';
 import { handOver } from './hand-over.mjs';
+import { handOverFresh } from './hand-over-fresh.mjs';
 import { german } from './german.mjs';
 import { buildApp, check, distDir, failureCount, launch } from './harness.mjs';
 import { hostRedirect } from './host-redirect.mjs';
@@ -103,6 +104,7 @@ try {
   await myVariation(browser, server);
   await frameTexts(browser, server);
   await handOver(browser, server);
+  await handOverFresh(browser, server);
   await cookGroups(browser, server);
   await cookingNow(browser, server);
   await cookingBecome(browser, server);
