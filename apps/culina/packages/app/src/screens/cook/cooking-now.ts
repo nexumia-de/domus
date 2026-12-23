@@ -48,6 +48,7 @@ import { el } from '../../shell/el';
 import { becomeSection } from './cooking-become';
 import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
+import { pressHold } from '../../shell/press-hold';
 import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
 import { stageText } from '../../stage/view';
@@ -133,8 +134,10 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     ...(cooking ? [el('p', 'muted', strings.stages.basis)] : []),
   );
   const needs = tasteNeeds({ lines: () => panLines(), folded: true });
+  // Late answers redraw only when no finger is down: a row replaced under it loses the tap.
+  const press = pressHold(section);
   // The section answers later; its answer redraws the results (declared below).
-  const become = becomeSection(names.nameOf, () => drawResults());
+  const become = becomeSection(names.nameOf, () => press.run(() => drawResults()));
   const stageOf = (id: string) =>
     cooking ? stageText(id, names.parentOf, strings.stages, appLang) : undefined;
 
@@ -234,7 +237,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     void loadPairings().then((result) => {
       loaded = result;
       pairState = result === undefined ? 'failed' : 'ready';
-      redraw();
+      press.run(redraw);
     });
   };
 
