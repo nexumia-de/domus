@@ -78,8 +78,10 @@ export const listedStaples = (
 
 const DETAIL = ['amount', 'state', 'storage', 'preparedOn', 'useBy', 'note'] as const;
 
+/** Always there and nothing entered besides. */
+export const isBareStapleDetail = (detail: Omit<StockRecord, 'id' | 'ref'>): boolean =>
+  detail.always === true && DETAIL.every((k) => detail[k] === undefined);
+
 /** A staple as set up: always there and nothing entered besides, so the list shows it by name only. */
 export const isBareStaple = (item: StockRecord): boolean =>
-  item.ref.kind === 'ingredient' &&
-  item.always === true &&
-  DETAIL.every((k) => item[k] === undefined);
+  item.ref.kind === 'ingredient' && isBareStapleDetail(item);

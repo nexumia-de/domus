@@ -88,3 +88,19 @@ test('the space has left the device before Undo: it says so and writes nothing e
   expect(await undo()).toMatchObject({ ok: false, error: { code: 'unavailable' } });
   expect(await liveStock(shared, CABIN.id)).toEqual(cabin);
 });
+
+test('another space is chosen while the save is written: the whole save stays in one space', async () => {
+  const { shared } = await startWithStock({ shared: createMemoryStore() });
+  const home = usedId();
+  const ids = listIngredients()
+    .map((i) => i.id)
+    .slice(0, 4);
+  await shared.putSpace(CABIN as never);
+  await state.stockSpace?.load();
+  const saving = saveStaples(new Set(ids), new Map());
+  await chooseStockSpace(CABIN.id);
+  expect((await saving).ok).toBe(true);
+  expect(usedId()).toBe(CABIN.id);
+  expect(Object.keys(await liveStock(shared, home)).sort()).toEqual([...ids].sort());
+  expect(await liveStock(shared, CABIN.id)).toEqual({});
+});

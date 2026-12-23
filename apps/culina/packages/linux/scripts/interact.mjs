@@ -13,6 +13,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { staplesSteps } from './interact-staples.mjs';
 
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -58,7 +59,8 @@ const FIRST_DISH_HAVE = [180, 385];
 const PLUS = [312, 175];
 const COOK_BACK = [57, 675];
 const COOK_NEXT = [240, 675];
-const FIRST_SWITCH = [311, 176];
+// Under the row of the staples (as of 2026-12-23, 15-stock).
+const FIRST_SWITCH = [311, 248];
 const SEARCH = [180, 690];
 // Above the bottom bar (issue 232).
 const UNDO = [268, 618];
@@ -461,6 +463,19 @@ async function main() {
     } finally {
       await s.stop();
     }
+  }
+
+  // "Your staples" (issue 143) on a device that has nothing yet.
+  {
+    const dir = join(root, 'staples');
+    await staplesSteps({
+      dir,
+      session: () => forAScreen(360, 720, dir, gjsFile),
+      records,
+      shot: shotName,
+      check,
+      defects,
+    });
   }
 
   // German, a dish, preferences and About through the app actions.

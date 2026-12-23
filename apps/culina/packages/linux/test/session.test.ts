@@ -58,6 +58,7 @@ async function make(extra: Partial<SessionOptions> = {}) {
     lang: 'en',
     today: () => '2026-11-21',
     now: () => new Date(Date.UTC(2026, 10, 21, 9, 0, tick++)).toISOString(),
+    newId: () => `u-${tick++}`,
     prefs: {
       get: (key) => kept.get(key) ?? null,
       set: (key, value) => (kept.set(key, value), true),

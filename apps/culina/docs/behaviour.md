@@ -2239,8 +2239,9 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   no amount, no date; the catalogue entry is copied into the notebook first,
   as the picker does) and takes away the ones unticked since (one with an
   amount, state or date keeps it and loses only "always there"); the toast
-  has Undo for the whole save (`src/screens/stock/staples-save.ts`), each
-  entry in the space it was saved in. The list names only what the catalogue or the
+  has Undo for the whole save. Save is one change of the stock
+  (`src/shared-stock/staples-edit.ts`, since 2026-12-23), whole or not at all,
+  and Undo goes to the space it was made in. The list names only what the catalogue or the
   notebook can name: nothing while the catalogue loads, and an entry it
   cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
   the rest of the list stays offered. Nothing is assumed silently: an
@@ -2259,8 +2260,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   up, untick two, written fields, Undo, the hand-over offer asks for salt
   until it is a staple and not for the eggs the staple "Egg" covers; an
   amount kept on untick; no id while the catalogue loads; nothing written
-  without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
-  app.
+  without the catalogue), `e2e/everyday-stock.mjs`. The native Linux app has
+  [the same](native-linux.md#your-staples) since issue 143.
 - **A staple that is gone** (issue 40, 2026-12-02). Each staple on the stock
   screen is a chip with the name, which opens the item, and a button "It's
   gone" ("Ist alle") at its end. One tap does two things and says it with one
@@ -2311,8 +2312,9 @@ false`). The list's rules and usual items are in the hand-over module
   `e2e/staples-gone.mjs` (360 px, English and German: gone, entry in the
   list, "gone, on the list", Undo, entry ticked as Emptio ticks it, back on the
   next start, by hand and Undo). Orderings:
-  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). Not
-  in the native Linux app.
+  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). The
+  native Linux app has [the same](native-linux.md#your-staples) since issue
+  143, without the list entry in a space on this device only.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered
   (amount, state, "always there") and the remaining days in plain words:

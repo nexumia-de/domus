@@ -1,11 +1,16 @@
-// Stock: the stock of the shown space. The items in stock are listed with a switch each;
+// Stock: the stock of the shown space. It leads with the way to the staples (staples-page.ts), which
+// the list leaves out, as on the web; the other items in stock are listed with a switch each;
 // a search over the ingredient catalogue finds what to switch on. A switch writes the shared
 // collection `stock` at once (the web app's edits, which keep the fields of other apps), and an
 // untick offers Undo.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { displayName, matchesAnyName } from '@culina/app/core';
+import type { StapleNow } from '../staples';
+import { withoutPeriod } from '../without-period';
 import { clear, column, statusPage, titled, type Page, type Ui } from './context';
+import { staplesPage } from './staples-page';
+import { staplesSetupPage } from './staples-setup-page';
 
 /** Rows drawn for a search: hundreds would slow a phone. */
 const LIMIT = 40;
@@ -58,6 +63,25 @@ export function stockPage(ui: Ui): Page {
     return line;
   }
 
+  /** "Your staples" with how many there are, or the way to set them up. */
+  function staplesRow(staples: readonly StapleNow[]): any {
+    const none = staples.length === 0;
+    const gone = staples.filter((staple) => staple.state !== 'there').length;
+    const line = new Adw.ActionRow({
+      title: none ? ui.s.stock.staplesOfferGo : ui.s.stock.staplesHeading,
+      subtitle: withoutPeriod(
+        none ? ui.s.stock.staplesNone : t.staples.count(staples.length, gone),
+      ),
+      use_markup: false,
+      activatable: true,
+    });
+    line.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic' }));
+    line.connect('activated', () => ui.push(none ? staplesSetupPage(ui) : staplesPage(ui)));
+    const group = new Adw.PreferencesGroup();
+    group.add(line);
+    return group;
+  }
+
   let shown = '';
   function update(): void {
     const state = session.state();
@@ -65,7 +89,14 @@ export function stockPage(ui: Ui): Page {
     bar.set_sensitive(state.phase === 'ready');
     const query = search.get_text().trim();
     const at = new Set(state.stock.map((item) => item.ref.id));
-    const signature = JSON.stringify([query, [...at].sort(), state.space?.id]);
+    const staples = session.staples.now();
+    const signature = JSON.stringify([
+      query,
+      [...at].sort(),
+      staples,
+      state.phase,
+      state.space?.id,
+    ]);
     if (signature === shown) return;
     shown = signature;
     clear(body);
@@ -73,8 +104,14 @@ export function stockPage(ui: Ui): Page {
       body.append(
         new Gtk.Label({ label: t.stock.hint, wrap: true, xalign: 0, css_classes: ['dimmed'] }),
       );
-      const group = new Adw.PreferencesGroup({ title: t.stock.title });
-      const names = [...at].map((id) => ({ id, name: ui.nameOf(id) }));
+      if (state.phase === 'ready') body.append(staplesRow(staples));
+      const always = new Set(staples.map((staple) => staple.id));
+      const others = [...at].filter((id) => !always.has(id));
+      if (others.length === 0) return;
+      const group = new Adw.PreferencesGroup({
+        title: always.size > 0 ? ui.s.stock.otherHeading : t.stock.title,
+      });
+      const names = others.map((id) => ({ id, name: ui.nameOf(id) }));
       names.sort((a, b) => a.name.localeCompare(b.name));
       for (const { id, name } of names) group.add(row(id, name, true));
       body.append(group);

@@ -36,6 +36,7 @@ export {
   stockOf,
   tick,
   untick,
+  writeStaples,
 } from './stock';
 export type { GoneStaple, StockUndo } from './stock';
 export { subscribe, today } from './state';
