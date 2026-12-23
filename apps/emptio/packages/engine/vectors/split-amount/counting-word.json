@@ -1,0 +1,42 @@
+{
+  "kind": "split-amount",
+  "title": "A number with a word that counts is the amount, in German and English; \"of\" is no part of the name",
+  "input": {
+    "typed": [
+      "3x lemons",
+      "2 Packungen Butter",
+      "2 Pck. Hefe",
+      "2 cans of beans",
+      "1 Stück Seife",
+      "3 × Joghurt"
+    ]
+  },
+  "expected": {
+    "entries": [
+      {
+        "name": "lemons",
+        "amount": "3x"
+      },
+      {
+        "name": "Butter",
+        "amount": "2 Packungen"
+      },
+      {
+        "name": "Hefe",
+        "amount": "2 Pck."
+      },
+      {
+        "name": "beans",
+        "amount": "2 cans"
+      },
+      {
+        "name": "Seife",
+        "amount": "1 Stück"
+      },
+      {
+        "name": "Joghurt",
+        "amount": "3 ×"
+      }
+    ]
+  }
+}

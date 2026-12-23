@@ -11,7 +11,7 @@ import {
   restoreEntries,
   whyText,
 } from '@emptio/app/core';
-import { editOnTap } from '@nexumia-de/gjs';
+import { TOAST_ROOM, editOnTap } from '@nexumia-de/gjs';
 import type { Page, Ui } from './context';
 
 export function entryPage(ui: Ui, id: string): Page {
@@ -84,7 +84,7 @@ export function entryPage(ui: Ui, id: string): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
-    css_classes: ['emptio-scrolls'],
+    css_classes: [TOAST_ROOM],
   });
   body.append(fields);
   body.append(why);

@@ -21,7 +21,7 @@ links. Change history is in [log.md](log.md); entries since 2026-12-23 are files
 
 - [Data model](data-model.md) - Category and store with fields and ids (the entry is in the shared list package), what is derived, records in collections of a space, limits of merging.
 - [Engine rules](engine-rules.md) - Order at home and in a store, hiding, what the add field offers; the sort key, the category of a new entry and adding what is already there are in the shared list package; later rules in outline.
-- [Test vector format](vectors.md) - JSON shape of the worked examples, the engine's three kinds, how the files are checked; the kinds of rules 4 and 5 are in the list package.
+- [Test vector format](vectors.md) - JSON shape of the worked examples, the engine's four kinds, how the files are checked; the kinds of rules 4 and 5 are in the list package.
 
 # Reference
 

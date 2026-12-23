@@ -7,7 +7,7 @@ okf_version: '0.2'
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF v0.2) bundle of `packages/list`, the household's shopping list as
 every app writes it. The name of the package is provisional
-([rules](../AGENTS.md)). Change history is in [log.md](log.md).
+([rules](../AGENTS.md)). Change history is in [log.md](log.md); entries since 2026-12-23 are files in `log.d/`.
 
 # Specifications
 

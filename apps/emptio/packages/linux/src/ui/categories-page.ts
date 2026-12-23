@@ -2,6 +2,7 @@
 // the name in place, an own one can be removed, and a new one added.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import {
   addCategory,
   categoriesOf,
@@ -27,7 +28,7 @@ export function categoriesPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
-    css_classes: ['emptio-scrolls', 'emptio-no-bar'],
+    css_classes: [TOAST_ROOM],
   });
   view.set_content(
     new Gtk.ScrolledWindow({

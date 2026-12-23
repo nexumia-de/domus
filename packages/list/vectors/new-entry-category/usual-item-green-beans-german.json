@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Grüne Bohnen\" are vegetables too; \"Bohnen\" alone stay with the tins",
+  "input": {
+    "name": "Grüne Bohnen",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "produce"
+  }
+}

@@ -67,6 +67,16 @@ the content stays centred and header and add field span the window.
   (Now, Soon, Sometime; Soon unless chosen) and an optional amount as
   free text show above it. After adding, the field is empty again and
   keeps the focus.
+- **An amount typed before the name** ("2 kg potatoes", "500g Mehl",
+  "3x lemons", "2 Packungen Butter", "6 eggs") goes into the amount field
+  while it is typed, so it is seen before Add
+  ([rule](engine-rules.md#an-amount-typed-before-the-name),
+  [screenshot](screenshots/web-amount-360x720-light.png),
+  [dark, German](screenshots/web-amount-360x720-dark-de.png)); the entry
+  is "potatoes" with 2 kg and joins "Potatoes" when that is open. The
+  text in the add field is not changed under the person's fingers. An
+  amount written there wins over the one read; one cleared there was
+  none, and the name stays as typed. The native app does the same (issue 232).
 - **Suggestions** appear above the field while typing, in one row that
   scrolls sideways: the household's earlier entries whose name matches
   ([rule](engine-rules.md#what-the-add-field-offers)), at most six; one

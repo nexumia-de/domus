@@ -79,6 +79,28 @@ of its entries is. Names whose sort key starts with the key of the text
 come first, then names with a word that starts with it, then names that
 contain it; inside each group by sort key. An empty text gives nothing.
 
+# An amount typed before the name
+
+Input: the typed text and the names of the household's entries
+(`splitAmount`). The amount is what stands in front, as typed, with
+single spaces:
+
+1. a number followed by a unit or a word that counts, German or English
+   ("2 kg", "500g", "1½ l", "2-3 Pfund", "3 x 500 g", "3x",
+   "2 Packungen", "2 Pck."); an "of" after it belongs to neither;
+2. a number alone, only when the rest is the name of an entry the
+   household has, or one word that means a
+   [usual item](categories.md#usual-items): "6 eggs" are six, but "7 Up",
+   "5 Minuten Terrine", "2 in 1 shampoo" and "60 Watt Glühbirnen" are
+   names.
+
+What is left is the name; where nothing would be left, or it does not
+start with a letter or digit ("2 head & shoulders"), the whole text is
+the name. An amount after the name is not read. The words that count are
+a list in `src/amount.ts`, written by the project. A name that starts
+like an amount ("2 cup noodles") is read wrongly; the amount field shows
+it before Add, and clearing it keeps the name.
+
 # 6. Route proposal
 
 Outline (Goal 3). From the entries ticked in one store in one visit, in
