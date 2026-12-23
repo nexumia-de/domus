@@ -67,6 +67,10 @@
             "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id"
           },
           "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "below": {
+            "description": "For a food finer than an entry of the taste-effect table: the judged entry it stands below, which gives its other effects. Absent where the food is an entry itself.",
+            "$ref": "https://nexumia-de.github.io/culina/schemas/common.schema.json#/$defs/id"
+          },
           "foodCode": { "type": "string", "pattern": "^[0-9]+$" },
           "brand": { "type": "string", "minLength": 1 },
           "product": { "type": "string", "minLength": 1 },

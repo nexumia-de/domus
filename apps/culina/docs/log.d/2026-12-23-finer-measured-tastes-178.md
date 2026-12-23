@@ -1,0 +1,1 @@
+- **Rule for measured foods finer than the taste table's entries** (issue 178): the engine's `withMeasured` takes the judged entry a food stands below and adds the food with that entry's other effects; `tools/wageningen/build.mjs` writes it as `below`. No food is added yet: the dataset's host was blocked ([taste effects](../taste-effects.md#measured-values)).

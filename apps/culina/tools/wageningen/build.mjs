@@ -43,6 +43,19 @@ const catalogue = JSON.parse(
   readFileSync(here('../../packages/app/data/ingredient-catalogue.json'), 'utf8'),
 ).ingredients;
 const nameOf = new Map(catalogue.map((e) => [e.id, e.name]));
+const parentOf = new Map(catalogue.map((e) => [e.id, e.parentId]));
+const judged = new Set(
+  JSON.parse(readFileSync(here('../../packages/app/data/taste-effects.json'), 'utf8')).entries.map(
+    (e) => e.id,
+  ),
+);
+
+/** The judged entry a food finer than the table stands below; undefined for an entry itself. */
+const judgedAbove = (id) => {
+  let at = id;
+  while (at !== undefined && !judged.has(at)) at = parentOf.get(at);
+  return at === id ? undefined : at;
+};
 
 const problems = [];
 const entries = matches.map(({ foodCode, id }) => {
@@ -51,6 +64,9 @@ const entries = matches.map(({ foodCode, id }) => {
   if (row['Reference_control_foods'] !== '')
     problems.push(`${foodCode}: a reference or control food`);
   if (!nameOf.has(id)) problems.push(`${foodCode}: ${id} is not in the catalogue`);
+  const below = judgedAbove(id);
+  if (below === undefined && !judged.has(id))
+    problems.push(`${foodCode}: no entry of the taste-effect table at or above ${id}`);
   const means = {};
   for (const taste of MEANS) {
     const value = row[`m_${taste}`];
@@ -60,6 +76,7 @@ const entries = matches.map(({ foodCode, id }) => {
   return {
     id,
     name: nameOf.get(id),
+    ...(below === undefined ? {} : { below }),
     foodCode,
     brand: row['Product_brand'],
     product: row['Product_description_EN'],

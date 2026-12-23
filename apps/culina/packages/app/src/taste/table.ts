@@ -25,6 +25,8 @@ export const TASTE_ROWS: readonly TasteRow[] = file.entries as readonly TasteRow
 export interface MeasuredRow {
   id: string;
   name: string;
+  /** For a food finer than an entry of the judged table: the entry it stands below. */
+  below?: string;
   foodCode: string;
   means: { sweet: number; sour: number; bitter: number; umami: number; salt: number; fat: number };
 }
@@ -55,6 +57,7 @@ export const JUDGED_TABLE: TasteTable = new Map(
 export const TASTE_EFFECTS_TABLE: TasteTable = withMeasured(
   JUDGED_TABLE,
   new Map(MEASURED_ROWS.map((row) => [row.id, meansOf(row)])),
+  new Map(MEASURED_ROWS.flatMap((row) => (row.below === undefined ? [] : [[row.id, row.below]]))),
 );
 
 /** The curated list per taste of what a pan may still need (data/taste-needs.json). */

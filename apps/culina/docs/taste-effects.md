@@ -157,6 +157,16 @@ rates honey (29), bananas (24) and boiled mushrooms (18) above the bound,
 so it is a feeling in the mouth, not the table's `fat` (a fat
 ingredient).
 
+**Finer foods (prepared, none shipped yet).** A measured food finer than
+an entry (mozzarella below "Cheese") gets an entry of its own: the
+measured five tastes, with the other effects and `offer` of the nearest
+judged entry above it (vector `measured-adds-finer-foods`). The build
+finds that entry and writes it as `below`; a match in `matches.json`
+needs nothing more than a food code, an id and a reason. No such match is
+in the file: the dataset's table has to be read to choose the rows, and
+on 2026-12-23 its host was blocked for the session that built the rule
+([issue 178](https://github.com/nexumia-de/domus/issues/178)).
+
 **What changed**, against the judgement (tastes only): tomatoes lose
 umami (12) and sweet (10), keeping sour low; mushrooms bring umami low
 (18), not high; onions (raw) bring bitter low (31) and no longer sweet or

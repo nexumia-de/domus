@@ -2,8 +2,10 @@
 // (umami) and salty a food is on a line scale of 0 to 100 (the Wageningen taste database,
 // docs/taste-effects.md#measured-values). Where such a mean exists for an entry of the table, it
 // decides that taste's level and the table's own judgement of it no longer counts; every other
-// effect of the entry, and whether it may be offered, stays as the table says. Ids the table does
-// not name are left out: a measured value replaces a row of the table, it never adds one.
+// effect of the entry, and whether it may be offered, stays as the table says. A food finer than an
+// entry (mozzarella below "Cheese") gets an entry of its own when the caller names the judged entry
+// it stands below: the measured tastes with everything else of that entry. Any other id the table
+// does not name is left out.
 import type { EffectLevel, EffectLevels, TasteEntry, TasteTable } from './taste';
 
 /** The basic tastes the panel rated, by the table's effect names (the panel's "salt" is `salty`). */
@@ -31,14 +33,20 @@ export function measuredLevel(mean: number): EffectLevel | undefined {
   return undefined;
 }
 
-/** The table with the measured tastes in place of the judged ones, for the ids it names. */
+/**
+ * The table with the measured tastes in place of the judged ones.
+ *
+ * @param below - for a measured food the table does not name, the judged entry it stands below;
+ *   the food is added with that entry's other effects, as judged and not as measured.
+ */
 export function withMeasured(
   table: TasteTable,
   measured: ReadonlyMap<string, TasteMeans>,
+  below: ReadonlyMap<string, string> = new Map(),
 ): TasteTable {
   const merged = new Map(table);
   for (const [id, means] of measured) {
-    const entry = table.get(id);
+    const entry = table.get(id) ?? table.get(below.get(id) ?? '');
     if (entry === undefined) continue;
     const isMeasured = (effect: string): boolean =>
       (MEASURED_TASTES as readonly string[]).includes(effect) &&

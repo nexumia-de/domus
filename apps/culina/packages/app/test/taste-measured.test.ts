@@ -7,7 +7,7 @@
 // (docs/taste-effects.md#measured-values).
 import { readFileSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { MEASURED_TASTES, measuredLevel } from '@culina/engine';
+import { MEASURED_TASTES, measuredLevel, tasteKey } from '@culina/engine';
 import { expect, test } from 'vitest';
 import type { IngredientRecord } from '../src/records';
 import { AFFINITIES } from '../src/pairing/affinity';
@@ -65,16 +65,17 @@ test('built from the matches: the same foods in the same order, each id and food
   expect(new Set(MEASURED_ROWS.map((r) => r.foodCode)).size).toBe(MEASURED_ROWS.length);
 });
 
-test('every food is an entry of the judged table, named as the catalogue names it', () => {
+test('every food is an entry of the judged table or names the nearest above it, by its catalogue name', () => {
   for (const row of MEASURED_ROWS) {
-    expect(JUDGED_TABLE.has(row.id), row.id).toBe(true);
+    const nearest = tasteKey(row.id, JUDGED_TABLE, parentOf);
+    expect(nearest, row.id).toBe(row.below ?? row.id);
     expect(byId.get(row.id)?.name, row.id).toBe(row.name);
   }
 });
 
 test('the panel decides the five basic tastes of its foods, and nothing else', () => {
   for (const row of MEASURED_ROWS) {
-    const judged = JUDGED_TABLE.get(row.id);
+    const judged = JUDGED_TABLE.get(row.below ?? row.id);
     const shipped = TASTE_EFFECTS_TABLE.get(row.id);
     for (const taste of MEASURED_TASTES) {
       const mean = taste === 'salty' ? row.means.salt : row.means[taste];
@@ -118,7 +119,7 @@ test('23 of the 42 measured foods change in one of the five tastes, 19 keep them
     MEASURED_TASTES.some(
       (taste) =>
         TASTE_EFFECTS_TABLE.get(row.id)?.effects[taste] !==
-        JUDGED_TABLE.get(row.id)?.effects[taste],
+        JUDGED_TABLE.get(row.below ?? row.id)?.effects[taste],
     ),
   );
   expect([MEASURED_ROWS.length, changed.length]).toEqual([42, 23]);

@@ -1,0 +1,108 @@
+{
+  "id": "measured-adds-finer-foods",
+  "description": "A measured food the table does not name gets an entry of its own when `below` names the judged entry it stands below: the measured tastes, with the other effects and `offer: false` of that entry as judged, also where the entry itself was measured. The entry above stays as it is without the finer food. Without a `below`, or with one the table does not name, nothing is added.",
+  "inputs": {
+    "kind": "taste_measured",
+    "table": {
+      "cheese": {
+        "effects": {
+          "salty": "high",
+          "umami": "high",
+          "fat": "high",
+          "creamy": "low"
+        }
+      },
+      "fish": {
+        "effects": {
+          "umami": "high",
+          "fat": "low"
+        },
+        "offer": false
+      },
+      "squash": {
+        "effects": {
+          "sweet": "low",
+          "colour": "high"
+        }
+      }
+    },
+    "measured": {
+      "mild-cheese": {
+        "sweet": 5,
+        "sour": 9,
+        "bitter": 2,
+        "umami": 8,
+        "salty": 15
+      },
+      "white-fish": {
+        "umami": 14
+      },
+      "squash": {
+        "sweet": 40
+      },
+      "courgette": {
+        "sour": 13
+      },
+      "no-below": {
+        "sour": 50
+      },
+      "lost": {
+        "sour": 50
+      }
+    },
+    "below": {
+      "mild-cheese": "cheese",
+      "white-fish": "fish",
+      "courgette": "squash",
+      "lost": "not-in-the-table"
+    }
+  },
+  "expected": {
+    "table": {
+      "cheese": {
+        "effects": {
+          "salty": "high",
+          "umami": "high",
+          "fat": "high",
+          "creamy": "low"
+        }
+      },
+      "fish": {
+        "effects": {
+          "umami": "high",
+          "fat": "low"
+        },
+        "offer": false
+      },
+      "squash": {
+        "effects": {
+          "sweet": "high",
+          "colour": "high"
+        }
+      },
+      "mild-cheese": {
+        "effects": {
+          "salty": "low",
+          "fat": "high",
+          "creamy": "low"
+        }
+      },
+      "white-fish": {
+        "effects": {
+          "umami": "low",
+          "fat": "low"
+        },
+        "offer": false
+      },
+      "courgette": {
+        "effects": {
+          "sweet": "low",
+          "sour": "low",
+          "colour": "high"
+        }
+      }
+    }
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: invented ids, judged effects and means, none taken from the Wageningen panel; the rule is in the description."
+}

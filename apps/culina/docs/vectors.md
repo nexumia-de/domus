@@ -322,12 +322,12 @@ each `low` or `high`, and optional `offer: false`; an entry with no effects
 brings none) and `parents` (id to the id above it; `taste_measured` has
 none).
 
-| `kind`           | Inputs                                                                            | Expected                                                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `taste_of`       | `ids`                                                                             | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named                   |
-| `taste_pan`      | `ids`                                                                             | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named)                   |
-| `taste_needs`    | `ids`, `lists` (per taste its candidates `key`, `staple`, `pairs`)                | `needs`: per missing taste of the first four its `offers`, best first (staple, pairs, the list's order)                       |
-| `taste_measured` | `measured` (id to means of `sweet`, `sour`, `bitter`, `umami`, `salty`, 0 to 100) | `table`: the table with the measured tastes in place of the judged ones ([measured values](taste-effects.md#measured-values)) |
+| `kind`           | Inputs                                                                                                                                                               | Expected                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `taste_of`       | `ids`                                                                                                                                                                | `effects`: per id the entry it stands for with its `effects`, or `null` when it brings none or is not named                   |
+| `taste_pan`      | `ids`                                                                                                                                                                | `covered` (effect to the highest level), `missing` (in the order of the effects), `unknown` (ids not named)                   |
+| `taste_needs`    | `ids`, `lists` (per taste its candidates `key`, `staple`, `pairs`)                                                                                                   | `needs`: per missing taste of the first four its `offers`, best first (staple, pairs, the list's order)                       |
+| `taste_measured` | `measured` (id to means of `sweet`, `sour`, `bitter`, `umami`, `salty`, 0 to 100), optional `below` (id of a food finer than the table to the judged entry above it) | `table`: the table with the measured tastes in place of the judged ones ([measured values](taste-effects.md#measured-values)) |
 
 ## Kinds of favourites (2026-11-27)
 

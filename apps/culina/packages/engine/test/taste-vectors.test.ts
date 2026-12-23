@@ -34,6 +34,7 @@ describe('taste vectors', () => {
               withMeasured(
                 table,
                 new Map(Object.entries(i.measured as Record<string, TasteMeans>)),
+                new Map(Object.entries((i.below ?? {}) as Record<string, string>)),
               ),
             ),
           }).toEqual(vector.expected);
