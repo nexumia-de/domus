@@ -25,7 +25,7 @@ Build first (`npm run build`), then in `packages/app`, with
 ([development](development.md)):
 
 ```sh
-for s in walk exchange browse list-keys stock spaces swap editor alcohol dark; do for size in "360 720" "1200 800"; do node e2e/$s.mjs $size --docs; done; done
+for s in walk exchange browse list-keys stock spaces swap editor alcohol german dark; do for size in "360 720" "1200 800"; do node e2e/$s.mjs $size --docs; done; done
 ```
 
 `e2e/spaces.mjs` writes `app-stock-spaces-*`. Those files were not made
@@ -46,6 +46,16 @@ Bottom bar at 360 px, rail from 720 px, the update banner and the theme setting.
 | `shell`               | <a href="screenshots/shell-360x720.png"><img src="screenshots/shell-360x720.png" alt="shell at 360x720" width="180"></a>                                           | <a href="screenshots/shell-1200x800.png"><img src="screenshots/shell-1200x800.png" alt="shell at 1200x800" width="400"></a>                                           |
 | `shell-update`        | <a href="screenshots/shell-update-360x720.png"><img src="screenshots/shell-update-360x720.png" alt="shell-update at 360x720" width="180"></a>                      | <a href="screenshots/shell-update-1200x800.png"><img src="screenshots/shell-update-1200x800.png" alt="shell-update at 1200x800" width="400"></a>                      |
 | `shell-settings-dark` | <a href="screenshots/shell-settings-dark-360x720.png"><img src="screenshots/shell-settings-dark-360x720.png" alt="shell-settings-dark at 360x720" width="180"></a> | <a href="screenshots/shell-settings-dark-1200x800.png"><img src="screenshots/shell-settings-dark-1200x800.png" alt="shell-settings-dark at 1200x800" width="400"></a> |
+
+## German
+
+The app on a German device (`e2e/german.mjs`); names of drinks and ingredients
+are the data's.
+
+| Screen          | 360x720                                                                                                                                          | 1200x800                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `german-drinks` | <a href="screenshots/german-drinks-360x720.png"><img src="screenshots/german-drinks-360x720.png" alt="german-drinks at 360x720" width="180"></a> | <a href="screenshots/german-drinks-1200x800.png"><img src="screenshots/german-drinks-1200x800.png" alt="german-drinks at 1200x800" width="400"></a> |
+| `german-drink`  | <a href="screenshots/german-drink-360x720.png"><img src="screenshots/german-drink-360x720.png" alt="german-drink at 360x720" width="180"></a>    | <a href="screenshots/german-drink-1200x800.png"><img src="screenshots/german-drink-1200x800.png" alt="german-drink at 1200x800" width="400"></a>    |
 
 ## Templates
 
@@ -127,7 +137,8 @@ pictures themselves (`app-sync-*`) are gone too.
 
 Pictures of Settings taken before that day (`shell-settings-dark-*`,
 `dark-settings-*`, `app-alcohol-settings-*`, `settings-data-row-*`) may
-still show the row "Sync" where the row "Household" is now, and the
+still show the row "Sync" where the row "Household" is now, and none shows
+the language, first on the page since 2026-12-23; the
 `data-*` pictures may count stock entries; they were not looked at one by
 one and not regenerated.
 

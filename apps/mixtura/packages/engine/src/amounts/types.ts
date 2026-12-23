@@ -44,6 +44,9 @@ export type Amount = { value: number; unit: UnitId };
 /** Display system, a setting that only changes how amounts are shown. */
 export type DisplaySystem = 'metric' | 'us' | 'imperial';
 
+/** The languages amounts are written in; `parseAmount` reads both always. */
+export type AmountLang = 'en' | 'de';
+
 /** Replacement volumes (ml) for units the table marks overridable. */
 export type UnitOverrides = Partial<Record<UnitId, number>>;
 

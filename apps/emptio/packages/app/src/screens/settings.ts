@@ -2,11 +2,11 @@
 // KitchenOwl list of the shown space, language and theme (the frame's
 // pieces), what the app is, and reporting a problem.
 import { STARTING_CATEGORIES_SOURCE } from '@emptio/engine';
-import { feedbackDe, feedbackEn, householdHref } from '@nexumia-de/hospes';
+import { feedbackDe, feedbackEn, householdHref, parseLangChoice } from '@nexumia-de/hospes';
 import { displayDe, displayEn, displaySettings, openReportDialog } from '@nexumia-de/hospes/frame';
 import { button, h } from '../dom';
 import { statusText } from '../list/status';
-import { KEYS, applyTheme, langChoiceOf, themeOf } from '../prefs';
+import { KEYS, applyTheme, themeOf } from '../prefs';
 import { hashFor } from '../router';
 import type { Ctx, Screen } from './context';
 import { kitchenowlSection } from './kitchenowl';
@@ -133,7 +133,7 @@ export function settingsScreen(ctx: Ctx): Screen {
     displaySettings({
       texts: ctx.lang === 'de' ? displayDe : displayEn,
       lang: {
-        current: langChoiceOf(prefs.get(KEYS.lang)),
+        current: parseLangChoice(prefs.get(KEYS.lang)),
         pick: (value) => {
           const kept = prefs.set(KEYS.lang, value);
           // The texts are chosen once at the start; the page reads them again.

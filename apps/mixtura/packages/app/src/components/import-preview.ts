@@ -137,14 +137,23 @@ export function importPanel(
       'span',
       { class: 'hint' },
       s.mergeHint(
-        `add ${shownTotal(flow.merge.added)}, replace ${shownTotal(flow.merge.replaced)}, skip ${shownTotal(flow.merge.skipped)}`,
+        s.mergeCounts(
+          shownTotal(flow.merge.added),
+          shownTotal(flow.merge.replaced),
+          shownTotal(flow.merge.skipped),
+        ),
       ),
     ),
     h(
       'span',
       { class: 'hint' },
       s.replaceHint(
-        `add ${shownTotal(flow.replace.added)}, replace ${shownTotal(flow.replace.replaced)}, remove ${shownTotal(flow.replace.removed)}, keep ${shownTotal(flow.replace.skipped)}`,
+        s.replaceCounts(
+          shownTotal(flow.replace.added),
+          shownTotal(flow.replace.replaced),
+          shownTotal(flow.replace.removed),
+          shownTotal(flow.replace.skipped),
+        ),
       ),
     ),
     flow.migratedFrom !== null && h('span', { class: 'hint' }, s.migrated(flow.migratedFrom)),

@@ -99,8 +99,7 @@ author in a device-only and a shared space, no write without a person),
 sizes (three versions, notes, the mark, the drink opening with it, Riff
 from it, history and comparison, a new version, restore with and without
 the mark, a reload; fails without the move on restore). Not tested: two
-real devices writing at once, a screen reader, the German UI (the app has
-English strings only).
+real devices writing at once, a screen reader.
 
 [^decision]: [Decision: ratings per person](decisions/ratings.md)
 

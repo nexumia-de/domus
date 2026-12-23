@@ -197,7 +197,8 @@ display, toast or banner of its own.
 - English is canonical, German is complete. A thing that several apps
   show has one English and one German word, listed under
   [words](#words); the German terms of the kitchen are
-  [Culina's table](../apps/culina/docs/design.md#german).
+  [Culina's table](../apps/culina/docs/design.md#german), those of the bar
+  [Mixtura's](../apps/mixtura/docs/ui-strings.md#german).
 - **The same choice has the same words in every app.** The theme: Follow
   device / Light / Dark (German: Wie das Gerät / Hell / Dunkel).
 - **A period stands between sentences.** One sentence that stands alone

@@ -13,8 +13,16 @@ import {
   toGrams,
   toMl,
   UNITS,
+  unitText,
 } from '../src/index';
-import type { Amount, DisplaySystem, Result, UnitId, UnitOverrides } from '../src/index';
+import type {
+  Amount,
+  AmountLang,
+  DisplaySystem,
+  Result,
+  UnitId,
+  UnitOverrides,
+} from '../src/index';
 import { validate } from './helpers/json-schema';
 
 const dir = fileURLToPath(new URL('../vectors/amounts/', import.meta.url));
@@ -54,6 +62,7 @@ function run(kind: string, c: Case): Result<unknown> {
       return formatAmount(amount, {
         system: i.system as DisplaySystem | undefined,
         entered: i.entered as string | undefined,
+        lang: i.lang as AmountLang | undefined,
       });
     default:
       switch (i.op) {
@@ -104,6 +113,7 @@ describe('round trip: format then parse returns the amount within the rounding s
     ...read('parse-accepted-grammar.json').cases,
     ...read('parse-accepted-variants.json').cases,
     ...read('parse-accepted-counted.json').cases,
+    ...read('parse-accepted-german.json').cases,
   ];
   test.each(accepted.map((c: Case) => [c.name, c] as const))('%s', (_n, c) => {
     const first = parseAmount(c.input.text as string);
@@ -122,6 +132,20 @@ describe('round trip: format then parse returns the amount within the rounding s
       f.value.step / 2 + 1e-9,
     );
   });
+});
+
+test('every word German shows is read back as the same unit', () => {
+  for (const u of UNITS) {
+    if (u.kind === 'fill') continue;
+    for (const value of [1, 2]) {
+      const shown = formatAmount({ value, unit: u.id }, { system: nativeSystem[u.id], lang: 'de' });
+      expect(shown.ok).toBe(true);
+      if (!shown.ok) continue;
+      expect(shown.value.endsWith(` ${unitText(u.id, value, 'de')}`), shown.value).toBe(true);
+      const read = parseAmount(shown.value, { ounce: u.id === 'oz_imp' ? 'imperial' : 'us' });
+      expect(read, shown.value).toEqual({ ok: true, value: { value, unit: u.id } });
+    }
+  }
 });
 
 test('metric and US display of one amount leave the stored amount unchanged', () => {

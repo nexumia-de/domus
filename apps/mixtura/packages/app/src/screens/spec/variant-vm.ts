@@ -5,6 +5,8 @@
 import { variantSuggestions, type AlcoholClass, type VariantSuggestion } from '@mixtura/engine';
 import type { BrowseModel } from '../browse/model';
 import type { SpecData, SpecLine, Template } from '../browse/types';
+import { appLang } from '../../lang';
+import { listNames } from './format';
 import { variantStrings as t } from './variant-strings';
 
 export interface VariantVM {
@@ -22,13 +24,16 @@ export interface VariantVM {
   evidence?: string;
 }
 
+/** Names in titles are in header case in English; German has none. */
 const titleCase = (text: string): string =>
-  text.replace(/(^|[\s-])([a-z])/g, (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
+  appLang === 'de'
+    ? text
+    : text.replace(
+        /(^|[\s-])([a-z])/g,
+        (_m, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`,
+      );
 
-const list = (names: readonly string[]): string =>
-  names.length <= 1
-    ? (names[0] ?? '')
-    : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+const list = (names: readonly string[]): string => listNames(names, names.length);
 
 /** The address of the riff editor that starts from a variant; `version` when it is not the newest. */
 export const variantAddress = (lineageId: string, variantId: string, version?: number): string =>

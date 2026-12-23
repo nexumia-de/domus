@@ -189,7 +189,10 @@ expect(
   (await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
   'the theme survives a reload',
 );
-await page.getByRole('button', { name: 'Follow device' }).click();
+await page
+  .getByRole('group', { name: 'Theme' })
+  .getByRole('button', { name: 'Follow device' })
+  .click();
 await page.getByRole('button', { name: 'Back' }).click();
 await titleIs('Drinks');
 

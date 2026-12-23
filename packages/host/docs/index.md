@@ -24,4 +24,4 @@ used from this repository. Rules for agents: [AGENTS.md](../AGENTS.md).
 
 # History
 
-- [Log](log.md) - What changed and when.
+- [Log](log.md) - What changed and when; from 2026-12-23 on in `log.d/`, one file per change.

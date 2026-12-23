@@ -7,6 +7,7 @@ import { destinationOf, rootOf } from '../destinations';
 import { h } from '../dom';
 import { back } from '../navigation';
 import { resolve, type Screen, type ScreenContext } from '../screen';
+import { strings } from '../strings';
 import { deviceOnlyShown, shownStatus } from '../stock/shown-status';
 import { type Store } from '../state';
 import { notFound } from './not-found';
@@ -84,7 +85,7 @@ export function render(root: HTMLElement, shell: Shell): void {
   for (const node of shell.frame.top) node.removeAttribute('inert');
   inertBehindModal(app);
   trapFocus(app);
-  document.title = `${view.title} - Drink Builder`;
+  document.title = `${view.title} - ${strings.appName}`;
   restoreScroll(root, state.route, scroll, view.list !== undefined);
   if (toastFocused) {
     shell.frame.toast

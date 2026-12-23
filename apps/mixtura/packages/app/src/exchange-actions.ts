@@ -6,6 +6,7 @@
 import { type AppState } from './app-state';
 import { invalidateStock } from './stock/state';
 import { say } from './shell/frame';
+import { reasonOf } from './error-text';
 import { strings } from './strings';
 import {
   countsOf,
@@ -13,7 +14,6 @@ import {
   MAX_FILE_BYTES,
   parseExportFile,
   total,
-  toStoreError,
   exportFileName,
   type Counts,
   type ImportMode,
@@ -82,7 +82,7 @@ export function createExchangeActions(host: ExchangeHost): ExchangeActions {
   const toast = say;
   const fail = (error: unknown): void => {
     app.set({ importFlow: { kind: 'idle' } });
-    toast(`${strings.data.notSaved}. ${toStoreError(error).message}`);
+    toast(`${strings.data.notSaved}. ${reasonOf(error)}`);
   };
 
   const refresh = async (): Promise<void> => {

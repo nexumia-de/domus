@@ -8,6 +8,7 @@ import {
   createSyncIndicator,
   createToaster,
   headerLink,
+  syncDe,
   syncEn,
   type Toaster,
 } from '@nexumia-de/hospes/frame';
@@ -16,6 +17,7 @@ import { type AppData } from '../data';
 import { destinationOf } from '../destinations';
 import { type Route } from '../router';
 import { type ScreenView } from '../screen';
+import { appLang } from '../lang';
 import { strings } from '../strings';
 import { nowInstant } from '../today';
 
@@ -60,7 +62,7 @@ export function createFrame(data: () => AppData): Frame {
     retry: () => data().sync.syncNow(),
     // On this device only the details offer Set up sync, which opens Household (issue 97).
     setUp: {
-      label: syncEn.setUp,
+      label: (appLang === 'de' ? syncDe : syncEn).setUp,
       href: () =>
         deviceOnlySpace === undefined ? undefined : householdHref(deviceOnlySpace, 'connect'),
     },
