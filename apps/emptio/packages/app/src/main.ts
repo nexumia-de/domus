@@ -57,6 +57,10 @@ if (root) {
     now,
     isOnline,
     say: (text, undo) => toaster.say(text, undo),
+    showSpace(id) {
+      toaster.clear();
+      void app.choose(id);
+    },
     go(hash) {
       window.location.hash = hash;
     },
@@ -145,11 +149,7 @@ if (root) {
       { class: 'space-select', 'aria-label': t.list.listOf },
       ...spaces.map((s) => h('option', { value: s.id, selected: s.id === space.id }, s.name)),
     );
-    select.addEventListener('change', () => {
-      // An Undo works on the space shown, so the one of the other space's list goes.
-      toaster.clear();
-      void app.choose(select.value);
-    });
+    select.addEventListener('change', () => ctx.showSpace(select.value));
     return select;
   }
 

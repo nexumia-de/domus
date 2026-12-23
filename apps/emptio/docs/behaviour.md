@@ -51,8 +51,8 @@ the list, bottom = the input.**
   **Undo always means the last thing done**: a new toast replaces the one
   before, and an action that says nothing itself (Save on an entry, a
   category renamed) takes the older one away as soon as it starts, as
-  does showing another space's list; Add with an empty field is no
-  action. A toast is a live region.
+  does showing another space's list (in the header or in Settings); Add
+  with an empty field is no action. A toast is a live region.
 - **Dock**: the add field is the only permanent element at the bottom.
 
 Only the content scrolls, so header and add field are always there; the

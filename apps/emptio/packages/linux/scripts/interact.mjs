@@ -47,6 +47,8 @@ const UNDO = [268, 618];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
 const TICK_LONG = [43, 193];
+// The last row of that list, scrolled to its end while a toast shows (its room is 46 px).
+const TICK_LAST = [43, 557];
 const FIRST_SWITCH = [241, 222];
 // The pencils of the categories at 360x720 are one column at the right.
 const PENCIL_X = 302;
@@ -585,6 +587,20 @@ async function main() {
         kept.dy === 0 && kept.rest < 0.05,
         'ticking an entry keeps the list where it was scrolled to',
         `the list above the tick moved ${kept.dy} px, ${(kept.rest * 100).toFixed(1)} % differ`,
+      );
+      // The toast of that tick covers no row: the list scrolls on until its last row is above it.
+      // (Without the room the last row ends under the toast and this tap is on the row before.)
+      await s.touch(180, 500, 180, 200);
+      await sleep(500);
+      await s.shot(shotName('13c-room-for-the-toast'));
+      const last = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      await s.touch(...TICK_LAST);
+      await sleep(700);
+      const still = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      check(
+        last.length === 2 && still.join() === 'Rice',
+        'while a toast shows, the last row can be scrolled above it and tapped',
+        `still bought: ${still.join(', ')}`,
       );
     } finally {
       await s.stop();

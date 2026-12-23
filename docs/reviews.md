@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-23: review of pull request 235 (Shopping List: ticking offers Undo, issue 227)
+
+- **Written by**: one agent (Claude Code): the toast of a tick, `onAct` of `createApp`, `createToasts` replacing the old toast, the raised toast of the native app, `tick-scenario.mjs`, step 3b of the native interaction check, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 227 and the rules; a code review (one forked reviewer, 4 findings, each checked against the code); Emptio's e2e and native interaction check with its screenshots looked at. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: choosing another space in the web app's Settings kept the older Undo, which then worked on the other space (`switchStage`: the Settings check fails on 8e507bf3 in all three runs, the header's passes before and after). Native: the raised toast lay over the last row and the list could not be scrolled past it, against the design rule "a toast leaves room" (a new check in step 13c fails on 8e507bf3; the other 54 checks pass there).
+- **Findings, left**: natively the Undo stays after switching the space ([issue 236](https://github.com/nexumia-de/domus/issues/236)); an action that says nothing, started while a tick is still being written, is followed by the tick's toast; an Undo that cannot be written says nothing, as every Undo of the app before this change.
+- **Not verified by anyone**: a phone, a screen reader, the Flatpak's libadwaita (1.5 here), the room for the toast on the native pages other than the list.
+
 ## 2026-12-22: review of pull request 219 (errors at the field in the native apps, issue 217)
 
 - **Written by**: one agent (Claude Code): `fieldMessage` and `dialogToasts` in `packages/gjs`, Join a Space and Create a Space on them, Emptio's KitchenOwl messages, the check `interact:messages`, docs.

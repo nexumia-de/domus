@@ -27,6 +27,7 @@ export function categoriesPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: ['emptio-scrolls', 'emptio-no-bar'],
   });
   view.set_content(
     new Gtk.ScrolledWindow({

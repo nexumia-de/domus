@@ -37,6 +37,7 @@ export function listPage(ui: Ui, menu: any): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: ['emptio-scrolls'],
   });
   const viewport = new Gtk.Viewport({ child: new Adw.Clamp({ maximum_size: 600, child: body }) });
   const scrolled = new Gtk.ScrolledWindow({

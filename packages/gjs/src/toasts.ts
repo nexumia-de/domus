@@ -14,7 +14,10 @@ export interface ToastUndo {
 }
 
 export interface Toasts {
-  /** The `Adw.ToastOverlay` around the content: the window's content. */
+  /**
+   * The `Adw.ToastOverlay` around the content: the window's content. It has the style class
+   * `has-toast` while a toast shows, so an app's stylesheet can leave room under its last row.
+   */
   overlay: any;
   /**
    * A toast at the bottom in place of the one before; `undo` adds its button. The text is shown
@@ -32,6 +35,11 @@ export function createToasts(child: any): Toasts {
   /** The toast on the screen and whether it offers Undo. */
   let shown: { toast: any; undo: boolean } | null = null;
   const clear = (): void => shown?.toast.dismiss();
+  const gone = (toast: any): void => {
+    if (shown?.toast !== toast) return;
+    shown = null;
+    overlay.remove_css_class('has-toast');
+  };
   const say = (text: string, undo?: ToastUndo): void => {
     clear();
     const ms = undo ? TOAST_MS.action : TOAST_MS.plain;
@@ -40,14 +48,13 @@ export function createToasts(child: any): Toasts {
       toast.set_button_label(undo.label);
       toast.connect('button-clicked', () => {
         // libadwaita dismisses it after this handler; `run` must not do it a second time.
-        if (shown?.toast === toast) shown = null;
+        gone(toast);
         undo.run();
       });
     }
-    toast.connect('dismissed', () => {
-      if (shown?.toast === toast) shown = null;
-    });
+    toast.connect('dismissed', () => gone(toast));
     shown = { toast, undo: undo !== undefined };
+    overlay.add_css_class('has-toast');
     overlay.add_toast(toast);
   };
   return {

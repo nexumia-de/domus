@@ -20,7 +20,7 @@ import { categoriesStage, entryStage } from './entry-scenario.mjs';
 import { syncIconStage, toastStage, viewStage } from './frame-scenario.mjs';
 import { clearStage, listStage } from './scenario.mjs';
 import { offlineStage, screensStage, settingsStage } from './settings-scenario.mjs';
-import { tickStage } from './tick-scenario.mjs';
+import { switchStage, tickStage } from './tick-scenario.mjs';
 import { reportStage } from './report-scenario.mjs';
 import { syncStage } from './sync-scenario.mjs';
 import { wordsStage } from './words-scenario.mjs';
@@ -64,6 +64,7 @@ const stages = [
   listStage,
   toastStage,
   tickStage,
+  switchStage,
   syncIconStage,
   viewStage,
   entryStage,

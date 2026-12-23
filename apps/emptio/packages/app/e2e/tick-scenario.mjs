@@ -1,7 +1,8 @@
 // Stage 1c of a run (issue 227): ticking says what was bought and offers Undo, and the Undo on the
 // screen always belongs to the last action. Leaves the entries of the list stage as they were and
 // one bought entry of its own.
-import { add, ok, rowOf, rows, said } from './driver.mjs';
+import { newDevice } from '@nexumia-de/hospes/testing/browser';
+import { add, ok, openApp, rowOf, rows, said } from './driver.mjs';
 
 const toastOf = (page) => page.locator('.fr-toast');
 const undoIn = (page, t) => toastOf(page).getByRole('button', { name: t.list.undo, exact: true });
@@ -79,4 +80,64 @@ export async function tickStage(run, { page }) {
     await page.waitForSelector('.entry');
     return there && (await toastOf(page).innerText()) === '';
   });
+}
+
+/**
+ * An Undo works on the space shown, so showing another space's list takes the toast away: by the
+ * header's list and by the choice in Settings. A device of its own with two spaces.
+ */
+export async function switchStage(run) {
+  const { t, server, fake } = run;
+  const { context, page } = await newDevice(run.browser, {
+    origin: server.origin,
+    allowed: [server.origin, fake.origin],
+    locale: run.locale,
+    width: run.width,
+    height: run.height,
+    problems: run.problems,
+  });
+  page.setDefaultTimeout(8_000);
+  try {
+    // The spaces are put into the database before the app starts, as the Household app would.
+    await page.goto(`${server.origin}/manifest.webmanifest`);
+    await page.addScriptTag({ content: run.seed });
+    for (const name of ['Flat', 'Garden']) {
+      await page.evaluate(async (name) => {
+        const secret = globalThis.__seed.makeSecret();
+        const address = 'family/household';
+        await globalThis.__seed.putShared({ secret, name, address, token: 'none' });
+      }, name);
+    }
+    await openApp(page, server.origin);
+    const shown = () =>
+      page.locator('.space-select').evaluate((s) => s.selectedOptions[0].textContent);
+    const other = async () => ((await shown()) === 'Flat' ? 'Garden' : 'Flat');
+
+    await add(page, t, 'Rope');
+    await ok(run, "the header's list: showing another space takes the toast away", async () => {
+      const there = (await undoIn(page, t).count()) === 1;
+      const to = await other();
+      await page.locator('.space-select').selectOption({ label: to });
+      await page.waitForFunction(() => document.querySelectorAll('.entry').length === 0);
+      return there && (await shown()) === to && (await toastOf(page).innerText()) === '';
+    });
+    await add(page, t, 'Seeds');
+    await ok(run, 'Settings: showing another space takes the toast away', async () => {
+      const to = await other();
+      await page.locator('a[href="#/settings"]').first().click();
+      const choice = page.locator('.choice-label', { hasText: to });
+      await choice.waitFor();
+      const there = (await undoIn(page, t).count()) === 1;
+      await choice.click();
+      await page.waitForFunction(
+        (want) =>
+          document.querySelector('.choice-label:has(input:checked) .choice-name')?.textContent ===
+          want,
+        to,
+      );
+      return there && (await toastOf(page).innerText()) === '';
+    });
+  } finally {
+    await context.close();
+  }
 }

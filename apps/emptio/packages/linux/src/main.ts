@@ -63,10 +63,13 @@ const application = new Adw.Application({
 // it) and controls a finger taps at least 44 px (the toolkit's rules); libadwaita draws
 // buttons and fields lower than that. The toast stands above the bottom bar as on the web: there
 // is one after every tick now, and over the bar it would keep the add field from being tapped for
-// 8 s (issue 227). The bar is 66 px high.
+// 8 s (issue 227). The bar is 66 px high, the toast 46 px. What scrolls has room under its last
+// row while a toast shows (root docs/design.md, "A toast leaves room"), more on a page without a bar.
 const STYLE = `${accentCss('#1f6b4a')}
 .emptio-target { min-height: 44px; min-width: 44px; }
 .emptio-toasts > toast { margin-bottom: 78px; }
+.has-toast .emptio-scrolls { padding-bottom: 46px; }
+.has-toast .emptio-scrolls.emptio-no-bar { padding-bottom: 112px; }
 `;
 
 application.connect('activate', () => {

@@ -83,6 +83,7 @@ export function newWordPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: ['emptio-scrolls'],
   });
   body.append(fields);
   body.append(now);
