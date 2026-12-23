@@ -3,6 +3,7 @@
 // title. The apps pass the title and actions of each page; nothing here knows a route.
 import { drawIcon, el } from './dom';
 import { FRAME_ICONS, type FrameIconName } from './icons';
+import { createTitleFit } from './title-fit';
 
 export interface HeaderPage {
   title: string;
@@ -66,6 +67,7 @@ export function headerButton(
 
 export function createHeader(): FrameHeader {
   const heading = el('h1', { class: 'fr-title' });
+  const setTitle = createTitleFit(heading);
   const subtitle = el('div', { class: 'fr-subtitle' });
   const place = el('div', { class: 'fr-place' }, heading, subtitle);
   const actions = el('div', { class: 'fr-actions' });
@@ -74,7 +76,6 @@ export function createHeader(): FrameHeader {
     node,
     heading,
     show(page) {
-      heading.textContent = page.title;
       subtitle.replaceChildren(...(page.subtitle ? [page.subtitle] : []));
       subtitle.hidden = page.subtitle === undefined;
       const { back: to } = page;
@@ -85,6 +86,8 @@ export function createHeader(): FrameHeader {
           : [headerLink(to.label, 'back', to.href, to.attrs)];
       node.replaceChildren(...back, place, actions);
       actions.replaceChildren(...(page.actions ?? []));
+      // Last: the arrow and the actions decide how much room the title has.
+      setTitle(page.title);
     },
   };
 }

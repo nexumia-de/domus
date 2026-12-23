@@ -38,10 +38,37 @@ pieces that were the same in every app.
 - `householdHref(spaceId?, page?)` (main entry): `../`, a space
   `../#/spaces/<id>`, or its Connect a storage `…/connect`, the routes
   of Household one folder above every app.
-- The title wraps to at most four lines and then ends in an ellipsis
+- The title wraps to at most four lines (five with hyphens, see below; two in Culina, whose dish page has the name in full) and then ends in an ellipsis
   (`-webkit-line-clamp: 4`), in every app: a long title stays whole at
   the large text sizes (WCAG 1.4.4, 1.4.10) without a tall header (two and three lines cut "Daiquiri: versions" at 320 px and 200 % text, where the title column is 148 px wide and needs four, found by Mixtura's `e2e/reflow.mjs`). Mixtura's own
   override (unlimited wrapping) is gone.
+- No word of the title is broken without a hyphen
+  ([issue 152](https://github.com/nexumia-de/domus/issues/152): "Einstellunge/n"
+  in Emptio at 320 px). `src/frame/title-fit.ts` measures the title when it
+  is shown and when its width or the text size changes. A title whose words
+  fit is left alone. Otherwise the heading gets `data-wrap="hyphens"`
+  (`hyphens: auto`, by the page's `lang`, and a fifth line: hyphens leave
+  lines shorter, and with four they cut off "Daiquiri: Versionen" at 320 px and
+  200 % text), a no-break space wraps like any other, and while a word is
+  still too wide the longest words get soft hyphens where a syllable starts
+  (`softHyphens`): Chromium leaves a capitalised English word whole
+  ("Mayonnaise") and no dictionary has "Humuhumunukunukuapua'a". These places
+  are not always the ones of a dictionary ("Eins-tel-lun-gen").
+  Only when even a syllable is wider than the line, `data-wrap="anywhere"`
+  breaks at any letter (short words at 320 px and more than 200 % text, or in
+  Culina's 104 px at 200 %). At 200 % text a long title can still end in an
+  ellipsis: fewer of the shipped titles than with four lines broken at any
+  letter, but a few that those held (such as "Griechischer Bauernsalat" in
+  DejaVu Sans) now need a sixth line.
+  The text of the `h1` then holds soft hyphens (U+00AD).
+  [Before and after](screenshots/title-hyphens-320-de.png) in Emptio (title
+  drawn a quarter larger, for a wider system font), Culina and Mixtura.
+  **Test:**
+  `test/title-fit.test.ts` (the places); `testing/title.mjs`
+  (`titleFault`), at 320 px in English and German in Emptio's
+  `e2e/title-scenario.mjs`, Culina's `e2e/title-words.mjs`, Mixtura's
+  `e2e/reflow.mjs` and Household's `narrow` in `e2e/scenario.mjs`. Not
+  checked: a real phone, Firefox, Safari, a screen reader.
 - `createToaster()`: one toast at a time, in the colours of the theme,
   gone after 5 s (8 s when it has an action; `TOAST_MS` of the main entry,
   which the native apps' toasts read too), with an optional Undo.
