@@ -128,6 +128,7 @@ export const searchRows = (
   });
   const nameOf = new Map(found.map((f) => [f.row.ingredient, displayName(f.record, lang)]));
   const parentOf = (id: string): string | undefined => recordOf(id)?.parentId;
+  const groups = new Set(found.map((f) => f.record.parentId));
   return found
     .filter(
       ({ record }) =>
@@ -137,7 +138,10 @@ export const searchRows = (
     )
     .sort(
       (a, b) =>
-        compareNameRank(a.at, b.at) ||
+        compareNameRank(a.at, b.at, {
+          a: groups.has(a.record.id),
+          b: groups.has(b.record.id),
+        }) ||
         // Alike so far ("Äpfel" and "Apfel"): the group, which counts for each of its kinds.
         Number(a.record.parentId !== undefined) - Number(b.record.parentId !== undefined) ||
         displayName(a.record, lang).localeCompare(displayName(b.record, lang), lang) ||

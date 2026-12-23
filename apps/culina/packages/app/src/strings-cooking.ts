@@ -8,8 +8,7 @@ export const cookingStrings = {
    */
   have: {
     title: 'What I have',
-    intro:
-      'Tick what you have and see what it can become. Nothing here is written to your stock.',
+    intro: 'Tick what you have and see what it can become. Nothing here is written to your stock.',
     panHeading: 'Ticked',
     panListLabel: 'Ticked ingredients',
     remove: (name: string): string => `Untick ${name}`,

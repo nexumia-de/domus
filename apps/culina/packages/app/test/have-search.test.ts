@@ -60,6 +60,9 @@ describe('the search lists the food itself first', () => {
     ['de', 'tomate', 'Tomaten'],
     ['de', 'apfel', 'Äpfel'],
     ['de', 'milch', 'Milch'],
+    // The vegetable, not the powder; ice cream, not eggs.
+    ['de', 'paprika', 'Paprikaschoten'],
+    ['de', 'eis', 'Eiscreme'],
   ])('%s "%s" gives %s first', (lang, text, first) => {
     expect(search(text, lang)[0]).toBe(first);
   });
@@ -78,6 +81,15 @@ describe('the search lists the food itself first', () => {
   test('half a word is enough: letters at the start come before letters inside', () => {
     expect(search('potat', 'en')[0]).toBe('Potatoes');
     expect(search('kartof', 'de')[0]).toBe('Kartoffeln');
+  });
+
+  test('letters inside a name of the other language come last, a whole word of it does not', () => {
+    const ham = search('ham', 'en');
+    expect(ham[0]).toContain('ham');
+    expect(ham).toContain('Parsnips'); // German alias Hammelmöhre
+    expect(ham.indexOf('Parsnips')).toBeGreaterThan(ham.findIndex((name) => /\bham\b/.test(name)));
+    expect(search('porree', 'en')[0]).toBe('Leeks');
+    expect(search('leek', 'de')[0]).toBe('Lauch');
   });
 
   test('the words may come in another order; control: a word more finds nothing', () => {
