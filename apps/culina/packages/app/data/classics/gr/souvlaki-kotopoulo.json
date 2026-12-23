@@ -148,8 +148,8 @@
         },
         {
           "text": {
-            "en": "Thread the cubes onto 8 skewers, not pressed tightly together. Wooden skewers are soaked in water beforehand.",
-            "de": "Die Würfel auf 8 Spieße stecken, nicht fest aneinandergedrückt. Holzspieße vorher in Wasser einweichen."
+            "en": "Thread the cubes onto skewers, 2 per person, not pressed tightly together. Wooden skewers are soaked in water beforehand.",
+            "de": "Die Würfel auf Spieße stecken, 2 pro Person, nicht fest aneinandergedrückt. Holzspieße vorher in Wasser einweichen."
           },
           "action": "prepare",
           "uses": ["chicken"]

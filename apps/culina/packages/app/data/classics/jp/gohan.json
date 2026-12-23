@@ -64,8 +64,8 @@
         },
         {
           "text": {
-            "en": "Put the rice and the 400 ml of water into a pot with a tight lid and let it soak for 30 minutes.",
-            "de": "Reis und die 400 ml Wasser in einen Topf mit gut schließendem Deckel geben und 30 Minuten quellen lassen."
+            "en": "Put the rice and the water into a pot with a tight lid and let it soak for 30 minutes.",
+            "de": "Reis und Wasser in einen Topf mit gut schließendem Deckel geben und 30 Minuten quellen lassen."
           },
           "action": "soak",
           "uses": ["rice", "water"],

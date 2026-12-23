@@ -182,8 +182,8 @@
         },
         {
           "text": {
-            "en": "Cut the dough into four pieces and roll each as thin as paper.",
-            "de": "Den Teig in vier Stücke schneiden und jedes papierdünn ausrollen."
+            "en": "Cut the dough into pieces and roll each as thin as paper.",
+            "de": "Den Teig in Stücke schneiden und jedes papierdünn ausrollen."
           },
           "technique": "roll-dough",
           "uses": ["flour"]

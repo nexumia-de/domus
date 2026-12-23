@@ -125,8 +125,8 @@
       "steps": [
         {
           "text": {
-            "en": "Take the yolks out of the two hard-boiled eggs and keep the whites.",
-            "de": "Aus den zwei hart gekochten Eiern die Eigelbe lösen und die Eiweiße aufheben."
+            "en": "Take the yolks out of the hard-boiled eggs and keep the whites.",
+            "de": "Aus den hart gekochten Eiern die Eigelbe lösen und die Eiweiße aufheben."
           },
           "action": "prepare",
           "uses": ["egg"]
@@ -157,8 +157,8 @@
         },
         {
           "text": {
-            "en": "When serving, cut the two hard whites into small squares and mix them into the sauce.",
-            "de": "Beim Anrichten die zwei harten Eiweiße in kleine Würfel schneiden und unter die Sauce mischen."
+            "en": "When serving, cut the hard whites into small squares and mix them into the sauce.",
+            "de": "Beim Anrichten die harten Eiweiße in kleine Würfel schneiden und unter die Sauce mischen."
           },
           "action": "mix",
           "uses": ["egg"]

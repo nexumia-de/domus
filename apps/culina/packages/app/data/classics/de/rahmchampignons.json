@@ -127,8 +127,8 @@
         },
         {
           "text": {
-            "en": "Fry the mushrooms in two batches, stirring now and then, until their liquid has cooked away and they begin to brown. Return all of them to the pan.",
-            "de": "Die Champignons in zwei Portionen unter gelegentlichem Rühren braten, bis ihre Flüssigkeit verkocht ist und sie zu bräunen beginnen. Alle wieder in die Pfanne geben."
+            "en": "Fry the mushrooms in batches, stirring now and then, until their liquid has cooked away and they begin to brown. Return all of them to the pan.",
+            "de": "Die Champignons portionsweise unter gelegentlichem Rühren braten, bis ihre Flüssigkeit verkocht ist und sie zu bräunen beginnen. Alle wieder in die Pfanne geben."
           },
           "technique": "saute",
           "uses": ["mushrooms"],

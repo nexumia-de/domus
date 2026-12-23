@@ -196,8 +196,8 @@
         },
         {
           "text": {
-            "en": "Season with the salt. It makes about 1.5 litres.",
-            "de": "Mit dem Salz abschmecken. Es ergibt etwa 1,5 Liter."
+            "en": "Season with the salt. It makes about 375 ml per person.",
+            "de": "Mit dem Salz abschmecken. Es ergibt etwa 375 ml pro Person."
           },
           "action": "season",
           "uses": ["salt"]

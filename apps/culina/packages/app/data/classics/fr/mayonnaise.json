@@ -135,8 +135,8 @@
       "steps": [
         {
           "text": {
-            "en": "Put the yolks of six raw eggs in a basin, after removing the cores.",
-            "de": "Die Dotter von sechs rohen Eiern in eine Schüssel geben, vorher die Hagelschnüre entfernen."
+            "en": "Put the raw egg yolks in a basin, after removing the cores.",
+            "de": "Die rohen Dotter in eine Schüssel geben, vorher die Hagelschnüre entfernen."
           },
           "action": "prepare",
           "uses": ["egg-yolk"]

@@ -139,8 +139,8 @@
         },
         {
           "text": {
-            "en": "Take a third of the cooked milk in another pot, off the heat, and dissolve the six egg yolks in it.",
-            "de": "Ein Drittel der gekochten Milch in einem anderen Topf abseits der Hitze mit den sechs Eigelb verrühren."
+            "en": "Take a third of the cooked milk in another pot, off the heat, and dissolve the egg yolks in it.",
+            "de": "Ein Drittel der gekochten Milch in einem anderen Topf abseits der Hitze mit den Eigelben verrühren."
           },
           "action": "mix",
           "uses": ["milk", "egg-yolk"]

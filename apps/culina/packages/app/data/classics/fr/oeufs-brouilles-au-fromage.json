@@ -137,8 +137,8 @@
       "steps": [
         {
           "text": {
-            "en": "Put the butter and the grated Parmesan into a pan of 2 litres.",
-            "de": "Die Butter und den geriebenen Parmesan in eine Kasserolle mit 2 Litern Inhalt geben."
+            "en": "Put the butter and the grated Parmesan into a roomy pan.",
+            "de": "Die Butter und den geriebenen Parmesan in eine geräumige Kasserolle geben."
           },
           "action": "add",
           "uses": ["butter", "parmesan"]
