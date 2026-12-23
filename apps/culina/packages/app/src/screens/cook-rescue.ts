@@ -1,4 +1,4 @@
-// "Something off?": a button that opens a sheet (a modal <dialog> in the look of Cook's filter
+// "Something off?": a button that opens a sheet (a modal <dialog> in the look of the filter of Dishes
 // sheet) with short fixes for a dish that went wrong, one problem per disclosure. The fixes are
 // cooking/rescue-data.ts, the project's own judgement (docs/rescue.md); the sheet shows no origin.
 import { RESCUE } from '../cooking/rescue-data';

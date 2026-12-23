@@ -70,7 +70,8 @@ import { sourceDetails } from './classics/source-block';
 import { basedOnLine, variationBlock } from './classics/variation';
 import { insteadFor } from './classics/substitute-block';
 import { pageHead, type PageHead, type PageBack } from '../shell/page-head';
-import { backToList } from './list-return';
+import { dishesPaneBeside } from './dishes-pane';
+import { backToList, openedFrom } from './list-return';
 import { detailActions } from './detail-actions';
 import { courseLabel, cuisineLabel } from './dish-filter';
 import { likeSection } from './dish-like';
@@ -302,13 +303,18 @@ export const stockOptions = {
 };
 
 /**
- * A shipped dish stands beside Cook's one list from 720 px, as an own dish stands beside the
- * Notebook's list; on a phone the list is hidden and the dish is its own screen.
+ * A shipped dish stands beside the list it was opened from, from 720 px: the one list of Dishes, or
+ * My dishes for a favourite opened there (an own dish always stands beside My dishes); on a phone
+ * the list is hidden and the dish is its own screen.
  */
-const besideCookList = (card: HTMLElement, id: string): HTMLElement => {
+const besideList = (card: HTMLElement, id: string): HTMLElement => {
   const screen = el('section', 'screen split has-detail classic-screen');
+  if (openedFrom() === 'dishes') {
+    screen.append(dishesPaneBeside(id, 'shipped'), card);
+    return screen;
+  }
   const pane = el('section', 'split-list cook-pane');
-  // Named like the Notebook's pane beside a dish: the frame's header holds the dish's name.
+  // Named like the pane of My dishes beside a dish: the frame's header holds the dish's name.
   pane.setAttribute('aria-label', strings.cook.listTitle);
   pane.append(
     dishList({
@@ -378,7 +384,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       });
       if (combinations !== undefined) box.append(combinations);
       for (const choice of choices) {
-        // The label wraps the control; the select is the field (44 px high), as on Cook's filter.
+        // The label wraps the control; the select is the field (44 px high), as on the filter of Dishes.
         const label = el('label', 'filling-choice');
         const select = el('select', 'field');
         select.dataset['slot'] = String(choice.slotIndex);
@@ -410,7 +416,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     likeKey: entryKey('shipped', classic.id),
     favourite: { origin: 'shipped', id: classic.id },
   });
-  return besideCookList(page, classic.id);
+  return besideList(page, classic.id);
 };
 
 export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {

@@ -1,4 +1,4 @@
-// Variety, #/variety, a part of the Notebook (docs/behaviour.md#variety): what the days kept per
+// Variety, #/variety, a part of Mine (docs/behaviour.md#variety): what the days kept per
 // dish say about the cooking of the last twelve months by cuisine, frame and technique, and what was
 // cooked before but not in the last three months, each a link to the dishes. Derived each time from
 // the days, the steps and the one dish filter; nothing is stored, nothing is counted towards a goal.
@@ -13,12 +13,11 @@ import { withoutShoppingNow } from '../dishes/without-shopping';
 import { cookedByFamily, cookedDishes, listDishes, today } from '../notebook';
 import { hashFor } from '../router';
 import { el } from '../shell/el';
-import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
 import { practisingDishes } from '../techniques/dishes';
 import { varietyDishes } from '../variety/dishes';
 import { cuisineLabel } from './dish-filter';
-import { notebookTabs } from './notebook-tabs';
+import { mineHead, notebookTabs } from './notebook-tabs';
 import { filterLine } from './technique-page';
 
 const t = strings.variety;
@@ -152,7 +151,7 @@ const section = (
 
 export const varietyScreen = (): HTMLElement => {
   const lang = currentLang();
-  pageHead({ title: t.title });
+  mineHead(t.title);
   const screen = el('section', 'screen variety-screen');
   screen.append(notebookTabs('variety'));
   const filter = currentDishFilter();

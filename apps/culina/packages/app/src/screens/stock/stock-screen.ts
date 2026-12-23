@@ -64,7 +64,7 @@ const row = (r: StockRow): HTMLElement => {
 
 export const stockScreen = (): HTMLElement => {
   const section = el('section', 'screen stock-screen');
-  // Its own screen, reached from Cook (docs/decisions/cook-screen.md); the way back is plain.
+  // Its own screen, reached from Today; the way back is plain.
   pageHead({ title: t.title, back: { label: strings.cook.backToCook, href: hashFor('cook') } });
   // Stock lives in the database all apps share, not in the notebook's own store.
   if (stockUnavailable()) {

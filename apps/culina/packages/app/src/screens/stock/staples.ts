@@ -1,5 +1,5 @@
 // The staples on the Stock screen: the list of what was set up as always there, by name, with the
-// way to change it; and the quiet one-time offer on Cook until they are set up or declined.
+// way to change it; and the quiet one-time offer on Today until they are set up or declined.
 import {
   bringStapleBack,
   listGoneStaples,
@@ -143,7 +143,7 @@ const offered = (): boolean => {
 };
 
 /**
- * The offer on Cook's first visit, one line: the way to set the staples up and a cross that puts
+ * The offer on the first visit of Today, one line: the way to set the staples up and a cross that puts
  * it away ("Not now", kept, so it does not come again). Undefined once set up, declined or the
  * staples exist.
  */

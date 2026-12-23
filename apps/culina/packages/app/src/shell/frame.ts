@@ -45,7 +45,7 @@ export interface Shown {
 }
 
 /**
- * The screens that read or set the stock say its sync state in the header: Cook, the stock screens,
+ * The screens that read or set the stock say its sync state in the header: Today, the stock screens,
  * the page of a dish (shipped or own: what is ready in stock is not cooked again), cooking it and the
  * dish by chance.
  */

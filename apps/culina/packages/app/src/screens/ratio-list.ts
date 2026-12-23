@@ -5,7 +5,7 @@ import { groupFamilies } from '../ratios/families';
 import { shortRatio } from '../ratios/format';
 import { templateName } from '../ratios/names';
 import { filterTemplates } from '../ratios/search';
-import { hashFor } from '../router';
+import { hashFor, NAV_ROUTE } from '../router';
 import { el } from '../shell/el';
 import { strings } from '../strings';
 import { nextId } from './fields';
@@ -43,7 +43,7 @@ export const ratioList = (
   if (options.asHeading)
     pageHead({
       title: strings.screens.ratios.title,
-      back: { label: strings.notebook.backToMine, href: hashFor('components') },
+      back: { label: strings.notebook.backToMine, href: hashFor(NAV_ROUTE.mine) },
     });
   else pane.setAttribute('aria-label', strings.ratios.listLabel);
   if (options.note !== undefined) pane.append(el('p', 'note-quiet', options.note));

@@ -1,7 +1,7 @@
 // A set of choices folded behind one line (a native <details>: a button for assistive
 // technology, opened with Enter or Space): the summary names what is inside and, in the quiet
 // colour, what is chosen, so a closed fold still says what narrows. Used by the random pick and
-// the dish editor's "What it is like"; Cook's list has its own (dish-list.ts) with the same look.
+// the dish editor's "What it is like"; the list of Dishes has its own (dish-list.ts) with the same look.
 import { el } from '../shell/el';
 
 export interface Fold {

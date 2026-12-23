@@ -197,8 +197,9 @@ td.num {
   white-space: nowrap;
 }
 
-/* The parts of a destination (Cook: with what I have, classics; Notebook: components, dishes): links of
-   about equal width in one bordered row (a long word gets the room it needs). The current one has a bar and bold text as well as a tint. */
+/* The parts of Mine (My dishes, Components, Variety): links of about equal width in one bordered
+   row. A word never breaks: each tab is at least as wide as its longest word, and "My dishes" may
+   take two lines. The current one has a bar and bold text as well as a tint. */
 .section-tab-list {
   display: flex;
   margin: 0 0 var(--sp-3);
@@ -211,7 +212,7 @@ td.num {
 
 .section-tab-list li {
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: min-content;
 }
 
 .section-tab-list li + li {
@@ -223,10 +224,12 @@ td.num {
   align-items: center;
   justify-content: center;
   min-height: var(--target);
-  padding: 0 var(--sp-2);
+  /* Narrow, so that three tabs fit the list column of 16rem in a wide system font too. */
+  padding: 0 var(--sp-1);
   color: var(--text-muted);
   font-size: var(--fs-sm);
   font-weight: 600;
+  overflow-wrap: normal;
   text-align: center;
   text-decoration: none;
 }

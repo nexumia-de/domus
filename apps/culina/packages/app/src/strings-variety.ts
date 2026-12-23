@@ -1,4 +1,4 @@
-// Texts of the variety view in the Notebook (docs/behaviour.md#variety). Wording is quiet: no
+// Texts of the variety view, a part of Mine (docs/behaviour.md#variety). Wording is quiet: no
 // streak, no score, no goal, nothing that says a cook ought to have done more.
 export const varietyStrings = {
   title: 'Variety',

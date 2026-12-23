@@ -1,4 +1,4 @@
-// Cook's order "Use up first" (docs/decisions/cook-screen.md): asked of the finder as it is, own
+// The order "Use up first" (docs/decisions/cook-screen.md): asked of the finder as it is, own
 // dishes and shipped ones together, at the finder's wide threshold, so that every dish that uses a
 // stock item is placed, whether or not every line is there; "Only with what I have" narrows the
 // list separately (./ready-now.ts). The order and the days are the engine's (`useUpMarks` over its

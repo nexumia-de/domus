@@ -75,7 +75,7 @@ export const cookingStrings = {
   filterOn: 'Without meat and fish is on: meat and fish are not offered.',
   filterUnknown: (n: number): string =>
     `${n} ${n === 1 ? 'ingredient' : 'ingredients'} the catalogue cannot tell ${n === 1 ? 'is' : 'are'} left out too.`,
-  filterWhere: 'You can change it on Cook.',
+  filterWhere: 'You can change it in the filter of the dishes.',
   basis:
     'Strong and good fits are what cooks commonly combine. "Might work" comes from shared flavour compounds.',
 };

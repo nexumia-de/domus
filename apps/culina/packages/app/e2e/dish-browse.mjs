@@ -208,10 +208,10 @@ export const dishBrowse = async (browser, server) => {
     await offer.getByRole('button').click();
     await offer.waitFor({ state: 'detached' });
   }
-  // The Notebook's Dishes: the own dishes for editing and building on, one plain list; no shipped
+  // My dishes under Mine: the own dishes for editing and building on, one plain list; no shipped
   // dish (they are on Cook, docs/decisions/sauces-are-parts.md), no dish filter, nothing of Cook.
   await openWith(page, origin, 'dishes');
-  await page.getByRole('heading', { level: 1, name: 'Dishes', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Mine', exact: true }).waitFor();
   check(
     same(await page.locator('.notebook-row-own .entry-name').allInnerTexts(), OWN) &&
       (await page.locator('.notebook-row-shipped').count()) === 0 &&
@@ -219,7 +219,7 @@ export const dishBrowse = async (browser, server) => {
       (await page.locator('.dish-row, .dish-filter-open, .cook-order-row').count()) === 0 &&
       (await page.getByRole('link', { name: 'Add a dish' }).count()) === 1 &&
       (await page.getByRole('link', { name: 'Put a dish together at random' }).count()) === 1,
-    `${label}: the Notebook's Dishes list the own dishes only, with "Add a dish" and the random pick, without a choice of origin or the dish filter`,
+    `${label}: My dishes lists the own dishes only, with "Add a dish" and the random pick, without a choice of origin or the dish filter`,
   );
   // A shipped dish is reached from Cook and kept from there.
   await openWith(page, origin, `classic/${PAN.id}`);

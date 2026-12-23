@@ -132,7 +132,7 @@
   white-space: nowrap;
 }
 
-/* Staples: the list by name above the dated stock, the setup screen and the offer on Cook. */
+/* Staples: the list by name above the dated stock, the setup screen and the offer on Today. */
 .stock-staples,
 .staples-offer {
   margin-block: var(--sp-3);
