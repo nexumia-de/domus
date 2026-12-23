@@ -22,6 +22,7 @@ import { dishPage } from './dish-page.mjs';
 import { dishVerdict } from './dish-verdict.mjs';
 import { dishCharacters } from './dish-characters.mjs';
 import { dishLike } from './dish-like.mjs';
+import { dishParts } from './dish-parts.mjs';
 import { dishPairing } from './dish-pairing.mjs';
 import { dishSeason } from './dish-season.mjs';
 import { dishSwap } from './dish-swap.mjs';
@@ -97,6 +98,7 @@ try {
   await editorTaste(browser, server);
   await kitParts(browser, server);
   await frameChoice(browser, server);
+  await dishParts(browser, server);
   await grainSalad(browser, server);
   await myVariation(browser, server);
   await frameTexts(browser, server);

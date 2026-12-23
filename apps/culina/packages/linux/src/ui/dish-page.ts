@@ -239,14 +239,17 @@ export function dishPage(ui: Ui, id: string): Page {
     const amounts = new Gtk.SizeGroup({ mode: Gtk.SizeGroupMode.HORIZONTAL });
     ingredients.add(lists);
     body.append(ingredients);
-    const several = shown.components.length > 1;
+    // One list needs no heading; the pizza's dough and what goes on it do.
+    const several = shown.components.length + (shown.slots.length > 0 ? 1 : 0) > 1;
     // A framework's ingredient parts: lines without a heading, first, as on the web.
     const plain = shown.components.filter((c) => c.plain === true).flatMap((c) => c.lines);
     if (plain.length > 0) lists.append(lineList(ui, plain, amounts));
     for (const component of shown.components) {
       if (component.lines.length === 0 || component.plain === true) continue;
       const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
-      if (several) box.append(text(component.name, 'heading'));
+      // An optional part says so in its heading, as on the web.
+      const optional = component.optional === true ? [s.classics.optional] : [];
+      if (several) box.append(text([component.name, ...optional].join(' · '), 'heading'));
       box.append(lineList(ui, component.lines, amounts));
       lists.append(box);
     }

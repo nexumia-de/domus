@@ -439,7 +439,8 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   [dish characters](dish-characters.md#a-kept-copy-is-judged-like-its-shipped-dish-2026-11-24));
   **Test:** `test/kept-characters.test.ts`); the character chips (without "with meat" and "with fish", which
   the quiet line says); **Portions**; **Ingredients**, a heading per
-  component and "For the dish", each line with its amount for the
+  component and, where something is left for it, "For the dish"
+  ([no part twice](#no-part-twice)), each line with its amount for the
   portions, its note, "optional", the settled mark of a shipped line and
   "Instead" where there are substitutes; for an own dish the role slots
   with Swap ([below](#dishes)); **Method**, every step grouped by the part
@@ -492,7 +493,8 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   amounts came out too large without a word. Parts come in the order the
   notebook keeps components (by name). A component ready in stock still
   lists its lines, and what is below it is not made.
-  **Test:** `test/dish-nested-run.test.ts`, `test/kept-characters.test.ts`. The "For the dish" lines are the slots with their totals.
+  **Test:** `test/dish-nested-run.test.ts`, `test/kept-characters.test.ts`. The "For the dish" lines are the slots with their totals; a component without a total of its own is not repeated there
+  ([no part twice](#no-part-twice)).
   The role slot table below says the same totals again, with the role,
   the amount per portion and Swap.
 - **An own dish's method** lists every step the cook screen cooks, the
@@ -3249,7 +3251,7 @@ view logic is in `src/classics/` (no DOM), the screens in
   copy button, **Copy to my notebook to change it**, which keeps the dish as
   version 1 of an own dish (the end of cooking still says "Keep in my
   notebook"); the characters; a portions stepper, default 2; the ingredient lines per component and
-  for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
+  for the dish ([no part twice](#no-part-twice)); [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,
@@ -3261,6 +3263,22 @@ view logic is in `src/classics/` (no DOM), the screens in
   carries a quiet star (a screen reader hears "amount set by us, see About
   this recipe"), and "About this recipe" says what the star means. The words
   are no longer in the row (useful first); the native app still shows them.
+- <a id="no-part-twice"></a>**No part twice** (issue 142, 2026-12-23; shipped and own dishes, on the
+  dish page, in "Get ready" and "Whole recipe", and in the native app). A slot filled by a component whose
+  lines stand above under its name gets no line under "For the dish" unless the
+  line says more than the name: an amount, "to taste", a note or the
+  settled mark. An own dish whose slot has an amount therefore keeps the
+  line with its total; a kept frame, whose slots have none, does not. "For the
+  dish" is left out when nothing remains (the burrito, the grain salad,
+  every recipe of one component) and holds the plain ingredients where
+  there are some (the pizza's mozzarella). **"optional" is not lost with the line:** it
+  stands beside the component's heading ("Fresh tomato salsa optional"), or on the
+  line of a part listed without a heading, unless another slot or component
+  needs that component. A component that has no lines or is not in the
+  notebook keeps its line, since nothing above names it. One rule for all:
+  `withoutRepeats` (`src/classics/dish-slots.ts`). **Test:**
+  `test/dish-slots.test.ts` (every shipped recipe and frame, own dishes),
+  `e2e/dish-parts.mjs`. Screenshots `screenshots/dish-parts-*`.
 - **What a line shows and what is behind the Source tap.** Running text is
   what helps the cook: the name, the amount, the line's cooking `note`
   ("Boiled potatoes, cut into slices."), "optional" and the settled mark. **A

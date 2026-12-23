@@ -7,6 +7,7 @@ import type { ComponentView, LineView } from '../classics/dish-view';
 import { ticksOf } from '../classics/session';
 import { el } from '../shell/el';
 import { strings } from '../strings';
+import { partHeading } from './classics/recipe';
 import { timeWords } from './cook-time-words';
 
 const t = strings.cooktools;
@@ -37,13 +38,13 @@ const row = (id: string, key: string, line: LineView): HTMLElement => {
 const group = (
   id: string,
   prefix: string,
-  heading: string | undefined,
+  heading: HTMLElement | undefined,
   lines: readonly LineView[],
 ) => {
   const box = el('section', 'cook-ready-group');
-  if (heading !== undefined) box.append(el('h3', undefined, heading));
+  if (heading !== undefined) box.append(heading);
   const list = el('ul', 'recipe-lines cook-ready-list');
-  list.setAttribute('aria-label', heading ?? t.readyTitle);
+  list.setAttribute('aria-label', heading?.textContent ?? t.readyTitle);
   list.append(...lines.map((line, i) => row(id, `${prefix}:${line.key ?? i}`, line)));
   box.append(list);
   return box;
@@ -72,9 +73,11 @@ export const readyScreen = (
   const plain = components.filter((c) => c.plain === true).flatMap((c) => c.lines);
   if (plain.length > 0) box.append(group(id, 'plain', undefined, plain));
   components.forEach((c, i) => {
-    if (c.lines.length > 0 && c.plain !== true) box.append(group(id, `c${i}`, c.name, c.lines));
+    if (c.lines.length > 0 && c.plain !== true)
+      box.append(group(id, `c${i}`, partHeading(c), c.lines));
   });
-  if (slots.length > 0) box.append(group(id, 'slots', strings.classics.dishHeading, slots));
+  if (slots.length > 0)
+    box.append(group(id, 'slots', el('h3', undefined, strings.classics.dishHeading), slots));
   if (box.querySelector('li') === null) box.append(el('p', 'note-quiet', t.readyNone));
   const start = el('button', 'btn primary cook-ready-start', t.readyStart);
   start.type = 'button';
