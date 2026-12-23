@@ -3,7 +3,7 @@
     "source": "Mixtura",
     "holder": "Mixtura contributors",
     "licence": "AGPL-3.0-or-later",
-    "notice": "Acid values of citrus juices read from Penniston et al. (2008) and acid 0 assumed for spirits and simple syrup, written for Drink Builder; each value names its own source on the ingredient (valueSources)."
+    "notice": "Acid values of citrus juices read from Penniston et al. (2008), of pineapple juice from Yusufali et al. (2024, CC BY 4.0), and acid 0 assumed for spirits and simple syrup, written for Drink Builder; each value names its own source on the ingredient (valueSources)."
   },
   "values": [
     {
@@ -59,6 +59,20 @@
           "licence": "AGPL-3.0-or-later",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2637791/",
           "note": "Single measured value cited as a fact, the table is not copied; citric acid by ion chromatography, not titratable acidity, so other acids are not counted (a lower bound). Grapefruit juice: one ready-to-consume juice, 25.0 g/l = 2.50 g per 100 ml; the source has no fresh grapefruit juice."
+        }
+      }
+    },
+    {
+      "id": "pineapple-juice",
+      "property": "acid",
+      "value": 0.57,
+      "evidence": {
+        "status": "secondary",
+        "source": {
+          "name": "Yusufali Z, Follett P, Wall M, et al.: Physiochemical and Sensory Properties of a Turmeric, Ginger, and Pineapple Functional Beverage with Effects of Pulp Content, Foods 13(5):718 (2024), doi:10.3390/foods13050718, PMC10931241, Table 2",
+          "licence": "CC-BY-4.0",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10931241/",
+          "note": "Single measured value cited as a fact, the table is not copied; titratable acidity in % as the paper reports it, the acid it is expressed as is not stated. Juice of a fresh pineapple: 0.57 ± 0.01 %. A second paper has 0.52 % for pasteurised pineapple puree juice (Sun X, Follett PA, Wall MM, et al., Foods 12(12):2323 (2023), doi:10.3390/foods12122323, PMC10297280, Table 1)."
         }
       }
     },

@@ -156,6 +156,12 @@ describe('the seed drinks as the app shows them', () => {
     expect(balance.more[1]?.value).toMatch(/^\d+\.\d g per g$/);
   });
 
+  test('the Pineapple Daiquiri has an acid figure from its two juices (issue 171)', () => {
+    const acid = view('pineapple-daiquiri').balance.figures.find((f) => f.key === 'acid')!;
+    expect(acid).toMatchObject({ known: true, valueText: '0.57 %' });
+    expect(acid.missing).toBeUndefined();
+  });
+
   test('a missing value names only the lines that lack it (issue 101)', () => {
     // Cosmopolitan: vodka and lime juice have an acid value, Cointreau and cranberry juice none;
     // every line has a sugar value.
