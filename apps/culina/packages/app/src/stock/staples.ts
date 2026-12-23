@@ -44,6 +44,16 @@ export const STAPLES: readonly Staple[] = [
   { id: 'fdc-174277' }, // soy sauce
 ];
 
+/**
+ * What a kitchen the app knows nothing of is taken to have, for the shopping list of a dish: the
+ * staples above and the plain oils a dish may name instead of sunflower or olive oil.
+ */
+export const USUAL_IN_KITCHEN: readonly string[] = [
+  ...STAPLES.map((s) => s.id),
+  'fdc-172336', // canola oil
+  'fdc-group-oil-vegetable',
+];
+
 /** The ingredient ids that are staples now: ticked as always there. */
 export const stapleIds = (stock: readonly StockRecord[]): string[] =>
   stock.flatMap((i) => (i.ref.kind === 'ingredient' && i.always === true ? [i.ref.id] : []));

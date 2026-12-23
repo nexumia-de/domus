@@ -16,6 +16,8 @@ import type { CookSource } from '../src/cook/input';
 import { reset } from '../src/notebook/state';
 import { classicListLines, listAmountText } from '../src/shared-list/lines';
 import { shippedContent } from '../make-classics.mjs';
+import { classicLack, lineName, usualIds } from '../src/shared-list/report';
+import { USUAL_IN_KITCHEN } from '../src/stock/staples';
 import { must } from './must';
 
 const catalogueFile = JSON.parse(
@@ -180,6 +182,42 @@ describe('classicListLines on shipped dishes', () => {
     } as unknown as CookSource;
     const flour = lines(asChosen(burrito()), 2, 'en', stock).shown[0];
     expect(flour).toBe('All-purpose flour: 50 g');
+  });
+});
+
+describe('usualIds: what stays unticked while the stock holds nothing', () => {
+  const usualOf = (id: string): string[] => {
+    const classic = asChosen(must(classicOf(id)));
+    const kitchen = {
+      lang: 'en' as const,
+      source: EMPTY,
+      catalogue: catalogueEntries(),
+      today: '2026-12-23',
+    };
+    const ids = usualIds((k) => classicLack({ ...k, classic, portions: 2 }), kitchen);
+    return [...ids].map((i) => lineName(catalogueEntries(), 'en')({ kind: 'ingredient', id: i }));
+  };
+
+  test('every id is in the catalogue', () => {
+    expect(USUAL_IN_KITCHEN.filter((id) => !catalogueEntries().has(id))).toEqual([]);
+  });
+
+  test('the burrito: the staples through their groups and the plain oil; not the lard a substitute would cover', () => {
+    expect(usualOf('burrito')).toEqual([
+      'All-purpose flour',
+      'Baking powder',
+      'Salt',
+      'Garlic',
+      'Canola oil',
+      'Onions',
+      'Cumin seeds',
+      'Dried oregano',
+      'Long-grain white rice, enriched',
+    ]);
+  });
+
+  test('a dish of staples alone: all of them', () => {
+    expect(usualOf('sauce-blanche')).toEqual(['Butter', 'Flour', 'Salt', 'Black pepper']);
   });
 });
 

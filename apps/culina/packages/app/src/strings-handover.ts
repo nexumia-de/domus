@@ -1,20 +1,34 @@
-// Texts of the hand-over on a dish's page: what the stock lacks for the dish, put on the
+// Texts of the hand-over on a dish's page: what the stock lacks for the dish (or, with
+// nothing in stock, what the dish needs), put on the
 // household's shopping list (the sister app, Emptio: "Shopping List"). Plain, no judging word.
 // Several names are passed as one text, "; " between them, "" for none.
 export const handOverStrings = {
-  /** The offer under the ingredients; `n` is at least one. */
-  offer: (n: number): string =>
-    n === 1
-      ? 'The stock lacks 1 ingredient for this.'
-      : `The stock lacks ${n} ingredients for this.`,
-  /** The offer when this page put some of them on the list already: `listed` of `n`. */
-  offerSome: (n: number, listed: number): string =>
-    `The stock lacks ${n} ${n === 1 ? 'ingredient' : 'ingredients'} for this; ${listed} of them on the shopping list as needed now.`,
-  /** Every ingredient that lacks is on the list from this page: no button then. */
-  offerDone: (n: number): string =>
-    n === 1
-      ? 'The 1 ingredient the stock lacks for this is on the shopping list.'
-      : `The ${n} ingredients the stock lacks for this are on the shopping list.`,
+  /** The offer under the ingredients against the stock; `n` is at least one. */
+  lacking: {
+    none: (n: number): string =>
+      n === 1
+        ? 'The stock lacks 1 ingredient for this.'
+        : `The stock lacks ${n} ingredients for this.`,
+    /** This page put some of them on the list already: `listed` of `n`. */
+    some: (n: number, listed: number): string =>
+      `The stock lacks ${n} ${n === 1 ? 'ingredient' : 'ingredients'} for this; ${listed} of them on the shopping list as needed now.`,
+    /** Every ingredient that lacks is on the list from this page: no button then. */
+    done: (n: number): string =>
+      n === 1
+        ? 'The 1 ingredient the stock lacks for this is on the shopping list.'
+        : `The ${n} ingredients the stock lacks for this are on the shopping list.`,
+  },
+  /** The same offer while the stock holds nothing: what the dish needs. */
+  needed: {
+    none: (n: number): string =>
+      n === 1 ? 'This needs 1 ingredient.' : `This needs ${n} ingredients.`,
+    some: (n: number, listed: number): string =>
+      `This needs ${n} ${n === 1 ? 'ingredient' : 'ingredients'}; ${listed} of them on the shopping list as needed now.`,
+    done: (n: number): string =>
+      n === 1
+        ? 'The 1 ingredient this needs is on the shopping list.'
+        : `The ${n} ingredients this needs are on the shopping list.`,
+  },
   offerButton: 'Put on the shopping list',
   /** The confirmation could not be loaded (offline without the app's cache, a failed request). */
   loadProblem: 'This could not be opened. Try again.',
@@ -22,6 +36,10 @@ export const handOverStrings = {
   updated: 'Cook’s Workbench was updated. Reload it to use the shopping list.',
   heading: 'For the shopping list',
   linesLabel: 'What goes on the shopping list',
+  /** Over the ticked lines while the stock holds nothing. */
+  untick: 'Untick what you have.',
+  /** Over the unticked staples while the stock holds nothing. */
+  usualHeading: 'Usually in the kitchen: tick what you need',
   freeHeading: 'Not in the catalogue, no amount',
   /** Before confirming, when the household has more than one space. */
   space: (name: string): string => `Goes on the shopping list of the space “${name}”.`,

@@ -1,0 +1,162 @@
+// From a dish to the shopping list without setting anything up (issue 226, docs/behaviour.md, The
+// offer on a dish's page), at 360 x 720 in English and German on the real shipped files and an
+// empty device: the burrito offers its ingredients, the confirmation has what most kitchens have
+// apart and unticked, what is ticked goes on the list, Undo takes it back, the stock stays empty.
+// Then an own dish (the grain salad saved as a variation) at the portions shown, with the amounts
+// its page shows. Not proved here: a real phone, a screen reader; an own dish with a filling
+// swapped or a batch in stock (test/hand-over-own.test.ts).
+import { check, watch } from './harness.mjs';
+import { layout, listStore, open } from './editor-helpers.mjs';
+import { listEntries } from './hand-over.mjs';
+import { stockItems } from './stock-helpers.mjs';
+
+const TEXT = {
+  en: {
+    locale: 'en-US',
+    needs: (n) => `This needs ${n} ingredients.`,
+    some: (n, k) => `This needs ${n} ingredients; ${k} of them on the shopping list as needed now.`,
+    open: 'Put on the shopping list',
+    untick: 'Untick what you have.',
+    usual: 'Usually in the kitchen: tick what you need',
+    put: (n) => `Put ${n} on the list`,
+    said: (n) => `Put ${n} on the shopping list.`,
+    undo: 'Undo',
+    took: 'Taken off the list: ',
+    salt: 'Salt',
+    oil: 'Canola oil',
+    lard: 'Lard',
+    water: /\bwater\b/i,
+    save: 'Save as my variation',
+    confirm: 'Save',
+    more: 'More portions',
+  },
+  de: {
+    locale: 'de-DE',
+    needs: (n) => `Dafür braucht es ${n} Zutaten.`,
+    some: (n, k) =>
+      `Dafür braucht es ${n} Zutaten, ${k} davon wie jetzt gebraucht auf der Einkaufsliste.`,
+    open: 'Auf die Einkaufsliste',
+    untick: 'Nimm den Haken weg, wo du etwas schon hast.',
+    usual: 'Meist schon in der Küche: hake an, was du brauchst',
+    put: (n) => `${n} auf die Liste setzen`,
+    said: (n) => `${n} auf die Einkaufsliste gesetzt.`,
+    undo: 'Rückgängig',
+    took: 'Von der Liste genommen: ',
+    salt: 'Salz',
+    oil: 'Rapsöl',
+    lard: 'Schweineschmalz',
+    water: /\bwasser\b/i,
+    save: 'Als meine Variante speichern',
+    confirm: 'Speichern',
+    more: 'Mehr Portionen',
+  },
+};
+
+/** The lines of a group: name, amount and whether ticked. */
+const linesOf = (page, selector) =>
+  page.locator(`.handover-confirm ${selector} .handover-line`).evaluateAll((rows) =>
+    rows.map((row) => ({
+      name: row.querySelector('.handover-name')?.textContent ?? '',
+      amount: row.querySelector('.handover-amount')?.textContent ?? '',
+      ticked: row.querySelector('input').checked,
+    })),
+  );
+const ASKED = '.handover-lines:not(.handover-usual):not(.handover-free)';
+const waitText = (page, selector, start) =>
+  page.waitForFunction(
+    ([s, want]) => document.querySelector(s)?.textContent?.startsWith(want),
+    [selector, start],
+  );
+
+/** Opens the offer of the dish on the page, puts what is ticked on the list and takes it back. */
+const handOverOnce = async (page, t, label, dishKey) => {
+  await page.getByRole('button', { name: t.open }).click();
+  await page.locator('.handover-confirm').waitFor();
+  const asked = await linesOf(page, ASKED);
+  const usual = await linesOf(page, '.handover-usual');
+  const total = asked.length + usual.length;
+  check(
+    (await page.locator('.handover-count').innerText()) === t.needs(total),
+    `${label}: with nothing in stock the offer says what the dish needs (${total})`,
+  );
+  check(
+    asked.length > 0 &&
+      asked.every((l) => l.ticked) &&
+      usual.length > 0 &&
+      usual.every((l) => !l.ticked) &&
+      usual.some((l) => l.name === t.salt),
+    `${label}: ticked ${asked.map((l) => l.name).join(', ')}; apart and unticked ${usual.map((l) => l.name).join(', ')}`,
+  );
+  const words = await page.locator('.handover-confirm .handover-group').allInnerTexts();
+  check(
+    words[0] === t.untick && words[1] === t.usual,
+    `${label}: both groups say what to do (${words.join(' | ')})`,
+  );
+  check(
+    ![...asked, ...usual].some((l) => t.water.test(l.name)),
+    `${label}: water is not among the lines`,
+  );
+  await layout(page, `${label}, the confirmation open`);
+  await page.getByRole('button', { name: t.put(asked.length) }).click();
+  await waitText(page, '.handover-said p', t.said(asked.length));
+  const entries = await listEntries(page);
+  check(
+    entries.length === asked.length &&
+      asked.every((l) =>
+        entries.some((e) => e.value.name === l.name && (e.value.amount ?? '') === l.amount),
+      ) &&
+      entries.every((e) => e.value.origins?.some((o) => o.dish === dishKey)),
+    `${label}: the list holds exactly the ticked lines with their amounts, from ${dishKey}`,
+  );
+  check(
+    (await page.locator('.handover-count').innerText()) === t.some(total, asked.length),
+    `${label}: the offer counts them`,
+  );
+  await page.getByRole('button', { name: t.undo }).click();
+  await waitText(page, '.handover-said p', t.took);
+  check((await listEntries(page)).length === 0, `${label}: Undo empties the list again`);
+  return { asked, usual };
+};
+
+export const handOverFresh = async (browser, server) => {
+  for (const lang of ['en', 'de']) {
+    const t = TEXT[lang];
+    const label = `360px ${lang} hand-over, nothing set up`;
+    const context = await browser.newContext({
+      viewport: { width: 360, height: 720 },
+      locale: t.locale,
+      serviceWorkers: 'block',
+    });
+    const problems = watch(context, server.origin);
+    const page = await context.newPage();
+    await open(page, server.origin, 'classic/burrito');
+    await page.locator('.handover-offer').waitFor();
+    const { asked, usual } = await handOverOnce(page, t, `${label}, burrito`, 'shipped:burrito');
+    check(
+      usual.some((l) => l.name === t.oil) && asked.some((l) => l.name === t.lard),
+      `${label}: the plain oil counts as usual, the lard does not (butter is no lard)`,
+    );
+    check((await stockItems(page)).length === 0, `${label}: the stock is still empty`);
+
+    // An own dish: the grain salad kept as a variation, one portion more than it is stored for.
+    await open(page, server.origin, 'classic/grain-salad');
+    await page.getByRole('button', { name: t.save, exact: true }).click();
+    await page
+      .locator('.variation-form')
+      .getByRole('button', { name: t.confirm, exact: true })
+      .click();
+    await page.waitForURL(/#\/dishes\//);
+    await page.locator('.handover-offer').waitFor();
+    await page.getByRole('button', { name: t.more }).click();
+    const [dish] = await listStore(page, 'dishes');
+    const own = await handOverOnce(page, t, `${label}, own dish`, `own:${dish.version.family}`);
+    const shown = await page.locator('.recipe-block').first().innerText();
+    const grams = own.asked.filter((l) => / g$/.test(l.amount));
+    check(
+      grams.length > 0 && grams.every((l) => shown.includes(l.amount)),
+      `${label}: an own dish asks for the grams its page shows (${grams.map((l) => `${l.name} ${l.amount}`).join(', ')})`,
+    );
+    check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
+    await context.close();
+  }
+};
