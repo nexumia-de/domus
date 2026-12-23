@@ -5,6 +5,7 @@
 // "18.3 -> 19.7" always comes with "+1.4". Pure.
 
 import type { BalanceResult, RangeFigure } from '@mixtura/engine';
+import { decimal } from '../../written';
 
 export interface FigureChange {
   /** Value before and after, absent when the figure is unknown. */
@@ -70,7 +71,7 @@ export function swapDelta(before: BalanceResult, after: BalanceResult): SwapDelt
 
 /** `+1.4`, `-0.3` (a true minus sign) or `0.0`: the sign always shown for a change. */
 export function signed(delta: number, decimals: number): string {
-  const text = Math.abs(delta).toFixed(decimals);
+  const text = decimal(Math.abs(delta).toFixed(decimals));
   if (delta > 0) return `+${text}`;
   if (delta < 0) return `−${text}`;
   return text;

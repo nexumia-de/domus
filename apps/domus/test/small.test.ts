@@ -13,11 +13,9 @@ import { parseWebdavAddress, storageWords, validAddress } from '../src/logic/sto
 import {
   LANG_KEY,
   THEME_KEY,
-  parseLangChoice,
   parseTheme,
   readLangChoice,
   readTheme,
-  resolveLang,
   writeLangChoice,
   writeTheme,
 } from '../src/prefs';
@@ -171,13 +169,6 @@ describe('the state of the last cycle', () => {
 });
 
 describe('language and theme', () => {
-  test('the device decides unless chosen', () => {
-    expect(resolveLang('device', ['de-AT', 'en'])).toBe('de');
-    expect(resolveLang('device', ['en-US', 'de'])).toBe('en');
-    expect(resolveLang('device', [])).toBe('en');
-    expect(resolveLang('de', ['en'])).toBe('de');
-    expect(resolveLang('en', ['de'])).toBe('en');
-  });
   test('storage that is missing or throws is no problem', () => {
     expect(readLangChoice(null)).toBe('device');
     expect(writeLangChoice(null, 'de')).toBe(false);
@@ -202,7 +193,6 @@ describe('language and theme', () => {
     expect(writeTheme(store, 'dark')).toBe(true);
     expect(memory.get(THEME_KEY)).toBe('dark');
     expect(parseTheme('x')).toBe('system');
-    expect(parseLangChoice('x')).toBe('device');
     // The only keys: no secret, token or space is ever kept here.
     expect([...memory.keys()].sort()).toEqual([LANG_KEY, THEME_KEY]);
   });

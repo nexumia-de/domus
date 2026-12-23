@@ -6,13 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { deriveClassic, validateClassic } from '@culina/engine';
 import { cookView } from '../src/classics/cook-view';
 import { dishView } from '../src/classics/dish-view';
-import {
-  LANG_KEY,
-  parseLangChoice,
-  readLangChoice,
-  resolveLang,
-  writeLangChoice,
-} from '../src/classics/lang';
+import { LANG_KEY, readLangChoice, writeLangChoice } from '../src/classics/lang';
 import { classicRows, countryChoices, isCountry } from '../src/classics/list-view';
 import { actionFromHash, hashFor, navEntryFor, paramFromHash, routeFromHash } from '../src/router';
 import {
@@ -179,13 +173,7 @@ describe('the steps', () => {
 });
 
 describe('the content language', () => {
-  test('follows the device unless English or German is chosen', () => {
-    expect(resolveLang('device', ['de-AT', 'en'])).toBe('de');
-    expect(resolveLang('device', ['en-GB', 'de'])).toBe('en');
-    expect(resolveLang('device', [])).toBe('en');
-    expect(resolveLang('de', ['en'])).toBe('de');
-    expect(resolveLang('en', ['de'])).toBe('en');
-  });
+  // What the choice means is the host package's rule (packages/host/test/lang.test.ts).
   test('is kept like the theme and survives a missing or throwing store', () => {
     const data = new Map<string, string>();
     const store = {
@@ -196,7 +184,6 @@ describe('the content language', () => {
     expect(writeLangChoice(store, 'de')).toBe(true);
     expect(data.get(LANG_KEY)).toBe('de');
     expect(readLangChoice(store)).toBe('de');
-    expect(parseLangChoice('fr')).toBe('device');
     expect(writeLangChoice(null, 'en')).toBe(false);
     const broken = {
       getItem: () => {

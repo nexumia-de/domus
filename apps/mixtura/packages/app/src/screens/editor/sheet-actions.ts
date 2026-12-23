@@ -4,6 +4,7 @@
 // Back closes it; a replace on a wide screen. What is open is kept in the
 // session; after a reload the parameter alone opens nothing.
 
+import { reasonOf } from '../../error-text';
 import { back, go, replace } from '../../navigation';
 import { formatHash, type Route } from '../../router';
 import { say } from '../../shell/frame';
@@ -150,9 +151,6 @@ export function formUsedIn(ctx: Ctx): number {
   const id = ctx.session.form?.form.id ?? '';
   return usedInCount(ctx.model, id);
 }
-
-const reasonOf = (error: unknown): string =>
-  error instanceof StoreError ? error.message : (error as Error).message;
 
 export async function saveForm(ctx: Ctx): Promise<void> {
   const state = ctx.session.form;

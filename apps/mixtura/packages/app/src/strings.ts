@@ -1,6 +1,10 @@
 // Fixed texts of the shell, from docs/ui-strings.md. Screens add their
-// own strings next to their code; every text is a constant so a later
-// translation finds it in one place per feature.
+// own strings next to their code. English is the canonical set, German is in
+// de/ with the same keys and arguments (test/strings-de.test.ts); which one the
+// app shows is chosen when it starts (lang.ts).
+
+import { stringsDe } from './de/strings-app';
+import { inLang } from './lang';
 
 /** A number without trailing zeros, for parts and ranges. */
 const trim = (n: number): string => String(Math.round(n * 100) / 100);
@@ -29,9 +33,16 @@ const templateBasisEvidence: Record<string, string> = {
 
 const changes = (n: number): string => `${n} ${n === 1 ? 'change' : 'changes'}`;
 
-export const strings = {
+export const stringsEn = {
   appName: 'Drink Builder',
   navLabel: 'Main',
+  /** Names in a sentence: "Gin, Lemon Juice and Syrup", "Gin, Lime and 2 more". */
+  list: {
+    and: (names: string, last: string) => `${names} and ${last}`,
+    more: (names: string, n: number) => `${names} and ${n} more`,
+  },
+  /** Why an amount was not read, by the engine's error code; `message` is the engine's own words. */
+  amountReason: (_code: string, message: string) => message,
   sync: { failedShort: 'Sync failed.', retry: 'Retry' },
   back: 'Back',
   titles: {
@@ -121,6 +132,15 @@ export const strings = {
       migration: 'Your data could not be upgraded and was left as it was',
       quota: 'The device storage is full',
     },
+    /**
+     * Why a write failed, by the kind of the store's error; `message` is the store's own words,
+     * `names` what still uses the thing.
+     */
+    failure: ((_kind, message) => message) as (
+      kind: string,
+      message: string,
+      names: string,
+    ) => string,
     seedTitle: 'Data could not be loaded',
     seedText: 'The built-in data did not load. Nothing you entered is affected.',
     notSaved: 'Not saved',
@@ -142,6 +162,10 @@ export const strings = {
     nothing: 'Nothing to export yet. Seed data is not part of the file.',
     intro: 'Everything you entered goes into one file. Built-in data is not part of it.',
     summary: (counts: string) => `The file has ${counts}.`,
+    mergeCounts: (added: number, replaced: number, skipped: number) =>
+      `add ${added}, replace ${replaced}, skip ${skipped}`,
+    replaceCounts: (added: number, replaced: number, removed: number, kept: number) =>
+      `add ${added}, replace ${replaced}, remove ${removed}, keep ${kept}`,
     mergeHint: (counts: string) =>
       `Merge: ${counts}. Your records stay unless the file has a newer version of a drink.`,
     replaceHint: (counts: string) => `Replace Everything: ${counts}.`,
@@ -320,6 +344,12 @@ export const strings = {
       tagMissingMany: (n: number) => `Missing ${n}`,
       openStock: 'Open Stock',
     },
+    strengthBands: {
+      lt14: 'Under 14 % ABV',
+      '14-22': '14 to 22 % ABV',
+      '22-30': '22 to 30 % ABV',
+      ge30: '30 % ABV and over',
+    },
     strengthHint:
       'Alcohol by volume after dilution; ranges chosen between the usual ranges of the templates, an assumption.',
     strengthUnknown: (n: number) =>
@@ -332,6 +362,10 @@ export const strings = {
         string,
         string
       >,
+      /** The lines of Settings in the hint below. */
+      exactlyNone: 'exactly 0 %',
+      below: (pct: number) => `below ${pct} %`,
+      upTo: (pct: number) => `up to ${pct} %`,
       hint: (without: string, low: string) =>
         `Calculated ABV after dilution, never a legal label. Without alcohol: ${without}. Low ABV: above that and ${low}. Change the lines in Settings.`,
       tally: (none: number, low: number, unknown: number) =>
@@ -364,10 +398,13 @@ export const strings = {
     noData: 'No drinks yet.',
     loadFailedTitle: 'Data could not be loaded',
     loadFailedText: 'The built-in data did not load. Nothing you entered is affected.',
+    /** The technical reason under a failed load, from the store or the engine. */
+    loadDetail: (reason: string) => reason,
     dataInvalid: (reason: string) => `The ingredient data is not usable: ${reason}.`,
     tryAgain: 'Try Again',
   },
   stock: {
+    viewsLabel: 'Stock views',
     summary: (n: number) => `${n} in stock`,
     makeableLine: (makeable: number, one: number) =>
       `${makeable} ${makeable === 1 ? 'drink' : 'drinks'} you can make now, ${one} missing one ingredient`,
@@ -545,6 +582,10 @@ export const strings = {
     noRangeTemplate: 'No usual range for this template',
     noFigure: 'No figure',
     noFigureNamed: (names: string, property: string) => `No figure: ${lacks(names, property)}`,
+    /** Why there is no figure, when no ingredient can be named: the engine's own words. */
+    noFigureReason: (reason: string) => reason,
+    /** The balance could not be computed at all. */
+    failure: (reason: string) => `No figure: ${reason}`.trim(),
     lacks,
     acidNotKnown: 'Acid is not known for these ingredients.',
     empty: 'Add ingredients and a method to see the balance.',
@@ -636,7 +677,7 @@ export const strings = {
       `${days} ${days === 1 ? 'day' : 'days'}, set by ${name}`,
     shelfMissing: (names: string) => `No shelf life stored for ${names}`,
     dilutionBasis: (method: string, pct: number, basis: string) =>
-      `Water is the dilution of ${method}: ${pct} % of the mix (${basis}). One drink is poured from the batch as it is.`,
+      `Water is the dilution of ${method.toLowerCase()}: ${pct} % of the mix (${basis}). One drink is poured from the batch as it is.`,
     atTheGlass: (names: string) => `Poured at the glass, not in the batch: ${names}.`,
     notCounted: (names: string) => `Not in the totals (no volume known): ${names}.`,
     noVolumeLine: 'not in the totals',
@@ -646,3 +687,5 @@ export const strings = {
   },
   placeholder: 'This screen is built in a later step.',
 } as const;
+
+export const strings = inLang(stringsEn, stringsDe);

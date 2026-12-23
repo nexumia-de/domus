@@ -1,4 +1,10 @@
-import { adapterFor, createIdbStore, householdHref } from '@nexumia-de/hospes';
+import {
+  adapterFor,
+  createIdbStore,
+  householdHref,
+  parseLangChoice,
+  resolveLang,
+} from '@nexumia-de/hospes';
 import {
   createHeader,
   createSyncIndicator,
@@ -10,7 +16,7 @@ import {
 import { createApp } from './app';
 import { h } from './dom';
 import { GITHUB_API } from './env';
-import { KEYS, browserPrefs, langChoiceOf, langFor } from './prefs';
+import { KEYS, browserPrefs } from './prefs';
 import { pullToSync } from './pull';
 import { hashFor, parseHash, type Route } from './router';
 import { categoriesScreen } from './screens/categories';
@@ -24,7 +30,10 @@ import { stringsDe } from './strings-de';
 import { registerServiceWorker } from './sw-register';
 
 const prefs = browserPrefs();
-const lang = langFor(langChoiceOf(prefs.get(KEYS.lang)), globalThis.navigator?.languages ?? []);
+const lang = resolveLang(
+  parseLangChoice(prefs.get(KEYS.lang)),
+  globalThis.navigator?.languages ?? [],
+);
 const t = lang === 'de' ? stringsDe : stringsEn;
 document.documentElement.lang = lang;
 document.title = t.appName;

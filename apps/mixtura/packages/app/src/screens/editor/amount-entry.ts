@@ -3,7 +3,18 @@
 // unit selector as the fallback for a bare number (docs/units.md#parsing-grammar).
 // Pure; what is understood is shown under the field by the caller.
 
-import { isEstimatedUnit, parseAmount, toBase, UNITS, type UnitId } from '@mixtura/engine';
+import {
+  isEstimatedUnit,
+  parseAmount,
+  toBase,
+  UNITS,
+  unitText,
+  type AmountError,
+  type UnitId,
+} from '@mixtura/engine';
+import { appLang } from '../../lang';
+import { strings } from '../../strings';
+import { decimal } from '../../written';
 import { amountText } from '../spec/format';
 import { MAX_AMOUNT, MIN_AMOUNT } from '../spec/swap-state';
 import { editorStrings as t } from './strings';
@@ -14,10 +25,10 @@ export interface UnitChoice {
   label: string;
 }
 
-/** Every unit of the table in the order of the table, with its first symbol. */
+/** Every unit of the table in the order of the table, with its first symbol, in German its word. */
 export const UNIT_CHOICES: readonly UnitChoice[] = UNITS.map((u) => ({
   id: u.id,
-  label: u.symbols[0] ?? u.id,
+  label: appLang === 'de' ? unitText(u.id, 1, 'de') : (u.symbols[0] ?? u.id),
 }));
 
 const symbolOf = new Map<string, string>(UNIT_CHOICES.map((u) => [u.id, u.label]));
@@ -28,7 +39,12 @@ export type AmountRead =
   | { ok: true; amount: number; amountMax?: number; unit: string; hint: string }
   | { ok: false; message: string };
 
-const trimNumber = (n: number): string => String(Number(n.toFixed(4)));
+const trimNumber = (n: number): string => decimal(String(Number(n.toFixed(4))));
+
+const refused = (error: AmountError): AmountRead => ({
+  ok: false,
+  message: strings.amountReason(error.code, error.message),
+});
 
 /** The text of a stored amount, in its own unit: `22.5 ml`, `0.75 oz`, `1–2 dash`. */
 export function storedText(line: { amount: number; amountMax?: number; unit: string }): string {
@@ -89,14 +105,14 @@ export function readAmount(
   const typed = text
     .trim()
     .replace(/(\d),(\d)/g, '$1.$2')
-    .replace(/^(?:an?|one)\s+(?=[a-z])/i, '1 ');
+    .replace(/^(?:an?|one|eine?[nmrs]?)\s+(?=\p{L})/iu, '1 ');
   if (typed === '') return { ok: false, message: t.needAmount };
   const range = /^(.+?)\s*[–-]\s*(.+)$/.exec(typed);
   if (range && NUMBER_PART.test(range[1] ?? '') && /^[\d.\s/½¼¾⅓⅔⅛⅜⅝⅞]+$/.test(range[1] ?? '')) {
     const high = one(range[2] as string, fallbackUnit, ounce);
     const low = parseAmount(`${range[1]} ml`, { ounce });
-    if (!high.ok) return { ok: false, message: high.error.message };
-    if (!low.ok) return { ok: false, message: low.error.message };
+    if (!high.ok) return refused(high.error);
+    if (!low.ok) return refused(low.error);
     const [a, b] = [low.value.value, high.value.value];
     if (!(a < b)) return { ok: false, message: t.rangeOrder };
     if (a < MIN_AMOUNT || b > MAX_AMOUNT) {
@@ -111,7 +127,7 @@ export function readAmount(
     };
   }
   const parsed = one(typed, fallbackUnit, ounce);
-  if (!parsed.ok) return { ok: false, message: parsed.error.message };
+  if (!parsed.ok) return refused(parsed.error);
   const { value, unit } = parsed.value;
   if (unit === 'top') return { ok: false, message: t.needAmount };
   if (!(value >= MIN_AMOUNT && value <= MAX_AMOUNT)) {

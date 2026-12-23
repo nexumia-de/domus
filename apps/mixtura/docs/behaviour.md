@@ -203,8 +203,16 @@ Everything else the user did is already saved when it happens.
   The field shows what was understood ("= 22.5 ml") and keeps the entered
   text; an unreadable amount is marked in text under the field, the
   line is not lost.
-- **Language** is English; amounts follow the unit setting and ingredient
-  names are as in the data.
+- **Language** is English or German: Follow device (German when the
+  device's first language is German, else English), English or Deutsch in
+  Settings, kept on the device (`localStorage`, `mixtura.lang`). A change
+  reloads the app. German covers every text of the app, the methods,
+  glasses and the notes of the built-in templates, unit words
+  ([units](units.md#german-words)), the decimal comma and dates
+  (17.11.2026). The names of drinks and ingredients are as in the data
+  (English), and so are the notes of built-in drinks. What a person
+  wrote is never translated. Amounts follow the unit setting; both
+  languages' unit words are read in either.
 
 # Flows
 

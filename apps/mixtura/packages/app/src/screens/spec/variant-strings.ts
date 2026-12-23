@@ -1,6 +1,9 @@
 // Fixed texts of the variant suggestions on the spec screen (#37). They say
 // what changes and never claim the result tastes the same or is balanced.
-export const variantStrings = {
+import { variantStringsDe } from '../../de/strings-variants';
+import { inLang } from '../../lang';
+
+export const variantStringsEn = {
   title: 'Variants',
   intro: (template: string) =>
     `Starting points that follow the ${template} template with another kind of base.`,
@@ -24,3 +27,5 @@ export const variantStrings = {
   editorNote: (name: string) =>
     `Started as ${name}: the base is open for you to choose. The balance shows once it is filled.`,
 };
+
+export const variantStrings = inLang(variantStringsEn, variantStringsDe);

@@ -1,11 +1,18 @@
 // Settings and About (built by #17), with Report a Problem. Choosing a value applies at once.
 
 import { ALCOHOL_PRESETS, type AlcoholPreset } from '@mixtura/engine';
-import { feedbackEn, householdHref } from '@nexumia-de/hospes';
-import { displayEn, displaySettings, openReportDialog, segmented } from '@nexumia-de/hospes/frame';
+import { feedbackDe, feedbackEn, householdHref } from '@nexumia-de/hospes';
+import {
+  displayDe,
+  displayEn,
+  displaySettings,
+  openReportDialog,
+  segmented,
+} from '@nexumia-de/hospes/frame';
 import { type Theme, type Units } from '../../app-state';
 import { type YesNo } from '../../store';
 import { h, icon } from '../../dom';
+import { appLang, readLangChoice, writeLangChoice } from '../../lang';
 import { type Screen, type ScreenContext } from '../../screen';
 import { strings } from '../../strings';
 import { saveShortcuts } from '../../shortcuts-pref';
@@ -106,6 +113,26 @@ function settings(context: ScreenContext): HTMLElement {
     h(
       'div',
       { class: 'card' },
+      // Language and theme: the same control and words in every app (the frame's).
+      displaySettings({
+        texts: appLang === 'de' ? displayDe : displayEn,
+        lang: {
+          current: readLangChoice(),
+          pick: (choice) => {
+            // The texts are chosen when the app starts (lang.ts).
+            const kept = writeLangChoice(choice);
+            if (kept) location.reload();
+            return kept;
+          },
+        },
+        theme: {
+          current: state.theme,
+          pick: (theme: Theme) => {
+            store.set({ theme });
+            return true;
+          },
+        },
+      }),
       choice<Units>('units', s.units, s.unitValues, state.units, (units) => store.set({ units })),
       h('span', { class: 'hint' }, s.unitsHint),
       ...alcoholSettings(context),
@@ -115,17 +142,6 @@ function settings(context: ScreenContext): HTMLElement {
         store.set({ shortcuts });
       }),
       h('span', { class: 'hint' }, s.shortcutsHint),
-      // The theme: the same control and words in every app (the frame's); Mixtura is English only.
-      displaySettings({
-        texts: displayEn,
-        theme: {
-          current: state.theme,
-          pick: (theme: Theme) => {
-            store.set({ theme });
-            return true;
-          },
-        },
-      }),
       h(
         'div',
         { class: 'field' },
@@ -151,6 +167,7 @@ function settings(context: ScreenContext): HTMLElement {
 
 function about(): HTMLElement {
   const a = strings.about;
+  const feedback = appLang === 'de' ? feedbackDe : feedbackEn;
   return h(
     'div',
     { class: 'card' },
@@ -166,13 +183,13 @@ function about(): HTMLElement {
         type: 'button',
         onclick: () =>
           openReportDialog({
-            texts: feedbackEn,
+            texts: feedback,
             appName: strings.appName,
             app: 'Drink Builder',
             version,
           }),
       },
-      feedbackEn.open,
+      feedback.open,
     ),
   );
 }

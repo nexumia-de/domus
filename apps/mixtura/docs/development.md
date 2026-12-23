@@ -117,7 +117,7 @@ off, no request outside the origin, and the update flow with a second
 installed and another Chromium build is, set `MIXTURA_CHROMIUM` to its
 binary (the cloud image has headless shell build 1243:
 `/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`).
-`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). `e2e/run.mjs` lists every script with its sizes and runs them one after another; `--shard=I/N` runs every Nth of them, and a new script goes into its list. CI runs it as the three jobs `mixtura-e2e (1/3)` to `(3/3)` after `npx playwright install --with-deps chromium` (in one job the scripts took over 9 minutes).
+`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/german.mjs` walks every screen in English and German side by side and fails on a text that is the same in both ([German](ui-strings.md#german); `--docs` writes `german-*.png`); `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). `e2e/run.mjs` lists every script with its sizes and runs them one after another; `--shard=I/N` runs every Nth of them, and a new script goes into its list. CI runs it as the three jobs `mixtura-e2e (1/3)` to `(3/3)` after `npx playwright install --with-deps chromium` (in one job the scripts took over 9 minutes).
 
 **Slow-device pass.** Every script takes `--throttle=N` and
 `--slow-frames=MS`; `npm run e2e:slow -w @mixtura/app` (`e2e/run.mjs

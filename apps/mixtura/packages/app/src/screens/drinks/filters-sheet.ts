@@ -116,10 +116,12 @@ function alcoholHint(model: BrowseModel, t: AlcoholThresholds): string {
   const a = strings.browse.alcohol;
   const without =
     t.withoutBound === 'upTo' && t.withoutPct === 0
-      ? 'exactly 0 %'
-      : `${t.withoutBound === 'below' ? 'below' : 'up to'} ${t.withoutPct} %`;
+      ? a.exactlyNone
+      : t.withoutBound === 'below'
+        ? a.below(t.withoutPct)
+        : a.upTo(t.withoutPct);
   const tally = tallyAlcohol(model, model.drinks, t);
-  return `${a.hint(without, `up to ${t.lowPct} %`)} ${a.tally(tally.none, tally.low, tally.unknown)}`;
+  return `${a.hint(without, a.upTo(t.lowPct))} ${a.tally(tally.none, tally.low, tally.unknown)}`;
 }
 
 function chip(label: string, on: boolean, toggle: () => void, disabled = false): HTMLElement {

@@ -70,7 +70,7 @@ file per change.
 - [Screens: own specs](screens-specs.md) - Spec editor, ingredient picker, prepared ingredients, save with note, versions and diff, riffs and family; "As built" sections say what #25, #26 and #27 do.
 - [Screens: stock and settings](screens-stock-settings.md) - Stock, Buy Next, the Spaces sheet (which spaces count, where new entries go, the sync status of each, the link to the Household app), settings with the Household row, export and import, About; the sections "As built" say what #30, #33 and #101 do.
 - [Design](design.md) - Layout rules, colour tokens with computed contrast and the proposed accent, type scale, how balance is drawn, copy rules, open questions and the review checklist.
-- [UI strings](ui-strings.md) - Every fixed text of the app, including empty, error and offline states and the sync status words of a space.
+- [UI strings](ui-strings.md) - Every fixed text of the app in English, including empty, error and offline states and the sync status words of a space; how the German set is made and its words.
 
 # Development
 

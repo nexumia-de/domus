@@ -7,6 +7,7 @@ import { getIngredient, lineRole, type Role } from '@mixtura/engine';
 import { strings } from '../../strings';
 import type { BrowseModel } from '../browse/model';
 import type { BalanceVM, CompactItem } from '../spec/balance-vm';
+import { fixed } from '../spec/format';
 import { compactItems, specVM, templateOf } from '../spec/view-model';
 import type { DraftCheck, LineCheck } from './check';
 import { editorStrings as t } from './strings';
@@ -98,7 +99,7 @@ export function lineRow(
 }
 
 const figure = (value: number | undefined, unit: string, decimals: number): string =>
-  value === undefined ? t.prepared.noFigure : `${value.toFixed(decimals)} ${unit}`;
+  value === undefined ? t.prepared.noFigure : `${fixed(value, decimals)} ${unit}`;
 
 /** How many drinks use a prepared ingredient (any version of any drink). */
 export function usedInCount(model: BrowseModel, ingredientId: string): number {

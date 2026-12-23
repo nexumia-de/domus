@@ -6,6 +6,7 @@ import { summariseRiff } from '@mixtura/engine';
 import type { BrowseModel } from '../browse/model';
 import { balanceVM } from '../spec/balance-vm';
 import { templateOf, compactItems } from '../spec/view-model';
+import { appLang } from '../../lang';
 import { strings } from '../../strings';
 import type { TastingLine } from '../../tasting/state';
 import { diffOf } from './diff-vm';
@@ -40,12 +41,12 @@ export interface VersionsVM {
   statusLog: string[];
 }
 
-/** "17 Nov 2026" in the reader's time zone; empty for a missing or unreadable instant. */
+/** "17 Nov 2026", "17. Nov. 2026" in the reader's time zone; empty for a missing or unreadable instant. */
 export function dateText(instant: string | undefined): string {
   if (!instant) return '';
   const date = new Date(instant);
   if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' });
+  return date.toLocaleDateString(appLang, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function versionsVM(

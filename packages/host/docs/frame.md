@@ -86,7 +86,11 @@ pieces that were the same in every app.
   has two) and the theme of every settings page, with the shared words
   `displayEn` / `displayDe` (Follow device / Light / Dark, Wie das Gerät
   / Hell / Dunkel). The app keeps and applies a value in `pick`, which
-  says whether it was kept; when not, a line says so.
+  says whether it was kept; when not, a line says so. Which language a
+  choice means is `resolveLang(choice, navigator.languages)` of the main
+  entry (`src/lang.ts`): German when chosen or when the device's first
+  language is German, else English; `parseLangChoice` reads a stored
+  value.
 - `openReportDialog({ texts, appName, app, version })`: the Report a
   Problem dialog of the web apps, a modal `<dialog>` with its own
   stylesheet `@nexumia-de/hospes/report-dialog.css`; the token is kept by
@@ -110,7 +114,8 @@ positioned container at the lower edge of its content.
 ## Tested
 
 `test/frame.test.ts` pins `syncDisplay` and `worstStatus`;
-`test/display-texts.test.ts` the words of the theme and the language. The DOM is checked in the apps'
+`test/display-texts.test.ts` the words of the theme and the language;
+`test/lang.test.ts` which language a choice means. The DOM is checked in the apps'
 browser checks (Emptio's: header per page, sync icon, banner with Retry,
 toast in both colour schemes with Undo and its timing; the segmented
 theme and language in Emptio's, Culina's and Household's; the bar and

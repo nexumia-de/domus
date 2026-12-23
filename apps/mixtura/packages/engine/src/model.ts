@@ -18,6 +18,7 @@ export {
   toGrams,
   toMl,
   UNITS,
+  unitText,
   unitValue,
 } from './amounts/index';
 export type * from './amounts/index';

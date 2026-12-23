@@ -5,7 +5,7 @@
 // naming, sharing and removing a space is the Household app's.
 // Docs: docs/screens-stock-settings.md#spaces.
 
-import { toStoreError } from '../store';
+import { reasonOf } from '../error-text';
 import { strings } from '../strings';
 import { say } from '../shell/frame';
 import * as rules from './spaces-rules';
@@ -39,7 +39,7 @@ function commit(context: StockContext, cache: Cache, next: rules.Selection): voi
         known: next.spaces.map((s) => s.id),
       });
     } catch (error) {
-      say(`${strings.data.notSaved}. ${toStoreError(error).message}`);
+      say(`${strings.data.notSaved}. ${reasonOf(error)}`);
       invalidateStock(context.store);
     }
   });

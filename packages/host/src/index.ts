@@ -9,6 +9,9 @@ export {
 } from './webdav-connection';
 export { fileUrl, folderUrls, pathSegments } from './webdav-url';
 
+// The language an app shows (docs/frame.md).
+export { LANG_CHOICES, parseLangChoice, resolveLang, type Lang, type LangChoice } from './lang';
+
 // The GitHub storage and the registry of storage types (docs/github.md).
 export { createGithubAdapter, type GithubOptions } from './github';
 export {
