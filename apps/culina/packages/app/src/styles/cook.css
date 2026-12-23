@@ -1,4 +1,4 @@
-/* Cook (docs/decisions/cook-screen.md): the one list's switch and order, the way to the stock,
+/* Today and Dishes (docs/decisions/useful-first.md): the one list's switch and order, the way to the stock,
    and the finder from one ingredient with its filters and entries. */
 .cook-more-row {
   display: flex;

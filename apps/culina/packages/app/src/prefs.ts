@@ -142,7 +142,7 @@ export const writeCookFilters = (store: KeyValueStore | null, filters: CookFilte
 };
 
 /**
- * The two choices of Cook's one list (docs/decisions/cook-screen.md), kept like the theme: "Only
+ * The two choices of the one list of Dishes (docs/decisions/cook-screen.md), kept like the theme: "Only
  * with what I have" and the order, by name, "Use up first", "Not cooked for long" (`not-cooked`,
  * since 2026-11-24) or "Favourites first" (`favourites`, since 2026-11-27); an older build reads
  * either of the last two as by name. What the user feels like is the one
@@ -210,5 +210,5 @@ export const writeSpaceChoice = (store: KeyValueStore | null, id: string): boole
   }
 };
 
-/** Set once the cook has set up the staples or declined the offer on Cook; the offer is made once. */
+/** Set once the cook has set up the staples or declined the offer on Today; the offer is made once. */
 export const STAPLES_OFFER_KEY = 'culina.staples-offer';

@@ -119,7 +119,7 @@ export const variety = async (browser, server) => {
     // No day kept: the empty state, and nothing that asks for more.
     await go(page, origin, 'variety');
     check(
-      (await page.getByRole('heading', { level: 1 }).innerText()) === t.title &&
+      (await page.getByRole('heading', { level: 1 }).innerText()) === t.notebook &&
         (await page.locator('.variety-empty').innerText()) === t.empty &&
         (await page.locator('.variety-section').count()) === 0,
       `${label}: with no day kept the page says "${t.empty}"`,

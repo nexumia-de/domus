@@ -64,7 +64,7 @@
   margin-bottom: var(--sp-2);
 }
 
-/* Cook's list (issue 102): the search and the Filter button in one row, the active choices as chips
+/* Dishes (issue 102): the search and the Filter button in one row, the active choices as chips
    under it; the button opens the sheet. */
 .dish-list-tools {
   display: flex;
@@ -193,14 +193,14 @@
   font-size: var(--fs-sm);
 }
 
-/* Cook's list by name in groups: frames, then the courses (src/browse/groups.ts). */
+/* The list of Dishes by name in groups: frames, then the courses (src/browse/groups.ts). */
 .dish-group + .dish-group {
   margin-top: var(--sp-3);
 }
 
 .dish-group-heading {
   margin: 0 0 var(--sp-2);
-  /* The size of the app's other group headings (Cook's "From what is there", the Notebook's). */
+  /* The size of the app's other group headings (those of Mine). */
   font-size: var(--fs-md);
 }
 

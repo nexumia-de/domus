@@ -7,7 +7,7 @@ import { currentLang } from '../classics/lang';
 import { techniques } from '../classics/content';
 import { PRACTISE_WITH, type SkillRow } from '../skills/path';
 import { skillPathNow } from '../skills/now';
-import { hashFor } from '../router';
+import { hashFor, NAV_ROUTE } from '../router';
 import { el } from '../shell/el';
 import { pageHead } from '../shell/page-head';
 import { strings } from '../strings';
@@ -28,7 +28,7 @@ export const techniqueList = (note?: string): HTMLElement => {
   const names = new Map(techniques().map((x) => [x.id, pickText(x.name, lang)]));
   pageHead({
     title: t.title,
-    back: { label: strings.notebook.backToMine, href: hashFor('components') },
+    back: { label: strings.notebook.backToMine, href: hashFor(NAV_ROUTE.mine) },
   });
   if (note !== undefined) screen.append(el('p', 'note-quiet', note));
   screen.append(el('p', 'note-quiet', t.listIntro));

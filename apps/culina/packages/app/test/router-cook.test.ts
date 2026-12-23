@@ -67,7 +67,7 @@ test('the navigation has three destinations; every route is shown under one, Set
 
 test('every entry opens a route, and the old routes still parse', () => {
   expect(Object.keys(NAV_ROUTE).sort()).toEqual([...NAV_ENTRIES].sort());
-  expect(hashFor(NAV_ROUTE.mine)).toBe('#/components');
+  expect(hashFor(NAV_ROUTE.mine)).toBe('#/dishes');
   expect(hashFor(NAV_ROUTE.today)).toBe('#/cook');
   expect(hashFor(NAV_ROUTE.dishes)).toBe('#/browse');
   for (const hash of [

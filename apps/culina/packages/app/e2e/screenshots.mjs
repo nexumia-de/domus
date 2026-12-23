@@ -25,6 +25,30 @@ const SAUCE = 'components/example-pan-sauce';
 const SHIPPED = 'components/oeufs-a-la-neige.snow-eggs';
 const shippedListed = (page) => page.locator('.notebook-row-shipped').first().waitFor();
 const ownListed = (page) => page.locator('.notebook-row-own').first().waitFor();
+// My dishes with favourites: two shipped dishes and an own one; on the desktop one of them is open.
+const starredListed = async (page) => {
+  await ownListed(page);
+  const own = (await page.locator('.notebook-row-own').first().getAttribute('href'))
+    .split('/')
+    .pop();
+  for (const [origin, dish] of [
+    ['shipped', 'souffle-parmesan'],
+    ['shipped', 'tacos'],
+    ['own', own],
+  ])
+    await page.evaluate(async (r) => (await globalThis.__culinaStore).store.put('favourites', r), {
+      id: `favourite-${origin}-${dish}`,
+      origin,
+      dish,
+    });
+  await page.reload();
+  await page.locator('.notebook-row-shipped').first().waitFor();
+};
+const starredOpen = async (page) => {
+  await starredListed(page);
+  await page.locator('.notebook-row-shipped').first().click();
+  await page.locator('.classic-card h2').first().waitFor();
+};
 const editorReady = (page) => page.getByLabel('Name', { exact: true }).waitFor();
 const picking = async (page) => {
   await editorReady(page);
@@ -322,6 +346,50 @@ const shots = [
     true,
   ],
   // The Notebook's Dishes: the own dishes in one plain list.
+  [
+    'mine-favourites-360x720-light.png',
+    360,
+    720,
+    'light',
+    'dishes',
+    starredListed,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'dishes',
+    starredListed,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-1280x820-light.png',
+    1280,
+    820,
+    'light',
+    'dishes',
+    starredOpen,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-1280x820-dark.png',
+    1280,
+    820,
+    'dark',
+    'dishes',
+    starredOpen,
+    false,
+    true,
+    '&e2e-store',
+  ],
   ['dishes-list-360x720-light.png', 360, 720, 'light', 'dishes', ownListed, false, true],
   ['dishes-list-1000x700-light.png', 1000, 700, 'light', 'dishes', ownListed, false, true],
   ['component-shipped-360x720-light.png', 360, 720, 'light', SHIPPED, undefined, true, true],

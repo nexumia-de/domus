@@ -135,7 +135,7 @@ export const cookRow = (
 };
 
 /**
- * The words of Cook's order "Use up first" on a dish's row: the item that sets its place, and,
+ * The words of the order "Use up first" on a dish's row: the item that sets its place, and,
  * for a dish that lacks lines (the order is asked at the finder's wide threshold), how many, in
  * the finder's words ("uses the Leek with 1 day left", "lacks 2").
  * @param words - The finder's texts, the app's language by default.

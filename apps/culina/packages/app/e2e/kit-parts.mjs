@@ -1,6 +1,6 @@
 // A sauce is a part, and the Notebook holds what is the user's: in a browser, in German, on the
-// real shipped files and an empty notebook. Cook lists 121 dishes (107 recipes and 14 frames) and no alioli; the Components
-// list has it; the Notebook's Dishes list no shipped dish and say where the shipped ones are.
+// real shipped files and an empty notebook. Dishes lists 121 dishes (107 recipes and 14 frames) and no alioli; the Components
+// list has it; My dishes under Mine lists no shipped dish and says where the shipped ones are.
 // Chromium at 360 px; no real phone.
 import { check, watch } from './harness.mjs';
 import { layout, open } from './editor-helpers.mjs';
@@ -25,7 +25,7 @@ export const kitParts = async (browser, server) => {
           row,
         ),
       ),
-    `${label}: Cook lists 121 dishes (107 recipes and 14 frames) and none of the sauces that are bases (${cook.length})`,
+    `${label}: Dishes lists 121 dishes (107 recipes and 14 frames) and none of the sauces that are bases (${cook.length})`,
   );
   check(
     cook.some((row) => row.includes('Risotto')) && cook.some((row) => row.includes('Tortilla')),
@@ -43,9 +43,9 @@ export const kitParts = async (browser, server) => {
   await empty.waitFor();
   check(
     (await page.locator('.notebook-row-shipped').count()) === 0 &&
-      (await page.getByLabel('Von').count()) === 0 &&
-      (await empty.innerText()).includes('„Kochen“'),
-    `${label}: the Notebook's Dishes list no shipped dish and name Cook as the place for them`,
+      (await page.getByLabel('Von', { exact: true }).count()) === 0 &&
+      (await empty.innerText()).includes('„Gerichte“'),
+    `${label}: My dishes lists no shipped dish and names Dishes as the place for them`,
   );
   await layout(page, label);
   check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);

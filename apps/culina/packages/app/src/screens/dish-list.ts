@@ -1,4 +1,4 @@
-// The one list of every dish, the notebook's and the shipped ones, as Cook shows it
+// The one list of every dish, the notebook's and the shipped ones, as Dishes shows it
 // (docs/decisions/cook-screen.md): one row with the search and the Filter button, the active
 // choices as chips under it (filter-chips.ts), a count line and one row per dish. The button opens a
 // sheet (filter-sheet.ts) with "Only with what I have", the order (by name or "Use up first", kept
@@ -86,7 +86,7 @@ const metaText = ({ meta }: ListRow, useUp: UseUpNow | undefined): string =>
     .filter((part) => part !== undefined)
     .join(' · ');
 
-/** The heading of a group of Cook's list. */
+/** The heading of a group of the list of Dishes. */
 const groupName = (id: GroupId): string => {
   if (id === 'frames') return strings.browse.groupFrames;
   if (id === 'none') return strings.browse.groupNoCourse;
@@ -129,7 +129,7 @@ export interface DishListOptions {
   onFilterChange?: () => void;
 }
 
-/** The orders of Cook's list with their names. */
+/** The orders of the list of Dishes with their names. */
 const orders = (): readonly (readonly [CookList['order'], string])[] => {
   const tc = strings.cook;
   return [
@@ -140,7 +140,7 @@ const orders = (): readonly (readonly [CookList['order'], string])[] => {
   ];
 };
 
-/** The order select of Cook's list: by name, "Use up first", "Not cooked for long" or "Favourites first". */
+/** The order select of the list of Dishes: by name, "Use up first", "Not cooked for long" or "Favourites first". */
 const orderSelect = (list: CookList, onChange: (next: CookList) => void): HTMLSelectElement => {
   const control = el('select', 'field cook-order');
   control.id = nextId('cook-order');

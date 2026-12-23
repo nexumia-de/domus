@@ -541,7 +541,7 @@
 }
 
 /* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
-   star stays near the name. Beside Cook's or the Notebook's list it is the column after the list. */
+   star stays near the name. Beside a list it is the column after the list. */
 .dish-card {
   max-width: var(--content-w);
 }
