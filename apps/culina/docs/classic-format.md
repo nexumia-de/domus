@@ -432,6 +432,35 @@ ingredient); `time` (`s`, `min`, `h`) and `temperature` (`C`, `F`) **as the
 source gives them**, one number or a range with `to`. A word ("moderate oven")
 or another scale goes into the text.
 
+### No amount in a step
+
+Since 2026-12-23 (issue 225). The ingredient list follows the portions and a
+step's text does not: "the 450 ml of water" stood above 225 ml in the list,
+because every dish opens at 2 portions. So a step names no amount, in neither
+language:
+
+- **Leave the number out** where the step can do without it ("Put the rice and
+  the water into a pot"): "You use" shows the scaled amount under the step.
+  Two lines of one ingredient are "the first measure of butter" and "the second
+  measure of butter", in the order of the lines.
+- **A part of a line is a share**: "two thirds of the oil", "keep about a sixth
+  of it back".
+- **What is no line, and the number of pieces, is said per person**: "2 per
+  person", "about 50 ml of their cooking liquid per person", "one of 150 g per
+  person". The size of one piece may stand ("about 60 ml of batter for each
+  pancake").
+- **A pan** is named by how full it gets ("a pan that it fills to three
+  quarters"), not by its litres. A number of pieces, yolks or eggs is an amount
+  too ("the ten egg yolks" are five at 2 portions).
+
+Times, temperatures and lengths stay. `packages/app/step-amounts.mjs` finds the
+rest; `test/step-amounts.test.ts` holds every shipped dish, frame and pack dish
+to it, and `npm run validate:content` says it for one file. A number that is no
+amount ("two forks") is listed in `MARKED_AMOUNTS` there, with the reason. The
+check knows numbers, masses, volumes and spoons; "a ladle of broth" or "a pinch"
+passes, so read for those. The same holds for the `note` of a line, which no
+check reads yet ([issue 233](https://github.com/nexumia-de/domus/issues/233)).
+
 ## What was settled
 
 Where the source is vague, we settle and say so. Every settled thing is an

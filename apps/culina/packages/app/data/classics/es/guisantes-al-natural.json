@@ -208,8 +208,8 @@
         },
         {
           "text": {
-            "en": "At serving, dissolve the two egg yolks in the water and add them.",
-            "de": "Beim Servieren die zwei Eigelb im Wasser auflösen und dazugeben."
+            "en": "At serving, dissolve the egg yolks in the water and add them.",
+            "de": "Beim Servieren die Eigelbe im Wasser auflösen und dazugeben."
           },
           "technique": "thicken-with-egg",
           "uses": ["egg-yolk", "water"]

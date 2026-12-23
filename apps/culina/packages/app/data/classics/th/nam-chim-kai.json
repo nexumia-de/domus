@@ -138,8 +138,8 @@
         },
         {
           "text": {
-            "en": "Put them into a small pot with the vinegar, the 100 ml of water, the sugar and the fish sauce and bring to the boil, stirring, until the sugar has dissolved.",
-            "de": "Mit Essig, den 100 ml Wasser, Zucker und Fischsauce in einen kleinen Topf geben und unter Rühren aufkochen, bis sich der Zucker gelöst hat."
+            "en": "Put them into a small pot with the vinegar, the first measure of water, the sugar and the fish sauce and bring to the boil, stirring, until the sugar has dissolved.",
+            "de": "Mit Essig, der ersten Wassermenge, Zucker und Fischsauce in einen kleinen Topf geben und unter Rühren aufkochen, bis sich der Zucker gelöst hat."
           },
           "action": "heat",
           "uses": ["vinegar", "water", "sugar", "fish-sauce"]
@@ -157,8 +157,8 @@
         },
         {
           "text": {
-            "en": "Stir the cornstarch smooth with the 30 ml of cold water, stir it into the simmering sauce and cook for 1 minute until it is clear and lightly thick; it thickens further as it cools.",
-            "de": "Die Maisstärke mit den 30 ml kaltem Wasser glatt rühren, in die köchelnde Sauce rühren und 1 Minute kochen, bis sie klar und leicht dick ist; beim Abkühlen dickt sie weiter ein."
+            "en": "Stir the cornstarch smooth with the second measure of water (cold), stir it into the simmering sauce and cook for 1 minute until it is clear and lightly thick; it thickens further as it cools.",
+            "de": "Die Maisstärke mit der zweiten Wassermenge (kalt) glatt rühren, in die köchelnde Sauce rühren und 1 Minute kochen, bis sie klar und leicht dick ist; beim Abkühlen dickt sie weiter ein."
           },
           "technique": "thicken-with-starch",
           "uses": ["cornstarch", "water-starch"],

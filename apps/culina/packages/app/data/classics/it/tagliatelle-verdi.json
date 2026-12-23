@@ -120,8 +120,8 @@
         },
         {
           "text": {
-            "en": "Knead the spinach with the two eggs and as much flour as the dough takes, until it is firm.",
-            "de": "Den Spinat mit den zwei Eiern und so viel Mehl kneten, bis der Teig fest ist."
+            "en": "Knead the spinach with the eggs and as much flour as the dough takes, until it is firm.",
+            "de": "Den Spinat mit den Eiern und so viel Mehl kneten, bis der Teig fest ist."
           },
           "technique": "knead",
           "uses": ["spinach", "egg", "flour"]

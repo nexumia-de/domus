@@ -139,16 +139,16 @@
       "steps": [
         {
           "text": {
-            "en": "Separate the whites from the yolks. Beat the whites to a foam, then add a little salt, the sugar and the orange-flower water, and keep beating.",
-            "de": "Eiweiß vom Eigelb trennen. Das Eiweiß zu Schnee schlagen, dann etwas Salz, den Zucker und das Orangenblütenwasser zugeben und weiterschlagen."
+            "en": "Separate the whites from the yolks. Beat the whites to a foam, then add a little salt, the first measure of sugar and a third of the orange-flower water, and keep beating.",
+            "de": "Eiweiß vom Eigelb trennen. Das Eiweiß zu Schnee schlagen, dann etwas Salz, die erste Zuckermenge und ein Drittel des Orangenblütenwassers zugeben und weiterschlagen."
           },
           "technique": "whip-egg-whites",
           "uses": ["egg", "salt", "sugar-whites", "orange-water"]
         },
         {
           "text": {
-            "en": "Reduce a litre of cream by a quarter over low heat, with the lemon peel, 100 g of sugar and two spoonfuls of orange-flower water.",
-            "de": "Einen Liter Sahne bei schwacher Hitze um ein Viertel einkochen, mit der Zitronenschale, 100 g Zucker und zwei Löffeln Orangenblütenwasser."
+            "en": "Reduce the cream by a quarter over low heat, with the lemon peel, the second measure of sugar and the rest of the orange-flower water.",
+            "de": "Die Sahne bei schwacher Hitze um ein Viertel einkochen, mit der Zitronenschale, der zweiten Zuckermenge und dem übrigen Orangenblütenwasser."
           },
           "technique": "reduce",
           "uses": ["cream", "lemon", "sugar-cream", "orange-water"]
@@ -171,8 +171,8 @@
         },
         {
           "text": {
-            "en": "Take the cream off the heat and stir in the four yolks quickly, so that it thickens without curdling.",
-            "de": "Die Sahne vom Herd nehmen und die vier Eigelb rasch einrühren, damit sie dick wird, ohne zu gerinnen."
+            "en": "Take the cream off the heat and stir in the yolks quickly, so that it thickens without curdling.",
+            "de": "Die Sahne vom Herd nehmen und die Eigelbe rasch einrühren, damit sie dick wird, ohne zu gerinnen."
           },
           "technique": "thicken-with-egg",
           "uses": ["yolk", "cream"]

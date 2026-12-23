@@ -213,8 +213,8 @@
         },
         {
           "text": {
-            "en": "Bring it to the boil. As soon as foam rises, add 1.5 decilitres of cold water and skim the foam off with a perforated ladle.",
-            "de": "Zum Kochen bringen. Sobald Schaum aufsteigt, 1,5 Deziliter kaltes Wasser zugeben und den Schaum mit einer Schaumkelle abnehmen."
+            "en": "Bring it to the boil. As soon as foam rises, add the cold water and skim the foam off with a perforated ladle.",
+            "de": "Zum Kochen bringen. Sobald Schaum aufsteigt, das kalte Wasser zugeben und den Schaum mit einer Schaumkelle abnehmen."
           },
           "technique": "skim",
           "uses": ["cold-water"]

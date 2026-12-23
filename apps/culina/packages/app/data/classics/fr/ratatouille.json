@@ -198,8 +198,8 @@
         },
         {
           "text": {
-            "en": "Heat 2 tablespoons of the oil in a large wide pot and fry the aubergine over medium heat for 8 minutes, stirring now and then, until it is golden. Take it out.",
-            "de": "2 Esslöffel des Öls in einem großen, weiten Topf erhitzen und die Aubergine bei mittlerer Hitze 8 Minuten braten, dabei gelegentlich rühren, bis sie goldgelb ist. Herausnehmen."
+            "en": "Heat a little less than half of the oil in a large wide pot and fry the aubergine over medium heat for 8 minutes, stirring now and then, until it is golden. Take it out.",
+            "de": "Etwas weniger als die Hälfte des Öls in einem großen, weiten Topf erhitzen und die Aubergine bei mittlerer Hitze 8 Minuten braten, dabei gelegentlich rühren, bis sie goldgelb ist. Herausnehmen."
           },
           "technique": "pan-fry",
           "uses": ["oil", "aubergine"],
@@ -210,8 +210,8 @@
         },
         {
           "text": {
-            "en": "Add 2 more tablespoons of oil and fry the courgettes for 5 minutes until they are lightly coloured. Take them out as well.",
-            "de": "Weitere 2 Esslöffel Öl zugeben und die Zucchini 5 Minuten braten, bis sie leicht Farbe haben. Ebenfalls herausnehmen."
+            "en": "Add as much oil again and fry the courgettes for 5 minutes until they are lightly coloured. Take them out as well.",
+            "de": "Noch einmal so viel Öl zugeben und die Zucchini 5 Minuten braten, bis sie leicht Farbe haben. Ebenfalls herausnehmen."
           },
           "technique": "pan-fry",
           "uses": ["oil", "courgette"],
@@ -222,8 +222,8 @@
         },
         {
           "text": {
-            "en": "Heat the last tablespoon of oil and cook the onions and the peppers over medium heat for 8 minutes until soft.",
-            "de": "Den letzten Esslöffel Öl erhitzen und Zwiebeln und Paprika bei mittlerer Hitze 8 Minuten weich garen."
+            "en": "Heat the rest of the oil and cook the onions and the peppers over medium heat for 8 minutes until soft.",
+            "de": "Das restliche Öl erhitzen und Zwiebeln und Paprika bei mittlerer Hitze 8 Minuten weich garen."
           },
           "technique": "sweat",
           "uses": ["oil", "onion", "pepper-red", "pepper-green"],

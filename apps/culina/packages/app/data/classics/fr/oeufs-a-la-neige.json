@@ -112,8 +112,8 @@
       "steps": [
         {
           "text": {
-            "en": "Bring the milk to the boil in a pan of two litres.",
-            "de": "Die Milch in einem Topf mit zwei Litern Inhalt zum Kochen bringen."
+            "en": "Bring the milk to the boil in a pan that it fills to half.",
+            "de": "Die Milch in einem Topf, den sie zur Hälfte füllt, zum Kochen bringen."
           },
           "technique": "boil",
           "uses": ["milk"]
@@ -152,8 +152,8 @@
         },
         {
           "text": {
-            "en": "Put six portions of the whites into the boiling milk, each the size of an egg, not touching each other.",
-            "de": "Sechs Portionen Eischnee, je so groß wie ein Ei, in die kochende Milch geben; sie dürfen sich nicht berühren."
+            "en": "Put portions of the whites, each the size of an egg, into the boiling milk, only as many at a time as do not touch each other.",
+            "de": "Den Eischnee in Portionen, je so groß wie ein Ei, in die kochende Milch geben, nur so viele auf einmal, dass sie sich nicht berühren."
           },
           "action": "add",
           "uses": ["egg-white", "sugar-whites"]
@@ -318,8 +318,8 @@
         },
         {
           "text": {
-            "en": "Stir in the 30 g of sugar.",
-            "de": "Die 30 g Zucker einrühren."
+            "en": "Stir in the second measure of sugar.",
+            "de": "Die zweite Zuckermenge einrühren."
           },
           "action": "stir",
           "uses": ["sugar-added"]

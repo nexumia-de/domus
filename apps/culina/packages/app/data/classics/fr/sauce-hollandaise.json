@@ -104,8 +104,8 @@
             "original": "120 grammes de beurre"
           },
           "note": {
-            "en": "Added in portions of 20 g, each one only when the last has melted.",
-            "de": "In Portionen zu 20 g zugegeben, jede erst, wenn die vorige geschmolzen ist."
+            "en": "Added in six equal portions, each one only when the last has melted.",
+            "de": "In sechs gleichen Portionen zugegeben, jede erst, wenn die vorige geschmolzen ist."
           }
         },
         {
@@ -142,8 +142,8 @@
       "steps": [
         {
           "text": {
-            "en": "Reduce the vinegar with the salt and the pepper in a small saucepan until about one coffee spoon of liquid is left.",
-            "de": "Den Essig mit Salz und Pfeffer in einem kleinen Topf einkochen, bis etwa ein Kaffeelöffel Flüssigkeit übrig ist."
+            "en": "Reduce the vinegar with the salt and the pepper in a small saucepan until only a little of the liquid is left.",
+            "de": "Den Essig mit Salz und Pfeffer in einem kleinen Topf einkochen, bis nur noch wenig Flüssigkeit übrig ist."
           },
           "technique": "reduce",
           "uses": ["vinegar", "salt", "pepper"]
@@ -166,8 +166,8 @@
         },
         {
           "text": {
-            "en": "As soon as the yolks begin to set, take the pan off the heat, add 20 g of butter and stir until it has melted.",
-            "de": "Sobald die Eigelbe zu stocken beginnen, den Topf vom Herd nehmen, 20 g Butter zugeben und rühren, bis sie geschmolzen ist."
+            "en": "As soon as the yolks begin to set, take the pan off the heat, add a sixth of the butter and stir until it has melted.",
+            "de": "Sobald die Eigelbe zu stocken beginnen, den Topf vom Herd nehmen, ein Sechstel der Butter zugeben und rühren, bis sie geschmolzen ist."
           },
           "technique": "warm-emulsion",
           "uses": ["butter"]
@@ -181,40 +181,40 @@
         },
         {
           "text": {
-            "en": "Add 20 g of butter and stir until it has melted.",
-            "de": "20 g Butter zugeben und rühren, bis sie geschmolzen ist."
+            "en": "Add another sixth of the butter and stir until it has melted.",
+            "de": "Ein weiteres Sechstel der Butter zugeben und rühren, bis sie geschmolzen ist."
           },
           "action": "add",
           "uses": ["butter"]
         },
         {
           "text": {
-            "en": "Repeat the heating and the adding of 20 g of butter until all 120 g are used.",
-            "de": "Das Erwärmen und Zugeben von je 20 g Butter wiederholen, bis alle 120 g verbraucht sind."
+            "en": "Repeat the heating and the adding of a sixth of the butter each time until all of it is used.",
+            "de": "Das Erwärmen und Zugeben von je einem Sechstel der Butter wiederholen, bis alles verbraucht ist."
           },
           "action": "add",
           "uses": ["butter"]
         },
         {
           "text": {
-            "en": "After the third part of the butter has been mixed in, add a spoon of cold water so that the sauce does not turn.",
-            "de": "Nachdem der dritte Teil der Butter eingerührt ist, einen Löffel kaltes Wasser zugeben, damit die Sauce nicht gerinnt."
+            "en": "After the third part of the butter has been mixed in, add a little cold water so that the sauce does not turn.",
+            "de": "Nachdem der dritte Teil der Butter eingerührt ist, etwas kaltes Wasser zugeben, damit die Sauce nicht gerinnt."
           },
           "action": "add",
           "uses": ["water-finish"]
         },
         {
           "text": {
-            "en": "When all the butter is in, add one more spoon of water so that the sauce is not too firm.",
-            "de": "Wenn alle Butter drin ist, einen weiteren Löffel Wasser zugeben, damit die Sauce nicht zu fest wird."
+            "en": "When all the butter is in, add a little more water so that the sauce is not too firm.",
+            "de": "Wenn alle Butter drin ist, noch etwas Wasser zugeben, damit die Sauce nicht zu fest wird."
           },
           "action": "add",
           "uses": ["water-thin"]
         },
         {
           "text": {
-            "en": "If the sauce still coats the back of the spoon more than 3 mm thick, add a third spoon of cold water.",
-            "de": "Wenn die Sauce den Löffelrücken noch mehr als 3 mm dick überzieht, einen dritten Löffel kaltes Wasser zugeben."
+            "en": "If the sauce still coats the back of the spoon more than 3 mm thick, add a little more cold water.",
+            "de": "Wenn die Sauce den Löffelrücken noch mehr als 3 mm dick überzieht, noch etwas kaltes Wasser zugeben."
           },
           "action": "add",
           "uses": ["water-thin"]

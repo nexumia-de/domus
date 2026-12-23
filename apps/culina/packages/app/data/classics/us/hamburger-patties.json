@@ -82,8 +82,8 @@
       "steps": [
         {
           "text": {
-            "en": "Divide the beef into 4 portions of 150 g and shape each, without kneading, into a patty about 2 cm thick; press a shallow dent into the middle.",
-            "de": "Das Hackfleisch in 4 Portionen von 150 g teilen und jede, ohne zu kneten, zu einem etwa 2 cm dicken Patty formen; in die Mitte eine flache Mulde drücken."
+            "en": "Divide the beef into portions, one of 150 g per person, and shape each, without kneading, into a patty about 2 cm thick; press a shallow dent into the middle.",
+            "de": "Das Hackfleisch in Portionen teilen, eine von 150 g pro Person, und jede, ohne zu kneten, zu einem etwa 2 cm dicken Patty formen; in die Mitte eine flache Mulde drücken."
           },
           "action": "shape",
           "uses": ["beef"]

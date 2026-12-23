@@ -145,8 +145,8 @@
         },
         {
           "text": {
-            "en": "Heat 1 tablespoon of the oil in a frying pan until it is smoking hot. Pour in the potato and egg mixture and shake the pan so it does not stick or burn. Use a smaller frying pan for a thicker omelette.",
-            "de": "Einen Esslöffel des Öls in einer Pfanne sehr heiß werden lassen. Die Kartoffel-Ei-Masse hineingeben und die Pfanne schütteln, damit nichts ansetzt oder anbrennt. Für ein dickeres Omelett eine kleinere Pfanne nehmen."
+            "en": "Heat the oil for the omelette in a frying pan until it is smoking hot. Pour in the potato and egg mixture and shake the pan so it does not stick or burn. Use a smaller frying pan for a thicker omelette.",
+            "de": "Das Öl für das Omelett in einer Pfanne sehr heiß werden lassen. Die Kartoffel-Ei-Masse hineingeben und die Pfanne schütteln, damit nichts ansetzt oder anbrennt. Für ein dickeres Omelett eine kleinere Pfanne nehmen."
           },
           "technique": "pan-fry",
           "uses": ["oil-omelette", "egg", "potato"]

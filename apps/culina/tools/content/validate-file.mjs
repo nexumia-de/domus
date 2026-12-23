@@ -13,6 +13,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { build } from 'esbuild';
 import { compileSchemas } from '../../packages/app/compile-schemas.mjs';
 import { makeClassics } from '../../packages/app/make-classics.mjs';
+import { stepAmountProblems } from '../../packages/app/step-amounts.mjs';
 import { makeSubstitutes } from '../../packages/engine/scripts/make-substitutes.mjs';
 import { makeTechniques } from '../../packages/engine/scripts/make-techniques.mjs';
 
@@ -103,6 +104,7 @@ try {
       ingredientIds: new Set(catalogue.ingredients.map((i) => i.id)),
     };
     for (const f of findings(engine.validateClassic(doc, context))) say(show(f));
+    for (const problem of stepAmountProblems(doc)) say(`step ${problem}`);
     const derived = engine.deriveClassic(doc, { lang: 'en' });
     if (!derived.ok) say(`derive: ${derived.error.code} at ${derived.error.path ?? '-'}`);
     const wanted = engine.wantedLines(doc);
