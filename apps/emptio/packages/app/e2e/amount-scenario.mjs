@@ -2,7 +2,7 @@
 // it can be seen and changed before Add, and the thing joins the one on the list. On a device of
 // its own, so the entries of the other stages stay as they are.
 import { newDevice } from '@nexumia-de/hospes/testing/browser';
-import { ok, openApp, rows, said } from './driver.mjs';
+import { add, ok, openApp, rows, said } from './driver.mjs';
 
 export async function amountStage(run) {
   const { t, server } = run;
@@ -20,7 +20,7 @@ export async function amountStage(run) {
     const form = page.locator('.add-form');
     const name = form.getByLabel(t.list.addLabel, { exact: true });
     const amount = form.getByLabel(t.list.amountLabel, { exact: true });
-    const add = async (toast) => {
+    const addTyped = async (toast) => {
       await name.press('Enter');
       await said(page, toast);
     };
@@ -30,19 +30,19 @@ export async function amountStage(run) {
     await ok(run, 'typed amount: it shows in the amount field before Add', async () => {
       return (await amount.isVisible()) && (await amount.inputValue()) === '2 kg';
     });
-    await add(t.list.added('Potatoes'));
+    await addTyped(t.list.added('Potatoes'));
     await ok(run, 'typed amount: the entry has the name and the amount', async () => {
       return (await entry('Potatoes'))?.amount === '2 kg' && (await amount.inputValue()) === '';
     });
     await name.fill('potatoes');
-    await add(t.list.raised('Potatoes'));
+    await addTyped(t.list.raised('Potatoes'));
     await ok(run, 'typed amount: the same thing without one joins the entry', async () => {
       return (await rows(page)).length === 1;
     });
 
     await name.fill('3x Lemons');
     await amount.fill('4');
-    await add(t.list.added('Lemons'));
+    await addTyped(t.list.added('Lemons'));
     await ok(run, 'typed amount: one changed in the field wins', async () => {
       return (await entry('Lemons'))?.amount === '4';
     });
@@ -50,7 +50,7 @@ export async function amountStage(run) {
     await name.fill('6 Eggs');
     const read = await amount.inputValue();
     await amount.fill('');
-    await add(t.list.added('6 Eggs'));
+    await addTyped(t.list.added('6 Eggs'));
     await ok(run, 'typed amount: clearing it keeps the name as typed', async () => {
       return read === '6' && (await entry('6 Eggs'))?.amount === '';
     });
@@ -58,6 +58,26 @@ export async function amountStage(run) {
     await ok(run, 'typed amount: a number in a name is none', async () => {
       return (await amount.inputValue()) === '';
     });
+
+    // Another tab puts the thing on the list after it was typed here: now the number is an amount.
+    await name.fill('2 Blue pens');
+    const unread = await amount.inputValue();
+    const other = await context.newPage();
+    await openApp(other, server.origin);
+    await add(other, t, 'Blue pens');
+    await other.close();
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('.entry-name')].some((n) => /Blue pens/.test(n.textContent)),
+    );
+    await addTyped(t.list.raised('Blue pens'));
+    await ok(
+      run,
+      'typed amount: it is kept when the thing reached the list meanwhile',
+      async () => {
+        return unread === '' && (await entry('Blue pens'))?.amount === '2';
+      },
+    );
   } finally {
     await context.close();
   }

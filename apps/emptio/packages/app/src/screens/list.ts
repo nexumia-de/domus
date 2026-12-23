@@ -104,8 +104,11 @@ export function listScreen(ctx: Ctx): Screen {
   async function add(what: { name: string; ingredientId?: string }): Promise<void> {
     // Nothing to add is no action: an Undo on the screen stays.
     if (what.name.trim() === '') return;
+    // Read with the name, not from the field: the list may have changed since the last letter, and
+    // a number that left the name then must not be lost.
+    const said = typed().amount ?? '';
     const done = await app.act((deps, spaceId) =>
-      addToList(deps, spaceId, { ...what, priority, amount: amount.value }),
+      addToList(deps, spaceId, { ...what, priority, amount: said }),
     );
     if (done === undefined) return ctx.say(t.failure.write);
     if (done === null) return;
