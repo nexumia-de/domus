@@ -13,7 +13,7 @@ import {
   tickEdit,
   untickEdit,
   type Decision,
-  type StockUndo,
+  type StockUndo as RecordUndo,
   type SyncRecord,
 } from '../shared-stock/edits';
 import type { GoneListing } from '../shared-list/gone';
@@ -28,7 +28,10 @@ import { getIngredient } from './read';
 import { state } from './state';
 import { headOfFamily, versionRecord } from './versions';
 
-export type { StockUndo };
+/** What Undo needs: the record as it was, and the space it was changed in. */
+export interface StockUndo extends RecordUndo {
+  spaceId: string;
+}
 
 /** The key of a thing in the collection: an ingredient's id, a component's family id. */
 export const stockKeyOf = (ref: ComponentRef): string =>
@@ -98,14 +101,18 @@ export const stockName = (item: { ref: ComponentRef }): string | undefined =>
     ? ingredientNameOrUndefined(item.ref.id)
     : headOfFamily('components', item.ref.id)?.name;
 
-/** Runs a decision on the used space; a gone item is `not-found`. */
+/**
+ * Runs a decision on the used space, or on the one named (an Undo, issue 241: the used one may be
+ * another by then); a gone item is `not-found`.
+ */
 const change = async <T>(
   decide: (records: readonly SyncRecord[]) => Decision<T>,
-): Promise<Result<{ outcome: T }>> => {
+  spaceId?: string,
+): Promise<Result<{ outcome: T; spaceId: string }>> => {
   const space = state.stockSpace;
   if (space === undefined) return fail({ code: 'unavailable' });
-  const done = await space.change(decide);
-  if (done.ok) return { ok: true, outcome: done.outcome };
+  const done = await space.change(decide, spaceId === undefined ? {} : { spaceId });
+  if (done.ok) return { ok: true, outcome: done.outcome, spaceId: done.spaceId };
   return fail({ code: done.why === 'gone' ? 'not-found' : 'unavailable' });
 };
 
@@ -122,21 +129,26 @@ export const tick = async (ref: ComponentRef, always = false): Promise<Result> =
   return done.ok ? { ok: true } : done;
 };
 
+/** A change that can be undone: what its Undo needs. */
+const undoable = (done: Result<{ outcome: RecordUndo; spaceId: string }>) =>
+  done.ok ? { ok: true as const, removed: { ...done.outcome, spaceId: done.spaceId } } : done;
+
 /** Unticks: `present: false` for the thing; the result carries what Undo needs. */
 export const untick = async (ref: ComponentRef): Promise<Result<{ removed: StockUndo }>> => {
-  const done = await change((records) => untickEdit(records, stockKeyOf(ref)));
-  return done.ok ? { ok: true, removed: done.outcome } : done;
+  return undoable(await change((records) => untickEdit(records, stockKeyOf(ref))));
 };
 
 /** Removes one item; the last one of a thing unticks it. */
 export const removeStockItem = async (id: string): Promise<Result<{ removed: StockUndo }>> => {
-  const done = await change((records) => removeEdit(records, id));
-  return done.ok ? { ok: true, removed: done.outcome } : done;
+  return undoable(await change((records) => removeEdit(records, id)));
 };
 
-/** Undo of an untick or a removal: Culina's fields as they were, other fields as they are. */
+/**
+ * Undo of an untick or a removal, in the space it was made in: Culina's fields as they were, other
+ * fields as they are.
+ */
 export const restoreStock = async (undo: StockUndo): Promise<Result> => {
-  const done = await change((records) => restoreEdit(records, undo));
+  const done = await change((records) => restoreEdit(records, undo), undo.spaceId);
   return done.ok ? { ok: true } : done;
 };
 
@@ -175,7 +187,8 @@ export const listGoneStaples = (): GoneStaple[] => {
  * "It's gone": the staple goes on the shopping list (nothing is added where an open entry names
  * it already) and then out of the stock, still a staple. The list is written first: a page that
  * closes between the two writes leaves an entry the cook can tick off, never a staple that is out
- * and on no list. When the stock write fails the list is taken back. `undo` takes both back.
+ * and on no list. When the stock write fails the list is taken back. Both writes go to one space,
+ * also when another is chosen between them. `undo` takes both back.
  * The list's rules come in as `listing`, from the module main.js loads on demand.
  */
 export const markGone = async (
@@ -194,16 +207,16 @@ export const markGone = async (
     { now: () => state.now(), newId: () => state.newId() },
   );
   if (!listed.ok) return fail({ code: 'unavailable' });
-  const gone = await change((records) => goneEdit(records, ref.id, state.now()));
+  const gone = await change((records) => goneEdit(records, ref.id, state.now()), listed.spaceId);
   if (!gone.ok) {
     await listing.undo(space, listed.outcome.undo);
     return gone;
   }
-  const { outcome } = gone;
+  const removed = { ...gone.outcome, spaceId: gone.spaceId };
   return {
     ok: true,
     undo: async () => {
-      const back = await restoreStock(outcome);
+      const back = await restoreStock(removed);
       if (!back.ok) return back;
       const unlisted = await listing.undo(space, listed.outcome.undo);
       return unlisted.ok ? { ok: true } : fail({ code: 'unavailable' });
@@ -219,5 +232,5 @@ export const bringStapleBack = async (
   if (!done.ok) return done;
   return done.outcome === undefined
     ? fail({ code: 'not-found' })
-    : { ok: true, removed: done.outcome };
+    : { ok: true, removed: { ...done.outcome, spaceId: done.spaceId } };
 };

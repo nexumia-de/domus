@@ -4,6 +4,7 @@
 import { householdHref } from '@nexumia-de/hospes';
 import { chooseStockSpace, stockSpaces } from '../../notebook';
 import { el } from '../../shell/el';
+import { clearToast } from '../../shell/toast';
 import { strings } from '../../strings';
 import { selectField } from '../fields';
 
@@ -19,7 +20,11 @@ export const stockSpaceSection = (): HTMLElement | undefined => {
       spaces.map((space) => ({ value: space.id, label: space.name })),
       used.id,
     );
-    choice.control.addEventListener('change', () => void chooseStockSpace(choice.control.value));
+    choice.control.addEventListener('change', () => {
+      // An Undo still on the screen is about the space before (issue 241).
+      clearToast();
+      void chooseStockSpace(choice.control.value);
+    });
     box.append(choice.wrap);
   } else {
     box.append(el('p', 'stock-space-name', `${t.spaceLabel} ${used.name}`));
