@@ -21,7 +21,7 @@ export interface Filters {
   makeable?: string;
   /** `none` or `low`: the alcohol class of the engine under the thresholds of Settings. */
   alcohol?: string;
-  /** `draft`, `on-menu` or `retired`: the status the user set; retired drinks show only under this filter. */
+  /** `draft`, `on-menu` or `retired`: the status the user set, which no built-in drink has; retired drinks show only under this filter. */
   status?: string;
   /** A rating of this device's person, `unrated`, or `together` (docs/ratings.md#filter). */
   rating?: string;
@@ -131,6 +131,16 @@ export function matchesFilters(
     if (!band || abv === undefined || !inBand(band, abv)) return false;
   }
   return true;
+}
+
+/** The statuses some drink has, with their number of drinks; empty while the user gave none. */
+export function statusCounts(
+  model: BrowseModel,
+): { id: (typeof STATUS_VALUES)[number]; count: number }[] {
+  return STATUS_VALUES.map((id) => ({
+    id,
+    count: model.allDrinks.filter((d) => d.spec.status === id).length,
+  })).filter(({ count }) => count > 0);
 }
 
 /** The drinks a list starts from: retired ones are in it only when the status filter asks for them. */

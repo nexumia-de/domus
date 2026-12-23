@@ -266,6 +266,15 @@ await page.getByRole('button', { name: 'Filters', exact: true }).click();
 const sheet = page.getByRole('dialog', { name: 'Filters' });
 await sheet.waitFor();
 expect((await hash()).includes('sheet=filters'), 'the sheet is part of the address');
+expect(
+  (await sheet.getByRole('region', { name: 'Method' }).count()) === 1 &&
+    (await sheet.getByRole('region', { name: 'Status' }).count()) === 0,
+  'the built-in drinks alone have no status, so the sheet has no Status group',
+);
+await docShot('filters-built-in');
+await page.emulateMedia({ colorScheme: 'dark' });
+await docShot('filters-built-in-dark');
+await page.emulateMedia({ colorScheme: 'light' });
 await page.getByRole('button', { name: /^Martini \(\d+\)/ }).click();
 await inHash('template=martini');
 expect((await count()) === '112', 'the Martini template filter shows its 112 drinks');
