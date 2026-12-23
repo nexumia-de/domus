@@ -409,7 +409,8 @@ describe('seed and user drinks', () => {
     expect(tags.join('|')).not.toMatch(/Version|Draft/);
   });
   test('a user drink shows its version and status', () => {
-    const tags = specVM(model, spec, 'metric', { origin: 'user' }).tags.map((t) => t.text);
+    const own = { ...spec, status: 'draft' as const };
+    const tags = specVM(model, own, 'metric', { origin: 'user' }).tags.map((t) => t.text);
     expect(tags).toEqual(expect.arrayContaining(['Version 1', 'Draft']));
     expect(tags).not.toContain('Built-in');
   });

@@ -137,7 +137,8 @@ Filters button on desktop. Mock-up: [html](mockups/filters.html),
   bold when on): **Availability** (Can make now, Missing one, Any),
   **Alcohol** (Without alcohol (calculated), Low ABV; the lines are
   chosen in Settings, [as built](#as-built-37-alcohol-filters)), **Template** (the root templates
-  and their variants), **Status** (Draft, On menu, Retired). Sticky
+  and their variants), **Status** (Draft, On menu, Retired; only those some
+  drink has, [as built](#as-built-75)). Sticky
   bottom bar: Clear Filters and **Show N Drinks** (the count updates
   live).
 - **Actions.** Toggle chips; Show N Drinks closes the sheet; back or
@@ -489,6 +490,12 @@ after the WAI-ARIA Authoring Practices.
 - **Status filter.** Already built with #18 (the Status group of the
   filters sheet, the chip "Status: ...", retired drinks only under it);
   the earlier note that it was missing was wrong. Unit-tested now.
+  Since 2026-12-23 ([issue 260](https://github.com/nexumia-de/domus/issues/260)):
+  a built-in drink has no status, so it is in no count and under no status.
+  The group offers only the statuses some drink has and is left out while
+  the user gave none; the hint on retired drinks stands only beside Retired.
+  The seed's records keep `draft` (the schema wants a status); `buildModel`
+  leaves it out while reading, stored records are read as they are.
 - **Arrow keys.** The rows are links with one tab stop (roving tabindex): the
   open drink, else the first row. Arrow Down and Up move focus between the
   rows, from the search field Arrow Down enters the list, Arrow Up from

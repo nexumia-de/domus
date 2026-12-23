@@ -11,7 +11,7 @@ import { strings } from '../../strings';
 import {
   activeFilters,
   RATING_VALUES,
-  STATUS_VALUES,
+  statusCounts,
   withFilter,
   withoutFilters,
   type FilterKey,
@@ -57,6 +57,7 @@ function groups(
   const words = strings.browse.availability;
   const empty = !stock || stock.states.size === 0;
   const n = stock?.counts;
+  const statuses = statusCounts(model);
   return [
     {
       key: 'makeable',
@@ -72,14 +73,12 @@ function groups(
     {
       key: 'status',
       title: strings.browse.groups.status,
-      choices: STATUS_VALUES.map((id) => ({
+      choices: statuses.map(({ id, count }) => ({
         id,
-        label: withCount(
-          strings.spec.status[id],
-          model.allDrinks.filter((d) => d.spec.status === id).length,
-        ),
+        label: withCount(strings.spec.status[id], count),
       })),
-      hint: strings.browse.statusHint,
+      // The hint names the choice Retired, so it stands only beside it.
+      hint: statuses.some(({ id }) => id === 'retired') ? strings.browse.statusHint : undefined,
     },
     {
       key: 'rating',
@@ -148,7 +147,9 @@ export function filtersSheet(
   actions: SheetActions,
 ): HTMLElement {
   const active = activeFilters(filters).length > 0;
-  const groupEls = groups(model, stock, thresholds).map((group) =>
+  // A group without choices is left out: Status, while the user gave no drink one.
+  const shown = groups(model, stock, thresholds).filter((group) => group.choices.length > 0);
+  const groupEls = shown.map((group) =>
     h(
       'section',
       { class: 'sheet-group', 'aria-label': group.title },

@@ -69,7 +69,7 @@ export function versionsVM(
       version: spec.version,
       specId: spec.id,
       date: dateText(spec.updatedAt),
-      status: strings.spec.status[spec.status],
+      status: spec.status ? strings.spec.status[spec.status] : '',
       ...(note && { note }),
       summary: before ? (count === 0 ? vs.noChangesCap : vs.summary(count)) : vs.summaryNone,
       figures,

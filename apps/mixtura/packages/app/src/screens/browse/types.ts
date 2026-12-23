@@ -31,11 +31,12 @@ export interface SpecData {
   garnish?: string;
   notes?: string;
   tags?: string[];
-  status: 'draft' | 'on-menu' | 'retired';
+  /** What the person gave a drink of their own; a built-in drink read by `buildModel` has none. */
+  status?: 'draft' | 'on-menu' | 'retired';
   source?: { name: string; licence: string; url?: string; note?: string };
   createdAt?: string;
   updatedAt?: string;
   /** The user's one line when this version was saved. */
   note?: string;
-  statusLog?: { status: SpecData['status']; at: string }[];
+  statusLog?: { status: NonNullable<SpecData['status']>; at: string }[];
 }

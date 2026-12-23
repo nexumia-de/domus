@@ -207,7 +207,7 @@ newest version and is rewritten when one is saved or restored.
 | `garnish`                            | stored            | no       | Free text.                                                                                                                |
 | `notes`                              | stored            | no       | Free text.                                                                                                                |
 | `tags`                               | stored            | no       | Short keywords, unique.                                                                                                   |
-| `status`                             | stored            | yes      | `draft`, `on-menu` or `retired`.                                                                                          |
+| `status`                             | stored            | yes      | `draft`, `on-menu` or `retired`. A seed spec says `draft`; the app reads it as no status.                                 |
 | `note`                               | stored            | no       | One line the user wrote when saving this version: what changed and why.                                                   |
 | `statusLog`                          | stored            | no       | Every change of status, oldest first; a change of status is not a new version.                                            |
 | `statusLog[].status`                 | stored            | yes      | `draft`, `on-menu` or `retired`.                                                                                          |

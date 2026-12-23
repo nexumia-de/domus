@@ -57,7 +57,8 @@ a vector.
   ingredients.
 - **Options**: `mode` is `strict` (default) or `with-substitutes`;
   `excludeStatuses` (default `['retired']`) leaves out specs by status. All
-  seed specs are `draft`. The recipe of a prepared ingredient is used even
+  seed specs are `draft`; the app hands them over without a status, so
+  leaving out drafts leaves out only the user's own. The recipe of a prepared ingredient is used even
   when its own status is excluded.
 
 ## Rules
