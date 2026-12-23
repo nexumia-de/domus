@@ -2919,11 +2919,14 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   after the others, **Sweet** desserts and baking. A single part with a course
   of its own (burger patties, broth, pizza dough) is never one. Which soups are
   light, which recipes are single parts and which dishes are well known are
-  three short lists by id, a judgement of the project.
+  three short lists by id, a judgement of the project; a kept copy counts as
+  its dish, a [variation](#my-variation) as a dish of its own. **A filter no
+  meal passes** (a cuisine or a character only side dishes have) gives the
+  dishes it keeps, so that the section and its chips never go because of it.
 - **One walk over these dishes** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
   one is in one order. The reasons take turns: proven, new but close, in
   season, well known, quick; then never-cooked dishes ("Not cooked yet"), then
-  dishes cooked before ("Cooked last week"). **Without history** the first
+  dishes cooked before ("Cooked last week") and light soups. **Without history** the first
   three are so one in season, one well-known dish and one under 30 minutes.
   Inside a reason the order is seeded by the day and a cycle counter, and
   spread over the cuisines (round robin). "Not for me" dishes are never in it;
@@ -2931,21 +2934,22 @@ three-row draw described under "Today's ideas" below (its reasons stay).
   shipped dish and its copy are one. The walk wraps into the next cycle (new
   seed) only after every dish was shown; a page that crosses the wrap skips a
   dish it already shows, so two or three dishes never stand twice on one screen.
-- **The first idea of the day is a main course** where there is one (a soup in
-  season comes second), unless a chip or the filter asks for a course.
+- **The first idea of the day is a main course** where one is left that was not
+  cooked lately (a soup in season comes second), unless a chip or the filter
+  asks for a course.
 - **From Monday to Friday the long dishes** (over 60 minutes) come after all
   others, so "Something else" does not bring one until every shorter dish was
   shown; at the weekend they stand among the others. The weekday is that of
   the app's clock (`isWeekday` of `today()`). An own dish has no time and is
-  never held back.
+  never held back; a copy kept from a shipped dish has that dish's time.
 - **The three on the screen differ** (`src/dishes/spread.ts`): any three in a row
   share no food in season and are not twice the same course of the same
-  cuisine, as long as another dish is left (across the wrap this is not
-  looked at).
+  cuisine, as long as another dish is left; a dish cooked before does not come
+  forward for it (across the wrap this is not looked at).
 - **Today** shows the chips, the **main idea** (large card: name, course,
   cuisine and time, one reason line, "Cook this" opening the dish, "Something
   else" stepping one place on at once) and the next two as rows; "Other ideas"
-  steps three. The time is in minutes ("over 60 min"), the reason stands once:
+  steps three. With one idea alone neither button is there. The time is in minutes ("over 60 min"), the reason stands once:
   the word above the name ("In season", "Proven") is gone since 2026-12-23. The
   place is kept until the page closes, reset on a chip change.
 - **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over

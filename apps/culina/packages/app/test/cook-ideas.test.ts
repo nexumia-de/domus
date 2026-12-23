@@ -377,6 +377,41 @@ describe('dinner on a weekday (2026-12-02 is a Wednesday, 2026-12-05 a Saturday)
     }
   });
 
+  test('a filter no meal passes gives the dishes it keeps, not an empty section', () => {
+    const entries = [
+      dish('mint-sauce', { course: 'sauce', cuisine: 'gb' }),
+      dish('mash', { course: 'side', cuisine: 'gb' }),
+      dish('curry', { cuisine: 'th' }),
+    ];
+    const british = todaysIdeas(input({ entries, ...none, filter: { cuisine: 'gb' } }));
+    expect(kinds(british).sort()).toEqual(['new:mash', 'new:mint-sauce']);
+    // Control: where the filter keeps a meal, the meal alone.
+    const pie = dish('pie', { cuisine: 'gb' });
+    const meal = todaysIdeas(
+      input({ entries: [...entries, pie], ...none, filter: { cuisine: 'gb' } }),
+    );
+    expect(kinds(meal)).toEqual(['new:pie']);
+  });
+
+  test('a dish cooked last week waits for the new ones, also where it alone would differ', () => {
+    const entries = [
+      ...['i1', 'i2', 'i3'].map((id) => dish(id, { cuisine: 'it' })),
+      dish('beans', { course: 'soup', cuisine: 'it' }),
+    ];
+    const cooked = new Map([['shipped:beans', WEEK_1]]);
+    expect(kinds(todaysIdeas(input({ entries, cooked })))[3]).toBe('again:beans');
+  });
+
+  test('a light soup comes after the meals among the soups, in season too', () => {
+    const entries = [
+      dish('miso-shiru', { course: 'soup', cuisine: 'jp' }),
+      dish('lentil-soup', { course: 'soup', cuisine: 'tr' }),
+    ];
+    const inSeason = (e: DishEntry): string[] => (e.id === 'miso-shiru' ? ['Spring onions'] : []);
+    const soups = todaysIdeas(input({ entries, ...none, inSeason, cravings: ['soup'] }));
+    expect(kinds(soups)).toEqual(['new:lentil-soup', 'season:miso-shiru']);
+  });
+
   test('no dish is lost when nothing differs', () => {
     const entries = ['l1', 'l2', 'l3'].map((id) => dish(id, { cuisine: 'fr' }));
     const ideas = todaysIdeas(input({ entries, ...none, inSeason: () => ['Leeks'] }));

@@ -43,8 +43,14 @@ export const WELL_KNOWN: ReadonlySet<string> = new Set([
   'tortilla-de-patatas',
 ]);
 
-/** The shipped dish an entry is or was kept from, for the lists above. */
-const shippedId = (e: DishEntry): string | undefined => (e.origin === 'shipped' ? e.id : e.copyOf);
+/**
+ * The shipped dish an entry is or was kept from, for the lists above; none for a variation the cook
+ * saved, a dish of its own (`dishOf`): "My cheeseburger" from the patties is a meal.
+ */
+const shippedId = (e: DishEntry): string | undefined => {
+  if (e.origin === 'shipped') return e.id;
+  return e.basedOn === undefined ? e.copyOf : undefined;
+};
 
 const isIn = (list: ReadonlySet<string>, e: DishEntry): boolean => {
   const id = shippedId(e);

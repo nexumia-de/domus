@@ -1,7 +1,7 @@
 // The order of today's ideas out of their lanes, one lane per reason (docs/behaviour.md, Today's
-// ideas): the lanes take turns, the first idea of all is a main course, and three ideas in a row, which are the three on the screen, share
-// no food in season and are not the same course of the same cuisine, as long as another dish is
-// left. Pure.
+// ideas): the lanes take turns, the first idea of all is a main course, and three ideas in a row,
+// which are the three on the screen, share no food in season and are not the same course of the
+// same cuisine, as long as the lanes have another dish. Pure.
 import type { DishEntry } from '../browse/entry';
 import type { Idea } from './ideas';
 

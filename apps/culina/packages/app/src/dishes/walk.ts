@@ -2,13 +2,14 @@
 // ideas): one deterministic order that never runs out. The reasons that say why this dish today
 // take turns: proven, new but close, in season, well known, quick; then new, then cooked before.
 // Without history the first three are so one in season, one well known and one quick. The first of
-// all is a main course unless a chip or the filter asks for another course. From Monday to Friday the long dishes come after all others. Inside a reason the order is seeded by the day
-// and a cycle counter and spread over the cuisines; ./spread.ts keeps the three on the screen
-// different. Dishes marked "Not for me" are never in it; the dish filter ("Without meat and fish")
-// and the tapped cravings narrow it; when the cravings fit no dish the order is of the nearest (a
-// dish that fits one of them, the most first), flagged. The walk wraps to the next cycle (another
-// seed) only after every dish was shown. Pure: no clock, no `Math.random`; the day comes in as
-// `today`.
+// all is a main course unless a chip or the filter asks for another course. From Monday to Friday
+// the long dishes come after all others. Inside a reason the order is seeded by the day and a cycle
+// counter and spread over the cuisines; ./spread.ts keeps the three on the screen different. A
+// filter no meal passes gives the dishes it keeps. Dishes marked "Not for me" are never in it; the
+// dish filter ("Without meat and fish") and the tapped cravings narrow it; when the cravings fit no
+// dish the order is of the nearest (a dish that fits one of them, the most first), flagged. The walk
+// wraps to the next cycle (another seed) only after every dish was shown. Pure: no clock, no
+// `Math.random`; the day comes in as `today`.
 import { daysBetween } from '@culina/engine';
 import type { Verdict } from '@culina/engine';
 import { likeness } from '../browse/alike';
@@ -56,13 +57,19 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
     ...(filter.course === undefined ? [] : [filter.course]),
   ]);
   // One entry per dish (a shipped dish and its copy are one), the first in the list's order.
-  const seen = new Set<string>();
-  const eligible = entries.filter((e) => {
-    if (!canBeIdea(e, asked) || !matchesFilter(e, filter, input.noShopping)) return false;
-    if (notForMe(e) || seen.has(dishOf(e))) return false;
-    seen.add(dishOf(e));
-    return true;
-  });
+  const eachOnce = (can: (e: DishEntry) => boolean): DishEntry[] => {
+    const seen = new Set<string>();
+    return entries.filter((e) => {
+      if (!can(e) || !matchesFilter(e, filter, input.noShopping)) return false;
+      if (notForMe(e) || seen.has(dishOf(e))) return false;
+      seen.add(dishOf(e));
+      return true;
+    });
+  };
+  // A filter that keeps side dishes or sauces alone (a cuisine, a character) offers those: with no
+  // idea the section would go, its chips with it.
+  const meals = eachOnce((e) => canBeIdea(e, asked));
+  const eligible = meals.length > 0 ? meals : eachOnce(() => true);
   let pool = eligible;
   let nearest = false;
   if (cravings.length > 0) {
@@ -97,7 +104,7 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
   // Where every idea is quick, "quick" says nothing about this one.
   const allQuick = cravings.includes('quick') || filter.quick === true;
   // The rank of a dish and its idea.
-  const ranked: { rank: number; idea: Idea }[] = pool.map((entry) => {
+  const rankOf = (entry: DishEntry): { rank: number; idea: Idea } => {
     const n = ago(entry);
     const names = input.inSeason(entry);
     if (n !== undefined && n >= LONG_AGO_DAYS && (liked(entry) || entry.origin === 'own')) {
@@ -116,14 +123,16 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
     }
     if (names.length > 0) return { rank: 3, idea: { kind: 'season', entry, names: [...names] } };
     if (n === undefined) {
-      // Asked for a soup, the ones that are a meal come first.
-      if (isLightSoup(entry)) return { rank: 7, idea: { kind: 'new', entry } };
-      if (entry.time === 'quick' && !allQuick)
-        return { rank: 5, idea: { kind: 'quick', entry } };
+      if (entry.time === 'quick' && !allQuick) return { rank: 5, idea: { kind: 'quick', entry } };
       if (isWellKnown(entry)) return { rank: 4, idea: { kind: 'known', entry } };
       return { rank: 6, idea: { kind: 'new', entry } };
     }
     return { rank: 7, idea: { kind: 'again', entry, daysAgo: n } };
+  };
+  // Asked for a soup, the ones that are a meal come first, a light one in season too.
+  const ranked = pool.map((entry) => {
+    const r = rankOf(entry);
+    return isLightSoup(entry) && r.idea.kind !== 'proven' ? { ...r, rank: 7 } : r;
   });
 
   // The ideas of one rank: seeded, then spread over the cuisines (round robin).
@@ -156,9 +165,11 @@ const order = (input: IdeasInput, cycle: number): { list: Idea[]; nearest: boole
     for (const top of tops) {
       const mine = ranked.filter((r) => late(r) === long && met(r.idea.entry) === top);
       const [proven = [], own = [], ...others] = [0, 1, 2, 3, 4, 5].map((rank) => lane(mine, rank));
-      // The reasons that say why this dish today take turns; then new, then cooked before.
-      const groups = [[[...proven, ...own], ...others], [lane(mine, 6)], [lane(mine, 7)]];
+      // The reasons that say why this dish today take turns, then new; cooked before comes behind
+      // all of them, also where it alone would differ from the ideas just before.
+      const groups = [[[...proven, ...own], ...others], [lane(mine, 6)]];
       list.push(...spread(groups, list, input.inSeason, leads));
+      list.push(...spread([[lane(mine, 7)]], list, input.inSeason, leads));
     }
   return { list, nearest };
 };

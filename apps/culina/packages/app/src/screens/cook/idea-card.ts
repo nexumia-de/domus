@@ -65,8 +65,11 @@ export const smallIdea = (idea: Idea): HTMLElement => {
   return item;
 };
 
-/** The main idea: the dish, why, and the two actions. */
-export const mainIdea = (idea: Idea, onElse: () => void): HTMLElement => {
+/**
+ * The main idea: the dish, why, and the two actions.
+ * @param onElse - "Something else"; without it (no other dish is left) the button is not there.
+ */
+export const mainIdea = (idea: Idea, onElse?: () => void): HTMLElement => {
   const card = el('article', 'idea-main');
   card.dataset.idea = idea.kind;
   const name = el('h3', 'idea-main-name', idea.entry.name);
@@ -76,11 +79,14 @@ export const mainIdea = (idea: Idea, onElse: () => void): HTMLElement => {
   cook.href = idea.entry.href;
   chooseOption(cook, idea);
   cook.setAttribute('aria-label', `${t.ideaCook}: ${idea.entry.name}`);
-  const other = el('button', 'btn quiet idea-else', t.ideaElse);
-  other.type = 'button';
-  other.setAttribute('aria-label', t.ideaElseLabel);
-  other.addEventListener('click', onElse);
-  actions.append(cook, other);
+  actions.append(cook);
+  if (onElse !== undefined) {
+    const other = el('button', 'btn quiet idea-else', t.ideaElse);
+    other.type = 'button';
+    other.setAttribute('aria-label', t.ideaElseLabel);
+    other.addEventListener('click', onElse);
+    actions.append(other);
+  }
   card.append(name);
   if (meta !== '') card.append(el('p', 'muted idea-meta', meta));
   card.append(el('p', 'idea-reason', reasonOf(idea)), actions);

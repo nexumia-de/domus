@@ -5,7 +5,8 @@
 // ideas; "Other ideas" changes them; a "Not for me" verdict on the close dish keeps it out; the dish
 // filter narrows them and a line says so; with nothing known the section shows
 // one idea in season, one well-known dish and one quick one, the main idea a main course, each
-// with its reason once and its time in minutes.
+// with its reason once and its time in minutes; one idea alone has no "Something else"; a filter that
+// keeps side dishes alone shows those.
 // What it does not prove: a real device's clock (injected), which dish the likeness picks on the
 // real content (only that it is a never cooked dish like the favourite), a screen reader.
 import { check, watch } from './harness.mjs';
@@ -263,6 +264,31 @@ export const cookIdeas = async (browser, server) => {
     const line = (await page.locator('.cook-ideas-filter').innerText()).trim();
     check(line.startsWith(t.filter), `${label}: with a filter a line says "${t.filter}" (${line})`);
     await layout(page, `${label}, Cook with the ideas under a filter`);
+    check(
+      (await page.locator('.idea-else').count()) === 1,
+      `${label}: the main idea has "Something else" while others are left`,
+    );
+
+    // One idea alone (the Thai curry): no button that would show it again.
+    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"cuisine":"th"}'));
+    await go(page, origin);
+    await page.locator('.idea-main').waitFor();
+    const alone = await ideas(page);
+    check(
+      alone.length === 1 &&
+        (await page.locator('.idea-else').count()) === 0 &&
+        (await page.getByRole('button', { name: t.other }).count()) === 0,
+      `${label}: a single idea has no "Something else" and no "${t.other}" (${alone.map((i) => i.name)})`,
+    );
+
+    // A cuisine with side dishes alone: they are the ideas, and the chips stay.
+    await page.evaluate(() => localStorage.setItem('culina.dishes', '{"cuisine":"gb"}'));
+    await go(page, origin);
+    await page.locator('.idea-main').waitFor();
+    check(
+      (await ideas(page)).length > 0 && (await page.locator('.craving-chips').isVisible()),
+      `${label}: a filter no meal passes still shows ideas and the chips`,
+    );
 
     check(problems.length === 0, `${label}: no console or network problems ${problems.join('; ')}`);
     await context.close();

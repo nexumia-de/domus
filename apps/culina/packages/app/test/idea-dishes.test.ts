@@ -5,11 +5,19 @@
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { dishEntries } from '../src/browse/entries';
 import type { DishEntry } from '../src/browse/entry';
+import { keepDishFilter, offeredBy } from '../src/browse/filter';
 import { resetCatalogue } from '../src/catalogue/load';
 import { classicOf, loadContent, resetContent } from '../src/classics/content';
 import { loadNames } from '../src/classics/names';
-import { canBeIdea, LIGHT_SOUPS, SINGLE_PARTS, WELL_KNOWN } from '../src/dishes/idea-dishes';
+import {
+  canBeIdea,
+  isWellKnown,
+  LIGHT_SOUPS,
+  SINGLE_PARTS,
+  WELL_KNOWN,
+} from '../src/dishes/idea-dishes';
 import { isWeekday, type Idea } from '../src/dishes/ideas';
 import { startNotebook } from '../src/notebook';
 import { reset } from '../src/notebook/state';
@@ -96,6 +104,13 @@ describe('what can be an idea', () => {
     const patties = dish({ copyOf: 'hamburger-patties', course: 'main' });
     expect(canBeIdea(patties, new Set(['main']))).toBe(false);
   });
+
+  test('a variation the cook saved is a dish of its own, in none of the lists', () => {
+    const from = (id: string): DishEntry => dish({ copyOf: id, basedOn: id, course: 'main' });
+    expect(canBeIdea(from('hamburger-patties'), none)).toBe(true);
+    expect(isWellKnown(from('tacos'))).toBe(false);
+    expect(isWellKnown(dish({ copyOf: 'tacos', course: 'main' }))).toBe(true);
+  });
 });
 
 describe('a new cook, through a year', () => {
@@ -120,6 +135,26 @@ describe('a new cook, through a year', () => {
     }
   });
 
+  test('every cuisine and character of the filter gives an idea, though no meal has it', async () => {
+    await on('2026-12-23');
+    const { cuisines, characters } = offeredBy(dishEntries(), {
+      characters: [],
+      courses: [],
+      cuisines: [],
+    });
+    try {
+      for (const filter of [
+        ...cuisines.map((cuisine) => ({ cuisine })),
+        ...characters.map((character) => ({ character })),
+      ]) {
+        keepDishFilter(filter);
+        expect(ideasNow(0, 3, []).ideas.length, JSON.stringify(filter)).toBeGreaterThan(0);
+      }
+    } finally {
+      keepDishFilter({});
+    }
+  });
+
   test('Quick offers main courses, each under 30 minutes', async () => {
     for (const day of ['2026-12-23', '2026-12-26', '2026-06-10']) {
       const quick = await on(day, 99, ['quick']);
@@ -134,8 +169,12 @@ describe('a new cook, through a year', () => {
     const sweet = await on('2026-12-23', 99, ['sweet']);
     expect(sweet.length).toBeGreaterThan(3);
     expect(sweet.every((i) => ['dessert', 'baking'].includes(i.entry.course ?? ''))).toBe(true);
-    const soups = (await on('2026-12-23', 99, ['soup'])).map((i) => i.entry.id);
-    expect(LIGHT_SOUPS.has(soups[0] ?? '')).toBe(false);
-    expect(soups).toContain('miso-shiru');
+    // In June spring onions and parsley put two of the light ones in season.
+    for (const day of ['2026-12-23', '2026-06-10', '2026-08-10']) {
+      const soups = (await on(day, 99, ['soup'])).map((i) => i.entry);
+      const short = soups.filter((e) => e.time !== 'long').map((e) => LIGHT_SOUPS.has(e.id));
+      expect(short, `${day} ${soups.map((e) => e.id).join()}`).toEqual([...short].sort());
+      expect(short.filter(Boolean)).toHaveLength(LIGHT_SOUPS.size);
+    }
   });
 });
