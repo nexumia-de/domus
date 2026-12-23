@@ -394,6 +394,16 @@
         "basis": "Fresh peppermint is added at the end like the herbs of the role garnish; judgement."
       },
       {
+        "id": "fdc-169997",
+        "role": "finish",
+        "basis": "Coriander leaves are added at the end like the herbs of the role garnish (USDA files them under Vegetables); judgement."
+      },
+      {
+        "id": "fdc-168156",
+        "role": "sauce",
+        "basis": "Lime juice is the acid of a sauce, like lemon juice (USDA files it under Fruits); judgement."
+      },
+      {
         "id": "fdc-group-alcoholic-beverage",
         "role": "sauce",
         "basis": "Wine, beer and spirits are what a sauce is deglazed with; judgement."

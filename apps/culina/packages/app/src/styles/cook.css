@@ -222,6 +222,15 @@
   font-size: var(--fs-md);
 }
 
+.cooking-one-list {
+  margin-bottom: var(--sp-2);
+}
+
+/* A group by role (issue 210): the fold's line is the heading of its rows. */
+.cooking-group {
+  margin-bottom: var(--sp-3);
+}
+
 .cooking-more {
   margin-top: var(--sp-3);
 }
