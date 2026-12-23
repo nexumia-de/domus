@@ -1,0 +1,279 @@
+{
+  "id": "parse-accepted-german",
+  "description": "The German unit words of units.json, read whatever language the app shows; a space before a word is required, TL, EL and BL may follow the number",
+  "kind": "parse",
+  "cases": [
+    {
+      "name": "2 Barlöffel",
+      "input": {
+        "text": "2 Barlöffel"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "barspoon"
+      }
+    },
+    {
+      "name": "2 BL",
+      "input": {
+        "text": "2 BL"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "barspoon"
+      }
+    },
+    {
+      "name": "2TL",
+      "input": {
+        "text": "2TL"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "tsp"
+      }
+    },
+    {
+      "name": "1 EL",
+      "input": {
+        "text": "1 EL"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "name": "3 Tropfen",
+      "input": {
+        "text": "3 Tropfen"
+      },
+      "expected": {
+        "value": 3,
+        "unit": "drop"
+      }
+    },
+    {
+      "name": "2 Dashes",
+      "input": {
+        "text": "2 Dashes"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "dash"
+      }
+    },
+    {
+      "name": "2 Spritzer",
+      "input": {
+        "text": "2 Spritzer"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "dash"
+      }
+    },
+    {
+      "name": "1 Schuss",
+      "input": {
+        "text": "1 Schuss"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "splash"
+      }
+    },
+    {
+      "name": "8 Blätter",
+      "input": {
+        "text": "8 Blätter"
+      },
+      "expected": {
+        "value": 8,
+        "unit": "leaf"
+      }
+    },
+    {
+      "name": "1 Blatt",
+      "input": {
+        "text": "1 Blatt"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "leaf"
+      }
+    },
+    {
+      "name": "1 ganzes",
+      "input": {
+        "text": "1 ganzes"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "whole"
+      }
+    },
+    {
+      "name": "2 ganze",
+      "input": {
+        "text": "2 ganze"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "whole"
+      }
+    },
+    {
+      "name": "½ Scheibe",
+      "input": {
+        "text": "½ Scheibe"
+      },
+      "expected": {
+        "value": 0.5,
+        "unit": "slice"
+      }
+    },
+    {
+      "name": "1 Zweig",
+      "input": {
+        "text": "1 Zweig"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "sprig"
+      }
+    },
+    {
+      "name": "2 Spalten",
+      "input": {
+        "text": "2 Spalten"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "wedge"
+      }
+    },
+    {
+      "name": "1 Stück",
+      "input": {
+        "text": "1 Stück"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "piece"
+      }
+    },
+    {
+      "name": "1 Prise",
+      "input": {
+        "text": "1 Prise"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "pinch"
+      }
+    },
+    {
+      "name": "2 Würfel",
+      "input": {
+        "text": "2 Würfel"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "cube"
+      }
+    },
+    {
+      "name": "1 Zeste",
+      "input": {
+        "text": "1 Zeste"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "peel"
+      }
+    },
+    {
+      "name": "2 Stängel",
+      "input": {
+        "text": "2 Stängel"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "stalk"
+      }
+    },
+    {
+      "name": "1 Kugel",
+      "input": {
+        "text": "1 Kugel"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "scoop"
+      }
+    },
+    {
+      "name": "3 Brocken",
+      "input": {
+        "text": "3 Brocken"
+      },
+      "expected": {
+        "value": 3,
+        "unit": "chunk"
+      }
+    },
+    {
+      "name": "1 Eigelb",
+      "input": {
+        "text": "1 Eigelb"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "yolk"
+      }
+    },
+    {
+      "name": "1 Stange",
+      "input": {
+        "text": "1 Stange"
+      },
+      "expected": {
+        "value": 1,
+        "unit": "stick"
+      }
+    },
+    {
+      "name": "3 Bohnen",
+      "input": {
+        "text": "3 Bohnen"
+      },
+      "expected": {
+        "value": 3,
+        "unit": "bean"
+      }
+    },
+    {
+      "name": "2 Kapseln",
+      "input": {
+        "text": "2 Kapseln"
+      },
+      "expected": {
+        "value": 2,
+        "unit": "capsule"
+      }
+    },
+    {
+      "name": "22,5 ml",
+      "input": {
+        "text": "22,5 ml"
+      },
+      "expected": {
+        "value": 22.5,
+        "unit": "ml"
+      }
+    }
+  ],
+  "tolerance": 1e-9,
+  "source": "docs/units.md, German words (own wording)"
+}

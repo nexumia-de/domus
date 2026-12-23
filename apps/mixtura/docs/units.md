@@ -241,6 +241,30 @@ Rejected:
 | `1e2 ml`     | exponent                |
 | `45`         | no unit                 |
 
+# German words
+
+The web app in German shows and reads German unit words; `parseAmount`
+reads both languages always, so a draft written in one is read in the
+other. A stored amount keeps its unit id. The words are this project's own
+choice, **not from a source**; "Dash" is the word German bars use, and
+"Spritzer" is read as one.
+
+| Id               | Shown                                | Also read            |
+| ---------------- | ------------------------------------ | -------------------- |
+| `tsp`, `tbsp`    | TL, EL                               | Teelöffel, Esslöffel |
+| `barspoon`       | Barlöffel                            | BL                   |
+| `dash`, `drop`   | Dash / Dashes, Tropfen               | Spritzer (a dash)    |
+| `splash`, `top`  | Schuss, auffüllen                    |                      |
+| `whole`          | ganz / ganze                         | ganzer, ganzes       |
+| `slice`, `wedge` | Scheibe / Scheiben, Spalte / Spalten |                      |
+| `leaf`, `sprig`  | Blatt / Blätter, Zweig / Zweige      |                      |
+| `piece`, `chunk` | Stück, Brocken                       | Stücke               |
+| `pinch`, `cube`  | Prise / Prisen, Würfel               |                      |
+| `peel`, `stalk`  | Zeste / Zesten, Stängel              |                      |
+| `scoop`, `yolk`  | Kugel / Kugeln, Eigelb / Eigelbe     |                      |
+| `stick`, `bean`  | Stange / Stangen, Bohne / Bohnen     |                      |
+| `capsule`        | Kapsel / Kapseln                     |                      |
+
 # Display and rounding
 
 Stored amounts are never changed by display. A setting "show amounts in:

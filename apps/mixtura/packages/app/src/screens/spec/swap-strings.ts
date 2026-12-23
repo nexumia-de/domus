@@ -1,7 +1,10 @@
 // Texts of Try a Swap (docs/ui-strings.md, "Swap mode"). Like the other
 // strings they are constants so a later translation finds them in one place.
 
-export const swapStrings = {
+import { swapStringsDe } from '../../de/strings-swap';
+import { inLang } from '../../lang';
+
+export const swapStringsEn = {
   banner: 'Trying a swap. Nothing is saved.',
   bannerEmpty: 'Trying a swap. Change a line to see the numbers.',
   bannerCount: (n: number) =>
@@ -19,6 +22,8 @@ export const swapStrings = {
   understood: (text: string) => `= ${text}`,
   notUnderstood: (text: string, reason: string) =>
     `Not understood: ${text}. ${reason} Try 45 ml, 1½ oz or 2 dashes.`,
+  notPoured: 'Not an amount to pour.',
+  amountRange: (min: number, max: number) => `Enter an amount from ${min} up to ${max}.`,
   topNote: 'A top has no amount here. Add its volume on the line.',
   ingredient: 'Ingredient',
   now: (name: string) => `Now: ${name}`,
@@ -52,3 +57,5 @@ export const swapStrings = {
   templateNone: (was: string) => `Now matches no template. Before: ${was}.`,
   tryAria: 'Try a swap on this drink',
 } as const;
+
+export const swapStrings = inLang(swapStringsEn, swapStringsDe);

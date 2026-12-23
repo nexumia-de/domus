@@ -5,6 +5,7 @@
 import { ancestors, type IngredientTree } from '@mixtura/engine';
 import { normalise } from '../browse/normalise';
 import type { Ingredient, Role } from '../browse/types';
+import { decimal } from '../../written';
 import { editorStrings as t } from './strings';
 
 export interface IngredientForm {
@@ -42,9 +43,9 @@ export function formOf(ingredient: Ingredient): IngredientForm {
     name: ingredient.name,
     parentId: ingredient.parentId ?? '',
     role: ingredient.role ?? '',
-    abv: ingredient.abv === undefined ? '' : String(ingredient.abv),
-    sugar: ingredient.sugar === undefined ? '' : String(ingredient.sugar),
-    acid: ingredient.acid === undefined ? '' : String(ingredient.acid),
+    abv: ingredient.abv === undefined ? '' : decimal(String(ingredient.abv)),
+    sugar: ingredient.sugar === undefined ? '' : decimal(String(ingredient.sugar)),
+    acid: ingredient.acid === undefined ? '' : decimal(String(ingredient.acid)),
   };
 }
 

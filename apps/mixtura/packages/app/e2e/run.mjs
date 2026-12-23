@@ -36,6 +36,7 @@ const SCRIPTS = [
   ['substitutes', BOTH],
   ['save-interrupt', BOTH],
   ['alcohol', BOTH],
+  ['german', BOTH],
   ['a11y', BOTH],
   ['reflow', OWN],
   ['template-page', OWN],

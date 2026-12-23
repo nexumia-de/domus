@@ -5,7 +5,20 @@ import { fail, ok } from './types';
 import type { Amount, Result, UnitId } from './types';
 
 /** Symbols that may follow a number without a space (`1.5oz`); the rest are words. */
-const ABBREVIATIONS = new Set(['ml', 'cl', 'oz', 'fl oz', 'fl. oz.', 'tsp', 'tbsp', 'bsp', 'g']);
+const ABBREVIATIONS = new Set([
+  'ml',
+  'cl',
+  'oz',
+  'fl oz',
+  'fl. oz.',
+  'tsp',
+  'tbsp',
+  'bsp',
+  'g',
+  'tl',
+  'el',
+  'bl',
+]);
 
 const SYMBOLS = new Map<string, UnitId>(
   UNITS.flatMap((u) => u.symbols.map((s) => [s.toLowerCase(), u.id] as const)),

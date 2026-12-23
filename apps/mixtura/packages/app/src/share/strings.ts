@@ -1,9 +1,12 @@
 // Texts of sharing one drink by link: the sheet on the spec screen and the
 // screen that opens a link (docs/ui-strings.md, "Share a drink").
 
+import { shareStringsDe } from '../de/strings-share';
+import { inLang } from '../lang';
+
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
-export const shareStrings = {
+export const shareStringsEn = {
   // The sheet on the spec screen
   button: 'Share',
   buttonAria: (name: string) => `Share ${name} by link`,
@@ -65,3 +68,5 @@ export const shareStrings = {
     },
   },
 } as const;
+
+export const shareStrings = inLang(shareStringsEn, shareStringsDe);

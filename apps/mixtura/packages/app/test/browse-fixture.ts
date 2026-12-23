@@ -4,7 +4,7 @@ import { ROOT_TEMPLATES } from '@mixtura/engine';
 import { assembleSeed } from '../seed-assemble.mjs';
 import { buildModel, type BrowseModel, type ModelInput } from '../src/screens/browse/model';
 import type { Ingredient, SpecData, Template } from '../src/screens/browse/types';
-import { parseSeed } from '../src/store';
+import { parseSeed, type Seed } from '../src/store';
 
 const ing = (id: string, name: string, extra: Partial<Ingredient> = {}): Ingredient => ({
   id,
@@ -149,9 +149,9 @@ export function fixtureModel(): BrowseModel {
   return built.model;
 }
 
-/** The seed the build ships, as the browse model. */
-export function seedModel(): BrowseModel {
-  const seed = parseSeed(JSON.parse(JSON.stringify(assembleSeed())));
+/** The seed the build ships, as the browse model; `change` puts other words over it (de/seed.ts). */
+export function seedModel(change: (seed: Seed) => Seed = (seed) => seed): BrowseModel {
+  const seed = change(parseSeed(JSON.parse(JSON.stringify(assembleSeed()))));
   const built = buildModel({
     ingredients: seed.ingredients,
     templates: seed.templates.map((value) => ({

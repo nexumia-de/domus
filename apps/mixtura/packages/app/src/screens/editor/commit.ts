@@ -3,6 +3,7 @@
 // screen already shows the new data. A refusal or a failure keeps everything
 // on screen and says why in words (docs/screens-specs.md#spec-editor).
 
+import { reasonOf } from '../../error-text';
 import { back, replace } from '../../navigation';
 import { say } from '../../shell/frame';
 import {
@@ -21,9 +22,6 @@ import { newestOfLineage } from './newest';
 import { riffNote, saveDraft, versionSaver } from './save';
 import { editorStrings as t } from './strings';
 import { bump, changed, dirty, dropSession, draftKeyOf, keepBeforeSave, type Ctx } from './session';
-
-const reasonOf = (error: unknown): string =>
-  error instanceof StoreError ? error.message : (error as Error).message;
 
 const specAddress = (lineage: string): string => `#/drinks/${encodeURIComponent(lineage)}`;
 
@@ -106,7 +104,7 @@ export async function save(ctx: Ctx, confirmed = false): Promise<void> {
       saved.outcome === 'version'
         ? t.savedVersion(saved.name, saved.version)
         : saved.outcome === 'status'
-          ? t.statusSaved(saved.name, t.statusValues[saved.status].toLowerCase())
+          ? t.statusSaved(saved.name, t.statusValues[saved.status])
           : saved.outcome === 'nothing'
             ? t.nothingToSave
             : t.saved(saved.name),

@@ -23,6 +23,9 @@ import { STOCK_COLLECTION } from './stock/source';
 import { invalidateStock } from './stock/state';
 import { GITHUB_API } from './env';
 import { type Store } from './state';
+import { seedInGerman } from './de/seed';
+import { reasonOf } from './error-text';
+import { appLang } from './lang';
 import { strings } from './strings';
 import { nowInstant } from './today';
 import {
@@ -105,7 +108,7 @@ export function connect(app: Store<AppState>): Connection {
         (error: unknown) =>
           patch({
             [key]: previous[key],
-            saveError: toStoreError(error).message,
+            saveError: reasonOf(error),
           } as Partial<AppState>),
       );
     }
@@ -117,7 +120,8 @@ export function connect(app: Store<AppState>): Connection {
     local = null;
 
     try {
-      seed = await loadSeed();
+      const loaded = await loadSeed();
+      seed = appLang === 'de' ? seedInGerman(loaded) : loaded;
       patch({ seed: { kind: 'ready' } });
     } catch (error) {
       seed = emptySeed;

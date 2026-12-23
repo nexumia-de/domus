@@ -11,9 +11,9 @@ generated: { by: claude-code/2.1.326, at: 2026-11-17 }
 Rules in [design](design.md#copy-rules): header capitalisation for
 titles and buttons, sentence capitalisation for descriptions, hints,
 chips, tags, toasts and menu items; calm and factual; ranges, never
-verdicts. `{x}` is a value filled in by the app. Strings are in one
-module so they can be translated later; the first release is English
-only. Screens are in [behaviour](behaviour.md).
+verdicts. `{x}` is a value filled in by the app. This file
+has the English texts, which are the canonical ones; the German set has the
+same keys and is in `packages/app/src/de/` ([German](#german)). Screens are in [behaviour](behaviour.md).
 
 # Navigation and bars
 
@@ -348,3 +348,42 @@ filled."
 | Comparison               | Tasting notes · Version {n}                                                                                                                                                              |
 | No person yet            | Tasting notes have an author. Choose who uses this device first. · Open Household                                                                                                        |
 | Errors                   | The mark could not be saved. · The note could not be saved.                                                                                                                              |
+
+# German
+
+`src/lang.ts` chooses the set once when the app starts (`inLang`); each
+English module (`strings.ts` and the `strings` files beside the screens)
+exports the chosen set under its old name. `src/de/strings-*.ts` are the
+German sets, typed against the English ones, and `src/de/seed.ts` puts the
+German words of `strings-seed.ts` over the methods, glasses and templates of
+the built-in data after it is loaded.
+
+The words, after the native app and the table of the whole repository
+([words](../../../docs/design.md#words)):
+
+| English               | German                           | English                 | German                           |
+| --------------------- | -------------------------------- | ----------------------- | -------------------------------- |
+| template, slot        | Vorlage, Platz                   | balance, usual range    | Balance, üblicher Bereich        |
+| riff                  | Abwandlung, abwandeln            | ABV, 18 % ABV           | Alkohol, 18 % vol                |
+| Try a Swap, swap      | Tauschen, Tausch                 | No figure               | Keine Angabe                     |
+| batch                 | Ansatz                           | Buy Next                | Nächster Kauf                    |
+| prepared (ingredient) | selbst gemacht                   | draft, on menu, retired | Entwurf, Auf der Karte, Abgelegt |
+| method, garnish       | Methode, Garnitur                | top                     | Auffüllen                        |
+| base, modifier        | Basis, Modifier                  | sweet, sour, bitter     | Süß, Sauer, Bitter               |
+| accent, texture       | Akzent, Textur                   | lengthener              | Filler                           |
+| shake, stir, build    | Schütteln, Rühren, Im Glas bauen | blend, layer, muddle    | Mixen, Schichten, Zerstoßen      |
+
+German has no header case and says "du". Reasons that come from the
+engine or the store in English (why an amount was not read, why a write
+failed) are said in German by their code; only the detail of a file that
+does not match the format stays technical and is marked as such.
+
+Tests: `test/strings-de.test.ts` (same keys, same arguments, every
+built-in word), `test/german.test.ts` (view models on a German device),
+`test/german-write-failed.test.ts` (why the stock or the choice of spaces
+could not be stored),
+`e2e/german.mjs` (every screen walked in both languages: no text of the
+German walk is the English one, nothing cut off, targets 44 px; the choice in
+Settings), `e2e/reflow.mjs` (both languages at 320 px and at 200 % text). Not
+proved: a German-speaking bartender has not read the texts; no real phone, no
+screen reader.

@@ -4,6 +4,7 @@ import { watchKeyboardInset } from './keyboard-inset';
 import { startNavigation } from './navigation';
 import { watchSyncTriggers } from './stock/sync-triggers';
 import { watchShareLinks } from './share/watch';
+import { appLang } from './lang';
 import { applyTheme, loadPrefs } from './prefs';
 import { screens } from './screens';
 import { loadShortcuts } from './shortcuts-pref';
@@ -11,6 +12,8 @@ import { createFrame } from './shell/frame';
 import { render, type Shell } from './shell/render';
 import { createStore } from './state';
 import { registerServiceWorker } from './sw-register';
+
+document.documentElement.lang = appLang;
 
 const root = document.getElementById('app');
 if (root) {

@@ -66,6 +66,7 @@ const PUBLIC = [
   'USE_SOON_DAYS',
   'variantSuggestions',
   'VARIANT_TEMPLATES',
+  'unitText',
   'unitValue',
   'unlockRanking',
   'buildExport',

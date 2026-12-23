@@ -119,6 +119,7 @@ others return result objects as documented in their module files
 | `toBase` | `(amount: Amount, overrides?: UnitOverrides): Result<{ value: number; kind: "mass" \| "volume"; }>` | The amount in the base unit of its kind: ml for volume, g for mass. |
 | `toGrams` | `(amount: Amount, overrides?: UnitOverrides): Result<number>` | The mass of an amount. |
 | `toMl` | `(amount: Amount, overrides?: UnitOverrides): Result<number>` | The volume of an amount. |
+| `unitText` | `(unit: UnitId, value: number, lang?: AmountLang): string` | The word or symbol a unit is shown with. |
 | `unitValue` | `(id: UnitId, overrides?: UnitOverrides): number \| null` | The size of one unit. |
 | `unlockRanking` | `(index: StockIndex, stock: readonly StockEntry[], options?: StockOptions): UnlockResult` | Ranks the ingredients not in stock by the specs each would make makeable on its own. |
 | `addDays` | `(text: string, days: number): string \| undefined` | The calendar date `days` after a `YYYY-MM-DD` date; undefined for an invalid date or a non-integer count. |
