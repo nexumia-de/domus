@@ -284,6 +284,18 @@ expect(
   'the status log has the change',
 );
 expect((await tagTexts()).includes('On menu'), 'the status is shown in words');
+
+// The filter offers the statuses the user's own drinks have, and no other (issue 260).
+const statusGroup = page.getByRole('dialog').getByRole('region', { name: 'Status' });
+const statusChips = async () => (await statusGroup.getByRole('button').allInnerTexts()).join('|');
+await open('#/drinks?sheet=filters');
+await statusGroup.waitFor();
+expect((await statusChips()) === 'On menu (1)', `the statuses in use: ${await statusChips()}`);
+expect(!(await statusGroup.locator('.note').count()), 'no hint on Retired without a retired drink');
+await shot('filter-choices');
+await page.emulateMedia({ colorScheme: 'dark' });
+await shot('filter-choices-dark');
+await page.emulateMedia({ colorScheme: 'light' });
 await open(`#/drinks/${lineage}/edit`);
 await page.locator('select#status').selectOption({ label: 'Retired' });
 await saveButton().click();
@@ -304,6 +316,10 @@ expect(
   'the status filter shows as a chip',
 );
 await shot('status-filter');
+await open('#/drinks?sheet=filters');
+await statusGroup.waitFor();
+expect((await statusChips()) === 'Retired (1)', `the statuses in use: ${await statusChips()}`);
+expect((await statusGroup.locator('.note').count()) === 1, 'and the hint on retired drinks');
 await open(`#/drinks/${lineage}/edit`);
 await page.locator('select#status').selectOption({ label: 'On menu' });
 await saveButton().click();

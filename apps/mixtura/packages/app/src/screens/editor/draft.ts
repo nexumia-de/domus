@@ -102,7 +102,7 @@ export function draftFromSpec(
     glass: spec.glass ?? '',
     garnish: spec.garnish ?? '',
     notes: spec.notes ?? '',
-    status: origin === 'seed' ? 'draft' : spec.status,
+    status: (origin === 'user' && spec.status) || 'draft',
     prepared: prepared ? { on: true, ...prepared } : noPrepared,
     keep,
     nextKey: spec.lines.length + 1,

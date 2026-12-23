@@ -106,8 +106,12 @@ export const fixtureSpecs: SpecData[] = [
     ['rum', 60],
     ['lime', 30],
   ]),
-  fixtureSpec('Retired One', [['rum', 60]], { status: 'retired', method: 'stir' }),
 ];
+// The user's own: a built-in drink has no status, so only an own one can be retired.
+export const retiredOne = fixtureSpec('Retired One', [['rum', 60]], {
+  status: 'retired',
+  method: 'stir',
+});
 // A second, newer version of the Gimlet: the list shows only this one.
 export const gimletV2: SpecData = {
   ...(fixtureSpecs[1] as SpecData),
@@ -137,7 +141,10 @@ export function fixtureInput(extraSpecs: SpecData[] = [gimletV2]): ModelInput {
       value: value as Template,
       origin: 'seed' as const,
     })),
-    specs: [...fixtureSpecs, ...extraSpecs].map((value) => ({ value, origin: 'seed' as const })),
+    specs: [
+      ...[...fixtureSpecs, ...extraSpecs].map((value) => ({ value, origin: 'seed' as const })),
+      { value: retiredOne, origin: 'user' as const },
+    ],
     vocabulary,
     seedVersion: 'fixture',
   };
