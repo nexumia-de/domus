@@ -89,8 +89,12 @@
             "original": "un decilitro y medio de agua fría"
           },
           "note": {
-            "en": "Cold. Added when the foam rises, for the small pot: one decilitre and a half (a decilitre is 0.1 litre). The large pot gets three decilitres.",
-            "de": "Kalt. Zugegeben, sobald der Schaum steigt, für den kleinen Topf: eineinhalb Deziliter (ein Deziliter ist 0,1 Liter). Der große Topf bekommt drei Deziliter."
+            "en": "Cold. Added when the foam rises.",
+            "de": "Kalt. Zugegeben, sobald der Schaum steigt."
+          },
+          "sourceNote": {
+            "en": "The amount is the one for the small pot, a decilitre and a half (a decilitre is 0.1 litre); the large pot gets three decilitres.",
+            "de": "Die Menge gilt für den kleinen Topf: eineinhalb Deziliter (ein Deziliter ist 0,1 Liter); der große Topf bekommt drei Deziliter."
           }
         },
         {
@@ -165,8 +169,8 @@
             "original": "1 clavo de especia"
           },
           "note": {
-            "en": "A whole clove, stuck into the onion.",
-            "de": "Eine ganze Nelke, in die Zwiebel gesteckt."
+            "en": "Whole, stuck into the onion.",
+            "de": "Ganz, in die Zwiebel gesteckt."
           },
           "sourceNote": {
             "en": "The catalogue has only ground cloves.",

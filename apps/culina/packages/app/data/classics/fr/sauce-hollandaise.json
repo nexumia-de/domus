@@ -37,12 +37,12 @@
             "id": "fdc-group-vinegar"
           },
           "note": {
-            "en": "Reduced until one coffee spoon (cuillerée à café) is left. That coffee spoon is the result of the reduction, not an amount.",
-            "de": "Eingekocht, bis ein Kaffeelöffel (cuillerée à café) übrig ist. Dieser Kaffeelöffel ist das Ergebnis des Einkochens, keine Menge."
+            "en": "Reduced until half a coffee spoon per egg yolk is left; that is the result of the reduction, not an amount.",
+            "de": "Eingekocht, bis ein halber Kaffeelöffel pro Eigelb übrig ist; das ist das Ergebnis des Einkochens, keine Menge."
           },
           "sourceNote": {
-            "en": "The source gives 2 cuillerées à bouche of vinegar. The book gives no size for a tablespoon, so no amount is given.",
-            "de": "Die Quelle nennt 2 cuillerées à bouche Essig. Das Buch gibt für einen Esslöffel keine Größe an, daher steht hier keine Menge."
+            "en": "The source gives 2 cuillerées à bouche of vinegar. The book gives no size for a tablespoon, so no amount is given. The source reduces it until one coffee spoon (cuillerée à café) is left.",
+            "de": "Die Quelle nennt 2 cuillerées à bouche Essig. Das Buch gibt für einen Esslöffel keine Größe an, daher steht hier keine Menge. Die Quelle kocht ihn ein, bis ein Kaffeelöffel (cuillerée à café) übrig ist."
           }
         },
         {
@@ -104,8 +104,8 @@
             "original": "120 grammes de beurre"
           },
           "note": {
-            "en": "Added in six equal portions, each one only when the last has melted.",
-            "de": "In sechs gleichen Portionen zugegeben, jede erst, wenn die vorige geschmolzen ist."
+            "en": "Added a sixth at a time, the next one only when the last has melted.",
+            "de": "Jeweils ein Sechstel zugeben, das nächste erst, wenn das vorige geschmolzen ist."
           }
         },
         {
@@ -115,12 +115,12 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "\"une cuillerée à bouche d'eau froide\", added after the third part of the butter, so that the sauce does not turn.",
-            "de": "„une cuillerée à bouche d'eau froide“, nach dem dritten Teil der Butter zugegeben, damit die Sauce nicht gerinnt."
+            "en": "Half a tablespoon per egg yolk, cold, added after the third part of the butter, so that the sauce does not turn.",
+            "de": "Ein halber Esslöffel pro Eigelb, kalt, nach dem dritten Teil der Butter zugegeben, damit die Sauce nicht gerinnt."
           },
           "sourceNote": {
-            "en": "No size is given for the spoon.",
-            "de": "Für den Löffel ist keine Größe angegeben."
+            "en": "No size is given for the spoon. Source wording: \"une cuillerée à bouche d'eau froide\".",
+            "de": "Für den Löffel ist keine Größe angegeben. Wortlaut der Quelle: „une cuillerée à bouche d'eau froide“."
           }
         },
         {
@@ -130,8 +130,8 @@
             "id": "fdc-173647"
           },
           "note": {
-            "en": "Added when all the butter is in. A third spoon of cold water is added only if the sauce is still thick.",
-            "de": "Zugegeben, wenn alle Butter drin ist. Ein dritter Löffel kaltes Wasser nur, wenn die Sauce noch zu dick ist."
+            "en": "Half a spoon per egg yolk, added when all the butter is in; the same again only if the sauce is still thick.",
+            "de": "Ein halber Löffel pro Eigelb, zugegeben, wenn alle Butter drin ist; noch einmal so viel nur, wenn die Sauce noch zu dick ist."
           },
           "sourceNote": {
             "en": "Original: une cuillerée d'eau (one spoon of water, no size given).",

@@ -65,8 +65,8 @@
             "original": "a heaping tablespoonful of flour"
           },
           "note": {
-            "en": "A heaping tablespoonful.",
-            "de": "Ein gehäufter Esslöffel."
+            "en": "Heaped.",
+            "de": "Gehäuft."
           },
           "sourceNote": {
             "en": "The printed page reads \"a heaping tablespoonful of flour\". The German Milwaukee edition of the book (36th German edition, Division R, No. 47) reads a heaping teaspoonful (\"einen gehäuften Theelöffel Mehl\") in its machine-read text. The reading of the English print is entered.",
@@ -144,8 +144,8 @@
             "id": "fdc-group-sugars"
           },
           "note": {
-            "en": "A piece the size of a hazelnut.",
-            "de": "Ein haselnussgroßes Stück."
+            "en": "For every 2 egg yolks a piece the size of a hazelnut.",
+            "de": "Für je 2 Eigelb ein haselnussgroßes Stück."
           },
           "sourceNote": {
             "en": "Source wording: \"a piece of sugar the size of a hazelnut\"; no weight is given.",
@@ -159,8 +159,8 @@
             "id": "fdc-group-butter"
           },
           "note": {
-            "en": "A piece the size of an egg.",
-            "de": "Ein eigroßes Stück."
+            "en": "For every 2 egg yolks a piece the size of an egg.",
+            "de": "Für je 2 Eigelb ein eigroßes Stück."
           },
           "sourceNote": {
             "en": "Source wording: \"a piece of butter the size of an egg\"; no weight is given.",

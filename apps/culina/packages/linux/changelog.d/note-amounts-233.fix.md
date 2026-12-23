@@ -1,0 +1,1 @@
+The notes beside the ingredients of a dish no longer name amounts for another number of persons than the list: they give the weight of one piece, or say the amount per egg, per litre or for every 4 persons.

@@ -11,3 +11,12 @@ export function stepAmountProblems(dish: {
     steps?: readonly { text: { en: string; de: string } }[];
   }[];
 }): string[];
+/** The amounts the note beside an ingredient fixes: those of a step, and one piece, vessel or handful ("one clove"). */
+export function fixedNoteAmounts(text: string): string[];
+/** One line per note beside an ingredient and language of a dish that fixes an amount. */
+export function noteAmountProblems(dish: {
+  components?: readonly {
+    id: string;
+    lines?: readonly { key?: string; note?: { en: string; de: string } }[];
+  }[];
+}): string[];
