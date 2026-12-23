@@ -1,0 +1,1 @@
+- **Changed behaviour** ([issue 227](https://github.com/nexumia-de/domus/issues/227), [platform](../platform.md#around-the-pieces)): a toast of `createToasts` takes the place of the one before instead of waiting for it, in all three native apps. `Toasts` has two new members, `clear()` and `notice(text)`; no other export changed. Pinned by step 3b of Emptio's interaction check.

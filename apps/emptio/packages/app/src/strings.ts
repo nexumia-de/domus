@@ -30,6 +30,8 @@ export const stringsEn = {
     edit: (name: string) => `Edit ${name}`,
     added: (name: string) => `${name} added`,
     raised: (name: string) => `${name} is already on the list`,
+    ticked: (name: string) => `${name} bought`,
+    unticked: (name: string) => `${name} is back on the list`,
     cleared: (n: number) => (n === 1 ? '1 entry removed' : `${n} entries removed`),
     removed: (name: string) => `${name} removed`,
     undo: 'Undo',

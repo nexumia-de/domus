@@ -49,7 +49,8 @@ export function listPage(ui: Ui, menu: any): Page {
   scrolled.connect('edge-overshot', (_scrolled: unknown, position: number) => {
     if (position !== Gtk.PositionType.TOP || pulling) return;
     pulling = true;
-    ui.toast(ui.n.status.syncing);
+    // No action: an Undo on the screen stays (the header says that it syncs, too).
+    ui.notice(ui.n.status.syncing);
     void app.syncNow().finally(() => (pulling = false));
   });
   const status = new Adw.StatusPage({ vexpand: true });
@@ -131,7 +132,14 @@ export function listPage(ui: Ui, menu: any): Page {
       void app
         .act((deps, spaceId) => setBought(deps, spaceId, entry.id, bought))
         .then((done) => {
-          if (done === undefined) ui.toast(t.failure.write);
+          if (done === undefined) return ui.toast(t.failure.write);
+          // Another device did it before: nothing was changed, so nothing to undo.
+          if (!done) return;
+          if (!bought) return ui.toast(t.list.unticked(entry.name));
+          ui.toast(t.list.ticked(entry.name), {
+            label: t.list.undo,
+            run: () => void app.act((deps, spaceId) => setBought(deps, spaceId, entry.id, false)),
+          });
         });
     });
     line.add_prefix(tick);

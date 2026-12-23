@@ -33,6 +33,9 @@ const root = document.getElementById('app');
 if (root) {
   const now = (): string => new Date().toISOString();
   const isOnline = (): boolean => navigator.onLine !== false;
+  // What was said last: a short toast over the lower edge of the content, with Undo where there
+  // is one; for screen readers it is a live region. An action takes the one before away.
+  const toaster = createToaster();
   const app = createApp({
     store: createIdbStore(),
     now,
@@ -43,11 +46,9 @@ if (root) {
     isOnline,
     // Only to the KitchenOwl server a space was connected to (docs/kitchenowl.md).
     fetch: (url, init) => globalThis.fetch(url, init),
+    onAct: () => toaster.clear(),
   });
 
-  // What was said last: a short toast over the lower edge of the content, with Undo where there
-  // is one; for screen readers it is a live region.
-  const toaster = createToaster();
   const ctx: Ctx = {
     app,
     t,
@@ -144,7 +145,11 @@ if (root) {
       { class: 'space-select', 'aria-label': t.list.listOf },
       ...spaces.map((s) => h('option', { value: s.id, selected: s.id === space.id }, s.name)),
     );
-    select.addEventListener('change', () => void app.choose(select.value));
+    select.addEventListener('change', () => {
+      // An Undo works on the space shown, so the one of the other space's list goes.
+      toaster.clear();
+      void app.choose(select.value);
+    });
     return select;
   }
 

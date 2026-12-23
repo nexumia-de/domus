@@ -36,6 +36,8 @@ export const stringsDe: Strings = {
     edit: (name) => `${name} bearbeiten`,
     added: (name) => `${name} hinzugefügt`,
     raised: (name) => `${name} steht schon auf der Liste`,
+    ticked: (name) => `${name} gekauft`,
+    unticked: (name) => `${name} steht wieder auf der Liste`,
     cleared: (n) => (n === 1 ? '1 Eintrag entfernt' : `${n} Einträge entfernt`),
     removed: (name) => `${name} entfernt`,
     undo: 'Rückgängig',

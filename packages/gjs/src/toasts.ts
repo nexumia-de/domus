@@ -1,6 +1,7 @@
 // The toasts of a native app's window, over its navigation view, with the web frame's timing
-// (`TOAST_MS` of the host package). Unlike the web frame, a new toast waits until the one
-// before it has gone: that is libadwaita's own rule, and no Undo is cut short by it.
+// (`TOAST_MS` of the host package). As in the web frame a new toast takes the place of the one
+// before: libadwaita would let it wait, and the Undo on the screen would belong to an older action
+// than the last one (issue 227).
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { TOAST_MS } from '@nexumia-de/hospes';
@@ -15,23 +16,47 @@ export interface ToastUndo {
 export interface Toasts {
   /** The `Adw.ToastOverlay` around the content: the window's content. */
   overlay: any;
-  /** A toast at the bottom; `undo` adds its button. The text is shown as it is, no markup. */
+  /**
+   * A toast at the bottom in place of the one before; `undo` adds its button. The text is shown
+   * as it is, no markup.
+   */
   toast(text: string, undo?: ToastUndo): void;
+  /** Says what is no action of the person ("Syncing …"); not said while an Undo shows. */
+  notice(text: string): void;
+  /** Takes the toast away: for an action that says nothing itself. */
+  clear(): void;
 }
 
 export function createToasts(child: any): Toasts {
   const overlay = new Adw.ToastOverlay({ child });
+  /** The toast on the screen and whether it offers Undo. */
+  let shown: { toast: any; undo: boolean } | null = null;
+  const clear = (): void => shown?.toast.dismiss();
+  const say = (text: string, undo?: ToastUndo): void => {
+    clear();
+    const ms = undo ? TOAST_MS.action : TOAST_MS.plain;
+    const toast = new Adw.Toast({ title: text, use_markup: false, timeout: ms / 1000 });
+    if (undo) {
+      toast.set_button_label(undo.label);
+      toast.connect('button-clicked', () => {
+        // libadwaita dismisses it after this handler; `run` must not do it a second time.
+        if (shown?.toast === toast) shown = null;
+        undo.run();
+      });
+    }
+    toast.connect('dismissed', () => {
+      if (shown?.toast === toast) shown = null;
+    });
+    shown = { toast, undo: undo !== undefined };
+    overlay.add_toast(toast);
+  };
   return {
     overlay,
-    toast(text, undo) {
-      const ms = undo ? TOAST_MS.action : TOAST_MS.plain;
-      const toast = new Adw.Toast({ title: text, use_markup: false, timeout: ms / 1000 });
-      if (undo) {
-        toast.set_button_label(undo.label);
-        toast.connect('button-clicked', undo.run);
-      }
-      overlay.add_toast(toast);
+    toast: say,
+    notice(text) {
+      if (shown?.undo !== true) say(text);
     },
+    clear,
   };
 }
 
