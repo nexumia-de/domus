@@ -399,11 +399,12 @@ describe('the list as every shell lays it out (cooking/sections.ts)', () => {
     expect(listed.grouped).toBe(false);
   });
 
-  test('not ranked (an empty pan): every row by name, nothing folded', () => {
+  test('not ranked (an empty pan): no row, not the catalogue by name; a search finds in it', () => {
     const empty = rankPan([], offered, loaded, names, AFFINITIES);
     const listed = listedRows(empty, '', context);
-    expect(listed.rows).toHaveLength(offered.length);
+    expect(listed.rows).toEqual([]);
     expect(listed.grouped).toBe(false);
+    expect(listedRows(empty, 'ginger', context).rows.map((r) => r.ingredient)).toContain(GINGER);
   });
 
   test('the sections: little and none stand together under the rest, in order, none empty', () => {

@@ -28,14 +28,17 @@ const check = (good, text, detail = '') => {
 // Coordinates at 360x720, from the screenshots (Cook as of 2026-11-23: 01-start, 11-cook-have,
 // 12-order-open, 21-empty-have).
 const BAR_BUTTON = [180, 681];
-// Cook's bottom bar since issue 25: "Cooking now" on the left, "Stock" on the right (as of
+// Cook's bottom bar since issue 228: "What I have" on the left, "Stock" on the right (as of
 // 2026-12-22, 10-start).
-const COOKING_NOW_BUTTON = [90, 686];
+const WHAT_I_HAVE_BUTTON = [90, 686];
 const STOCK_BUTTON = [270, 686];
-// "Cooking now" (as of 2026-12-22): the first row of the list under an empty pan (also with a
-// search), the minus of the one ingredient in the pan and "What it may still need" under it.
-const FIRST_FIT_ROW = [180, 323];
-const PAN_REMOVE = [312, 209];
+// "What I have" (as of 2026-12-23): the first of the common foods, the first row of a search, the
+// minus of the one ticked food and "Cook with these" under it; "Cooking now", pushed from there:
+// "What it may still need".
+const FIRST_COMMON_FOOD = [61, 162];
+const FIRST_FOUND_ROW = [180, 125];
+const PAN_REMOVE = [312, 180];
+const COOK_WITH = [180, 251];
 const NEEDS_ROW = [180, 282];
 // A dish scrolled to its end (the burgers, 56-dish-foot): the two rows of "Goes with".
 const PROVEN_ROW = [180, 465];
@@ -301,9 +304,10 @@ async function main() {
     }
   }
 
-  // "Cooking now" (issue 25), pushed from Cook: a search, a tap puts an ingredient in the pan, the
-  // ranking, the minus with Undo and "What it may still need"; the pan is kept in the preferences
-  // file and nothing is written to the stock. Then "Goes with" on a dish.
+  // "What I have" (issue 228), pushed from Cook: a common food, a search and a tap on what it finds
+  // tick it, the minus with Undo, then "Cook with these" to "Cooking now" (issue 25) with "What it
+  // may still need", and back twice; what is ticked is kept in the preferences file and nothing is
+  // written to the stock. Then "Goes with" on a dish.
   {
     const dir = seed('cooking');
     const stockBefore = JSON.stringify(records(dir));
@@ -312,45 +316,77 @@ async function main() {
       await s.start();
       const cook = shotName('50-cook');
       await s.shot(cook);
-      await s.click(...COOKING_NOW_BUTTON);
+      await s.click(...WHAT_I_HAVE_BUTTON);
       await sleep(800);
+      const empty = shotName('51-what-i-have-empty');
       check(
-        (await changedSince(s, cook, '51-cooking-now-empty')) > 0.1 &&
+        (await changedSince(s, cook, '51-what-i-have-empty')) > 0.1 &&
           (await pageOf(s)) === 'search',
-        'Cooking now in the bottom bar opens it',
+        'What I have in the bottom bar opens it',
       );
-      check(panOf(dir) === undefined, 'opening it keeps no pan');
+      check(panOf(dir) === undefined, 'opening it ticks nothing');
+      await s.click(...FIRST_COMMON_FOOD);
+      await sleep(1500);
+      await s.shot(shotName('52-what-i-have-common-food'));
+      check(
+        panOf(dir)?.ids?.join() === 'fdc-group-chicken',
+        'a tap on a common food ticks it',
+        JSON.stringify(panOf(dir)),
+      );
+      await s.click(...PAN_REMOVE);
+      await sleep(9000); // until the toast leaves the field
       await s.click(...SEARCH);
       await s.type('carrot');
       await sleep(1500);
-      await s.shot(shotName('52-cooking-now-search'));
-      await s.click(...FIRST_FIT_ROW);
-      await sleep(2500);
-      await s.shot(shotName('53-cooking-now-pan'));
+      await s.shot(shotName('53-what-i-have-search'));
+      await s.click(...FIRST_FOUND_ROW);
+      await sleep(2000);
+      await s.shot(shotName('54-what-i-have-ticked'));
       check(
-        panOf(dir)?.ids?.length === 1,
-        'a tap on a found row puts it in the pan, kept under culina.cookingNow',
+        panOf(dir)?.ids?.join() === 'fdc-170393',
+        'the first row for "carrot" is the carrots; a tap ticks them, kept under culina.cookingNow',
+        JSON.stringify(panOf(dir)),
+      );
+      // Without a tap in the field: the focus is still there, and the field is empty.
+      await s.type('rice');
+      await sleep(1500);
+      await s.click(...FIRST_FOUND_ROW);
+      await sleep(1500);
+      check(
+        panOf(dir)?.ids?.join() === 'fdc-170393,fdc-group-rice',
+        'the next word can be typed at once, and ticks the rice',
         JSON.stringify(panOf(dir)),
       );
       await s.click(...PAN_REMOVE);
       await sleep(800);
-      check(panOf(dir)?.ids?.length === 0, 'the minus takes it out of the pan');
+      check(panOf(dir)?.ids?.join() === 'fdc-group-rice', 'the minus takes the first out');
       await s.click(...UNDO);
+      await sleep(1000);
+      check(panOf(dir)?.ids?.length === 2, 'Undo puts it back');
+      // Down to one, for the place of the button under the list.
+      await s.click(...PAN_REMOVE);
+      await sleep(9000); // until the toast leaves the field
+      await s.click(...COOK_WITH);
       await sleep(1500);
-      check(panOf(dir)?.ids?.length === 1, 'Undo puts it back');
-      const ranked = shotName('54-cooking-now-undone');
-      await s.shot(ranked);
+      const ranked = shotName('55-cooking-now');
+      check(
+        (await changedSince(s, empty, '55-cooking-now')) > 0.05 && (await pageOf(s)) === 'search',
+        'Cook with these opens Cooking now',
+      );
       await s.click(...NEEDS_ROW);
       await sleep(800);
       check(
-        (await changedSince(s, ranked, '55-cooking-now-needs')) > 0.05,
+        (await changedSince(s, ranked, '56-cooking-now-needs')) > 0.05,
         'What it may still need opens with its hints',
       );
       check(JSON.stringify(records(dir)) === stockBefore, 'nothing ticked is written to the stock');
       await s.click(...BACK_ARROW);
+      await sleep(800);
+      await s.shot(shotName('56-back-to-what-i-have'));
+      await s.click(...BACK_ARROW);
       check(
         (await changedSince(s, cook, '56-back-to-cook')) < 0.002,
-        'the back button returns to Cook as it was',
+        'the back button returns to What I have, then to Cook as it was',
       );
       await s.click(...BURGERS);
       await sleep(1200);
@@ -513,21 +549,22 @@ async function main() {
       await s.shot(shotName('42-wide-dish'));
       // The bar's button is centred, 600 px wide from x = 200.
       check((await pageOf(s, 200, 680)) === 'dish', '1000x700: a dish opens its page');
-      // "Cooking now" at desktop size with carrots in the pan: the bar is centred like the column.
+      // "What I have" at desktop size: the bar is centred like the column.
       await s.click(...BACK_ARROW);
       await sleep(600);
-      await s.click(350, COOKING_NOW_BUTTON[1] - 20);
+      await s.click(350, WHAT_I_HAVE_BUTTON[1] - 20);
       await sleep(800);
+      await s.shot(shotName('43-wide-what-i-have'));
       await s.click(500, SEARCH[1] - 20);
       await s.type('carrot');
       await sleep(1500);
-      await s.click(500, FIRST_FIT_ROW[1]);
+      await s.click(500, FIRST_FOUND_ROW[1]);
       await sleep(2500);
-      await s.shot(shotName('43-wide-cooking-now'));
-      check(panOf(s.o.dataDir)?.ids?.length === 1, '1000x700: a tap in Cooking now fills the pan');
+      await s.shot(shotName('44-wide-what-i-have-ticked'));
+      check(panOf(s.o.dataDir)?.ids?.length === 1, '1000x700: a tap in What I have ticks a food');
       say(
         'ok  ',
-        '1000x700: Cook, a dish and Cooking now were drawn (look at 40 to 43; not judged by the script)',
+        '1000x700: Cook, a dish and What I have were drawn (look at 40 to 44; not judged by the script)',
       );
     } finally {
       await s.stop();

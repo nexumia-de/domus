@@ -1,12 +1,12 @@
 // "Cooking now" in a browser, at 360 x 720 in English and German and with the shipped pairing data:
-// the way in from Cook; nothing focused on opening; the owner's pan (carrots, mushrooms, onions and
+// nothing focused on opening; a few common foods while the pan is empty; the owner's pan (carrots, mushrooms, onions and
 // coconut oil) ticked through the search; the list ranked in bands in words after the first tick;
 // the chips in the order they go into the pan; "What it may still need" names nothing sour for it
 // and nothing savoury missing (the mushrooms bring it);
 // a search for ginger shows its band, reason and stage at once and a tap adds it; the pan survives a
 // reload; a chip comes out and Undo puts it back; "Save as dish" opens the dish editor with one
 // slot per ingredient; nothing was written to the stock; "Without meat and fish" keeps chicken out
-// (with the control without it); an ingredient without data stands under its own heading; the list
+// (with the control without it); an ingredient without data gives no reason; the list
 // is paged. What a cook tastes is not judged here, nor a real phone's keyboard.
 import { check, watch } from './harness.mjs';
 import { noFieldFocused, layout } from './editor-helpers.mjs';
@@ -15,7 +15,6 @@ import { stockItems } from './stock-helpers.mjs';
 const TEXT = {
   en: {
     locale: 'en-GB',
-    entry: 'Cooking now',
     title: 'Cooking now',
     pan: 'In the pan',
     search: 'Search an ingredient',
@@ -40,7 +39,6 @@ const TEXT = {
   },
   de: {
     locale: 'de-DE',
-    entry: 'Ich koche gerade',
     title: 'Ich koche gerade',
     pan: 'In der Pfanne',
     search: 'Zutat suchen',
@@ -92,8 +90,6 @@ const load = async (page, origin, hash) => {
 const row = (page, id) => page.locator(`.cooking-row[data-id="${id}"]`);
 const chips = (page) => page.locator('.cooking-chip');
 const chipIds = (page) => chips(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.id));
-const rowIds = (page) =>
-  page.locator('.cooking-row').evaluateAll((nodes) => nodes.map((n) => n.dataset.id));
 // Polled: page.waitForFunction does not await an async predicate.
 const savedPan = (page) =>
   page.evaluate(async () => {
@@ -129,18 +125,8 @@ export const cookingNow = async (browser, server) => {
     const page = await context.newPage();
     const { origin } = server;
 
-    // The way in from Cook.
-    await load(page, origin, 'cook');
-    const entry = page.locator('a.cooking-entry');
-    await entry.waitFor();
-    check(
-      (await entry.locator('.cooking-entry-name').innerText()).trim() ===
-        (lang === 'de' ? 'Ich habe … was wird daraus?' : 'I have … what can it become?') &&
-        (await entry.getAttribute('href')) === '#/cook/now',
-      `${label}: Cook has one clear way to "${t.entry}"`,
-    );
-    await layout(page, `${label} Cook`);
-    await entry.click();
+    // The way in is "What I have" (e2e/what-i-have.mjs).
+    await load(page, origin, 'cook/now');
     await page.locator('.cooking-pan').waitFor();
     check(
       (await page.getByRole('heading', { level: 1 }).innerText()).trim() === t.title &&
@@ -151,10 +137,10 @@ export const cookingNow = async (browser, server) => {
     check(
       (await chips(page).count()) === 0 &&
         (await page.locator('.cooking-section-heading').count()) === 0 &&
-        (await page.locator('.cooking-row').count()) > 0,
-      `${label}: an empty pan lists the ingredients by name without a band`,
+        (await page.locator('.cooking-row').count()) === 0 &&
+        (await page.locator('.cooking-starter').count()) >= 12,
+      `${label}: an empty pan offers a few common foods, not the catalogue`,
     );
-    const byName = await rowIds(page);
     await layout(page, `${label} empty pan`);
 
     // The owner's pan, ticked through the search.
@@ -269,13 +255,19 @@ export const cookingNow = async (browser, server) => {
     await row(page, IDS.ginger).click();
     await page.locator(`.cooking-chip[data-id="${IDS.ginger}"]`).waitFor();
     check(
+      (await page.getByLabel(t.search).inputValue()) === '',
+      `${label}: the tap empties the search`,
+    );
+    check(
       (await row(page, IDS.ginger).count()) === 0 && (await chips(page).count()) === 5,
       `${label}: a tap on the row puts ginger in the pan`,
     );
-    check(
-      (await page.evaluate(() => document.activeElement?.tagName)) !== 'INPUT',
-      `${label}: the tap does not open the keyboard`,
-    );
+    const fit = page.locator('.cooking-row').first();
+    const fitId = await fit.getAttribute('data-id');
+    await fit.click();
+    await page.locator(`.cooking-chip[data-id="${fitId}"]`).waitFor();
+    check(await noFieldFocused(page), `${label}: a tap on a fit does not open the keyboard`);
+    await page.locator(`.cooking-chip[data-id="${fitId}"]`).click();
 
     // A reload keeps the pan; nothing was written to the stock.
     await waitSaved(page, 5);
@@ -303,25 +295,26 @@ export const cookingNow = async (browser, server) => {
     check(
       (await chips(page).count()) === 0 &&
         (await page.locator('.cooking-section-heading').count()) === 0,
-      `${label}: Start over empties the pan and the list is by name again`,
+      `${label}: Start over empties the pan`,
     );
     check(
-      JSON.stringify(await rowIds(page)) === JSON.stringify(byName),
-      `${label}: after Start over the list holds every ingredient by name, as on opening`,
+      (await page.locator('.cooking-row').count()) === 0 &&
+        (await page.locator('.cooking-starter').count()) >= 12,
+      `${label}: after Start over the common foods are offered, as on opening`,
     );
     await waitSaved(page, 0);
     await page.locator('.fr-toast-action').click();
     check((await chips(page).count()) === 5, `${label}: Undo brings the pan back`);
     await waitSaved(page, 5);
 
-    // An ingredient neither table can speak for stands in the last section.
+    // What a search finds is one list; an ingredient neither table can speak for says no reason.
     await page.getByLabel(t.search).fill(t.mayo);
     await row(page, IDS.mayo).waitFor();
     check(
       (await row(page, IDS.mayo).getAttribute('data-band')) === 'none' &&
-        (await page.locator('.cooking-section-heading').last().innerText()).trim() ===
-          t.sections[3],
-      `${label}: an ingredient without data comes last under "${t.sections[3]}"`,
+        !t.reason.test(await row(page, IDS.mayo).innerText()) &&
+        (await page.locator('.cooking-section-heading').count()) === 0,
+      `${label}: a search is one list without sections; an ingredient without data gives no reason`,
     );
     await page.getByLabel(t.search).fill('zzzzzz');
     check(
@@ -347,7 +340,7 @@ export const cookingNow = async (browser, server) => {
 
     // The dish filter's "Without meat and fish" holds here; the control without it offers chicken.
     await load(page, origin, 'cook/now');
-    await page.locator('.cooking-row').first().waitFor();
+    await page.locator('.cooking-chip').first().waitFor();
     await page.getByLabel(t.search).fill(t.chicken);
     await row(page, IDS.chicken).waitFor();
     check(
@@ -356,7 +349,7 @@ export const cookingNow = async (browser, server) => {
     );
     await page.evaluate(() => localStorage.setItem('culina.dishes', '{"meatFree":true}'));
     await load(page, origin, 'cook/now');
-    await page.locator('.cooking-row').first().waitFor();
+    await page.locator('.cooking-filter').waitFor();
     check(
       (await page.locator('.cooking-filter').innerText()).includes(t.filterOn),
       `${label}: the screen says that "Without meat and fish" is on`,

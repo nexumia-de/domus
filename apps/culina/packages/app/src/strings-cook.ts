@@ -1,4 +1,4 @@
-// Texts of Cook and the finder: the one list's switch and order, start from one ingredient. Wording never
+// Texts of Cook and the finder: the one list's switch and order, what uses one ingredient. Wording never
 // judges: a recipe lacks a line, it is not wrong; an item with days left is information.
 const MONTHS = [
   'Jan',
@@ -61,7 +61,9 @@ export const cookStrings = {
   becomeLacks: (names: string): string => `lacks: ${names}`,
   /** More than two lines lacking: how many. */
   becomeLacksMore: (n: number): string => `lacks ${n} more`,
-  becomeNone: 'Nothing in the app uses these yet.',
+  /** @param ticked - How many ingredients are ticked. */
+  becomeNone: (ticked: number): string =>
+    `Nothing in the app uses ${ticked === 1 ? 'this' : 'these'} yet.`,
   ideaAgainKind: 'Cooked before',
   ideaNew: 'Not cooked yet',
   /** How long ago a dish was cooked, under four weeks. */
@@ -165,14 +167,7 @@ export const cookStrings = {
   needsHeading: 'Needs',
   /** The lines the catalogue has no ingredient for yet; they are not counted. */
   notInCatalogue: (names: string): string => `Not in the catalogue yet, so not counted: ${names}`,
-  // Start from one ingredient
-  startSummary: 'Start from one ingredient',
-  startHint: 'Own components and dishes that use it, or something it can stand in for.',
-  startStock: 'From stock',
-  startSearchLabel: 'Search your ingredients',
-  startFound: 'Ingredients found',
-  startNone: 'No ingredient of yours has that name.',
-  startNoStock: 'Nothing ticked yet, so search by name.',
+  // What uses one ingredient
   startFoundThrough: (name: string): string => `also called ${name}`,
   withHeading: (name: string): string => `What uses ${name}`,
   withNote:

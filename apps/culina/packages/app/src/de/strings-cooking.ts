@@ -1,11 +1,28 @@
-// German texts of "Cooking now"; the keys and signatures of ../strings-cooking.ts. Wording never
+// German texts of "What I have" and "Cooking now"; the keys and signatures of ../strings-cooking.ts. Wording never
 // judges: eine Zutat passt weniger, nie falsch, und keine Daten sind kein schlechtes Passen.
 import type { cookingStrings } from '../strings-cooking';
 
 export const cookingStringsDe: typeof cookingStrings = {
   title: 'Ich koche gerade',
-  entry: 'Ich koche gerade',
-  entryHint: 'Hake an, was in der Pfanne ist, und sieh, was dazu passt.',
+  have: {
+    title: 'Was ich habe',
+    intro:
+      'Hake an, was du hast, und sieh, was daraus werden kann. Nichts davon wird in deinen Vorrat geschrieben.',
+    panHeading: 'Angehakt',
+    panListLabel: 'Angehakte Zutaten',
+    remove: (name: string): string => `${name} nicht mehr anhaken`,
+    removed: (name: string): string => `${name} ist nicht mehr angehakt.`,
+    startedOver: 'Es ist nichts mehr angehakt.',
+    listLabel: 'Zutaten danach, wie gut sie zu dem passen, was du hast',
+    addLead: 'Anhaken:',
+    panUnknown: 'Die Aromadaten kennen nichts davon, darum lässt sich kein Passen zeigen.',
+  },
+  startersHeading: 'Häufige Zutaten',
+  added: (name: string): string => `${name} ist angehakt.`,
+  cookWith: 'Damit kochen',
+  backToHave: 'Zurück zu Was ich habe',
+  foundHeading: 'Gefundene Zutaten',
+  mineWith: (name: string): string => `Was von mir ${name} verwendet`,
   intro:
     'Hake an, was in der Pfanne ist. Die Liste zeigt, wie gut jede Zutat dazu passt. Nichts davon wird in deinen Vorrat geschrieben.',
   panHeading: 'In der Pfanne',
@@ -22,8 +39,6 @@ export const cookingStringsDe: typeof cookingStrings = {
   searchLabel: 'Zutat suchen',
   listHeading: 'Was dazu passt',
   listLabel: 'Zutaten danach, wie gut sie zur Pfanne passen',
-  listEmptyPan:
-    'Alle Zutaten stehen nach Name. Hake eine an, dann ordnet die Liste sie danach, wie gut sie passen.',
   panUnknown: 'Die Aromadaten kennen nichts aus der Pfanne, darum lässt sich kein Passen zeigen.',
   bands: {
     strong: 'Passt sehr gut',

@@ -109,31 +109,60 @@ describe('the pan', () => {
   test('stands in the order it goes into the pan: the fat first, then the onions', () => {
     const { now } = make();
     for (const id of [CARROT, ONION, COCONUT_OIL]) now.add(id);
-    expect(now.view('').pan.map((line) => line.id)).toEqual([COCONUT_OIL, ONION, CARROT]);
+    expect(now.view('', 'cooking').pan.map((line) => line.id)).toEqual([
+      COCONUT_OIL,
+      ONION,
+      CARROT,
+    ]);
   });
 });
 
 describe('what fits', () => {
-  test('with an empty pan every ingredient is listed by name, nothing ranked, nothing to need', () => {
+  test('with an empty pan no list, but the common foods; nothing ranked, nothing to need', () => {
     const { now } = make();
-    const view = now.view('');
-    expect(view.note).toBe('empty-pan');
-    expect(view.ranked).toBe(false);
-    expect(view.needs).toBeUndefined();
-    expect(view.rows).toHaveLength(catalogue.size);
-    expect(view.rows.every((row) => row.band === 'none')).toBe(true);
+    for (const phase of ['have', 'cooking'] as const) {
+      const view = now.view('', phase);
+      expect(view.note).toBeUndefined();
+      expect(view.ranked).toBe(false);
+      expect(view.needs).toBeUndefined();
+      expect(view.rows).toEqual([]);
+      expect(view.starters.length).toBeGreaterThanOrEqual(12);
+      expect(view.starters.map((s) => s.name)).toContain('Chicken');
+    }
+    now.add('fdc-group-chicken');
+    expect(now.view('', 'have').starters.map((s) => s.name)).not.toContain('Chicken');
+  });
+
+  test('"What I have" keeps the order ticked and says nothing of what a pan needs; "Cooking now" does', () => {
+    const { now } = make();
+    for (const id of [CARROT, ONION, COCONUT_OIL]) now.add(id);
+    const have = now.view('', 'have');
+    expect(have.pan.map((line) => line.id)).toEqual([CARROT, ONION, COCONUT_OIL]);
+    expect(have.needs).toBeUndefined();
+    const cooking = now.view('', 'cooking');
+    expect(cooking.pan.map((line) => line.id)).toEqual([COCONUT_OIL, ONION, CARROT]);
+    expect(cooking.needs).toBeDefined();
+    expect(cooking.rows).toEqual(have.rows);
+  });
+
+  test('a search is one list, not sections, with the food itself first', () => {
+    const { now } = make();
+    now.add(CARROT);
+    const found = now.view('potato', 'have');
+    expect(found.ranked).toBe(false);
+    expect(found.rows[0]?.name).toBe('Potatoes');
   });
 
   test('before the flavour data is read the kitchen table ranks alone; after it, the same as the web app’s goesWith bands', () => {
     const { now, flavour } = make();
     now.add(CARROT);
     now.add(ONION);
-    const early = now.view('');
+    const early = now.view('', 'cooking');
     expect(early.note).toBe('loading');
     expect(early.ranked).toBe(true);
     expect(early.rows[0]?.band).toBe('strong');
     expect(flavour.loaded()).toBeDefined();
-    const late = now.view('');
+    const late = now.view('', 'cooking');
     expect(late.note).toBeUndefined();
     expect(late.rows.some((row) => row.band === 'maybe')).toBe(true);
     expect(early.rows.some((row) => row.band === 'maybe')).toBe(false);
@@ -149,24 +178,24 @@ describe('what fits', () => {
     const { now, flavour } = make();
     now.add(CARROT);
     flavour.loaded();
-    const all = now.view('');
-    const found = now.view('ginger');
+    const all = now.view('', 'cooking');
+    const found = now.view('ginger', 'cooking');
     expect(found.rows.map((row) => row.ingredient)).toContain(GINGER);
     expect(found.grouped).toBe(false);
     const ginger = found.rows.find((row) => row.ingredient === GINGER);
     const ranked = all.rows.find((row) => row.ingredient === GINGER);
     if (ranked !== undefined) expect(ginger?.band).toBe(ranked.band);
-    expect(now.view('qqqqzzzz').rows).toEqual([]);
+    expect(now.view('qqqqzzzz', 'cooking').rows).toEqual([]);
   });
 
   test('"Without meat and fish" offers no meat and says how many cannot be told; the control offers chicken', () => {
     const on = make({ meatFree: true }).now;
     const off = make().now;
     for (const now of [on, off]) now.add(CARROT);
-    const without = on.view('chicken');
+    const without = on.view('chicken', 'cooking');
     expect(without.rows.map((row) => row.ingredient)).not.toContain(CHICKEN);
     expect(without.meatFree?.unknown).toBeGreaterThan(0);
-    const control = off.view('chicken');
+    const control = off.view('chicken', 'cooking');
     expect(control.rows.map((row) => row.ingredient)).toContain(CHICKEN);
     expect(control.meatFree).toBeUndefined();
   });
@@ -189,17 +218,16 @@ describe('what fits', () => {
       meatFree: () => false,
       stock: () => [],
     });
-    expect(now.view('').rows).toEqual([]);
+    expect(now.view('carrot', 'cooking').rows).toEqual([]);
     shown = catalogue;
-    expect(now.view('').rows).toHaveLength(catalogue.size);
-    expect(now.view('carrot').rows.length).toBeGreaterThan(0);
+    expect(now.view('carrot', 'cooking').rows.length).toBeGreaterThan(0);
   });
 
   test('a damaged pairing file says so; the kitchen table still ranks', () => {
     const { now, flavour } = make({ pairings: '{"format":"other"}' });
     now.add(CARROT);
     expect(flavour.loaded()).toBeUndefined();
-    const view = now.view('');
+    const view = now.view('', 'cooking');
     expect(view.note).toBe('not-loaded');
     expect(view.rows[0]?.band).toBe('strong');
   });
@@ -215,7 +243,7 @@ describe('when to add and what it may still need', () => {
   test('the owner’s pan may still need something sour; with the filter no offer is meat', () => {
     const { now } = make({ meatFree: true });
     for (const id of [CARROT, MUSHROOMS, ONION, COCONUT_OIL]) now.add(id);
-    const needs = now.view('').needs;
+    const needs = now.view('', 'cooking').needs;
     expect(needs?.needs.map((need) => need.effect)).toContain('sour');
     expect(needs?.needs.flatMap((need) => need.offers.map((o) => o.ingredient))).not.toContain(
       CHICKEN,

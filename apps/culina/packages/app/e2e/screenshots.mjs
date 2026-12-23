@@ -843,6 +843,40 @@ shots.push(
   ],
   ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
 );
+// "What I have" (issue 228): the common foods before anything is ticked, and the three foods of the
+// issue ticked, a word and a tap on the first row each, without the focus ring of the field.
+const nothingTicked = async (page) => page.locator('.cooking-starter').first().waitFor();
+const ticked = (words) => async (page) => {
+  const search = page.locator('.cooking-now input[type="search"]');
+  for (const word of words) {
+    await search.fill(word);
+    await page.locator('.cooking-row').first().click();
+  }
+  await page.locator('.cooking-results:not([aria-busy]) .become-row').first().waitFor();
+  await page.locator('.cooking-section-heading').first().waitFor();
+  await search.evaluate((n) => n.blur());
+  await page.evaluate(() => globalThis.scrollTo(0, 0));
+};
+const HAVE_EN = ticked(['chicken', 'cauliflower', 'rice']);
+const HAVE_DE = ticked(['huhn', 'blumenkohl', 'reis']);
+const german = [false, false, undefined, 'de-DE'];
+shots.push(
+  ['what-i-have-empty-360x720-light.png', 360, 720, 'light', 'cook/have', nothingTicked],
+  [
+    'what-i-have-empty-de-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'cook/have',
+    nothingTicked,
+    ...german,
+  ],
+  ['what-i-have-empty-1000x700-light.png', 1000, 700, 'light', 'cook/have', nothingTicked],
+  ['what-i-have-360x720-light.png', 360, 720, 'light', 'cook/have', HAVE_EN],
+  ['what-i-have-360x720-dark.png', 360, 720, 'dark', 'cook/have', HAVE_EN],
+  ['what-i-have-de-360x720-light.png', 360, 720, 'light', 'cook/have', HAVE_DE, ...german],
+  ['what-i-have-1000x700-light.png', 1000, 700, 'light', 'cook/have', HAVE_EN],
+);
 // "What it can become" (issue 38) for the owner's pan with rice, ticked first: with the others in
 // the pan the group is past the first rows of its band.
 const BECOME_EN = [['rice', 'fdc-group-rice'], ...PAN_EN];

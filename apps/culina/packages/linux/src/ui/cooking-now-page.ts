@@ -1,9 +1,10 @@
-// "Cooking now", pushed from Cook (the web app's #/cook/now, docs/behaviour.md#cooking-now): tick
-// what is in the pan and see every ingredient ranked by how well it fits. Top to bottom: the pan
-// (a row per ingredient, in the order it goes in, each to take out with Undo; "Start over" with
-// Undo), what it may still need (closed), the quiet lines, what fits in sections; the search is in
-// the bottom bar, as on the stock page. Nothing ticked here is written to the stock. What is shown
-// is `ui.cookingNow` (src/cooking-now.ts): nothing is ranked here.
+// The two pages over one set of ticked ingredients: "What I have", pushed from Cook (the web app's
+// #/cook/have, docs/behaviour.md#what-i-have), and "Cooking now", pushed from it by "Cook with these"
+// (#/cook/now). Top to bottom: what is ticked (a row per ingredient, each to take out with Undo;
+// "Start over" with Undo), a few common foods while nothing is ticked, in "Cooking now" what the
+// pan may still need (closed), the quiet lines, what fits in sections; the search is in the bottom
+// bar, as on the stock page, and what it finds stands alone. Nothing ticked here is written to the
+// stock. What is shown is `ui.cookingNow` (src/cooking-now.ts): nothing is ranked here.
 import Adw from 'gi://Adw?version=1';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk?version=4.0';
@@ -14,10 +15,13 @@ import {
   SECTION_ROWS,
   needText,
   needsSummary,
+  phaseWords,
+  type Phase,
+  type StarterChoice,
   type TasteView,
 } from '@culina/app/core';
 import { withoutPeriod } from '../without-period';
-import { clear, column, text, textRow, titled, type Page, type Ui } from './context';
+import { barButton, clear, column, text, textRow, titled, type Page, type Ui } from './context';
 import { cookingList, type ListShown } from './cooking-list';
 
 const fresh = (): ListShown => ({
@@ -26,9 +30,10 @@ const fresh = (): ListShown => ({
 });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export function cookingNowPage(ui: Ui): Page {
+export function cookingNowPage(ui: Ui, phase: Phase): Page {
   const { cookingNow, s } = ui;
-  const t = s.cooking;
+  const cooking = phase === 'cooking';
+  const t = phaseWords(s.cooking, phase);
   const head = titled(t.title);
   const { scrolled, body } = column();
   const search = new Gtk.SearchEntry({
@@ -42,24 +47,42 @@ export function cookingNowPage(ui: Ui): Page {
   const bar = new Gtk.Box({ spacing: 6, css_classes: ['toolbar'] });
   bar.append(search);
   view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
-  const page = new Adw.NavigationPage({ title: t.title, tag: 'cooking-now', child: view });
+  const tag = cooking ? 'cooking-now' : 'what-i-have';
+  const page = new Adw.NavigationPage({ title: t.title, tag, child: view });
 
   let shown = fresh();
   /** "What it may still need" stays open across a redraw once opened. */
   let needsOpen = false;
   let drawn = '';
+  /** The last tick was one of the common foods: they stay to pick from (as on the web). */
+  let picking = false;
 
   const draw = (force = false): void => {
     const query = search.get_text();
-    const now = cookingNow.view(query);
+    const searching = query.trim() !== '';
+    const now = cookingNow.view(query, phase);
     readData();
-    const signature = JSON.stringify([query, now, shown, ui.session.dishFilter().meatFree]);
+    const signature = JSON.stringify([
+      query,
+      now,
+      shown,
+      picking,
+      ui.session.dishFilter().meatFree,
+    ]);
     if (!force && signature === drawn) return;
     drawn = signature;
     clear(body);
-    body.append(text(t.intro, 'dimmed'));
-    body.append(panGroup(now.pan));
-    if (now.needs !== undefined) body.append(needsGroup(now.needs));
+    // While a word is typed what it finds stands alone, at the top.
+    if (!searching) {
+      // The dishes the foods can become are not in this app yet, so the hint does not promise them.
+      body.append(text(cooking ? t.intro : s.cook.iHaveHint, 'dimmed'));
+      if (cooking || now.pan.length > 0) body.append(panGroup(now.pan));
+      if (!cooking && now.pan.length > 0)
+        body.append(barButton(t.cookWith, true, () => ui.push(cookingNowPage(ui, 'cooking'))));
+      if ((now.pan.length === 0 || picking) && now.starters.length > 0)
+        body.append(starterGroup(now.starters));
+      if (now.needs !== undefined) body.append(needsGroup(now.needs));
+    }
     const notes: string[] = [];
     if (now.meatFree !== undefined)
       notes.push(
@@ -69,12 +92,11 @@ export function cookingNowPage(ui: Ui): Page {
           t.filterWhere,
         ].join(' '),
       );
-    if (now.note === 'empty-pan') notes.push(t.listEmptyPan);
-    else if (now.note === 'loading') notes.push(s.pairing.loading);
+    if (now.note === 'loading') notes.push(s.pairing.loading);
     else if (now.note === 'not-loaded') notes.push(s.pairing.notLoaded);
     else if (now.note === 'unknown') notes.push(t.panUnknown);
     for (const note of notes) body.append(text(note, 'dimmed'));
-    const list = cookingList(ui, now.rows, now.ranked, shown, {
+    const list = cookingList(ui, phase, now.rows, now.ranked, shown, {
       add,
       more: (which) => {
         if (which === 'plain') shown = { ...shown, plain: shown.plain + COOKING_PAGE };
@@ -87,13 +109,14 @@ export function cookingNowPage(ui: Ui): Page {
       },
     });
     for (const part of list) body.append(part);
-    if (now.rows.length === 0 && query.trim() !== '') body.append(text(t.noMatch, 'dimmed'));
+    if (now.rows.length === 0 && searching) body.append(text(t.noMatch, 'dimmed'));
+    if (now.pan.length === 0) return;
     const foot = [
       ...(now.grouped ? [t.grouped] : []),
       t.basis,
       s.pairing.limits,
       `${s.pairing.source} ${s.pairing.links}`,
-      s.stages.basis,
+      ...(cooking ? [s.stages.basis] : []),
     ];
     for (const line of foot) body.append(text(line, 'dimmed', 'caption'));
   };
@@ -101,7 +124,9 @@ export function cookingNowPage(ui: Ui): Page {
   function panGroup(pan: readonly { id: string; name: string }[]): any {
     const group = new Adw.PreferencesGroup({
       title: t.panHeading,
-      description: withoutPeriod(pan.length === 0 ? t.panEmpty : pan.length > 1 ? t.panOrder : ''),
+      description: withoutPeriod(
+        pan.length === 0 ? t.panEmpty : cooking && pan.length > 1 ? t.panOrder : '',
+      ),
     });
     if (pan.length > 0) {
       const over = new Gtk.Button({
@@ -126,6 +151,27 @@ export function cookingNowPage(ui: Ui): Page {
       row.add_suffix(remove);
       group.add(row);
     }
+    return group;
+  }
+
+  /** The common foods, a button each; as many in a line as fit. */
+  function starterGroup(choices: readonly StarterChoice[]): any {
+    const group = new Adw.PreferencesGroup({ title: t.startersHeading });
+    const flow = new Gtk.FlowBox({
+      selection_mode: Gtk.SelectionMode.NONE,
+      column_spacing: 6,
+      row_spacing: 6,
+      min_children_per_line: 2,
+      max_children_per_line: 6,
+    });
+    for (const { id, name } of choices) {
+      const button = new Gtk.Button({ label: name, css_classes: ['culina-target'] });
+      button.update_property([Gtk.AccessibleProperty.LABEL], [`${t.have.addLead} ${name}`]);
+      button.connect('clicked', () => add(id, true));
+      // The button is what a finger or the keyboard reaches, not the cell around it.
+      flow.append(new Gtk.FlowBoxChild({ child: button, focusable: false }));
+    }
+    group.add(flow);
     return group;
   }
 
@@ -168,16 +214,22 @@ export function cookingNowPage(ui: Ui): Page {
     });
   }
 
-  function add(id: string): void {
+  function add(id: string, fromStart = false): void {
+    const searched = search.get_text() !== '';
+    picking = fromStart;
     cookingNow.add(id);
     shown = fresh();
-    // A found ingredient is in the pan: the search is done, the whole ranking shows what fits now.
-    // Clearing it draws the page (search-changed); quiet while the text is set.
+    // After a search on to the next word, with the keyboard still open. Before the page is drawn
+    // anew: the tapped row goes with it, and GTK would hand its focus to a row that is left and
+    // scroll there, away from the top.
+    if (searched) search.grab_focus();
+    // The food is ticked: the search is done, and what fits now shows. Clearing it draws the page
+    // (search-changed); quiet while the text is set.
     quiet = true;
     search.set_text('');
     quiet = false;
     draw();
-    // The ranking is new: back to the top, where the pan shows what was added.
+    // Back to the top, where the pan shows what was added.
     scrolled.get_vadjustment().set_value(0);
   }
   function take(id: string, name: string): void {
@@ -199,6 +251,7 @@ export function cookingNowPage(ui: Ui): Page {
       label: t.undo,
       run: () => {
         cookingNow.undoStartOver(before);
+        picking = false;
         draw();
       },
     });
@@ -210,6 +263,8 @@ export function cookingNowPage(ui: Ui): Page {
     shown = fresh();
     draw();
   });
+  // Back from "Cooking now", where the pan may have changed.
+  page.connect('showing', () => draw());
   draw(true);
   return { page, update: () => draw() };
 }

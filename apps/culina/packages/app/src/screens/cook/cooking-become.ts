@@ -1,4 +1,4 @@
-// "What it can become" on Cooking now: from two ticked ingredients on, up to five dishes with what
+// "What it can become" of what is ticked: from one ingredient on, up to five dishes with what
 // of the pan each uses and what it lacks; one quiet line when none (the choice is ./can-become.ts,
 // the rule src/dishes/pan-dishes.ts). A tap on a frame offered with another filling chooses that
 // filling first, as the frame's page would (kept while the app is open, never stored). Asked again
@@ -12,8 +12,8 @@ import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { becomeSteps } from './can-become';
 
-/** The least ticked ingredients for the section (the issue's rule). */
-export const BECOME_FROM = 2;
+/** The least ticked ingredients for the section: one, since it took in "Start from one ingredient" (issue 228). */
+export const BECOME_FROM = 1;
 /** At most this many lacking lines are named; more say how many. */
 const NAMED = 2;
 /** The longest the finder runs before the page may draw and take a tap or a key, in ms. */
@@ -32,14 +32,13 @@ export const lacksLine = (dish: Pick<PanDish, 'lacking' | 'lacks'>): string | un
       ? t.becomeLacks(dish.lacks.join(', '))
       : t.becomeLacksMore(dish.lacking);
 
-const row = (dish: PanDish, nameOf: (id: string) => string): HTMLElement => {
+/** @param one - One ingredient is ticked: every dish uses it, so no row says so. */
+const row = (dish: PanDish, nameOf: (id: string) => string, one: boolean): HTMLElement => {
   const item = el('li');
   const a = el('a', 'entry-row row-link become-row');
   a.href = dish.entry.href;
-  a.append(
-    el('span', 'entry-name', dish.entry.name),
-    el('span', 'entry-meta', t.becomeUses(dish.uses.map(nameOf).join(', '))),
-  );
+  a.append(el('span', 'entry-name', dish.entry.name));
+  if (!one) a.append(el('span', 'entry-meta', t.becomeUses(dish.uses.map(nameOf).join(', '))));
   const lacks = lacksLine(dish);
   if (lacks !== undefined) a.append(el('span', 'entry-meta', lacks));
   const { filling } = dish;
@@ -58,11 +57,15 @@ export interface BecomeSection {
   refresh(pan: readonly string[]): void;
 }
 
-const draw = (dishes: readonly PanDish[], nameOf: (id: string) => string): HTMLElement[] => {
-  if (dishes.length === 0) return [el('p', 'muted cooking-become-none', t.becomeNone)];
+const draw = (
+  dishes: readonly PanDish[],
+  nameOf: (id: string) => string,
+  ticked: number,
+): HTMLElement[] => {
+  if (dishes.length === 0) return [el('p', 'muted cooking-become-none', t.becomeNone(ticked))];
   const list = el('ul', 'rows cooking-become-list');
   list.setAttribute('aria-label', t.becomeHeading);
-  list.append(...dishes.map((d) => row(d, nameOf)));
+  list.append(...dishes.map((d) => row(d, nameOf, ticked === 1)));
   return [el('h2', 'cooking-become-heading', t.becomeHeading), list];
 };
 
@@ -108,7 +111,7 @@ export const becomeSection = (nameOf: (id: string) => string, drawn: () => void)
           setTimeout(slice, 0);
           return;
         }
-        shown = draw(step.value, nameOf);
+        shown = draw(step.value, nameOf, pan.length);
         working = false;
         drawn();
       };

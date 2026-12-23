@@ -1,9 +1,12 @@
-// "Cooking now", #/cook/now (issue 19): tick what is in the pan, see every ingredient of the
-// catalogue and the notebook ranked by how well it fits, in bands with the reason. Nothing ticked
-// is written to the stock: the pan is a draft in the drafts store, not a dish (docs/behaviour.md).
-// The ranking is `fitView` (src/pairing/view.ts); the search, the filter "Without meat and fish"
-// and the pages are src/cooking/view.ts; when to add is the add-stage table (src/stage/view.ts), what
-// the pan may still need the dish editor's section (../editor/taste-needs.ts); no arithmetic here.
+// The two screens over one set of ticked ingredients (issues 19 and 228): "What I have", #/cook/have,
+// where the cook ticks what is at hand and sees what it can become and what fits with it, and
+// "Cooking now", #/cook/now, where the same ingredients are in the pan: the order they go in, when
+// to add and what the pan may still need. Nothing ticked is written to the stock: it is a draft in
+// the drafts store, not a dish (docs/behaviour.md). The ranking is `fitView` (src/pairing/view.ts);
+// the search, its order and the filter "Without meat and fish" are src/cooking/view.ts, the foods
+// offered at the start src/cooking/starters.ts; when to add is the add-stage table
+// (src/stage/view.ts), what the pan may still need the dish editor's section
+// (../editor/taste-needs.ts); no arithmetic here.
 import { inStageOrder } from '@culina/engine';
 import { catalogueBelow } from '../../characters/below';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
@@ -23,7 +26,9 @@ import {
   listedRows,
   type Section,
 } from '../../cooking/sections';
+import { startersOf } from '../../cooking/starters';
 import { PAGE, offeredIngredients, rankPan, type Offered, type Ranking } from '../../cooking/view';
+import { phaseWords, type Phase } from '../../cooking/words';
 import { currentDishFilter } from '../../browse/filter';
 import {
   dropDraft,
@@ -51,16 +56,23 @@ import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
 import { nextId } from '../fields';
 import { panSection } from './cooking-pan';
-import { rowNodes } from './cooking-rows';
-
-const t = strings.cooking;
+import { listNotes } from './cooking-notes';
+import { moreButton, rowNodes } from './cooking-rows';
+import { starterSection } from './cooking-starters';
 
 const freshShown = (): Record<Section, number> =>
   Object.fromEntries(SECTIONS.map((section) => [section, SECTION_ROWS])) as Record<Section, number>;
 
-export const cookingNowScreen = (): HTMLElement => {
+export const cookingNowScreen = (phase: Phase): HTMLElement => {
+  const t = phaseWords(strings.cooking, phase);
+  const cooking = phase === 'cooking';
   const section = el('section', 'screen cooking-now');
-  pageHead({ title: t.title, back: { label: strings.cook.backToCook, href: hashFor('cook') } });
+  pageHead({
+    title: t.title,
+    back: cooking
+      ? { label: t.backToHave, href: hashFor('cook', undefined, 'have') }
+      : { label: strings.cook.backToCook, href: hashFor('cook') },
+  });
   const problem = storeProblem();
   if (problem !== undefined) {
     section.append(el('p', 'note-quiet', storeText(problem)));
@@ -79,6 +91,8 @@ export const cookingNowScreen = (): HTMLElement => {
   let count = PAGE;
   let shown = freshShown();
   let started = false;
+  /** The last tick was one of the common foods: they stay to pick from. */
+  let picking = false;
 
   const recordOf = (id: string): IngredientRecord | undefined =>
     getIngredient(id) ?? catalogue.get(id);
@@ -92,7 +106,7 @@ export const cookingNowScreen = (): HTMLElement => {
       .filter((id) => recordOf(id) !== undefined)
       .map((id) => ({ ingredient: id, name: names.nameOf(id) }));
 
-  const pan = panSection({
+  const pan = panSection(phase, {
     onRemove: (id) => remove(id),
     onStartOver: () => startOver(),
     onSave: () => void save(),
@@ -106,18 +120,23 @@ export const cookingNowScreen = (): HTMLElement => {
   searchLabel.htmlFor = search.id;
   const searchWrap = el('div', 'field-wrap');
   searchWrap.append(searchLabel, search);
+  // The focus stays in the field after a tap on what it found, so the tick is said here.
+  const said = el('p', 'sr-only');
+  said.setAttribute('role', 'status');
+  const starters = starterSection((id) => add(id, true));
   const results = el('div', 'cooking-results');
   const footer = el('div', 'cooking-basis');
   footer.append(
     el('p', 'muted', t.basis),
     el('p', 'muted', strings.pairing.limits),
     el('p', 'muted', `${strings.pairing.source} ${strings.pairing.links}`),
-    el('p', 'muted', strings.stages.basis),
+    ...(cooking ? [el('p', 'muted', strings.stages.basis)] : []),
   );
   const needs = tasteNeeds({ lines: () => panLines(), folded: true });
   // The section answers later; its answer redraws the results (declared below).
   const become = becomeSection(names.nameOf, () => drawResults());
-  const stageOf = (id: string) => stageText(id, names.parentOf, strings.stages, appLang);
+  const stageOf = (id: string) =>
+    cooking ? stageText(id, names.parentOf, strings.stages, appLang) : undefined;
 
   const prepare = (): void => {
     const records = new Map<string, IngredientRecord>(catalogue);
@@ -131,21 +150,18 @@ export const cookingNowScreen = (): HTMLElement => {
     );
   };
 
+  /** The way to the cook's own components and dishes with the one ticked ingredient. */
+  const mineWith = (): HTMLElement[] => {
+    const [id] = ids;
+    if (cooking || id === undefined || ids.length > 1 || getIngredient(id) === undefined) return [];
+    const link = el('a', 'btn quiet cooking-mine-with', t.mineWith(names.nameOf(id)));
+    link.href = hashFor('cook', id, 'with');
+    return [link];
+  };
+
   const drawResults = (): void => {
     const lines = panLines();
-    const notes: HTMLElement[] = [];
-    if (meatFree) {
-      const text = [
-        t.filterOn,
-        ...(offered.unknown > 0 ? [t.filterUnknown(offered.unknown)] : []),
-        t.filterWhere,
-      ].join(' ');
-      notes.push(el('p', 'muted cooking-filter', text));
-    }
-    if (lines.length === 0) notes.push(el('p', 'muted', t.listEmptyPan));
-    else if (pairState === 'failed') notes.push(el('p', 'muted', strings.pairing.notLoaded));
-    else if (pairState !== 'ready') notes.push(el('p', 'muted', strings.pairing.loading));
-    else if (!ranking.known) notes.push(el('p', 'muted', t.panUnknown));
+    const searching = query.trim() !== '';
     const { rows, grouped } = listedRows(ranking, query, {
       recordOf,
       loaded,
@@ -154,8 +170,16 @@ export const cookingNowScreen = (): HTMLElement => {
       lang: appLang,
     });
     const nodes: HTMLElement[] = [
-      ...notes,
-      ...rowNodes(rows, count, ranking.known, {
+      ...listNotes({
+        words: t,
+        meatFree,
+        offered,
+        ticked: lines.length > 0,
+        pairings: pairState,
+        known: ranking.known,
+      }),
+      ...rowNodes(rows, count, ranking.known && !searching, {
+        words: t,
         onAdd: add,
         stageOf,
         shown,
@@ -165,42 +189,39 @@ export const cookingNowScreen = (): HTMLElement => {
         },
       }),
     ];
-    if (rows.length === 0 && query.trim() !== '' && started)
+    if (rows.length === 0 && searching && started)
       nodes.push(el('p', 'muted cooking-none', t.noMatch));
-    if (!ranking.known && rows.length > count) {
-      const more = el(
-        'button',
-        'btn quiet cooking-more',
-        t.more(Math.min(PAGE, rows.length - count)),
+    if (searching && rows.length > count)
+      nodes.push(
+        moreButton(Math.min(PAGE, rows.length - count), () => {
+          count += PAGE;
+          drawResults();
+        }),
       );
-      more.type = 'button';
-      more.addEventListener('click', () => {
-        count += PAGE;
-        drawResults();
-      });
-      nodes.push(more);
-    }
     if (grouped) nodes.push(el('p', 'muted cooking-grouped', t.grouped));
     if (become.busy()) results.setAttribute('aria-busy', 'true');
     else results.removeAttribute('aria-busy');
+    const heading = searching ? t.foundHeading : lines.length > 0 ? t.listHeading : undefined;
+    starters.draw(
+      (ids.length === 0 || picking) && !searching ? startersOf(offered.records, ids, appLang) : [],
+    );
+    // While a word is typed what it finds stands right under the field, and nothing else.
     results.replaceChildren(
-      ...become.nodes(),
-      el('h2', 'cooking-list-heading', t.listHeading),
+      ...(searching ? [] : [...become.nodes(), ...mineWith()]),
+      ...(heading === undefined ? [] : [el('h2', 'cooking-list-heading', heading)]),
       ...nodes,
-      needs.element,
+      ...(cooking && !searching ? [needs.element] : []),
     );
   };
 
   const redraw = (): void => {
     ranking = rankPan(panLines(), offered.records, loaded, names, AFFINITIES);
     const lines = panLines();
-    const inPan = inStageOrder(
-      lines.map((line) => line.ingredient),
-      ADD_STAGE_TABLE,
-      names.parentOf,
-    );
+    const ticked = lines.map((line) => line.ingredient);
+    const inPan = cooking ? inStageOrder(ticked, ADD_STAGE_TABLE, names.parentOf) : ticked;
     pan.draw(inPan.map((id) => ({ id, name: names.nameOf(id) })));
     needs.element.hidden = lines.length === 0;
+    footer.hidden = lines.length === 0;
     needs.refresh();
     // In the order the chips show, so "uses: …" names them in that order too.
     become.refresh(inPan);
@@ -226,9 +247,17 @@ export const cookingNowScreen = (): HTMLElement => {
     redraw();
   };
 
-  function add(id: string): void {
+  function add(id: string, fromStart = false): void {
+    const searched = query !== '';
+    picking = fromStart;
+    query = '';
+    search.value = '';
+    count = PAGE;
     change(withAdded(ids, id));
-    pan.focusHeading();
+    said.textContent = t.added(names.nameOf(id));
+    // A word was typed: on to the next one, with the keyboard still open. Else it stays closed.
+    if (searched) search.focus();
+    else pan.focusHeading();
   }
   function remove(id: string): void {
     const index = ids.indexOf(id);
@@ -242,7 +271,13 @@ export const cookingNowScreen = (): HTMLElement => {
   function startOver(): void {
     const before = ids;
     change([]);
-    showToast(t.startedOver, { label: t.undo, run: () => change(withUndone(before, ids)) });
+    showToast(t.startedOver, {
+      label: t.undo,
+      run: () => {
+        picking = false;
+        change(withUndone(before, ids));
+      },
+    });
   }
   const save = saver(
     () => panLines().map((line) => line.ingredient),
@@ -255,10 +290,15 @@ export const cookingNowScreen = (): HTMLElement => {
     shown = freshShown();
     drawResults();
   });
-  section.append(pan.node, searchWrap, results, footer);
+  // A press on a found row leaves the focus in the field, so the keyboard does not close and open.
+  results.addEventListener('mousedown', (e) => {
+    if (query !== '') e.preventDefault();
+  });
+  section.append(pan.node, searchWrap, said, starters.node, results, footer);
 
   // Nothing is drawn before the pan and the names are there: a chip never shows an id.
   pan.node.hidden = true;
+  starters.node.hidden = true;
   results.hidden = true;
   void Promise.all([loadDraft(PAN_KEY), loadNames()]).then(([draft, entries]) => {
     catalogue = entries;

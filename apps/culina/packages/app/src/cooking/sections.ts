@@ -1,5 +1,5 @@
-// How the list of "Cooking now" is laid out, for every shell: which rows it shows (the search, else
-// one row per family and per flavour entity once ranked) and the sections of a banded list
+// How the list of "What I have" and "Cooking now" is laid out, for every shell: which rows it shows
+// (the search, else one row per family and per flavour entity once ranked, else none) and the sections of a banded list
 // (strong fit, good fit, might work, everything else), each showing a few rows and a "More".
 // Pure but for the lookups and names it is given.
 import type { Lang } from '@culina/engine';
@@ -36,8 +36,10 @@ export interface ListedRows {
 }
 
 /**
- * The rows the list shows: with a search every row whose ingredient has a matching name; ranked,
- * one per family (`onePerFamily`) and one per flavour entity (`onePerEntity`); else all of them.
+ * The rows the list shows: with a search those whose ingredient has a matching name, the food
+ * itself first (`searchRows`); ranked, one per family (`onePerFamily`) and one per flavour entity
+ * (`onePerEntity`); else none: the catalogue by name begins with Abiyuch and answers no question
+ * (issue 228).
  */
 export const listedRows = (
   ranking: Ranking,
@@ -61,6 +63,6 @@ export const listedRows = (
           context.parentOf,
           context.isOwn,
         )
-      : ranking.rows;
+      : [];
   return { rows, grouped: !searching && ranking.known && rows.length < ranking.rows.length };
 };

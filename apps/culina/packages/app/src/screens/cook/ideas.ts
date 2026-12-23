@@ -27,8 +27,12 @@ export interface IdeasSection {
   redraw: () => void;
 }
 
-/** The section; hidden while there is no dish at all. */
-export const ideasSection = (): IdeasSection => {
+/**
+ * The section; hidden while there is no dish at all.
+ * @param after - Stands right under the main idea ("I have …"); alone while there is no idea.
+ */
+export const ideasSection = (after: HTMLElement): IdeasSection => {
+  const element = el('div', 'cook-ideas-place');
   const section = el('section', 'cook-ideas');
   const heading = el('h2', 'cook-ideas-heading', t.ideasHeading);
   heading.id = 'cook-ideas-heading';
@@ -56,6 +60,8 @@ export const ideasSection = (): IdeasSection => {
     }
     const walked = ideasNow(asked.at, 3, [...asked.cravings]);
     section.hidden = walked.ideas.length === 0;
+    if (section.hidden) element.append(after);
+    else if (main.nextSibling !== after) main.after(after);
     section.dataset.drawn = 'true';
     chips.update(cravingsHere(), asked.cravings);
     nearest.hidden = !walked.nearest;
@@ -101,6 +107,7 @@ export const ideasSection = (): IdeasSection => {
   };
   window.addEventListener('storage', onStorage);
   section.append(heading, chips.element, filterLine, nearest, main, list, other, skill.element);
+  element.append(section);
 
   // The catalogue gives the characters of the shipped dishes and the parents the season table
   // reads: the ideas are drawn once it is there (or could not be read), so that they do not change
@@ -115,5 +122,5 @@ export const ideasSection = (): IdeasSection => {
     };
     void loadNames().then(first, first);
   }
-  return { element: section, redraw: draw };
+  return { element, redraw: draw };
 };

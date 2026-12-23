@@ -1,7 +1,9 @@
-// The list of "Cooking now": one row per ingredient with what in the pan it goes with and when it
-// goes into the pan (issue 20); a tap on a row puts it in the pan. Banded, the rows stand in
-// sections (strong fit, good fit, might work, everything else), each showing a few and a "More".
+// The list of "What I have" and "Cooking now": one row per ingredient with what in the pan it goes with and when it
+// goes into the pan (issue 20); a tap on a row ticks it. Banded, the rows stand in sections (strong
+// fit, good fit, might work, everything else), each showing a few and a "More"; what a search found
+// is one list, the food itself first.
 import { SECTION_MORE, sectionsOf, type Section } from '../../cooking/sections';
+import type { phaseWords } from '../../cooking/words';
 import type { CookingRow } from '../../cooking/view';
 import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
@@ -11,6 +13,8 @@ const t = strings.cooking;
 
 /** What a row needs besides its data: the tap, and the stage of an ingredient (undefined: none). */
 export interface RowHandlers {
+  /** The texts of the phase. */
+  words: ReturnType<typeof phaseWords>;
   onAdd(id: string): void;
   stageOf(id: string): StageText | undefined;
 }
@@ -22,7 +26,7 @@ const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
   button.dataset['id'] = row.ingredient;
   button.dataset['band'] = row.band;
   const head = el('span', 'cook-head');
-  head.append(el('span', 'sr-only', `${t.addLead} `), el('span', 'entry-name', row.name));
+  head.append(el('span', 'sr-only', `${on.words.addLead} `), el('span', 'entry-name', row.name));
   if (row.alias !== undefined)
     head.append(el('span', 'entry-meta', strings.cook.startFoundThrough(row.alias)));
   button.append(head);
@@ -45,9 +49,17 @@ const rowItem = (row: CookingRow, on: RowHandlers): HTMLElement => {
 
 const list = (rows: readonly CookingRow[], on: RowHandlers): HTMLElement => {
   const ul = el('ul', 'rows cooking-list');
-  ul.setAttribute('aria-label', t.listLabel);
+  ul.setAttribute('aria-label', on.words.listLabel);
   ul.append(...rows.map((row) => rowItem(row, on)));
   return ul;
+};
+
+/** "Show 40 more" under a list. */
+export const moreButton = (n: number, onMore: () => void): HTMLButtonElement => {
+  const more = el('button', 'btn quiet cooking-more', t.more(n));
+  more.type = 'button';
+  more.addEventListener('click', onMore);
+  return more;
 };
 
 /** What the screen asks of the list besides the rows. */
@@ -58,8 +70,7 @@ export interface ListOptions extends RowHandlers {
 }
 
 /**
- * The nodes of the list. Not banded (nothing in the pan, or nothing known of it): one plain list of
- * the first `plain` rows. Banded: a heading, the first rows and a "More" for each section.
+ * The nodes of the list. Not banded (a search): one plain list of the first `plain` rows. Banded: a heading, the first rows and a "More" for each section.
  */
 export const rowNodes = (
   rows: readonly CookingRow[],
@@ -76,14 +87,8 @@ export const rowNodes = (
       list(own.slice(0, count), on),
     );
     if (own.length > count) {
-      const more = el(
-        'button',
-        'btn quiet cooking-more',
-        t.more(Math.min(SECTION_MORE, own.length - count)),
-      );
-      more.type = 'button';
+      const more = moreButton(Math.min(SECTION_MORE, own.length - count), () => on.onMore(section));
       more.dataset['section'] = section;
-      more.addEventListener('click', () => on.onMore(section));
       out.push(more);
     }
   }

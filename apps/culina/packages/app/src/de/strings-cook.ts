@@ -45,7 +45,8 @@ export const cookStringsDe: typeof cookStrings = {
   becomeUses: (names: string): string => `nutzt: ${names}`,
   becomeLacks: (names: string): string => `braucht noch: ${names}`,
   becomeLacksMore: (n: number): string => `noch ${n} nötig`,
-  becomeNone: 'Noch nichts in der App verwendet diese Zutaten.',
+  becomeNone: (ticked: number): string =>
+    `Noch nichts in der App verwendet diese ${ticked === 1 ? 'Zutat' : 'Zutaten'}.`,
   ideaAgainKind: 'Schon gekocht',
   ideaNew: 'Noch nicht gekocht',
   agoRecent: (days: number): string =>
@@ -138,15 +139,7 @@ export const cookStringsDe: typeof cookStrings = {
   needsHeading: 'Braucht',
   notInCatalogue: (names: string): string =>
     `Noch nicht im Katalog, deshalb nicht gezählt: ${names}`,
-  // Start from one ingredient
-  startSummary: 'Von einer Zutat ausgehen',
-  startHint:
-    'Eigene Komponenten und Gerichte, die sie verwenden, oder etwas, wofür sie einspringen kann.',
-  startStock: 'Aus dem Vorrat',
-  startSearchLabel: 'In deinen Zutaten suchen',
-  startFound: 'Gefundene Zutaten',
-  startNone: 'Keine deiner Zutaten hat diesen Namen.',
-  startNoStock: 'Noch nichts angehakt, such also nach dem Namen.',
+  // What uses one ingredient
   startFoundThrough: (name: string): string => `auch ${name} genannt`,
   withHeading: (name: string): string => `Was ${name} verwendet`,
   withNote:

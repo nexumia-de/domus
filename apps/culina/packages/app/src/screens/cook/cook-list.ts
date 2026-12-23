@@ -1,18 +1,16 @@
-// Today (docs/decisions/useful-first.md, route #/cook): the one screen for "what do I cook". "Cooking
-// now", the way to the stock and today's ideas (./ideas.ts); the one list of every dish moved to
-// Dishes (./browse-screen.ts, #/browse); and "Start from one ingredient", which opens
-// #/cook/<id>/with (./cook-screen.ts). The old addresses #/start and #/cook/use-up lead here
-// (`cookRedirect` in ./redirect.ts, handed to the router in main.ts; #/start is no route and opens
-// the default).
-import { listIngredients, storeProblem } from '../../notebook';
+// Today (docs/decisions/useful-first.md, route #/cook): the one screen for "what do I cook": today's
+// ideas (./ideas.ts) with "I have … what can it become?" (./cooking-now.ts) right under the first of
+// them, then the way to the stock and to the one list of every dish (Dishes, ./browse-screen.ts,
+// #/browse). "Start from one ingredient" went into "What I have" (issue 228). The old addresses
+// #/start and #/cook/use-up lead here (`cookRedirect` in ./redirect.ts, handed to the router in
+// main.ts; #/start is no route and opens the default).
+import { storeProblem } from '../../notebook';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
-import { notebookSource } from '../../cook/source';
 import { storeText } from '../editor/store-text';
 import { staplesOffer } from '../stock/staples';
 import { ideasSection } from './ideas';
-import { startSection } from './start';
 import { pageHead } from '../../shell/page-head';
 
 const t = strings.cook;
@@ -20,38 +18,27 @@ const t = strings.cook;
 export const cookListScreen = (): HTMLElement => {
   const section = el('section', 'screen cook-screen cook-list-screen');
   pageHead({ title: t.title });
-  // The ideas come first: a cook opens the app to learn what to cook. "I have …" ("Cooking now")
-  // and the way to the stock share one row below them.
-  const now = el('a', 'btn cooking-entry');
-  now.href = hashFor('cook', undefined, 'now');
-  now.append(
+  // The first idea comes first: a cook opens the app to learn what to cook. Then the other way in.
+  const have = el('a', 'btn cooking-entry');
+  have.href = hashFor('cook', undefined, 'have');
+  have.append(
     el('span', 'cooking-entry-name', t.iHaveEntry),
     el('span', 'muted cooking-entry-hint', t.iHaveHint),
   );
-  const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
-  stock.href = hashFor('stock');
-  const head = el('div', 'cook-title-row');
-  head.append(now, stock);
   const problem = storeProblem();
-  if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)));
+  if (problem !== undefined) section.append(el('p', 'note-quiet', storeText(problem)), have);
   else {
     const offer = staplesOffer();
     if (offer !== undefined) section.append(offer);
+    // With no input; the one dish filter narrows them, so a change of it draws them again.
+    section.append(ideasSection(have).element);
   }
-  // Today's ideas, with no input; the one dish filter narrows them, so a change of it draws them again.
-  const ideas = problem === undefined ? ideasSection() : undefined;
-  if (ideas !== undefined) section.append(ideas.element);
-  section.append(head);
   const all = el('a', 'btn quiet cook-all-dishes', t.allDishes);
   all.href = hashFor('browse');
-  section.append(all);
-  if (problem === undefined) {
-    const ticked = new Set(
-      notebookSource()
-        .stock.filter((s) => s.ref.kind === 'ingredient')
-        .map((s) => s.ref.id),
-    );
-    section.append(startSection(listIngredients(), ticked, false));
-  }
+  const stock = el('a', 'btn quiet cook-stock-link', t.tabStock);
+  stock.href = hashFor('stock');
+  const more = el('div', 'cook-more-row');
+  more.append(all, stock);
+  section.append(more);
   return section;
 };
