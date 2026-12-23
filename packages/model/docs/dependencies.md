@@ -37,7 +37,7 @@ in the app.
 | Action               | Version | Use                      |
 | -------------------- | ------- | ------------------------ |
 | `actions/checkout`   | v7.0.1  | Checkout in CI           |
-| `actions/setup-node` | v7.1.0  | Node and npm cache in CI |
+| `actions/setup-node` | v7.2.0  | Node and npm cache in CI |
 
 Both are pinned to a commit SHA in `.github/workflows/ci.yml`.
 
