@@ -26,7 +26,7 @@ were given one part each and reported back.
 - **Written by**: one agent (Claude Code): `src/screens/dish-name.ts`, `src/notebook/verdict-today.ts`, `step-names.mjs`, the step texts of 30 recipes, their tests, docs.
 - **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 258 and the rules, every changed recipe text, four of the eight new screenshots; a code review (one forked reviewer, 4 findings, all confirmed). The reviewer wrote the fixes; nobody else has checked those.
 - **Findings, fixed**: an action tapped while a verdict was being written ran in between, so the toast could say "marked as cooked today" with no day kept; an Undo the store refused half way took back the verdict and left the day; a page drawn anew under the toast kept showing what its Undo had taken back; three files were not formatted, which made `culina-check` red. The two new cases of `test/verdict-today.test.ts` and the new checks of `e2e/dish-verdict-today.mjs` fail on 69112b85; its earlier cases pass before and after.
-- **Counts**: Culina 1367 engine, 1977 app and 50 native tests; 62 browser scenarios in four parallel parts.
+- **Counts**: Culina 1367 engine, 1970 app and 50 native tests (with `main` at d87c4086); 62 browser scenarios in four parallel parts.
 - **Not verified by anyone**: a real phone, a screen reader, two real tabs, the Flatpak builds, second names of foods the table does not know.
 
 ## 2026-12-23: review of pull request 256 (Culina: a tap during a late answer, issue 255)
