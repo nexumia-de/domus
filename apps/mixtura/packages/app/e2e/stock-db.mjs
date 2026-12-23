@@ -110,6 +110,24 @@ export const readStock = (page, space) =>
     space ?? null,
   );
 
+/**
+ * The live entries of the shopping list of one space (id or name; the only one without `space`):
+ * the collection `list`, which Emptio shows.
+ */
+export const readList = (page, space) =>
+  inDb(
+    page,
+    ({ spaces, collections, done, pick }, which) => {
+      const all = spaces.getAll();
+      all.onsuccess = () => {
+        const get = collections.get([pick(all.result, which).id, 'list']);
+        get.onsuccess = () =>
+          done((get.result?.records ?? []).filter((r) => !r.deleted).map((r) => r.value));
+      };
+    },
+    space ?? null,
+  );
+
 /** The ids of the ingredients a space (or any space) has in stock, sorted. */
 export const presentIds = async (page, space) =>
   [

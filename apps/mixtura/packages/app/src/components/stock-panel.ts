@@ -3,12 +3,17 @@
 
 import { h } from '../dom';
 import * as glyph from './glyphs';
+import { shoppingStrings as shopping } from '../shopping/strings';
 import { stockStrings as t } from '../screens/spec/stock-strings';
 import type { StockPanelVM, StockRowVM } from '../screens/spec/stock-panel-vm';
 
 export interface StockPanelActions {
   /** Marks an ingredient as in stock (with Undo); absent while the stock cannot be written. */
   mark?: (id: string, name: string) => void;
+  /** Puts everything missing on the shopping list (with Undo); absent like `mark`. */
+  buy?: () => void;
+  /** The space whose list that is, when the household has more than one. */
+  buySpace?: string | undefined;
 }
 
 const shape = (state: StockRowVM['state']): SVGElement =>
@@ -68,6 +73,30 @@ function row(vm: StockRowVM, actions: StockPanelActions): HTMLElement {
   );
 }
 
+/** One button for all that is missing: what is at hand after all is marked in stock first. */
+function buyRow(vm: StockPanelVM, actions: StockPanelActions): HTMLElement | null {
+  if (!actions.buy || vm.toBuy.length === 0) return null;
+  const label = vm.toBuy.length === 1 ? shopping.offerButton : shopping.offerAll(vm.toBuy.length);
+  return h(
+    'div',
+    { class: 'stock-panel-buy' },
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'btn btn--tonal',
+        'data-action': 'shopping-list',
+        'data-focus': 'shopping-list',
+        'aria-label': `${label}: ${vm.toBuy.map((i) => i.name).join(', ')}`,
+        onclick: actions.buy,
+      },
+      label,
+    ),
+    actions.buySpace !== undefined &&
+      h('p', { class: 'note', 'data-buy-space': '' }, shopping.space(actions.buySpace)),
+  );
+}
+
 export function stockPanel(
   vm: StockPanelVM | undefined,
   actions: StockPanelActions,
@@ -86,5 +115,6 @@ export function stockPanel(
           h('a', { class: 'line-link', href: '#/stock' }, t.openStock),
         )
       : h('ul', { class: 'stock-rows' }, ...vm.rows.map((r) => row(r, actions))),
+    buyRow(vm, actions),
   );
 }

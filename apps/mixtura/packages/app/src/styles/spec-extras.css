@@ -46,6 +46,14 @@
   gap: var(--sp-2);
 }
 
+.stock-panel-buy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-start;
+  margin-top: var(--sp-3);
+}
+
 /* Substitutes in the editor (#89) and the in-stock mark in the picker */
 
 .sub-row {

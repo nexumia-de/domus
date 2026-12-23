@@ -16,3 +16,7 @@ export { LIST, entriesOf, isEntryValue } from './record';
 export type { StoredRecord } from './record';
 export { entryName, planAdd, planAdds, valueFor } from './plan-add';
 export type { AddInput, AddPlan, PlanDeps, Put } from './plan-add';
+export { handOverEdit, sameValue, undoHandOverEdit } from './hand-over';
+export type { HandOverLine, HandOverOutcome, ListEdit, ListWrite, UndoOutcome } from './hand-over';
+export { handOverSummary, handOverTexts, undoSaid, writtenNames } from './hand-over-texts';
+export type { HandOverTexts } from './hand-over-texts';

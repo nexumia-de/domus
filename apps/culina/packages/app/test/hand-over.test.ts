@@ -17,13 +17,7 @@ import { CATEGORIES, LIST, entriesOf, planAdd, type AddInput, type Entry } from 
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, test } from 'vitest';
 import { freeLines } from '@culina/engine';
-import {
-  finalOutcome,
-  handOver,
-  handOverEdit,
-  handOverGone,
-  undoHandOver,
-} from '../src/shared-list/hand-over';
+import { finalOutcome, handOver, handOverGone, undoHandOver } from '../src/shared-list/hand-over';
 import { SPACE_KEY } from '../src/prefs';
 import { createStockSpace, type StockSpace } from '../src/shared-stock/space';
 import { memoryPrefs, memoryStorage, noTimers } from './stock-helpers';
@@ -709,16 +703,5 @@ describe('orderings', () => {
     expect(storage.files.has(`${space.id}/stock.json`)).toBe(true);
     expect(storage.files.get(`${space.id}/list.json`)?.body).toBe('not a sealed file');
     culina.stop();
-  });
-});
-
-describe('handOverEdit', () => {
-  test('two lines of one thing in one hand-over: the second counts as added with the first', () => {
-    const { outcome } = handOverEdit(
-      [],
-      [line('Butter', 'fdc-173410', '200 g'), line('Butter', 'fdc-173410', '2 tbsp')],
-      { now: clock(), newId: ids() },
-    ) as { outcome: { lines: { outcome: string }[] } };
-    expect(outcome.lines.map((l) => l.outcome)).toEqual(['added', 'added']);
   });
 });

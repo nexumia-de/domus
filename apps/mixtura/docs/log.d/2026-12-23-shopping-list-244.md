@@ -1,0 +1,3 @@
+- **On the shopping list** ([issue 244](https://github.com/nexumia-de/domus/issues/244), [screens](../screens-stock-settings.md#on-the-shopping-list-244)): a bottle from Buy Next and what a drink lacks go on the household's shopping list with one tap and Undo. The decision and the words are shared with Culina in `packages/list`; Mixtura's loops keep `list` and `list-categories` in step.
+- **Decided by the agent**, easy to undo: no confirmation (Undo instead), no amounts, no button while nothing is in stock, no ingredient id on the entry, water left out, `alcohol` as the category of what has alcohol.
+- **Tests**: `test/put-on-list.test.ts`, `e2e/shopping-list.mjs`, `scripts/site-e2e.mjs`. Not proved: two real devices, a real phone, a screen reader.

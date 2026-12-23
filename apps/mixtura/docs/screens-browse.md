@@ -451,6 +451,8 @@ stock: {prepared ingredient}`, `Substitute: Sugar for Simple Syrup` (a listed
   the toast has Undo) and **Buy Next** (`#/stock/buy-next?open=<id>`). A line
   missing several parts of a prepared ingredient names them and offers
   neither button.
+- **To buy.** One button under the rows puts all that is missing on the
+  shopping list ([#244](screens-stock-settings.md#on-the-shopping-list-244)).
 - **Derived.** `screens/spec/stock-panel-vm.ts` runs the engine's
   `makeableSpecs` in the mode with substitutes, retired drinks included, once
   per stock records object and browse model, and reads each line's

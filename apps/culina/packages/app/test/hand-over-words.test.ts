@@ -1,12 +1,11 @@
 // What the cook reads of a hand-over (src/shared-list/words.ts): the offer for 0, 1 and n lines
 // lacking and when this page listed some or all of them, the message after the write (joined
-// lines, lines already there, amounts that differ), Undo's sentence against the list as it is;
-// exact strings in English and German. What this does not prove: that the dish page shows them
+// lines, lines already there, amounts that differ; Undo's sentence: packages/list); exact strings in English and German. What this does not prove: that the dish page shows them
 // where it should (e2e/hand-over.mjs), and that the outcomes come from a real write
 // (test/hand-over.test.ts); the lines here are made up as the write returns them.
 import { describe, expect, test } from 'vitest';
-import type { HandOverLine, UndoOutcome } from '../src/shared-list/hand-over';
-import { handOverSaid, offerText, undoSaid, writtenNames } from '../src/shared-list/words';
+import type { HandOverLine } from '@nexumia-de/list';
+import { handOverSaid, offerText } from '../src/shared-list/words';
 import { handOverStringsDe } from '../src/de/strings-handover';
 import { handOverStrings } from '../src/strings-handover';
 
@@ -22,15 +21,6 @@ const line = (
   outcome,
   ...(outcome === 'empty' ? {} : { id: `u-${name}` }),
   ...extra,
-});
-
-const outcome = (over: Partial<UndoOutcome>): UndoOutcome => ({
-  undone: [],
-  kept: [],
-  restored: [],
-  gone: [],
-  bought: [],
-  ...over,
 });
 
 describe('the offer', () => {
@@ -174,62 +164,5 @@ describe('the message after a hand-over', () => {
         'Tomatoes: auf der Liste ohne Menge, jetzt gebraucht 3 pcs',
       ],
     });
-  });
-});
-
-describe('Undo', () => {
-  const lines = [line('Butter', 'added'), line('Salt', 'joined'), line('Eggs', 'already')];
-  const names = writtenNames(lines);
-  test('the names are those of the entries written: an already line is never among them', () => {
-    expect([...names]).toEqual([
-      ['u-Butter', 'Butter'],
-      ['u-Salt', 'Salt'],
-    ]);
-    // The same entry as an already line of this hand-over and as a written line of another dish
-    // is named by the written line only.
-    const shared = [line('Sahne', 'added', { id: 'u-x' }), line('Cream', 'already', { id: 'u-x' })];
-    expect(writtenNames(shared).get('u-x')).toBe('Sahne');
-    expect(writtenNames([line('Eggs', 'already')]).size).toBe(0);
-  });
-  test('an added entry is taken off the list', () => {
-    const done = outcome({ undone: ['u-Butter'] });
-    expect(undoSaid(names, done, en)).toBe('Taken off the list: Butter.');
-    expect(undoSaid(names, done, de)).toBe('Von der Liste genommen: Butter.');
-  });
-  test('a joined entry stays, back as it was before this dish', () => {
-    const done = outcome({ undone: ['u-Butter', 'u-Salt'], restored: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. Back as before, without this dish: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Wieder wie vorher, ohne dieses Gericht: Salt.',
-    );
-  });
-  test('an entry ticked or changed since is left', () => {
-    const done = outcome({ undone: ['u-Butter'], kept: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. Left on the list, ticked or changed since: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Auf der Liste gelassen, seither abgehakt oder geändert: Salt.',
-    );
-  });
-  test('an entry removed in the shopping list since is said to be no longer on it', () => {
-    const done = outcome({ undone: ['u-Butter'], kept: ['u-Salt'], gone: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. No longer on the list: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Nicht mehr auf der Liste: Salt.',
-    );
-  });
-  test('nothing taken back: said first, then why', () => {
-    const done = outcome({ kept: ['u-Butter', 'u-Salt'], gone: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Nothing was taken back. Left on the list, ticked or changed since: Butter. No longer on the list: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Es wurde nichts zurückgenommen. Auf der Liste gelassen, seither abgehakt oder geändert: Butter. Nicht mehr auf der Liste: Salt.',
-    );
   });
 });

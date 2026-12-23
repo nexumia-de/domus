@@ -359,6 +359,23 @@ try {
     `emptio: after Undo only the entry ticked in Emptio is left, still ticked (${JSON.stringify(after)})`,
   );
 
+  // Mixtura puts what a drink lacks on the same list (issue 244), and Emptio shows it with where it
+  // comes from. With the most used ingredients marked, the Daiquiri lacks its rum.
+  await bar.bringToFront();
+  await bar.goto(`${origin}/mixtura/#/stock`);
+  await bar.getByRole('button', { name: 'Mark the 12 Most Used' }).click();
+  await bar.goto(`${origin}/mixtura/#/drinks/daiquiri`);
+  await bar.getByRole('button', { name: 'Put on the shopping list: Light Rum' }).click();
+  await bar.getByText('Put 1 on the shopping list.', { exact: true }).waitFor();
+  await list.reload();
+  await list.getByRole('link', { name: 'Edit Light Rum' }).click();
+  await list.locator('.origins').waitFor();
+  const drink = await list.locator('.origins').innerText();
+  check(
+    drink.includes('From Drink Builder: Daiquiri'),
+    `emptio: shows the entry Mixtura wrote and the drink it is for (${drink})`,
+  );
+
   check(problems.length === 0, `no console errors, no foreign requests ${problems.join('; ')}`);
 } finally {
   await browser.close();

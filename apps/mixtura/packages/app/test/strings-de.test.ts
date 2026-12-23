@@ -9,6 +9,7 @@ import { glassesDe, methodsDe, ratioSourceDe, templatesDe } from '../src/de/stri
 import { seedInGerman } from '../src/de/seed';
 import { shareStringsDe } from '../src/de/strings-share';
 import { shelfStringsDe } from '../src/de/strings-shelf';
+import { shoppingStringsDe } from '../src/de/strings-shopping';
 import { stockStringsDe } from '../src/de/strings-stock';
 import { stringsDe } from '../src/de/strings-app';
 import { swapStringsDe } from '../src/de/strings-swap';
@@ -21,6 +22,7 @@ import { swapStringsEn } from '../src/screens/spec/swap-strings';
 import { variantStringsEn } from '../src/screens/spec/variant-strings';
 import { batchStringsEn } from '../src/screens/stock/batch-strings';
 import { versionStringsEn } from '../src/screens/versions/strings';
+import { shoppingStringsEn } from '../src/shopping/strings';
 import { shareStringsEn } from '../src/share/strings';
 import { parseSeed } from '../src/store';
 import { stringsEn } from '../src/strings';
@@ -44,6 +46,7 @@ const pairs = {
   batches: [batchStringsEn, batchStringsDe],
   versions: [versionStringsEn, versionStringsDe],
   share: [shareStringsEn, shareStringsDe],
+  shopping: [shoppingStringsEn, shoppingStringsDe],
 } as const;
 
 const en = new Map<string, Leaf>();
