@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Deployment
-description: Where Mixtura is deployed (Cloudflare Workers static assets at mixtura.nexumia.de, live since 2026-11-18), the headers and caching of the files, how the deploy job behaves with and without secrets, and the owner's one-time steps with the exact token permission.
+description: Where Mixtura is deployed (Cloudflare Workers static assets, since 2026-11-19 at domus.nexumia.de/mixtura/ with the other apps), the headers and caching of the files, what the deploy job does with and without secrets, and the owner's one-time steps of 2026-11-18 with the exact token permission.
 tags: [deployment, cloudflare, headers, caching, service-worker, owner]
 generated: { by: claude-code/2.1.326, at: 2026-11-18 }
 sources:
@@ -32,9 +32,6 @@ sources:
   - id: cf-wrangler
     title: 'Cloudflare, Wrangler commands: deploy, preview (read 2026-11-17)'
     url: https://developers.cloudflare.com/workers/wrangler/commands/workers/
-  - id: action
-    title: 'cloudflare/wrangler-action, action.yml and README at the pinned commit (read 2026-11-17)'
-    url: https://github.com/cloudflare/wrangler-action
 ---
 
 # Deployment
@@ -44,13 +41,13 @@ is served from `domus.nexumia.de/mixtura/` together with the other apps,
 and `mixtura.nexumia.de` redirects there
 ([deployment of the repository](../../../docs/deployment.md)). The
 headers file and the caching below still apply, inside the app's folder;
-the worker `mixtura`, its `wrangler.jsonc`, the previews per pull request
-and the owner's steps describe the time before.
+[the deploy job](#the-deploy-job) is today's. The worker `mixtura`, its
+`wrangler.jsonc`, the previews per pull request, the owner's steps and the
+two dated states describe the time before.
 
 The app is static files (`npm run build` writes `packages/app/dist`), served by
-Cloudflare Workers static assets (worker `mixtura`) at
-<https://mixtura.nexumia.de/>, live since 2026-11-18 and deployed by the job
-`deploy-cloudflare` on every push to `main`. Decision and reasons:
+Cloudflare Workers static assets; from 2026-11-18 to 2026-11-19 by a worker
+`mixtura` of its own at <https://mixtura.nexumia.de/>. Decision and reasons:
 [hosting](decisions/hosting.md). There is no other host: the GitHub Pages
 workflow (`pages.yml`) never had a successful run (Pages was never switched
 on in the repository settings) and was removed on 2026-11-18, so no user data
@@ -71,7 +68,7 @@ lives at another address.
   (first `4.158.0`, the version of the owner's other web app, now as in
   [dependencies](dependencies.md); Previews need 4.135.0 or later[^cf-previews]). The job reads it; Dependabot updates it weekly;
   nothing installs it in the workspace.
-- `.github/workflows/ci.yml`, job `deploy-cloudflare`.
+- `.github/workflows/ci.yml`, job `site-deploy` ([the deploy job](#the-deploy-job)).
 
 ## `wrangler.jsonc`
 
@@ -154,35 +151,40 @@ and fails without the fix.
 
 ## The deploy job
 
-`deploy-cloudflare` is a job of `ci.yml`, not a new workflow, so that it gets
-the build of the same run: the job `check` uploads `packages/app/dist` as the
-artifact `dist`, and `deploy-cloudflare` (`needs: check`) downloads it. It
-starts only when `check` passed. `check`, `e2e` and `e2e-slow` keep their names,
-so the required checks do not change; the new job is not required.
+Mixtura has no deploy job of its own. The job `site-deploy` of
+`.github/workflows/ci.yml` deploys every app in one worker, `domus`
+([deployment of the repository](../../../docs/deployment.md#deploy)); for
+Mixtura that means:
 
-- **Triggers.** Push to `main`: `wrangler deploy` (production). Pull request
-  from this repository: `wrangler preview --name pr-<number>` (the
-  pull request's merge ref has no branch name, which the preview name would
-  otherwise default to)[^cf-wrangler]. Skipped (not failed) for fork pull
-  requests and Dependabot, which get no secrets.
+- **Trigger.** A push to `main`, after `site-check` and the check jobs of
+  the four apps (`mixtura-check` among them) passed. Nothing is deployed
+  for a pull request.
 - **Without the secrets** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
   the job ends green: it writes the notice "Cloudflare secrets are not set,
-  deploy skipped" into the job summary and the log and skips the steps below.
-- **With them:** `cloudflare/wrangler-action` (commit and version as in the
-  owner's other app) deploys with the pinned wrangler version. Then a smoke
-  check requests the deployed address (the `deployment-url` of the action:
-  the `workers.dev` address of the production worker, or the stable Preview
-  URL[^action]), with retries and a descriptive `User-Agent` (workers.dev refuses
-  default library ones[^cf-workersdev]), and fails unless the page has `id="app"`
-  and a `Content-Security-Policy` header with `frame-ancestors 'none'`. The
-  address goes to the job summary. On `main` one more step reports in the
-  summary whether `https://mixtura.nexumia.de` answers; it never fails.
-- `permissions: contents: read` only, `persist-credentials: false`, actions
-  pinned to commit SHAs. No pull request comment and no cleanup script: the
-  address is in the job summary, and shared workflow code is a later issue
-  for phosh-toolkit.
-- Closed pull requests leave their Preview behind (the oldest are deleted by
-  Cloudflare at 100 Previews on the free plan[^cf-previews]).
+  deploy skipped" and skips the steps below.
+- **With them** it runs `npm ci` and `npm run build:site`, which builds
+  Mixtura again into the site's folder `mixtura/` (no artifact of another job
+  is used), reads the wrangler version from `tools/wrangler/package.json` and
+  runs `npx --yes wrangler@<version> deploy`[^cf-wrangler] with the root
+  `wrangler.jsonc`. No action deploys: `npx` fetches wrangler from the npm
+  registry, the two secrets reach it as environment variables, and its usage
+  telemetry is off (`WRANGLER_SEND_METRICS=false`).
+- **Check.** `curl` with the `User-Agent` `domus-deploy-check` and retries
+  asks `https://domus.nexumia.de` for `/` and every app's folder, `/mixtura/`
+  among them; the job fails when one does not answer. It does not look at the
+  page or its headers.
+- Then `forward-old-addresses` deploys the redirect of `mixtura.nexumia.de`
+  with the same `npx` command from `tools/forward` and fails unless `/`
+  redirects to `https://domus.nexumia.de/mixtura/`.
+- The jobs use two actions, `actions/checkout` (`persist-credentials: false`)
+  and `actions/setup-node`, pinned to commit SHAs
+  ([dependencies](dependencies.md#github-actions)).
+
+Until 2026-11-19 a job `deploy-cloudflare` deployed Mixtura alone: the build
+artifact of `check` on `main`, and a Preview per pull request, which stays
+behind when the pull request is closed (Cloudflare deletes the oldest at 100
+Previews on the free plan[^cf-previews]). The sections below that name it
+record that time.
 
 ## Owner steps (once)
 
@@ -260,7 +262,7 @@ rule of `_headers` as listed above (including `no-cache`, the `307` of
 Verified on 2026-11-18 against Cloudflare: `wrangler deploy` with the owner's
 token, the smoke check, the custom domain and the headers at the edge (see
 the state above); `wrangler preview` for pull request #127 (run 44236640301),
-whose `deployment-url` passed the smoke check.
+whose address passed the smoke check.
 
 [^cf-headers]: [Cloudflare, Headers](https://developers.cloudflare.com/workers/static-assets/headers/)
 
@@ -279,5 +281,3 @@ whose `deployment-url` passed the smoke check.
 [^cf-workersdev]: [Cloudflare, workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
 
 [^cf-wrangler]: [Cloudflare, Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/)
-
-[^action]: [cloudflare/wrangler-action](https://github.com/cloudflare/wrangler-action), `action.yml` outputs `deployment-url`, `preview-url`

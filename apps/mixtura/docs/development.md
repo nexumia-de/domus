@@ -179,9 +179,9 @@ storage API (a custom scheme, a WebView), the app registers nothing, ignores
 a refused registration and reports persistence as unsupported;
 `e2e/no-sw.mjs` removes both APIs and checks browse, a spec and the store.
 
-The job `deploy-cloudflare` (same file) deploys the build artifact of the run to
-Cloudflare Workers static assets after `check` passed and skips with a notice
-while the secrets are missing; see [deployment](deployment.md). It is the only host: GitHub Pages
+The job `site-deploy` (same file) builds the site with every app and deploys it to
+Cloudflare Workers static assets on a push to `main` and skips with a notice
+while the secrets are missing; see [deployment](deployment.md#the-deploy-job). It is the only host: GitHub Pages
 (`pages.yml`) was never switched on and was removed on 2026-11-18.
 
 ## Web app manifest
@@ -254,15 +254,15 @@ The deployment ([deployment](deployment.md)) was written from
 `developers.cloudflare.com` (the `.md` form of each page, answered 200 through
 the session proxy on 2026-11-17), `registry.npmjs.org` (wrangler 4.158.0, the
 local `wrangler dev` and `--dry-run`), `raw.githubusercontent.com` (the
-action's `action.yml` and README, the licence texts of `cloudflare/workers-sdk`)
+licence texts of `cloudflare/workers-sdk`)
 and `github.com` release downloads (actionlint). At run time the deploy job
-needs `api.cloudflare.com` (wrangler), `registry.npmjs.org` (the action installs
-wrangler) and the `workers.dev` and `nexumia.de` addresses of the smoke check;
+needs `api.cloudflare.com` (wrangler), `registry.npmjs.org` (`npm ci`, and `npx`
+fetches wrangler) and `domus.nexumia.de`, which it asks at the end;
 the job runs on GitHub's runners. **Unverified from this session:**
 `api.cloudflare.com`, which was not called.
 
 The CI workflow runs on GitHub's runners and needs GitHub itself, the npm
-registry for `npm ci` and, for `deploy-cloudflare`, Cloudflare's API, all of
+registry for `npm ci` and, for `site-deploy`, Cloudflare's API, all of
 which GitHub-hosted runners reach. The install guide was checked
 against `raw.githubusercontent.com/mdn/content` because `developer.mozilla.org`,
 `support.google.com`, `web.dev`, `help.gnome.org` and `support.mozilla.org`
