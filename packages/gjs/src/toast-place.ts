@@ -14,16 +14,21 @@ export const TOAST_ROOM = 'toast-room';
 const PLACED = 'toast-place';
 /** Between the toast and the bar, or the window's edge on a page without one. */
 const GAP = 12;
-/** The height of a toast with a button of 34 px (libadwaita 1.5 to 1.7). */
-const TOAST = 46;
+/** The height of a toast's button and the padding around it (libadwaita 1.5 to 1.7). */
+const BUTTON = 34;
+const PADDING = 12;
 
-const cssFor = (bar: number): string => `
+const cssFor = (bar: number, text: number): string => `
 .${PLACED} > toast { margin-bottom: ${bar + GAP}px; }
-.has-toast .${TOAST_ROOM} { padding-bottom: ${TOAST}px; }
+.has-toast .${TOAST_ROOM} { padding-bottom: ${Math.max(BUTTON, text) + PADDING}px; }
 `;
 
-/** Keeps the toasts of `overlay` above the bottom bar of the page `nav` shows. */
-export function placeToasts(overlay: any, nav: any): void {
+/**
+ * Keeps the toasts of `overlay` above the bottom bar of the page `nav` shows.
+ * @returns Takes the height of the next toast's text, for the room under the last row; 0 for one
+ *   line.
+ */
+export function placeToasts(overlay: any, nav: any): (text: number) => void {
   const provider = new Gtk.CssProvider();
   Gtk.StyleContext.add_provider_for_display(
     Gdk.Display.get_default(),
@@ -33,9 +38,10 @@ export function placeToasts(overlay: any, nav: any): void {
   overlay.add_css_class(PLACED);
   let view: any = null;
   let handler = 0;
-  let placed = 0;
+  let height = 0;
+  let placed = cssFor(0, height);
   let waiting = false;
-  provider.load_from_string(cssFor(placed));
+  provider.load_from_string(placed);
   // The bar says its height while GTK allocates the page. A margin changed there reaches the toast
   // in the same pass, with the size measured before it: less than the margin, and GTK logs criticals
   // (issue 268). So the style changes at the start of the next frame, before that frame's layout. A
@@ -46,10 +52,10 @@ export function placeToasts(overlay: any, nav: any): void {
     overlay.add_tick_callback(() => {
       if (view !== null && view.get_height() === 0) return GLib.SOURCE_CONTINUE;
       waiting = false;
-      const bar: number = view === null ? 0 : view.get_bottom_bar_height();
-      if (bar !== placed) {
-        placed = bar;
-        provider.load_from_string(cssFor(bar));
+      const css = cssFor(view === null ? 0 : view.get_bottom_bar_height(), height);
+      if (css !== placed) {
+        placed = css;
+        provider.load_from_string(css);
       }
       return GLib.SOURCE_REMOVE;
     });
@@ -63,4 +69,8 @@ export function placeToasts(overlay: any, nav: any): void {
   };
   nav.connect('notify::visible-page', follow);
   follow();
+  return (text) => {
+    height = text;
+    place();
+  };
 }

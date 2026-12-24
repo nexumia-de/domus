@@ -66,9 +66,11 @@ data of the checks and for tests; it is a separate entry
   the abbreviations "Min.", "Std." and "Sek." are left alone. The strings
   test of each native app and the shared texts' test call it.
   `hasTrailingPeriod(text)` says the same of one text; the period of an
-  initial ("E. Smith") begins no second sentence. Culina's native app
-  takes the period off with it
-  ([native app](../../../apps/culina/docs/native-linux.md)).
+  initial ("E. Smith") begins no second sentence. `withoutPeriod(text)`
+  takes it off a text written for the web, where a page draws it:
+  Culina's native app does it everywhere
+  ([native app](../../../apps/culina/docs/native-linux.md)), Mixtura's
+  with the list package's words.
 - **`create.ts`** (pure): `createFromForm(form, deps, { publicAllowed })`
   creates a space from the native form: a name, and a GitHub repository
   with a token or a WebDAV folder (https address, user name and password
@@ -100,7 +102,11 @@ data of the checks and for tests; it is a separate entry
 - **`toasts.ts`** (GTK): `createToasts(nav)`, the `AdwToastOverlay` that is
   the window's content and `toast(text, undo)` for the app's pages: 5 s, 8 s
   with Undo, the web frame's timing (`TOAST_MS` of the host package, one
-  constant for both). The text is never read as markup. A new toast takes
+  constant for both). The text is never read as markup. One too long for
+  a line beside the buttons stands on as many lines as it needs, at most
+  420 px wide (a toast's own title ends in "…", and "Alle 2 standen sch…"
+  said nothing at 360 px, issue 263); a word longer than a line is
+  broken, so the button stays on the screen. A new toast takes
   the place of the one before, as in the web frame (libadwaita would let
   it wait, and the Undo on the screen would belong to an older action,
   issue 227); `clear()` takes it away for an action that says nothing, and
@@ -113,7 +119,8 @@ data of the checks and for tests; it is a separate entry
   size measured before, and GTK logs criticals from `gtk_widget_measure`.
   So the margin changes in a tick callback, at the start of the next frame
   (issue 268). A scrolling column with
-  the style class `TOAST_ROOM` gets room under its last row meanwhile, so
+  the style class `TOAST_ROOM` gets the toast's height as room under its
+  last row meanwhile, so
   a toast covers nothing (issue 232). The overlay is around the
   navigation view and not inside a page, so a toast outlives the page it
   was said on (Remove on an entry goes back to the list). `dialogToasts(dialog)` is for a preferences
@@ -321,6 +328,8 @@ No phone was used.
   Preferences and About through their actions; Emptio's step 3b pins that
   a new toast replaces the old one and `clear()`, its step 13c the room under the last row, its step 3c a bar
   that grows; Mixtura's and Culina's use the search field while a toast shows (issue 232). `notice` is not pinned.
+  `interact-messages.mjs` pins that a long text with Undo shows whole at 360 px, that its Undo works and that a short text has one line (fails
+  on 666259c8), and that a word longer than a line leaves the Undo on the screen (fails on 23f3c5bd); not the room under a toast of several lines.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under

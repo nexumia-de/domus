@@ -1,0 +1,1 @@
+- **Update**: Mixtura's native app writes the list too ([issue 263](https://github.com/nexumia-de/domus/issues/263)), with the web app's writer; a row for its loop in the [orderings](../orderings.md#mixtura). No change to the package.

@@ -4,6 +4,7 @@
 // than the last one (issue 227).
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import Pango from 'gi://Pango';
 import { TOAST_MS } from '@nexumia-de/hospes';
 import { placeToasts } from './toast-place';
 
@@ -31,10 +32,66 @@ export interface Toasts {
   clear(): void;
 }
 
+/**
+ * A toast's text on as many lines as it needs. A word longer than a line is broken: whole, it would
+ * push the button off a phone's screen.
+ */
+const wrapping = (text: string): any =>
+  new Gtk.Label({
+    label: text,
+    wrap: true,
+    wrap_mode: Pango.WrapMode.WORD_CHAR,
+    xalign: 0,
+    css_classes: ['heading'],
+  });
+
+/** What stands beside a toast's text: its margins, its padding and the close button. */
+const BESIDE = 24 + 18 + 48;
+/** Around the words of a toast's button: its padding and the gap before it. */
+const AROUND_BUTTON = 34 + 12;
+
+/** No line of a toast is wider on a desktop. */
+const WIDEST = 420;
+
+/**
+ * The label of a text that is too long for the one line of a toast's own title, which would end
+ * in "…" on a phone, and its height; null for a text that fits. It wraps to the width that is
+ * left.
+ */
+function wholeText(
+  overlay: any,
+  text: string,
+  button?: string,
+): { widget: any; height: number } | null {
+  const label = wrapping(text);
+  const widthOf = (words: string): number => {
+    const layout = label.create_pango_layout(words);
+    layout.set_font_description(bold(label));
+    return layout.get_pixel_size()[0];
+  };
+  const beside = BESIDE + (button === undefined ? 0 : widthOf(button) + AROUND_BUTTON);
+  const room = Math.min(overlay.get_width() - beside, WIDEST);
+  if (widthOf(text) <= room) return null;
+  label.set_size_request(room, -1);
+  label.set_max_width_chars(1);
+  const layout = label.create_pango_layout(text);
+  layout.set_font_description(bold(label));
+  layout.set_width(room * Pango.SCALE);
+  layout.set_wrap(Pango.WrapMode.WORD_CHAR);
+  return { widget: label, height: layout.get_pixel_size()[1] };
+}
+
+/** The font of a toast's text, which the label has only once it is on the screen. */
+function bold(label: any): any {
+  const font = label.get_pango_context().get_font_description().copy();
+  font.set_weight(Pango.Weight.BOLD);
+  return font;
+}
+
 /** The toasts over `nav`, the window's `Adw.NavigationView`: above the shown page's bottom bar. */
 export function createToasts(nav: any): Toasts {
   const overlay = new Adw.ToastOverlay({ child: nav });
-  placeToasts(overlay, nav);
+  const makeRoom = placeToasts(overlay, nav);
   /** The toast on the screen and whether it offers Undo. */
   let shown: { toast: any; undo: boolean } | null = null;
   const clear = (): void => shown?.toast.dismiss();
@@ -47,6 +104,9 @@ export function createToasts(nav: any): Toasts {
     clear();
     const ms = undo ? TOAST_MS.action : TOAST_MS.plain;
     const toast = new Adw.Toast({ title: text, use_markup: false, timeout: ms / 1000 });
+    const label = wholeText(overlay, text, undo?.label);
+    if (label !== null) toast.set_custom_title(label.widget);
+    makeRoom(label?.height ?? 0);
     if (undo) {
       toast.set_button_label(undo.label);
       toast.connect('button-clicked', () => {
@@ -87,15 +147,10 @@ export function dialogToasts(dialog: any): DialogToasts {
   const dismiss = (): void => shown?.dismiss();
   const say = (text: string): void => {
     dismiss();
-    const label = new Gtk.Label({
-      label: text,
-      wrap: true,
-      xalign: 0,
-      // Without a limit the label asks for the width of its whole text on one line, and
-      // libadwaita 1.5 clips it there. 28 fit beside the close button at 360 px.
-      max_width_chars: 28,
-      css_classes: ['heading'],
-    });
+    const label = wrapping(text);
+    // Without a limit the label asks for the width of its whole text on one line, and
+    // libadwaita 1.5 clips it there. 28 fit beside the close button at 360 px.
+    label.set_max_width_chars(28);
     const toast = new Adw.Toast({ custom_title: label, timeout: TOAST_MS.action / 1000 });
     toast.connect('dismissed', () => {
       if (shown === toast) shown = null;

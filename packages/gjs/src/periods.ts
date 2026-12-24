@@ -34,3 +34,11 @@ export function trailingPeriods(texts: unknown): string[] {
   walk(texts, '');
   return found;
 }
+
+/**
+ * The text as a native page draws it: one sentence loses its period, a period between two
+ * sentences stays. For texts written for the web's paragraphs (an app's web strings, the list
+ * package's words); call it where the text is drawn, once it is joined.
+ */
+export const withoutPeriod = (text: string): string =>
+  hasTrailingPeriod(text) ? text.slice(0, -1) : text;

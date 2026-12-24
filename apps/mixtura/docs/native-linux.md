@@ -32,13 +32,13 @@ Everything but the screens. The native app bundles the engine
 (`@mixtura/engine`), the web app's screen-free core
 (`@mixtura/app/core`), the host package and the web app's seed:
 
-| From                             | What the native app uses                                                                                                                                                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@mixtura/engine`                | Balance (`computeBalance`), what the stock allows (`makeableSpecs`, `missingOne`), amounts and units, through the browse model                                                                                               |
-| `@mixtura/app/core`              | The seed's shape (`parseSeed`), the browse model (`buildModel`), `deriveStock`, the stock tree, the stock collection's reading and writing (`loadStock`, `rowsOf`, `writeStock` keep the fields of other apps), `amountText` |
-| `@mixtura/app/seed-assemble.mjs` | The built-in drinks and ingredients (Bar Assistant public data and Mixtura's additions), compiled into the bundle at build time                                                                                              |
-| `@nexumia-de/hospes`             | Spaces, the file store, the collection loop, the status words' shape                                                                                                                                                         |
-| `@nexumia-de/gjs`                | What GJS lacks, joining by link, the preferences file, the build and the checks ([platform pieces](../../../packages/gjs/docs/platform.md))                                                                                  |
+| From                             | What the native app uses                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mixtura/engine`                | Balance (`computeBalance`), what the stock allows (`makeableSpecs`, `missingOne`), amounts and units, through the browse model                                                                                                                                                                                                     |
+| `@mixtura/app/core`              | The seed's shape (`parseSeed`), the browse model (`buildModel`), `deriveStock`, the stock tree, what a drink lacks and its way to the shopping list (`drinkLacks`, `drinkLines`, `createListWriter`), the stock collection's reading and writing (`loadStock`, `rowsOf`, `writeStock` keep the fields of other apps), `amountText` |
+| `@mixtura/app/seed-assemble.mjs` | The built-in drinks and ingredients (Bar Assistant public data and Mixtura's additions), compiled into the bundle at build time                                                                                                                                                                                                    |
+| `@nexumia-de/hospes`             | Spaces, the file store, the collection loop, the status words' shape                                                                                                                                                                                                                                                               |
+| `@nexumia-de/gjs`                | What GJS lacks, joining by link, the preferences file, the build and the checks ([platform pieces](../../../packages/gjs/docs/platform.md))                                                                                                                                                                                        |
 
 `@mixtura/app/core` (`packages/app/src/core.ts`) is new: the files it
 exports were in the web app already and have no DOM; the one change is
@@ -85,7 +85,7 @@ language when the module loads, so `main.ts` imports
   the caption "Acid is not known for these ingredients." (German "Die
   Säure dieser Zutaten ist nicht bekannt.", issue 101, `noLineHas` of
   `@mixtura/app/core`); lines the figures do not count are named. No
-  verdict.
+  verdict. What the drink lacks goes [on the shopping list](#on-the-shopping-list).
 - **Bottles**: one group per kind of ingredient with a switch per
   ingredient and "n of m in stock"; a search shows the matching
   ingredients as one list in the same order, also those that belong to no
@@ -104,6 +104,32 @@ language when the module loads, so `main.ts` imports
 - **About** with the support link and the notice of Bar Assistant's
   data (MIT) as a legal section.
 
+## On the shopping list
+
+On the page of a drink that lacks something, one button puts all of it on
+the household's shopping list (the sister app Emptio) at once, and the
+toast says what happened with Undo
+([issue 263](https://github.com/nexumia-de/domus/issues/263)). It is the
+web app's action ([on the shopping list](screens-stock-settings.md#on-the-shopping-list-244)):
+what is missing (`drinkLacks`), the lines (`drinkLines`) and the writing
+(`createListWriter`) come from `@mixtura/app/core`, the rules and the
+words from the list package. The session gives them the shown space.
+
+- **What**: every required ingredient that is missing and has no
+  substitute at hand; never water. Without anything in stock, and when
+  nothing is missing, there is no button. When several are missing, "To
+  buy: Absinthe, Aperol" above the button names them, because the count
+  in "You are missing 3 ingredients" also has what a substitute covers.
+- **Which list**: the one of the shown space. With more than one space a
+  line under the button names it.
+- **Twice** is one entry each; the second toast keeps the Undo of the
+  first. The button stays: the bottle is not in stock yet.
+- **Sync**: `list` and, read only, `list-categories` are kept in step
+  beside `stock`, so an entry leaves the device without Shopping List
+  open. The space's status is that of the three together.
+- **Limit**: an app closed in the moment of the tap may not have written
+  the entry; the toast has not said so then.
+
 The accent colour is the web app's Copper (`#9a4a12`, white on it),
 set in the app's one stylesheet with the shared `accentCss`
 ([platform](../../../packages/gjs/docs/platform.md)); every control a finger taps is at least
@@ -112,20 +138,20 @@ set in the app's one stylesheet with the shared `accentCss`
 Not in the native app, on purpose for the first release: the drinks
 the user made in the browser (they are in that browser's own database,
 not in a space), editing or making drinks, templates and the balance
-ranges, Buy Next, batches and shelf life, share links, export and import,
+ranges, Buy Next (and so its button to the shopping list), batches and shelf life, share links, export and import,
 inviting someone to a space (the invitation link is made in the Household app), the choice
 of language, a combined view of several spaces (the app shows one
 space; the web app can tick several).
 
 # Build, run, checks
 
-| Command                              | What it does                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build -w @mixtura/linux`    | Builds the engine and the validators, then esbuild makes `dist/de.nexumia.Mixtura.js` (about 0.9 MB with the seed); `gi://` stays imported. The GitHub address is compiled in                                                                                                                                                                            |
-| `gjs -m dist/de.nexumia.Mixtura.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `MIXTURA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                                                                                   |
-| `npm test -w @mixtura/linux`         | The session on the real seed and the shared database in memory (13 tests, with the texts); part of `npm run check:mixtura`                                                                                                                                                                                                                               |
-| `npm run smoke -w @mixtura/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost                                                                                                                                                                           |
-| `npm run interact -w @mixtura/linux` | Drives the app through GTK's Broadway backend with Playwright (19 checks, a drink opened while a toast shows among them (issue 268), the shared steps of the Spaces group (choosing another space takes the Undo away, create and leave), and a wide screenshot) and checks the data files after each step; `SHOTS=<folder>` keeps a screenshot per step |
+| Command                              | What it does                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run build -w @mixtura/linux`    | Builds the engine and the validators, then esbuild makes `dist/de.nexumia.Mixtura.js` (about 0.9 MB with the seed); `gi://` stays imported. The GitHub address is compiled in                                                                                                                                                                                                                                         |
+| `gjs -m dist/de.nexumia.Mixtura.js`  | Runs it; needs `gjs`, GTK 4, libadwaita 1.5 and the libsoup 3 typelib. `MIXTURA_DATA_DIR=<folder>` uses a folder of recorded data (`scripts/seed.mjs`)                                                                                                                                                                                                                                                                |
+| `npm test -w @mixtura/linux`         | The session on the real seed and the shared database in memory (20 tests, with the texts); part of `npm run check:mixtura`                                                                                                                                                                                                                                                                                            |
+| `npm run smoke -w @mixtura/linux`    | In real GJS: the fixed vector, random bytes, the file store, and two folders as two devices through sync cycles of the collection `stock` against the fake GitHub on localhost                                                                                                                                                                                                                                        |
+| `npm run interact -w @mixtura/linux` | Drives the app through GTK's Broadway backend with Playwright (24 checks, among them a drink's missing ingredients on the shopping list and Undo, a drink opened while a toast shows (issue 268), the shared steps of the Spaces group (choosing another space takes the Undo away, create and leave), and a wide screenshot) and checks the data files after each step; `SHOTS=<folder>` keeps a screenshot per step |
 
 # Releases
 

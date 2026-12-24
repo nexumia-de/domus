@@ -22,7 +22,7 @@ import {
   type StarterChoice,
   type TasteView,
 } from '@culina/app/core';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import { becomeList } from './become-list';
 import { barButton, clear, column, text, textRow, titled, type Page, type Ui } from './context';
 import { cookingList, type ListShown } from './cooking-list';
