@@ -5,6 +5,7 @@
 // lives for one screen shown by the shell (`screenShown`): a redraw keeps it, a change of screen
 // (a link, Back, another dish) starts a new one, whatever order the listeners run in. A reload
 // starts the page anew and forgets it too.
+import type { HandedLine } from '../../shared-list/handed';
 import type { ListUndo } from '../../shared-list/hand-over';
 import { pointerLast, screenShown } from '../../shell/shell';
 
@@ -29,10 +30,11 @@ export interface HandOverSession {
   busy: boolean;
   /** The cook's own ticks, by line key (an ingredient id, or `free:` and a name). */
   choice: Map<string, boolean>;
-  /** The line keys this page put on the list (or found there) and did not take back. */
-  handed: Set<string>;
-  /** Per handed key, the amount it was handed with ("" for none): other portions differ. */
-  handedAt: Map<string, string>;
+  /**
+   * By line key, what this page put on the list (or found there) and did not take back: the amount
+   * the list has and the one asked for.
+   */
+  handed: Map<string, HandedLine>;
   /** The hand-overs of this page that wrote something and were not taken back, oldest first. */
   writes: HandOverWrite[];
   result?: HandOverResult;
@@ -54,8 +56,7 @@ export const handOverSession = (dishId: string): HandOverSession => {
     open: false,
     busy: false,
     choice: new Map(),
-    handed: new Set(),
-    handedAt: new Map(),
+    handed: new Map(),
     writes: [],
   };
   current = { screen, dishId, session };
