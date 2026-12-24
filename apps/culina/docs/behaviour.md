@@ -2250,7 +2250,13 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   preselection, 31 catalogue ingredients of a central European home kitchen
   (`src/stock/staples.ts`; the list is the app's judgement and says so on the
   screen), all ticked; the cook unticks what is not there and adds others
-  from the catalogue search. "Save staples" writes each ticked entry as a
+  by the search below it: first "Your notebook", the notebook's ingredients
+  that are not in the list yet, by every name as in the
+  [picker](#ingredient-picker) and only while there is a search text that
+  finds one, then the catalogue, which leaves out what the notebook has
+  (`src/screens/stock/staples-notebook.ts`; until 2026-12-24 only the
+  catalogue was searched, so a food picked in an editor before could not be
+  added, issue 307). A tap adds the food ticked. "Save staples" writes each ticked entry as a
   stock item that is there and always there (`present: true`, `always: true`,
   no amount, no date; the catalogue entry is copied into the notebook first,
   as the picker does) and takes away the ones unticked since (one with an
@@ -2276,7 +2282,9 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   up, untick two, written fields, Undo, the hand-over offer asks for salt
   until it is a staple and not for the eggs the staple "Egg" covers; an
   amount kept on untick; no id while the catalogue loads; nothing written
-  without the catalogue), `e2e/everyday-stock.mjs`. The native Linux app has
+  without the catalogue), `e2e/staples-notebook.mjs` (a food picked in an
+  editor, the cook's own one, an amount in stock kept),
+  `e2e/everyday-stock.mjs`. The native Linux app has
   [the same](native-linux.md#your-staples) since issue 143.
 - **A staple that is gone** (issue 40, 2026-12-02). Each staple on the stock
   screen is a chip with the name, which opens the item, and a button "It's

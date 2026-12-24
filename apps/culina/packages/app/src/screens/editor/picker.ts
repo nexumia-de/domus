@@ -5,7 +5,8 @@ import { searchNotebook, type NotebookItem } from '../../shared/notebook-search'
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { nextId } from '../fields';
-import { altName, catalogueSection } from './catalogue-section';
+import { catalogueSection } from './catalogue-section';
+import { foundChoice } from './found-choice';
 import { button } from './form-bits';
 import { ingredientCreate } from './ingredient-create';
 
@@ -65,14 +66,7 @@ export const picker = (options: PickerOptions): HTMLElement => {
         blocked.append(el('span', 'entry-name', item.name), el('span', 'entry-meta', item.blocked));
         row.append(blocked);
       } else {
-        const choose = el('button', 'entry-row row-link picker-choice');
-        choose.type = 'button';
-        choose.append(el('span', 'entry-name', item.name));
-        if (item.through !== undefined)
-          choose.append(altName(item.through.name, item.through.lang));
-        if (item.meta !== undefined) choose.append(el('span', 'entry-meta', item.meta));
-        choose.addEventListener('click', () => options.onPick(item.ref));
-        row.append(choose);
+        row.append(foundChoice(item, () => options.onPick(item.ref), item.meta));
       }
       list.append(row);
     }
