@@ -1,14 +1,14 @@
 // "What it can become" in real GJS, without a window (`npm run smoke -w @culina/linux`, started by
 // scripts/become-check.mjs): the dishes of many pans, one after the other, from the app's idle
-// turns (src/ui/idle.ts) on the shipped content. Each has to come: GJS drops a callback that falls
-// between two steps of a garbage collection, and before `idleTurns` finished those collections the
+// turns (src/ui/idle.ts) on the shipped content. Each has to come: GJS before 1.81.90 drops a callback
+// that falls between two steps of a garbage collection, and before `idleTurns` finished those collections the
 // work stopped for good in one of these pans. The script that starts it also reads GJS's own log.
 import '@nexumia-de/gjs/language';
 import GLib from 'gi://GLib';
 import { createMemoryStore } from '@nexumia-de/hospes';
 import { STAPLES, startersOf } from '@culina/app/core';
 import { installWebPlatform, randomBytes } from '@nexumia-de/gjs';
-import { exit } from 'system';
+import { exit, version } from 'system';
 import { createCanBecome } from './can-become';
 import { createSession } from './session';
 import { idleTurns } from './ui/idle';
@@ -81,5 +81,8 @@ void run().catch((error: unknown) => {
 });
 loop.run();
 const took = Math.round(GLib.get_monotonic_time() / 1000 - started);
-say(answered === PANS, `${answered} of ${PANS} pans have their dishes, ${took} ms`);
+say(
+  answered === PANS,
+  `${answered} of ${PANS} pans have their dishes, ${took} ms (GJS ${version})`,
+);
 exit(answered === PANS ? 0 : 1);

@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Platform pieces
-description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the toasts, the app menu with the About dialog, the preferences' choice rows and join group, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
+description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the toasts, the app menu with the About dialog, the preferences' choice rows and join group, the accent and the focus of a pushed page, which GJS drops callbacks during a garbage collection, with what the checks prove and what nobody verified.
 tags: [gjs, platform, crypto, fetch, files, native]
 generated: { by: claude-code, at: 2026-11-21 }
 sources:
@@ -11,6 +11,9 @@ sources:
   - id: emptio
     title: 'Emptio: native Linux app (where these pieces were first built)'
     url: ../../../apps/emptio/docs/native-linux.md
+  - id: gjs-news
+    title: 'GJS: NEWS, "callbacks: fix sweeping check for incremental GC" (!859, !950) under 1.81.90, and the source at the tags named (read 2026-12-24)'
+    url: https://github.com/GNOME/gjs/blob/1.90.0/NEWS
 ---
 
 # Platform pieces
@@ -335,8 +338,51 @@ No phone was used.
   localhost; the sealed file holds none of the record's text; the spaces
   file is private (mode 600).
 
+# Garbage collection
+
+GJS collects garbage in steps. Before 1.81.90 it dropped every callback
+that fell between two steps of a sweep ("Attempting to run a JS callback
+during garbage collection"): an idle source or timer never came back, and
+taps were lost. GJS 1.81.90 narrowed that guard[^gjs-news]: up to 1.81.2
+`gi/function.cpp` and `gi/value.cpp` ask `gjs->sweeping()`, which stays true
+from the first step of a sweep to its last (read at 1.80.2, 1.81.1 and
+1.81.2; gone at 1.81.90, 1.82.0, 1.84.0, 1.86.0, 1.88.0 and 1.90.0). Now
+they ask `JS::RuntimeHeapIsCollecting()` (read at 1.88.0 and 1.90.0), which
+is true only while the collector itself runs. So a newer GJS can still log
+the message, for a callback the collector itself sets off (an object
+destroyed by it), but an idle source, a timer or a tap from the main loop is
+never dropped.
+
+**The installed apps are not affected.** Their Flatpaks use the GNOME 51
+runtime; GNOME 51's GJS is the 1.90 series, so no work in them (Culina's
+flavour data, Cook's list and finder, the long lists of Mixtura and
+Emptio) needs to finish a collection. Tried on 2026-12-24 with "What it
+can become", the work that is known to stop, without its workaround:
+
+| GJS                                        | Runs that stopped for good |
+| ------------------------------------------ | -------------------------- |
+| 1.80.2 (Ubuntu 24.04, the checks' system)  | 3 of 4                     |
+| 1.90.0 (Ubuntu's package, not the runtime) | 0 of 8                     |
+
+Reading the flavour data in an idle source, with 40 timer calls after it
+that each make 4000 objects, lost nothing in 12 runs on either.
+
+Any work, not only that of one page: five idle sources that only make
+objects beside a timer of 20 ms, for 12 s. On 1.80.2 both went silent for
+good after less than 2 s, on 1.90.0 neither did (30 045 idle turns, the
+longest pause 16 ms).
+
+**Ubuntu 24.04 is affected**, where CI's smoke checks and the interaction
+checks run: a check that hangs there with the message above in GJS's log
+has met this and not a defect of the app. `idleTurns` in Culina
+(`apps/culina/packages/linux/src/ui/idle.ts`) finishes a collection on such
+a GJS, because its smoke check needs it. It moves here when a second check
+does.
+
 # Not verified
 
+- GJS in the GNOME 51 runtime itself: Flathub is not reachable from the
+  cloud environment, so 1.90.0 was tried from Ubuntu 26.10's package.
 - The `gi://` calls have no types (`gi.d.ts`); the smoke run and the
   apps' screen checks are what checks them.
 - A second process on the same folder: the file store expects one.
