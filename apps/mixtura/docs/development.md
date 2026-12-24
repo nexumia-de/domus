@@ -123,7 +123,8 @@ binary (the cloud image has headless shell build 1243:
 `--slow-frames=MS`; `npm run e2e:slow -w @mixtura/app` (`e2e/run.mjs
 --slow`) runs the scripts of its list at
 both sizes with `--throttle=4 --slow-frames=100` (about 8 minutes; CI jobs
-`mixtura-e2e-slow (1/3)` to `(3/3)`). It found no race when it was added (2026-11-17). Timing
+`mixtura-e2e-slow (1/3)` to `(3/3)`). It found no race when it was added (2026-11-17); on 2026-12-24 it found
+notes lost to a redraw ([tasting](tasting.md#a-redraw-at-a-bad-moment)), which `e2e/late-answer.mjs` now checks on purpose. Timing
 budgets (the swap redraw under 50 ms) are only printed in that run, because
 `--slow-frames` delays the frame they wait for. A failure there is a race
 to fix at its cause with a wait for a specific condition: no retry, sleep or
