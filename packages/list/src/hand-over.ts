@@ -27,6 +27,13 @@ export interface HandOverLine {
    */
   listed?: string;
   asked?: string;
+  /**
+   * For `already`: the amount this recipe asked for when it was put on the entry, which other
+   * recipes may share (`listed` is then "200 g + 300 g"). Absent when it asked for none and on
+   * entries written before 2026-12-24. The entry may have been edited since: `listed` is what
+   * is on the list.
+   */
+  handed?: string;
 }
 
 /** One record the hand-over wrote: its value before (undefined: none) and the value written. */
@@ -85,6 +92,27 @@ const sameDish = (stored: Origin, asked: Extract<Origin, { kind: 'recipe' }>): b
   return a !== undefined && b !== undefined ? a === b : stored.title === asked.title;
 };
 
+/** The input with its amount in its recipe origins, so that a shared entry says whose is whose. */
+const withAmount = (input: AddInput): AddInput => {
+  const amount = input.amount?.trim() ?? '';
+  if (amount === '' || input.origins === undefined) return input;
+  return {
+    ...input,
+    origins: input.origins.map((o) => (o.kind === 'recipe' ? { ...o, amount } : o)),
+  };
+};
+
+/** The amount stored in the origin of the recipe asked for; undefined when there is none. */
+const handedAmount = (
+  origins: readonly Origin[],
+  asked: readonly Extract<Origin, { kind: 'recipe' }>[],
+): string | undefined => {
+  const mine = recipes(origins).find((o) => asked.some((a) => sameDish(o, a)));
+  // Any app may have written the record: only a text is an amount.
+  const amount: unknown = mine?.amount;
+  return typeof amount === 'string' && amount !== '' ? amount : undefined;
+};
+
 /**
  * The change of a hand-over, decided from the records as stored now. A line whose open entry is
  * the same thing and already carries this line's recipe origin is `already` and not written, so
@@ -113,16 +141,18 @@ export const handOverEdit = (
     );
     if (there === undefined) {
       lines.push({ name: input.name, outcome: 'added' });
-      toPlan.push(input);
+      toPlan.push(withAmount(input));
       planned.push(i);
       return;
     }
+    const handed = handedAmount(there.origins, asked);
     lines.push({
       name: input.name,
       outcome: 'already',
       id: there.id,
       ...(there.amount === undefined ? {} : { listed: there.amount }),
       ...(input.amount === undefined ? {} : { asked: input.amount.trim() }),
+      ...(handed === undefined ? {} : { handed }),
     });
   });
   const { put, plans } = planAdds(records, toPlan, deps);

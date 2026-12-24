@@ -18,6 +18,8 @@ import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, test } from 'vitest';
 import { freeLines } from '@culina/engine';
 import { finalOutcome, handOver, handOverGone, undoHandOver } from '../src/shared-list/hand-over';
+import { handOverSaid } from '../src/shared-list/words';
+import { handOverStrings } from '../src/strings-handover';
 import { SPACE_KEY } from '../src/prefs';
 import { createStockSpace, type StockSpace } from '../src/shared-stock/space';
 import { memoryPrefs, memoryStorage, noTimers } from './stock-helpers';
@@ -100,7 +102,13 @@ describe('handOver', () => {
       ['Flour', '300 g', 'baking', 'soon'],
     ]);
     expect(list[0]?.origins).toEqual([
-      { kind: 'recipe', app: 'culina', title: 'Shortbread', dish: 'shipped:shortbread' },
+      {
+        kind: 'recipe',
+        app: 'culina',
+        title: 'Shortbread',
+        dish: 'shipped:shortbread',
+        amount: '200 g',
+      },
     ]);
     expect(done.ok && done.outcome.space).toEqual({ id: space.state().space?.id, name: 'Home' });
   });
@@ -144,7 +152,13 @@ describe('handOver', () => {
     expect(butter).toMatchObject({ amount: '1 pack + 200 g', categoryId: 'fridge' });
     expect(butter?.origins).toEqual([
       { kind: 'typed' },
-      { kind: 'recipe', app: 'culina', title: 'Shortbread', dish: 'shipped:shortbread' },
+      {
+        kind: 'recipe',
+        app: 'culina',
+        title: 'Shortbread',
+        dish: 'shipped:shortbread',
+        amount: '200 g',
+      },
     ]);
   });
 
@@ -183,7 +197,14 @@ describe('handOver', () => {
     const again = await handOver(space, SHORTBREAD, { now: clock(), newId: ids('x') });
     expect(again.ok && again.outcome.lines).toEqual([
       { name: 'Butter', outcome: 'added', id: 'x1' },
-      { name: 'Flour', outcome: 'already', id: 'h2', listed: '300 g', asked: '300 g' },
+      {
+        name: 'Flour',
+        outcome: 'already',
+        id: 'h2',
+        listed: '300 g',
+        asked: '300 g',
+        handed: '300 g',
+      },
     ]);
   });
 
@@ -229,8 +250,22 @@ describe('handOver', () => {
     const double = [line('Butter', 'fdc-173410', '400 g'), line('Flour', 'fdc-169761', '600 g')];
     const again = await handOver(space, double, { now: clock(), newId: ids('x') });
     expect(again.ok && again.outcome.lines).toEqual([
-      { name: 'Butter', outcome: 'already', id: 'h1', listed: '200 g', asked: '400 g' },
-      { name: 'Flour', outcome: 'already', id: 'h2', listed: '300 g', asked: '600 g' },
+      {
+        name: 'Butter',
+        outcome: 'already',
+        id: 'h1',
+        listed: '200 g',
+        asked: '400 g',
+        handed: '200 g',
+      },
+      {
+        name: 'Flour',
+        outcome: 'already',
+        id: 'h2',
+        listed: '300 g',
+        asked: '600 g',
+        handed: '300 g',
+      },
     ]);
     expect((await listOf(shared, space)).map((e) => e.amount)).toEqual(['200 g', '300 g']);
   });
@@ -260,6 +295,33 @@ describe('handOver', () => {
     expect(butter?.origins.map((o) => (o.kind === 'recipe' ? o.dish : o.kind))).toEqual([
       'shipped:shortbread',
       'own:my-shortbread',
+    ]);
+  });
+
+  test('a dish whose entry another dish shares, or the other language wrote, is not said to differ (issue 295)', async () => {
+    const shared = createMemoryStore();
+    const space = await spaceOn(shared);
+    const eggs = (amount: string) =>
+      line('Eggs', 'fdc-eggs', amount, { title: 'Bread', dish: 'own:bread' });
+    const bread = (flour: string) =>
+      line('Flour', 'fdc-169761', flour, { title: 'Bread', dish: 'own:bread' });
+    const said = async (inputs: AddInput[]) => {
+      const done = await handOver(space, inputs, { now: clock(), newId: ids('x') });
+      return done.ok ? handOverSaid(done.outcome.lines, handOverStrings).differences : undefined;
+    };
+    await handOver(space, SHORTBREAD, { now: clock(), newId: ids() });
+    await handOver(space, [bread('450 g'), eggs('3 Stück')], { now: clock(), newId: ids('b') });
+    expect((await listOf(shared, space)).map((e) => e.amount)).toEqual([
+      '200 g',
+      '300 g + 450 g',
+      '3 Stück',
+    ]);
+    expect(await said([bread('450 g'), eggs('3 pcs')])).toEqual([]);
+    expect(await said(SHORTBREAD)).toEqual([]);
+    // 300 g stands there too, but it is the shortbread's.
+    expect(await said([bread('300 g'), eggs('4 pcs')])).toEqual([
+      'Flour: on the list 300 g + 450 g, 450 g of it for this dish, needed now 300 g',
+      'Eggs: on the list 3 Stück, needed now 4 pcs',
     ]);
   });
 

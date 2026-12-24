@@ -5,6 +5,7 @@
 // and the amounts that differ are Culina's.
 import { handOverSummary, type HandOverLine } from '@nexumia-de/list';
 import type { handOverStrings } from '../strings-handover';
+import { handedLine, heldAsNeeded } from './handed';
 
 type Words = typeof handOverStrings;
 
@@ -29,16 +30,19 @@ export const offerText = (
 /** The message after a hand-over: the sentence for the status line and the amounts that differ. */
 export interface HandOverSaid {
   text: string;
-  /** One line per `already` entry whose amount on the list is not the one asked now. */
+  /** One line per `already` entry that does not hold the amount asked now for this dish. */
   differences: string[];
 }
 
 export const handOverSaid = (lines: readonly HandOverLine[], w: Words): HandOverSaid => {
-  const differences = lines.flatMap((l) =>
-    l.outcome === 'already' && l.asked !== undefined && l.asked !== l.listed
-      ? [w.difference(l.name, l.listed, l.asked)]
-      : [],
-  );
+  const differences = lines.flatMap((l) => {
+    if (l.outcome !== 'already' || l.asked === undefined) return [];
+    const line = handedLine(l, l.asked);
+    if (heldAsNeeded(line, line.asked)) return [];
+    // Shared with another dish or a typed amount: say which part is this dish's.
+    const own = line.held === (l.listed ?? '') ? undefined : line.held;
+    return [w.difference(l.name, l.listed, l.asked, own)];
+  });
   const text = handOverSummary(lines, w);
   return {
     text: differences.length === 0 ? text : `${text} ${w.differ(differences.length)}`,

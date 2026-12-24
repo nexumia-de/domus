@@ -174,6 +174,10 @@ needed it):
   what happened: `added`, `joined` (an open entry was raised, rule 5),
   `already` (its open entry names this recipe: nothing is written) or
   `empty`; and the records written with their values before and after.
+  Each recipe origin it writes keeps the amount the recipe asked for
+  ([entry](entry.md)), and an `already` line gives it back as `handed`
+  beside `listed` and `asked`; two lines of one recipe on one entry join
+  theirs as rule 5 joins the entry's.
 - `undoHandOverEdit(records, writes)` takes back what is still exactly
   as written: a new entry goes, a joined one gets its value before; one
   ticked, edited or removed since is left and named.
