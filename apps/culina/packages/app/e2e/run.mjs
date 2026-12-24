@@ -37,6 +37,7 @@ import { editorMore } from './editor-more.mjs';
 import { everydayStock } from './everyday-stock.mjs';
 import { staples } from './staples.mjs';
 import { staplesGone } from './staples-gone.mjs';
+import { staplesNotebook } from './staples-notebook.mjs';
 import { exportImport } from './export-import.mjs';
 import { frameChoice } from './frame-choice.mjs';
 import { grainSalad } from './grain-salad.mjs';
@@ -132,6 +133,7 @@ try {
   await everydayStock(browser, server);
   await staples(browser, server);
   await staplesGone(browser, server);
+  await staplesNotebook(browser, server);
   await withoutShopping(browser, server);
   await classics(browser, server);
   await classicsFinder(browser, server);
