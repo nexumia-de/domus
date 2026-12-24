@@ -63,7 +63,8 @@ own words ([below](#words-of-the-household)) (`newEntryCategory`).
       "-freier" or "-feier" does not end with "Eier" ("Glutenfreier
       Teig", "Geburtstagsfeier"): at its end only an item, or a word of
       the household, at least as long as that ending is found. "Hofeier"
-      are eggs and end like "Feier", so they are an item themselves.
+      and "Dorfeier" are eggs all the same (`EGGS` in the code), also
+      at the end of a longer word ("Bauernhofeier").
 4. Otherwise `other`.
 
 Step 3 is a guess from a short list and is wrong for some names (a

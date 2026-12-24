@@ -18,9 +18,16 @@ const ENDINGS = new Set(['', 'e', 'n', 's', 'en', 'es', 'er', 'nen']);
 const MIN_HEAD = 4;
 /**
  * Ends of German words that end like an item and are none: "Glutenfreier" and "Geburtstagsfeier"
- * hold no "Eier". Only an item at least as long is found there ("Hofeier" ends like "Feier").
+ * hold no "Eier". Only an item at least as long is found there.
  */
 const NO_HEADS = ['freier', 'feier'];
+/** Eggs all the same, by where they are from: "Hofeier" (a party in the yard is a "Hoffeier"). */
+const EGGS = ['hofeier', 'dorfeier'];
+
+/** Whether a word only looks as if it ended with the head. */
+const looksLike = (word: string, head: string): boolean =>
+  NO_HEADS.some((end) => end.length > head.length && word.endsWith(end)) &&
+  !EGGS.some((end) => word.endsWith(end));
 
 const words = (key: string): string[] => key.split(/[^\p{L}\p{N}]+/u).filter((w) => w !== '');
 
@@ -61,8 +68,7 @@ export interface Recognised {
 /** How one word of a name holds an item: as its plural, or as the head of a compound. */
 const HOLDS: readonly ((word: string, head: string) => boolean)[] = [
   (word, head) => word.startsWith(head) && ENDINGS.has(word.slice(head.length)),
-  (word, head) =>
-    word.endsWith(head) && !NO_HEADS.some((end) => end.length > head.length && word.endsWith(end)),
+  (word, head) => word.endsWith(head) && !looksLike(word, head),
 ];
 
 /** The longest item one word holds; of the same length, the household's. */
