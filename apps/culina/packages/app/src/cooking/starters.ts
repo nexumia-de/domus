@@ -6,22 +6,16 @@ import type { Lang } from '@culina/engine';
 import type { IngredientRecord } from '../records';
 import { displayName } from '../shared/names';
 
-interface Starter {
-  /** Catalogue id: the group where there is one, so that it counts for each of its kinds. */
-  id: string;
-  /** A shorter name for the button, where the catalogue's says more than a cook asks. */
-  label?: Readonly<Record<Lang, string>>;
-}
-
-export const STARTERS: readonly Starter[] = [
+/** Catalogue ids: the group where there is one, so that it counts for each of its kinds. */
+export const STARTERS: readonly { id: string }[] = [
   { id: 'fdc-group-chicken' },
-  { id: 'fdc-174036', label: { en: 'Minced beef', de: 'Rinderhack' } },
+  { id: 'fdc-174036' }, // ground beef
   { id: 'fdc-group-fish' },
   { id: 'fdc-group-egg-whole' },
   { id: 'fdc-170028' }, // potatoes
   { id: 'fdc-170393' }, // carrots
   { id: 'fdc-group-tomatoes' },
-  { id: 'fdc-group-peppers-sweet', label: { en: 'Bell peppers', de: 'Paprika' } },
+  { id: 'fdc-group-peppers-sweet' },
   { id: 'fdc-169291' }, // zucchini
   { id: 'fdc-170379' }, // broccoli
   { id: 'fdc-169986' }, // cauliflower
@@ -37,17 +31,20 @@ export interface StarterChoice {
   name: string;
 }
 
-/** The starters among the offered ingredients (the filter "Without meat and fish" holds) that are not ticked. */
+/**
+ * The starters under the name every screen shows (issue 251: a tapped one keeps its name as a chip),
+ * among the offered ingredients (the filter "Without meat and fish" holds) that are not ticked.
+ */
 export const startersOf = (
   offered: readonly IngredientRecord[],
   ticked: readonly string[],
   lang: Lang,
 ): StarterChoice[] => {
   const byId = new Map(offered.map((record) => [record.id, record]));
-  return STARTERS.flatMap(({ id, label }) => {
+  return STARTERS.flatMap(({ id }) => {
     const record = byId.get(id);
     return record === undefined || ticked.includes(id)
       ? []
-      : [{ id, name: label?.[lang] ?? displayName(record, lang) }];
+      : [{ id, name: displayName(record, lang) }];
   });
 };

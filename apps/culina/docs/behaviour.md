@@ -1082,8 +1082,9 @@ note of an existing line are kept as they are.
   (`shared/names.ts`: all searchable names of a record) that the import matcher
   and the stock entry can use later. In the English app a row found through
   another language shows that name beside the English one, marked with its
-  `lang`, so "Rosenkohl" gives "Brussels sprouts Rosenkohl by volume"; a row
-  found by its English name shows no second name. **In the German app the
+  `lang`, so "Rosenkohl" gives "Brussels sprouts Rosenkohl by volume"; so does
+  one found through an [English alias](ingredient-catalogue.md#english-aliases)
+  ("Courgettes"); a row found by its own English name shows no second name. **In the German app the
   German name leads and the English name stands beside it** (marked `lang="en"`):
   "Rosenkohl" with "Brussels sprouts" below it, however it was found; an entry
   without a German name shows its English name as it is, with nothing beside
@@ -3158,14 +3159,17 @@ Everything under [Cooking now](#cooking-now) holds here too, but for this:
   ticked, no row says when to add, and "What it may still need" and "Save as
   dish" are not here: they come with "Cooking now".
 - **Before anything is ticked** there is no list of the catalogue (it began
-  with Abiyuch and Acerola) but sixteen common foods as buttons under "Common foods" (`src/cooking/starters.ts`: chicken, minced beef, fish, eggs,
+  with Abiyuch and Acerola) but sixteen common foods as buttons under "Common foods" (`src/cooking/starters.ts`: chicken, ground beef, fish, eggs,
   potatoes, carrots, tomatoes, bell peppers, zucchini, broccoli, cauliflower,
   mushrooms, spinach, leeks, cabbage, cheese). The choice is the project's
   own, not from a source; staples (rice, pasta, onions) are taken to be there
   and are found by the search. After a tap on one the others stay, to pick
   from; they go once something is ticked another way. "Without meat and fish"
   takes out the chicken, the beef and the fish. The same in Cooking now with
-  an empty pan.
+  an empty pan. A button has the name the chip has after the tap.
+- **Another word for a food** finds it and is named on the row: "minced beef"
+  gives "Ground beef, also called Minced beef"
+  ([English aliases](ingredient-catalogue.md#english-aliases)).
 - **The search** ("Search an ingredient") lists the food itself first
   (`nameRank`, `src/shared/name-rank.ts`): the exact name, singular and plural
   alike ("potato", "Potatoes"); a name that begins with the word ("Egg
