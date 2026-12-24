@@ -3160,8 +3160,8 @@ Everything under [Cooking now](#cooking-now) holds here too, but for this:
   here and in Cooking now). The pairings and "What it can become" arrive
   later and redraw the list; while a finger or the mouse button is down on the
   screen they wait until the click is through, the finger scrolls away, or
-  0.3 s after a release without a click (`pressHold`,
-  `src/shell/press-hold.ts`). Before, the pressed row was replaced: the tap
+  0.3 s after a release without a click (`pressHold` of
+  the [frame](../../../packages/host/docs/frame.md)). Before, the pressed row was replaced: the tap
   did nothing or, with a touch, ticked the food that had moved under the
   finger.
 - **One ticked food** already shows what it can become (from two on until
@@ -3172,8 +3172,8 @@ Everything under [Cooking now](#cooking-now) holds here too, but for this:
 **Test:** `test/have-search.test.ts` (search order and common foods on the
 shipped catalogue), `test/pan-dishes.test.ts` (the ranking for the three
 foods of the issue), `e2e/what-i-have.mjs` (the walkthrough at 360 x 720 in
-English and German and at 1000 x 700), `e2e/tap-during-answer.mjs` and
-`test/press-hold.test.ts` (an answer during a press, held back by the test),
+English and German and at 1000 x 700), `e2e/tap-during-answer.mjs` and the
+host package's `test/press-hold.test.ts` (an answer during a press, held back by the test),
 `e2e/cook.mjs` (on to "What uses
 Leek"). Not proved: a real phone's keyboard and touch, a screen reader, whether these
 sixteen foods are the ones a cook has. Screenshots:

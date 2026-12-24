@@ -69,6 +69,22 @@ pieces that were the same in every app.
   `e2e/title-scenario.mjs`, Culina's `e2e/title-words.mjs`, Mixtura's
   `e2e/reflow.mjs` and Household's `narrow` in `e2e/scenario.mjs`. Not
   checked: a real phone, Firefox, Safari, a screen reader.
+- `pressHold(screen)`: `run(redraw)` redraws now or, while a finger or a
+  mouse button is down on `screen`, once the press has ended and its click
+  is through ([issue 255](https://github.com/nexumia-de/domus/issues/255),
+  [issue 286](https://github.com/nexumia-de/domus/issues/286)). A button
+  replaced between press and release gets no click. The hold ends just
+  before the handlers of the click, so what a tap does redraws at once;
+  what waited follows after the event. It also ends when the finger
+  scrolls or has dragged something (with a mouse: an element that captured
+  the pointer), and 0.3 s after a release without a
+  click. A press on a `select` holds nothing: its list may swallow the
+  release. Culina's "What I have" and "Cooking now" send only late answers
+  through it, Mixtura every redraw (its page is drawn as a whole).
+  **Test:** `test/press-hold.test.ts`; in Chromium, with the mouse and a
+  touch, Culina's `e2e/tap-during-answer.mjs` and Mixtura's
+  `e2e/late-answer.mjs`. Not checked: a real phone, Firefox, Safari, a
+  `select` outside headless Chromium.
 - `createToaster()`: one toast at a time, in the colours of the theme,
   gone after 5 s (8 s when it has an action; `TOAST_MS` of the main entry,
   which the native apps' toasts read too), with an optional Undo.

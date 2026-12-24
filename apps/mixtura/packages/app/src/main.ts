@@ -1,3 +1,4 @@
+import { pressHold } from '@nexumia-de/hospes/frame';
 import { initialState } from './app-state';
 import { connect } from './data';
 import { watchKeyboardInset } from './keyboard-inset';
@@ -33,16 +34,20 @@ if (root) {
   };
   const draw = (): void => render(root, shell);
 
-  // Redraw from state, once per burst of changes.
+  // Redraw from state, once per burst of changes. The redraw replaces every button, so one that
+  // comes while a finger is down waits until its click is through (issue 286).
+  const press = pressHold(root);
   let scheduled = false;
   store.subscribe((state, previous) => {
     if (state.theme !== previous.theme) applyTheme(state.theme);
     if (scheduled) return;
     scheduled = true;
-    queueMicrotask(() => {
-      scheduled = false;
-      draw();
-    });
+    queueMicrotask(() =>
+      press.run(() => {
+        scheduled = false;
+        draw();
+      }),
+    );
   });
 
   shell.applyUpdate = registerServiceWorker(store);

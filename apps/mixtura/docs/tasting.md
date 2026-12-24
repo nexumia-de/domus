@@ -3,7 +3,7 @@ type: Specification
 title: Preferred version and tasting notes
 description: How the household marks the version of a drink it makes, how a version gets tasting notes with their author, where both are kept, what opens, moves and shows them, and what is tested.
 tags: [versions, tasting, ratings, persons, spaces]
-generated: { by: claude-code/2.1, at: 2026-12-02 }
+generated: { by: claude-code/2.1, at: 2026-12-24 }
 sources:
   - id: decision
     title: 'Decision: ratings per person'
@@ -66,7 +66,8 @@ deleting a drink leaves its records, so Undo brings them back with it.
 - **Tasting notes**: the card **Tasting notes** on the spec screen and on
   a version's page lists the notes of that version with their author and
   has a field for this person's own note (**Save note**, **Remove note**;
-  text typed and not saved survives a redraw). The history lists each
+  text typed and not saved survives a redraw, and so do the focus and the
+  caret). The history lists each
   version's notes under it and marks the preferred version; the
   comparison of two versions shows the notes of both.
 - **Authors** are persons of the space ([persons](../../../packages/host/docs/persons.md)),
@@ -76,6 +77,19 @@ deleting a drink leaves its records, so Undo brings them back with it.
   "Someone". The mark needs no person. Removing or merging a person in the
   Household app removes or moves their notes like their ratings
   ([ratings](ratings.md#person)).
+
+## A redraw at a bad moment
+
+Every change of the state draws the page anew, also one the person did not
+cause: a sync, a read that ends late, the browser's word on storage. On a
+slow device it met a note being written
+([issue 286](https://github.com/nexumia-de/domus/issues/286)):
+
+| The redraw comes                                    | Before                                                            | Now                                                                                                                           |
+| --------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| while the note is typed                             | The field lost the focus; the words typed after it were lost      | Focus and caret are given back (`data-focus`, `shell/render.ts`)                                                              |
+| between press and release of Save note              | The button was replaced: no click, nothing saved                  | The redraw waits for the click, on every screen (`pressHold` of the [frame](../../../packages/host/docs/frame.md), `main.ts`) |
+| after Save note, before the saved note is read back | The field was empty; a second tap saved that and removed the note | The field keeps the text until the note is read back                                                                          |
 
 ## Not done
 
@@ -98,8 +112,10 @@ author in a device-only and a shared space, no write without a person),
 `test/versions-vm.test.ts` (history rows), `e2e/tasting.mjs` at both
 sizes (three versions, notes, the mark, the drink opening with it, Riff
 from it, history and comparison, a new version, restore with and without
-the mark, a reload; fails without the move on restore). Not tested: two
-real devices writing at once, a screen reader.
+the mark, a reload; fails without the move on restore), `e2e/late-answer.mjs`
+(the three rows above, with the late answer held by the test, the press with
+the mouse and a touch). Not tested: a real slow phone with its on-screen
+keyboard, two real devices writing at once, a screen reader.
 
 [^decision]: [Decision: ratings per person](decisions/ratings.md)
 

@@ -10,6 +10,7 @@
 import { inStageOrder } from '@culina/engine';
 import { catalogueBelow } from '../../characters/below';
 import { catalogueEntries, ingredientLabel, loadNames } from '../../classics/names';
+import { pressHold } from '@nexumia-de/hospes/frame';
 import {
   PAN_KEY,
   panDraft,
@@ -44,7 +45,6 @@ import { el } from '../../shell/el';
 import { becomeSection } from './cooking-become';
 import { saver } from './cooking-save';
 import { pageHead } from '../../shell/page-head';
-import { pressHold } from '../../shell/press-hold';
 import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
 import { stageText } from '../../stage/view';
