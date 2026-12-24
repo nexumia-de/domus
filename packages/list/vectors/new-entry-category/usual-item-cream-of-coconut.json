@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Cream of coconut is no cream of the dairy shelf",
+  "input": {
+    "name": "Cream of coconut",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "pantry"
+  }
+}

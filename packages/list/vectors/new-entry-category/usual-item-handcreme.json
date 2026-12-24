@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "A hand cream stays with the toiletries, also one with coconut",
+  "input": {
+    "name": "Kokos-Handcreme",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "care"
+  }
+}

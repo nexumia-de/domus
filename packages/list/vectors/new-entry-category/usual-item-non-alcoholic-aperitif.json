@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "An aperitif without alcohol is a drink in English too, not Other",
+  "input": {
+    "name": "Non-alcoholic aperitif",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "drinks"
+  }
+}
