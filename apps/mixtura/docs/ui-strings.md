@@ -373,8 +373,10 @@ filled."
 English module (`strings.ts` and the `strings` files beside the screens)
 exports the chosen set under its old name. `src/de/strings-*.ts` are the
 German sets, typed against the English ones, and `src/de/seed.ts` puts the
-German words of `strings-seed.ts` over the methods, glasses and templates of
-the built-in data after it is loaded.
+German words of `strings-seed.ts` over the methods, glasses, templates and
+example drinks of the built-in data after it is loaded, and the names of
+`ingredients.json` over its ingredients
+([German names](seed-data.md#german-names)). The native app uses the same.
 
 The words, after the native app and the table of the whole repository
 ([words](../../../docs/design.md#words)):

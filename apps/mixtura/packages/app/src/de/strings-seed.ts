@@ -1,7 +1,7 @@
 // German words for the built-in data that is not a name of a drink or an ingredient: methods,
-// glasses, the names and notes of the templates' variants and the notes on their slots. By the ids
-// of the data; written for this project from the English notes of packages/engine/data/templates.
-// The names of drinks and ingredients stay as they are.
+// glasses, the names and notes of the templates' variants, the notes on their slots and the notes
+// of the example drinks. By the ids of the data; written for this project from the English notes of
+// packages/engine/data. The names of ingredients are in ingredients.json; names of drinks stay.
 
 export const methodsDe: Readonly<Record<string, string>> = {
   blend: 'Mixen',
@@ -169,6 +169,18 @@ export const templatesDe: Readonly<Record<string, TemplateDe>> = {
       bitter: `ein paar Dashes Bitters oder ein Bitterlikör. ${OWN_BAND}`,
     },
   },
+};
+
+/** The notes of Mixtura's own example drinks (packages/engine/data/mixtura/specs.json), by spec id. */
+export const specNotesDe: Readonly<Record<string, string>> = {
+  'nominal-low-stirred':
+    'Rechenbeispiel zur Vorlage „Gerührter Drink mit wenig Alkohol“: 2 Teile Likörwein (als Basis) auf 1 Teil Wermut, das Verhältnis des Martini. Mit den voreingestellten Grenzen liegt der berechnete Alkoholgehalt über 10 %, der Drink zählt also nicht als alkoholarm, sondern als normal; die Einordnung wird berechnet.',
+  'nominal-na-foamed':
+    'Rechenbeispiel zur Vorlage „Alkoholfreier Drink mit Schaum“: die Mengen des Flips (60 Basis, 15 Sirup, 45 Schaum) mit aufgebrühtem Tee und Aquafaba.',
+  'nominal-na-highball':
+    'Rechenbeispiel zur Vorlage „Alkoholfreier Highball oder Spritz“: 2 Teile Basis auf 5 Teile Soda, das Verhältnis des Highballs, mit aufgebrühtem Rooibostee als Basis.',
+  'nominal-na-sour':
+    'Rechenbeispiel zur Vorlage „Alkoholfreier Sour“: 2 : 0,75 : 0,75 Teile, das Verhältnis des Daiquiri, mit aufgebrühtem Tee als Basis.',
 };
 
 /** "as the Daiquiri, Cocktail Codex, ch. 3": a citation, with German words around the titles. */

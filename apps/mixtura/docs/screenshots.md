@@ -60,7 +60,7 @@ Assistant's data, notes on the numbers (`e2e/about.mjs`).
 
 ## German
 
-The app on a German device (`e2e/german.mjs`); names of drinks and ingredients
+The app on a German device (`e2e/german.mjs`); names of drinks
 are the data's.
 
 | Screen          | 360x720                                                                                                                                          | 1200x800                                                                                                                                            |

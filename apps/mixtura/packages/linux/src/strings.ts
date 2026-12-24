@@ -1,6 +1,6 @@
-// Every text of the native app, English and German. The drinks and the ingredients
-// are the built-in data's own names (English). The web app has English texts only, so
-// nothing here is shared with it. The style, the spaces, joining, the sync status words and the
+// Every text of the native app, English and German. The words of the built-in data
+// (ingredients, methods, glasses) and of amounts are the web app's in both languages
+// (`seedInGerman`, `amountText`); the names of drinks are the data's own. The style, the spaces, joining, the sync status words and the
 // support link are shared with the other native apps (`@nexumia-de/gjs/texts`).
 import { sharedDe, sharedEn } from '@nexumia-de/gjs/texts';
 

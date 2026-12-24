@@ -3,6 +3,7 @@
 // empty is stored as absent, never as zero (docs/data-model.md). Pure.
 
 import { ancestors, type IngredientTree } from '@mixtura/engine';
+import { namesOf } from '../browse/english-name';
 import { normalise } from '../browse/normalise';
 import type { Ingredient, Role } from '../browse/types';
 import { decimal } from '../../written';
@@ -80,10 +81,12 @@ export function checkForm(form: IngredientForm, tree: IngredientTree): FormCheck
   const name = form.name.trim();
   if (name === '') errors.name = t.ingredient.nameRequired;
   else {
-    const taken = tree.ids.some(
-      (id) => id !== form.id && normalise(tree.byId.get(id)?.name ?? '') === normalise(name),
-    );
-    if (taken) errors.name = t.ingredient.nameTaken;
+    const has = (id: string): boolean =>
+      namesOf(tree.byId.get(id)).some((other) => normalise(other) === normalise(name));
+    // A name the ingredient already has stays allowed: a person may have made "Limettensaft"
+    // before the built-in one was called that.
+    const kept = tree.byId.has(form.id) && has(form.id);
+    if (!kept && tree.ids.some(has)) errors.name = t.ingredient.nameTaken;
   }
   const parent = tree.byId.get(form.parentId);
   if (!parent || parent.level === 'product') errors.parent = t.ingredient.parentRequired;

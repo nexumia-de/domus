@@ -16,6 +16,7 @@ import {
   type IngredientTree,
   type PreparedSpec,
 } from '@mixtura/engine';
+import { namesOf } from './english-name';
 import { searchText } from './search';
 import { preparedLookup } from './prepared';
 import type { Ingredient, SpecData, Template } from './types';
@@ -38,7 +39,7 @@ export interface ModelInput {
 export interface Drink {
   spec: SpecData;
   origin: 'seed' | 'user';
-  /** Name, ingredient names and tags as `searchText`, for search. */
+  /** Name, ingredient names (in both languages) and tags as `searchText`, for search. */
   search: string;
 }
 
@@ -176,8 +177,7 @@ export function buildModel(input: ModelInput): ModelResult {
           line.ingredientId,
           ...(line.substitutes ?? []).map((s) => s.ingredientId),
         ]) {
-          const name = ingredientName(id);
-          if (name) words.push(name);
+          words.push(...namesOf(getIngredient(tree, id)));
         }
       }
       return { spec, origin, search: searchText(words.join(' | ')) };

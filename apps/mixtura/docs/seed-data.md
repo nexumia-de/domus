@@ -561,6 +561,29 @@ Tests: `non-alcoholic-data.test.ts` (schemas, evidence of every value, merge
 without id clash, examples). Alcohol classes of the 635 converted drinks:
 [counts](non-alcoholic.md#as-built-36).
 
+### German names
+
+`packages/app/src/de/ingredients.json` ([issue 253](https://github.com/nexumia-de/domus/issues/253)):
+`names` has the German name of 204 of the 319 ingredients by id, `same` lists
+the 115 that German calls the same (brands, Gin, Tequila Blanco, Orange). Source:
+written for this project by an AI model from the English names, licence
+AGPL-3.0-or-later; no dictionary or data set was copied, and no
+German-speaking bartender has read them. `seedInGerman`
+(`src/de/seed.ts`) puts them over the loaded seed on a German device and keeps
+the English name as `nameEn`, in memory only, for the
+[search](screens-browse.md#search-order). Ids, stock records, specs and the
+export are untouched. An entry on the shopping list has the name as shown.
+
+Choices where German has more than one word or none: "Likörwein" for
+fortified wine, as in the templates; "Süßer Wermut" for sweet vermouth; "Zucker und Sirupe" for sweeteners, because
+"Süßungsmittel" are sugar substitutes; "Milchprodukte und Eier" for dairy,
+which holds the eggs; "Agavendicksaft", as on the bottle; "Cider" for apple
+cider, which has 8 % ABV in the data; "Apricot Brandy" stays, as on the
+bottle; "Buttermischung" for batter (of a Hot Buttered Rum).
+
+A new built-in ingredient needs an entry in one of the two lists:
+`test/strings-de.test.ts` fails without it.
+
 ### Own property values
 
 `packages/engine/data/mixtura/values.json` (issues 101 and 171): values

@@ -15,7 +15,8 @@ too; the toolkit's GTK rules above apply to this package only.
   `@mixtura/app/core` and the host package; nothing of them is written a
   second time here. `src/session.ts` only joins them and has no `gi://`
   import, so Node tests run it. A text only the native app needs is in
-  `src/strings.ts`, English and German (the web app has English only).
+  `src/strings.ts`, English and German; the words of the built-in data and
+  of amounts are the web app's (`seedInGerman`, `amountText`).
 - **The platform pieces are shared**, in
   [`@nexumia-de/gjs`](../../../../packages/gjs) (Web Crypto subset,
   `fetch` on libsoup, files, joining by link, the build and the checks).

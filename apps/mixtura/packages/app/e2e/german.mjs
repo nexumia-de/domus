@@ -1,7 +1,8 @@
 /* global document, getComputedStyle, location, MutationObserver -- in functions the page runs */
 // The app on a German device: the same scenes are walked in English and in German, and no text of
 // the German walk (visible, accessible name, placeholder, tooltip) may be the English one, but for
-// words both languages have and the names of drinks and ingredients, which stay as they are.
+// words both languages have, the names of drinks and the ingredients that are called the same in
+// both (`same` in src/de/ingredients.json).
 // Every scene is also checked for sideways scrolling, cut-off text and small targets, and the
 // language choice in Settings is walked. Controls are found by their data attributes, so one
 // script serves both languages. Screenshots go to dist/german/; with --docs two of them also to
@@ -22,6 +23,7 @@ const DOCS = resolve('..', '..', 'docs', 'screenshots');
 mkdirSync(OUT, { recursive: true });
 
 const seed = JSON.parse(readFileSync(resolve('dist', 'seed', 'seed.json'), 'utf8'));
+const { same } = JSON.parse(readFileSync(resolve('src', 'de', 'ingredients.json'), 'utf8'));
 const OWN = 'Zaubertrank';
 const SYRUP = 'Himbeerzeug';
 
@@ -291,7 +293,7 @@ const names = [
   seed.attribution.source,
   seed.attribution.holder,
   ...seed.specs.map((s) => s.name),
-  ...seed.ingredients.map((i) => i.name),
+  ...seed.ingredients.filter((i) => same.includes(i.id)).map((i) => i.name),
   ...seed.templates.filter((t) => !t.alcohol).map((t) => t.name),
 ]
   .map((name) => name.replace(/\s+/g, ' ').trim())
@@ -323,6 +325,18 @@ if (unique.length > 0) console.log(unique.join('\n'));
 expect(unique.length === 0, `no English text on ${german.seen.size} German scenes`);
 if (german.problems.length > 0) console.log(german.problems.join('\n'));
 expect(german.problems.length === 0, 'nothing cut off, no sideways scrolling, targets 44 x 44');
+
+// Both names of an ingredient find it, in the stock and in the drinks.
+for (const q of ['Limettensaft', 'lime juice']) {
+  await german.page.goto('about:blank');
+  await german.page.goto(`${site.url}#/stock?q=${encodeURIComponent(q)}`);
+  const first = german.page.locator('[data-focus^="node:"]').first();
+  await first.waitFor();
+  expect((await first.innerText()).includes('Limettensaft'), `the stock finds it by "${q}"`);
+  await german.page.goto(`${site.url}#/drinks?q=${encodeURIComponent(`daiquiri ${q}`)}`);
+  await german.page.locator('.list-rows [href^="#/drinks/daiquiri"]').first().waitFor();
+  expect(true, `the drinks find the Daiquiri by "daiquiri ${q}"`);
+}
 
 // The language choice: the frame's control, applied by a reload and kept.
 const { page } = german;
