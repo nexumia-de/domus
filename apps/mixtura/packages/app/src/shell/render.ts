@@ -18,6 +18,7 @@ import { inertBehindModal } from './modal';
 import { type Frame } from './frame';
 import { panes } from './panes';
 import { trackLeave } from './leave';
+import { captureMenu, restoreMenu } from './open-menu';
 import { captureScroll, restoreScroll } from './scroll';
 
 export interface Shell {
@@ -58,6 +59,7 @@ export function render(root: HTMLElement, shell: Shell): void {
       : null;
   active?.dispatchEvent(new Event('search-cancel'));
   const scroll = captureScroll(root);
+  const menu = captureMenu(root, state.route);
   shell.frame.show({
     view,
     route: state.route,
@@ -87,6 +89,7 @@ export function render(root: HTMLElement, shell: Shell): void {
   trapFocus(app);
   document.title = `${view.title} - ${strings.appName}`;
   restoreScroll(root, state.route, scroll, view.list !== undefined);
+  restoreMenu(root, menu);
   if (toastFocused) {
     shell.frame.toast
       .querySelector<HTMLElement>('.fr-toast-action')

@@ -485,8 +485,11 @@ after the WAI-ARIA Authoring Practices.
   the marked choice; Arrow Up opens it at the last), Arrow Up and Down wrap,
   Home and End jump, Escape closes and returns to the button, Tab closes
   and moves on, a tap outside closes, choosing closes and keeps focus on the
-  button. Items are 44 px high. Its open state is not in the address, so a
-  redraw closes it.
+  button. Items are 44 px high. Its open state is not in the address: a
+  redraw at the same address (a sync, a read that ends late) opens the menu
+  again with the focus on the same entry (`shell/open-menu.ts`,
+  [issue 291](https://github.com/nexumia-de/domus/issues/291)); one that
+  goes to another address leaves it closed.
 - **Status filter.** Already built with #18 (the Status group of the
   filters sheet, the chip "Status: ...", retired drinks only under it);
   the earlier note that it was missing was wrong. Unit-tested now.

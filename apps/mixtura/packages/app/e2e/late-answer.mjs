@@ -1,6 +1,8 @@
 // A tasting note while something the page waited for comes in and redraws it (issue 286): between
 // two words, between press and release of "Save note" (mouse and touch), and while the saved note is
-// read back. Every time the note must be listed in full. The late answer is held by the test: the
+// read back. Every time the note must be listed in full. Then the open Sort menu of the drinks list
+// (issue 291): it stays open with the focus where it was, and closes when the person closes it or
+// goes elsewhere. The late answer is held by the test: the
 // browser's word on persistent storage, asked for after the first save, and the read of the notes.
 // A real slow phone, its on-screen keyboard and a real sync are not proved here.
 //
@@ -140,7 +142,65 @@ for (const touch of [false, true]) {
   await context.close();
 }
 
+// ---- An answer while the Sort menu is open ----
+{
+  const { context, page } = await newDrink();
+  const says = (label, ok) => {
+    console.log(`${ok ? 'ok' : 'FAILED'}: ${label}`);
+    if (!ok) lost.push(label);
+  };
+  const sort = page.locator('[data-focus="sort"]');
+  const menu = page.getByRole('menu', { name: 'Sort drinks by' });
+  const go = (hash) => page.evaluate((to) => (window.location.hash = to), hash);
+  const focused = () =>
+    page.evaluate(() => document.activeElement?.textContent?.trim().slice(0, 30));
+  const isOpen = async () =>
+    (await menu.isVisible()) && (await sort.getAttribute('aria-expanded')) === 'true';
+  await go('#/drinks');
+  await page.locator('.pane.list .list-rows li').first().waitFor();
+  await sort.click();
+  await page.keyboard.press('ArrowDown');
+  await page.evaluate(() => {
+    window.__before = document.querySelector('[data-focus="sort"]');
+    window.__answer();
+  });
+  await redrawn(page);
+  says('an answer while Sort is open: the menu stays open', await isOpen());
+  const entry = await focused();
+  says(`the focus stays on its entry (${entry})`, entry === 'Recently changed');
+  await page.keyboard.press('ArrowDown');
+  says('the arrow keys go on from there', (await focused()) === 'Template');
+
+  // It still closes: by Escape, a click outside, a choice, another screen and the way back.
+  if (!(await isOpen())) await sort.click();
+  await page.keyboard.press('Escape');
+  says('Escape closes it', !(await isOpen()));
+  await sort.click();
+  await page.mouse.click(5, height - 5);
+  says('a click outside closes it', !(await isOpen()));
+  await sort.click();
+  await menu.getByRole('menuitemradio', { name: 'Template' }).click();
+  await page.waitForFunction(() => window.location.hash.includes('sort=template'));
+  await page.getByRole('button', { name: 'Sort, Template' }).waitFor();
+  says('a choice closes it', !(await isOpen()));
+  await sort.click();
+  await go('#/settings');
+  await sort.waitFor({ state: 'detached' });
+  await go('#/drinks?sort=template');
+  await sort.waitFor();
+  says('it is closed after another screen', !(await isOpen()));
+  // At desktop size the list, and with it the button, stays beside the drink.
+  await sort.click();
+  await page.evaluate(() => {
+    window.__before = document.querySelector('[data-focus="sort"]');
+    window.location.hash = document.querySelector('.list-rows a.row').getAttribute('href');
+  });
+  await redrawn(page);
+  says('a drink that opens closes it', !(await isOpen()));
+  await context.close();
+}
+
 await site.close();
 await browser.close();
-expect(lost.length === 0, `no note is lost to a late answer (${lost.join(', ')})`);
+expect(lost.length === 0, `nothing is lost to a late answer (${lost.join(', ')})`);
 console.log(`late-answer ${width}x${height}: passed`);
