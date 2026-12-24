@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Glutenfreier\" ends like \"Eier\" and is none; dough is not known",
+  "input": {
+    "name": "Glutenfreier Teig",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "A party (\"-feier\") is no eggs",
+  "input": {
+    "name": "Geburtstagsfeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}
