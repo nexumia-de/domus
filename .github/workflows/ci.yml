@@ -1,6 +1,7 @@
 # One workflow for the whole repository. The job `changes` works out which
 # parts a pull request touches, so a change to one app does not run the
-# others. Pushes to main run everything.
+# others. Pushes to main run everything. The checks themselves are in
+# scripts/check.sh, which a session runs before a push; a job names its part.
 #
 # Parts: model (packages/model), host (packages/host), list (packages/list),
 # gjs (packages/gjs), mixtura, culina, emptio, domus (apps/<name>). Mixtura and
@@ -98,8 +99,8 @@ jobs:
             echo "domus=$domus"
           } | tee -a "$GITHUB_OUTPUT"
 
-  # Prettier over the root files, the check that no part reaches into
-  # another and the glossary check of the texts. Cheap, so it always runs.
+  # The checks that span the parts (check:root in package.json). Cheap, so
+  # it always runs.
   root-checks:
     name: root-checks
     runs-on: ubuntu-24.04
@@ -110,11 +111,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run format:check
-      - run: npm run boundaries
-      - run: npm run words
-      - run: npm run gtk-classes
+      - run: scripts/check.sh root
 
   model-check:
     name: model-check
@@ -128,8 +125,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:model
+      - run: scripts/check.sh model
 
   host-check:
     name: host-check
@@ -143,8 +139,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:host
+      - run: scripts/check.sh host
 
   # The list package (packages/list): the entry of the shopping list, its record and rules 4 and 5,
   # with its vectors and the check that it stays pure.
@@ -160,8 +155,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:list
+      - run: scripts/check.sh list
 
   # What the native Linux apps share (packages/gjs): the Web Crypto subset against
   # Node's, joining by link, and the lint and types of the tooling. The apps' own
@@ -178,8 +172,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:gjs
+      - run: scripts/check.sh gjs
 
   # What an app did when it installed the model from git: npm packs this
   # commit (running prepare) and installs the result into an empty project,
@@ -196,8 +189,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: node packages/model/scripts/consumer-check.mjs
+      - run: scripts/check.sh model pack
 
   mixtura-check:
     name: mixtura-check
@@ -211,8 +203,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:mixtura
+      - run: scripts/check.sh mixtura
       # The build of this commit, for the deploy job below.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -239,10 +230,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build -w mixtura
-      - run: npm run e2e -w @mixtura/app -- --shard=${{ matrix.shard }}/3
+      - run: scripts/check.sh mixtura e2e --shard=${{ matrix.shard }}/3
 
   # The same scripts on a slow device: CPU slowed 4 times, animation frames
   # delayed by 100 ms (apps/mixtura/docs/development.md#slow-device-pass). Not a required check.
@@ -262,10 +250,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build -w mixtura
-      - run: npm run e2e:slow -w @mixtura/app -- --shard=${{ matrix.shard }}/3
+      - run: scripts/check.sh mixtura e2e:slow --shard=${{ matrix.shard }}/3
 
   culina-check:
     name: culina-check
@@ -279,8 +264,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:culina
+      - run: scripts/check.sh culina
 
   # Starts with culina-check, not after it: the two together are the
   # longest path of a Culina pull request.
@@ -296,9 +280,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e -w culina
+      - run: scripts/check.sh culina e2e
 
   emptio-check:
     name: emptio-check
@@ -312,8 +294,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:emptio
+      - run: scripts/check.sh emptio
 
   # The browser checks of the shopping list against a fake GitHub API: the
   # list, offline, and two devices sharing a space.
@@ -329,9 +310,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e -w @emptio/app
+      - run: scripts/check.sh emptio e2e
 
   # The native Emptio app (GTK4, libadwaita, GJS): the bundle builds, starts
   # in GJS and its desktop file and metainfo validate. The bundle is handed to
@@ -569,8 +548,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run check:domus
+      - run: scripts/check.sh domus
 
   # The browser checks of the Household app against a fake GitHub API: create,
   # invite and join on two devices, every failure in words, 320 to 1200 px.
@@ -586,9 +564,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e -w @domus/app
+      - run: scripts/check.sh domus e2e
 
   # The whole address as it is deployed: every app in its folder. The browser
   # run checks that the apps stay apart (service workers, caches, databases)
@@ -605,9 +581,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run e2e:site
+      - run: scripts/check.sh site
 
   # domus.nexumia.de (docs/deployment.md). Only on main; without the secrets
   # the job says so and stays green, as the app deploys do.

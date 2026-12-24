@@ -26,4 +26,4 @@ Shared knowledge of all nexumia-de repositories is in phosh-toolkit's
 
 # History
 
-- [Log](log.md) - What changed and when.
+- [Log](log.md) - What changed and when. Entries since 2026-12-23 are files in `log.d/`.
