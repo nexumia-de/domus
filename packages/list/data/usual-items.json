@@ -348,6 +348,7 @@
         "Konserven",
         "Thunfisch",
         "Kokosmilch",
+        "Kokoscreme",
         "Oliven",
         "Gewürzgurken",
         "Sauerkraut",
@@ -375,6 +376,8 @@
         "Tins",
         "Tuna",
         "Coconut milk",
+        "Coconut cream",
+        "Cream of coconut",
         "Olives",
         "Pickles",
         "Baked beans"
@@ -583,7 +586,8 @@
         "Kakaopulver",
         "Tonic",
         "Ginger Ale",
-        "Energydrink"
+        "Energydrink",
+        "Alkoholfreier Aperitif"
       ],
       "en": [
         "Water",
@@ -599,7 +603,8 @@
         "Tea",
         "Tea bags",
         "Squash",
-        "Tonic water"
+        "Tonic water",
+        "Non-alcoholic aperitif"
       ]
     },
     "alcohol": {
