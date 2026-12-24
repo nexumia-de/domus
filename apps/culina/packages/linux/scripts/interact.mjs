@@ -14,6 +14,7 @@ import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interac
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
 import { columnSteps } from './interact-columns.mjs';
+import { fillingSteps } from './interact-filling.mjs';
 import { frameSteps } from './interact-frame.mjs';
 import { staplesSteps } from './interact-staples.mjs';
 
@@ -512,6 +513,16 @@ async function main() {
     check,
     defects,
     changedSince,
+    pageOf,
+    isOn: async (s, x, y) => isBeet(await pixelAt(s, x, y)),
+  });
+
+  // The choice of filling by its combo row (issue 220).
+  await fillingSteps({
+    session: () => forAScreen(360, 720, seed('filling'), gjsFile),
+    shot: shotName,
+    check,
+    defects,
     pageOf,
     isOn: async (s, x, y) => isBeet(await pixelAt(s, x, y)),
   });
