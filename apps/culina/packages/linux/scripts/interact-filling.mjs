@@ -22,8 +22,26 @@ const BEANS = { top: 60, bottom: 340 };
 const SAUCE_LINES = { top: 385, bottom: 600 };
 
 /**
- * Turns the wheel by `notches`, down or (negative) up. A notch is the same way each time; a finger's
- * drag is not on a busy machine, where it runs on by its speed.
+ * Waits until the page rests: four equal pictures in a row, 200 ms apart, however long the machine
+ * takes to get there.
+ */
+const atRest = async (s) => {
+  const end = Date.now() + 20000;
+  let last = await s.page.screenshot();
+  for (let equal = 0; equal < 3;) {
+    if (Date.now() > end) throw new Error('the page did not come to rest within 20 s');
+    await sleep(200);
+    const now = await s.page.screenshot();
+    equal = now.equals(last) ? equal + 1 : 0;
+    last = now;
+  }
+};
+
+/**
+ * Turns the wheel by `notches`, down or (negative) up, and waits until the page rests. A notch is
+ * the same way each time; a finger's drag is not on a busy machine, where it runs on by its speed.
+ * The rest matters most at the top: notches past it pull the page beyond its edge, and a notch
+ * down before it has sprung back (about 0.7 s) starts from there, so the page stops short for good.
  */
 const wheel = async (s, notches) => {
   await s.page.mouse.move(180, 300, { steps: 3 });
@@ -31,7 +49,7 @@ const wheel = async (s, notches) => {
     await s.page.mouse.wheel(0, notches < 0 ? -100 : 100);
     await sleep(60);
   }
-  await sleep(500);
+  await atRest(s);
 };
 
 /** `isOn(s, x, y)` says whether the accent is at a place; the others are interact.mjs's own. */
@@ -47,7 +65,7 @@ export async function fillingSteps({ session, shot, check, defects, pageOf, isOn
   const toChoice = () => wheel(s, 10);
   /** Which combination is on, with the choice `lower` px down, and the page. */
   const read = async (name, lower = 0) => {
-    await sleep(600);
+    await atRest(s);
     await s.shot(shot(name));
     const on = [];
     for (const [x, y] of [CREAMY, GREEN]) on.push(await isOn(s, x, y + lower));
@@ -58,7 +76,7 @@ export async function fillingSteps({ session, shot, check, defects, pageOf, isOn
   try {
     await s.start();
     await s.click(...BURRITOS);
-    await sleep(600);
+    await atRest(s);
     check((await pageOf(s)) === 'dish', 'the burritos open');
     const shipped = await toSauceLines('89-filling-shipped');
     await toChoice();
