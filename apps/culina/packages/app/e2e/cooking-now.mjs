@@ -1,6 +1,7 @@
 // "Cooking now" in a browser, at 360 x 720 in English and German and with the shipped pairing data:
 // nothing focused on opening; a few common foods while the pan is empty; the owner's pan (carrots, mushrooms, onions and
-// coconut oil) ticked through the search; the list ranked in bands in words after the first tick;
+// coconut oil) ticked through the search; what fits grouped by role, each group folding, the fit in
+// words on the row, what fits little closed; the switch to one list by fit, kept over a reload;
 // the chips in the order they go into the pan; "What it may still need" names nothing sour for it
 // and nothing savoury missing (the mushrooms bring it);
 // a search for ginger shows its band, reason and stage at once and a tap adds it; the pan survives a
@@ -29,6 +30,16 @@ const TEXT = {
     chicken: 'chicken breast',
     mayo: 'mayonnaise, made with tofu',
     sections: ['Strong fit', 'Good fit', 'Might work', 'Everything else'],
+    roles: [
+      'Another vegetable',
+      'A protein',
+      'A spice or aromatic',
+      'Something for the sauce',
+      'To finish',
+      'Something else',
+      'Little fit or no data',
+    ],
+    oneList: 'All in one list, by fit',
     reason: /\bgoes with\b|\bshares flavour with\b/,
     startOver: 'Start over',
     save: 'Save as dish',
@@ -62,6 +73,16 @@ const TEXT = {
     chicken: 'hähnchenbrust',
     mayo: 'mayonnaise, mit tofu',
     sections: ['Passt sehr gut', 'Passt gut', 'Könnte passen', 'Alles andere'],
+    roles: [
+      'Noch ein Gemüse',
+      'Ein Eiweißträger',
+      'Ein Gewürz oder Aroma',
+      'Etwas für die Soße',
+      'Zum Abschluss',
+      'Etwas anderes',
+      'Passt wenig oder keine Daten',
+    ],
+    oneList: 'Alles in einer Liste, nach Passung',
     reason: /\bpasst zu\b|\bteilt Aroma mit\b/,
     startOver: 'Neu anfangen',
     save: 'Als Gericht speichern',
@@ -103,6 +124,80 @@ const waitSaved = async (page, count) => {
     await page.waitForTimeout(25);
   }
   throw new Error(`the pan was not saved with ${count} ingredients`);
+};
+/** The groups by role: heading, whether open, the rows seen with their id and band. */
+const groupsOf = (page) =>
+  page.locator('.cooking-group').evaluateAll((nodes) =>
+    nodes.map((n) => ({
+      part: n.dataset.part,
+      heading: n.querySelector('.fold-name').textContent,
+      open: n.open,
+      ids: [...n.querySelectorAll('.cooking-row')].map((r) => r.dataset.id),
+      bands: [...n.querySelectorAll('.cooking-row')].map((r) => r.dataset.band),
+      words: [...n.querySelectorAll('.cooking-row')].map(
+        (r) => r.querySelector('.cooking-band')?.textContent ?? '',
+      ),
+    })),
+  );
+/** What fits by role, with the owner's pan. */
+const byRole = async (page, t, label) => {
+  const groups = await groupsOf(page);
+  check(
+    groups.map((g) => g.heading).join() === t.roles.join() &&
+      (await page.locator('.cooking-section-heading').count()) === 0,
+    `${label}: what fits is grouped by role (${groups.map((g) => g.heading).join(', ')})`,
+  );
+  const [little, ...fits] = [groups.at(-1), ...groups.slice(0, -1)];
+  check(
+    fits.every((g) => g.open && g.ids.length >= 1 && g.ids.length <= 4) && !little.open,
+    `${label}: each role is open with at most four rows, what fits little is closed`,
+  );
+  const order = ['strong', 'some', 'maybe'];
+  check(
+    fits.every(
+      (g) =>
+        g.bands.every((b, i) => i === 0 || order.indexOf(b) >= order.indexOf(g.bands[i - 1])) &&
+        g.words.every((w, i) => w === t.sections[order.indexOf(g.bands[i])]),
+    ) && little.words.every((w) => w === ''),
+    `${label}: in each role the strong fits come first, and each row says its fit`,
+  );
+  const has = (part, id) => groups.find((g) => g.part === part)?.ids.includes(id);
+  check(
+    has('spice', 'fdc-169230') && has('sauce', 'fdc-174277') && has('finish', 'fdc-169997'),
+    `${label}: garlic is a spice, soy sauce is for the sauce, coriander leaves are to finish`,
+  );
+  await layout(page, `${label} by role`);
+  // "Show more" of one group leaves the others; a folded group stays folded when the pan changes.
+  const group = (part) => page.locator(`.cooking-group[data-part="${part}"]`);
+  await group('vegetable').locator('.cooking-more').click();
+  const more = await groupsOf(page);
+  check(
+    more[0].ids.length > 4 &&
+      more.slice(1).every((g, i) => g.ids.length === groups[i + 1].ids.length),
+    `${label}: "show more" adds rows to its group only (${more.map((g) => g.ids.length)})`,
+  );
+  await group('protein').locator('summary').click();
+  await group('rest').locator('summary').click();
+  await group('rest').locator('.cooking-row').first().waitFor();
+  const added = groups.find((g) => g.part === 'spice').ids[0];
+  await row(page, added).click();
+  await page.locator(`.cooking-chip[data-id="${added}"]`).waitFor();
+  const after = Object.fromEntries((await groupsOf(page)).map((g) => [g.part, g.open]));
+  check(
+    after.protein === false && after.rest === true && after.vegetable === true,
+    `${label}: a group folded or opened stays so when the pan changes (${JSON.stringify(after)})`,
+  );
+  await page.locator(`.cooking-chip[data-id="${added}"]`).click();
+  // The switch, with the keyboard: one list by fit, and the focus stays on it.
+  const oneList = page.getByLabel(t.oneList);
+  await oneList.focus();
+  await page.keyboard.press('Space');
+  check(
+    (await page.locator('.cooking-group').count()) === 0 &&
+      (await oneList.isChecked()) &&
+      (await oneList.evaluate((n) => n === document.activeElement)),
+    `${label}: "${t.oneList}" shows one list and keeps the focus`,
+  );
 };
 /** Searches, waits for the row, taps it. */
 const tick = async (page, t, name) => {
@@ -181,6 +276,7 @@ export const cookingNow = async (browser, server) => {
       `${label}: a tap opens it with the hint for nothing sour`,
     );
     await summary.click();
+    await byRole(page, t, label);
     const headings = (await page.locator('.cooking-section-heading').allInnerTexts()).map((h) =>
       h.trim(),
     );
@@ -188,7 +284,7 @@ export const cookingNow = async (browser, server) => {
       headings.length >= 3 &&
         headings.every((h) => t.sections.includes(h)) &&
         headings[0] === t.sections[0],
-      `${label}: the list stands in sections that lead with the strong fit (${headings.join(', ')})`,
+      `${label}: the one list stands in sections that lead with the strong fit (${headings.join(', ')})`,
     );
     const first = (await page.locator('.cooking-row').first().innerText()).replace(/\s+/g, ' ');
     check(
@@ -279,6 +375,17 @@ export const cookingNow = async (browser, server) => {
       `${label}: a reload keeps the pan (${ids.join(', ')})`,
     );
     check(
+      (await page.getByLabel(t.oneList).isChecked()) &&
+        (await page.locator('.cooking-section-heading').count()) >= 3,
+      `${label}: a reload keeps the one list`,
+    );
+    await page.getByLabel(t.oneList).uncheck();
+    check(
+      (await page.locator('.cooking-group').count()) >= 5 &&
+        (await page.locator('.cooking-section-heading').count()) === 0,
+      `${label}: the switch off groups by role again`,
+    );
+    check(
       (await stockItems(page)).length === 0,
       `${label}: nothing ticked is written to the stock`,
     );
@@ -294,7 +401,7 @@ export const cookingNow = async (browser, server) => {
     await page.getByRole('button', { name: t.startOver }).click();
     check(
       (await chips(page).count()) === 0 &&
-        (await page.locator('.cooking-section-heading').count()) === 0,
+        (await page.locator('.cooking-section-heading, .cooking-group').count()) === 0,
       `${label}: Start over empties the pan`,
     );
     check(
@@ -313,8 +420,8 @@ export const cookingNow = async (browser, server) => {
     check(
       (await row(page, IDS.mayo).getAttribute('data-band')) === 'none' &&
         !t.reason.test(await row(page, IDS.mayo).innerText()) &&
-        (await page.locator('.cooking-section-heading').count()) === 0,
-      `${label}: a search is one list without sections; an ingredient without data gives no reason`,
+        (await page.locator('.cooking-section-heading, .cooking-group').count()) === 0,
+      `${label}: a search is one list without groups; an ingredient without data gives no reason`,
     );
     await page.getByLabel(t.search).fill('zzzzzz');
     check(

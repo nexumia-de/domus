@@ -3211,9 +3211,9 @@ without "What it can become" and "Save as dish".
 - **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
   Under the search field, after "What it can become", every ingredient of the
   catalogue and of the notebook that is not in the pan, ranked by `fitView`
-  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown in
-  sections, each with its heading and at most eight rows and a "Show N more"
-  (40 at a time): **Strong fit** (what cooks combine with several of the
+  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown by role
+  (next point) or in one list in sections by fit, each with its heading and
+  at most eight rows and a "Show N more" (40 at a time): **Strong fit** (what cooks combine with several of the
   pan's ingredients, or with the one, for a pan of one), **Good fit** (with
   one), **Might work** (only shared flavour compounds, FlavorDB, from the
   `FIT_SOME` score) and **Everything else** (little fit and no data, in the
@@ -3233,6 +3233,30 @@ without "What it can become" and "Save as dish".
   for a group of one, is left out (`outsidePan`).
   The screen reads, top to bottom: the pan, the search, "What it can become",
   "What fits", then the folded "What it may still need" (below).
+- **By role (issue 210, 2026-12-23).** What fits stands in the groups of
+  [the dish editor's "Goes with"](#dishes): "Another vegetable", "A protein",
+  "A spice or aromatic", "Something for the sauce", "To finish", "Something
+  else" (`offerRoleOf`, `src/pairing/roles.ts`), in What I have too. Each is a
+  fold with the number of its ingredients, open at first with four rows
+  (`ROLE_ROWS`) and "Show N more"; inside, the strong fits come first and each
+  row says its fit in words before the reason ("Strong fit · goes with
+  Carrots"), as no heading does. A role nothing fits is not drawn. What
+  fits little or has no data is one last group, "Little fit or no data",
+  closed at first: divided by role it would put foods that do not fit under
+  "What fits" ("Everything else" would read like "Something else"). A folded
+  group stays so while the screen is open. The tick **All in one list, by
+  fit** above the groups gives the sections by fit instead, as the list was
+  until then; it is kept on the device under `culina.cookingList`
+  (`{ oneList }`, `src/prefs.ts`; anything unreadable is by role) and holds
+  for both screens. The search still finds across the groups and shows one
+  list. Under the list a line says that the grouping is the app's judgement.
+  Both shells call `src/cooking/role-groups.ts` (`partsOf`, `partHeading`,
+  `fitWord`). Decided by the agent: the rows at first, what is closed, and
+  that "one list" keeps its headings by fit. Screenshots:
+  [by role](screenshots/cooking-now-list-360x720-light.png),
+  [one list](screenshots/cooking-now-one-list-360x720-light.png),
+  [German, dark](screenshots/cooking-now-list-de-360x720-dark.png),
+  [desktop](screenshots/cooking-now-list-1000x700-light.png).
 - **What it can become (issue 38, 2026-12-22).** From one ingredient in the
   pan (two until 2026-12-23), under the search: up to five dishes, own and shipped, that the finder
   ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
@@ -3319,7 +3343,7 @@ without "What it can become" and "Save as dish".
 - **Search in the list.** One search field ("Search an ingredient") filters
   the list by every name, English and German and the aliases
   (`nameRank`, [the order](#what-i-have); "kase" finds "Käse"), "Show 40
-  more" at a time. What it finds is one list without the sections; each row
+  more" at a time. What it finds is one list without the groups; each row
   keeps its reason, so "ginger" shows at once what it goes with; when it was found through a name other than the shown one, the
   row says "also called …". A tap on a row adds the ingredient to the pan.
   Nothing found: "No ingredient has that name."
@@ -3397,9 +3421,12 @@ then.
 offered with the filter on and the control without it, the ranking on the
 shipped files with the owner's pan, what is left out while the data did not
 load, Undo of Start over, one row per entity, the search by every name),
-`test/router-cook.test.ts`, `e2e/cooking-now.mjs` (360 px, English and
+`test/router-cook.test.ts`, `test/cooking-role-groups.test.ts` (the groups on
+the shipped files, nothing lost or twice, band order, one list as the
+control, the kept choice), `e2e/cooking-now.mjs` (360 px, English and
 German: the way in, nothing focused, the owner's pan ticked by the search,
-the list redrawn with bands, paging, ginger's band by search and a tap that
+the groups by role, folding, "Show more" of one group, the switch by
+keyboard and after a reload, the one list with its bands, paging, ginger's band by search and a tap that
 adds it, a reload that keeps the pan, Undo, Start over, no data under its
 heading, Save as dish with one slot per ingredient and no amount, nothing in
 the stock, the filter with its control, the list by name again after Start

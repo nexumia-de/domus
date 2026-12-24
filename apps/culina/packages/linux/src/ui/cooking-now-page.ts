@@ -2,7 +2,7 @@
 // #/cook/have, docs/behaviour.md#what-i-have), and "Cooking now", pushed from it by "Cook with these"
 // (#/cook/now). Top to bottom: what is ticked (a row per ingredient, each to take out with Undo;
 // "Start over" with Undo), a few common foods while nothing is ticked, in "Cooking now" what the
-// pan may still need (closed), the quiet lines, what fits in sections; the search is in the bottom
+// pan may still need (closed), the quiet lines, what fits by role (or in one list by fit, a switch); the search is in the bottom
 // bar, as on the stock page, and what it finds stands alone. Nothing ticked here is written to the
 // stock. What is shown is `ui.cookingNow` (src/cooking-now.ts): nothing is ranked here.
 import Adw from 'gi://Adw?version=1';
@@ -10,12 +10,13 @@ import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk?version=4.0';
 import {
   COOKING_PAGE,
-  SECTIONS,
   SECTION_MORE,
-  SECTION_ROWS,
+  freshClosed,
+  freshCounts,
   needText,
   needsSummary,
   phaseWords,
+  type ListPart,
   type Phase,
   type StarterChoice,
   type TasteView,
@@ -24,10 +25,7 @@ import { withoutPeriod } from '../without-period';
 import { barButton, clear, column, text, textRow, titled, type Page, type Ui } from './context';
 import { cookingList, type ListShown } from './cooking-list';
 
-const fresh = (): ListShown => ({
-  sections: Object.fromEntries(SECTIONS.map((s) => [s, SECTION_ROWS])) as ListShown['sections'],
-  plain: COOKING_PAGE,
-});
+const fresh = (): ListShown => ({ parts: freshCounts(), plain: COOKING_PAGE });
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function cookingNowPage(ui: Ui, phase: Phase): Page {
@@ -53,6 +51,19 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
   let shown = fresh();
   /** "What it may still need" stays open across a redraw once opened. */
   let needsOpen = false;
+  /** The groups by role that are folded, kept while the page is open. */
+  const closed = new Set<ListPart>(freshClosed());
+  const oneListRow = new Adw.SwitchRow({ title: t.oneList, active: cookingNow.oneList() });
+  const listHead = new Adw.PreferencesGroup({ title: t.listHeading });
+  listHead.add(oneListRow);
+  oneListRow.connect('notify::active', () => {
+    if (oneListRow.get_active() === cookingNow.oneList()) return;
+    cookingNow.setOneList(oneListRow.get_active());
+    shown = fresh();
+    draw();
+    // The page was drawn anew with the row in it: the focus stays on it.
+    oneListRow.grab_focus();
+  });
   let drawn = '';
   /** The last tick was one of the common foods: they stay to pick from (as on the web). */
   let picking = false;
@@ -61,12 +72,16 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
     const query = search.get_text();
     const searching = query.trim() !== '';
     const now = cookingNow.view(query, phase);
+    const oneList = cookingNow.oneList();
+    // Changed on the other of the two pages.
+    if (oneListRow.get_active() !== oneList) oneListRow.set_active(oneList);
     readData();
     const signature = JSON.stringify([
       query,
       now,
       shown,
       picking,
+      oneList,
       ui.session.dishFilter().meatFree,
     ]);
     if (!force && signature === drawn) return;
@@ -103,10 +118,12 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
         else
           shown = {
             ...shown,
-            sections: { ...shown.sections, [which]: shown.sections[which] + SECTION_MORE },
+            parts: { ...shown.parts, [which]: shown.parts[which] + SECTION_MORE },
           };
         draw();
       },
+      closed,
+      head: listHead,
     });
     for (const part of list) body.append(part);
     if (now.rows.length === 0 && searching) body.append(text(t.noMatch, 'dimmed'));
@@ -114,6 +131,7 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
     const foot = [
       ...(now.grouped ? [t.grouped] : []),
       t.basis,
+      ...(oneList ? [] : [s.pairing.roleBasis]),
       s.pairing.limits,
       `${s.pairing.source} ${s.pairing.links}`,
       ...(cooking ? [s.stages.basis] : []),

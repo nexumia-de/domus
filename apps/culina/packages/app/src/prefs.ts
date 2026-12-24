@@ -188,6 +188,42 @@ export const writeCookList = (store: KeyValueStore | null, list: CookList): bool
   }
 };
 
+/**
+ * How "What fits" of "What I have" and "Cooking now" is shown (issue 210): grouped by role, or all
+ * in one list by fit. Kept like the theme; anything unreadable is by role.
+ */
+export const COOKING_LIST_KEY = 'culina.cookingList';
+
+export interface CookingListChoice {
+  oneList: boolean;
+}
+
+export const parseCookingList = (value: unknown): CookingListChoice => ({
+  oneList: rawOf(value)?.oneList === true,
+});
+
+export const readCookingList = (store: KeyValueStore | null): CookingListChoice => {
+  try {
+    return parseCookingList(store?.getItem(COOKING_LIST_KEY));
+  } catch {
+    return { oneList: false };
+  }
+};
+
+/** False when the choice could not be kept (no storage, quota, private mode). */
+export const writeCookingList = (
+  store: KeyValueStore | null,
+  choice: CookingListChoice,
+): boolean => {
+  try {
+    if (!store) return false;
+    store.setItem(COOKING_LIST_KEY, JSON.stringify(choice));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 /** Which space's stock this device shows (docs/decisions/stock-in-spaces.md); a space id. */
 export const SPACE_KEY = 'culina.space';
 

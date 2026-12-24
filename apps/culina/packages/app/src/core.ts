@@ -62,9 +62,11 @@ export {
   COOK_LIST_KEY,
   DEFAULT_COOK_FILTERS,
   MAX_LACKING,
+  COOKING_LIST_KEY,
   SPACE_KEY,
   parseCookFilters,
   parseCookList,
+  parseCookingList,
 } from './prefs';
 export type { CookFilters, CookList, CookOrder, KeyValueStore } from './prefs';
 export { createStockSpace } from './shared-stock/space';
@@ -133,6 +135,15 @@ export {
   sectionsOf,
 } from './cooking/sections';
 export type { ListedRows, Section } from './cooking/sections';
+export {
+  ROLE_ROWS,
+  fitWord,
+  freshClosed,
+  freshCounts,
+  partHeading,
+  partsOf,
+} from './cooking/role-groups';
+export type { ListPart } from './cooking/role-groups';
 export { panDraft, readPan, withAdded, withRestored, withUndone, withoutId } from './cooking/pan';
 export { startersOf } from './cooking/starters';
 export type { StarterChoice } from './cooking/starters';

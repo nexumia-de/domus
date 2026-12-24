@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import {
   AFFINITIES,
+  COOKING_LIST_KEY,
   displayName,
   goesWith,
   preparePairings,
@@ -230,6 +231,31 @@ describe('what fits', () => {
     const view = now.view('', 'cooking');
     expect(view.note).toBe('not-loaded');
     expect(view.rows[0]?.band).toBe('strong');
+  });
+});
+
+describe('how what fits is grouped', () => {
+  test('by role as the web app does; the switch gives one list by fit, kept in the preferences file', () => {
+    const { now, flavour, prefs } = make();
+    for (const id of [CARROT, MUSHROOMS, ONION, COCONUT_OIL]) now.add(id);
+    flavour.loaded();
+    const { rows } = now.view('', 'cooking');
+    expect(now.oneList()).toBe(false);
+    expect(now.parts(rows).map((p) => p.part)).toEqual([
+      'vegetable',
+      'protein',
+      'spice',
+      'sauce',
+      'finish',
+      'other',
+      'rest',
+    ]);
+    now.setOneList(true);
+    expect(JSON.parse(prefs.kept.get(COOKING_LIST_KEY) ?? '')).toEqual({ oneList: true });
+    expect(now.parts(rows).map((p) => p.part)).toEqual(['strong', 'some', 'maybe', 'rest']);
+    // Another start reads the same choice; a damaged value is by role.
+    expect(make({ prefs }).now.oneList()).toBe(true);
+    expect(make({ prefs: prefsFile({ [COOKING_LIST_KEY]: '{no' }) }).now.oneList()).toBe(false);
   });
 });
 

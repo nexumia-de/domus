@@ -43,6 +43,10 @@ const FIRST_FOUND_ROW = [180, 125];
 const PAN_REMOVE = [312, 180];
 const COOK_WITH = [180, 251];
 const NEEDS_ROW = [180, 282];
+// Under it, with "What it may still need" closed (as of 2026-12-23, 55-cooking-now): the switch "All in
+// one list, by fit" and the first group, "Another vegetable".
+const ONE_LIST_SWITCH = [311, 398];
+const FIRST_GROUP = [180, 470];
 // A dish scrolled to its end (the burgers, 56-dish-foot): the two rows of "Goes with".
 const PROVEN_ROW = [180, 465];
 const FLAVOUR_ROW = [180, 527];
@@ -86,6 +90,15 @@ const panOf = (dir) => {
   try {
     const kept = JSON.parse(readFileSync(join(dir, 'prefs.json'), 'utf8'))['culina.cookingNow'];
     return kept === undefined ? undefined : JSON.parse(kept);
+  } catch {
+    return undefined;
+  }
+};
+/** Whether "What fits" is kept as one list by fit (the web app's key), or undefined. */
+const oneListOf = (dir) => {
+  try {
+    const kept = JSON.parse(readFileSync(join(dir, 'prefs.json'), 'utf8'))['culina.cookingList'];
+    return kept === undefined ? undefined : JSON.parse(kept).oneList;
   } catch {
     return undefined;
   }
@@ -389,6 +402,31 @@ async function main() {
       check(
         (await changedSince(s, empty, '55-cooking-now')) > 0.05 && (await pageOf(s)) === 'search',
         'Cook with these opens Cooking now',
+      );
+      // What fits stands by role (issue 210): a group folds and opens, the switch gives one list.
+      await s.click(...FIRST_GROUP);
+      await sleep(800);
+      const folded = await changedSince(s, ranked, '55-cooking-now-folded');
+      check(folded > 0.01, 'a tap on "Another vegetable" folds it', String(folded));
+      await s.click(...FIRST_GROUP);
+      await sleep(800);
+      const again = await changedSince(s, ranked, '55-cooking-now-open-again');
+      check(again < 0.01, 'and another opens it as it was', String(again));
+      await s.click(...ONE_LIST_SWITCH);
+      await sleep(1000);
+      const oneList = await changedSince(s, ranked, '55-cooking-now-one-list');
+      check(
+        oneListOf(dir) === true && oneList > 0.01,
+        'the switch shows all in one list, kept under culina.cookingList',
+        `${oneListOf(dir)}, ${oneList}`,
+      );
+      await s.click(...ONE_LIST_SWITCH);
+      await sleep(1000);
+      const back = await changedSince(s, ranked, '55-cooking-now-by-role');
+      check(
+        oneListOf(dir) === false && back < 0.01,
+        'the switch off groups by role again, as before',
+        `${oneListOf(dir)}, ${back}`,
       );
       await s.click(...NEEDS_ROW);
       await sleep(800);
