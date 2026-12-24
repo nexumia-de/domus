@@ -115,12 +115,12 @@ package.
 
 ## GitHub Actions
 
-| Action                      | Version | Use                                                                                                                           |
-| --------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `actions/checkout`          | v7.0.1  | Checkout in every job, the deploy jobs too                                                                                    |
-| `actions/setup-node`        | v7.2.0  | Node and npm cache in CI, the deploy jobs too                                                                                 |
-| `actions/upload-artifact`   | v7.0.2  | Keeps the web build of `mixtura-check`; hands the native bundle to the Flatpak job and the Flatpak bundles to the release job |
-| `actions/download-artifact` | v8.0.2  | The native app's Flatpak and release jobs take those bundles                                                                  |
+| Action                      | Version | Use                                                                                   |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `actions/checkout`          | v7.0.1  | Checkout in every job, the deploy jobs too                                            |
+| `actions/setup-node`        | v7.2.0  | Node and npm cache in CI, the deploy jobs too                                         |
+| `actions/upload-artifact`   | v7.0.2  | Hands the native bundle to the Flatpak job and the Flatpak bundles to the release job |
+| `actions/download-artifact` | v8.0.2  | The native app's Flatpak and release jobs take those bundles                          |
 
 All are pinned to a commit SHA in `.github/workflows/ci.yml` and the composite
 actions of `.github/actions/`. No action deploys: the job `site-deploy` runs
