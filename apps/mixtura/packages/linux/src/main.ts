@@ -1,5 +1,8 @@
 // The native app: GTK 4 and libadwaita on GJS, the same drinks, stock and balance as the
 // web app, from the same engine, built-in data and sync (docs/native-linux.md).
+// The language module comes first: the web app's code (amounts) reads the device's language when
+// it loads.
+import { deviceLang } from '@nexumia-de/gjs/language';
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -41,7 +44,7 @@ declare const __SEED__: unknown;
 
 installWebPlatform(randomBytes);
 
-const lang = /^de([_.@-]|$)/.test(GLib.get_language_names()[0] ?? '') ? 'de' : 'en';
+const lang = deviceLang();
 const t = lang === 'de' ? textsDe : textsEn;
 const feedback = lang === 'de' ? feedbackDe : feedbackEn;
 
@@ -90,6 +93,7 @@ application.connect('activate', () => {
   const session = createSession({
     store,
     seed: __SEED__,
+    lang,
     now,
     prefs,
     names: { home: t.preferences.homeSpace, unnamed: t.preferences.unnamedSpace },

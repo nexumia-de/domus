@@ -7,6 +7,7 @@ import {
   ensureSpace,
   pickSpace,
   viewOf,
+  type Lang,
   type CollectionSync,
   type CollectionSyncOptions,
   type SpaceView,
@@ -19,6 +20,7 @@ import {
   combineSpaces,
   deriveStock,
   parseSeed,
+  seedInGerman,
   rowsOf,
   withPresent,
   writeStock,
@@ -49,6 +51,8 @@ export interface SessionOptions {
   store: Store;
   /** The built-in drink data as the web app loads it (`seed.json`). */
   seed: unknown;
+  /** The language of the built-in data's words: ingredients, methods, glasses, notes. */
+  lang: Lang;
   now: () => string;
   prefs: { get(key: string): string | null; set(key: string, value: string): boolean };
   names: { home: string; unnamed: string };
@@ -91,7 +95,8 @@ export function createSession(options: SessionOptions): Session {
   let reads = 0;
 
   try {
-    const seed = parseSeed(options.seed);
+    const parsed = parseSeed(options.seed);
+    const seed = options.lang === 'de' ? seedInGerman(parsed) : parsed;
     // The built-in data alone: the native app has no entities of the user's own.
     const built = buildModel({
       ingredients: seed.ingredients as ModelInput['ingredients'],

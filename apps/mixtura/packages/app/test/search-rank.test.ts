@@ -2,24 +2,28 @@
 // The order of search results (docs/screens-browse.md#search-order), as vectors on the built-in
 // data: the same functions order the drinks, the stock and the ingredient sheets here and the
 // native app's lists (core.ts). Does not prove the screens; e2e/browse.mjs and e2e/stock.mjs do.
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import { buildStockTree, drinkCounts, orderDrinks, viewRows } from '../src/core';
+import { blankForm, checkForm, formOf } from '../src/screens/editor/ingredient-form';
+import { pickerVM } from '../src/screens/editor/picker-vm';
 import { applyFilters } from '../src/screens/browse/filters';
+import { seedInGerman } from '../src/de/seed';
 import { searchBy, searchText } from '../src/screens/browse/search';
 import { searchIngredients } from '../src/screens/spec/ingredient-search';
 import { seedModel } from './browse-fixture';
 
 const model = seedModel();
+const german = seedModel(seedInGerman);
 const drinks = (q: string, sort: 'name' | 'template' = 'name'): string[] =>
   orderDrinks(model, applyFilters(model, { q }), q, sort).map((d) => d.spec.name);
-const stock = (q: string): string[] =>
-  viewRows(buildStockTree(model.tree, new Map(), drinkCounts(model), 'Other'), {
+const stock = (q: string, from = model): string[] =>
+  viewRows(buildStockTree(from.tree, new Map(), drinkCounts(from), 'Other'), {
     q,
     show: 'all',
     expanded: new Set(),
   }).matches.map((n) => n.name);
-const ingredients = (q: string): string[] =>
-  searchIngredients(model, q).map((id) => model.ingredientName(id)!);
+const ingredients = (q: string, from = model): string[] =>
+  searchIngredients(from, q).map((id) => from.ingredientName(id)!);
 
 test.each([
   ['negroni', 'Negroni'],
@@ -81,4 +85,70 @@ test('without a letter or digit nothing is searched and the chosen order stays',
 
 test('text for searching: accents, case, hyphens and "&" do not matter', () => {
   expect(searchText('  Crème-de Cacao & Co. ')).toBe('creme de cacao and co');
+});
+
+describe('with the German names', () => {
+  test.each([
+    ['Limettensaft', 'Limettensaft'],
+    ['lime juice', 'Limettensaft'],
+    ['Zuckersirup', 'Zuckersirup'],
+    ['simple syrup', 'Zuckersirup'],
+    ['weisswein', 'Weißwein'],
+    ['Weißwein', 'Weißwein'],
+    ['white wine', 'Weißwein'],
+    ['wodka', 'Wodka'],
+    ['vodka', 'Wodka'],
+    ['Eiweiß', 'Eiweiß'],
+    ['egg white', 'Eiweiß'],
+    ['campari', 'Campari'],
+  ])('"%s" lists %s first in the stock and in the ingredient sheets', (q, first) => {
+    expect(stock(q, german)[0]).toBe(first);
+    expect(ingredients(q, german)[0]).toBe(first);
+  });
+
+  test('a group is found by both names, with what is in it', () => {
+    for (const q of ['Säfte', 'juices']) {
+      const found = stock(q, german);
+      expect(found[0], q).toBe('Säfte');
+      expect(found, q).toContain('Tomatensaft');
+    }
+  });
+
+  test('a drink is found by both names of an ingredient', () => {
+    const by = (q: string): string[] => applyFilters(german, { q }).map((d) => d.spec.name);
+    expect(by('limettensaft')).toContain('Daiquiri');
+    // "lime juice" is two words, which also find lime and another juice.
+    expect(by('lime juice')).toEqual(expect.arrayContaining(by('limettensaft')));
+    // Two words of two languages in one search.
+    expect(by('daiquiri limettensaft simple')).toContain('Daiquiri');
+  });
+
+  test('the lists sort by the name shown', () => {
+    const roots = buildStockTree(german.tree, new Map(), drinkCounts(german), 'Sonstiges');
+    const names = roots.slice(0, -1).map((n) => n.name);
+    expect(names).toEqual([...names].sort(new Intl.Collator('de').compare));
+    expect(names).toContain('Spirituosen');
+  });
+
+  test('neither name can be created a second time', () => {
+    const heading = { search: '', browse: '', start: '' };
+    const create = (query: string): string | undefined =>
+      pickerVM(german, { lineKey: 'a', query, focus: false, path: null }, heading).create;
+    expect(create('Limettensaft')).toBeUndefined();
+    expect(create('Lime Juice')).toBeUndefined();
+    expect(create('Limettensaft vom Markt')).toBe('Limettensaft vom Markt');
+    const error = (name: string): string | undefined =>
+      checkForm({ ...blankForm(name), parentId: 'juices' }, german.tree).errors.name;
+    expect(error('Limettensaft')).toBeTruthy();
+    expect(error('lime juice')).toBeTruthy();
+    expect(error('Limettensaft vom Markt')).toBeUndefined();
+  });
+
+  test('an own ingredient made before under a name the data has now can still be edited', () => {
+    const own = { id: 'u-1', name: 'Limettensaft', level: 'product', parentId: 'juices' } as const;
+    const tree = { ...german.tree, ids: [...german.tree.ids, own.id] };
+    tree.byId = new Map([...german.tree.byId, [own.id, own]]);
+    expect(checkForm({ ...formOf(own), abv: '1' }, tree).ok).toBe(true);
+    expect(checkForm({ ...formOf(own), name: 'Zitronensaft' }, tree).ok).toBe(false);
+  });
 });

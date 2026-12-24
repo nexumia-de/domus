@@ -4,6 +4,7 @@
 // it, whatever its level: a marked type (Gin) is in stock like a product.
 
 import type { IngredientTree } from '@mixtura/engine';
+import { englishName } from '../browse/english-name';
 import { inName, searchBy, searchWords } from '../browse/search';
 import { batchDates } from '../../stock/batches';
 import type { StockRecords } from '../../stock/state';
@@ -13,6 +14,8 @@ export const OTHER_ID = '__other';
 export interface StockNode {
   id: string;
   name: string;
+  /** The English name under a German one; a search finds it too. */
+  nameEn?: string | undefined;
   children: StockNode[];
   /** How many nodes below this one are marked in stock, types and products alike. */
   marked: number;
@@ -51,6 +54,7 @@ export function buildStockTree(
     return {
       id,
       name: ingredient?.name ?? id,
+      nameEn: englishName(ingredient),
       children,
       marked: markedIn(children),
       present: record?.present === true,
@@ -120,12 +124,14 @@ function searchRows(roots: readonly StockNode[], { q, show }: ViewOptions): View
   const all: { node: StockNode; path: string[]; group: string }[] = [];
   const visit = (node: StockNode, path: string[], group: string): void => {
     if (!node.synthetic) all.push({ node, path, group });
-    const below = group === '' && inName(words, node.name) ? node.name : group;
+    const named = [node.name, node.nameEn ?? ''].find((name) => name && inName(words, name));
+    const below = group === '' && named ? named : group;
     for (const child of node.children) visit(child, [...path, node.name], below);
   };
   for (const root of roots) visit(root, [], '');
   const hits = searchBy(all, q, ({ node, group }) => ({
     name: node.name,
+    nameEn: node.nameEn,
     other: group,
   })).filter(({ node }) => showOk(node, show));
   return {
