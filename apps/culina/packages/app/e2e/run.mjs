@@ -13,6 +13,7 @@ import { cookIdeas } from './cook-ideas.mjs';
 import { cookToday } from './cook-today.mjs';
 import { cookingBecome } from './cooking-become.mjs';
 import { cookingNow } from './cooking-now.mjs';
+import { cookingNowFocus } from './cooking-now-focus.mjs';
 import { cookingTools } from './cooking-tools.mjs';
 import { dishBrowse } from './dish-browse.mjs';
 import { dishCook } from './dish-cook.mjs';
@@ -117,6 +118,7 @@ try {
   await whatIHave(browser, server);
   await tapDuringAnswer(browser, server);
   await cookingNow(browser, server);
+  await cookingNowFocus(browser, server);
   await cookingBecome(browser, server);
   await listPlace(browser, server);
   await dishBrowse(browser, server);

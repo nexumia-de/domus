@@ -11,6 +11,7 @@
 // is paged. What a cook tastes is not judged here, nor a real phone's keyboard.
 import { check, watch } from './harness.mjs';
 import { noFieldFocused, layout } from './editor-helpers.mjs';
+import { holdSlices } from './late-answers.mjs';
 import { stockItems } from './stock-helpers.mjs';
 
 const TEXT = {
@@ -187,8 +188,10 @@ const byRole = async (page, t, label) => {
     after.protein === false && after.rest === true && after.vegetable === true,
     `${label}: a group folded or opened stays so when the pan changes (${JSON.stringify(after)})`,
   );
+  // The switch, with the keyboard: one list by fit, and the focus stays on it, also when "What it can
+  // become" of the changed pan is drawn after the press (issue 283; held back until then).
+  await page.evaluate(() => (window.heldSlices = []));
   await page.locator(`.cooking-chip[data-id="${added}"]`).click();
-  // The switch, with the keyboard: one list by fit, and the focus stays on it.
   const oneList = page.getByLabel(t.oneList);
   await oneList.focus();
   await page.keyboard.press('Space');
@@ -197,6 +200,15 @@ const byRole = async (page, t, label) => {
       (await oneList.isChecked()) &&
       (await oneList.evaluate((n) => n === document.activeElement)),
     `${label}: "${t.oneList}" shows one list and keeps the focus`,
+  );
+  const late = await page.locator('.cooking-results[aria-busy]').count();
+  await page.evaluate(() => window.releaseSlices());
+  await page.locator('.cooking-results:not([aria-busy])').waitFor();
+  check(
+    late === 1 &&
+      (await oneList.isChecked()) &&
+      (await oneList.evaluate((n) => n === document.activeElement)),
+    `${label}: "${t.oneList}" keeps the focus when the dishes are drawn after the press`,
   );
 };
 /** Searches, waits for the row, taps it. */
@@ -217,6 +229,7 @@ export const cookingNow = async (browser, server) => {
       serviceWorkers: 'block',
     });
     const problems = watch(context, server.origin);
+    await context.addInitScript(holdSlices);
     const page = await context.newPage();
     const { origin } = server;
 

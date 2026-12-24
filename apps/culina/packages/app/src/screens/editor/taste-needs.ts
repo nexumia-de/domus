@@ -19,6 +19,7 @@ import { strings } from '../../strings';
 import { knownWithoutMeatAndFish, tasteView } from '../../taste/view';
 import { needText, needsSummary } from '../../taste/words';
 import { fold } from '../fold';
+import { keepFocusAs } from './form-bits';
 
 const t = strings.taste;
 
@@ -41,6 +42,7 @@ export const tasteNeeds = (options: {
     const folded = fold('taste-needs', t.heading, false);
     folded.body.append(body);
     element = folded.element;
+    keepFocusAs(folded.summary, 'taste-needs');
     setSummary = folded.setChoices;
   } else {
     element = el('section', 'taste-needs');
