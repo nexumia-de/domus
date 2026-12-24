@@ -6,7 +6,8 @@ okf_version: '0.2'
 
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF v0.2) bundle for what concerns the whole repository. Each part has
-its own bundle. Change history is in [log.md](log.md).
+its own bundle. Change history is in [log.md](log.md); entries since
+2026-12-23 are files in `log.d/`.
 
 # Plan
 
@@ -28,7 +29,7 @@ its own bundle. Change history is in [log.md](log.md).
 - [Report a problem from the apps](feedback.md) - The in-app Report a Problem dialog of every app: the shared code in hospes and gjs, the issue forms and their field ids, where the token is kept (keyring on Linux, localStorage in the browser), what is sent and what is checked.
 - [Reviews](reviews.md) - The record of changes several agents made together: who did which part, who checked what, what the checks found, the counts, what nobody verified; first entry goal 6.
 - [Move to nexumia-de/domus](move-to-nexumia-de.md) - Asked by the owner on 2026-11-22, begun on 2026-11-23 by copying: the branches are moved and the addresses in this repository name the new place; tags, releases, open issues, secrets and the other repositories are still to do. The two ways, the mapping of every address, the owner's steps.
-- [Development](development.md) - The layout, the one workspace, the checks from the root, how the histories were imported, what still points at the old repositories.
+- [Development](development.md) - The layout, the one workspace, the one check command (`scripts/check.sh`) and what it does not cover, how the histories were imported, what still points at the old repositories.
 
 # Parts
 

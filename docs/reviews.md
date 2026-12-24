@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 287 (one check command, issue 223)
+
+- **Written by**: one agent (Claude Code): `scripts/check.sh`, its test, the jobs of `ci.yml`, the docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, with one forked reviewer for the diff: each job's old steps against the script's (same npm scripts, permissions, triggers, names and artifacts), the lock and the install, the docs that name the old steps.
+- **Findings, fixed**: a failed build of the model leaves `dist/index.d.ts`, so the next run took it for a good build and could print `check: passed.` on a model that CI rejects. The script removes the file now; 'a failed build of the model is not taken for a build by the next run' in `scripts/check.test.mjs` fails on fcd46543, the nine other cases pass before and after. Mixtura's CI section still named the old command.
+- **Findings, left**: the CI sections of Culina, Emptio and the model describe the jobs of their old repositories, as before this change.
+- **Not verified by anyone**: `playwright install --with-deps` in a session without a Chromium; the test only checks that it is called.
+
 ## 2026-12-24: review of pull request 281 (Culina: "Cooking now" by role, issue 210)
 
 - **Written by**: one agent (Claude Code): `src/cooking/role-groups.ts`, both shells' lists, two rows of `ingredient-roles.json`, tests, docs, screenshots.

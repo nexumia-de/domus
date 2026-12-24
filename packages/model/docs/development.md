@@ -59,7 +59,7 @@ Three guards:
 Write the vector first (`vectors/<folder>/<case>.json`), then the code,
 and run the vector through the public entry. A new export goes into
 `src/index.ts` and the pinned list in `test/public-api.test.ts`, and
-gets a line in [the log](log.md).
+gets an entry in the log (`log.d/`).
 
 ## How the apps install it
 

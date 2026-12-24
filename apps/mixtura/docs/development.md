@@ -156,7 +156,7 @@ so the rule cannot be removed silently
 The workflow is the one of the repository, `.github/workflows/ci.yml` at
 the root ([development of the repository](../../../docs/development.md)).
 Mixtura has three jobs in it, run when Mixtura, the host package or the
-model changed: `mixtura-check` runs `npm ci` and `npm run check:mixtura`;
+model changed: `mixtura-check` runs `scripts/check.sh mixtura`;
 `mixtura-e2e` runs the browser scripts (including the accessibility
 pass) and `mixtura-e2e-slow` the slow-device pass above, each split over
 three jobs. There is no job

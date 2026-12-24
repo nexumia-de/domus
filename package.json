@@ -19,6 +19,8 @@
     "boundaries": "node --test scripts/check-boundaries.test.mjs && node scripts/check-boundaries.mjs",
     "words": "node --test scripts/check-words.test.mjs && node scripts/check-words.mjs",
     "gtk-classes": "node --test scripts/check-gtk-classes.test.mjs && node scripts/check-gtk-classes.mjs",
+    "check-command": "node --test scripts/check.test.mjs",
+    "check:root": "npm run format:check && npm run boundaries && npm run words && npm run gtk-classes && npm run check-command",
     "check:model": "npm run check -w @nexumia-de/materia",
     "check:host": "npm run check -w @nexumia-de/hospes",
     "check:list": "npm run check -w @nexumia-de/list",
@@ -27,7 +29,7 @@
     "check:culina": "npm run check -w culina",
     "check:emptio": "npm run check -w emptio",
     "check:domus": "npm run check -w @domus/app",
-    "check": "npm run format:check && npm run boundaries && npm run words && npm run gtk-classes && npm run check:model && npm run check:host && npm run check:list && npm run check:gjs && npm run check:mixtura && npm run check:culina && npm run check:emptio && npm run check:domus",
+    "check": "scripts/check.sh",
     "build:site": "node scripts/build-site.mjs",
     "e2e:site": "npm run build:site && node scripts/site-e2e.mjs"
   },

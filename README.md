@@ -16,14 +16,11 @@ repository: [docs/decisions/one-repository.md](docs/decisions/one-repository.md)
 ## Development
 
 ```sh
-npm ci
+scripts/check.sh
 ```
 
-```sh
-npm run check
-```
-
-`npm run check:mixtura` (or `:culina`, `:emptio`, `:domus`, `:model`, `:host`) checks one
+It installs the packages and runs every check;
+`scripts/check.sh mixtura` (or `culina`, `emptio`, `domus`, `model`, `host`, `list`, `gjs`) checks one
 part. More in [docs/development.md](docs/development.md).
 
 ## Licence
