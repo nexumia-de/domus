@@ -2412,7 +2412,17 @@ stock and for own dishes. Culina keeps no shopping list of its own
   the button stays, and the confirmation leaves it unticked for this
   amount, since it would only say "already" once more; the cook can
   still tick it (it was removed in Emptio since). Back at the portions
-  the list was written for it counts again. After Undo, what it took off, put back as before this dish,
+  the list was written for it counts again. The list holds a line at the
+  amount needed when it holds **this dish's** amount
+  (issue 295): of an entry other dishes or a person share ("200 g +
+  300 g") the part this dish put there counts, which the list keeps in
+  the dish's origin, as long as it still stands in the entry's amount;
+  after an edit in Emptio the whole amount counts, and the same for a
+  shared entry written before 2026-12-24, whose parts nobody can tell
+  apart. The same amount in the other language ("3 Stück", "3 pcs"; "7,5
+  g", "7.5 g") is the same (`src/shared-list/amount-text.ts`); nothing
+  is converted. The message after the hand-over follows the same rule.
+  After Undo, what it took off, put back as before this dish,
   found removed or found ticked as bought in the shopping list no longer
   counts; an entry edited there since is still on the list and counts; the list itself is not read on a draw (that would be one
   database read on every draw of every dish page, for a line that the
@@ -2463,7 +2473,10 @@ stock and for own dishes. Culina keeps no shopping list of its own
   Liste eine andere Menge, als das Gericht jetzt braucht; die Liste
   blieb unverändert."), and the lines follow **outside the status line**
   in a plain list ("Breadcrumbs: on the list 28 g, needed now 85 g",
-  "Semmelbrösel: auf der Liste 28 g, jetzt gebraucht 85 g"), so a screen
+  "Semmelbrösel: auf der Liste 28 g, jetzt gebraucht 85 g"; for a shared
+  entry with this dish's part: "Flour: on the list 200 g + 300 g, 300 g
+  of it for this dish, needed now 450 g", "… davon 300 g für dieses
+  Gericht, …"), so a screen
   reader announces one sentence, not sixteen. Beside it **Undo** (while
   something this page wrote can be taken back) and **Open the shopping
   list**, a link to `../emptio/` in a new tab, so the recipe and its
@@ -2553,8 +2566,11 @@ their amounts and the dish; Undo leaves the entry ticked there). Without
 a stock and for an own dish: `e2e/hand-over-fresh.mjs` (360 x 720,
 English and German: both groups, the list read from the database, Undo,
 the stock still empty, an own dish's grams on its page, the burrito
-handed over again at other portions after a reload),
-`test/hand-over-handed.test.ts` (which lines count as needed now),
+handed over again at other portions after a reload,
+and the burrito and the white sauce on one entry of salt, each again in
+the other language), `test/hand-over-handed.test.ts` (which lines count
+as needed now), `test/hand-over-amount-text.test.ts` (one amount in two
+languages),
 `test/hand-over-lines.test.ts` › 'usualIds …', `test/hand-over-own.test.ts`
 (portions, a swap, a batch in stock, the grams of the page). Not
 proved: a screen reader, a real phone, two spaces and a failed list
@@ -2612,8 +2628,8 @@ module with its id changed).
   doubled). Per line the result says `added`, `joined` (an entry that was
   there), `already` (an open entry of the same thing already names this
   dish, by its key, or by its title for an entry without a key; with the
-  amount on the list and the amount asked now, so the screen can say when
-  they differ) or `empty` (no name; nothing written). A failed write
+  amount on the list, the amount asked now and the one this dish put
+  there, so the screen can say when they differ) or `empty` (no name; nothing written). A failed write
   writes nothing and says `unavailable`.
 - **Undo** (`undoHandOver`) works from the stored values: a record that
   is still what the hand-over wrote goes back (a new entry is removed

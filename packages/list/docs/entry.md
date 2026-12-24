@@ -39,7 +39,7 @@ Until 2026-11-24 this section was in Emptio's data model[^emptio-data-model].
 An origin is one of:
 
 - `{ kind: 'typed' }`: a person added it;
-- `{ kind: 'recipe', app, title, dish? }`: handed over by a sister app
+- `{ kind: 'recipe', app, title, dish?, amount? }`: handed over by a sister app
   (`app` is `culina` or `mixtura`) for the recipe or drink of that
   title; Culina writes it since 2026-11-24.
   `dish`, optional, since 2026-11-24: what the dish is in that app, the
@@ -52,6 +52,15 @@ An origin is one of:
   from Buy Next the name of that view and `buy-next` (it is no recipe,
   but Emptio then says "From Drink Builder: Buy Next", and a new kind
   of origin would not be an entry for a device that is not updated);
+  `amount`, optional, since 2026-12-24: what this recipe asked for when
+  it was handed over, the text `handOverEdit` also wrote into the
+  entry's `amount`. An entry several recipes share reads
+  "200 g + 300 g"; only the origins say whose is whose. It is not
+  brought up to date when a person edits the entry, so a reader checks
+  that it still stands in the entry's `amount`. Absent on entries
+  written before and where the recipe asked for no amount; nothing is
+  migrated, a reader then knows only the whole amount. Apps that do not
+  know the field keep it;
 - `{ kind: 'staple' }`: a staple that is gone, put on the list by
   Culina's "It's gone" since 2026-12-02 (no amount; Culina finds the
   entry again by its `ingredientId` and brings the staple back when it is

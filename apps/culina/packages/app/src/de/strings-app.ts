@@ -11,6 +11,7 @@ import { cooktoolsStringsDe } from './strings-cooktools';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
 import { handOverStringsDe } from './strings-handover';
+import { unitNamesDe } from '../shared/unit-names';
 
 export const appStringsDe: typeof appStrings = {
   appName: "Cook's Workbench",
@@ -1087,24 +1088,7 @@ export const appStringsDe: typeof appStrings = {
       'Dieser Eintrag hat einen Wert, der nicht erlaubt ist, deshalb wurde er nicht gespeichert.',
     notFound: 'Dieser Eintrag existiert nicht mehr.',
   },
-  units: {
-    g: 'g',
-    kg: 'kg',
-    oz: 'oz',
-    lb: 'lb',
-    ml: 'ml',
-    l: 'l',
-    tsp: 'TL',
-    tbsp: 'EL',
-    cup: 'Tasse',
-    'imp-floz': 'Flüssigunze (brit.)',
-    'imp-gill': 'Gill (brit.)',
-    'imp-pint': 'Pint (brit.)',
-    'imp-quart': 'Quart (brit.)',
-    count: 'Stück',
-    'count-one': 'Stück',
-    percent: '%',
-  },
+  units: unitNamesDe,
   aLittle: 'etwas',
   exactBeside: (shown: string, exact: string): string => `${shown} (${exact})`,
 };
