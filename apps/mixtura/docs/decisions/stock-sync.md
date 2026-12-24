@@ -23,6 +23,12 @@ sources:
 > removed. It stays as the record of what was decided on 2026-11-18 and why; the measurements it
 > cites (the WebDAV spike) still hold.
 
+**Changed on 2026-11-19:** materia lives in this repository as
+`packages/model` and has no version tags any more
+([one repository](../../../../docs/decisions/one-repository.md)). What is
+said below about its pull requests, tags set by the owner and bumps
+describes the time before.
+
 **Status: decided by the owner on 2026-11-18**, in the task, a change
 of plan and the answers to the spike the same day. Points the agent chose are
 marked "agent". What kind of storage is supported is in
