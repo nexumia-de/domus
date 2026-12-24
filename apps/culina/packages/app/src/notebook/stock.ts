@@ -133,25 +133,26 @@ const detailOfItem = (item: StockRecord): Detail => {
 const written = (done: Written): Written => (done.ok ? { ok: true, spaceId: done.spaceId } : done);
 
 /**
- * Ticks: says that this is there, with nothing else. Does nothing if it already is. Its Undo is
- * `untick` in the space it gives.
+ * Ticks: says that this is there, with nothing else. If it already is, nothing is written and `undo`
+ * is undefined: there is nothing to take back (issue 250; the record, with the detail another
+ * device entered, is not this tick's). Otherwise `undo` is what `restoreStock` needs.
  */
-export const tick = async (ref: ComponentRef, always = false): Promise<Written> =>
-  written(await change((records) => tickEdit(records, stockKeyOf(ref), always)));
+export const tick = async (
+  ref: ComponentRef,
+  always = false,
+): Promise<Result<{ undo: StockUndo | undefined }>> => {
+  const done = await change((records) => tickEdit(records, stockKeyOf(ref), always));
+  if (!done.ok) return done;
+  return { ok: true, undo: done.outcome && { ...done.outcome, spaceId: done.spaceId } };
+};
 
 /** A change that can be undone: what its Undo needs. */
 const undoable = (done: Result<{ outcome: RecordUndo; spaceId: string }>) =>
   done.ok ? { ok: true as const, removed: { ...done.outcome, spaceId: done.spaceId } } : done;
 
-/**
- * Unticks: `present: false` for the thing; the result carries what Undo needs. As the Undo of a
- * tick it names the space the tick went to.
- */
-export const untick = async (
-  ref: ComponentRef,
-  spaceId?: string,
-): Promise<Result<{ removed: StockUndo }>> => {
-  return undoable(await change((records) => untickEdit(records, stockKeyOf(ref)), spaceId));
+/** Unticks: `present: false` for the thing; the result carries what Undo needs. */
+export const untick = async (ref: ComponentRef): Promise<Result<{ removed: StockUndo }>> => {
+  return undoable(await change((records) => untickEdit(records, stockKeyOf(ref))));
 };
 
 /** Removes one item; the last one of a thing unticks it. */
@@ -160,8 +161,8 @@ export const removeStockItem = async (id: string): Promise<Result<{ removed: Sto
 };
 
 /**
- * Undo of an untick or a removal, in the space it was made in: Culina's fields as they were, other
- * fields as they are.
+ * Undo of a tick, an untick or a removal, in the space it was made in: Culina's fields as they were,
+ * other fields as they are.
  */
 export const restoreStock = async (undo: StockUndo): Promise<Result> => {
   const done = await change((records) => restoreEdit(records, undo), undo.spaceId);
@@ -259,9 +260,7 @@ export const writeStaples = async (
 export const bringStapleBack = async (
   ref: ComponentRef,
 ): Promise<Result<{ removed: StockUndo }>> => {
-  const done = await change((records) => tickEdit(records, stockKeyOf(ref), true));
+  const done = await tick(ref, true);
   if (!done.ok) return done;
-  return done.outcome === undefined
-    ? fail({ code: 'not-found' })
-    : { ok: true, removed: { ...done.outcome, spaceId: done.spaceId } };
+  return done.undo === undefined ? fail({ code: 'not-found' }) : { ok: true, removed: done.undo };
 };
