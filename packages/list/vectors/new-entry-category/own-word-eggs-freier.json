@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "The household's own \"Eier\" is not found in \"-freier\" either",
+  "input": {
+    "name": "Glutenfreier Teig",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "produce",
+        "words": ["Eier"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}

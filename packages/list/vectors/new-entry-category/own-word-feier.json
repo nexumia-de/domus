@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "The household's own \"Feier\" is found at the end of a compound",
+  "input": {
+    "name": "Geburtstagsfeier",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "household",
+        "words": ["Feier"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "household"
+  }
+}

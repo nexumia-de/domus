@@ -59,7 +59,11 @@ own words ([below](#words-of-the-household)) (`newEntryCategory`).
       `en`, `es`, `er` or `nen`), or the longest item the word ends
       with, the head of a German compound ("Vollmilch" is milk,
       "Wildschwein" is Schwein and not Wein). Only items of one word
-      and four letters or more are looked for inside a word.
+      and four letters or more are looked for inside a word. A word in
+      "-freier" or "-feier" does not end with "Eier" ("Glutenfreier
+      Teig", "Geburtstagsfeier"): at its end only an item, or a word of
+      the household, at least as long as that ending is found. "Hofeier"
+      are eggs and end like "Feier", so they are an item themselves.
 4. Otherwise `other`.
 
 Step 3 is a guess from a short list and is wrong for some names (a

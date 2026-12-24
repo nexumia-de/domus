@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Hofeier\" are eggs although they end like \"Feier\"",
+  "input": {
+    "name": "Bauernhofeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}
