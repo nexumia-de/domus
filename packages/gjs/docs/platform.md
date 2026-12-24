@@ -122,14 +122,19 @@ data of the checks and for tests; it is a separate entry
   GTK allocates the page; a style changed there reaches the toast with the
   size measured before, and GTK logs criticals from `gtk_widget_measure`.
   So the margin changes in a tick callback, at the start of the next frame
-  (issue 268). A scrolling column with
+  (issue 268). The same style sheet limits the corners of every toast, a
+  dialog's too, to a radius of 30 px: libadwaita draws a pill of any height,
+  and at six lines its corners took the first and last letters (text at
+  125 %, issue 322). A toast of one line stays a pill. A scrolling column with
   the style class `TOAST_ROOM` gets the toast's height as room under its
   last row meanwhile, so
   a toast covers nothing (issue 232). The overlay is around the
   navigation view and not inside a page, so a toast outlives the page it
   was said on (Remove on an entry goes back to the list). `dialogToasts(dialog)` is for a preferences
   dialog: `say(text)` shows the whole text on as many lines as it needs
-  (a toast's own title has one line and ends in "…" at 360 px, issue 217)
+  (a toast's own title has one line and ends in "…" at 360 px, issue 217),
+  as wide as the dialog's content has room for (a limit of 28 characters
+  pushed it over the window's edge at 150 %, issue 322),
   for 8 s, a new one replaces the old one, and `dismiss()` takes it away.
   Only for what belongs to no field.
 - **`field-message.ts`** (GTK): `fieldMessage(field)`, what is wrong with a
@@ -335,7 +340,10 @@ No phone was used.
   `interact-messages.mjs` pins that a long text with Undo shows whole at 360 px, that its Undo works and that a short text has one line (fails
   on 666259c8), and that a word longer than a line leaves the Undo on the screen (fails on 23f3c5bd),
   and that seven texts of growing length, from below one line to three, stand whole beside a whole Undo or Rückgängig
-  (fails on 79afee37); not a newer libadwaita than 1.5, a larger text size or the room under a toast of several lines.
+  (fails on 79afee37); not a newer libadwaita than 1.5 or the room under a toast of several lines.
+  `interact-large-text.mjs` pins that the letters of three long toasts, one of them a dialog's, stand on the toast with
+  2 px around each line, at 100 %, 125 % and 150 % in German and 125 % in English (fails on 9e23130a); not text
+  above 150 %, the dark style, a newer libadwaita than 1.5 or a phone.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under

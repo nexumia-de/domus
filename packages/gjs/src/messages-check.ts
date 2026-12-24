@@ -2,9 +2,10 @@
 // the real Join a Space and Spaces groups, with a store in memory and no network. It prints what
 // the driver reads, one line of JSON on every change:
 //   STATE {"focus": <title of the focused field | null>, "marked": [<titles of fields in error>],
-//          "focusInView", "atField": [{"text", "cut", "lines", "inView"}], "toasts": [{"text", "cut", "lines"}], "fields": {<title>: [x, y]},
+//          "focusInView", "atField": [{"text", "cut", "lines", "inView"}], "toasts": [{"text", "cut", "lines", "ink"}], "fields": {<title>: [x, y]},
 //          "apply": {<title>: [x, y]}, "button": {<label>: [x, y]}, "spaces": <count>}
-// `cut`: the label does not show its whole text (it ends in "…" or is clipped). The positions are the
+// `cut`: the label does not show its whole text (it ends in "…" or is clipped). `ink`: per line
+// of the text the box its letters fill in the window, [left, top, right, bottom]. The positions are the
 // middles of the visible fields, apply buttons and buttons in the window. `app.paste-link` puts
 // an invitation without access into the join group's first field, `app.long-toast` says a text of
 // two sentences with an Undo in the window's toast, which says a short one, `app.long-word` one
@@ -15,6 +16,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Graphene from 'gi://Graphene';
 import Gtk from 'gi://Gtk?version=4.0';
+import Pango from 'gi://Pango';
 import {
   createMemoryStore,
   inviteUrl,
@@ -120,6 +122,23 @@ app.connect('activate', () => {
     cut: label.get_layout().is_ellipsized() || clipped(label),
     lines: label.get_layout().get_line_count() as number,
   });
+  /** The box in the window that the letters of each line fill: [left, top, right, bottom]. */
+  const inkOf = (label: any): number[][] => {
+    const [x, y] = label.get_layout_offsets();
+    const [, at] = label.compute_point(window, new Graphene.Point({ x, y }));
+    const boxes: number[][] = [];
+    const lines = label.get_layout().get_iter();
+    do {
+      const [ink] = lines.get_line_extents();
+      boxes.push([
+        Math.floor(at.x + ink.x / Pango.SCALE),
+        Math.floor(at.y + ink.y / Pango.SCALE),
+        Math.ceil(at.x + (ink.x + ink.width) / Pango.SCALE),
+        Math.ceil(at.y + (ink.y + ink.height) / Pango.SCALE),
+      ]);
+    } while (lines.next_line());
+    return boxes;
+  };
   /** Whether the widget is wholly inside the part of its scrolling page that shows. */
   const inView = (widget: any): boolean => {
     const page = widget.get_ancestor(Gtk.ScrolledWindow);
@@ -132,7 +151,7 @@ app.connect('activate', () => {
     const button: Record<string, number[]> = {};
     const marked: string[] = [];
     type Shown = { text: string; cut: boolean; lines: number };
-    const shown: Shown[] = [];
+    const shown: (Shown & { ink: number[][] })[] = [];
     const atField: (Shown & { inView: boolean })[] = [];
     walk(window, (w) => {
       if (w instanceof Adw.EntryRow) {
@@ -154,7 +173,7 @@ app.connect('activate', () => {
       } else if (w instanceof Gtk.Label && w.get_ancestor(Adw.ToastOverlay) !== null) {
         for (let up = w.get_parent(); up !== null; up = up.get_parent()) {
           if (up.get_css_name() !== 'toast') continue;
-          if (w.get_text() !== '') shown.push(textOf(w));
+          if (w.get_text() !== '') shown.push({ ...textOf(w), ink: inkOf(w) });
           break;
         }
       }
