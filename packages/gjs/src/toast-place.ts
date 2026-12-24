@@ -2,6 +2,7 @@
 // last row of what scrolls (root docs/design.md, "A toast covers nothing"). The overlay is around the
 // navigation view, so that a toast outlives a page; the bar belongs to the page. So the bar is
 // measured: apps and pages have bars of other heights, and one can grow while a toast shows.
+// The same style sheet limits the corners of every toast of the app, a dialog's own too.
 import Adw from 'gi://Adw?version=1';
 import Gdk from 'gi://Gdk?version=4.0';
 import GLib from 'gi://GLib';
@@ -17,8 +18,16 @@ const GAP = 12;
 /** The height of a toast's button and the padding around it (libadwaita 1.5 to 1.7). */
 const BUTTON = 34;
 const PADDING = 12;
+/**
+ * The largest radius of a toast's corners. libadwaita rounds a toast to a pill, however high it is, so
+ * that the corners of one with many lines reach into its text (issue 322). A pill of 60 px has this
+ * radius, so a toast of one line looks as before, also with text at twice the size; the letters,
+ * 18 px from the side and 6 px from the top, stay on it up to 38 px.
+ */
+const CORNER = 30;
 
 const cssFor = (bar: number, text: number): string => `
+toast { border-radius: ${CORNER}px; }
 .${PLACED} > toast { margin-bottom: ${bar + GAP}px; }
 .has-toast .${TOAST_ROOM} { padding-bottom: ${Math.max(BUTTON, text) + PADDING}px; }
 `;

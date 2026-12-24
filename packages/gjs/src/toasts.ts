@@ -56,10 +56,10 @@ const WIDEST = 420;
 /**
  * The label of a text that is too long for the one line of a toast's own title, which would end
  * in "…" on a phone, and its height; null for a text that fits. It wraps to the width that is
- * left.
+ * left in `around`, what the toast lies over.
  */
 function wholeText(
-  overlay: any,
+  around: any,
   text: string,
   button?: string,
 ): { widget: any; height: number } | null {
@@ -70,7 +70,7 @@ function wholeText(
     return layout.get_pixel_size()[0];
   };
   const beside = BESIDE + (button === undefined ? 0 : widthOf(button) + AROUND_BUTTON);
-  const room = Math.min(overlay.get_width() - beside, WIDEST);
+  const room = Math.min(around.get_width() - beside, WIDEST);
   if (widthOf(text) <= room) return null;
   label.set_max_width_chars(1);
   const layout = label.create_pango_layout(text);
@@ -151,11 +151,15 @@ export function dialogToasts(dialog: any): DialogToasts {
   const dismiss = (): void => shown?.dismiss();
   const say = (text: string): void => {
     dismiss();
-    const label = wrapping(text);
-    // Without a limit the label asks for the width of its whole text on one line, and
-    // libadwaita 1.5 clips it there. 28 fit beside the close button at 360 px.
-    label.set_max_width_chars(28);
-    const toast = new Adw.Toast({ custom_title: label, timeout: TOAST_MS.action / 1000 });
+    const toast = new Adw.Toast({
+      title: text,
+      use_markup: false,
+      timeout: TOAST_MS.action / 1000,
+    });
+    // As wide as the dialog's content has room for: a limit in characters grows with the text size
+    // and pushed the text and the close button over the edge at 150 % (issue 322).
+    const label = wholeText(dialog.get_child(), text);
+    if (label !== null) toast.set_custom_title(label.widget);
     toast.connect('dismissed', () => {
       if (shown === toast) shown = null;
     });

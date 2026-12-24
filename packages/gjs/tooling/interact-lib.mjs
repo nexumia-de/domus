@@ -54,8 +54,9 @@ export const defects = (session) =>
 
 export class Session {
   /**
-   * @param {{ appId: string, dataEnv: string, gjsFile: string, dataDir: string, width: number, height: number, lang?: 'en' | 'de' }} o
-   *   `dataEnv` is the variable that points the app at a folder of recorded data.
+   * @param {{ appId: string, dataEnv: string, gjsFile: string, dataDir: string, width: number, height: number, lang?: 'en' | 'de', textScale?: number }} o
+   *   `dataEnv` is the variable that points the app at a folder of recorded data; `textScale` is
+   *   the desktop's text size, 1.25 for text at 125 %.
    */
   constructor(o) {
     this.o = o;
@@ -88,9 +89,10 @@ export class Session {
     const [address, pid] = bus.stdout.trim().split('\n');
     this.busPid = Number(pid);
     this.bus = address;
-    // Broadway reports gtk-xft-dpi as unset; give 96 dpi (toolkit quirk).
+    // Broadway reports gtk-xft-dpi as unset; give 96 dpi (toolkit quirk), more for larger text.
+    const dpi = Math.round(96 * 1024 * (this.o.textScale ?? 1));
     mkdirSync(join(this.work, 'xdg/gtk-4.0'), { recursive: true });
-    writeFileSync(join(this.work, 'xdg/gtk-4.0/settings.ini'), '[Settings]\ngtk-xft-dpi=98304\n');
+    writeFileSync(join(this.work, 'xdg/gtk-4.0/settings.ini'), `[Settings]\ngtk-xft-dpi=${dpi}\n`);
     this.spawn(
       'gtk4-broadwayd',
       ['--address', '127.0.0.1', '--port', String(port), `:${display}`],
