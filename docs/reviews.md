@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 313 (Mixtura native: what a drink lacks on the shopping list, issue 263)
+
+- **Written by**: one agent (Claude Code): the button on the drink's page, the list writer shared with the web app, the sync loop, the toast of several lines in `packages/gjs`, tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 263 and the rules; the interaction checks of the three native apps and `interact:messages`; the screenshots of the new step at 360 x 720 light, and of the long toast in German.
+- **Findings, fixed**: a word longer than a toast's line made the toast wider than a phone's window and pushed Undo over its edge; before the pull request such a text ended in "…" and Undo stayed. `toasts.ts` breaks the word; 'long-word: the text and its Undo show whole' in `packages/gjs/tooling/interact-messages.mjs` fails on 23f3c5bd, the long-toast cases of that file pass before and after.
+- **Findings, left**: none.
+- **Counts**: the checks of every part but `model`, `host` and `domus`, which the pull request does not touch; 38 lines of Mixtura's native interaction check.
+- **Not verified**: the web browser suites here (they passed in CI on 23f3c5bd, and the review changed no web code), the Flatpak builds with the review's fix, a real phone, dark style, a screen reader.
+
 ## 2026-12-24: review of pull request 300 (Culina: no Undo after a catalogue pick of what is in stock, issue 250)
 
 - **Written by**: one agent (Claude Code): `tick` and its Undo in `src/notebook/stock.ts`, the toast in `stock-add.ts`, tests, docs.

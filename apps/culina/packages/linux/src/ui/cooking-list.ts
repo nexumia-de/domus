@@ -16,7 +16,7 @@ import {
   type ListPart,
   type Phase,
 } from '@culina/app/core';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import type { Ui } from './context';
 
 export interface ListShown {

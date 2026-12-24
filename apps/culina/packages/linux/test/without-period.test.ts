@@ -1,22 +1,11 @@
 // One sentence stands without its period on the native pages (P8, issue 207): the web app's texts
-// and the content keep theirs, the pages take it off (src/without-period.ts). Checked on the
+// and the content keep theirs, the pages take it off (`withoutPeriod` of
+// @nexumia-de/gjs/periods, tested there). Checked on the
 // shipped content; the pages need GTK, so their source is read. Not proved: the pages drawn.
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { shippedContent } from '@culina/app/make-classics.mjs';
-import { withoutPeriod } from '../src/without-period';
-
-test('one sentence loses its period, two sentences and an abbreviation keep theirs', () => {
-  expect(withoutPeriod('Cold from the fridge.')).toBe('Cold from the fridge');
-  expect(withoutPeriod('Nach E. Schmidt, Das Buch (1907).')).toBe(
-    'Nach E. Schmidt, Das Buch (1907)',
-  );
-  expect(withoutPeriod('Data: FlavorDB. Which one stands for which is our judgement.')).toBe(
-    'Data: FlavorDB. Which one stands for which is our judgement.',
-  );
-  expect(withoutPeriod('30 bis 40 Sek.')).toBe('30 bis 40 Sek.');
-  expect(withoutPeriod('Cook')).toBe('Cook');
-});
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 
 /** Every `note` of the shipped content in both languages. */
 function notesIn(value: unknown, found: string[] = []): string[] {

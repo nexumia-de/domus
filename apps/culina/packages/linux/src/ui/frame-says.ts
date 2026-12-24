@@ -7,7 +7,7 @@ import { pickText, type Classic } from '@culina/engine';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { questionViews, roleLabel, techniques, whyViews } from '@culina/app/core';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import { textRow, type Ui } from './context';
 import { techniquePage } from './technique';
 

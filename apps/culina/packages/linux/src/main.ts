@@ -36,7 +36,7 @@ import { createCookingNow } from './cooking-now';
 import { createFlavour } from './flavour';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
-import { withoutPeriod } from './without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import type { Page, Ui } from './ui/context';
 import { idleTurns } from './ui/idle';
 import { showPreferences } from './ui/preferences';

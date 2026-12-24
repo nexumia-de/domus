@@ -14,11 +14,15 @@ import {
   type Store,
   type SyncStatus,
 } from '@nexumia-de/hospes';
+import { CATEGORIES, LIST, handOverTexts } from '@nexumia-de/list';
 import {
   STOCK_COLLECTION,
   buildModel,
   combineSpaces,
+  createListWriter,
   deriveStock,
+  drinkLacks,
+  drinkLines,
   parseSeed,
   seedInGerman,
   rowsOf,
@@ -27,7 +31,9 @@ import {
   type BrowseModel,
   type Derived,
   type ModelInput,
+  type Say,
   type StockRecords,
+  type Wanted,
 } from '@mixtura/app/core';
 
 /** How often a shared space is read again while the app is in front. */
@@ -54,6 +60,8 @@ export interface SessionOptions {
   /** The language of the built-in data's words: ingredients, methods, glasses, notes. */
   lang: Lang;
   now: () => string;
+  /** The id of a new entry of the shopping list. */
+  newId: () => string;
   prefs: { get(key: string): string | null; set(key: string, value: string): boolean };
   names: { home: string; unnamed: string };
   adapter: CollectionSyncOptions['adapter'];
@@ -79,6 +87,13 @@ export interface Session {
    * @returns The ids whose mark changed, or undefined when there is no space or the write failed.
    */
   mark(ids: readonly string[], present: boolean): Promise<string[] | undefined>;
+  /** What a drink lacks for the bottles of the shown space, by name; empty when nothing is in stock. */
+  lacks(specId: string): Wanted[];
+  /**
+   * Puts what a drink lacks on the shopping list of the shown space and says what happened, with
+   * Undo while it holds. Never rejects.
+   */
+  putOnList(specId: string, say: Say): Promise<void>;
   status(spaceId: string): SyncStatus | undefined;
   /** The window came to the front or the connection is back. */
   wake(): void;
@@ -121,9 +136,15 @@ export function createSession(options: SessionOptions): Session {
     for (const listener of [...listeners]) listener();
   };
 
+  const lacks = (specId: string): Wanted[] =>
+    model === null ? [] : drinkLacks(model, specId, current.records);
+  const listWriter = createListWriter();
+
   const sync: CollectionSync = createCollectionSync({
     store,
-    collections: [STOCK_COLLECTION],
+    // The shopping list, so that an entry leaves the device without Shopping List open; the
+    // household's words for its categories are read only.
+    collections: [STOCK_COLLECTION, LIST, CATEGORIES],
     adapter: options.adapter,
     now,
     intervalMs: STOCK_INTERVAL_MS,
@@ -217,6 +238,24 @@ export function createSession(options: SessionOptions): Session {
       await load();
       sync.changed(space.id);
       return changed;
+    },
+    lacks,
+    async putOnList(specId, say) {
+      const { space } = current;
+      const drink = model?.specById.get(specId);
+      if (model === null || space === undefined || drink === undefined) return;
+      await listWriter.put(
+        {
+          store,
+          now,
+          newId: options.newId,
+          words: handOverTexts[options.lang],
+          written: (spaceId) => sync.changed(spaceId),
+          say,
+        },
+        space.id,
+        drinkLines(model, lacks(specId), drink),
+      );
     },
     status: (spaceId) => sync.status(spaceId),
     wake() {

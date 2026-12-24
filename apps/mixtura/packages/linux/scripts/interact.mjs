@@ -13,6 +13,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { putWhatItLacks } from './interact-list.mjs';
 
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -122,6 +123,17 @@ async function main() {
       await s.stop();
     }
   }
+
+  // From a drink to the shopping list (issue 263): "2 to 2", the second row.
+  await putWhatItLacks({
+    dir: seed('lacks'),
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    shot: shotName,
+    check,
+    defects,
+    lacks: ['Absinthe', 'Aperol'],
+    at: { drink: [180, 195], put: [180, 145], undo: [270, 680] },
+  });
 
   // Marking bottles writes the collection `stock`, clearing and Undo, searching.
   const dir = seed('bottles');

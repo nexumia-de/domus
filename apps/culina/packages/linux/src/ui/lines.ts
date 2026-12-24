@@ -7,7 +7,7 @@ import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import type { LineView } from '@culina/app/core';
 import { amountLines } from '../amount-lines';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

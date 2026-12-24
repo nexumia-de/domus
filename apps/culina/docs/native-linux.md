@@ -468,7 +468,7 @@ version. A label with its own line breaks has one width.
 The web app's texts and the content write sentences with a period; on a
 native page one sentence that stands alone has none (issue 207, the
 [copy rule](../../../docs/design.md#copy)). `withoutPeriod`
-(`src/without-period.ts`) takes it off where a page draws the text, after
+(`@nexumia-de/gjs/periods`) takes it off where a page draws the text, after
 joining, so the period between two sentences stays. `text`, `textRow` and
 `statusPage` of `src/ui/context.ts` and every toast do it; a group's
 description, a subtitle and the notes of an ingredient line call it

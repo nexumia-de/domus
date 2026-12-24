@@ -1,7 +1,7 @@
 // `npm run interact:messages -w @nexumia-de/gjs`: what the preferences of the native apps say
 // when joining or creating a space fails, at 360x720 in English and German. src/messages-check.ts
 // is a window with the real groups; it prints which field has the focus, which is marked,
-// what is said at a field or in a toast, and whether the whole text shows. Touches and typing go
+// what is said at a field or in a toast (the dialog's and the window's), and whether the whole text shows. Touches and typing go
 // through Broadway. Needs what interact-rows.mjs needs (docs/tooling.md#broadway).
 // SHOTS=<folder> keeps a screenshot of each message.
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -29,6 +29,9 @@ const WORDS = {
     failed: /Nothing was kept on this device/,
     readonly: /^The token may read this repository but not write to it$/,
     joined: /^Joined Household$/,
+    long: /^Put 3 on the shopping list. 2 were on it already.$/,
+    undo: /^Undo$/,
+    short: /^Done$/,
   },
   de: {
     link: 'Einladungslink',
@@ -43,8 +46,17 @@ const WORDS = {
     failed: /Auf diesem Ger.{1,2}t wurde nichts behalten/,
     readonly: /^Das Token/,
     joined: /^Household beigetreten$/,
+    long: /^3 auf die Einkaufsliste gesetzt. 2 standen schon darauf.$/,
+    undo: /^Zur.{1,2}ck$/,
+    short: /^Erledigt$/,
   },
 };
+
+/**
+ * libadwaita 1.5 on GTK 4.14 warns of this on every tap on a toast's button, also with no handler
+ * of ours on it (tried on 2026-12-24).
+ */
+const ownWarning = /Broken accounting of active state for widget/;
 
 const lines = { en: [], de: [] };
 let failed = 0;
@@ -95,6 +107,32 @@ async function run(lang, started) {
   try {
     await s.start();
     started();
+
+    const said = (text) => (st) => st.toasts.some((t) => text.test(t.text) && !t.cut);
+    // A word longer than a line is broken; whole, it pushed the button over the window's edge.
+    s.activate('long-word');
+    let st = await until(said(/^Sonnenblumenkern/));
+    await shot('long-word');
+    check(
+      said(/^Sonnenblumenkern/)(st) && said(w.undo)(st),
+      'long-word: the text and its Undo show whole',
+      st,
+    );
+
+    // The window's toast: a long text stands whole beside its Undo, which works; the short one
+    // after it has one line.
+    s.activate('long-toast');
+    st = await until(said(w.long));
+    await shot('long-toast');
+    check(said(w.long)(st), 'long-toast: the toast with Undo shows its whole text', st);
+    await s.click(...Object.entries(st.button).find(([label]) => w.undo.test(label))[1]);
+    st = await until(said(w.short));
+    check(
+      whole(st.toasts, w.short) && st.toasts[0].lines === 1,
+      'long-toast: its Undo works, a short text has one line',
+      st,
+    );
+
     s.activate('preferences');
     await sleep(1200);
 
@@ -105,7 +143,7 @@ async function run(lang, started) {
     await s.touch(...state().apply[w.link]);
     await checkAt(w.token, w.needsToken, 'needs-token');
     s.activate('paste-link');
-    let st = await until(({ atField }) => atField?.length === 0);
+    st = await until(({ atField }) => atField?.length === 0);
     check(st.marked.length === 0 && st.atField?.length === 0, 'another link takes it away', st);
 
     // Create: an empty repository, then an empty token, then a storage that refuses.
@@ -157,7 +195,9 @@ async function run(lang, started) {
     st = await until(({ toasts }) => whole(toasts, w.readonly));
     await shot('left');
     check(whole(st.toasts, w.readonly), 'left: a toast says what is wrong with the token', st);
-    const errors = s.log.split('\n').filter((l) => /CRITICAL|JS ERROR|WARNING.*Gtk/.test(l));
+    const errors = s.log
+      .split('\n')
+      .filter((l) => !ownWarning.test(l) && /CRITICAL|JS ERROR|WARNING.*Gtk/.test(l));
     check(errors.length === 0, 'no error in the log', errors);
   } catch (error) {
     check(false, 'the steps ran to the end', `${error}\n${s.log.slice(-1200)}`);
