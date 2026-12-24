@@ -234,6 +234,7 @@ favour of the root ones.
 ## Open points
 
 - The tags `materia-v0.2.0` and `materia-v0.3.0` are not on the remote.
+  Nothing uses them, so nobody has to push them.
 - Each part's own documents still describe some things as they were in
   its own repository (pinning by tag, the CI of that repository). The
   decision records were left as they were written; where they are

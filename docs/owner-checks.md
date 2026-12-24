@@ -50,8 +50,10 @@ date) into the document named at its end.
 - [ ] The deploy with the real Cloudflare token ([deployment](deployment.md),
       [development](development.md#open-points)). The ruleset was
       imported from `.github/rulesets/main.json` on 2026-11-29.
-- [ ] Tags: `materia-v0.2.0` and `materia-v0.3.0` are not on the
-      remote; the release tags `<app>-v<version>` of the native apps.
+- [x] Tags: nothing left for the owner (2026-12-24). Nothing uses
+      `materia-v0.2.0` and `materia-v0.3.0`, which are not on the remote;
+      the release tags `<app>-v<version>` of the native apps come from
+      the release workflow or the firm.
 
 ## Books and hosts no session can read
 
