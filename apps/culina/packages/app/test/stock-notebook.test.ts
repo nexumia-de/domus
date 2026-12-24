@@ -387,7 +387,7 @@ describe('the screens read the items', () => {
 
   test('the quick entry offers the notebook first, sorted by name, filtered by the search', async () => {
     await startWithStock();
-    const all = candidates(listIngredients(), listComponents(), '');
+    const all = candidates(listIngredients(), listComponents(), '', () => undefined);
     expect(all.length).toBe(listIngredients().length + listComponents().length);
     expect(all.map((c) => c.name)).toEqual(
       [...all.map((c) => c.name)].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })),

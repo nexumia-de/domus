@@ -17,10 +17,11 @@ import {
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { showToast } from '../../shell/toast';
+import type { FoundItem } from '../../shared/notebook-search';
 import { candidates, type Candidate } from '../../stock/candidates';
 import { strings } from '../../strings';
 import { nextId } from '../fields';
-import { catalogueSection } from '../editor/catalogue-section';
+import { altName, catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
 import { pageHead } from '../../shell/page-head';
 import { sayFailedUndo } from './undo-failed';
@@ -64,9 +65,20 @@ export const stockAddScreen = (): HTMLElement => {
           undo && { label: t.undo, run: () => void restoreStock(undo).then(sayFailedUndo) },
         );
       }),
+    // The section has drawn itself; the rows above stay, with their focus and a tap, unless a name
+    // of today finds more.
+    () => {
+      const found = find();
+      if (signature(found) !== drawn) drawOwn(found);
+    },
   );
+  const find = (): FoundItem<Candidate>[] =>
+    candidates(listIngredients(), listComponents(), search.value, (id) => catalogue.shipped(id));
+  const signature = (found: readonly FoundItem<Candidate>[]): string =>
+    JSON.stringify(found.map((c) => [c.ref, c.through]));
+  let drawn: string | undefined;
 
-  const pick = (c: Candidate): HTMLElement => {
+  const pick = (c: FoundItem<Candidate>): HTMLElement => {
     const item = el('li', 'stock-pick');
     const there = stockOf(c.ref);
     const ticked = there.length > 0;
@@ -76,7 +88,10 @@ export const stockAddScreen = (): HTMLElement => {
     box.setAttribute('aria-checked', String(ticked));
     const mark = el('span', 'stock-mark', ticked ? '✓' : '');
     mark.setAttribute('aria-hidden', 'true');
-    box.append(mark, el('span', 'entry-name', c.name));
+    const names = el('span', 'stock-names');
+    names.append(el('span', 'entry-name', c.name));
+    if (c.through !== undefined) names.append(altName(c.through.name, c.through.lang));
+    box.append(mark, names);
     if (c.ref.kind === 'component') box.append(el('span', 'entry-meta', t.component));
     box.addEventListener('click', () => {
       if (ticked) {
@@ -101,16 +116,19 @@ export const stockAddScreen = (): HTMLElement => {
     return item;
   };
 
-  const draw = (): void => {
-    list.replaceChildren();
+  const drawOwn = (shown: readonly FoundItem<Candidate>[]): void => {
+    drawn = signature(shown);
+    list.replaceChildren(...shown.map(pick));
     quiet.textContent = '';
-    const shown = candidates(listIngredients(), listComponents(), search.value);
-    list.append(...shown.map(pick));
     list.hidden = shown.length === 0;
     if (shown.length === 0) {
       const own = listIngredients().length + listComponents().length;
       quiet.textContent = own === 0 ? t.yourEmpty : t.yourNone;
     }
+  };
+  // Every change of the stock comes here: a tick changes a row, not what is found.
+  const draw = (): void => {
+    drawOwn(find());
     catalogue.update();
   };
 

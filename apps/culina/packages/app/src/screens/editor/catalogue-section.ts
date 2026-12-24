@@ -38,11 +38,22 @@ export interface CatalogueSection {
   node: HTMLElement;
   /** Draws the section again for the current search text. */
   update(): void;
+  /** The catalogue's own entry for an id; undefined until it is loaded, or without one. */
+  shipped(id: string): IngredientRecord | undefined;
 }
+
+/** The name an entry was found by, for beside the one shown. */
+export const altName = (name: string, lang: string): HTMLElement => {
+  const note = el('span', 'entry-alt', name);
+  note.lang = lang;
+  return note;
+};
 
 export const catalogueSection = (
   query: () => string,
   onPick: (ref: ComponentRef) => void,
+  /** Called once the entries are there: the list above can search with today's names then. */
+  onLoaded?: () => void,
 ): CatalogueSection => {
   const node = el('section', 'picker-catalogue');
   const body = el('div', 'picker-catalogue-body');
@@ -83,9 +94,7 @@ export const catalogueSection = (
     button.append(el('span', 'entry-name', shown));
     const alt = german !== undefined ? entry.name : other?.name;
     if (alt !== undefined && alt !== shown) {
-      const note = el('span', 'entry-alt', alt);
-      note.lang = german !== undefined ? 'en' : (other?.lang ?? 'en');
-      button.append(note);
+      button.append(altName(alt, german !== undefined ? 'en' : (other?.lang ?? 'en')));
     }
     if (about !== undefined) button.append(el('span', 'entry-meta', about));
     // A variant shows only what follows its parent's name; the full name is its accessible name.
@@ -164,7 +173,8 @@ export const catalogueSection = (
     byId = new Map((loaded ?? []).map((e) => [e.id, e]));
     state = loaded === undefined ? 'unavailable' : 'ready';
     update();
+    if (loaded !== undefined) onLoaded?.();
   });
   update();
-  return { node, update };
+  return { node, update, shipped: (id) => byId.get(id) };
 };
