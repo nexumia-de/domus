@@ -1,7 +1,7 @@
 ---
 type: Specification
 title: Ingredient catalogue
-description: The catalogue of basic ingredients shipped with the app, generated from USDA FoodData Central SR Legacy; why that dataset, the selection rule, how density and unit weight are derived, how the ingredient tree and the yields are built, where the German names (Wikidata, and the project's own translation for the rest) and USDA's food categories come from and by which rules, the file, and what the catalogue does not have.
+description: The catalogue of basic ingredients shipped with the app, generated from USDA FoodData Central SR Legacy; why that dataset, the selection rule, how density and unit weight are derived, how the ingredient tree and the yields are built, where the German names (Wikidata, and the project's own translation for the rest), the English aliases and USDA's food categories come from and by which rules, the file, and what the catalogue does not have.
 tags:
   [
     catalogue,
@@ -904,6 +904,43 @@ Order when everything changes: refresh the Wikidata snapshot, run `build.mjs`
 Prettier. When only the overlay changes: edit it, run
 `merge-own-names.mjs`, run the tests.
 
+### English aliases
+
+The catalogue's English is the USDA's. Everyday words it does not hold, most
+of them British ("minced beef", "courgettes", "prawns", "icing sugar",
+"cornflour"), found nothing until 2026-12-24
+([issue 251](https://github.com/nexumia-de/domus/issues/251)). They are a
+hand-kept overlay, `tools/catalogue/names-en-own.json`: an id maps to
+`{ aliases }`, the head names date and licence (AGPL-3.0-or-later), `notes`
+gives the reason where a word is not plainly the same food. Written by an AI
+model, a judgement. In the catalogue an entry of the overlay has `names.en`:
+its own English `name`, the aliases and the `source` "Own aliases of the
+project, 2026-12-24"; the envelope has `englishNamesDataset`.
+
+- **Only words that find nothing.** No name of any entry contains the word
+  before the overlay is merged; `test/catalogue-english-own.test.ts` checks
+  each. The plural is written ("Courgettes"), as it contains the singular.
+- **No claim of another food**, as for the [own translation](#own-translation).
+  Left out on purpose: double cream (fatter than the American heavy cream),
+  golden syrup, semi-skimmed milk, sultanas, cannellini beans, tomato purée
+  (the paste in Britain, a thinner product in America), and what the
+  catalogue does not have (mangetout, crab, tinned tomatoes).
+- **No word that puts its food before the one asked for.** "Morello cherries" is
+  left out: it listed the sour cherry before the mushroom for "morel".
+- **One food, one name on the screen.** An alias is only searched; the row
+  says "also called Minced beef" (`foundThrough`, `src/shared/names.ts`). The
+  common foods of "What I have" show the name every screen shows
+  (`displayName`), so the kitchen name of the ground beef became "Ground
+  beef" / "Rinderhackfleisch"; its fat stays in the catalogue's name, and
+  the two recipes that use it ask for beef that is not too lean.
+- **A copy in the notebook** keeps the names of the day it was taken; "What I
+  have" and "Cooking now" search it with today's aliases (`withEnglishNames`),
+  nothing is written.
+
+Merged by `tools/catalogue/english-names.mjs`, in the generator and in
+`node tools/catalogue/merge-own-names.mjs` (offline, after every edit of the
+overlay). Not verified: no cook read the words.
+
 ## Food category
 
 USDA's `foodCategory.description` of the SR Legacy JSON (for example "Dairy
@@ -981,7 +1018,7 @@ tests the grouping rule on a second excerpt (with `food-des-excerpt.txt`
 for the yields) and on synthetic names, the parents' numbers and ids, the
 yields, the input-order independence of the bytes, and runs the shipped
 file through `validateModel` (no `cycle`, no `unknown-parent`) and
-`buildTree`. `packages/app/test/catalogue-nutrition.test.ts` tests the nutrition rules on synthetic foods, the parents' agreement, that the fixture figures are the dataset's and the shipped file against the schema. `packages/app/test/catalogue-german-own.test.ts` tests the own names (every entry has one, they are marked, the overlay and the file agree, names stay apart, a search for "Zwiebel" finds the onion). `packages/app/test/catalogue-names.test.ts` tests the Wikidata German names: the NDB join,
+`buildTree`. `packages/app/test/catalogue-nutrition.test.ts` tests the nutrition rules on synthetic foods, the parents' agreement, that the fixture figures are the dataset's and the shipped file against the schema. `packages/app/test/catalogue-german-own.test.ts` tests the own names (every entry has one, they are marked, the overlay and the file agree, names stay apart, a search for "Zwiebel" finds the onion). `packages/app/test/catalogue-english-own.test.ts` tests the English aliases (the overlay and the file agree, each word finds nothing without it). `packages/app/test/catalogue-names.test.ts` tests the Wikidata German names: the NDB join,
 the tie, label and taxon rules on small excerpts, the parents' names and categories, the
 snapshot builder, that every shipped name cites an item of the committed snapshot with that
 label, and the bytes. The catalogue schema and its examples

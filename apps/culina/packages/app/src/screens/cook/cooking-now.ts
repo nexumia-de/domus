@@ -41,6 +41,7 @@ import { browserStore, readCookingList, writeCookingList } from '../../prefs';
 import type { IngredientRecord } from '../../records';
 import { hashFor } from '../../router';
 import { appLang } from '../../shared/locale';
+import { withEnglishNames } from '../../shared/names';
 import { el } from '../../shell/el';
 import { becomeSection } from './cooking-become';
 import { saver } from './cooking-save';
@@ -95,6 +96,10 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
 
   const recordOf = (id: string): IngredientRecord | undefined =>
     getIngredient(id) ?? catalogue.get(id);
+  const searchedRecord = (id: string): IngredientRecord | undefined => {
+    const own = getIngredient(id);
+    return own === undefined ? catalogue.get(id) : withEnglishNames(own, catalogue.get(id));
+  };
   const names: PairingNames = {
     parentOf: (id) => recordOf(id)?.parentId,
     nameOf: (id) => ingredientLabel(id, appLang),
@@ -182,7 +187,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     const lines = panLines();
     const searching = query.trim() !== '';
     const { rows, grouped } = listedRows(ranking, query, {
-      recordOf,
+      recordOf: searchedRecord,
       loaded,
       parentOf: names.parentOf,
       isOwn: (id) => !catalogue.has(id),
