@@ -4,7 +4,12 @@
 // What this does not prove: the shared database is the host's memory store (not IndexedDB), the
 // clock is injected, and no cycle against a storage runs here (stock-sync.test.ts does that).
 import { stockExpiry, validateModel } from '@culina/engine';
-import { createMemoryStore, ensureSpace, localChange } from '@nexumia-de/hospes';
+import {
+  createMemoryStore,
+  ensureSpace,
+  localChange,
+  type Store as SharedStore,
+} from '@nexumia-de/hospes';
 import { describe, expect, test } from 'vitest';
 import {
   addStockItem,
@@ -35,6 +40,19 @@ import { liveStock, memoryPrefs, startWithStock } from './stock-helpers';
 const CARROT = { kind: 'ingredient', id: 'carrot' } as const;
 const usedId = (): string => must(stockSpaces().used).id;
 
+/** Writes the carrot's record as another device's notebook would. */
+const putCarrot = (shared: SharedStore, value: unknown) =>
+  localChange(
+    shared,
+    usedId(),
+    'stock',
+    () => '2026-11-18T07:00:00.000Z',
+    () => ({ put: [{ key: 'carrot', value }] }),
+  );
+
+/** What the Undo of a tick that wrote needs. */
+const undoOf = (done: Awaited<ReturnType<typeof tick>>) => must(done.ok ? done.undo : undefined);
+
 const lookup = {
   name: (ref: { kind: string; id: string }) => stockName({ ref: ref as never }),
   shelfLife: () => [],
@@ -59,6 +77,25 @@ describe('ticking and unticking', () => {
     await tick(CARROT);
     expect(listStock()).toHaveLength(1);
     expect(await liveStock(shared, usedId())).toEqual({ carrot: { present: true, always: true } });
+  });
+
+  test('a tick of a thing that is there with details writes nothing and has no Undo (issue 250)', async () => {
+    const { shared } = await startWithStock();
+    // Another device put it there: always there, in the fridge.
+    const theirs = { present: true, always: true, storage: 'fridge', 'x-emptio': { shop: 'M' } };
+    await putCarrot(shared, theirs);
+    expect(await tick(CARROT)).toEqual({ ok: true, undo: undefined });
+    expect(await liveStock(shared, usedId())).toEqual({ carrot: theirs });
+  });
+
+  test('Undo of a tick puts a staple that was out back as it was: out, and still a staple', async () => {
+    const { shared } = await startWithStock();
+    const out = { present: false, always: true, goneAt: '2026-11-17T18:00:00.000Z' };
+    await putCarrot(shared, out);
+    const done = await tick(CARROT);
+    expect(await liveStock(shared, usedId())).toEqual({ carrot: { present: true, always: true } });
+    expect(await restoreStock(undoOf(done))).toEqual({ ok: true });
+    expect(await liveStock(shared, usedId())).toEqual({ carrot: out });
   });
 
   test('a component is kept under its family id, whichever version was ticked', async () => {
@@ -270,18 +307,17 @@ describe('which space is used', () => {
     const cabin = { id: 'c'.repeat(32), secret: 's', name: 'Cabin', storage: { type: 'device' } };
     await shared.putSpace(cabin as never);
     await chooseStockSpace(home);
-    const done = await tick(CARROT);
-    if (!done.ok) throw new Error('tick');
+    const undo = undoOf(await tick(CARROT));
     await chooseStockSpace(cabin.id);
     // The other space has the thing too: a wrong Undo would take it away there.
     await tick(CARROT);
-    expect((await untick(CARROT, done.spaceId)).ok).toBe(true);
+    expect(await restoreStock(undo)).toEqual({ ok: true });
     expect(await liveStock(shared, cabin.id)).toEqual({ carrot: { present: true } });
     expect(await liveStock(shared, home)).toEqual({ carrot: { present: false } });
     // The space is gone from the device: said, and nothing is written anywhere else.
     await shared.removeSpace(home);
     await state.stockSpace?.load();
-    expect(await untick(CARROT, done.spaceId)).toMatchObject({
+    expect(await restoreStock(undo)).toMatchObject({
       ok: false,
       error: { code: 'unavailable' },
     });

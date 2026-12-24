@@ -1,0 +1,3 @@
+- **Fix** ([issue 250](https://github.com/nexumia-de/domus/issues/250)): picking a thing from the catalogue (Stock → Add) that another device has put in stock already offers no Undo; before, that Undo took the thing out for the whole household, with its amount, dates, place and "always there". `tick` gives back what its Undo needs, or nothing when it wrote nothing ([stock orderings](../stock-orderings.md)).
+- **Also**: Undo of such a pick puts the record back as it was before (`restoreStock`) instead of unticking it, so a staple that was out stays a staple. `untick` no longer takes a space.
+- Tests: `test/stock-notebook.test.ts`, `e2e/stock-already.mjs` (new, run by `e2e/stock.mjs`); both fail on 6c79ba5b. Not proved: two real devices, a storage.
