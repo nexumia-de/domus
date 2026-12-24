@@ -2,6 +2,7 @@
 // (packages/linux) shows the same drinks, stock and balance with the same engine,
 // seed and sync. Nothing here touches the DOM.
 export { parseSeed } from './store/seed';
+export { seedInGerman } from './de/seed';
 export type { Seed, Vocabulary as SeedVocabulary } from './store/seed';
 export { buildModel } from './screens/browse/model';
 export type { BrowseModel, Drink, ModelInput } from './screens/browse/model';

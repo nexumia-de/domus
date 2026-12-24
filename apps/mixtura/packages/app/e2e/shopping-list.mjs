@@ -24,6 +24,8 @@ mkdirSync(OUT, { recursive: true });
 const WORDS = {
   en: {
     home: 'Home',
+    lime: 'Lime juice',
+    water: 'Water',
     put: 'Put on the shopping list',
     two: 'Put 2 on the shopping list',
     undo: 'Undo',
@@ -36,6 +38,8 @@ const WORDS = {
   },
   de: {
     home: 'Zuhause',
+    lime: 'Limettensaft',
+    water: 'Wasser',
     put: 'Auf die Einkaufsliste',
     two: '2 auf die Einkaufsliste',
     undo: 'Rückgängig',
@@ -131,7 +135,7 @@ const walk = async (lang) => {
     { replace: true },
   );
   await open('#/stock/buy-next');
-  const water = page.locator('.buy-item').filter({ has: page.getByText('Water', { exact: true }) });
+  const water = page.locator('.buy-item').filter({ has: page.getByText(w.water, { exact: true }) });
   await water.waitFor();
   expect(
     (await water.locator('.buy-actions button').count()) === 1,
@@ -156,7 +160,7 @@ const walk = async (lang) => {
   // Lime juice from the Daiquiri first; the Mojito then joins that entry and adds the rest.
   await seedStock(page, ['light-rum', 'simple-syrup'], { replace: true });
   await open('#/drinks/daiquiri');
-  await page.getByRole('button', { name: `${w.put}: Lime juice` }).click();
+  await page.getByRole('button', { name: `${w.put}: ${w.lime}` }).click();
   await says(w.one);
   await seedStock(page, ['light-rum'], { replace: true });
   await open('#/drinks/mojito');
@@ -165,7 +169,7 @@ const walk = async (lang) => {
   await offer.click();
   await says(w.joined(lacks.length));
   const list = await readList(page);
-  const lime = list.find((e) => e.name === 'Lime juice');
+  const lime = list.find((e) => e.name === w.lime);
   expect(
     lacks.length > 1 &&
       list
@@ -179,9 +183,9 @@ const walk = async (lang) => {
     `${lang}: the lime juice is for both drinks`,
   );
   await undo();
-  await says(w.mixed(lacks.filter((n) => n !== 'Lime juice').join('; '), 'Lime juice'));
+  await says(w.mixed(lacks.filter((n) => n !== w.lime).join('; '), w.lime));
   expect(
-    (await readList(page)).map((e) => `${e.name} ${e.origins.length}`).join() === 'Lime juice 1',
+    (await readList(page)).map((e) => `${e.name} ${e.origins.length}`).join() === `${w.lime} 1`,
     `${lang}: Undo leaves the lime juice of the Daiquiri`,
   );
 

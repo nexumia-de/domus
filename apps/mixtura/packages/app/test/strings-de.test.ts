@@ -5,7 +5,14 @@ import { describe, expect, test } from 'vitest';
 import { assembleSeed } from '../seed-assemble.mjs';
 import { batchStringsDe } from '../src/de/strings-batches';
 import { editorStringsDe } from '../src/de/strings-editor';
-import { glassesDe, methodsDe, ratioSourceDe, templatesDe } from '../src/de/strings-seed';
+import ingredientsDe from '../src/de/ingredients.json';
+import {
+  glassesDe,
+  methodsDe,
+  ratioSourceDe,
+  specNotesDe,
+  templatesDe,
+} from '../src/de/strings-seed';
 import { seedInGerman } from '../src/de/seed';
 import { shareStringsDe } from '../src/de/strings-share';
 import { shelfStringsDe } from '../src/de/strings-shelf';
@@ -165,7 +172,27 @@ describe('the built-in data in German', () => {
     }
   });
 
-  test('changes words only: ids, numbers, drinks and ingredients stay', () => {
+  test('every ingredient has a German name or is listed as the same in both, never both', () => {
+    const names: Record<string, string> = ingredientsDe.names;
+    const listed = [...Object.keys(names), ...ingredientsDe.same].sort();
+    expect(listed).toEqual(seed.ingredients.map((i) => i.id).sort());
+    for (const { id, name } of seed.ingredients) {
+      if (id in names) expect(names[id]?.trim(), id).toBeTruthy();
+      expect(names[id], `${id} belongs into "same"`).not.toBe(name);
+    }
+  });
+
+  test('no two ingredients have the same German name', () => {
+    const names = german.ingredients.map((i) => i.name.toLowerCase());
+    expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
+  });
+
+  test('every built-in drink with notes has them in German', () => {
+    const noted = seed.specs.filter((s) => s['notes']).map((s) => s.id);
+    expect(Object.keys(specNotesDe).sort()).toEqual(noted.sort());
+  });
+
+  test('changes words only: ids, numbers and the names of drinks stay', () => {
     const bare = (templates: readonly object[]): unknown =>
       JSON.parse(
         JSON.stringify(templates, (key, value: unknown) =>
@@ -173,8 +200,17 @@ describe('the built-in data in German', () => {
         ),
       );
     expect(bare(german.templates)).toEqual(bare(seed.templates));
-    expect(german.specs).toBe(seed.specs);
-    expect(german.ingredients).toBe(seed.ingredients);
+    const without = (list: readonly object[], keys: string[]): object[] =>
+      list.map((item) =>
+        Object.fromEntries(Object.entries(item).filter(([k]) => !keys.includes(k))),
+      );
+    expect(without(german.specs, ['notes'])).toEqual(without(seed.specs, ['notes']));
+    expect(without(german.ingredients, ['name', 'nameEn'])).toEqual(
+      without(seed.ingredients, ['name']),
+    );
+    expect(german.ingredients.map((i) => i['nameEn' as 'name'] ?? i.name)).toEqual(
+      seed.ingredients.map((i) => i.name),
+    );
     expect(german.seedVersion).toBe(seed.seedVersion);
   });
 

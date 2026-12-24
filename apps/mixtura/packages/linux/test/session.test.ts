@@ -4,7 +4,13 @@
 // writes it. Proves the logic; does not prove GJS or the screens.
 import { expect, test } from 'vitest';
 import { createMemoryStore } from '@nexumia-de/hospes';
-import { STOCK_COLLECTION } from '@mixtura/app/core';
+import {
+  STOCK_COLLECTION,
+  buildStockTree,
+  drinkCounts,
+  matchesSearch,
+  viewRows,
+} from '@mixtura/app/core';
 import { assembleSeed } from '@mixtura/app/seed-assemble.mjs';
 import { PREFS, createSession, type SessionOptions } from '../src/session';
 
@@ -20,6 +26,7 @@ function make(extra: Partial<SessionOptions> = {}) {
   const session = createSession({
     store,
     seed,
+    lang: 'en',
     now: () => new Date(Date.UTC(2026, 10, 21, 9, 0, tick++)).toISOString(),
     prefs: {
       get: (key) => kept.get(key) ?? null,
@@ -143,6 +150,25 @@ test('damaged built-in data says so and still lets the app run', async () => {
   expect(session.model()).toBeNull();
   expect(session.state().phase).toBe('no-seed');
   session.stop();
+});
+
+test('on a German device the built-in words are German, ids and drink names are not changed', () => {
+  const english = make().session.model();
+  const german = make({ lang: 'de' }).session.model();
+  if (!english || !german) throw new Error('the built-in data did not load');
+  expect(english.ingredientName('lime-juice')).toBe('Lime juice');
+  expect(german.ingredientName('lime-juice')).toBe('Limettensaft');
+  expect(german.vocabulary.methods.find((m) => m.id === 'shake')?.name).toBe('Schütteln');
+  expect(german.vocabulary.glasses.find((g) => g.id === 'wine')?.name).toBe('Weinglas');
+  expect(german.drinks.map((d) => [d.spec.id, d.spec.name, d.spec.lines])).toEqual(
+    english.drinks.map((d) => [d.spec.id, d.spec.name, d.spec.lines]),
+  );
+  const roots = buildStockTree(german.tree, new Map(), drinkCounts(german), 'Sonstiges');
+  for (const q of ['Limettensaft', 'lime juice']) {
+    const { matches } = viewRows(roots, { q, show: 'all', expanded: new Set() });
+    expect(matches[0]?.id, q).toBe('lime-juice');
+    expect(german.drinks.filter((d) => matchesSearch(d, q)).length, q).toBeGreaterThan(50);
+  }
 });
 
 test('a storage the app cannot use never breaks marking', async () => {

@@ -209,8 +209,10 @@ Everything else the user did is already saved when it happens.
   reloads the app. German covers every text of the app, the methods,
   glasses and the notes of the built-in templates, unit words
   ([units](units.md#german-words)), the decimal comma and dates
-  (17.11.2026). The names of drinks and ingredients are as in the data
-  (English), and so are the notes of built-in drinks. What a person
+  (17.11.2026), the names of the built-in ingredients
+  ([German names](seed-data.md#german-names)) and the notes of the built-in
+  example drinks. Names of drinks are as in the data. A search finds an
+  ingredient by its German and its English name. What a person
   wrote is never translated. Amounts follow the unit setting; both
   languages' unit words are read in either.
 

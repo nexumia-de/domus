@@ -2,6 +2,7 @@
 // sits in it; the swap sheet and the editor's picker share this.
 
 import { ancestors } from '@mixtura/engine';
+import { englishName } from '../browse/english-name';
 import { searchBy, searchWords } from '../browse/search';
 import type { BrowseModel } from '../browse/model';
 
@@ -17,5 +18,8 @@ export function pathOf(model: BrowseModel, id: string): string {
  */
 export function searchIngredients(model: BrowseModel, query: string): readonly string[] {
   if (searchWords(query).length === 0) return [];
-  return searchBy(model.tree.ids, query, (id) => ({ name: model.ingredientName(id) ?? id }));
+  return searchBy(model.tree.ids, query, (id) => ({
+    name: model.ingredientName(id) ?? id,
+    nameEn: englishName(model.tree.byId.get(id)),
+  }));
 }

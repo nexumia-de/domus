@@ -23,6 +23,8 @@ export const searchWords = (q: string): string[] => searchText(q).split(' ').fil
 
 export interface Searched {
   name: string;
+  /** A second name that counts like the first: the English one of an ingredient shown in German. */
+  nameEn?: string | undefined;
   /** What else finds the item, after every hit by name: ingredients and tags, or its groups. */
   other?: string;
 }
@@ -39,14 +41,21 @@ export function inName(words: readonly string[], name: string): boolean {
  * the name or the other text. Undefined: no match.
  */
 function rankOf(words: readonly string[], item: Searched): number | undefined {
-  const name = searchText(item.name);
+  const names = [item.name, item.nameEn ?? ''].map(searchText).filter(Boolean);
+  const best = Math.min(...names.map((name) => rankOfName(words, name)));
+  if (best < NOT_BY_NAME) return best;
+  const all = [...names, searchText(item.other ?? '')].join(' ');
+  return words.every((w) => all.includes(w)) ? NOT_BY_NAME : undefined;
+}
+
+const NOT_BY_NAME = 4;
+
+function rankOfName(words: readonly string[], name: string): number {
   const query = words.join(' ');
   if (name === query) return 0;
   if (name.startsWith(query)) return 1;
   if (words.every((w) => ` ${name}`.includes(` ${w}`))) return 2;
-  if (words.every((w) => name.includes(w))) return 3;
-  const all = `${name} ${searchText(item.other ?? '')}`;
-  return words.every((w) => all.includes(w)) ? 4 : undefined;
+  return words.every((w) => name.includes(w)) ? 3 : NOT_BY_NAME;
 }
 
 const byName = new Intl.Collator('en', { sensitivity: 'base' });

@@ -544,7 +544,12 @@ the swap sheet and the native app's Drinks and Bottles use it.
 5. Found by something else: a drink by its ingredients and tags, a stock
    entry by the name of a group it is in.
 
-Within a rank by name. What does not matter (`searchText`): case, accents,
+An ingredient shown in German counts by its German or its English name,
+whichever fits better; so "lime juice" and "Limettensaft" both list the lime
+juice first, a drink is found by either name of its ingredients, and a group
+by either of its own ([German names](seed-data.md#german-names)).
+
+Within a rank by the name shown. What does not matter (`searchText`): case, accents, "ß" for "ss",
 punctuation with hyphens ("old-fashioned"), apostrophes of either shape
 ("bees knees", "bee's knees" for Bee’s Knees); "&" is "and", "№" is "no". A
 query without a letter or digit is no search. The chosen sort applies only

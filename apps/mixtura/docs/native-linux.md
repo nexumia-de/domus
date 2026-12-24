@@ -57,8 +57,11 @@ app, Culina and Emptio read.
 
 One `AdwNavigationView` in one window; every page opened from another is
 pushed, so swiping back works. Texts are English and German (the device's
-language); the drinks' and ingredients' names are the built-in data's own
-(English).
+language), and so are the built-in ingredients, methods and glasses and the
+amounts: `seedInGerman` and `amountText` of `@mixtura/app/core`, the web
+app's own ([German names](seed-data.md#german-names)). The amounts read the
+language when the module loads, so `main.ts` imports
+`@nexumia-de/gjs/language` first. Names of drinks are the data's own.
 
 - **Drinks**: every drink by name, with a search and a button that shows
   only what the bottles at hand allow, in three groups (can make, with a
