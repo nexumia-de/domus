@@ -49,6 +49,7 @@ import { showToast } from '../../shell/toast';
 import { ADD_STAGE_TABLE } from '../../stage/table';
 import { stageText } from '../../stage/view';
 import { strings } from '../../strings';
+import { drawKeepingFocus, keepFocusAs } from '../editor/form-bits';
 import { storeText } from '../editor/store-text';
 import { tasteNeeds } from '../editor/taste-needs';
 import { tick } from '../dish-filter';
@@ -145,9 +146,9 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     writeCookingList(browserStore(), { oneList });
     shown = freshCounts();
     drawResults();
-    // The list was put in anew with the tick in it.
-    oneListTick.querySelector('input')?.focus();
   });
+  const oneListInput = oneListTick.querySelector('input');
+  if (oneListInput !== null) keepFocusAs(oneListInput, 'one-list');
   const oneListRow = el('div', 'tick-choices cooking-one-list');
   oneListRow.append(oneListTick);
 
@@ -169,10 +170,15 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     if (cooking || id === undefined || ids.length > 1 || getIngredient(id) === undefined) return [];
     const link = el('a', 'btn quiet cooking-mine-with', t.mineWith(names.nameOf(id)));
     link.href = hashFor('cook', id, 'with');
+    keepFocusAs(link, 'mine-with');
     return [link];
   };
 
-  const drawResults = (): void => {
+  // Every draw puts controls in anew: the one that had the focus has it afterwards (issue 283).
+  const drawResults = (): void => drawKeepingFocus(section, putResults);
+  const redraw = (): void => drawKeepingFocus(section, putAll);
+
+  const putResults = (): void => {
     const lines = panLines();
     const searching = query.trim() !== '';
     const { rows, grouped } = listedRows(ranking, query, {
@@ -214,7 +220,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
       nodes.push(el('p', 'muted cooking-none', t.noMatch));
     if (searching && rows.length > count)
       nodes.push(
-        moreButton(Math.min(PAGE, rows.length - count), () => {
+        moreButton(Math.min(PAGE, rows.length - count), 'found', () => {
           count += PAGE;
           drawResults();
         }),
@@ -236,7 +242,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     );
   };
 
-  const redraw = (): void => {
+  const putAll = (): void => {
     ranking = rankPan(panLines(), offered.records, loaded, names, AFFINITIES);
     const lines = panLines();
     const ticked = lines.map((line) => line.ingredient);
@@ -247,7 +253,7 @@ export const cookingNowScreen = (phase: Phase): HTMLElement => {
     needs.refresh();
     // In the order the chips show, so "uses: …" names them in that order too.
     become.refresh(inPan);
-    drawResults();
+    putResults();
   };
 
   const ensurePairings = (): void => {

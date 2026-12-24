@@ -5,25 +5,11 @@
 // away instead ticks nothing and the answer is drawn too. The answers are held by the test: a real
 // slow connection and a real phone are not proved here.
 import { check, until, watch } from './harness.mjs';
+import { holdSlices } from './late-answers.mjs';
 
 const LOADING = 'Loading the flavour data…';
 const CHICKEN = 'fdc-group-chicken';
 const CAULIFLOWER = 'fdc-169986';
-
-/** Holds what the page asks for with `setTimeout(…, 0)` (the slices of "What it can become") while `heldSlices` is set. */
-const holdSlices = () => {
-  const later = window.setTimeout.bind(window);
-  window.heldSlices = undefined;
-  window.setTimeout = (run, ms, ...rest) =>
-    ms === 0 && window.heldSlices !== undefined
-      ? window.heldSlices.push(run)
-      : later(run, ms, ...rest);
-  window.releaseSlices = () => {
-    // Every slice to the last one, at once: on a busy machine they outlast any fixed wait.
-    for (const run of window.heldSlices) run();
-    window.heldSlices = undefined;
-  };
-};
 
 /** The line that stands above the list until the pairings are drawn. */
 const loading = (page) => page.locator('.cooking-results').getByText(LOADING);

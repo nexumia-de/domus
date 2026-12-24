@@ -10,6 +10,7 @@ import type { PanDish } from '../../dishes/pan-dishes';
 import { applyFillings } from '../../dishes/without-shopping';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
+import { keepFocusAs } from '../editor/form-bits';
 import { becomeSteps } from './can-become';
 
 /** The least ticked ingredients for the section: one, since it took in "Start from one ingredient" (issue 228). */
@@ -37,6 +38,7 @@ const row = (dish: PanDish, nameOf: (id: string) => string, one: boolean): HTMLE
   const item = el('li');
   const a = el('a', 'entry-row row-link become-row');
   a.href = dish.entry.href;
+  keepFocusAs(a, `dish-${dish.entry.id}`);
   a.append(el('span', 'entry-name', dish.entry.name));
   if (!one) a.append(el('span', 'entry-meta', t.becomeUses(dish.uses.map(nameOf).join(', '))));
   const lacks = lacksLine(dish);

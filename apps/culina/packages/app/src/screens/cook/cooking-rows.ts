@@ -11,6 +11,7 @@ import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
 import type { IngredientRecord } from '../../records';
 import { strings } from '../../strings';
+import { focusStillIn, keepFocusAs } from '../editor/form-bits';
 import { fold } from '../fold';
 
 const t = strings.cooking;
@@ -30,6 +31,7 @@ const rowItem = (row: CookingRow, on: RowHandlers, fit: boolean): HTMLElement =>
   button.type = 'button';
   button.dataset['id'] = row.ingredient;
   button.dataset['band'] = row.band;
+  keepFocusAs(button, `row-${row.ingredient}`);
   const head = el('span', 'cook-head');
   head.append(el('span', 'sr-only', `${on.words.addLead} `), el('span', 'entry-name', row.name));
   if (row.alias !== undefined)
@@ -65,11 +67,27 @@ const list = (rows: readonly CookingRow[], on: RowHandlers, fit = false): HTMLEl
   return ul;
 };
 
-/** "Show 40 more" under a list. */
-export const moreButton = (n: number, onMore: () => void): HTMLButtonElement => {
+const lastIn = (ul: Element | null): string | undefined =>
+  ul?.querySelector<HTMLElement>('li:last-child .cooking-row')?.dataset['id'];
+
+/**
+ * "Show 40 more" under a list. The focus stays on it over the redraw (`key` tells the lists apart);
+ * when nothing more is left to show, it goes to the first row that was added.
+ */
+export const moreButton = (n: number, key: string, onMore: () => void): HTMLButtonElement => {
   const more = el('button', 'btn quiet cooking-more', t.more(n));
   more.type = 'button';
-  more.addEventListener('click', onMore);
+  keepFocusAs(more, `more-${key}`);
+  more.addEventListener('click', () => {
+    const last = document.activeElement === more ? lastIn(more.previousElementSibling) : undefined;
+    onMore();
+    if (last === undefined || !focusStillIn(null)) return;
+    document
+      .querySelector(`.cooking-row[data-id="${last}"]`)
+      ?.closest('li')
+      ?.nextElementSibling?.querySelector('button')
+      ?.focus({ preventScroll: true });
+  });
   return more;
 };
 
@@ -102,7 +120,9 @@ export const rankedNodes = (rows: readonly CookingRow[], on: ListOptions): HTMLE
     items.setAttribute('aria-label', heading);
     const nodes = [items];
     if (own.length > count) {
-      const more = moreButton(Math.min(SECTION_MORE, own.length - count), () => on.onMore(part));
+      const more = moreButton(Math.min(SECTION_MORE, own.length - count), part, () =>
+        on.onMore(part),
+      );
       more.dataset['section'] = part;
       nodes.push(more);
     }
@@ -111,6 +131,7 @@ export const rankedNodes = (rows: readonly CookingRow[], on: ListOptions): HTMLE
       on.onFold(part, open),
     );
     group.element.dataset['part'] = part;
+    keepFocusAs(group.summary, `group-${part}`);
     group.setChoices(t.groupCount(own.length));
     group.body.append(...nodes);
     return [group.element];
