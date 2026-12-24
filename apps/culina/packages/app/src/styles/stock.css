@@ -67,9 +67,16 @@
   color: var(--accent);
 }
 
-.stock-tick .entry-name {
+.stock-tick .entry-name,
+.stock-names {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* The name another one was found by stands under it: beside it both would break inside a word. */
+.stock-names {
+  display: flex;
+  flex-direction: column;
 }
 
 /* A pressed toggle shows a check mark and a bar as well as colour. */

@@ -224,6 +224,7 @@ const build = (
     ...listIngredients().map((i) => ({
       ref: { kind: 'ingredient' as const, id: i.id },
       name: displayName(i, appLang),
+      record: i,
     })),
   ];
 

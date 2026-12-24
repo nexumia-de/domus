@@ -1061,7 +1061,16 @@ note of an existing line are kept as they are.
   components, for a sub-component line); an ingredient is created on the
   spot with a name, an optional role, an optional yield (percent of the
   purchased weight) and an optional shelf life, all with the source `user`.
-  Nothing is looked up outside the device.
+  Nothing is looked up outside the device. An ingredient is found by every
+  name it has (`searchNotebook`, `src/shared/notebook-search.ts`): what was
+  picked as "courgette" is found by that word again, and the row says
+  "Zucchini" with "Courgettes" below it, marked with its `lang`. Rows whose
+  shown name has the text come first. A copy taken earlier is searched with
+  the catalogue's [English aliases](ingredient-catalogue.md#english-aliases) of
+  today, from the moment the catalogue is loaded; nothing is written. Until
+  2026-12-24 only the shown name was searched, and the picker offered to
+  create the food a second time (issue 305). **Test:**
+  `test/notebook-search.test.ts`, `e2e/catalogue-again.mjs`.
 - **From the catalogue.** In the ingredient picker (a component line, a
   dish slot) a section "From the catalogue" sits below the user's own
   entries and the search text filters it too. With no text it says how many
@@ -2209,7 +2218,9 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
 ([decision](decisions/stock-in-spaces.md)).
 
 - **Tick what you have** (`#/stock/add`). A list to tick from: the
-  notebook's ingredients and components by name, then the catalogue by
+  notebook's ingredients and components by name (the search finds an
+  ingredient by its other names too, as in the
+  [picker](#ingredient-picker)), then the catalogue by
   search (the picker's catalogue section; choosing copies the entry and
   its parents into the notebook and ticks it, with a toast and Undo; a thing
   another device has put in stock already is left as it is, and the toast

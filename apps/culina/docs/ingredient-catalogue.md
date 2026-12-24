@@ -934,8 +934,8 @@ project, 2026-12-24"; the envelope has `englishNamesDataset`.
   beef" / "Rinderhackfleisch"; its fat stays in the catalogue's name, and
   the two recipes that use it ask for beef that is not too lean.
 - **A copy in the notebook** keeps the names of the day it was taken; "What I
-  have" and "Cooking now" search it with today's aliases (`withEnglishNames`),
-  nothing is written.
+  have", "Cooking now", the ingredient picker and the stock's quick entry search
+  it with today's aliases (`withEnglishNames`), nothing is written.
 
 Merged by `tools/catalogue/english-names.mjs`, in the generator and in
 `node tools/catalogue/merge-own-names.mjs` (offline, after every edit of the
