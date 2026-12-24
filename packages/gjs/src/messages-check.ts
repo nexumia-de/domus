@@ -8,7 +8,8 @@
 // middles of the visible fields, apply buttons and buttons in the window. `app.paste-link` puts
 // an invitation without access into the join group's first field, `app.long-toast` says a text of
 // two sentences with an Undo in the window's toast, which says a short one, `app.long-word` one
-// whose first word is longer than a line.
+// whose first word is longer than a line, `app.next-toast` the next of some texts of about one
+// line, each a little longer than the one before.
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -182,11 +183,34 @@ app.connect('activate', () => {
   action('preferences', () => dialog.present(window));
   const [long, undo, short] =
     GLib.getenv('LANGUAGE') === 'de'
-      ? ['3 auf die Einkaufsliste gesetzt. 2 standen schon darauf.', 'Zurück', 'Erledigt']
+      ? ['3 auf die Einkaufsliste gesetzt. 2 standen schon darauf.', 'Rückgängig', 'Erledigt']
       : ['Put 3 on the shopping list. 2 were on it already.', 'Undo', 'Done'];
   action('long-toast', () => toasts.toast(long, { label: undo, run: () => toasts.toast(short) }));
   action('long-word', () =>
     toasts.toast('Sonnenblumenkernbrotbackmischung: 1', { label: undo, run: () => undefined }),
+  );
+  const lengths =
+    GLib.getenv('LANGUAGE') === 'de'
+      ? [
+          'Milch entfernt',
+          'Tomaten entfernt',
+          '1 Markierung entfernt',
+          '14 Markierungen entfernt',
+          'Passierte Tomaten entfernt',
+          'Kichererbsen im Glas entfernt',
+          'Getrocknete Tomaten in Olivenöl entfernt',
+        ]
+      : [
+          'Cleared 1 mark',
+          'Removed oat drink',
+          'Removed tinned tomatoes',
+          'Removed chickpeas in a jar',
+          'Removed sun-dried tomatoes',
+          'Removed sun-dried tomatoes in oil',
+          'Removed sun-dried tomatoes in a jar of olive oil',
+        ];
+  action('next-toast', () =>
+    toasts.toast(lengths.shift() ?? short, { label: undo, run: () => undefined }),
   );
   action('paste-link', () => {
     walk(window, (w) => {
