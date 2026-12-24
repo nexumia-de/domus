@@ -2212,7 +2212,8 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   search (the picker's catalogue section; choosing copies the entry and
   its parents into the notebook and ticks it, with a toast and Undo; a thing
   another device has put in stock already is left as it is, and the toast
-  says it is in stock without an Undo, issue 250, `e2e/stock-already.mjs`).
+  says it is in stock without an Undo, issue 250, `e2e/stock-already.mjs`;
+  a quick double tap on a catalogue entry is one pick).
   Many ticks in a row without leaving the screen; each is saved at once and
   stores nothing but `present: true` under the key of the thing. Ticking
   again unticks (`present: false`, the record stays), with the toast and

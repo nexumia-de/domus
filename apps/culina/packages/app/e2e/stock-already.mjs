@@ -1,7 +1,7 @@
 // Another device put a thing in the shared stock that this notebook does not know (issue 250), so
 // Stock -> Add offers it "From the catalogue" only. Picking one that is there writes nothing and
-// offers no Undo; picking a staple that is out brings it back, and Undo puts it back as it was. Run
-// by stock.mjs. Not proved here: a second device or a storage; the record is put into the shared
+// offers no Undo; picking a staple that is out brings it back, and Undo puts it back as it was. A
+// quick double tap on an entry is one pick, so its Undo stays. Run by stock.mjs. Not proved here: a second device or a storage; the record is put into the shared
 // database as a sync would leave it.
 import { check, until, watch } from './harness.mjs';
 import { layout } from './editor-helpers.mjs';
@@ -13,8 +13,11 @@ const EGG = rowNamed('Egg, whole, fresh');
 const label = '360px stock of others';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/** A notebook without the egg, the egg's record as another device wrote it, and the pick of it. */
-const pickEgg = async (browser, origin, record) => {
+/**
+ * A notebook without the egg, the egg's record as another device wrote it (undefined: none), and
+ * the pick of it by one tap or a double one.
+ */
+const pickEgg = async (browser, origin, record, double = false) => {
   const context = await browser.newContext({ viewport: { width: 360, height: 720 } });
   const problems = watch(context, origin);
   const page = await context.newPage();
@@ -26,14 +29,14 @@ const pickEgg = async (browser, origin, record) => {
     await page.getByRole('heading', { level: 1 }).waitFor();
   };
   await open('stock');
-  await putStock(page, { [EGG.id]: record });
+  if (record !== undefined) await putStock(page, { [EGG.id]: record });
   await open('stock/add');
   await page.getByLabel('Search your notebook to tick').fill(EGG.name);
-  await page
+  const entry = page
     .locator('.stock-add .picker-catalogue')
     .getByRole('button', { name: new RegExp(`^${EGG.name} by `) })
-    .first()
-    .click();
+    .first();
+  await (double ? entry.dblclick() : entry.click());
   await page.locator('.fr-toast-text', { hasText: /is in stock\.$/ }).waitFor();
   return {
     page,
@@ -81,7 +84,23 @@ const out = async (browser, origin) => {
   return close();
 };
 
+const twice = async (browser, origin) => {
+  const { page, undo, stored, close } = await pickEgg(browser, origin, undefined, true);
+  // Time for a second pick, if there were one, to put its own toast in place of the first.
+  await page.waitForTimeout(500);
+  const offered = await undo.count();
+  if (offered > 0) await undo.click();
+  const now =
+    offered > 0 ? await until('out after Undo', stored, (r) => !r.present) : await stored();
+  check(
+    offered === 1 && same(now, { present: false }),
+    `${label}: a double tap on an entry is one pick, its Undo takes it back (${offered} offered, ${JSON.stringify(now)})`,
+  );
+  return close();
+};
+
 export const stockAlready = async (browser, origin) => [
   ...(await there(browser, origin)),
   ...(await out(browser, origin)),
+  ...(await twice(browser, origin)),
 ];
