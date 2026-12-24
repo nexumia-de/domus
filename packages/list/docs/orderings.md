@@ -26,7 +26,8 @@ the page of a shipped dish since 2026-11-24). The tests are in `apps/culina/pack
 and named as 'name'.
 
 Mixtura is the third writer since 2026-12-23
-(`apps/mixtura/packages/app/src/shopping/put-on-list.ts`), with the same
+(`apps/mixtura/packages/app/src/shopping/list-writer.ts`, used by its web
+and its native app), with the same
 decisions (`handOverEdit`, `undoHandOverEdit`). The rows on Culina's
 write and Undo hold for it; its own are after the table.
 
@@ -95,6 +96,7 @@ devices.
 | Another space is chosen before Undo                                   | Undo goes to the space written                                                                              | 'two spaces: the list of the space new stock goes to, named; Undo stays with the space written'                                                                                                |
 | The store refuses the write, or Undo                                  | Nothing is written and that is said; a refused Undo is offered again                                        | 'a list that cannot be written: nothing is put on it, and that is said'                                                                                                                        |
 | The entry has to leave the device without Emptio open                 | Each write asks for a cycle of its space, and `list` is among the collections of Mixtura's loops            | the request: 'what a drink lacks lands on the list as entries Emptio reads, and Undo takes it off'; the loops with a storage: not pinned for Mixtura (the host's tests and Culina's row above) |
+| The same in the native app                                            | The same: its loop has `list` and `list-categories` beside `stock`, and a hand-over asks for a cycle        | 'a hand-over leaves the device by itself: the loop keeps the list and its categories in step beside the stock' (`apps/mixtura/packages/linux/test/session.test.ts`; a storage in memory)       |
 | The page goes away a moment after the tap                             | The entry may be lost: a hand-over has no note as a stock mark has; the toast has not said it was put there | not pinned                                                                                                                                                                                     |
 | The list file cannot be read, the stock file is fine                  | Mixtura's sync icon says failed: it shows the space's collections together, as for ratings                  | not pinned                                                                                                                                                                                     |
 

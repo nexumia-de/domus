@@ -8,7 +8,7 @@ import type { CookingNow } from '../cooking-now';
 import type { Flavour } from '../flavour';
 import type { Session } from '../session';
 import type { Texts } from '../strings';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 
 /** What every page gets. `Gtk` and `Adw` objects are untyped here (packages/gjs/src/gi.d.ts). */
 /* eslint-disable @typescript-eslint/no-explicit-any */

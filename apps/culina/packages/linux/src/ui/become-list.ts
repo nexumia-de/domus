@@ -7,7 +7,7 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { lacksLine, type PanDish } from '@culina/app/core';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import { text, type Ui } from './context';
 import { dishPage } from './dish-page';
 

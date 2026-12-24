@@ -126,7 +126,10 @@ the same as Culina's.
   `e2e/shopping-list.mjs` (both sizes, English and German, screenshots
   `shopping-list-*`), `scripts/site-e2e.mjs` (Emptio shows the entry).
   Orderings: [the list package's table](../../../packages/list/docs/orderings.md#mixtura).
-- **Not built**: the native app has neither Buy Next nor the button.
+- **The native app** has the button on a drink's page since #263
+  ([native app](native-linux.md#on-the-shopping-list)), with the same code:
+  `lines.ts` and `list-writer.ts`, which have no DOM; `put-on-list.ts` is
+  the web's wiring. It has no Buy Next.
 
 # As built (#30, #33)
 

@@ -1,20 +1,14 @@
 // The stock panel of the spec screen as data (#82): per line whether the
-// stock has it, a substitute stands in, or it is missing, from the engine's
-// `makeableSpecs` in the mode with substitutes. Nothing is stored; results
-// are kept per browse model and per records object.
+// stock has it, a substitute stands in, or it is missing
+// (stock/spec-results.ts). Nothing is stored.
 
-import {
-  buildStockIndex,
-  makeableSpecs,
-  type LineResult,
-  type SpecResult,
-  type StockIndex,
-} from '@mixtura/engine';
+import type { LineResult } from '@mixtura/engine';
 import type { BrowseModel } from '../browse/model';
 import type { SpecData } from '../browse/types';
 import { hasStock } from '../../stock/derived';
-import { isBought } from '../../shopping/lines';
-import type { StockRecords } from '../../stock/state';
+import { drinkLacks, type Wanted } from '../../shopping/lines';
+import type { StockRecords } from '../../stock/marks';
+import { resultsFor } from '../../stock/spec-results';
 import { stockStrings as t } from './stock-strings';
 
 export type LineState = 'have' | 'prepared' | 'substitute' | 'missing' | 'optional' | 'unknown';
@@ -35,47 +29,7 @@ export interface StockPanelVM {
   tag: string;
   rows: StockRowVM[];
   /** What the shopping list is asked for: every required ingredient that is missing. */
-  toBuy: { id: string; name: string }[];
-}
-
-interface PerModel {
-  index: StockIndex;
-  reports: WeakMap<StockRecords, ReadonlyMap<string, SpecResult>>;
-}
-const models = new WeakMap<BrowseModel, PerModel>();
-
-function perModel(model: BrowseModel): PerModel {
-  let found = models.get(model);
-  if (!found) {
-    // The drinks plus the recipes of prepared ingredients, as `deriveStock` does.
-    const specs = new Map(model.drinks.map((d) => [d.spec.id, d.spec]));
-    for (const entry of model.tree.byId.values()) {
-      const recipe = entry.prepared ? model.specById.get(entry.prepared.specId) : undefined;
-      if (recipe) specs.set(recipe.id, recipe);
-    }
-    found = { index: buildStockIndex(model.tree, [...specs.values()]), reports: new WeakMap() };
-    models.set(model, found);
-  }
-  return found;
-}
-
-/** Results of every spec (retired included) with substitutes allowed, once per records object. */
-function resultsFor(model: BrowseModel, records: StockRecords): ReadonlyMap<string, SpecResult> {
-  const mine = perModel(model);
-  let known = mine.reports.get(records);
-  if (!known) {
-    const entries = [...records.values()].map((r) => ({
-      ingredientId: r.ingredientId,
-      present: r.present,
-    }));
-    const report = makeableSpecs(mine.index, entries, {
-      mode: 'with-substitutes',
-      excludeStatuses: [],
-    });
-    known = new Map(report.specs.map((s) => [s.specId, s]));
-    mine.reports.set(records, known);
-  }
-  return known;
+  toBuy: Wanted[];
 }
 
 const nameOf = (model: BrowseModel, id: string): string => model.ingredientName(id) ?? id;
@@ -146,6 +100,5 @@ export function stockPanelVM(
           : missing.length === 1
             ? t.tagMissing(nameOf(model, missing[0] as string))
             : t.tagMissingMany(missing.length);
-  const toBuy = missing.filter(isBought).map((id) => ({ id, name: nameOf(model, id) }));
-  return { kind, tag, rows, toBuy };
+  return { kind, tag, rows, toBuy: drinkLacks(model, spec.id, records) };
 }

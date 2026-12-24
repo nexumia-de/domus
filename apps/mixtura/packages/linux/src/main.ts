@@ -30,6 +30,7 @@ import {
   randomBytes,
   soupFetch,
 } from '@nexumia-de/gjs';
+import { newUserId } from '@mixtura/app/core';
 import type { DisplaySystem } from '@mixtura/engine';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
@@ -95,6 +96,7 @@ application.connect('activate', () => {
     seed: __SEED__,
     lang,
     now,
+    newId: newUserId,
     prefs,
     names: { home: t.preferences.homeSpace, unnamed: t.preferences.unnamedSpace },
     adapter,

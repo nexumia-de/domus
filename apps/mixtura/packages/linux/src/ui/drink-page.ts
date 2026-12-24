@@ -3,7 +3,8 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { TOAST_ROOM } from '@nexumia-de/gjs';
-import { amountText, fixed, noLineHas, type SpecLine } from '@mixtura/app/core';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
+import { amountText, fixed, noLineHas, shoppingStrings, type SpecLine } from '@mixtura/app/core';
 import type { Figure } from '@mixtura/engine';
 import { joinNames } from '../strings';
 import type { Page, Ui } from './context';
@@ -34,6 +35,19 @@ export function drinkPage(ui: Ui, specId: string): Page {
   });
   const availability = note('', ['heading']);
   body.append(availability);
+
+  // What it lacks, onto the household's shopping list: at once, with Undo.
+  const buy = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 6 });
+  const buyNames = note('', []);
+  const buyButton = new Gtk.Button({ css_classes: ['mixtura-target'] });
+  const buySpace = note('', ['dimmed', 'caption']);
+  buyButton.connect('clicked', () => {
+    void ui.session.putOnList(specId, (text, undo) =>
+      ui.toast(withoutPeriod(text), undo && { label: t.bottles.undo, run: undo }),
+    );
+  });
+  for (const part of [buyNames, buyButton, buySpace]) buy.append(part);
+  body.append(buy);
 
   const detail = (title: string, value: string): any => {
     const made = new Adw.ActionRow({ use_markup: false });
@@ -135,6 +149,19 @@ export function drinkPage(ui: Ui, specId: string): Page {
     else if (state?.kind === 'several') words = t.drink.missingMany(state.count);
     availability.set_label(words);
     availability.set_visible(words !== '');
+
+    const { spaces, space } = ui.session.state();
+    const lacks = ui.session.lacks(specId);
+    buy.set_visible(lacks.length > 0);
+    // One that is missing is named above already.
+    buyNames.set_label(t.drink.toBuy(lacks.map((item) => item.name).join(', ')));
+    buyNames.set_visible(state?.kind !== 'one');
+    buyButton.set_label(
+      lacks.length === 1 ? shoppingStrings.offerButton : shoppingStrings.offerAll(lacks.length),
+    );
+    // With one space there is nothing to tell apart.
+    buySpace.set_label(withoutPeriod(shoppingStrings.space(space?.name ?? '')));
+    buySpace.set_visible(spaces.length > 1);
   }
   update();
   return { page, update };

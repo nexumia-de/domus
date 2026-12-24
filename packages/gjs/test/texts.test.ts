@@ -1,7 +1,7 @@
 // The shared texts: both languages have every key, and the words around a count read right.
 import { expect, test } from 'vitest';
 import { feedbackDe, feedbackEn } from '@nexumia-de/hospes';
-import { hasTrailingPeriod, trailingPeriods } from '../src/periods';
+import { hasTrailingPeriod, trailingPeriods, withoutPeriod } from '../src/periods';
 import { sharedDe, sharedEn } from '../src/texts';
 
 const keys = (value: unknown, prefix = ''): string[] =>
@@ -48,4 +48,15 @@ test('an initial begins no second sentence; an abbreviation and an ellipsis keep
   expect(hasTrailingPeriod('Cold from the fridge. Cut it small.')).toBe(false);
   expect(hasTrailingPeriod('30 bis 40 Sek.')).toBe(false);
   expect(hasTrailingPeriod('Wait...')).toBe(false);
+});
+
+test('withoutPeriod: one sentence loses its period, two sentences and an abbreviation keep theirs', () => {
+  expect(withoutPeriod('Cold from the fridge.')).toBe('Cold from the fridge');
+  expect(withoutPeriod('Nach E. Schmidt, Das Buch (1907).')).toBe(
+    'Nach E. Schmidt, Das Buch (1907)',
+  );
+  const two = 'Data: FlavorDB. Which one stands for which is our judgement.';
+  expect(withoutPeriod(two)).toBe(two);
+  expect(withoutPeriod('30 bis 40 Sek.')).toBe('30 bis 40 Sek.');
+  expect(withoutPeriod('Cook')).toBe('Cook');
 });

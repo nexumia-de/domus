@@ -6,6 +6,9 @@
 import { resolveProperty } from '@mixtura/engine';
 import type { AddInput } from '@nexumia-de/list';
 import type { BrowseModel } from '../screens/browse/model';
+import { hasStock } from '../stock/derived';
+import type { StockRecords } from '../stock/marks';
+import { resultsFor } from '../stock/spec-results';
 
 /** The origin key of Buy Next, the same in every language (packages/list/docs/entry.md). */
 export const BUY_NEXT = 'buy-next';
@@ -15,7 +18,7 @@ const NOT_BOUGHT: ReadonlySet<string> = new Set(['water']);
 
 export const isBought = (id: string): boolean => !NOT_BOUGHT.has(id);
 
-interface Wanted {
+export interface Wanted {
   id: string;
   name: string;
 }
@@ -35,7 +38,18 @@ function line(model: BrowseModel, { id, name }: Wanted, title: string, dish: str
 export const buyNextLine = (model: BrowseModel, wanted: Wanted, title: string): AddInput =>
   line(model, wanted, title, BUY_NEXT);
 
-/** What a drink lacks; every version of the drink is the same drink. */
+/**
+ * What a drink lacks: every required ingredient that is missing and has no substitute at hand, the
+ * missing parts of a prepared one included, but nothing that comes from the tap. Empty while
+ * nothing is in stock: what is missing is not known then.
+ */
+export function drinkLacks(model: BrowseModel, specId: string, records: StockRecords): Wanted[] {
+  if (!hasStock(model, records)) return [];
+  const missing = resultsFor(model, records).get(specId)?.missing ?? [];
+  return missing.filter(isBought).map((id) => ({ id, name: model.ingredientName(id) ?? id }));
+}
+
+/** The lines of what a drink lacks; every version of the drink is the same drink. */
 export const drinkLines = (
   model: BrowseModel,
   wanted: readonly Wanted[],

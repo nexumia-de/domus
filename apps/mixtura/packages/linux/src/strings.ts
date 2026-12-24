@@ -55,6 +55,7 @@ export const textsEn = {
     substitute: 'You can make this drink if you use a substitute',
     missingOne: (name: string) => `You are missing one ingredient: ${name}`,
     missingMany: (n: number) => `You are missing ${n} ingredients`,
+    toBuy: (names: string) => `To buy: ${names}`,
     source: (name: string) => `Source: ${name}`,
   },
   bottles: {
@@ -148,6 +149,7 @@ export const textsDe: Texts = {
     substitute: 'Du kannst diesen Drink mit einem Ersatz machen',
     missingOne: (name) => `Es fehlt eine Zutat: ${name}`,
     missingMany: (n) => `Es fehlen ${n} Zutaten`,
+    toBuy: (names) => `Zu kaufen: ${names}`,
     source: (name) => `Quelle: ${name}`,
   },
   bottles: {

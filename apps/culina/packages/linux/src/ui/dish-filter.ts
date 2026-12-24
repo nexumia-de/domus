@@ -16,7 +16,7 @@ import {
   withChoice,
   type ListKey,
 } from '../dish-choices';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import type { Ui } from './context';
 import { staplesSetupPage } from './staples-setup-page';
 

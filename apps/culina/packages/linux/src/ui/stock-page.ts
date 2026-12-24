@@ -7,7 +7,7 @@ import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { displayName, matchesAnyName } from '@culina/app/core';
 import type { StapleNow } from '../staples';
-import { withoutPeriod } from '../without-period';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import { clear, column, statusPage, titled, type Page, type Ui } from './context';
 import { staplesPage } from './staples-page';
 import { staplesSetupPage } from './staples-setup-page';
