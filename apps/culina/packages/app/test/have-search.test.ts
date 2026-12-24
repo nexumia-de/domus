@@ -1,4 +1,4 @@
-// "What I have" (issue 228) on the shipped catalogue: the search lists the food itself first, in
+// "What I have" (issues 228 and 251) on the shipped catalogue: the search lists the food itself first, in
 // English and German, and the foods offered before anything is ticked. Not proved: a browser
 // (e2e/what-i-have.mjs), whether these sixteen foods are the ones a cook has.
 import { readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { readCatalogue } from '../src/catalogue/load';
 import { belowOf } from '../src/characters/classes';
 import { STARTERS, startersOf } from '../src/cooking/starters';
 import { offeredIngredients, searchRows, type CookingRow } from '../src/cooking/view';
-import { displayName } from '../src/shared/names';
+import { displayName, withEnglishNames } from '../src/shared/names';
 import { nameRank } from '../src/shared/name-rank';
 import { STAPLES } from '../src/stock/staples';
 
@@ -50,6 +50,13 @@ describe('the search lists the food itself first', () => {
     ['en', 'mushroom', 'Mushrooms'],
     ['en', 'cream', 'Cream'],
     ['en', 'milk', 'Milk'],
+    // Everyday words the catalogue's names do not hold (issue 251).
+    ['en', 'minced beef', 'Ground beef'],
+    ['en', 'beef mince', 'Ground beef'],
+    ['en', 'courgette', 'Zucchini'],
+    ['en', 'prawns', 'Shrimp'],
+    ['en', 'spring onion', 'Spring onions'],
+    ['en', 'cornflour', 'Cornstarch'],
     ['de', 'huhn', 'Huhn'],
     ['de', 'hähnchen', 'Hähnchen'],
     ['de', 'blumenkohl', 'Blumenkohl'],
@@ -115,7 +122,38 @@ describe('the search lists the food itself first', () => {
   });
 });
 
+describe('a food found through another English word', () => {
+  const rows = (text: string, lang: Lang) => searchRows(rowsOf(lang), lookup, text, lang);
+  test('the row says the word it was found through, in both languages', () => {
+    expect(rows('minced beef', 'en')[0]).toMatchObject({ alias: 'Minced beef' });
+    expect(rows('courgette', 'de')[0]).toMatchObject({ name: 'Zucchini', alias: 'Courgettes' });
+  });
+  test('control: found by the shown name it says nothing', () => {
+    expect(rows('ground beef', 'en')[0]).toMatchObject({ name: 'Ground beef' });
+    expect(rows('ground beef', 'en')[0]?.alias).toBeUndefined();
+  });
+  test("the cook's own copy, taken before the catalogue had the word, is found by it too", () => {
+    const shipped = byId.get('fdc-174036');
+    if (shipped === undefined) throw new Error('no ground beef');
+    const names = { ...shipped.names };
+    delete names['en'];
+    const copy = { ...shipped, names };
+    const found = (own: typeof shipped) =>
+      searchRows(rowsOf('en'), (id) => (id === own.id ? own : lookup(id)), 'minced beef', 'en').map(
+        (r) => r.ingredient,
+      );
+    expect(found(copy)).not.toContain(copy.id);
+    expect(found(withEnglishNames(copy, shipped))[0]).toBe(copy.id);
+  });
+});
+
 describe('the foods offered before anything is ticked', () => {
+  test.each<Lang>(['en', 'de'])('%s: a tapped food keeps its name as a chip', (lang) => {
+    // The chip shows `displayName` (`ingredientLabel`, src/classics/names.ts).
+    for (const { id, name } of startersOf(offered(lang), [], lang))
+      expect(name, id).toBe(displayName(byId.get(id) ?? { name: '' }, lang));
+  });
+
   test('twelve to sixteen, each of the catalogue, none twice, none a staple', () => {
     expect(STARTERS.length).toBeGreaterThanOrEqual(12);
     expect(STARTERS.length).toBeLessThanOrEqual(16);
@@ -128,10 +166,10 @@ describe('the foods offered before anything is ticked', () => {
     const names = (ticked: string[], meatFree = false) =>
       startersOf(offered('en', meatFree), ticked, 'en').map((s) => s.name);
     expect(names([])).toHaveLength(STARTERS.length);
-    expect(names([])).toEqual(expect.arrayContaining(['Chicken', 'Minced beef', 'Fish', 'Eggs']));
+    expect(names([])).toEqual(expect.arrayContaining(['Chicken', 'Ground beef', 'Fish', 'Eggs']));
     expect(names(['fdc-group-chicken'])).not.toContain('Chicken');
     const free = names([], true);
-    for (const name of ['Chicken', 'Minced beef', 'Fish']) expect(free).not.toContain(name);
+    for (const name of ['Chicken', 'Ground beef', 'Fish']) expect(free).not.toContain(name);
     expect(free).toHaveLength(STARTERS.length - 3);
   });
 });

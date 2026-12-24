@@ -4,7 +4,8 @@
 // of no pan; before anything is ticked it offers a few common foods and no list of the catalogue; one
 // word and one tap tick a food, after which the field is empty and still has the focus; the first
 // dish then uses two of the three; one ticked food shows dishes too; a food of the start is ticked
-// with one tap and the others stay; "Cook with these" leads to "Cooking now" with the same foods, and
+// with one tap and the others stay; ground beef has one name as a button and as a chip, and "minced
+// beef" finds it (issue 251); "Cook with these" leads to "Cooking now" with the same foods, and
 // back; nothing is written to the stock. Not proved here: a real phone's keyboard, the ranking and
 // the search order themselves (test/pan-dishes.test.ts, test/have-search.test.ts).
 import { check, watch } from './harness.mjs';
@@ -19,6 +20,7 @@ const TEXT = {
     cooking: 'Cooking now',
     search: 'Search an ingredient',
     foods: ['chicken', 'cauliflower', 'rice'],
+    beef: 'Ground beef',
     pan: /\bpan\b/i,
     uses: /^uses: (.*)$/,
     cookWith: 'Cook with these',
@@ -32,6 +34,7 @@ const TEXT = {
     cooking: 'Ich koche gerade',
     search: 'Zutat suchen',
     foods: ['huhn', 'blumenkohl', 'reis'],
+    beef: 'Rinderhackfleisch',
     pan: /pfanne/i,
     uses: /^nutzt: (.*)$/,
     cookWith: 'Damit kochen',
@@ -40,6 +43,17 @@ const TEXT = {
   },
 };
 const FOODS = ['fdc-group-chicken', 'fdc-169986', 'fdc-group-rice'];
+const BEEF = 'fdc-174036';
+
+/** The name on a button, without what only a screen reader is told. */
+const nameOn = (button) =>
+  button.evaluate((n) =>
+    [...n.childNodes]
+      .filter((c) => c.nodeType === 3)
+      .map((c) => c.data)
+      .join('')
+      .trim(),
+  );
 
 const load = async (page, origin, hash) => {
   await page.goto('about:blank');
@@ -162,6 +176,29 @@ const flow = async (browser, server, lang, width, height) => {
       (await noFieldFocused(page)),
     `${label}: a tap on a common food ticks it, the others stay, no keyboard opens`,
   );
+  // Ground beef (issue 251): one name on the button and the chip, and "minced beef" finds it.
+  const beef = page.locator(`.cooking-starter[data-id="${BEEF}"]`);
+  const offeredAs = await nameOn(beef);
+  await beef.click();
+  const chip = page.locator(`.cooking-chip[data-id="${BEEF}"]`);
+  await chip.waitFor();
+  check(
+    offeredAs === t.beef &&
+      (await chip.locator('.cooking-chip-name').innerText()).trim() === offeredAs,
+    `${label}: the common food "${offeredAs}" keeps its name as a chip`,
+  );
+  await chip.click();
+  await field.fill('minced beef');
+  const found = page.locator('.cooking-row').first();
+  await found.waitFor();
+  const says = await found.innerText();
+  check(
+    (await found.getAttribute('data-id')) === BEEF &&
+      says.includes(t.beef) &&
+      says.includes('Minced beef'),
+    `${label}: "minced beef" lists it first and says the word (${JSON.stringify(says)})`,
+  );
+  await layout(page, `${label} minced beef`);
   check((await stockItems(page)).length === 0, `${label}: nothing was written to the stock`);
   check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
   await context.close();

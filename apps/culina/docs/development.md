@@ -214,6 +214,10 @@ the queries below; only when it has no item is an own name written (done on
 2026-11-24 for salt pork and the spirit: no item, the snapshot not
 refreshed).
 
+The English aliases, `tools/catalogue/names-en-own.json`
+([rules](ingredient-catalogue.md#english-aliases)), are merged by the same two
+commands; an entry needs none.
+
 Hosts tested on 2026-11-18 and again on 2026-11-23 (the catalogue was rebuilt and the snapshot refreshed that day), all answered 200 through the proxy:
 
 ```

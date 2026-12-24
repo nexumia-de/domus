@@ -45,7 +45,7 @@ export interface NameOf {
 export const fold = (text: string): string =>
   text.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').toLowerCase().trim();
 
-/** Every name of the record, the canonical English one first, then each language's name and aliases. */
+/** Every name of the record: the canonical English one, the kitchen names, then each language's name and aliases. */
 export const searchableNames = (record: Named): NameOf[] => {
   const all: NameOf[] = [{ lang: 'en', name: record.name }];
   const kitchen = record['x-kitchen'];
@@ -54,7 +54,9 @@ export const searchableNames = (record: Named): NameOf[] => {
   for (const lang of Object.keys(record.names ?? {}).sort()) {
     const entry = record.names?.[lang];
     if (entry === undefined) continue;
-    all.push({ lang, name: entry.name }, ...(entry.aliases ?? []).map((name) => ({ lang, name })));
+    // The English entry repeats the canonical name; only its aliases are new.
+    if (lang !== 'en' || entry.name !== record.name) all.push({ lang, name: entry.name });
+    all.push(...(entry.aliases ?? []).map((name) => ({ lang, name })));
   }
   return all;
 };
@@ -77,11 +79,22 @@ export const startsWithAnyName = (record: Named, text: string): boolean => {
 };
 
 /**
- * The name to show beside the English one when the record was found through another language:
- * the first matching name of a language other than English, and only when the English name does
- * not match itself. Undefined when the canonical name matches or nothing matches.
+ * The name to show beside the record's own when the search matched only another one: a name of
+ * another language ("Aubergine") or an English alias ("Courgettes" for Zucchini). Undefined when the
+ * canonical or the English kitchen name matches, or nothing does.
  */
 export const foundThrough = (record: Named, text: string): NameOf | undefined => {
   const hits = matchingNames(record, text);
-  return hits.some((n) => n.lang === 'en') ? undefined : hits[0];
+  const own = [record.name, record['x-kitchen']?.en];
+  return hits.some((n) => n.lang === 'en' && own.includes(n.name)) ? undefined : hits[0];
+};
+
+/**
+ * The cook's own copy of a catalogue entry with the English aliases the catalogue has today: a copy
+ * keeps the names of the day it was taken, and "minced beef" would not find an older one. For a
+ * search only, never stored; the copy's own names stay.
+ */
+export const withEnglishNames = <T extends Named>(own: T, shipped: Named | undefined): T => {
+  const en = shipped?.names?.['en'];
+  return en === undefined ? own : { ...own, names: { ...own.names, en } };
 };

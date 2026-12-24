@@ -1,0 +1,269 @@
+{
+  "format": "culina-own-english-names",
+  "formatVersion": 1,
+  "dataset": {
+    "name": "Own English aliases for the catalogue: everyday British and American words, written for the project by an AI model",
+    "file": "tools/catalogue/names-en-own.json",
+    "date": "2026-12-24",
+    "licence": "AGPL-3.0-or-later (the licence of this repository)"
+  },
+  "notes": {
+    "fdc-169655": "Caster sugar is the same white sugar, ground finer; the catalogue has one white sugar",
+    "fdc-169698": "British cornflour is the starch; the American corn flour is an entry of its own",
+    "fdc-168820": "Black treacle is the British molasses; golden syrup is another food and not claimed",
+    "fdc-168896": "Strong flour is the British word for bread flour",
+    "fdc-170857": "Single cream has about the fat of the American light cream (18 to 19 %)",
+    "fdc-171400": "Beef dripping is rendered beef fat, which is what tallow is",
+    "fdc-173954": "Morello is the common sour cherry for cooking; USDA names no variety",
+    "fdc-175189": "Cranberry (roman) beans are sold as borlotti beans",
+    "fdc-169251": "Button mushrooms are young white mushrooms"
+  },
+  "names": {
+    "fdc-167902": {
+      "aliases": ["Minced pork", "Pork mince"]
+    },
+    "fdc-168153": {
+      "aliases": ["Kiwi fruit"]
+    },
+    "fdc-168277": {
+      "aliases": ["Streaky bacon"]
+    },
+    "fdc-168422": {
+      "aliases": ["Chanterelles"]
+    },
+    "fdc-168454": {
+      "aliases": ["Swedes"]
+    },
+    "fdc-168573": {
+      "aliases": ["Lemongrass"]
+    },
+    "fdc-168820": {
+      "aliases": ["Black treacle"]
+    },
+    "fdc-168893": {
+      "aliases": ["Wholemeal flour"]
+    },
+    "fdc-168895": {
+      "aliases": ["Self-raising flour"]
+    },
+    "fdc-168896": {
+      "aliases": ["Strong flour"]
+    },
+    "fdc-169145": {
+      "aliases": ["Beetroot"]
+    },
+    "fdc-169219": {
+      "aliases": ["Lamb's lettuce", "Corn salad"]
+    },
+    "fdc-169228": {
+      "aliases": ["Aubergines"]
+    },
+    "fdc-169251": {
+      "aliases": ["Button mushrooms"]
+    },
+    "fdc-169260": {
+      "aliases": ["Ladies' fingers", "Lady's fingers"]
+    },
+    "fdc-169291": {
+      "aliases": ["Courgettes"]
+    },
+    "fdc-169387": {
+      "aliases": ["Rocket"]
+    },
+    "fdc-169655": {
+      "aliases": ["White sugar", "Caster sugar"]
+    },
+    "fdc-169656": {
+      "aliases": ["Icing sugar"]
+    },
+    "fdc-169698": {
+      "aliases": ["Cornflour", "Corn starch"]
+    },
+    "fdc-169941": {
+      "aliases": ["Sharon fruit"]
+    },
+    "fdc-169957": {
+      "aliases": ["Bean sprouts", "Beansprouts"]
+    },
+    "fdc-169975": {
+      "aliases": ["White cabbage"]
+    },
+    "fdc-169979": {
+      "aliases": ["Chinese leaf", "Chinese leaves", "Napa cabbage"]
+    },
+    "fdc-169991": {
+      "aliases": ["Silverbeet"]
+    },
+    "fdc-169997": {
+      "aliases": ["Fresh coriander"]
+    },
+    "fdc-169998": {
+      "aliases": ["Sweetcorn", "Corn on the cob"]
+    },
+    "fdc-170005": {
+      "aliases": ["Green onions", "Salad onions"]
+    },
+    "fdc-170106": {
+      "aliases": ["Red chillies", "Red chilli peppers"]
+    },
+    "fdc-170162": {
+      "aliases": ["Cashews"]
+    },
+    "fdc-170273": {
+      "aliases": ["Plain chocolate"]
+    },
+    "fdc-170390": {
+      "aliases": ["Bok choy"]
+    },
+    "fdc-170400": {
+      "aliases": ["Celery root"]
+    },
+    "fdc-170419": {
+      "aliases": ["Garden peas"]
+    },
+    "fdc-170497": {
+      "aliases": ["Green chillies", "Green chilli peppers"]
+    },
+    "fdc-170591": {
+      "aliases": ["Pine kernels"]
+    },
+    "fdc-170688": {
+      "aliases": ["Bulgur wheat"]
+    },
+    "fdc-170857": {
+      "aliases": ["Single cream"]
+    },
+    "fdc-170918": {
+      "aliases": ["Caraway seeds"]
+    },
+    "fdc-170920": {
+      "aliases": ["Celery seeds"]
+    },
+    "fdc-170925": {
+      "aliases": ["Dill seeds"]
+    },
+    "fdc-170929": {
+      "aliases": ["Mustard powder"]
+    },
+    "fdc-170931": {
+      "aliases": ["Black peppercorns"]
+    },
+    "fdc-171257": {
+      "aliases": ["Soured cream"]
+    },
+    "fdc-171284": {
+      "aliases": ["Natural yoghurt"]
+    },
+    "fdc-171304": {
+      "aliases": ["Greek yoghurt"]
+    },
+    "fdc-171319": {
+      "aliases": ["Chilli powder"]
+    },
+    "fdc-171324": {
+      "aliases": ["Fenugreek seeds"]
+    },
+    "fdc-171330": {
+      "aliases": ["Poppy seeds"]
+    },
+    "fdc-171400": {
+      "aliases": ["Beef dripping"]
+    },
+    "fdc-171410": {
+      "aliases": ["Groundnut oil"]
+    },
+    "fdc-171583": {
+      "aliases": ["Vegetable stock"]
+    },
+    "fdc-172336": {
+      "aliases": ["Rapeseed oil"]
+    },
+    "fdc-173043": {
+      "aliases": ["Cape gooseberries"]
+    },
+    "fdc-173727": {
+      "aliases": ["Aduki beans"]
+    },
+    "fdc-173745": {
+      "aliases": ["Haricot beans"]
+    },
+    "fdc-173756": {
+      "aliases": ["Garbanzo beans"]
+    },
+    "fdc-173954": {
+      "aliases": ["Morello cherries"]
+    },
+    "fdc-173963": {
+      "aliases": ["Blackcurrants"]
+    },
+    "fdc-173964": {
+      "aliases": ["Redcurrants"]
+    },
+    "fdc-174036": {
+      "aliases": ["Minced beef", "Beef mince"]
+    },
+    "fdc-174210": {
+      "aliases": ["Prawns"]
+    },
+    "fdc-174252": {
+      "aliases": ["Butter beans"]
+    },
+    "fdc-174277": {
+      "aliases": ["Soya sauce"]
+    },
+    "fdc-175040": {
+      "aliases": ["Bicarbonate of soda"]
+    },
+    "fdc-175043": {
+      "aliases": ["Dried yeast"]
+    },
+    "fdc-175189": {
+      "aliases": ["Borlotti beans"]
+    },
+    "fdc-175290": {
+      "aliases": ["Minced veal", "Veal mince"]
+    },
+    "fdc-group-broadbeans": {
+      "aliases": ["Broad beans"]
+    },
+    "fdc-group-corn-grain": {
+      "aliases": ["Maize"]
+    },
+    "fdc-group-cowpeas": {
+      "aliases": ["Black-eyed beans", "Black-eyed peas"]
+    },
+    "fdc-group-milk-dry": {
+      "aliases": ["Dried milk", "Powdered milk"]
+    },
+    "fdc-group-milk-dry-nonfat": {
+      "aliases": ["Skimmed milk powder"]
+    },
+    "fdc-group-milk-nonfat-fluid": {
+      "aliases": ["Skimmed milk"]
+    },
+    "fdc-group-milk-whole-3-25-milkfat": {
+      "aliases": ["Full-fat milk"]
+    },
+    "fdc-group-oil-flaxseed": {
+      "aliases": ["Linseed oil"]
+    },
+    "fdc-group-peanuts": {
+      "aliases": ["Groundnuts"]
+    },
+    "fdc-group-peppers-hot-chili": {
+      "aliases": ["Chillies", "Chilli peppers"]
+    },
+    "fdc-group-peppers-sweet": {
+      "aliases": ["Capsicums"]
+    },
+    "fdc-group-soybeans": {
+      "aliases": ["Soya beans"]
+    },
+    "fdc-group-wheat-flour-white-all-purpose": {
+      "aliases": ["Plain flour"]
+    },
+    "fdc-group-yogurt": {
+      "aliases": ["Yoghurt"]
+    }
+  }
+}
