@@ -925,6 +925,8 @@ project, 2026-12-24"; the envelope has `englishNamesDataset`.
   golden syrup, semi-skimmed milk, sultanas, cannellini beans, tomato purée
   (the paste in Britain, a thinner product in America), and what the
   catalogue does not have (mangetout, crab, tinned tomatoes).
+- **No word that puts its food before the one asked for.** "Morello cherries" is
+  left out: it listed the sour cherry before the mushroom for "morel".
 - **One food, one name on the screen.** An alias is only searched; the row
   says "also called Minced beef" (`foundThrough`, `src/shared/names.ts`). The
   common foods of "What I have" show the name every screen shows

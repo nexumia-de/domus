@@ -14,7 +14,6 @@
     "fdc-168896": "Strong flour is the British word for bread flour",
     "fdc-170857": "Single cream has about the fat of the American light cream (18 to 19 %)",
     "fdc-171400": "Beef dripping is rendered beef fat, which is what tallow is",
-    "fdc-173954": "Morello is the common sour cherry for cooking; USDA names no variety",
     "fdc-175189": "Cranberry (roman) beans are sold as borlotti beans",
     "fdc-169251": "Button mushrooms are young white mushrooms"
   },
@@ -189,9 +188,6 @@
     },
     "fdc-173756": {
       "aliases": ["Garbanzo beans"]
-    },
-    "fdc-173954": {
-      "aliases": ["Morello cherries"]
     },
     "fdc-173963": {
       "aliases": ["Blackcurrants"]

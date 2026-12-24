@@ -57,6 +57,8 @@ describe('the search lists the food itself first', () => {
     ['en', 'prawns', 'Shrimp'],
     ['en', 'spring onion', 'Spring onions'],
     ['en', 'cornflour', 'Cornstarch'],
+    // No alias of another food may come before it ("Morello cherries" did).
+    ['en', 'morel', 'Mushrooms, morel'],
     ['de', 'huhn', 'Huhn'],
     ['de', 'hähnchen', 'Hähnchen'],
     ['de', 'blumenkohl', 'Blumenkohl'],
