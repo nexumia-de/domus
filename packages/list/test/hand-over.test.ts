@@ -51,6 +51,54 @@ describe('handOverEdit', () => {
     expect(other.edit.put?.[0]?.value['origins']).toHaveLength(2);
   });
 
+  it('a shared entry says which amount is whose: each recipe’s origin keeps its own', () => {
+    const fizz = (amount?: string): AddInput => from('Lemons', 'Gin Fizz', 'drink:fizz', amount);
+    const sour = from('Lemons', 'Whiskey Sour', 'drink:sour', ' 3 pcs ');
+    const first = after([], handOverEdit([], [fizz('2 pcs')], deps()).edit);
+    const joined = handOverEdit(first, [sour], deps());
+    const list = after(first, joined.edit);
+    expect(joined.edit.put?.[0]?.value).toMatchObject({
+      amount: '2 pcs + 3 pcs',
+      origins: [
+        { dish: 'drink:fizz', amount: '2 pcs' },
+        { dish: 'drink:sour', amount: '3 pcs' },
+      ],
+    });
+    const again = handOverEdit(list, [fizz('4 pcs'), sour], deps());
+    expect(again.edit).toEqual({});
+    expect(again.outcome.lines).toMatchObject([
+      { outcome: 'already', listed: '2 pcs + 3 pcs', asked: '4 pcs', handed: '2 pcs' },
+      { outcome: 'already', listed: '2 pcs + 3 pcs', asked: '3 pcs', handed: '3 pcs' },
+    ]);
+  });
+
+  it('two lines of one recipe on one entry: its amount is both', () => {
+    const lines = [from('Gin', 'A', 'drink:a', '40 ml'), from('gin', 'A', 'drink:a', '1 dash')];
+    const value = handOverEdit([], lines, deps()).edit.put?.[0]?.value;
+    expect(value).toMatchObject({
+      amount: '40 ml + 1 dash',
+      origins: [{ amount: '40 ml + 1 dash' }],
+    });
+  });
+
+  it('an entry written before the origin kept an amount, or with a wrong one, is still found', () => {
+    const stored = handOverEdit([], [from('Gin', 'A', 'drink:a', '40 ml')], deps()).edit.put?.[0];
+    for (const amount of [undefined, 7, '']) {
+      const origins = [{ kind: 'recipe', app: 'mixtura', title: 'A', dish: 'drink:a', amount }];
+      const old = [{ key: 'n1', updatedAt: 'x', value: { ...stored?.value, origins } }];
+      const again = handOverEdit(old, [from('Gin', 'A', 'drink:a', '40 ml')], deps());
+      expect(again.edit).toEqual({});
+      expect(again.outcome.lines).toEqual([
+        { name: 'Gin', outcome: 'already', id: 'n1', listed: '40 ml', asked: '40 ml' },
+      ]);
+    }
+  });
+
+  it('a line without an amount leaves none in its origin', () => {
+    const value = handOverEdit([], [negroni('Gin')], deps()).edit.put?.[0]?.value;
+    expect((value?.['origins'] as object[])[0]).not.toHaveProperty('amount');
+  });
+
   it('raises an entry a person typed as "sometime" and keeps its amount', () => {
     const typed = planAdd([], { name: 'gin', priority: 'sometime', amount: '1 l' }, deps());
     const list = [{ key: 'n1', updatedAt: 'x', value: typed?.put.value }];

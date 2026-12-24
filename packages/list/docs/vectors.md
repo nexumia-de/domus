@@ -33,6 +33,6 @@ written as `{ "id": "...", ...fields of the [entry](entry.md) }`.
 
 `test/vectors.test.ts` runs the function of each kind on `input` and
 compares with `expected`, and checks that no function changes its
-input. Today: twenty files of `new-entry-category`, three of `add-entry`.
+input. Today: twenty files of `new-entry-category`, four of `add-entry`.
 `planAdd` and `planAdds` have unit tests (`test/plan-add.test.ts`), not
 vectors: they read records and take a clock and ids.

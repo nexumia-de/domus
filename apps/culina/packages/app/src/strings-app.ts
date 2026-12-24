@@ -8,6 +8,7 @@ import { cooktoolsStrings } from './strings-cooktools';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
+import { unitNamesEn } from './shared/unit-names';
 
 export const appStrings = {
   appName: "Cook's Workbench",
@@ -1077,26 +1078,7 @@ export const appStrings = {
     invalidRecord: 'This entry has a value that is not allowed, so it was not saved.',
     notFound: 'That entry no longer exists.',
   },
-  /** The name of every unit where one is shown or chosen; percent is written as %. */
-  units: {
-    g: 'g',
-    kg: 'kg',
-    oz: 'oz',
-    lb: 'lb',
-    ml: 'ml',
-    l: 'l',
-    tsp: 'tsp',
-    tbsp: 'tbsp',
-    cup: 'cup',
-    'imp-floz': 'fl oz (UK)',
-    'imp-gill': 'gill (UK)',
-    'imp-pint': 'pint (UK)',
-    'imp-quart': 'quart (UK)',
-    count: 'pcs',
-    /** One piece, where a text says how many to buy (the shopping list): "1 pc". */
-    'count-one': 'pc',
-    percent: '%',
-  },
+  units: unitNamesEn,
   /** A piece count below an eighth: "a little onion"; with no noun the amount is this alone. */
   aLittle: 'a little',
   /** An amount rounded for display with the exact figure quietly beside: "¼ tsp (1.6 ml)". */

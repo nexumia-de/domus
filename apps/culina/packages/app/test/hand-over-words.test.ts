@@ -140,6 +140,28 @@ describe('the message after a hand-over', () => {
     expect(handOverSaid(two, en).text).toBe('All 2 were on the shopping list already.');
     expect(handOverSaid(two, de).text).toBe('Alle 2 standen schon auf der Einkaufsliste.');
   });
+  test('an entry shared with another dish: covered is not said to differ, else whose part is said', () => {
+    const flour = (asked: string) => [
+      line('Flour', 'already', { listed: '200 g + 300 g', asked, handed: '300 g' }),
+    ];
+    expect(handOverSaid(flour('300 g'), en)).toEqual({
+      text: 'Flour: on the shopping list already.',
+      differences: [],
+    });
+    expect(handOverSaid(flour('200 g'), en).differences).toEqual([
+      'Flour: on the list 200 g + 300 g, 300 g of it for this dish, needed now 200 g',
+    ]);
+    expect(handOverSaid(flour('200 g'), de).differences).toEqual([
+      'Flour: auf der Liste 200 g + 300 g, davon 300 g für dieses Gericht, jetzt gebraucht 200 g',
+    ]);
+  });
+  test('the same amount in the other language does not differ', () => {
+    const lines = [
+      line('Eggs', 'already', { listed: '3 Stück', asked: '3 pcs' }),
+      line('Yeast', 'already', { listed: '7,5 g', asked: '7.5 g', handed: '7,5 g' }),
+    ];
+    expect(handOverSaid(lines, en).differences).toEqual([]);
+  });
   test('amounts that differ: one sentence in the message, the lines apart; an equal one is not listed', () => {
     const lines = [
       line('Butter', 'already', { listed: '200 g', asked: '300 g' }),

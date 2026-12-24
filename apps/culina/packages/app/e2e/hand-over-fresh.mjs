@@ -4,7 +4,8 @@
 // apart and unticked, what is ticked goes on the list, Undo takes it back, the stock stays empty.
 // Then an own dish (the grain salad saved as a variation) at the portions shown, with the amounts
 // its page shows. Last the burrito handed over twice at other portions, with a reload in between
-// (issue 246). Not proved here: a real phone, a screen reader; an own dish with a filling
+// (issue 246), and in a device of its own the burrito and the white sauce, which share the salt,
+// each handed over again in the other language (issue 295). Not proved here: a real phone, a screen reader; an own dish with a filling
 // swapped or a batch in stock (test/hand-over-own.test.ts).
 import { check, watch } from './harness.mjs';
 import { layout, listStore, open } from './editor-helpers.mjs';
@@ -169,6 +170,48 @@ const otherAmounts = async (page, origin, t, label) => {
   );
 };
 
+/**
+ * Two dishes that share an entry (the salt), every line ticked; then each again after a reload in
+ * the other language, at the same portions (issue 295): the list covers both, so nothing differs,
+ * every line counts and the list stays as it is.
+ */
+const sharedEntry = async (page, origin, lang, label) => {
+  const putAll = async (dish, t) => {
+    await open(page, origin, `classic/${dish}`);
+    await page.locator('.handover-offer').waitFor();
+    await page.getByRole('button', { name: t.open }).click();
+    const section = page.locator('.handover-confirm');
+    await section.waitFor();
+    const ticks = section.locator('.handover-lines:not(.handover-free) input');
+    for (let i = 0; i < (await ticks.count()); i++) await ticks.nth(i).check();
+    await section.locator('.handover-put').click();
+    await page.locator('.handover-said').waitFor();
+  };
+  const dishes = ['burrito', 'sauce-blanche'];
+  for (const dish of dishes) await putAll(dish, TEXT[lang]);
+  const written = await listEntries(page);
+  const salt = written.find((e) => e.value.name === TEXT[lang].salt)?.value;
+  check(
+    salt?.origins.length === 2 && / \+ /.test(salt.amount ?? ''),
+    `${label}: both dishes are on the entry of the salt (${salt?.amount})`,
+  );
+  const other = lang === 'en' ? 'de' : 'en';
+  await page.evaluate((l) => localStorage.setItem('culina.lang', l), other);
+  for (const dish of dishes) {
+    await putAll(dish, TEXT[other]);
+    const differ = await page.locator('.handover-differences li').allInnerTexts();
+    check(
+      differ.length === 0 &&
+        (await page.getByRole('button', { name: TEXT[other].open }).count()) === 0,
+      `${label}: ${dish} again in ${other}: on the list as needed now, no amount differs (${differ.join(' | ')})`,
+    );
+  }
+  check(
+    JSON.stringify(await listEntries(page)) === JSON.stringify(written),
+    `${label}: the list is unchanged`,
+  );
+};
+
 export const handOverFresh = async (browser, server) => {
   for (const lang of ['en', 'de']) {
     const t = TEXT[lang];
@@ -211,5 +254,15 @@ export const handOverFresh = async (browser, server) => {
     await otherAmounts(page, server.origin, t, `${label}, other portions after a reload`);
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();
+
+    const second = await browser.newContext({
+      viewport: { width: 360, height: 720 },
+      locale: t.locale,
+      serviceWorkers: 'block',
+    });
+    const more = watch(second, server.origin);
+    await sharedEntry(await second.newPage(), server.origin, lang, `${label}, a shared entry`);
+    check(more.length === 0, `${label}: no console errors or foreign requests ${more}`);
+    await second.close();
   }
 };

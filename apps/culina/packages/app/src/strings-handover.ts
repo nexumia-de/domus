@@ -54,9 +54,12 @@ export const handOverStrings = {
       ? 'For 1 of them the list has a different amount from what the dish needs now; the list was not changed.'
       : `For ${n} of them the list has a different amount from what the dish needs now; the list was not changed.`,
   differLabel: 'Amounts on the list and needed now',
-  /** One such line: the amount on the list (none: undefined) and the one asked now. */
-  difference: (name: string, listed: string | undefined, asked: string): string =>
-    `${name}: on the list ${listed ?? 'without an amount'}, needed now ${asked}`,
+  /**
+   * One such line: the amount on the list (none: undefined) and the one asked now; `own` is the
+   * part of it this dish put there, where the entry is shared.
+   */
+  difference: (name: string, listed: string | undefined, asked: string, own?: string): string =>
+    `${name}: on the list ${listed ?? 'without an amount'}${own === undefined ? '' : `, ${own} of it for this dish`}, needed now ${asked}`,
   open: 'Open the shopping list',
   undo: 'Undo',
 };

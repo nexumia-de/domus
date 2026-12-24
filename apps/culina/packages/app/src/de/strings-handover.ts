@@ -42,8 +42,8 @@ export const handOverStringsDe: typeof handOverStrings = {
       ? 'Bei 1 davon hat die Liste eine andere Menge, als das Gericht jetzt braucht; die Liste blieb unverändert.'
       : `Bei ${n} davon hat die Liste eine andere Menge, als das Gericht jetzt braucht; die Liste blieb unverändert.`,
   differLabel: 'Mengen auf der Liste und jetzt gebraucht',
-  difference: (name: string, listed: string | undefined, asked: string): string =>
-    `${name}: auf der Liste ${listed ?? 'ohne Menge'}, jetzt gebraucht ${asked}`,
+  difference: (name: string, listed: string | undefined, asked: string, own?: string): string =>
+    `${name}: auf der Liste ${listed ?? 'ohne Menge'}${own === undefined ? '' : `, davon ${own} für dieses Gericht`}, jetzt gebraucht ${asked}`,
   open: 'Einkaufsliste öffnen',
   undo: 'Rückgängig',
 };
