@@ -65,9 +65,9 @@ export const textsEn = {
     inDrinks: (n: number) => (n === 1 ? 'In 1 drink' : `In ${n} drinks`),
     none: 'No bottle matches',
     other: 'Other',
-    more: (n: number) => `${n} more match. Narrow the search.`,
+    more: (n: number) => `${n} more ${n === 1 ? 'matches' : 'match'}. Narrow the search.`,
     clear: 'Clear all',
-    cleared: (n: number) => `Cleared ${n} marks`,
+    cleared: (n: number) => (n === 1 ? 'Cleared 1 mark' : `Cleared ${n} marks`),
     undo: 'Undo',
   },
   preferences: {
@@ -159,9 +159,9 @@ export const textsDe: Texts = {
     inDrinks: (n) => (n === 1 ? 'In 1 Drink' : `In ${n} Drinks`),
     none: 'Keine Flasche passt',
     other: 'Sonstiges',
-    more: (n) => `${n} weitere passen. Die Suche eingrenzen.`,
+    more: (n) => `${n} weitere ${n === 1 ? 'passt' : 'passen'}. Die Suche eingrenzen.`,
     clear: 'Alle abwählen',
-    cleared: (n) => `${n} Markierungen entfernt`,
+    cleared: (n) => (n === 1 ? '1 Markierung entfernt' : `${n} Markierungen entfernt`),
     undo: 'Rückgängig',
   },
   preferences: {
