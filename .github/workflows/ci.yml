@@ -204,13 +204,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: scripts/check.sh mixtura
-      # The build of this commit, for the deploy job below.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: mixtura-dist
-          path: apps/mixtura/packages/app/dist
-          retention-days: 3
-          if-no-files-found: error
 
   # Three jobs share the scripts (apps/mixtura/packages/app/e2e/run.mjs):
   # in one job they took over 9 minutes, the longest job of a run.
