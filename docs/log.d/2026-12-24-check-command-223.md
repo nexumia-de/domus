@@ -2,3 +2,4 @@
 - `scripts/check.test.mjs` (part of `scripts/check.sh root`) runs it with stand-ins for npm and npx, never a real install; that a new part is in the script, `package.json` and `ci.yml` is checked too.
 - **Decided by the agent**: the native apps' jobs stay as they are, because they need GJS and GTK from apt and hand their bundle to the Flatpak job.
 - **Update**: log entries are files in `docs/log.d/` in every part; `AGENTS.md` and the indexes say so.
+- **Fix** in review: a failed build of the model is no longer taken for a good one by the next run ([review](../reviews.md)).

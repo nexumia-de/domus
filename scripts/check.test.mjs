@@ -123,6 +123,20 @@ test('builds the model when its build is missing or older than its source', () =
   assert.deepEqual(check(['culina']).calls, expected);
 });
 
+test('a failed build of the model is not taken for a build by the next run', () => {
+  const build = 'run build -w @nexumia-de/materia';
+  put(source, '', 50);
+  // The real build writes its declarations before it fails on a type error.
+  const npm = join(dir, 'bin/npm');
+  writeFileSync(npm, `${readFileSync(npm, 'utf8').replace('\n', `\n: > '${join(dir, built)}'\n`)}`);
+  for (let run = 0; run < 2; run += 1) {
+    const { code, out, calls } = check(['list'], { FAIL: build });
+    assert.equal(code, 1);
+    assert.deepEqual(calls, [`npm ${build}`]);
+    assert.doesNotMatch(out, /passed/);
+  }
+});
+
 test('browser checks take the arguments and install Chromium when there is none', () => {
   const install = 'npx playwright install --with-deps chromium';
   assert.deepEqual(check(['mixtura', 'e2e', '--shard=1/3']).calls, [

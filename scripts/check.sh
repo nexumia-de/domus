@@ -55,7 +55,12 @@ prepare() {
   local built=packages/model/dist/index.d.ts
   if [[ ! -e $built ||
         -n $(find packages/model/src packages/model/*.* -newer "$built" -print -quit) ]]; then
-    npm run build -w @nexumia-de/materia
+    # A failed build leaves files too: without this one the next run builds
+    # again instead of checking against them.
+    npm run build -w @nexumia-de/materia || {
+      rm -f "$built"
+      exit 1
+    }
   fi
 }
 
