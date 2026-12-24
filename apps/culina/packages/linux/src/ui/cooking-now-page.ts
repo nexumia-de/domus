@@ -1,7 +1,8 @@
 // The two pages over one set of ticked ingredients: "What I have", pushed from Cook (the web app's
 // #/cook/have, docs/behaviour.md#what-i-have), and "Cooking now", pushed from it by "Cook with these"
 // (#/cook/now). Top to bottom: what is ticked (a row per ingredient, each to take out with Undo;
-// "Start over" with Undo), a few common foods while nothing is ticked, in "Cooking now" what the
+// "Start over" with Undo), a few common foods while nothing is ticked, the dishes it can become
+// (./become-list.ts, worked out beside the page), in "Cooking now" what the
 // pan may still need (closed), the quiet lines, what fits by role (or in one list by fit, a switch); the search is in the bottom
 // bar, as on the stock page, and what it finds stands alone. Nothing ticked here is written to the
 // stock. What is shown is `ui.cookingNow` (src/cooking-now.ts): nothing is ranked here.
@@ -22,6 +23,7 @@ import {
   type TasteView,
 } from '@culina/app/core';
 import { withoutPeriod } from '../without-period';
+import { becomeList } from './become-list';
 import { barButton, clear, column, text, textRow, titled, type Page, type Ui } from './context';
 import { cookingList, type ListShown } from './cooking-list';
 
@@ -48,6 +50,9 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
   const tag = cooking ? 'cooking-now' : 'what-i-have';
   const page = new Adw.NavigationPage({ title: t.title, tag, child: view });
 
+  const become = becomeList(ui);
+  /** Shown, not under another page: only then are the dishes worked out. */
+  let onTop = false;
   let shown = fresh();
   /** "What it may still need" stays open across a redraw once opened. */
   let needsOpen = false;
@@ -76,6 +81,8 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
     // Changed on the other of the two pages.
     if (oneListRow.get_active() !== oneList) oneListRow.set_active(oneList);
     readData();
+    // In the order the rows show, so "uses: …" names them in that order too.
+    if (onTop) become.refresh(now.pan.map((line) => line.id));
     const signature = JSON.stringify([
       query,
       now,
@@ -89,13 +96,13 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
     clear(body);
     // While a word is typed what it finds stands alone, at the top.
     if (!searching) {
-      // The dishes the foods can become are not in this app yet, so the hint does not promise them.
-      body.append(text(cooking ? t.intro : s.cook.iHaveHint, 'dimmed'));
+      body.append(text(t.intro, 'dimmed'));
       if (cooking || now.pan.length > 0) body.append(panGroup(now.pan));
       if (!cooking && now.pan.length > 0)
         body.append(barButton(t.cookWith, true, () => ui.push(cookingNowPage(ui, 'cooking'))));
       if ((now.pan.length === 0 || picking) && now.starters.length > 0)
         body.append(starterGroup(now.starters));
+      body.append(become.box);
       if (now.needs !== undefined) body.append(needsGroup(now.needs));
     }
     const notes: string[] = [];
@@ -281,8 +288,15 @@ export function cookingNowPage(ui: Ui, phase: Phase): Page {
     shown = fresh();
     draw();
   });
-  // Back from "Cooking now", where the pan may have changed.
-  page.connect('showing', () => draw());
+  // Also back from "Cooking now", where the pan may have changed, or from a dish.
+  page.connect('showing', () => {
+    onTop = true;
+    draw();
+  });
+  page.connect('hiding', () => {
+    onTop = false;
+    become.drop();
+  });
   draw(true);
   return { page, update: () => draw() };
 }

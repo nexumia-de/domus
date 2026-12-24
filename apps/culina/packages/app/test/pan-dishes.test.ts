@@ -1,7 +1,7 @@
 // "What it can become" (issue 38, src/dishes/pan-dishes.ts): the dishes the finder allows with the
 // pan and the staples as the whole stock, on the real shipped files and the real catalogue (fetched
 // through a stubbed `fetch`). Not proved: a browser (e2e/cooking-become.mjs), a notebook read from a
-// storage (the source is built by hand), the native app (it has no such section).
+// storage (the source is built by hand), the native app (packages/linux/test/can-become.test.ts).
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,13 +24,14 @@ import {
   type PanDish,
   type PanDishesInput,
 } from '../src/dishes/pan-dishes';
+import { lacksLine } from '../src/dishes/lacks-line';
 import { filled, otherFillings } from '../src/dishes/fillings';
 import { applyFillings, framesNow } from '../src/dishes/without-shopping';
 import { listStock } from '../src/notebook';
 import { reset } from '../src/notebook/state';
 import type { DishRecord, StockRecord } from '../src/records';
 import { becomeNow } from '../src/screens/cook/can-become';
-import { becomeShown, lacksLine } from '../src/screens/cook/cooking-become';
+import { becomeShown } from '../src/screens/cook/cooking-become';
 import { STARTERS } from '../src/cooking/starters';
 import { STAPLES } from '../src/stock/staples';
 import { shippedContent } from '../make-classics.mjs';
@@ -181,6 +182,14 @@ describe('"I have chicken, cauliflower and rice" (issue 228)', () => {
     expect(new Set(found.flatMap((d) => d.uses))).toEqual(new Set([CHICKEN, CAULIFLOWER, RICE]));
     for (const plain of ['bai-mi-fan', 'gohan', 'khao-suai', 'basmati-chawal'])
       expect(ids(found)).not.toContain(plain);
+    // The native app's test has the same list (packages/linux/test/can-become.test.ts).
+    expect(ids(becomeNow([CHICKEN, CAULIFLOWER, RICE]))).toEqual([
+      'fried-egg-rice-plate',
+      'dan-chao-fan',
+      'cavolfiore-balsamella',
+      'souvlaki-kotopoulo',
+      'arroz-rojo',
+    ]);
   });
 
   test('the same with the long-grain rice ticked instead of rice', () => {

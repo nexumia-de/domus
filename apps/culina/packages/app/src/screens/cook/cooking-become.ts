@@ -3,9 +3,11 @@
 // the rule src/dishes/pan-dishes.ts). A tap on a frame offered with another filling chooses that
 // filling first, as the frame's page would (kept while the app is open, never stored). Asked again
 // only when the pan changes (the search redraws the list under it on every key), and worked out in
-// slices after the tap is drawn: one pass takes about two seconds on a slow phone, which would
-// otherwise hold the tapped chip and every key until it ends. Until then the rows of the pan
-// before stay and the section says it is busy.
+// slices (src/dishes/in-slices.ts) after the tap is drawn: one pass takes about two seconds on a
+// slow phone, which would otherwise hold the tapped chip and every key until it ends. Until then the
+// rows of the pan before stay and the section says it is busy.
+import { inSlices } from '../../dishes/in-slices';
+import { lacksLine } from '../../dishes/lacks-line';
 import type { PanDish } from '../../dishes/pan-dishes';
 import { applyFillings } from '../../dishes/without-shopping';
 import { el } from '../../shell/el';
@@ -15,23 +17,11 @@ import { becomeSteps } from './can-become';
 
 /** The least ticked ingredients for the section: one, since it took in "Start from one ingredient" (issue 228). */
 export const BECOME_FROM = 1;
-/** At most this many lacking lines are named; more say how many. */
-const NAMED = 2;
-/** The longest the finder runs before the page may draw and take a tap or a key, in ms. */
-const SLICE = 30;
 
 const t = strings.cook;
 
 /** True when the pan holds enough for the section. */
 export const becomeShown = (pan: readonly string[]): boolean => pan.length >= BECOME_FROM;
-
-/** "lacks: coconut milk", "lacks 3 more", or nothing when the dish lacks nothing. */
-export const lacksLine = (dish: Pick<PanDish, 'lacking' | 'lacks'>): string | undefined =>
-  dish.lacking === 0
-    ? undefined
-    : dish.lacking <= NAMED && dish.lacks.length === dish.lacking
-      ? t.becomeLacks(dish.lacks.join(', '))
-      : t.becomeLacksMore(dish.lacking);
 
 /** @param one - One ingredient is ticked: every dish uses it, so no row says so. */
 const row = (dish: PanDish, nameOf: (id: string) => string, one: boolean): HTMLElement => {
@@ -75,49 +65,35 @@ const draw = (
 export const becomeSection = (nameOf: (id: string) => string, drawn: () => void): BecomeSection => {
   let asked: string | undefined;
   let shown: HTMLElement[] = [];
-  /** The pan being worked out; a newer pan drops the work for an older one. */
-  let run = 0;
-  let working = false;
+  const work = inSlices<PanDish[]>({
+    later: (next) => void setTimeout(next, 0),
+    clock: () => performance.now(),
+  });
   return {
     nodes: () => shown,
-    busy: () => working,
+    busy: work.busy,
     refresh(pan) {
       const key = pan.join('\u0000');
       if (key === asked) return;
       asked = key;
-      run += 1;
       if (!becomeShown(pan)) {
         shown = [];
-        working = false;
+        work.drop();
         return;
       }
-      const mine = run;
-      const steps = becomeSteps(pan);
-      working = true;
-      const slice = (): void => {
-        if (mine !== run) return;
-        const until = performance.now() + SLICE;
-        let step: IteratorResult<void, PanDish[]>;
-        try {
-          step = steps.next();
-          while (step.done !== true && performance.now() < until) step = steps.next();
-        } catch (error) {
+      work.start(
+        becomeSteps(pan),
+        (dishes) => {
+          shown = draw(dishes, nameOf, pan.length);
+          drawn();
+        },
+        () => {
           // No section rather than a busy one for good; the same pan is asked again next time.
           shown = [];
-          working = false;
           asked = undefined;
           drawn();
-          throw error;
-        }
-        if (step.done !== true) {
-          setTimeout(slice, 0);
-          return;
-        }
-        shown = draw(step.value, nameOf, pan.length);
-        working = false;
-        drawn();
-      };
-      setTimeout(slice, 0);
+        },
+      );
     },
   };
 };

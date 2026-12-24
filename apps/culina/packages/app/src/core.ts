@@ -48,6 +48,11 @@ export { readyKeysOf } from './dishes/ready-now';
 export { applyFillings, framesNow, withoutShoppingOf } from './dishes/without-shopping';
 export type { Filling } from './dishes/fillings';
 export type { WithoutShopping } from './dishes/without-shopping';
+// "What it can become" (issue 248): the rule, its words and the way to work it off beside the page.
+export { panDishesOf, panDishesSteps } from './dishes/pan-dishes';
+export type { PanDish } from './dishes/pan-dishes';
+export { lacksLine } from './dishes/lacks-line';
+export { inSlices } from './dishes/in-slices';
 export { useUpFrom, useUpNote } from './dishes/use-up-order';
 export type { UseUpNow } from './dishes/use-up-order';
 export type { UseUpMark } from './cook/one-list';
@@ -156,7 +161,7 @@ export { knownWithoutMeatAndFish, tasteView } from './taste/view';
 export type { TasteNeed, TasteView } from './taste/view';
 export { needText, needsSummary } from './taste/words';
 // "Your staples" (issue 143): the preselection, which are set up and which are out.
-export { STAPLES, initialStaples, listedStaples, stapleIds } from './stock/staples';
+export { STAPLES, assumedStaples, initialStaples, listedStaples, stapleIds } from './stock/staples';
 export { outStaples } from './stock/gone-staples';
 export type { OutStaple } from './stock/gone-staples';
 export { belowOf } from './characters/classes';

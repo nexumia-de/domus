@@ -9,4 +9,6 @@ declare module 'gi://*' {
 declare module 'system' {
   export const programArgs: string[];
   export function exit(code: number): never;
+  /** A full garbage collection, now. */
+  export function gc(): void;
 }

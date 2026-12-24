@@ -13,6 +13,7 @@ import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { becomeSteps } from './interact-become.mjs';
 import { columnSteps } from './interact-columns.mjs';
 import { fillingSteps } from './interact-filling.mjs';
 import { frameSteps } from './interact-frame.mjs';
@@ -37,17 +38,17 @@ const BAR_BUTTON = [180, 681];
 const WHAT_I_HAVE_BUTTON = [90, 686];
 const STOCK_BUTTON = [270, 686];
 // "What I have" (as of 2026-12-23): the first of the common foods, the first row of a search, the
-// minus of the one ticked food and "Cook with these" under it; "Cooking now", pushed from there:
-// "What it may still need".
+// minus of the one ticked food and "Cook with these" under it.
 const FIRST_COMMON_FOOD = [61, 162];
 const FIRST_FOUND_ROW = [180, 125];
 const PAN_REMOVE = [312, 180];
 const COOK_WITH = [180, 251];
-const NEEDS_ROW = [180, 282];
-// Under it, with "What it may still need" closed (as of 2026-12-23, 55-cooking-now): the switch "All in
-// one list, by fit" and the first group, "Another vegetable".
-const ONE_LIST_SWITCH = [311, 398];
-const FIRST_GROUP = [180, 470];
+// "Cooking now", pushed from there, with the rice ticked and scrolled past the dishes it can become
+// by one slow drag (as of 2026-12-24, 55-cooking-now-list): "What it may still need", closed, the switch
+// "All in one list, by fit" and the first group, "Another vegetable".
+const NEEDS_ROW = [180, 202];
+const ONE_LIST_SWITCH = [311, 314];
+const FIRST_GROUP = [180, 387];
 // A dish scrolled to its end (the burgers, 56-dish-foot): the two rows of "Goes with".
 const PROVEN_ROW = [180, 465];
 const FLAVOUR_ROW = [180, 527];
@@ -156,11 +157,11 @@ const pageOf = async (s, x0 = 0, y = 700) => {
   };
   return pages[bar.join('')] ?? 'unknown';
 };
-/** A line of the app's own log that names a defect (JS errors, GTK criticals). */
+/** A line of the app's own log that names a defect (JS errors, GTK criticals), with what GJS blames. */
 const defects = (s) =>
   s.log
     .split('\n')
-    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError/.test(line));
+    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError|offending/.test(line));
 
 async function main() {
   const gjsFile = await bundleApp();
@@ -399,11 +400,19 @@ async function main() {
       await sleep(9000); // until the toast is gone
       await s.click(...COOK_WITH);
       await sleep(1500);
-      const ranked = shotName('55-cooking-now');
       check(
         (await changedSince(s, empty, '55-cooking-now')) > 0.05 && (await pageOf(s)) === 'search',
         'Cook with these opens Cooking now',
       );
+      await sleep(1500); // the dishes it can become are there
+      await s.touch(180, 600, 180, 230, { stepMs: 60, restMs: 600 });
+      // The drag ends between two pixels, the first redraw on one: a fold and back does that first.
+      for (let i = 0; i < 2; i++) {
+        await s.click(...FIRST_GROUP);
+        await sleep(800);
+      }
+      const ranked = shotName('55-cooking-now-list');
+      await s.shot(ranked);
       // What fits stands by role (issue 210): a group folds and opens, the switch gives one list.
       await s.click(...FIRST_GROUP);
       await sleep(800);
@@ -516,6 +525,21 @@ async function main() {
     pageOf,
     isOn: async (s, x, y) => isBeet(await pixelAt(s, x, y)),
   });
+
+  // "What it can become" (issue 248).
+  {
+    const dir = seed('become');
+    await becomeSteps({
+      session: () => forAScreen(360, 720, dir, gjsFile),
+      shot: shotName,
+      check,
+      defects,
+      changedSince,
+      pageOf,
+      pan: () => panOf(dir)?.ids,
+      stock: () => JSON.stringify(records(dir)),
+    });
+  }
 
   // The choice of filling by its combo row (issue 220).
   await fillingSteps({
