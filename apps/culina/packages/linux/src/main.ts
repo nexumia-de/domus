@@ -31,12 +31,14 @@ import {
   soupFetch,
 } from '@nexumia-de/gjs';
 import { displayName, strings } from '@culina/app/core';
+import { createCanBecome } from './can-become';
 import { createCookingNow } from './cooking-now';
 import { createFlavour } from './flavour';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
 import { withoutPeriod } from './without-period';
 import type { Page, Ui } from './ui/context';
+import { idleTurns } from './ui/idle';
 import { showPreferences } from './ui/preferences';
 import { cookListPage } from './ui/cook-list-page';
 
@@ -141,6 +143,12 @@ application.connect('activate', () => {
     meatFree: () => session.dishFilter().meatFree === true,
     stock: () => session.state().stock,
   });
+  const canBecome = createCanBecome({
+    session,
+    lang,
+    today,
+    ...idleTurns(),
+  });
 
   const nav = new Adw.NavigationView();
   const toasts = createToasts(nav);
@@ -164,6 +172,7 @@ application.connect('activate', () => {
     session,
     flavour,
     cookingNow,
+    canBecome,
     t,
     s: strings,
     lang,

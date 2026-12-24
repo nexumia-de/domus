@@ -59,6 +59,13 @@ export const stapleIds = (stock: readonly StockRecord[]): string[] =>
   stock.flatMap((i) => (i.ref.kind === 'ingredient' && i.always === true ? [i.ref.id] : []));
 
 /**
+ * The staples a dish may count on, each once: the ones there, or before any is set up (`setUp`: one
+ * is there or out) the whole list, so that no cook starting out is judged by an empty kitchen.
+ */
+export const assumedStaples = (stock: readonly StockRecord[], setUp: boolean): string[] =>
+  setUp ? [...new Set(stapleIds(stock))] : STAPLES.map((s) => s.id);
+
+/**
  * The staples the cook starts from: the ones already set up, those that are there and those that
  * are out (`out`: their ids), or the whole list on a first visit.
  */

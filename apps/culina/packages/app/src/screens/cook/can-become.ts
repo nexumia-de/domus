@@ -9,8 +9,8 @@ import { shippedNow } from '../../cook/entries';
 import { cookToday, notebookSource } from '../../cook/source';
 import { finished, panDishesSteps, type PanDish } from '../../dishes/pan-dishes';
 import { offeredNow } from '../../dishes/offered-now';
-import { framesNow, staplesOnly, staplesSetUp } from '../../dishes/without-shopping';
-import { STAPLES, stapleIds } from '../../stock/staples';
+import { framesNow, staplesSetUp } from '../../dishes/without-shopping';
+import { assumedStaples } from '../../stock/staples';
 
 /**
  * The dishes the pan and the staples allow, best first, worked out in steps (`panDishesSteps`).
@@ -19,7 +19,7 @@ import { STAPLES, stapleIds } from '../../stock/staples';
 export function* becomeSteps(pan: readonly string[], limit = 5): Generator<void, PanDish[]> {
   yield;
   const source = notebookSource();
-  const staples = staplesSetUp() ? stapleIds(staplesOnly(source).stock) : STAPLES.map((s) => s.id);
+  const staples = assumedStaples(source.stock, staplesSetUp());
   const notRefused = offeredNow({});
   const entries = new Map(
     dishEntries()
