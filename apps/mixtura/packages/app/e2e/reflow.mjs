@@ -2,13 +2,14 @@
 // every route the page does not scroll sideways and no essential text is cut
 // off, with the text at 200 % at the phone's 360 px, and at 320 px wide with
 // the text at 100 % and at 200 %, in English and in German. No word of a
-// header title is broken without a hyphen (issue 152), at 100 % also with a
-// system font wider than this computer's.
+// header title (issue 152) or of a button in the action bar (issue 271) is
+// broken without a hyphen, at 100 % also with a system font wider than this
+// computer's.
 //
 //   node e2e/reflow.mjs
 import { titleFault } from '@nexumia-de/hospes/testing/title';
 import { launch } from './browser.mjs';
-import { findings } from './cut-off.mjs';
+import { barFaults, findings } from './cut-off.mjs';
 import { expect, serve } from './serve.mjs';
 
 const routes = [
@@ -69,6 +70,8 @@ const walk = async (locale, [label, width, height, text]) => {
       const fault = await titleFault(page, { wide });
       if (fault)
         problems.push(`${locale} ${label} ${name}: title${wide ? ', wide font' : ''} ${fault}`);
+      for (const bar of await page.evaluate(barFaults, wide))
+        problems.push(`${locale} ${label} ${name}: action bar${wide ? ', wide font' : ''} ${bar}`);
     }
   }
   await context.close();
@@ -78,7 +81,7 @@ for (const size of sizes) await Promise.all(['en-GB', 'de-DE'].map((locale) => w
 if (problems.length > 0) console.log(problems.join('\n'));
 expect(
   problems.length === 0,
-  `no sideways scrolling, cut-off text or title broken without a hyphen on ${routes.length} routes x ${sizes.length} sizes, English and German`,
+  `no sideways scrolling, cut-off text, title or action bar label broken without a hyphen on ${routes.length} routes x ${sizes.length} sizes, English and German`,
 );
 await browser.close();
 await site.close();
