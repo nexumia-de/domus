@@ -1067,7 +1067,8 @@ note of an existing line are kept as they are.
   "Zucchini" with "Courgettes" below it, marked with its `lang`. Rows whose
   shown name has the text come first. A copy taken earlier is searched with
   the catalogue's [English aliases](ingredient-catalogue.md#english-aliases) of
-  today, from the moment the catalogue is loaded; nothing is written. Until
+  today, from the moment the catalogue is loaded; nothing is written. Rows
+  that this changes nothing in stay, with their focus. Until
   2026-12-24 only the shown name was searched, and the picker offered to
   create the food a second time (issue 305). **Test:**
   `test/notebook-search.test.ts`, `e2e/catalogue-again.mjs`.

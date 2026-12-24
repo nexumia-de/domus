@@ -116,7 +116,52 @@ const olderCopy = async (browser, origin) => {
   await context.close();
 };
 
+/** The catalogue landing replaces no row it changes nothing in: a focused or pressed one stays. */
+const stockLate = async (browser, origin) => {
+  const label = 'the quick entry, the catalogue late';
+  const context = await browser.newContext(phone);
+  const page = await context.newPage();
+  await open(page, origin, 'dishes/new');
+  const copy = { ...ZUCCHINI, names: { de: ZUCCHINI.names.de } };
+  delete copy.parentId;
+  check((await putStore(page, 'ingredients', copy)) === 'ok', `${label}: stored`);
+  for (const [word, stays] of [
+    ['zucch', true],
+    ['courgette', false],
+  ]) {
+    let release;
+    const held = new Promise((done) => (release = done));
+    await page.route('**/catalogue.json', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await open(page, origin, 'stock/add');
+    await page.locator('.stock-add input[type="search"]').fill(word);
+    const tick = page.locator('.stock-picks .stock-tick');
+    check((await tick.count()) === (stays ? 1 : 0), `${label}: "${word}" before it is there`);
+    if (stays) await tick.focus();
+    release();
+    await page
+      .locator('.stock-add .picker-catalogue .picker-empty', { hasText: 'Loading' })
+      .waitFor({
+        state: 'detached',
+      });
+    if (stays) {
+      check(
+        await tick.evaluate((node) => node === document.activeElement),
+        `${label}: the row keeps its focus`,
+      );
+    } else {
+      await tick.waitFor();
+      check((await text(tick)).includes('Courgettes'), `${label}: today's alias finds the copy`);
+    }
+    await page.unroute('**/catalogue.json');
+  }
+  await context.close();
+};
+
 export const catalogueAgain = async (browser, origin) => {
   await twice(browser, origin);
   await olderCopy(browser, origin);
+  await stockLate(browser, origin);
 };

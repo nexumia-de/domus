@@ -65,10 +65,18 @@ export const stockAddScreen = (): HTMLElement => {
           undo && { label: t.undo, run: () => void restoreStock(undo).then(sayFailedUndo) },
         );
       }),
+    // The section has drawn itself; the rows above stay, with their focus and a tap, unless a name
+    // of today finds more.
     () => {
-      if (search.value.trim() !== '') draw();
+      const found = find();
+      if (signature(found) !== drawn) drawOwn(found);
     },
   );
+  const find = (): FoundItem<Candidate>[] =>
+    candidates(listIngredients(), listComponents(), search.value, (id) => catalogue.shipped(id));
+  const signature = (found: readonly FoundItem<Candidate>[]): string =>
+    JSON.stringify(found.map((c) => [c.ref, c.through]));
+  let drawn: string | undefined;
 
   const pick = (c: FoundItem<Candidate>): HTMLElement => {
     const item = el('li', 'stock-pick');
@@ -108,18 +116,19 @@ export const stockAddScreen = (): HTMLElement => {
     return item;
   };
 
-  const draw = (): void => {
-    list.replaceChildren();
+  const drawOwn = (shown: readonly FoundItem<Candidate>[]): void => {
+    drawn = signature(shown);
+    list.replaceChildren(...shown.map(pick));
     quiet.textContent = '';
-    const shown = candidates(listIngredients(), listComponents(), search.value, (id) =>
-      catalogue.shipped(id),
-    );
-    list.append(...shown.map(pick));
     list.hidden = shown.length === 0;
     if (shown.length === 0) {
       const own = listIngredients().length + listComponents().length;
       quiet.textContent = own === 0 ? t.yourEmpty : t.yourNone;
     }
+  };
+  // Every change of the stock comes here: a tick changes a row, not what is found.
+  const draw = (): void => {
+    drawOwn(find());
     catalogue.update();
   };
 

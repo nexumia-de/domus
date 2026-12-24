@@ -1,5 +1,6 @@
 // What the quick entry offers to tick: the notebook's own ingredients and components (heads),
-// filtered by the search text over every name (shared/notebook-search). The catalogue is a section of its own (screens/editor).
+// filtered by the search text over every name (shared/notebook-search). The catalogue is a section
+// of its own (screens/editor).
 import type { ComponentRef } from '@culina/engine';
 import { appLang } from '../shared/locale';
 import { displayName, type Named } from '../shared/names';
