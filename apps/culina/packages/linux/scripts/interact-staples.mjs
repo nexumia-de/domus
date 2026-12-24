@@ -64,9 +64,7 @@ export async function staplesSteps({ dir, session, records, shot, check, defects
     await sleep(600);
     check(staples().length === 31, 'from Stock: Save writes the 31 of the preselection');
     await s.shot(shot('76-stock-with-staples'));
-    // Until the toast is gone: a page opened while one shows logs a GTK critical, on every page of the
-    // native apps (issue 268).
-    await sleep(9000);
+    // While the toast shows: that logged GTK criticals (issue 268), which `defects` finds.
     await s.click(...STAPLES_ROW);
     await sleep(600);
     await s.shot(shot('77-your-staples'));

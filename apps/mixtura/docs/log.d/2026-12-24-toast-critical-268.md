@@ -1,0 +1,1 @@
+- **Fix** ([issue 268](https://github.com/nexumia-de/domus/issues/268), [native app](../native-linux.md)): opening a drink while a toast shows logs no GTK critical any more; the fix is in the shared package ([its log](../../../../packages/gjs/docs/log.d/2026-12-24-268-toast-critical.md)). The interaction check opens one after Clear All.

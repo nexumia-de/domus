@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
+import { Session, defects, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
@@ -69,11 +69,6 @@ const changedSince = async (s, earlier, name) => {
   await s.shot(now);
   return difference(s, earlier, now);
 };
-/** A line of the app's own log that names a defect (JS errors, GTK criticals). */
-const defects = (s) =>
-  s.log
-    .split('\n')
-    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError/.test(line));
 
 async function main() {
   const gjsFile = await bundleApp();
@@ -184,6 +179,19 @@ async function main() {
         present(dir).length === 1,
         'a search typed while the toast shows finds a bottle, and its switch marks it',
         `${present(dir).length}`,
+      );
+
+      // A page opened while the toast shows (issue 268).
+      await s.click(...BACK);
+      await s.click(...BOTTLES);
+      await s.click(...CLEAR_ALL);
+      await s.click(...BACK);
+      const list = shotName('15-drinks-with-toast');
+      await s.shot(list);
+      await s.click(...FIRST_ROW);
+      check(
+        (await changedSince(s, list, '16-drink-with-toast')) > 0.05,
+        'a drink opens while the toast shows',
       );
       check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));
     } finally {

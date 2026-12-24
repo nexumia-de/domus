@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
-import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
+import { Session, defects, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import {
   heightOf,
@@ -297,6 +297,16 @@ async function main() {
         'an action without a message takes the older toast away',
         said(),
       );
+
+      // A page opened while the toast shows (issue 268). The tap before opened Bread, which lies
+      // where Undo was; back on the list Apples is ticked and then the entry below it is opened.
+      await s.click(...WORDS_AT.back);
+      await s.click(...TICK_BREAD);
+      check(bought('Apples'), 'back on the list a tick marks the first entry bought', said());
+      await s.click(...ROW.bread);
+      await s.shot(shotName('03b-entry-with-toast'));
+      check(!(await isListPage(s)), 'an entry opens while the toast shows');
+      check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));
     } finally {
       await s.stop();
     }

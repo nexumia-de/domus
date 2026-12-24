@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
+import { Session, defects, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
 import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference, isNear, pixelAt } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
@@ -157,11 +157,6 @@ const pageOf = async (s, x0 = 0, y = 700) => {
   };
   return pages[bar.join('')] ?? 'unknown';
 };
-/** A line of the app's own log that names a defect (JS errors, GTK criticals), with what GJS blames. */
-const defects = (s) =>
-  s.log
-    .split('\n')
-    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError|offending/.test(line));
 
 async function main() {
   const gjsFile = await bundleApp();
