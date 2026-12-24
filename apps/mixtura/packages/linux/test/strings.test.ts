@@ -33,6 +33,17 @@ test('texts with a number or a name give the same placeholders in both languages
   expect(textsDe.bottles.count(2, 5)).toMatch(/2.*5/);
 });
 
+test('one bottle is counted in the singular, two in the plural', () => {
+  expect(textsEn.bottles.cleared(1)).toBe('Cleared 1 mark');
+  expect(textsEn.bottles.cleared(2)).toBe('Cleared 2 marks');
+  expect(textsDe.bottles.cleared(1)).toBe('1 Markierung entfernt');
+  expect(textsDe.bottles.cleared(2)).toBe('2 Markierungen entfernt');
+  expect(textsEn.bottles.more(1)).toBe('1 more matches. Narrow the search.');
+  expect(textsEn.bottles.more(2)).toBe('2 more match. Narrow the search.');
+  expect(textsDe.bottles.more(1)).toBe('1 weitere passt. Die Suche eingrenzen.');
+  expect(textsDe.bottles.more(2)).toBe('2 weitere passen. Die Suche eingrenzen.');
+});
+
 test('names are joined and the rest is counted', () => {
   expect(joinNames(['Gin', 'Campari'])).toBe('Gin, Campari');
   expect(joinNames(['a', 'b', 'c', 'd'])).toBe('a, b, c, d');
