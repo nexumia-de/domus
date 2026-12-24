@@ -46,6 +46,12 @@ export async function stopAll() {
   for (const session of [...live]) await session.stop();
 }
 
+/** The lines of a session's app log that name a defect (JS errors, GTK criticals), with what GJS blames. */
+export const defects = (session) =>
+  session.log
+    .split('\n')
+    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError|offending/.test(line));
+
 export class Session {
   /**
    * @param {{ appId: string, dataEnv: string, gjsFile: string, dataDir: string, width: number, height: number, lang?: 'en' | 'de' }} o

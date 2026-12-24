@@ -21,13 +21,14 @@ Plain Node scripts in `tooling/`, exported by the package
 | `interact-pixels.mjs`   | Pixel helpers: a pixel's colour, the height of a coloured run, the share of pixels that differ between two screenshots                                                                                                                                                | -                                                    |
 | `interact-rows.mjs`     | The package's own check of `editOnTap` by touch (`npm run interact:rows -w @nexumia-de/gjs`): bundles `src/rows-check.ts`, a window of 30 text fields, and reads its printed scroll position and focus                                                                | - (no app)                                           |
 | `interact-messages.mjs` | The package's own check of what a failed join or creation says (`npm run interact:messages -w @nexumia-de/gjs`, under a minute; `SHOTS=<folder>` keeps screenshots): bundles `src/messages-check.ts`, a window with the real groups, a store in memory and no network | - (no app)                                           |
+| `interact-toasts.mjs`   | The package's own check of where a toast stands (`npm run interact:toasts -w @nexumia-de/gjs`, about 20 s): bundles `src/toasts-check.ts`, opens and leaves pages with bottom bars of other heights while a toast shows, and reads its place and GTK's log            | - (no app)                                           |
 
 The compile-time constants of an app (`__APP_ID__`, `__VERSION__`,
 `__GITHUB_API__`, and the app's data such as Mixtura's seed) are
 replaced by esbuild: the GitHub address is compiled in and never an
 input of the running app.
 
-`npm run interact -w @nexumia-de/gjs` runs both of the package's own checks.
+`npm run interact -w @nexumia-de/gjs` runs all three of the package's own checks.
 
 # Smoke
 
@@ -66,6 +67,9 @@ move-resize handling.
 `session.shot(file)` first moves the pointer to the bottom right corner,
 in steps: after a single jump GTK sometimes kept the hover shade of the
 widget the pointer had left, until the next motion.
+
+`defects(session)` of `interact-lib.mjs` gives the lines of the app's log
+that name a defect (JS errors, GTK criticals); every app's check reads it.
 
 `interact-pixels.mjs` has `scrolledBy(session, before, after)`: how far
 the content moved up between two screenshots (the shift at which a band

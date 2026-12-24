@@ -108,7 +108,11 @@ data of the checks and for tests; it is a separate entry
   while no Undo shows. The toast stands 12 px above
   the bottom bar of the shown page, whatever its height
   (`toast-place.ts` follows the `bottom-bar-height` of the page's
-  `AdwToolbarView`, also while a toast shows), and a scrolling column with
+  `AdwToolbarView`, also while a toast shows). That property changes while
+  GTK allocates the page; a style changed there reaches the toast with the
+  size measured before, and GTK logs criticals from `gtk_widget_measure`.
+  So the margin changes in a tick callback, at the start of the next frame
+  (issue 268). A scrolling column with
   the style class `TOAST_ROOM` gets room under its last row meanwhile, so
   a toast covers nothing (issue 232). The overlay is around the
   navigation view and not inside a page, so a toast outlives the page it
