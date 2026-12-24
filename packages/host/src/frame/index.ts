@@ -25,5 +25,7 @@ export { displaySettings } from './display-settings';
 export type { DisplaySettingsOptions } from './display-settings';
 export { LANG_CHOICES, THEME_CHOICES, displayDe, displayEn } from './display-texts';
 export type { DisplayTexts, LangChoice, ThemeChoice } from './display-texts';
+export { pressHold } from './press-hold';
+export type { PressHold } from './press-hold';
 export { createNav } from './nav';
 export type { FrameNav, NavEntry } from './nav';

@@ -53,7 +53,7 @@ export function render(root: HTMLElement, shell: Shell): void {
   // A sheet holding the focus itself (it takes it when it opens) keeps it through a redraw.
   const sheetFocused = active?.getAttribute('data-sheet');
   const caret =
-    active instanceof HTMLInputElement
+    active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement
       ? { start: active.selectionStart, end: active.selectionEnd }
       : null;
   active?.dispatchEvent(new Event('search-cancel'));
@@ -110,7 +110,11 @@ export function render(root: HTMLElement, shell: Shell): void {
     again.value = active.value;
     again.dispatchEvent(new Event('input'));
   }
-  if (again instanceof HTMLInputElement && caret?.start != null && caret.end != null) {
+  if (
+    (again instanceof HTMLInputElement || again instanceof HTMLTextAreaElement) &&
+    caret?.start != null &&
+    caret.end != null
+  ) {
     again.setSelectionRange(caret.start, caret.end);
   }
 }
