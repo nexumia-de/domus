@@ -47,7 +47,7 @@ const WORDS = {
     readonly: /^Das Token/,
     joined: /^Household beigetreten$/,
     long: /^3 auf die Einkaufsliste gesetzt. 2 standen schon darauf.$/,
-    undo: /^Zur.{1,2}ck$/,
+    undo: /^R.{1,2}ckg.{1,2}ngig$/,
     short: /^Erledigt$/,
   },
 };
@@ -132,6 +132,24 @@ async function run(lang, started) {
       'long-toast: its Undo works, a short text has one line',
       st,
     );
+
+    // Texts of about one line: the toast shows two labels, the text and its Undo, both whole
+    // (issue 316: the text took the button's room, "Rüc…").
+    const both = (st) =>
+      st.toasts.length === 2 && w.undo.test(st.toasts[1].text) && st.toasts.every((t) => !t.cut);
+    const seen = new Set();
+    for (let i = 1; i <= 7; i++) {
+      s.activate('next-toast');
+      st = await until((now) => both(now) && !seen.has(now.toasts[0].text));
+      await shot(`next-toast-${i}`);
+      const text = st.toasts[0]?.text;
+      check(
+        both(st) && !seen.has(text),
+        `next-toast: "${text}" and its Undo show whole`,
+        st.toasts,
+      );
+      seen.add(text);
+    }
 
     s.activate('preferences');
     await sleep(1200);
