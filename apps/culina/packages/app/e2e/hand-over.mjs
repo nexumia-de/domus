@@ -375,12 +375,30 @@ const run = async (browser, server, lang, width) => {
       (await listEntries(page)).some((e) => e.value.name === t.egg),
     `${label}: at other portions the eggs are put on; one sentence says three amounts differ, the line is listed apart from the status (${differences.join('; ')})`,
   );
-  await waitCount(page, t.offerDone(n + 1));
-  await portionsBy(page, t, -4);
-  await waitCount(page, t.offerSome(n, n - 3));
+  // The list holds three of them at other amounts: they do not count as "as needed now".
   check(
-    (await page.getByRole('button', { name: t.open }).count()) === 1,
-    `${label}: back at the portions handed first, the amount differs from the last hand-over and the offer keeps its button`,
+    (await countText(page)) === t.offerSome(n + 1, n - 2),
+    `${label}: lines the list holds at another amount are not counted (${await countText(page)})`,
+  );
+  await page.getByRole('button', { name: t.open }).click();
+  await section.waitFor();
+  check(
+    (await lineBoxes.count()) === n + 1 &&
+      (await lineBoxes.evaluateAll((b) => b.every((x) => !x.checked))) &&
+      (await section.locator('.handover-put').isDisabled()),
+    `${label}: what the list answered for these portions is not ticked again`,
+  );
+  await page.keyboard.press('Escape');
+  await section.waitFor({ state: 'detached' });
+  await portionsBy(page, t, -4);
+  await page.waitForFunction(
+    (was) => document.querySelector('.handover-count')?.textContent !== was,
+    t.offerSome(n + 1, n - 2),
+  );
+  check(
+    (await countText(page)) === t.offerDone(n) &&
+      (await page.getByRole('button', { name: t.open }).count()) === 0,
+    `${label}: back at the portions handed first, the list holds what is needed: said, no button (${await countText(page)})`,
   );
   await page.getByRole('button', { name: t.undo }).click();
   await page.waitForFunction(() => document.querySelector('.handover-undo') === null);

@@ -2402,11 +2402,17 @@ stock and for own dishes. Culina keeps no shopping list of its own
   der Einkaufsliste."), and when all of them are there "The 6 ingredients the stock lacks for this are on
   the shopping list." ("Die 6 Zutaten, die laut Vorrat dafür nötig
   sind, stehen auf der Einkaufsliste.") **without a button**. Only what
-  this page handed over (or found there, `already`) **with the amount
-  needed now** counts: at other portions or with another filling a line
-  handed at another amount is not counted, the button stays and the
-  confirmation ticks that line again, so the hand-over says what
-  differs. After Undo, what it took off, put back as before this dish,
+  this page handed over (or found there, `already`) and what the list
+  holds **with the amount needed now** counts (`src/shared-list/handed.ts`):
+  at other portions or with another filling a line handed at another
+  amount is not counted, the button stays and the confirmation ticks
+  that line again, so the hand-over says what differs. Where it then
+  says that the list kept another amount (issue 246), the line counts
+  by the amount on the list, not by the one asked: it is not counted,
+  the button stays, and the confirmation leaves it unticked for this
+  amount, since it would only say "already" once more; the cook can
+  still tick it (it was removed in Emptio since). Back at the portions
+  the list was written for it counts again. After Undo, what it took off, put back as before this dish,
   found removed or found ticked as bought in the shopping list no longer
   counts; an entry edited there since is still on the list and counts; the list itself is not read on a draw (that would be one
   database read on every draw of every dish page, for a line that the
@@ -2427,8 +2433,8 @@ stock and for own dishes. Culina keeps no shopping list of its own
 - **The confirmation** opens in place under the offer (an inline
   section, as Swap and the closed sections of the dish page open; the
   app has no dialog): "For the shopping list", one checkbox per line
-  with the amount as it will be written, ticked unless this page put it
-  on the list already; under "Not in the catalogue, no amount" the free
+  with the amount as it will be written, ticked unless the list has
+  answered this page for it at this amount already; under "Not in the catalogue, no amount" the free
   names, unticked; "Goes on the shopping list of the space “Home”."
   ("Kommt auf die Einkaufsliste des Raums „Home“.") when the household
   has more than one space; "The shopping list could not be synced
@@ -2539,13 +2545,16 @@ each opened with one click; the offer under the ingredients, portions
 and a free name ticked by hand, the message and its focus without a
 ring, the list read from the database, the offer counting what was put
 on, a hand-over that writes nothing keeping Undo, one Undo for two, a
-refused write, other portions with the differing amount listed apart;
+refused write, other portions with the differing amount listed apart,
+not counted and not ticked again;
 in English the module that does not load and one of another build), and
 the site e2e (`scripts/site-e2e.mjs`: Emptio shows the entries with
 their amounts and the dish; Undo leaves the entry ticked there). Without
 a stock and for an own dish: `e2e/hand-over-fresh.mjs` (360 x 720,
 English and German: both groups, the list read from the database, Undo,
-the stock still empty, an own dish's grams on its page),
+the stock still empty, an own dish's grams on its page, the burrito
+handed over again at other portions after a reload),
+`test/hand-over-handed.test.ts` (which lines count as needed now),
 `test/hand-over-lines.test.ts` › 'usualIds …', `test/hand-over-own.test.ts`
 (portions, a swap, a batch in stock, the grams of the page). Not
 proved: a screen reader, a real phone, two spaces and a failed list

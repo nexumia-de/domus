@@ -17,6 +17,7 @@ import type { Lang } from '@culina/engine';
 import { catalogueEntries } from '../../classics/names';
 import { cookToday, notebookSource } from '../../cook/source';
 import { listGoneStaples, listStatus, listStock, listWriter, stockSpaces } from '../../notebook';
+import { heldAsNeeded } from '../../shared-list/handed';
 import { listAmountText } from '../../shared-list/lines';
 import { lackingAmounts, lineName, usualIds, type KitchenInput } from '../../shared-list/report';
 import { offerText } from '../../shared-list/words';
@@ -69,15 +70,13 @@ export const handOverOffer = (dish: OfferedDish, lang: Lang, redraw: () => void)
   const again = (): void => session.draw?.();
   const kitchen = kitchenNow(lang);
   const found = kitchen === undefined ? undefined : dish.lack(kitchen);
-  // Handed over by this page with the amount needed now; at other portions or with another
-  // filling a line differs, and the offer keeps its button.
+  // Handed over by this page, and on the list with the amount needed now; at other portions, with
+  // another filling or where the list kept its own amount a line differs, and the button stays.
   const lacking =
     found === undefined
       ? undefined
       : lackingAmounts(found, lang, (amount, measure) => listAmountText(amount, lang, measure));
-  const settled = lacking?.filter(
-    (l) => session.handed.has(l.id) && session.handedAt.get(l.id) === l.amount,
-  );
+  const settled = lacking?.filter((l) => heldAsNeeded(session.handed.get(l.id), l.amount));
   const offer = offerText(lacking?.length, w, settled?.length, stocked());
   if (offer === undefined || !offer.button) session.open = false;
   const box = el('div', 'handover');

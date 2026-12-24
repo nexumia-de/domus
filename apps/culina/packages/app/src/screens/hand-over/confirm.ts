@@ -8,7 +8,7 @@
 //
 // The confirmation is an inline section under the offer, as the dish page opens its other choices
 // (Swap, the closed sections): the lacking lines with their amounts as they will be written,
-// ticked unless this page put them on the list already; with nothing in stock the usual staples
+// ticked unless the list has answered this page for them already; with nothing in stock the usual staples
 // apart and unticked; the names the catalogue lacks unticked;
 // the space, when the household has more than one; a word when the list could not be synced
 // lately; one button. Escape and Cancel close it and give the focus back to the offer. After the
@@ -21,6 +21,7 @@ import { freeLines, lackingLines } from '@culina/engine';
 import type { Amount, HouseholdMeasure, LackingReport } from '@culina/engine';
 import type { SpaceView, SyncStatus } from '@nexumia-de/hospes';
 import { undoSaid, writtenNames, type UndoOutcome } from '@nexumia-de/list';
+import { answered, handedLine } from '../../shared-list/handed';
 import { finalOutcome, handOver, undoHandOver } from '../../shared-list/hand-over';
 import type { StockSpace } from '../../shared-stock/space';
 export { goneListing } from '../../shared-list/gone';
@@ -92,12 +93,12 @@ const confirmSection = (lack: HandOverLack, parts: HandOverParts): HTMLElement =
     line.ingredientId !== undefined && lack.usual?.has(line.ingredientId) === true;
   const atHome = new Set(found.lines.filter(usual).map(keyOf));
   /**
-   * A line is ticked by the cook's choice, else unless it is free, usual at home or this page
-   * listed it with the amount asked now (at other portions it is ticked, and the hand-over says
-   * what differs).
+   * A line is ticked by the cook's choice, else unless it is free, usual at home or the list has
+   * answered this page for the amount asked now, with that amount or another: it would only say
+   * "already" once more (at other portions it is ticked, and the hand-over says what differs).
    */
   const settled = (key: string): boolean =>
-    session.handed.has(key) && session.handedAt.get(key) === amountOf.get(key);
+    answered(session.handed.get(key), amountOf.get(key) ?? '');
   const ticked = (key: string): boolean =>
     session.choice.get(key) ?? !(free.has(key) || atHome.has(key) || settled(key));
 
@@ -203,8 +204,7 @@ const confirmSection = (lack: HandOverLack, parts: HandOverParts): HTMLElement =
         lines.forEach((line, i) => {
           const input = inputs[i];
           if (input === undefined || line.outcome === 'empty') return;
-          session.handed.add(keyOf(input));
-          session.handedAt.set(keyOf(input), input.amount?.trim() ?? '');
+          session.handed.set(keyOf(input), handedLine(line, input.amount));
           // On the list now: the next opening leaves it unticked, whatever the cook ticked.
           session.choice.delete(keyOf(input));
           if (line.id !== undefined && line.outcome !== 'already') keys.set(line.id, keyOf(input));
@@ -256,7 +256,6 @@ const undoAll = async (
     const key = keys.get(id);
     if (key === undefined || stays.has(id)) continue;
     session.handed.delete(key);
-    session.handedAt.delete(key);
   }
   return { done, names };
 };
