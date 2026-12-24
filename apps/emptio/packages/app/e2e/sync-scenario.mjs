@@ -131,14 +131,13 @@ export async function syncStage(run) {
     run,
     'sync: the stored text does not contain the entry name (plain or as base64)',
     async () => {
+      // The whole name, with its space: a few letters alone turn up in sealed text by chance. The
+      // sealed bytes are base64 inside the file, and GitHub gives the file as base64 again.
+      const decoded = (base64) => Buffer.from(base64, 'base64').toString('latin1');
       const stored = fake.files.get(key)?.content ?? '';
-      const plain = Buffer.from(stored, 'base64').toString('latin1');
-      return (
-        stored.length > 0 &&
-        !plain.includes('Oat') &&
-        !plain.includes('milk') &&
-        !stored.includes('Oat')
-      );
+      const file = decoded(stored);
+      const data = decoded(JSON.parse(file).data ?? '');
+      return [stored, file, data].every((text) => text !== '' && !text.includes('Oat milk'));
     },
   );
   await ok(run, 'sync: A reaches "In step"', async () => {
