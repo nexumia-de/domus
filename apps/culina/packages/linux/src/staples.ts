@@ -14,7 +14,6 @@ import {
   outStaples,
   restoreEdit,
   restoreStaplesEdit,
-  searchRows,
   stapleIds,
   staplesEdit,
   tickEdit,
@@ -34,20 +33,11 @@ export interface StapleNow {
 /** Takes a change back in the space it was made in. @returns false when nothing could be written. */
 export type TakeBack = () => Promise<boolean>;
 
-/** A thing a search of the set-up page found, and the name it was found through, if another. */
-export interface FoundFood {
-  id: string;
-  name: string;
-  alias?: string;
-}
-
 export interface Staples {
   /** The staples of the shown space that the catalogue knows, there and out, in record order. */
   now(): StapleNow[];
   /** What the set-up page lists, what is ticked at first, and which staples are set up then. */
   start(): { offered: string[]; chosen: string[]; setUp: string[] };
-  /** The catalogue's foods with a name that matches, the food itself first; none for an empty text. */
-  find(query: string): FoundFood[];
   /**
    * "Save staples": writes only what the cook changed since `setUp` (the staples set up when the page
    * started), so what another device did to the others meanwhile stays: an id new in `chosen` is
@@ -107,21 +97,6 @@ export function createStaples(options: {
         chosen: known([...new Set(initialStaples(stock(), gone))]),
         setUp: known([...new Set([...stapleIds(stock()), ...gone])]),
       };
-    },
-    find(query) {
-      if (query.trim() === '') return [];
-      const rows = [...catalogue().values()].map((record) => ({
-        ingredient: record.id,
-        name: displayName(record, lang),
-        band: 'none' as const,
-        with: [],
-        proven: [],
-      }));
-      return searchRows(rows, (id) => catalogue().get(id), query, lang).map((row) => ({
-        id: row.ingredient,
-        name: row.name,
-        ...(row.alias === undefined ? {} : { alias: row.alias }),
-      }));
     },
     async save(chosen, setUp) {
       const added = known(chosen).filter((id) => !setUp.includes(id));

@@ -92,7 +92,7 @@ export function staplesSetupPage(ui: Ui): Page {
       body.append(group);
       return;
     }
-    const found = session.staples.find(query);
+    const found = session.find(query);
     for (const { id, name, alias } of found.slice(0, LIMIT)) group.add(row(id, name, alias));
     body.append(found.length === 0 ? text(t.stock.none, 'dimmed') : group);
     if (found.length > LIMIT) body.append(text(t.stock.more(found.length - LIMIT), 'dimmed'));
