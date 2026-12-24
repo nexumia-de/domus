@@ -551,6 +551,17 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
   The step lists while cooking use the same rows and are not measured. No
   phone, no larger text size, not the GTK of the Flatpak
   (`screenshots/native-amount-column-*.png`).
+- **The choice of filling by its combo row (2026-12-24, issue 220)** is
+  tried by `npm run interact` (`scripts/interact-filling.mjs`) on the
+  burritos, in GTK 4.14 and libadwaita 1.5 through Broadway at 360 x 720
+  in English: the second sauce picked with the pointer changes the
+  sauce's ingredients and nothing above them, moves the radio button of
+  the combination and leaves the dish page open; Space, Up and Enter then
+  choose the first sauce again, so the row kept the focus. It reads
+  pixels, no text: that the new list is the guacamole's is proven in Node
+  and was seen in the screenshots. Not tried: the other frames' choices
+  (but the grain salad's starch, next point), the chosen sauce in the
+  steps while cooking, German, 1000 x 700, a phone, a screen reader.
 - **What a frame says (2026-12-23, issue 153)** was run in GTK 4.14 and
   libadwaita 1.5 through Broadway at 360 x 720 in English, light, and
   German, dark, and at 1000 x 700 (`screenshots/native-frame-*.png`).
@@ -617,8 +628,8 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
   to); left open over midnight, its days left are yesterday's until then.
 
 - **The choice of filling and Cook's groups (2026-11-24) were not on a
-  screen when they were built** (the choice was on 2026-12-23, see the
-  first point). The container they were built in has no display, no `gjs`
+  screen when they were built** (the choice was on 2026-12-23 and
+  2026-12-24, see the points above). The container they were built in has no display, no `gjs`
   and no Broadway, so neither the app nor `npm run smoke` and `npm run
 interact` were run; the bundle was built (`npm run build`) and the
   types checked. What is proven is in Node (`test/session.test.ts`: "a
@@ -646,7 +657,8 @@ interact` were run; the bundle was built (`npm run build`) and the
   proven by it: which dish opened and which step is shown (a bar and a
   pixel difference, no text), that "Use up first" names the dated item
   (the screen is only seen to change; the session tests prove the rows),
-  and every choice of filling but the grain salad's starch ([issue 220](https://github.com/nexumia-de/domus/issues/220)).
+  and every choice of filling but the burritos' sauce and the grain
+  salad's starch.
 - **On the phone (2026-12-01, an agent)**: the bundle 0.2.0 from the shared
   Flatpak repository, installed on the Fairphone 6, starts in a headless
   cage at 360 x 720 and at 720 x 360 with empty data directories and
