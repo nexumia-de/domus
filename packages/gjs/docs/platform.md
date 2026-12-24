@@ -105,7 +105,8 @@ data of the checks and for tests; it is a separate entry
   constant for both). The text is never read as markup. One too long for
   a line beside the buttons stands on as many lines as it needs, at most
   420 px wide (a toast's own title ends in "…", and "Alle 2 standen sch…"
-  said nothing at 360 px, issue 263). A new toast takes
+  said nothing at 360 px, issue 263); a word longer than a line is
+  broken, so the button stays on the screen. A new toast takes
   the place of the one before, as in the web frame (libadwaita would let
   it wait, and the Undo on the screen would belong to an older action,
   issue 227); `clear()` takes it away for an action that says nothing, and
@@ -324,7 +325,7 @@ No phone was used.
   a new toast replaces the old one and `clear()`, its step 13c the room under the last row, its step 3c a bar
   that grows; Mixtura's and Culina's use the search field while a toast shows (issue 232). `notice` is not pinned.
   `interact-messages.mjs` pins that a long text with Undo shows whole at 360 px, that its Undo works and that a short text has one line (fails
-  on 666259c8); not the room under a toast of several lines.
+  on 666259c8), and that a word longer than a line leaves the Undo on the screen (fails on 23f3c5bd); not the room under a toast of several lines.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under

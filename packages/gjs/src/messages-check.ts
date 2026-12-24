@@ -7,7 +7,8 @@
 // `cut`: the label does not show its whole text (it ends in "…" or is clipped). The positions are the
 // middles of the visible fields, apply buttons and buttons in the window. `app.paste-link` puts
 // an invitation without access into the join group's first field, `app.long-toast` says a text of
-// two sentences with an Undo in the window's toast, which says a short one.
+// two sentences with an Undo in the window's toast, which says a short one, `app.long-word` one
+// whose first word is longer than a line.
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -184,6 +185,9 @@ app.connect('activate', () => {
       ? ['3 auf die Einkaufsliste gesetzt. 2 standen schon darauf.', 'Zurück', 'Erledigt']
       : ['Put 3 on the shopping list. 2 were on it already.', 'Undo', 'Done'];
   action('long-toast', () => toasts.toast(long, { label: undo, run: () => toasts.toast(short) }));
+  action('long-word', () =>
+    toasts.toast('Sonnenblumenkernbrotbackmischung: 1', { label: undo, run: () => undefined }),
+  );
   action('paste-link', () => {
     walk(window, (w) => {
       if (w instanceof Adw.EntryRow && w.get_title() === texts.join.link) {

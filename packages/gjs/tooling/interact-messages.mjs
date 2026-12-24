@@ -108,11 +108,21 @@ async function run(lang, started) {
     await s.start();
     started();
 
+    const said = (text) => (st) => st.toasts.some((t) => text.test(t.text) && !t.cut);
+    // A word longer than a line is broken; whole, it pushed the button over the window's edge.
+    s.activate('long-word');
+    let st = await until(said(/^Sonnenblumenkern/));
+    await shot('long-word');
+    check(
+      said(/^Sonnenblumenkern/)(st) && said(w.undo)(st),
+      'long-word: the text and its Undo show whole',
+      st,
+    );
+
     // The window's toast: a long text stands whole beside its Undo, which works; the short one
     // after it has one line.
     s.activate('long-toast');
-    const said = (text) => (st) => st.toasts.some((t) => text.test(t.text) && !t.cut);
-    let st = await until(said(w.long));
+    st = await until(said(w.long));
     await shot('long-toast');
     check(said(w.long)(st), 'long-toast: the toast with Undo shows its whole text', st);
     await s.click(...Object.entries(st.button).find(([label]) => w.undo.test(label))[1]);

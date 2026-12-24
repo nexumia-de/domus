@@ -32,9 +32,18 @@ export interface Toasts {
   clear(): void;
 }
 
-/** A toast's text on as many lines as it needs. */
+/**
+ * A toast's text on as many lines as it needs. A word longer than a line is broken: whole, it would
+ * push the button off a phone's screen.
+ */
 const wrapping = (text: string): any =>
-  new Gtk.Label({ label: text, wrap: true, xalign: 0, css_classes: ['heading'] });
+  new Gtk.Label({
+    label: text,
+    wrap: true,
+    wrap_mode: Pango.WrapMode.WORD_CHAR,
+    xalign: 0,
+    css_classes: ['heading'],
+  });
 
 /** What stands beside a toast's text: its margins, its padding and the close button. */
 const BESIDE = 24 + 18 + 48;
@@ -68,6 +77,7 @@ function wholeText(
   const layout = label.create_pango_layout(text);
   layout.set_font_description(bold(label));
   layout.set_width(room * Pango.SCALE);
+  layout.set_wrap(Pango.WrapMode.WORD_CHAR);
   return { widget: label, height: layout.get_pixel_size()[1] };
 }
 
