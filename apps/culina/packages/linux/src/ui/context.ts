@@ -3,6 +3,7 @@ import type { Strings } from '@culina/app/core';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { TOAST_ROOM } from '@nexumia-de/gjs';
+import type { CanBecome } from '../can-become';
 import type { CookingNow } from '../cooking-now';
 import type { Flavour } from '../flavour';
 import type { Session } from '../session';
@@ -17,6 +18,8 @@ export interface Ui {
   flavour: Flavour;
   /** "Cooking now": the pan and what fits with it. */
   cookingNow: CookingNow;
+  /** "What it can become": the dishes the pan and the staples allow. */
+  canBecome: CanBecome;
   /** The native app's own texts. */
   t: Texts;
   /** The web app's texts (dishes, steps, the finder), in the same language. */

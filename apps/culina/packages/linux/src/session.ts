@@ -55,6 +55,7 @@ import {
   type CookSource,
   type DishEntry,
   type DishFilter,
+  type Filling,
   type FillingChoice,
   type IngredientRecord,
   type ListRow,
@@ -198,6 +199,11 @@ export interface Session {
    * Cook's list judge the frame as chosen, and the subscribers are told. @returns whether it changed.
    */
   chooseFilling(id: string, slotIndex: number, componentId: string): boolean;
+  /**
+   * Fills several slots at once, as a dish of "What it can become" was offered (the web app's
+   * `applyFillings`); told once, otherwise as `chooseFilling`.
+   */
+  applyFilling(id: string, filling: Filling): void;
   /** A frame's named combinations and which one the dish shows now; empty for a dish without any. */
   combinations(id: string): CombinationChoice[];
   /**
@@ -477,6 +483,10 @@ export function createSession(options: SessionOptions): Session {
       // Cook's list judges the frame as chosen (`dishClassics`): the pages that show it draw again.
       tell();
       return true;
+    },
+    applyFilling(id, filling) {
+      applyFillings(new Map([[id, filling]]));
+      tell();
     },
     combinations(id) {
       const classic = shipped(id);

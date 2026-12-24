@@ -3221,7 +3221,7 @@ directly). The route is an action of Cook (the
 navigation shows Today), its own entry in the one back stack; the frame's
 header has the title and the arrow "Back to What I have". The native Linux app
 has both since 2026-12-23 ([native app](native-linux.md#screens)),
-without "What it can become" and "Save as dish".
+without "Save as dish".
 
 - **The pan.** Chips at the top under "In the pan", each a button that takes
   the ingredient out (its name says "Remove Carrots from the pan"), with a
@@ -3351,7 +3351,7 @@ without "What it can become" and "Save as dish".
     slowed four times (as a slow phone); it is asked only when the pan
     changes, not on a key in the search. It runs after the tap is drawn, in
     steps of eight dishes (`panDishesSteps`, `STEP`) and slices of at most
-    30 ms, so the chip, "What fits" and the keys never wait for it; the
+    30 ms (`src/dishes/in-slices.ts`), so the chip, "What fits" and the keys never wait for it; the
     finder's ranking is a total order, so the steps give the list of one
     pass. Until the answer is in, the rows of the pan before stay and the
     results say they are busy (`aria-busy`); a newer pan drops the work for
