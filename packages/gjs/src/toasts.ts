@@ -72,13 +72,17 @@ function wholeText(
   const beside = BESIDE + (button === undefined ? 0 : widthOf(button) + AROUND_BUTTON);
   const room = Math.min(overlay.get_width() - beside, WIDEST);
   if (widthOf(text) <= room) return null;
-  label.set_size_request(room, -1);
   label.set_max_width_chars(1);
   const layout = label.create_pango_layout(text);
   layout.set_font_description(bold(label));
   layout.set_width(room * Pango.SCALE);
   layout.set_wrap(Pango.WrapMode.WORD_CHAR);
-  return { widget: label, height: layout.get_pixel_size()[1] };
+  const height = layout.get_pixel_size()[1];
+  // The height too: in a row lower than its lines a label asks for the width at which its text fits
+  // that height, and takes it from the button ("Rüc…", issue 316).
+  label.set_size_request(room, height);
+  label.set_halign(Gtk.Align.START);
+  return { widget: label, height };
 }
 
 /** The font of a toast's text, which the label has only once it is on the screen. */
