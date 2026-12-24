@@ -1,5 +1,5 @@
 /* global document, getComputedStyle, innerWidth -- in the function the page runs */
-// What does not fit on a page, for reflow.mjs and german.mjs.
+// What does not fit on a page: `findings` for reflow.mjs and german.mjs, `barFaults` for reflow.mjs.
 
 /** Sideways scrolling, and titles and navigation labels cut off. */
 export const findings = () => {
@@ -36,5 +36,31 @@ export const findings = () => {
     .slice(0, 6);
   for (const el of cut)
     out.push(`cut off ${el.tagName}.${el.className} "${el.textContent.trim().slice(0, 30)}"`);
+  return out;
+};
+
+/**
+ * The labels of the action bar with a word that is broken at any letter, without a hyphen: it does
+ * not fit its button once only spaces and the browser's hyphens may break it. `wide` draws them a
+ * quarter larger first, as `titleFault` of the host package does, for a wider system font.
+ */
+export const barFaults = (wide) => {
+  const { style } = document.documentElement;
+  if (wide) style.setProperty('--fs-sm', '1.09375rem');
+  const out = [];
+  for (const el of document.querySelectorAll('.actionbar .btn')) {
+    el.style.overflowWrap = 'normal';
+    const label = document.createRange();
+    label.selectNodeContents(el);
+    const s = getComputedStyle(el);
+    const room = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    const needs = label.getBoundingClientRect().width;
+    if (needs > room + 0.5)
+      out.push(
+        `"${el.textContent.trim()}" broken without a hyphen: ${Math.ceil(needs)}>${Math.floor(room)}`,
+      );
+    el.style.removeProperty('overflow-wrap');
+  }
+  style.removeProperty('--fs-sm');
   return out;
 };

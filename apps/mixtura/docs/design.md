@@ -256,7 +256,10 @@ checked at 360 × 720 and at 1200 × 800, in light and in dark.
       sideways scrolling; sizes around text are `rem` or `min-height`
       (never a fixed height), flex and grid children have `min-width: 0`,
       long words break (`overflow-wrap: anywhere`), the bottom bar's labels
-      wrap. `e2e/reflow.mjs` checks every route.
+      wrap. In the action bar no word is broken without a hyphen: labels
+      hyphenate, and a button whose longest piece does not fit moves to a
+      second row ([before and after](screenshots/action-bar-320-de.png)).
+      `e2e/reflow.mjs` checks every route.
 - [ ] Every tappable element is at least 44 × 44 px with 8 px between
       neighbours.
 - [ ] The most used actions are in the bottom bar; destructive ones are

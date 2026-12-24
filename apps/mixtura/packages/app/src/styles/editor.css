@@ -15,14 +15,6 @@
   flex: 1;
 }
 
-.bar-buttons .btn {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-inline: var(--sp-2);
-  overflow-wrap: anywhere;
-  text-decoration: none;
-}
-
 .edit-lines {
   display: flex;
   flex-direction: column;
@@ -180,10 +172,6 @@
 .editor-bar .editor-buttons {
   display: flex;
   gap: var(--sp-2);
-}
-
-.editor-bar .editor-buttons .btn {
-  flex: 1;
 }
 
 .save-reason {
