@@ -1,6 +1,6 @@
 // "Your staples", #/stock/staples: set up once what is always there. The app's preselection starts
 // ticked (the ones already set up on a later visit); the cook unticks what is not there and adds
-// others from the catalogue. Saving writes each ticked entry as a stock item that is there and
+// others from the notebook or the catalogue. Saving writes each ticked entry as a stock item that is there and
 // always there, nothing else: no amount, no date. One Undo takes the whole save back.
 import { loadCatalogue } from '../../catalogue/load';
 import { listGoneStaples, listStock, stockName } from '../../notebook';
@@ -17,6 +17,7 @@ import { catalogueSection } from '../editor/catalogue-section';
 import { storeText } from '../editor/store-text';
 import { nextId } from '../fields';
 import { pageHead } from '../../shell/page-head';
+import { staplesNotebook } from './staples-notebook';
 import { saveStaples } from './staples-save';
 import { sayFailedUndo } from './undo-failed';
 
@@ -77,16 +78,29 @@ export const staplesScreen = (): HTMLElement => {
   label.htmlFor = search.id;
   const wrap = el('div', 'field-wrap');
   wrap.append(label, search);
+  const add = (id: string): void => {
+    if (!offered.includes(id)) offered.push(id);
+    chosen.add(id);
+    draw();
+    drawFound();
+  };
   const catalogue = catalogueSection(
     () => search.value,
-    (ref) => {
-      if (!offered.includes(ref.id)) offered.push(ref.id);
-      chosen.add(ref.id);
-      draw();
-      catalogue.update();
-    },
+    (ref) => add(ref.id),
+    () => notebook.update(),
   );
-  search.addEventListener('input', () => catalogue.update());
+  const notebook = staplesNotebook(
+    () => search.value,
+    (id) => offered.includes(id),
+    add,
+    (id) => catalogue.shipped(id),
+  );
+  // A pick from the catalogue copies its parents too: both sections change.
+  const drawFound = (): void => {
+    notebook.update();
+    catalogue.update();
+  };
+  search.addEventListener('input', drawFound);
 
   const save = el('button', 'btn primary staples-save', t.staplesSave);
   save.type = 'button';
@@ -111,7 +125,14 @@ export const staplesScreen = (): HTMLElement => {
     });
   });
 
-  section.append(list, save, el('h2', 'picker-heading', t.staplesAddHeading), wrap, catalogue.node);
+  section.append(
+    list,
+    save,
+    el('h2', 'picker-heading', t.staplesAddHeading),
+    wrap,
+    notebook.node,
+    catalogue.node,
+  );
   draw();
   void loadCatalogue().then((loaded) => {
     byId = new Map((loaded ?? []).map((e) => [e.id, e]));

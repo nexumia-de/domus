@@ -32,7 +32,7 @@ export const stockStrings = {
   staplesJudgement: 'The preselection is the app’s own judgement of a usual kitchen.',
   staplesListLabel: 'Staples',
   staplesAddHeading: 'Add another staple',
-  staplesSearchLabel: 'Search the catalogue',
+  staplesSearchLabel: 'Search your notebook and the catalogue',
   staplesSave: 'Save staples',
   staplesSaved: 'Staples saved.',
   staplesNone: 'No staples yet.',

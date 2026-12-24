@@ -36,7 +36,7 @@ export const stockStringsDe: typeof stockStrings = {
   staplesJudgement: 'Die Vorauswahl ist die eigene Einschätzung der App für eine übliche Küche.',
   staplesListLabel: 'Grundvorrat',
   staplesAddHeading: 'Weiteres hinzufügen',
-  staplesSearchLabel: 'Katalog durchsuchen',
+  staplesSearchLabel: 'Notizbuch und Katalog durchsuchen',
   staplesSave: 'Grundvorrat speichern',
   staplesSaved: 'Grundvorrat gespeichert.',
   staplesNone: 'Noch kein Grundvorrat.',
