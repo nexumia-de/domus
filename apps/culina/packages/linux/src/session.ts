@@ -70,6 +70,7 @@ import {
   type StockUndo,
   type UseUpNow,
 } from '@culina/app/core';
+import { findFoods, type FoundFood } from './find-foods';
 import { createStaples, type Staples } from './staples';
 
 /** The keys of the preferences file; the style is the app's, the others are the web app's. */
@@ -139,6 +140,11 @@ export interface Session {
   open(): Promise<boolean>;
   /** The ingredients of the catalogue by id (empty until `open`). */
   catalogue(): ReadonlyMap<string, IngredientRecord>;
+  /**
+   * The catalogue's foods with a name that matches, the food itself first; none for an empty text.
+   * One in `keep` that matches is listed even where a group of the same name stands for it.
+   */
+  find(query: string, keep?: ReadonlySet<string>): FoundFood[];
   state(): SessionState;
   /** Calls `listener` after every change of the state or of a sync status; returns the way to stop. */
   subscribe(listener: () => void): () => void;
@@ -388,6 +394,7 @@ export function createSession(options: SessionOptions): Session {
       return content;
     },
     catalogue: () => names,
+    find: (query, keep) => findFoods(names, query, lang, keep),
     state: () => current,
     subscribe(listener) {
       listeners.add(listener);

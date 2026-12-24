@@ -199,11 +199,3 @@ test('a thing that is there but no staple cannot be gone, and a second tap does 
   expect(await session.staples.gone(SALT)).toBeUndefined();
   expect(session.state().stock.map((item) => item.ref.id)).toEqual([RICE]);
 });
-
-test('a search finds the food itself first, by any name; an empty one finds nothing', async () => {
-  const { session } = await make();
-  expect(session.staples.find('  ')).toEqual([]);
-  expect(session.staples.find('salt')[0]).toMatchObject({ id: SALT, name: 'Salt' });
-  expect(session.staples.find('Salz').map((food) => food.id)).toContain(SALT);
-  expect(session.staples.find('qqqq')).toEqual([]);
-});

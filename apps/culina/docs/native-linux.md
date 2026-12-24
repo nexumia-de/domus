@@ -168,7 +168,11 @@ dishes, ingredients and notes come in both languages from the data.
 - **Stock** (pushed from Cook, so swiping back returns): the stock of the shown space: on top the way to
   [Your staples](#your-staples), then what else is in stock ("Other things" once there are staples) with a
   switch each, and a search over the ingredient catalogue (all names and
-  aliases, in both languages, folded as in the web app). A switch writes
+  aliases, in both languages, folded as in the web app; since 2026-12-24, issue 269, the food
+  itself first by the web app's `searchRows`, and a row found through another name says which:
+  `src/find-foods.ts`, shared with the set-up of the staples). Of a group and its kinds of the very same
+  name only the group is listed, as in the web app's finder, but a kind that is in stock is
+  listed under it: its switch would seem off otherwise. A switch writes
   the shared collection `stock` at once with the web app's own edits
   (`tickEdit`, `untickEdit`: fields other apps wrote survive); an untick
   offers Undo; choosing another space in the preferences takes the toast
@@ -619,6 +623,12 @@ classics, the textbooks behind the notes). CI: `culina-linux-check`,
   "back when bought" are proven in Node (`test/staples.test.ts`), not on a
   screen and not against a real storage. No phone.
 
+- **The search on Stock (2026-12-24, issue 269)** was run in GTK 4.14 and
+  libadwaita 1.5 through Broadway at 360 x 720 in English, light, and German,
+  dark, and at 1000 x 700 (`screenshots/native-stock-search-*.png`). `npm run interact`
+  searches for "salt" and sees in the data file that the first row's
+  switch is the salt's. The order, the other names and a kind in stock are proven in Node
+  (`test/find-foods.test.ts`). No phone, no screen reader.
 - **"What it can become" (2026-12-24, issue 248)** was run in GTK 4.14 and
   libadwaita 1.5 through Broadway at 360 x 720 and 1000 x 700, in English and
   German (`screenshots/native-what-i-have-*.png`,
