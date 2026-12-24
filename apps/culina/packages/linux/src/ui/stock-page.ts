@@ -1,11 +1,10 @@
 // Stock: the stock of the shown space. It leads with the way to the staples (staples-page.ts), which
 // the list leaves out, as on the web; the other items in stock are listed with a switch each;
-// a search over the ingredient catalogue finds what to switch on. A switch writes the shared
-// collection `stock` at once (the web app's edits, which keep the fields of other apps), and an
-// untick offers Undo.
+// a search over the ingredient catalogue, the food itself first, finds what to switch on. A switch
+// writes the shared collection `stock` at once (the web app's edits, which keep the fields of other
+// apps), and an untick offers Undo.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
-import { displayName, matchesAnyName } from '@culina/app/core';
 import type { StapleNow } from '../staples';
 import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import { clear, column, statusPage, titled, type Page, type Ui } from './context';
@@ -33,8 +32,6 @@ export function stockPage(ui: Ui): Page {
   view.add_bottom_bar(new Adw.Clamp({ maximum_size: 600, child: bar }));
   const page = new Adw.NavigationPage({ title: t.stock.title, tag: 'stock', child: view });
 
-  const entries = [...session.catalogue().values()];
-
   const toggle = (id: string, name: string, on: boolean): void => {
     if (on) {
       void session.tick(id).then((ok) => ok && ui.toast(t.stock.ticked(name)));
@@ -49,9 +46,10 @@ export function stockPage(ui: Ui): Page {
     });
   };
 
-  function row(id: string, name: string, on: boolean): any {
+  function row(id: string, name: string, on: boolean, alias?: string): any {
     const line = new Adw.ActionRow({ use_markup: false, activatable: true });
     line.set_title(name);
+    if (alias !== undefined) line.set_subtitle(ui.s.cook.startFoundThrough(alias));
     const toggler = new Gtk.Switch({ active: on, valign: Gtk.Align.CENTER });
     toggler.update_property([Gtk.AccessibleProperty.LABEL], [ui.s.stock.tickLabel(name)]);
     toggler.connect('state-set', (_switch: unknown, state: boolean) => {
@@ -117,14 +115,15 @@ export function stockPage(ui: Ui): Page {
       body.append(group);
       return;
     }
-    const found = entries.filter((entry) => matchesAnyName(entry, query));
+    // What is in stock is listed even where its group stands for it, or its switch would seem off.
+    const found = session.find(query, at);
     if (found.length === 0) {
       body.append(statusPage({ title: t.stock.none, icon_name: 'system-search-symbolic' }));
       return;
     }
     const group = new Adw.PreferencesGroup();
-    for (const entry of found.slice(0, LIMIT)) {
-      group.add(row(entry.id, displayName(entry, ui.lang), at.has(entry.id)));
+    for (const { id, name, alias } of found.slice(0, LIMIT)) {
+      group.add(row(id, name, at.has(id), alias));
     }
     body.append(group);
     if (found.length > LIMIT) {

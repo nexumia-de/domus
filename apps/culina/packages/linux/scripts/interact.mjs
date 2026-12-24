@@ -72,7 +72,9 @@ const FIRST_SWITCH = [311, 248];
 const SEARCH = [180, 690];
 // Above the bottom bar (issue 232).
 const UNDO = [268, 618];
-const FIRST_RESULT_SWITCH = [311, 126];
+// The first row of the search on Stock (as of 2026-12-24, 18-search).
+const FIRST_RESULT_SWITCH = [311, 85];
+const SALT = 'fdc-173468';
 
 const seed = (name, lang = 'en') => {
   const dir = join(root, name);
@@ -300,12 +302,22 @@ async function main() {
       await sleep(600);
       check(present(dir).length === 9, 'Undo marks it in again');
       await s.click(...SEARCH);
-      await s.type('cheese');
+      await s.type('salt');
       await sleep(1200);
       await s.shot(shotName('18-search'));
+      // The recorded kitchen has salt, so its switch is on: the first row is the salt when it goes.
       await s.click(...FIRST_RESULT_SWITCH);
       await sleep(600);
-      check(present(dir).length === 10, 'a switch in the search results marks a thing in');
+      check(
+        present(dir).length === 8 && !present(dir).some((r) => r.key === SALT),
+        'the search for "salt" lists the salt itself first: its switch marks it out',
+      );
+      await s.click(...FIRST_RESULT_SWITCH);
+      await sleep(600);
+      check(
+        present(dir).length === 9 && present(dir).some((r) => r.key === SALT),
+        'a switch in the search results marks a thing in',
+      );
       check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));
     } finally {
       await s.stop();
