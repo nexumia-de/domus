@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 320 (Native apps: the Undo button of a toast is whole, issue 316)
+
+- **Written by**: one agent (Claude Code): the height request in `packages/gjs/src/toasts.ts`, the `next-toast` cases, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 316 and the rules; `interact:messages` with the new and the old `toasts.ts` (old: 2 of 7 `next-toast` cases fail in English, 4 of 7 in German, everything else passes); the screenshots of both side by side at 360 x 720 light; with a throwaway script the same texts at 125 % text size and in a window 1000 px wide, every button whole.
+- **Findings, fixed**: none.
+- **Findings, left**: at 125 % a toast of six lines loses its first and last letters in its round corners (issue 322); the old code cut the button there instead.
+- **Counts**: the checks of all parts and the root; the smoke and interaction checks of the three native apps (Mixtura 39, Emptio 64, Culina 120 lines) and `interact:toasts` (14); the browser suites of the four web apps and the site check. One slow Mixtura step timed out while three suites ran side by side and passed alone.
+- **Not verified**: the Flatpaks and a libadwaita newer than 1.5, a real phone, dark style, a screen reader.
+
 ## 2026-12-24: review of pull request 313 (Mixtura native: what a drink lacks on the shopping list, issue 263)
 
 - **Written by**: one agent (Claude Code): the button on the drink's page, the list writer shared with the web app, the sync loop, the toast of several lines in `packages/gjs`, tests, docs.
