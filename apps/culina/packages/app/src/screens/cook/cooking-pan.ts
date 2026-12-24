@@ -6,6 +6,7 @@ import { phaseWords, type Phase } from '../../cooking/words';
 import { hashFor } from '../../router';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
+import { keepFocusAs } from '../editor/form-bits';
 
 export interface PanLine {
   id: string;
@@ -62,6 +63,7 @@ export const panSection = (
           const chip = el('button', 'btn quiet cooking-chip');
           chip.type = 'button';
           chip.dataset['id'] = line.id;
+          keepFocusAs(chip, `chip-${line.id}`);
           chip.setAttribute('aria-label', t.remove(line.name));
           chip.append(el('span', 'cooking-chip-name', line.name));
           const cross = el('span', 'cooking-chip-cross', '×');

@@ -4,6 +4,7 @@
 import type { StarterChoice } from '../../cooking/starters';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
+import { keepFocusAs } from '../editor/form-bits';
 
 const t = strings.cooking;
 
@@ -28,6 +29,7 @@ export const starterSection = (onAdd: (id: string) => void): StarterSection => {
           const button = el('button', 'btn quiet cooking-starter');
           button.type = 'button';
           button.dataset['id'] = id;
+          keepFocusAs(button, `starter-${id}`);
           button.append(el('span', 'sr-only', `${t.have.addLead} `), name);
           button.addEventListener('click', () => onAdd(id));
           item.append(button);

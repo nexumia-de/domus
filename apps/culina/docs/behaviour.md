@@ -3257,6 +3257,16 @@ without "What it can become" and "Save as dish".
   [one list](screenshots/cooking-now-one-list-360x720-light.png),
   [German, dark](screenshots/cooking-now-list-de-360x720-dark.png),
   [desktop](screenshots/cooking-now-list-1000x700-light.png).
+- **The keyboard focus stays (issue 283, 2026-12-24, here and in What I
+  have).** The screen draws its chips, common foods and list anew on a change of the pan and
+  again when the pairings or "What it can become" come in. The control that
+  had the focus (a chip, a common food, a dish, the switch, the heading of a
+  group, a row, "Show N more", "What it may still need") has it afterwards,
+  and the page does not scroll to it (`drawKeepingFocus` and `keepFocusAs`,
+  `src/screens/editor/form-bits.ts`). A "Show N more" that has shown all it
+  has is gone; the focus goes to the first row it added (decided by the
+  agent). A control the new list no longer holds, such as a dish the changed
+  pan does not offer, cannot keep it.
 - **What it can become (issue 38, 2026-12-22).** From one ingredient in the
   pan (two until 2026-12-23), under the search: up to five dishes, own and shipped, that the finder
   ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
@@ -3433,7 +3443,11 @@ the stock, the filter with its control, the list by name again after Start
 over, the chips in stage order, ginger
 "At the start, with the onions", "What it may still need" as one closed
 line naming sour and not savoury with the search field on the first screen,
-and opened by a tap with the hint for nothing sour).
+and opened by a tap with the hint for nothing sour; the switch keeps the
+focus when the dishes come in after the press), `e2e/cooking-now-focus.mjs`
+(each control named above with the focus while the dishes or the pairings,
+held back by the test, come in; "Show more" by keyboard). Not proved for the
+focus: a screen reader, a browser other than Chromium.
 
 # Classics
 

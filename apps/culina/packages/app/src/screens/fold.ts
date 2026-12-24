@@ -6,6 +6,8 @@ import { el } from '../shell/el';
 
 export interface Fold {
   element: HTMLDetailsElement;
+  /** The line that opens and closes it: what takes the focus. */
+  summary: HTMLElement;
   /** Where the folded choices go. */
   body: HTMLElement;
   /** Sets the quiet text of the summary: what is chosen. */
@@ -28,6 +30,7 @@ export const fold = (
   element.append(summary, body);
   return {
     element,
+    summary,
     body,
     setChoices: (text) => {
       choices.textContent = text;
