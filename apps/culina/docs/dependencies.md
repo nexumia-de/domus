@@ -19,12 +19,12 @@ others are development only and MIT or Apache-2.0, compatible with it.
 
 | Package               | Version | Licence           | Use                                                                                                                                                                                                                                                                           |
 | --------------------- | ------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@nexumia-de/materia` | 0.2.0   | AGPL-3.0-or-later | The general model shared with Mixtura (ingredient tree, templates, specs, stock, shelf life, sync formats); a git dependency of `@culina/engine` at tag `v0.2.0` (commit `588d744`); no dependency of its own ([decision](decisions/shared-model.md))                         |
+| `@nexumia-de/materia` | 0.3.0   | AGPL-3.0-or-later | The general model shared with Mixtura (ingredient tree, templates, specs, stock, shelf life, sync formats); used by `@culina/engine` from the repository (`packages/model`, a workspace package); no dependency of its own ([decision](decisions/shared-model.md))            |
 | `@nexumia-de/hospes`  | 0.1.0   | AGPL-3.0-or-later | The host code of the repository (`packages/host`, a workspace package, linked by `npm install`): spaces, the shared database `domus`, the sync cycle and loop and the storage adapters, used for stock ([decision](decisions/stock-in-spaces.md)); it depends on materia only |
 
 Licence read from `LICENSE` and `package.json` in
-`node_modules/@nexumia-de/materia`. Its tag is raised by hand (the owner
-sets tags in materia); Dependabot does not follow git tags of this form.
+`node_modules/@nexumia-de/materia`. It has no tags and no releases
+([development](../../../packages/model/docs/development.md#changing-it)).
 
 ## Native Linux app
 

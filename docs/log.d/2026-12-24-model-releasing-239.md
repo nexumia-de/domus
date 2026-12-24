@@ -1,0 +1,1 @@
+- **Update** ([issue 239](https://github.com/nexumia-de/domus/issues/239)): nobody has to push the old tags of materia ([open points](../development.md#open-points)); the tags line in [what only the owner can do](../owner-checks.md) is ticked, since the release workflow or the firm sets the apps' release tags.

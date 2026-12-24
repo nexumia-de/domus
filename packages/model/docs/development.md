@@ -1,8 +1,8 @@
 ---
 type: Guide
 title: Development
-description: Setup, commands, layout, the purity rule and its three guards, vectors, how the apps install the package from a git tag, releasing, and CI.
-tags: [development, tooling, ci, release]
+description: Setup, commands, layout, the purity rule and its three guards, vectors, how the apps use the package from this repository, changing it, and CI.
+tags: [development, tooling, ci]
 generated: { by: claude-code/2.1.327, at: 2026-11-18 }
 ---
 
@@ -61,40 +61,44 @@ and run the vector through the public entry. A new export goes into
 `src/index.ts` and the pinned list in `test/public-api.test.ts`, and
 gets an entry in the log (`log.d/`).
 
-## How the apps install it
+## How the apps use it
 
-There is no registry. An app names a version tag:
+From this repository, without a registry or a git tag
+([decision](../../../docs/decisions/one-repository.md)). A part that
+needs the model names its exact version:
 
 ```json
-"@nexumia-de/materia": "github:nexumia-de/materia#v0.1.0"
+"@nexumia-de/materia": "0.3.0"
 ```
 
-npm clones the repository at that tag, installs the development
-packages, runs `prepare` (`node build.mjs`) and packs `dist/`. The
-app's lockfile records the commit. `dist/` is never committed.
+`npm ci` at the root links `node_modules/@nexumia-de/materia` to
+`packages/model` and runs `prepare` (`node build.mjs`), which builds
+`dist/`; `dist/` is never committed. A test in the engines of Mixtura
+and Culina fails when the package does not resolve to this folder.
 
-## Releasing
+## Changing it
 
-1. `version` in `package.json` is the next version, in the pull
-   request that needs it.
-2. After the merge the owner tags that commit `v<version>`. Agents ask
-   for the tag and do not set it.
-3. Each app bumps the tag in its own pull request (Dependabot proposes
-   it for version-like tags).
+There are no releases and no tags: a change is in every app with the
+commit that makes it. A change of the public entry that breaks an app is
+fixed in that app in the same commit; `scripts/check.sh` at the root
+shows it.
 
-A change of the public entry that breaks an app raises the minor
-version while the major is 0.
+`version` in `package.json` therefore does not have to be raised. If it
+is, change it in every `package.json` that names the package and in the
+lockfile in the same commit: with another version npm looks for the
+package in the registry, and `npm ci` fails with a 404.
 
 ## CI
 
-`.github/workflows/ci.yml`, on pull requests and pushes to `main`:
+`.github/workflows/ci.yml` at the root, when a pull request touches this
+folder or a file that belongs to no part, and on every push to `main`:
 
-| Job                | What                                                                                               |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `check`            | `npm run check`                                                                                    |
-| `install-from-git` | `scripts/consumer-check.mjs`: pack with `prepare`, install into an empty project, import the entry |
+| Job                  | What                                                                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `model-check`        | `scripts/check.sh model`                                                                                                           |
+| `model-pack-install` | `scripts/check.sh model pack` (`scripts/consumer-check.mjs`): pack with `prepare`, install into an empty project, import the entry |
 
-Dependabot opens weekly pull requests for npm packages and actions.
-`main` has no ruleset yet; the owner imports one as in the other
-repositories (phosh-toolkit `docs/branch-protection.md`), with `check`
-and `install-from-git` as required checks.
+The checks of every part that uses the model run too. The ruleset
+requires them through the job `CI OK`
+([root development](../../../docs/development.md#open-points)).
+Dependabot covers the whole workspace from the root.

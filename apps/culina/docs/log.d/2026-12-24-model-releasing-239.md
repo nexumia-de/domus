@@ -1,0 +1,1 @@
+- **Update** ([issue 239](https://github.com/nexumia-de/domus/issues/239)): [dependencies](../dependencies.md#runtime) names materia 0.3.0 from this repository; it still described a git dependency at tag `v0.2.0` and tags set by the owner.

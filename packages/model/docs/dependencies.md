@@ -28,9 +28,8 @@ from each package's `package.json` in `node_modules`.
 | `prettier`          | 3.9.10  | MIT        | Formatting                                    |
 | `@types/node`       | 22.20.5 | MIT        | Types for tests and build scripts             |
 
-An app that installs the package from a git tag runs `prepare`, and npm
-installs these development packages for that step; none of them ends up
-in the app.
+`npm ci` at the root installs these packages and runs `prepare`; none of
+them ends up in an app.
 
 ## GitHub Actions
 
