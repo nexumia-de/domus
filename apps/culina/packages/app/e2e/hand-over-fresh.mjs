@@ -3,7 +3,8 @@
 // empty device: the burrito offers its ingredients, the confirmation has what most kitchens have
 // apart and unticked, what is ticked goes on the list, Undo takes it back, the stock stays empty.
 // Then an own dish (the grain salad saved as a variation) at the portions shown, with the amounts
-// its page shows. Not proved here: a real phone, a screen reader; an own dish with a filling
+// its page shows. Last the burrito handed over twice at other portions, with a reload in between
+// (issue 246). Not proved here: a real phone, a screen reader; an own dish with a filling
 // swapped or a batch in stock (test/hand-over-own.test.ts).
 import { check, watch } from './harness.mjs';
 import { layout, listStore, open } from './editor-helpers.mjs';
@@ -118,6 +119,56 @@ const handOverOnce = async (page, t, label, dishKey) => {
   return { asked, usual };
 };
 
+/**
+ * The dish handed over at one portion more, then again after a reload at its own portions (issue
+ * 246): the list keeps its amounts, so only the lines whose amount is the same count.
+ */
+const otherAmounts = async (page, origin, t, label) => {
+  const section = page.locator('.handover-confirm');
+  const count = page.locator('.handover-count');
+  const put = async () => {
+    await page.getByRole('button', { name: t.open }).click();
+    await section.waitFor();
+    const all = [...(await linesOf(page, ASKED)), ...(await linesOf(page, '.handover-usual'))];
+    await section.locator('.handover-put').click();
+    await page.locator('.handover-said').waitFor();
+    return { total: all.length, ticked: all.filter((l) => l.ticked) };
+  };
+  await open(page, origin, 'classic/burrito');
+  await page.locator('.handover-offer').waitFor();
+  await page.getByRole('button', { name: t.more }).click();
+  const first = await put();
+  const before = JSON.stringify(await listEntries(page));
+  await open(page, origin, 'classic/burrito');
+  await page.locator('.handover-offer').waitFor();
+  const again = await put();
+  const same = again.ticked.filter((l) =>
+    first.ticked.some((f) => f.name === l.name && f.amount === l.amount),
+  ).length;
+  const differ = await page.locator('.handover-differences li').count();
+  const want = same === 0 ? t.needs(again.total) : t.some(again.total, same);
+  check(
+    differ > 0 &&
+      differ === again.ticked.length - same &&
+      JSON.stringify(await listEntries(page)) === before,
+    `${label}: handed again at fewer portions, ${differ} amounts differ and the list is unchanged`,
+  );
+  check(
+    (await count.innerText()) === want &&
+      (await page.getByRole('button', { name: t.open }).count()) === 1,
+    `${label}: the offer does not count the lines held at another amount (${await count.innerText()})`,
+  );
+  await page.getByRole('button', { name: t.more }).click();
+  await page.waitForFunction(
+    (was) => document.querySelector('.handover-count')?.textContent !== was,
+    want,
+  );
+  check(
+    (await count.innerText()) === t.some(first.total, first.ticked.length),
+    `${label}: at the portions the list was written for, all of them count (${await count.innerText()})`,
+  );
+};
+
 export const handOverFresh = async (browser, server) => {
   for (const lang of ['en', 'de']) {
     const t = TEXT[lang];
@@ -156,6 +207,8 @@ export const handOverFresh = async (browser, server) => {
       grams.length > 0 && grams.every((l) => shown.includes(l.amount)),
       `${label}: an own dish asks for the grams its page shows (${grams.map((l) => `${l.name} ${l.amount}`).join(', ')})`,
     );
+
+    await otherAmounts(page, server.origin, t, `${label}, other portions after a reload`);
     check(problems.length === 0, `${label}: no console errors or foreign requests ${problems}`);
     await context.close();
   }
