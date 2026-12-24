@@ -244,9 +244,12 @@ so no own dish and none marked "Not for me". Nothing is written.
   on a desktop (measured 2026-12-24 in a cloud machine), about half a second
   there ([issue 298](https://github.com/nexumia-de/domus/issues/298)). A phone was not measured.
 - **A collection of garbage is finished before the next turn**
-  (`src/ui/idle.ts`). GJS 1.80 collects in steps, and between two steps of a
-  sweep it drops every callback: an idle source never comes back, and taps are
-  lost too. Without this the section stopped for good after a few pans. Three
+  (`src/ui/idle.ts`), but only on a GJS before 1.81.90, which drops every
+  callback between two steps of a sweep
+  ([garbage collection](../../../packages/gjs/docs/platform.md#garbage-collection)):
+  an idle source never comes back, and taps are lost too. The Flatpak's GJS
+  does not, so the app people install collects nothing by hand (issue 297).
+  On 1.80 the section stopped for good after a few pans without this. Three
   collections in ten pans, about 30 ms each. `npm run smoke` has a check
   for it (`src/become-check.ts`), run three times at once, because when a
   collection begins differs from run to run: without the fix 8 of 12 single
