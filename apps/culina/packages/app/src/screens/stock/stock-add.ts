@@ -57,10 +57,12 @@ export const stockAddScreen = (): HTMLElement => {
     (ref) =>
       void tick(ref).then((done) => {
         if (!done.ok) return showToast(storeText(done.error.code));
-        showToast(t.ticked(stockName({ ref }) ?? ''), {
-          label: t.undo,
-          run: () => void untick(ref, done.spaceId).then(sayFailedUndo),
-        });
+        const { undo } = done;
+        showToast(
+          t.ticked(stockName({ ref }) ?? ''),
+          // There already, put in on another device: the pick wrote nothing to take back.
+          undo && { label: t.undo, run: () => void restoreStock(undo).then(sayFailedUndo) },
+        );
       }),
   );
 

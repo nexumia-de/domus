@@ -21,6 +21,15 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 300 (Culina: no Undo after a catalogue pick of what is in stock, issue 250)
+
+- **Written by**: one agent (Claude Code): `tick` and its Undo in `src/notebook/stock.ts`, the toast in `stock-add.ts`, tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, with one forked reviewer for the diff: the diff against issue 250 and the rules; the unit tests with the two source files of 6c79ba5b, where the two new ones and the changed one of issue 242 fail and the other 16 pass; the toast at 360 x 720 light and 1000 x 700 dark.
+- **Findings, fixed**: a quick double tap on a catalogue entry was two picks; the second found the thing there, and its toast without Undo took the place of the first one's. `catalogue-section.ts` ignores a tap on an entry that is still being copied; 'a double tap on an entry is one pick' in `e2e/stock-already.mjs` fails on efe47ad0, the other checks of that file pass before and after.
+- **Findings, left**: none.
+- **Counts**: Culina 1367 engine, 2014 app and 72 native tests; all 64 browser suites, in four parallel parts; the root checks; the site check.
+- **Not verified by anyone**: two real devices, a real storage, a phone; the native jobs (`culina-linux-check`, `culina-flatpak`) ran only in CI.
+
 ## 2026-12-24: review of pull request 287 (one check command, issue 223)
 
 - **Written by**: one agent (Claude Code): `scripts/check.sh`, its test, the jobs of `ci.yml`, the docs.

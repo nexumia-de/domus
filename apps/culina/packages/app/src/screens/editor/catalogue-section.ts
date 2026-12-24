@@ -58,8 +58,12 @@ export const catalogueSection = (
   let toggledFor = '';
 
   const quiet = (text: string): HTMLElement => el('p', 'picker-empty', text);
+  /** The entries being copied: a second tap of a quick double tap is no second pick. */
+  const choosing = new Set<string>();
   const choose = async (entry: IngredientRecord): Promise<void> => {
-    const done = await adoptEntry(entry, byId);
+    if (choosing.has(entry.id)) return;
+    choosing.add(entry.id);
+    const done = await adoptEntry(entry, byId).finally(() => choosing.delete(entry.id));
     if (done.ok) onPick(done.ref);
     else {
       problem = storeText(done.error.code);
