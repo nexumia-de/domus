@@ -4,12 +4,12 @@
 // (../handover/reading.ts) groups by food as well, with the amounts to buy; both take need and
 // stock of a food from ./food-need.ts. Pure.
 import { lacks } from './evaluate';
-import { foodNeed, lackingNeed } from './food-need';
+import { foodKey, foodNeeds, lackingNeed } from './food-need';
 import type { MakeableLineReport } from './types';
 
 /** A role of a ratio without an ingredient stands for itself (a role is there once). */
 const foodOf = (line: MakeableLineReport): string =>
-  line.ref === undefined ? `line:${line.index}` : `${line.ref.kind}:${line.ref.id}`;
+  line.ref === undefined ? `line:${line.index}` : foodKey(line.ref);
 
 /** The required lines, and those inside the sub-components that are made from them. */
 const required = (lines: readonly MakeableLineReport[]): MakeableLineReport[] =>
@@ -19,8 +19,9 @@ const required = (lines: readonly MakeableLineReport[]): MakeableLineReport[] =>
 
 /**
  * The required lines that are missing or short, one per ingredient or component, in the order of
- * the lines. A short one has the need and the stock of all lines of its food in its unit
- * (`foodNeed`). A component that cannot be made is named itself; its lines are not looked at.
+ * the lines. A short one has the need and the stock of all lines of its food in its unit, each
+ * stock item counted for one food only (`foodNeeds`). A component that cannot be made is named
+ * itself; its lines are not looked at.
  */
 export function lackingFoods(lines: readonly MakeableLineReport[]): MakeableLineReport[] {
   const byFood = new Map<string, MakeableLineReport>();
@@ -30,14 +31,11 @@ export function lackingFoods(lines: readonly MakeableLineReport[]): MakeableLine
     if (!byFood.has(food)) byFood.set(food, line);
   }
   if (![...byFood.values()].some((l) => l.status === 'short')) return [...byFood.values()];
-  const all = required(lines);
+  const needs = foodNeeds(required(lines));
   return [...byFood].map(([food, line]) => {
     const unit = line.status === 'short' ? lackingNeed(line)?.unit : undefined;
     if (unit === undefined) return line;
-    const { need, have } = foodNeed(
-      all.filter((l) => foodOf(l) === food),
-      unit,
-    );
+    const { need, have } = needs(food, unit);
     return { ...line, need: { value: need, unit }, have: { value: have, unit } };
   });
 }

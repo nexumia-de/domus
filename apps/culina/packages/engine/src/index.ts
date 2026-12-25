@@ -319,6 +319,7 @@ export type {
   MakeableIngredient,
   MakeableInput,
   MakeableLine,
+  MakeableHolding,
   MakeableLineReport,
   MakeableLineStatus,
   MakeableOptions,

@@ -2630,7 +2630,10 @@ module with its id changed).
   (issue 331). A line the stock covers by itself counts in that sum once
   another line of the food is short of the same stock, also inside a
   component that is made: butter 10 g and 80 g with 20 g in stock ask for
-  70 g (issue 334). Two lines that each fit but not together (50 g and
+  70 g (issue 334). A stock item that two foods of the dish could use is
+  taken off one of them, first the food it is itself: butter 50 g and salted
+  butter 80 g with 20 g of salted butter in stock ask for 50 g and 60 g
+  (issue 336). Two lines that each fit but not together (50 g and
   80 g with 100 g in stock) are not asked for, and lines in different
   units are each asked less the whole stock
   ([rule](engine-rules.md#what-the-stock-allows)). The rows of "Cooking

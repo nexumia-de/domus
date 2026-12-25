@@ -3,11 +3,11 @@
 // many lack without carrying the list's rules and data (the dish page's offer, roadmap goal 11).
 // A line lacks when it is `missing` or `short`; a line that is there by substitution, through a
 // group or a whole, an optional line and the kitchen's water do not (water always reports
-// `have`). Its need still counts where another line of the food is short of the same stock. Pure.
+// `have`). Its need still counts where another line is short of the same stock. Pure.
 import type { HouseholdMeasure } from '../amounts/round';
 import type { Amount, UnitId } from '../amounts/types';
 import type { ComponentRef } from '../components/types';
-import { foodNeed, lackingNeed } from '../makeable/food-need';
+import { foodKey, foodNeeds, lackingNeed } from '../makeable/food-need';
 import type { MakeableLineReport } from '../makeable/types';
 
 /** The finder's report of one dish: its name and a report per line. */
@@ -47,15 +47,18 @@ interface FoodLine {
 }
 
 /** What lacks of one ingredient per unit, in the order of its lacking lines. */
-function amountsOf(lines: readonly FoodLine[]): LackingItem['amounts'] {
-  const reports = lines.map((l) => l.line);
+function amountsOf(
+  ref: ComponentRef,
+  lines: readonly FoodLine[],
+  needs: ReturnType<typeof foodNeeds>,
+): LackingItem['amounts'] {
   const units = new Map<UnitId, HouseholdMeasure | undefined>();
   for (const { line, measure } of lines) {
     const unit = lackingNeed(line)?.unit;
     if (unit !== undefined) units.set(unit, units.get(unit) ?? measure);
   }
   return [...units].map(([unit, measure]) => {
-    const { need, have } = foodNeed(reports, unit);
+    const { need, have } = needs(foodKey(ref), unit);
     return {
       amount: { value: need - have, unit },
       ...(measure === undefined ? {} : { measure }),
@@ -65,16 +68,18 @@ function amountsOf(lines: readonly FoodLine[]): LackingItem['amounts'] {
 
 /**
  * What a dish lacks: one item per catalogue ingredient (amounts of one ingredient in one unit
- * added up, less what is there of it once; other units beside them), and the free names. A line that
- * is there by itself counts only where another line is short of the same stock (`foodNeed`), also
- * inside a sub-component that is made. A sub-component that could not be made gives the lines it
- * lacks.
+ * added up, less what is there of it once; other units beside them), and the free names. A stock
+ * item that two ingredients could use is taken off one of them. A line that is there by itself
+ * counts only where another line is short of the same stock (`foodNeeds`), also inside a
+ * sub-component that is made. A sub-component that could not be made gives the lines it lacks.
  * @param nameOf - The name of a component without lines to look at, for `free`.
  */
 export function lackingItems(
   report: LackingReport,
   nameOf: (ref: ComponentRef) => string,
 ): LackingItems {
+  /** The required lines of ingredients, in order, and the same by ingredient. */
+  const all: MakeableLineReport[] = [];
   const byId = new Map<string, FoodLine[]>();
   /** The ingredients that lack, in the order of their first lacking line. */
   const lacking = new Map<string, ComponentRef>();
@@ -96,10 +101,15 @@ export function lackingItems(
       const known = byId.get(ref.id) ?? [];
       known.push({ line, ...(measure === undefined ? {} : { measure }) });
       byId.set(ref.id, known);
+      all.push(line);
       if (lacks(line) && !lacking.has(ref.id)) lacking.set(ref.id, ref);
     }
   };
   walk(report.lines, true);
-  const items = [...lacking].map(([id, ref]) => ({ ref, amounts: amountsOf(byId.get(id) ?? []) }));
+  const needs = foodNeeds(all);
+  const items = [...lacking].map(([id, ref]) => ({
+    ref,
+    amounts: amountsOf(ref, byId.get(id) ?? [], needs),
+  }));
   return { items, free: [...new Set(free)] };
 }
