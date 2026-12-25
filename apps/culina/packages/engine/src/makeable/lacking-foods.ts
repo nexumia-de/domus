@@ -1,34 +1,43 @@
 // What a list of lines lacks, counted by food and not by line (issue 302): breadcrumbs for the mass
 // and for the coating are one thing to get. The finder counts with it and the app names with it, so
 // "lacks 2" and the names beside it cannot disagree. The shopping list's reading
-// (../handover/reading.ts) groups by food as well, with the amounts to buy. Pure.
+// (../handover/reading.ts) groups by food as well, with the amounts to buy; both take need and
+// stock of a food from ./food-need.ts. Pure.
 import { lacks } from './evaluate';
+import { foodNeed, lackingNeed } from './food-need';
 import type { MakeableLineReport } from './types';
 
-/** Two lacking lines of one food: the first, needing both amounts where both are short of the same stock. */
-function together(a: MakeableLineReport, b: MakeableLineReport): MakeableLineReport {
-  const addable =
-    a.status === 'short' &&
-    b.status === 'short' &&
-    a.need !== undefined &&
-    a.need.unit === b.need?.unit &&
-    a.have?.value === b.have?.value;
-  return addable && a.need !== undefined && b.need !== undefined
-    ? { ...a, need: { value: a.need.value + b.need.value, unit: a.need.unit } }
-    : a;
-}
+/** A role of a ratio without an ingredient stands for itself (a role is there once). */
+const foodOf = (line: MakeableLineReport): string =>
+  line.ref === undefined ? `line:${line.index}` : `${line.ref.kind}:${line.ref.id}`;
+
+/** The required lines, and those inside the sub-components that are made from them. */
+const required = (lines: readonly MakeableLineReport[]): MakeableLineReport[] =>
+  lines.flatMap((l) =>
+    l.optional ? [] : l.source === 'made' && l.parts !== undefined ? required(l.parts) : [l],
+  );
 
 /**
  * The required lines that are missing or short, one per ingredient or component, in the order of
- * the lines. A role of a ratio without an ingredient stands for itself (a role is there once).
+ * the lines. A short one has the need and the stock of all lines of its food in its unit
+ * (`foodNeed`). A component that cannot be made is named itself; its lines are not looked at.
  */
 export function lackingFoods(lines: readonly MakeableLineReport[]): MakeableLineReport[] {
   const byFood = new Map<string, MakeableLineReport>();
   for (const line of lines) {
     if (line.optional || !lacks(line.status)) continue;
-    const food = line.ref === undefined ? `line:${line.index}` : `${line.ref.kind}:${line.ref.id}`;
-    const known = byFood.get(food);
-    byFood.set(food, known === undefined ? line : together(known, line));
+    const food = foodOf(line);
+    if (!byFood.has(food)) byFood.set(food, line);
   }
-  return [...byFood.values()];
+  if (![...byFood.values()].some((l) => l.status === 'short')) return [...byFood.values()];
+  const all = required(lines);
+  return [...byFood].map(([food, line]) => {
+    const unit = line.status === 'short' ? lackingNeed(line)?.unit : undefined;
+    if (unit === undefined) return line;
+    const { need, have } = foodNeed(
+      all.filter((l) => foodOf(l) === food),
+      unit,
+    );
+    return { ...line, need: { value: need, unit }, have: { value: have, unit } };
+  });
 }

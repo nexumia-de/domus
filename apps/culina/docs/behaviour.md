@@ -2627,10 +2627,16 @@ module with its id changed).
   One ingredient in two lines in one unit is added up first ("Salt: 3
   tsp" for the burrito with guacamole), and what is there is taken off
   that sum once: butter 50 g and 80 g with 20 g in stock ask for 110 g
-  (issue 331). Only lines that lack are read: a line the stock covers by
-  itself is not asked for, also where the stock does not cover both, and
-  lines in different units are each asked less the whole stock
-  ([rule](engine-rules.md#what-the-stock-allows)). A spoon-sized amount
+  (issue 331). A line the stock covers by itself counts in that sum once
+  another line of the food is short of the same stock, also inside a
+  component that is made: butter 10 g and 80 g with 20 g in stock ask for
+  70 g (issue 334). Two lines that each fit but not together (50 g and
+  80 g with 100 g in stock) are not asked for, and lines in different
+  units are each asked less the whole stock
+  ([rule](engine-rules.md#what-the-stock-allows)). The rows of "Cooking
+  now" name the same need and stock ("20 g in stock, 90 g needed"); only a
+  component that cannot be made is named there itself, without its lines.
+  A spoon-sized amount
   of a staple (salt, flour for dusting) is handed like any other line
   when it lacks, in the recipe's spoon; the confirmation lets the cook
   untick it. The
