@@ -1,6 +1,7 @@
 // One entry of the finder as text: the status, the reason it is ranked where it is, what it lacks,
 // what would stand in, and where an amount is not known. Everything is read from the engine's
 // candidate; the words come from the strings. Pure: names and offers come in.
+import { lackingFoods } from '@culina/engine';
 import type { MakeableCandidate, MakeableLineReport } from '@culina/engine';
 import { roleInvite, roleLabel } from '../components/names';
 import { templateName } from '../ratios/names';
@@ -24,7 +25,7 @@ export interface CookRow {
   status: string;
   /** Why it is where it is: the urgency's item and the roles covered. */
   reason: string;
-  /** The lines that are lacking, named. */
+  /** The foods that are lacking, each named once. */
   lacks: string[];
   /** "with salted butter in place of butter", and "Egg in stock counts for Egg, whole". */
   substitutions: string[];
@@ -99,7 +100,6 @@ export const cookRow = (
   look: Lookup,
   offers: (role: string) => string[],
 ): CookRow => {
-  const required = candidate.lines.filter((l) => !l.optional);
   const all = walk(candidate.lines);
   return {
     key: keyOf(candidate),
@@ -112,9 +112,7 @@ export const cookRow = (
     lacking: candidate.lacking,
     status: candidate.complete ? t.complete : t.lacks(candidate.lacking),
     reason: reasonOf(candidate, look),
-    lacks: required
-      .filter((l) => l.status === 'missing' || l.status === 'short')
-      .map((l) => lacksText(look, l)),
+    lacks: lackingFoods(candidate.lines).map((l) => lacksText(look, l)),
     substitutions: [
       ...candidate.substitutions.map((s) =>
         t.substitution(
@@ -136,7 +134,7 @@ export const cookRow = (
 
 /**
  * The words of the order "Use up first" on a dish's row: the item that sets its place, and,
- * for a dish that lacks lines (the order is asked at the finder's wide threshold), how many, in
+ * for a dish that lacks foods (the order is asked at the finder's wide threshold), how many, in
  * the finder's words ("uses the Leek with 1 day left", "lacks 2").
  * @param words - The finder's texts, the app's language by default.
  */

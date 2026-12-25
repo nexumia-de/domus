@@ -12,7 +12,7 @@ import type { CookFilters } from '../prefs';
 import { cookInput } from './input';
 import type { CookSource } from './input';
 
-/** The most lines a classic may lack when the screen looks for the nearest ones. */
+/** The most foods a classic may lack when the screen looks for the nearest ones. */
 export const WIDE = 1000;
 /** How many of the nearest to name when nothing matches. */
 const NEAREST = 3;
@@ -79,7 +79,7 @@ export const classicsAsker = (
   };
 };
 
-/** Every classic the stock allows with at most `maxMissing` lines lacking, as the engine says. */
+/** Every classic the stock allows with at most `maxMissing` foods lacking, as the engine says. */
 export const classicsWithin = (
   classics: readonly Classic[],
   source: CookSource,

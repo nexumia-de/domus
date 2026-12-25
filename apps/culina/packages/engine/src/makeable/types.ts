@@ -67,7 +67,7 @@ export interface MakeableOptions {
    * member, reported in the line's `through`. Default true.
    */
   groupInStock?: boolean;
-  /** Lines that may be missing or short and still list the candidate. Default 0. */
+  /** Foods that may be missing or short, each once (`lackingFoods`), and still list the candidate. Default 0. */
   maxMissing?: number;
   /** The roles a dish is asked to fill, for `openRoles`. Default `DEFAULT_DISH_ROLES`. */
   dishRoles?: readonly string[];
@@ -181,7 +181,7 @@ export interface MakeableCandidate {
   name: string;
   /** No required line is missing or short. */
   complete: boolean;
-  /** Required lines that are missing or short. */
+  /** Foods (or components) whose required lines are missing or short, each once (`lackingFoods`). */
   lacking: number;
   lines: MakeableLineReport[];
   /** Absent when no stock item with a use-by date is used. */

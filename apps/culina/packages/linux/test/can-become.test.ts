@@ -13,6 +13,7 @@ import {
   STAPLES,
   dishClassics,
   framesNow,
+  lacksLine,
   panDishesOf,
   resetChoices,
   type PanDish,
@@ -164,6 +165,16 @@ describe('the dishes', () => {
     work.refresh([TOMATO, BARLEY]);
     expect(turns).toHaveLength(1);
     expect(must(settle()?.find((d) => d.entry.id === 'grain-salad')).filling).toBeUndefined();
+    session.stop();
+  });
+});
+
+describe('what a dish lacks', () => {
+  test('the shipped Frikandelle, breadcrumbs in two of its lines, names them once (issue 302)', async () => {
+    const { session, work, settle } = await make();
+    work.refresh(['fdc-174036']);
+    const found = must(settle()?.find((d) => d.entry.id === 'frikandelle'));
+    expect(lacksLine(found)).toBe('lacks: Breadcrumbs');
     session.stop();
   });
 });

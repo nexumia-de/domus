@@ -63,7 +63,7 @@ export const MAX_LACKING = 3;
 export interface CookFilters {
   /** Only what covers this role; undefined: any. */
   role?: string;
-  /** Lines that may be lacking, 0 to `MAX_LACKING`. */
+  /** Foods that may be lacking, 0 to `MAX_LACKING`. */
   lacking: number;
 }
 
