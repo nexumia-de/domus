@@ -53,36 +53,67 @@ const AROUND_BUTTON = 34 + 12;
 /** No line of a toast is wider on a desktop. */
 const WIDEST = 420;
 
+/** Between a toast's text and the button under it. */
+const ABOVE_BUTTON = 6;
+
+/** A text on as many lines as it needs: a toast's custom title. */
+interface WholeText {
+  widget: any;
+  height: number;
+  /** The button when it stands under the text, in `widget`; the toast then gets none of its own. */
+  button: any;
+}
+
 /**
- * The label of a text that is too long for the one line of a toast's own title, which would end
- * in "…" on a phone, and its height; null for a text that fits. It wraps to the width that is
- * left in `around`, what the toast lies over.
+ * What shows a text that is too long for the one line of a toast's own title, which would end in
+ * "…" on a phone; null for a text that fits. It wraps to the width that is left in `around`, what
+ * the toast lies over. The button stands beside the text, or under it where that makes the toast
+ * lower: at 200 % a phone leaves about 50 px beside "Rückgängig", and the text ran over the
+ * window's edge on 20 lines (issue 325).
  */
-function wholeText(
-  around: any,
-  text: string,
-  button?: string,
-): { widget: any; height: number } | null {
+function wholeText(around: any, text: string, button?: string): WholeText | null {
   const label = wrapping(text);
-  const widthOf = (words: string): number => {
+  const layoutOf = (words: string): any => {
     const layout = label.create_pango_layout(words);
     layout.set_font_description(bold(label));
-    return layout.get_pixel_size()[0];
+    return layout;
   };
-  const beside = BESIDE + (button === undefined ? 0 : widthOf(button) + AROUND_BUTTON);
-  const room = Math.min(around.get_width() - beside, WIDEST);
-  if (widthOf(text) <= room) return null;
+  const widthOf = (words: string): number => layoutOf(words).get_pixel_size()[0];
+  const heightAt = (width: number): number => {
+    const layout = layoutOf(text);
+    layout.set_width(width * Pango.SCALE);
+    layout.set_wrap(Pango.WrapMode.WORD_CHAR);
+    return layout.get_pixel_size()[1];
+  };
+  const full = around.get_width() - BESIDE;
+  const beside = Math.min(
+    full - (button === undefined ? 0 : widthOf(button) + AROUND_BUTTON),
+    WIDEST,
+  );
+  if (widthOf(text) <= beside) return null;
   label.set_max_width_chars(1);
-  const layout = label.create_pango_layout(text);
-  layout.set_font_description(bold(label));
-  layout.set_width(room * Pango.SCALE);
-  layout.set_wrap(Pango.WrapMode.WORD_CHAR);
-  const height = layout.get_pixel_size()[1];
   // The height too: in a row lower than its lines a label asks for the width at which its text fits
   // that height, and takes it from the button ("Rüc…", issue 316).
-  label.set_size_request(room, height);
+  const size = (width: number, height: number): void => label.set_size_request(width, height);
   label.set_halign(Gtk.Align.START);
-  return { widget: label, height };
+  // Without any room beside the button there is no height to compare: Pango takes a width below 0
+  // for no limit.
+  const height = beside > 0 ? heightAt(beside) : Infinity;
+  if (button !== undefined) {
+    const under = new Gtk.Button({ label: button, halign: Gtk.Align.END });
+    const width = Math.min(full, WIDEST);
+    const lines = heightAt(width);
+    const stacked = lines + ABOVE_BUTTON + under.measure(Gtk.Orientation.VERTICAL, -1)[1];
+    if (stacked < height) {
+      size(width, lines);
+      const box = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: ABOVE_BUTTON });
+      box.append(label);
+      box.append(under);
+      return { widget: box, height: stacked, button: under };
+    }
+  }
+  size(beside, height);
+  return { widget: label, height, button: null };
 }
 
 /** The font of a toast's text, which the label has only once it is on the screen. */
@@ -108,10 +139,17 @@ export function createToasts(nav: any): Toasts {
     clear();
     const ms = undo ? TOAST_MS.action : TOAST_MS.plain;
     const toast = new Adw.Toast({ title: text, use_markup: false, timeout: ms / 1000 });
-    const label = wholeText(overlay, text, undo?.label);
-    if (label !== null) toast.set_custom_title(label.widget);
-    makeRoom(label?.height ?? 0);
-    if (undo) {
+    const whole = wholeText(overlay, text, undo?.label);
+    if (whole !== null) toast.set_custom_title(whole.widget);
+    makeRoom(whole?.height ?? 0);
+    if (undo && whole?.button) {
+      whole.button.connect('clicked', () => {
+        // The button stays on the screen while the toast fades: a second tap undoes nothing more.
+        if (shown?.toast !== toast) return;
+        toast.dismiss();
+        undo.run();
+      });
+    } else if (undo) {
       toast.set_button_label(undo.label);
       toast.connect('button-clicked', () => {
         // libadwaita dismisses it after this handler; `run` must not do it a second time.
@@ -158,8 +196,8 @@ export function dialogToasts(dialog: any): DialogToasts {
     });
     // As wide as the dialog's content has room for: a limit in characters grows with the text size
     // and pushed the text and the close button over the edge at 150 % (issue 322).
-    const label = wholeText(dialog.get_child(), text);
-    if (label !== null) toast.set_custom_title(label.widget);
+    const whole = wholeText(dialog.get_child(), text);
+    if (whole !== null) toast.set_custom_title(whole.widget);
     toast.connect('dismissed', () => {
       if (shown === toast) shown = null;
     });

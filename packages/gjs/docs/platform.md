@@ -110,7 +110,13 @@ data of the checks and for tests; it is a separate entry
   of its lines as well as its width: GTK gives a row's children the row's
   height, and a wrapping label in a row lower than its lines asks for the
   width at which its text fits that height. It took that width from the
-  button ("Rüc…" beside "14 Markierungen entfernt", issue 316). A new toast takes
+  button ("Rüc…" beside "14 Markierungen entfernt", issue 316). Where it makes
+  the toast lower, the button stands under the text instead of beside it: at
+  200 % a phone leaves about 50 px beside "Rückgängig", and the text ran over
+  the window's edge on 20 lines (issue 325). The two heights are compared, so
+  there is no text size or width to choose; at 100 % and 360 px the texts of
+  the check keep the button beside them. libadwaita has no such layout, so
+  that button is one of ours in the toast's custom title. A new toast takes
   the place of the one before, as in the web frame (libadwaita would let
   it wait, and the Undo on the screen would belong to an older action,
   issue 227); `clear()` takes it away for an action that says nothing, and
@@ -342,8 +348,10 @@ No phone was used.
   and that seven texts of growing length, from below one line to three, stand whole beside a whole Undo or Rückgängig
   (fails on 79afee37); not a newer libadwaita than 1.5 or the room under a toast of several lines.
   `interact-large-text.mjs` pins that the letters of three long toasts, one of them a dialog's, stand on the toast with
-  2 px around each line, at 100 %, 125 % and 150 % in German and 125 % in English (fails on 9e23130a); not text
-  above 150 %, the dark style, a newer libadwaita than 1.5 or a phone.
+  2 px around each line, at 100 %, 125 %, 150 % and 200 % in German and 125 % and 200 % in English (up to 150 % fails on
+  9e23130a), that every line is in the window (fails on 6598bcc2, German at 200 %) and that the Undo beside or under the
+  text works; not text above 200 %, a second tap on an Undo under the text while its toast fades, the dark style, a newer
+  libadwaita than 1.5 or a phone.
 - `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
   Create a Space page are checked by `tooling/interact-messages.mjs`
   ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under
