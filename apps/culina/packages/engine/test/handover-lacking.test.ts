@@ -308,6 +308,84 @@ describe('lackingLines on an own dish', () => {
     expect(lines[0]?.origins).toEqual([{ kind: 'recipe', app: 'culina', title: 'Pie' }]);
   });
 
+  /** An own dish of two butter slots, or of a component with butter in two states. */
+  const butter = (
+    amounts: readonly Amount[],
+    stock: MakeableStockItem[],
+    states?: readonly ('raw' | 'cooked')[],
+  ): (string | undefined)[] => {
+    const lines = amounts.map((amount, i) => ({
+      ref: { kind: 'ingredient' as const, id: 'i-butter' },
+      amount,
+      ...(states?.[i] === undefined ? {} : { state: states[i] }),
+    }));
+    const report = dishReport(
+      {
+        ingredients,
+        components: [
+          { id: 'c-mix', version: { family: 'c-mix', date: '2026-11-01' }, name: 'Mix', lines },
+        ],
+        dishes: [
+          {
+            id: 'd-two',
+            version: { family: 'd-two', date: '2026-11-01' },
+            name: 'Two',
+            slots:
+              states === undefined
+                ? lines.map((l) => ({ role: 'main', ...l }))
+                : [{ role: 'main', ref: { kind: 'component', id: 'c-mix' } }],
+          },
+        ],
+        stock,
+        today: '2026-11-24',
+      },
+      'd-two',
+    );
+    if (!report.ok) throw new Error(report.error.code);
+    return lackingLines(report, options).lines.map((l) => l.amount);
+  };
+  const g = (value: number): Amount => ({ value, unit: 'g' });
+
+  test('one ingredient short in two lines asks for both needs less what is there once (issue 331)', () => {
+    expect(butter([g(50), g(80)], [item('s1', 'i-butter', g(20))])).toEqual(['110 g']);
+    expect(
+      butter([g(50), g(80)], [item('s1', 'i-butter', g(20)), item('s2', 'i-butter', g(10))]),
+    ).toEqual(['100 g']);
+    expect(butter([g(50), g(80), g(30)], [item('s1', 'i-butter', g(20))])).toEqual(['140 g']);
+  });
+
+  test('two lines with nothing in stock ask for both needs; a line in another unit stays beside', () => {
+    expect(butter([g(50), g(80)], [])).toEqual(['130 g']);
+    expect(butter([g(50), { value: 60, unit: 'ml' }], [item('s1', 'i-butter', g(20))])).toEqual([
+      '30 g',
+    ]);
+    expect(butter([g(50), { value: 2, unit: 'kg' }], [item('s1', 'i-butter', g(20))])).toEqual([
+      '30 g + 1.98 kg',
+    ]);
+  });
+
+  test('two short lines of different stock (their states differ) each take off their own', () => {
+    const inState = (id: string, state: 'raw' | 'cooked', value: number): MakeableStockItem => ({
+      ...item(id, 'i-butter', g(value)),
+      state,
+    });
+    const raw = inState('s1', 'raw', 20);
+    const cooked = inState('s2', 'cooked', 30);
+    expect(butter([g(50), g(80)], [raw, cooked], ['raw', 'cooked'])).toEqual(['80 g']);
+    // Nothing cooked is there: that line is missing, only the raw one is short.
+    expect(butter([g(50), g(80)], [raw], ['raw', 'cooked'])).toEqual(['110 g']);
+    // An item without a state fits both lines. What is there cannot be told apart from the
+    // report, so the larger stock is taken off once: rather 10 g too much than too little.
+    const either = item('s3', 'i-butter', g(10));
+    expect(butter([g(50), g(80)], [raw, either], ['raw', 'cooked'])).toEqual(['100 g']);
+    expect(butter([g(50), g(80)], [raw, cooked, either], ['raw', 'cooked'])).toEqual(['90 g']);
+  });
+
+  test('a line that is there by itself is not asked for, also where the stock does not cover both', () => {
+    expect(butter([g(50), g(80)], [item('s1', 'i-butter', g(100))])).toEqual([]);
+    expect(butter([g(10), g(80)], [item('s1', 'i-butter', g(20))])).toEqual(['60 g']);
+  });
+
   test('a dish that is not there is said so', () => {
     expect(dishReport(input, 'nothing')).toEqual({ ok: false, error: { code: 'unknown-dish' } });
   });

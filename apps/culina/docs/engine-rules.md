@@ -902,6 +902,14 @@ line's own, never to top up a short amount.
   percent line of a made sub-component, has no `need` and cannot be short.
   An always-there item covers a line the other items cannot, without an
   amount flag.
+- **Each line is judged against the whole stock**, not against what the
+  lines before it leave: butter 50 g and 80 g with 100 g in stock are both
+  `have`. Why: the finder answers whether the food is there, and the daily
+  flow keeps no amounts; sharing the stock out would need an order of the
+  lines the recipe does not give. What reads the report must not take the
+  same stock off twice: `lackingItems` (the hand-over to the shopping list)
+  adds the needs of the lacking lines of one food in one unit and takes off
+  what is there once, by the stock `items` (issue 331).
 - **Nested components.** A line that refers to a component is satisfied
   either by a stock item that is that prepared component (`source:
 'stock'`) or, when there is none, by making it from its own lines

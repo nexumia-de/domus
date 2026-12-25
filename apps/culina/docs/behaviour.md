@@ -2625,9 +2625,15 @@ module with its id changed).
   base-unit figure. For `missing` the need, for `short` the need less
   what is there; none when the source gives none (frikandelle's beef).
   One ingredient in two lines in one unit is added up first ("Salt: 3
-  tsp" for the burrito with guacamole). A spoon-sized amount of a staple
-  (salt, flour for dusting) is handed like any other line when it lacks,
-  in the recipe's spoon; the confirmation lets the cook untick it. The
+  tsp" for the burrito with guacamole), and what is there is taken off
+  that sum once: butter 50 g and 80 g with 20 g in stock ask for 110 g
+  (issue 331). Only lines that lack are read: a line the stock covers by
+  itself is not asked for, also where the stock does not cover both, and
+  lines in different units are each asked less the whole stock
+  ([rule](engine-rules.md#what-the-stock-allows)). A spoon-sized amount
+  of a staple (salt, flour for dusting) is handed like any other line
+  when it lacks, in the recipe's spoon; the confirmation lets the cook
+  untick it. The
   priority is `soon` (Emptio's default), the origin
   `{ kind: 'recipe', app: 'culina', title: <dish in the cook's language>, dish: <key> }`
   with the key `shipped:<id>` (and `#<filling>` where one was chosen),
