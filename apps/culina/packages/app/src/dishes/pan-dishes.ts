@@ -33,7 +33,7 @@ export const MAX_LACKING = 3;
 /**
  * The most it may lack when no dish within `MAX_LACKING` puts the foods together, that is uses two
  * of them, or the one that is ticked (issue 228): a dish of both with a longer list says more than
- * "nothing". Chicken, cauliflower and rice have no dish of two within three lines; the rice plate
+ * "nothing". Chicken, cauliflower and rice have no dish of two within three foods; the rice plate
  * with chicken lacks five.
  */
 export const MAX_LACKING_TOGETHER = 5;

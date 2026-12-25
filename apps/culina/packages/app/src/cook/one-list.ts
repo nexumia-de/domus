@@ -133,8 +133,8 @@ export interface UseUpMark {
   itemId: string;
   daysLeft: number;
   /**
-   * Required lines the dish lacks (0: complete). The order is asked at the finder's wide
-   * threshold, so a dish that lacks lines can stand above complete ones; the row says so.
+   * Foods the dish lacks, each once (0: complete). The order is asked at the finder's wide
+   * threshold, so a dish that lacks foods can stand above complete ones; the row says so.
    */
   lacking: number;
 }

@@ -187,7 +187,7 @@ export function classicReport(input: ClassicReportInput): ClassicReportResult {
 
 /**
  * Judges every classic against the stock. A classic is listed when it lacks at most
- * `options.maxMissing` catalogued required lines (default 0) and has at least one that is there,
+ * `options.maxMissing` catalogued foods (default 0) and has at least one that is there,
  * as for the notebook's own dishes. A classic that lacks nothing but has `wanted` lines is
  * `complete`, with the lines in `notInCatalogue`.
  *

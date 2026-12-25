@@ -281,7 +281,7 @@ nothing of it is judged here:
   date first, in the engine's one ranking (the web app's `useUpFrom`:
   `find` at the wide threshold and `useUpMarks`), the rest by name; such a
   row adds "uses the Milk with 1 day left" and, for a dish that lacks
-  lines, "lacks 2" (`useUpWords`). The dates are the ones the web app
+  foods, "lacks 2" (`useUpWords`). The dates are the ones the web app
   wrote: `itemsFromRecords` reads a record's `bestBefore` as the item's
   use-by, and the native app shows a record when its key is a catalogue
   ingredient, which is also the id the web app keeps for a catalogue food
