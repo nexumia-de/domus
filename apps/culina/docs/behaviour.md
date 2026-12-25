@@ -3315,10 +3315,15 @@ without "Save as dish".
   had the focus (a chip, a common food, a dish, the switch, the heading of a
   group, a row, "Show N more", "What it may still need") has it afterwards,
   and the page does not scroll to it (`drawKeepingFocus` and `keepFocusAs`,
-  `src/screens/editor/form-bits.ts`). A "Show N more" that has shown all it
-  has is gone; the focus goes to the first row it added (decided by the
-  agent). A control the new list no longer holds, such as a dish the changed
-  pan does not offer, cannot keep it.
+  `src/screens/editor/form-bits.ts`). A control the new list no longer
+  holds, such as a dish the changed pan does not offer, cannot keep it.
+- **"Show N more" hands the focus on (issue 288, 2026-12-25, here and in
+  What I have).** Every press with the focus on it gives the focus to the
+  first row it added, which stands where the button was; the button itself is
+  then far below, and Tab goes on through the added rows. Where that row, taller than
+  the button, would be cut off or lie behind the bottom navigation, the page
+  moves just enough to show it. Enter held down does not tick the row
+  (decided by the agent). Code: `moreButton`, `src/screens/cook/cooking-rows.ts`.
 - **What it can become (issue 38, 2026-12-22).** From one ingredient in the
   pan (two until 2026-12-23), under the search: up to five dishes, own and shipped, that the finder
   ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
@@ -3498,7 +3503,9 @@ line naming sour and not savoury with the search field on the first screen,
 and opened by a tap with the hint for nothing sour; the switch keeps the
 focus when the dishes come in after the press), `e2e/cooking-now-focus.mjs`
 (each control named above with the focus while the dishes or the pairings,
-held back by the test, come in; "Show more" by keyboard). Not proved for the
+held back by the test, come in; "Show more" by keyboard at the lower edge of
+the window, at 360 and 1000 px: the first added row has the focus and is in view, Enter held
+down ticks nothing, Tab goes to the next row). Not proved for the
 focus: a screen reader, a browser other than Chromium.
 
 # Classics

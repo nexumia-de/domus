@@ -211,6 +211,16 @@
   font-size: var(--fs-md);
   text-align: start;
   cursor: pointer;
+  /* "Show more" brings the row into view: clear of the header and of the navigation at the bottom. */
+  scroll-margin-block: calc(var(--header-h) + var(--sp-3))
+    calc(var(--nav-real-h, var(--nav-h)) + var(--sp-3));
+}
+
+/* The navigation is a rail at the side. */
+@media (min-width: 720px) {
+  .cooking-row {
+    scroll-margin-bottom: var(--sp-3);
+  }
 }
 
 .cooking-band {
