@@ -1,14 +1,15 @@
 // `npm run interact:large-text -w @nexumia-de/gjs`: the toasts of src/messages-check.ts at larger
 // text sizes, 360x720. A toast's corners are round, and every letter must stand on the toast and
 // not in the corner beside it (issue 322): read from the pixels around each line's letters, which
-// are the toast's dark ground and not the light page. Needs what interact-rows.mjs needs
+// are the toast's dark ground and not the light page. The whole text must be in the window and the
+// Undo, beside the text or under it, must work (issue 325). Needs what interact-rows.mjs needs
 // (docs/tooling.md#broadway). SHOTS=<folder> keeps a screenshot of each toast.
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bundle } from './build.mjs';
-import { Session, sleep, stopAll } from './interact-lib.mjs';
-import { pixelAt } from './interact-pixels.mjs';
+import { defects, Session, sleep, stopAll } from './interact-lib.mjs';
+import { pixelsAt } from './interact-pixels.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'gjs-large-text-'));
 const shots = process.env.SHOTS;
@@ -17,18 +18,32 @@ if (shots) mkdirSync(shots, { recursive: true });
 const WORDS = {
   en: {
     long: /^Put 3 on/,
+    undo: /^Undo$/,
+    short: /^Done$/,
     create: 'Create a Space',
     button: 'Create',
     failed: /^The space was not/,
   },
-  de: { long: /^3 auf die/, create: 'Raum anlegen', button: 'Anlegen', failed: /^Der Raum wurde/ },
+  de: {
+    long: /^3 auf die/,
+    // The log of a session without a UTF-8 locale has other characters for ü and ä.
+    undo: /^R.{1,2}ckg.{1,2}ngig$/,
+    short: /^Erledigt$/,
+    create: 'Raum anlegen',
+    button: 'Anlegen',
+    failed: /^Der Raum wurde/,
+  },
 };
+const WIDTH = 360;
+const HEIGHT = 720;
 /** The desktop's normal size, GNOME's Large Text, and larger. */
 const RUNS = [
   { lang: 'de', textScale: 1 },
   { lang: 'de', textScale: 1.25 },
   { lang: 'en', textScale: 1.25 },
   { lang: 'de', textScale: 1.5 },
+  { lang: 'de', textScale: 2 },
+  { lang: 'en', textScale: 2 },
 ];
 
 const isToast = (p) => p[0] < 128 && p[1] < 128 && p[2] < 128;
@@ -48,8 +63,8 @@ async function run({ lang, textScale }, file, started) {
     dataEnv: 'MESSAGES_CHECK_DATA',
     gjsFile: file,
     dataDir: work,
-    width: 360,
-    height: 720,
+    width: WIDTH,
+    height: HEIGHT,
     lang,
     textScale,
   });
@@ -71,15 +86,13 @@ async function run({ lang, textScale }, file, started) {
   };
   /** The corners of the lines' letters, 2 px outside of them, that are not on the toast. */
   const besides = async (toast) => {
-    const off = [];
-    for (const [left, top, right, bottom] of toast.ink) {
-      for (const x of [left - 2, right + 1]) {
-        for (const y of [top - 2, bottom + 1]) {
-          const pixel = await pixelAt(s, x, y);
-          if (!isToast(pixel)) off.push({ x, y, pixel });
-        }
-      }
-    }
+    const points = toast.ink.flatMap(([left, top, right, bottom]) =>
+      [left - 2, right + 1].flatMap((x) => [top - 2, bottom + 1].map((y) => [x, y])),
+    );
+    const pixels = await pixelsAt(s, points);
+    const off = points
+      .map((at, i) => ({ at, pixel: pixels[i] }))
+      .filter(({ pixel }) => !isToast(pixel));
     return off;
   };
   const checkToast = async (text, name) => {
@@ -92,6 +105,10 @@ async function run({ lang, textScale }, file, started) {
       `${name}: every letter of its ${toast.lines} lines stands on the toast`,
       { off, toast },
     );
+    const outside = toast.ink.filter(
+      ([left, top, right, bottom]) => left < 0 || top < 0 || right > WIDTH || bottom > HEIGHT,
+    );
+    check(outside.length === 0, `${name}: every line is in the window`, outside);
   };
 
   try {
@@ -99,6 +116,11 @@ async function run({ lang, textScale }, file, started) {
     started();
     s.activate('long-toast');
     await checkToast(w.long, 'long-toast');
+    const undo = state().toasts.find((t) => w.undo.test(t.text));
+    check(undo?.cut === false && undo.lines === 1, 'long-toast: its Undo shows whole', undo);
+    const [, at] = Object.entries(state().button).find(([label]) => w.undo.test(label));
+    await s.touch(...at);
+    check((await toastOf(w.short)) !== undefined, 'long-toast: its Undo works', state().toasts);
     s.activate('long-word');
     await checkToast(/^Sonnenblumenkern/, 'long-word');
 
@@ -113,6 +135,7 @@ async function run({ lang, textScale }, file, started) {
     await s.type('x');
     await s.touch(...state().button[w.button]);
     await checkToast(w.failed, 'create-failed');
+    check(defects(s).length === 0, 'no error in the log', defects(s));
   } catch (error) {
     check(false, 'the steps ran to the end', `${error}\n${s.log.slice(-1200)}`);
   } finally {
