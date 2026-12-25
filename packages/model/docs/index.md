@@ -16,7 +16,7 @@ Shared knowledge of all nexumia-de repositories is in phosh-toolkit's
 # Reference
 
 - [Modules](modules.md) - What the package holds, its public entry, what a domain passes in, and what stays in the apps.
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use; none at run time.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned; none at run time.
 
 - [Sync](sync.md) - The pure parts of sync: record merge rules, the storage adapter port, and for spaces the never-backwards stamp, pruning, the collection document and the plan of one cycle, the sealed file and the invite, with its limits.
 

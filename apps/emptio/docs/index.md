@@ -27,7 +27,7 @@ links. Change history is in [log.md](log.md); entries since 2026-12-23 are files
 
 - [Starting categories and usual items](categories.md) - The 19 categories in English and German, the mapping from USDA food groups, usual household goods, taxonomies not used.
 - [List orderings](list-orderings.md) - Unlucky orders of events around the list with the test that pins each, and the ones no test pins.
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use; none at run time yet.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned; at run time two crypto libraries in the native app only.
 
 # Development
 

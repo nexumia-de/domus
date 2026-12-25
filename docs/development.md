@@ -39,7 +39,7 @@ npm ci
 ```
 
 There is one `package-lock.json`; `apps/domus` is a workspace of its own
-(`@domus/app`, its tooling files are its own, `qrcode-generator` 2.0.4 is
+(`@domus/app`, its tooling files are its own, `qrcode-generator` is
 its one dependency besides the two shared packages). The development dependencies are in
 the root `package.json`; a part declares only what it alone needs.
 `npm ci` also builds `packages/model/dist` (its `prepare` script), which
