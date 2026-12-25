@@ -380,11 +380,10 @@ describe('lackingLines on an own dish', () => {
     expect(butter([g(50), g(80)], [raw, cooked], ['raw', 'cooked'])).toEqual(['80 g']);
     // Nothing cooked is there: that line is missing, only the raw one is short.
     expect(butter([g(50), g(80)], [raw], ['raw', 'cooked'])).toEqual(['110 g']);
-    // An item without a state fits both lines. What is there cannot be told apart from the
-    // report, so the larger stock is taken off once: rather 10 g too much than too little.
+    // An item without a state fits both lines and is taken off once, beside what is each line's own.
     const either = item('s3', 'i-butter', g(10));
     expect(butter([g(50), g(80)], [raw, either], ['raw', 'cooked'])).toEqual(['100 g']);
-    expect(butter([g(50), g(80)], [raw, cooked, either], ['raw', 'cooked'])).toEqual(['90 g']);
+    expect(butter([g(50), g(80)], [raw, cooked, either], ['raw', 'cooked'])).toEqual(['70 g']);
   });
 
   test('a line the stock covers by itself counts once another line is short of the same stock (issue 334)', () => {
@@ -478,6 +477,208 @@ describe('lackingLines on an own dish', () => {
       list: [['i-butter', '70 g']],
       rows: [['i-butter', 20, 90]],
     });
+  });
+
+  /** An own dish of slots by food, against butter with two kinds of it in the tree. */
+  const kinds = (
+    slots: readonly (readonly [string, Amount])[],
+    stock: MakeableStockItem[],
+  ): { list: unknown[]; rows: unknown[] } => {
+    const report = dishReport(
+      {
+        ingredients: [
+          { id: 'i-butter' },
+          { id: 'i-salted', parentId: 'i-butter' },
+          { id: 'i-clarified', parentId: 'i-butter' },
+        ],
+        dishes: [
+          {
+            id: 'd-kinds',
+            version: { family: 'd-kinds', date: '2026-11-01' },
+            name: 'Kinds',
+            slots: slots.map(([id, amount]) => ({
+              role: 'main',
+              ref: { kind: 'ingredient', id },
+              amount,
+            })),
+          },
+        ],
+        stock,
+        today: '2026-11-24',
+      },
+      'd-kinds',
+    );
+    if (!report.ok) throw new Error(report.error.code);
+    return {
+      list: lackingLines(report, options).lines.map((l) => [l.ingredientId, l.amount]),
+      rows: lackingFoods(report.lines).map((l) => [l.ref?.id, l.have?.value, l.need?.value]),
+    };
+  };
+  const salted = item('s1', 'i-salted', g(20));
+
+  test('one stock item is taken off one food only, first the food it is itself (issue 336)', () => {
+    const want = {
+      butter: { list: ['i-butter', '50 g'], row: ['i-butter', 0, 50] },
+      salted: { list: ['i-salted', '60 g'], row: ['i-salted', 20, 80] },
+    };
+    expect(
+      kinds(
+        [
+          ['i-butter', g(50)],
+          ['i-salted', g(80)],
+        ],
+        [salted],
+      ),
+    ).toEqual({
+      list: [want.butter.list, want.salted.list],
+      rows: [want.butter.row, want.salted.row],
+    });
+    expect(
+      kinds(
+        [
+          ['i-salted', g(80)],
+          ['i-butter', g(50)],
+        ],
+        [salted],
+      ),
+    ).toEqual({
+      list: [want.salted.list, want.butter.list],
+      rows: [want.salted.row, want.butter.row],
+    });
+  });
+
+  test('an item that is neither food goes to the first line; a group in stock to the group', () => {
+    // Clarified butter stands in for salted butter (a sibling) and is a butter.
+    const clarified = item('s1', 'i-clarified', g(20));
+    expect(
+      kinds(
+        [
+          ['i-salted', g(80)],
+          ['i-butter', g(50)],
+        ],
+        [clarified],
+      ).list,
+    ).toEqual([
+      ['i-salted', '60 g'],
+      ['i-butter', '50 g'],
+    ]);
+    const group = item('s1', 'i-butter', g(20));
+    expect(
+      kinds(
+        [
+          ['i-salted', g(80)],
+          ['i-butter', g(50)],
+        ],
+        [group],
+      ).list,
+    ).toEqual([
+      ['i-salted', '80 g'],
+      ['i-butter', '30 g'],
+    ]);
+  });
+
+  test('foods that share only some items each take their own, also in another unit', () => {
+    const plain = item('s2', 'i-butter', g(10));
+    expect(
+      kinds(
+        [
+          ['i-butter', g(50)],
+          ['i-salted', g(80)],
+        ],
+        [salted, plain],
+      ),
+    ).toEqual({
+      list: [
+        ['i-butter', '40 g'],
+        ['i-salted', '60 g'],
+      ],
+      rows: [
+        ['i-butter', 10, 50],
+        ['i-salted', 20, 80],
+      ],
+    });
+    expect(
+      kinds(
+        [
+          ['i-butter', { value: 1, unit: 'kg' }],
+          ['i-salted', g(80)],
+        ],
+        [salted],
+      ).list,
+    ).toEqual([
+      ['i-butter', '1 kg'],
+      ['i-salted', '60 g'],
+    ]);
+  });
+
+  test('a food the stock covers by itself counts with the food that is short of the same item', () => {
+    expect(
+      kinds(
+        [
+          ['i-butter', g(10)],
+          ['i-salted', g(80)],
+        ],
+        [salted],
+      ),
+    ).toEqual({
+      list: [['i-salted', '70 g']],
+      rows: [['i-salted', 20, 90]],
+    });
+    expect(
+      kinds(
+        [
+          ['i-butter', g(80)],
+          ['i-salted', g(10)],
+        ],
+        [salted],
+      ).list,
+    ).toEqual([['i-butter', '70 g']]);
+    // 10 g of plain butter are there beside it: the 10 g line needs none of the salted.
+    const plain = item('s2', 'i-butter', g(10));
+    expect(
+      kinds(
+        [
+          ['i-butter', g(10)],
+          ['i-salted', g(80)],
+        ],
+        [salted, plain],
+      ).list,
+    ).toEqual([['i-salted', '60 g']]);
+    expect(
+      kinds(
+        [
+          ['i-butter', g(25)],
+          ['i-salted', g(80)],
+        ],
+        [salted, plain],
+      ).list,
+    ).toEqual([['i-salted', '75 g']]);
+  });
+
+  test('two foods with stock of their own, or that each fit but not together, stay as they are', () => {
+    const clarified = item('s2', 'i-clarified', g(30));
+    expect(
+      kinds(
+        [
+          ['i-salted', g(80)],
+          ['i-clarified', g(50)],
+        ],
+        [salted, clarified],
+      ).list,
+    ).toEqual([
+      ['i-salted', '60 g'],
+      ['i-clarified', '20 g'],
+    ]);
+    const plenty = item('s1', 'i-salted', g(100));
+    expect(
+      kinds(
+        [
+          ['i-butter', g(50)],
+          ['i-salted', g(80)],
+        ],
+        [plenty],
+      ).list,
+    ).toEqual([]);
   });
 
   test('a dish that is not there is said so', () => {

@@ -907,16 +907,22 @@ line's own, never to top up a short amount.
   `have`. Why: the finder answers whether the food is there, and the daily
   flow keeps no amounts; sharing the stock out would need an order of the
   lines the recipe does not give. What reads the report must not take the
-  same stock off twice: `foodNeed` (`src/makeable/food-need.ts`) adds the
-  needs of the lacking lines of one food in one unit and counts what is
-  there once, by the stock `items` (issue 331). Once a line is `short`, the
-  needs of the food's required `have` and `have-by-substitution` lines in
-  that unit count too when all their `items` are among the short line's,
-  also in the `parts` of a component that is made (issue 334): butter 10 g
-  and 80 g with 20 g in stock need 90 g. `lackingItems` (the hand-over to
-  the shopping list) and `lackingFoods` (the rows) both read it. Not
-  covered: lines that share only some of their items, and two foods that
-  use one item (butter and salted butter).
+  same stock off twice: `foodNeeds` (`src/makeable/food-need.ts`) adds the
+  needs of the lacking lines of one food in one unit and counts each stock
+  item once (issue 331), by the line's `holds`: per item that fits, what it
+  is and what it holds in the line's unit. An item two foods could use
+  (salted butter for butter and for salted butter) is taken off **one food
+  only**, first the food the item is itself, then the first in the order of
+  the lines (issue 336): butter 50 g and salted butter 80 g with 20 g of
+  salted butter in stock lack 50 g and 60 g. Once a line is `short`, the
+  need of a required `have` or `have-by-substitution` line that takes from
+  the same item counts too, with the food the item went to, also in the
+  `parts` of a component that is made (issue 334): butter 10 g and 80 g with
+  20 g in stock need 90 g, and so does the salted butter when only the 80 g
+  are salted. Such a line uses up first what no short line wants.
+  `lackingItems` (the hand-over to the shopping list) and `lackingFoods` (the
+  rows) both read it. Not covered: lines in different units, which are each
+  asked less the whole stock within one food, and not added to each other.
 - **Nested components.** A line that refers to a component is satisfied
   either by a stock item that is that prepared component (`source:
 'stock'`) or, when there is none, by making it from its own lines

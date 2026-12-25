@@ -3,6 +3,7 @@
 import { convert } from '../amounts/convert';
 import type { Amount } from '../amounts/types';
 import type { Context, Item } from './context';
+import type { MakeableHolding } from './types';
 
 export interface Compared {
   status: 'have' | 'have-amount-unknown' | 'short';
@@ -10,6 +11,8 @@ export interface Compared {
   used: Item[];
   /** Known stock in the line's unit; absent when none is known. */
   have?: Amount;
+  /** With `have`: what each item with a known amount holds, used or not. */
+  holds?: MakeableHolding[];
 }
 
 const EPSILON = 1e-9;
@@ -32,9 +35,9 @@ export function compareStock(
   const first = items[0] as Item;
   if (need === undefined) return { status: 'have', used: [first] };
   let sum = 0;
-  let known = false;
   let unknown = false;
   const used: Item[] = [];
+  const holds: MakeableHolding[] = [];
   for (const item of items) {
     const converted =
       item.amount === undefined
@@ -44,14 +47,14 @@ export function compareStock(
       unknown = true;
       continue;
     }
-    known = true;
+    const { value } = converted.amount;
+    holds.push({ itemId: item.id, ref: { kind: item.ref.kind, id: item.refId }, value });
     if (sum < need.value - EPSILON) {
       used.push(item);
-      sum += converted.amount.value;
+      sum += value;
     }
   }
-  const have = known ? { value: sum, unit: need.unit } : undefined;
-  const base = have === undefined ? {} : { have };
+  const base = holds.length === 0 ? {} : { have: { value: sum, unit: need.unit }, holds };
   if (sum >= need.value - EPSILON) return { status: 'have', used, ...base };
   return { status: unknown ? 'have-amount-unknown' : 'short', used: [...items], ...base };
 }

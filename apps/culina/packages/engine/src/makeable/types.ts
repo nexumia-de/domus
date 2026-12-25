@@ -106,6 +106,14 @@ export interface MakeableInput {
   options?: MakeableOptions;
 }
 
+/** What one stock item that fits a line holds, in the unit of the line's `need`. */
+export interface MakeableHolding {
+  itemId: string;
+  /** What the item is itself: the line's food, a kind of it, or what stands in for it. */
+  ref: ComponentRef;
+  value: number;
+}
+
 export type MakeableLineStatus =
   'have' | 'have-by-substitution' | 'have-amount-unknown' | 'short' | 'missing';
 
@@ -159,6 +167,11 @@ export interface MakeableLineReport {
   need?: Amount;
   /** Known stock in the line's unit, for `short` and `have-amount-unknown`. */
   have?: Amount;
+  /**
+   * With `have`: every item that fits the line and has a known amount, used or not, so that what
+   * reads several lines can count an item once (`foodNeeds`).
+   */
+  holds?: MakeableHolding[];
   /** Items of the right ingredient whose state does not fit the line. */
   stateMismatch?: string[];
   /** The lines of a sub-component, when it is made or could not be made. */
