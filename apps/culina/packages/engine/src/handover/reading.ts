@@ -36,13 +36,35 @@ export interface LackingItems {
   free: string[];
 }
 
-/** The amount to buy: for `missing` the need, for `short` the need less what is there. */
-function lackingAmount(line: MakeableLineReport): Amount | undefined {
-  const need = line.need;
-  if (need === undefined) return undefined;
-  if (line.status === 'missing') return need;
-  if (line.have === undefined || line.have.unit !== need.unit) return undefined;
-  return { value: need.value - line.have.value, unit: need.unit };
+/** What the lacking lines of one ingredient need in one unit, and the stock its short lines name. */
+interface Needed {
+  value: number;
+  stock: { items: readonly string[]; value: number }[];
+  measure?: HouseholdMeasure;
+}
+
+/** The need of a lacking line; none when unknown or, for `short`, not comparable with the stock. */
+function lackingNeed(line: MakeableLineReport): Amount | undefined {
+  if (line.status === 'short' && line.have?.unit !== line.need?.unit) return undefined;
+  return line.need;
+}
+
+/**
+ * What is there for the short lines of one ingredient, each stock item counted once: the finder
+ * judges every line against the whole stock, so two lines name the same 20 g (issue 331). Lines of
+ * different states can name different items. Where two lines share only some of their items, the
+ * report does not say how much is in which, and the larger stock counts: rather too much on the
+ * list than too little.
+ */
+function stockOnce(stock: Needed['stock']): number {
+  const counted = new Set<string>();
+  let sum = 0;
+  for (const { items, value } of [...stock].sort((a, b) => b.value - a.value)) {
+    if (items.some((id) => counted.has(id))) continue;
+    for (const id of items) counted.add(id);
+    sum += value;
+  }
+  return sum;
 }
 
 const lacks = (line: MakeableLineReport): boolean =>
@@ -50,8 +72,8 @@ const lacks = (line: MakeableLineReport): boolean =>
 
 /**
  * What a dish lacks: one item per catalogue ingredient (amounts of one ingredient in one unit
- * added up, other units beside them), and the free names. A sub-component that could not be made
- * gives the lines it lacks.
+ * added up, less what is there of it once; other units beside them), and the free names. A line that
+ * is there by itself is not read. A sub-component that could not be made gives the lines it lacks.
  * @param nameOf - The name of a component without lines to look at, for `free`.
  */
 export function lackingItems(
@@ -62,7 +84,7 @@ export function lackingItems(
     string,
     {
       ref: ComponentRef;
-      amounts: Map<UnitId, { value: number; measure?: HouseholdMeasure }>;
+      amounts: Map<UnitId, Needed>;
     }
   >();
   const free: string[] = [...(report.notInCatalogue ?? [])];
@@ -80,12 +102,17 @@ export function lackingItems(
         continue;
       }
       const known = byId.get(ref.id) ?? { ref, amounts: new Map() };
-      const amount = lackingAmount(line);
-      if (amount !== undefined) {
-        const was = known.amounts.get(amount.unit);
+      const need = lackingNeed(line);
+      if (need !== undefined) {
+        const was = known.amounts.get(need.unit);
         const measure = was?.measure ?? (top ? report.measures?.[line.index] : undefined);
-        known.amounts.set(amount.unit, {
-          value: (was?.value ?? 0) + amount.value,
+        const there =
+          line.status === 'short' && line.have !== undefined
+            ? [{ items: line.items, value: line.have.value }]
+            : [];
+        known.amounts.set(need.unit, {
+          value: (was?.value ?? 0) + need.value,
+          stock: [...(was?.stock ?? []), ...there],
           ...(measure === undefined ? {} : { measure }),
         });
       }
@@ -95,8 +122,8 @@ export function lackingItems(
   walk(report.lines, true);
   const items = [...byId.values()].map(({ ref, amounts }): LackingItem => ({
     ref,
-    amounts: [...amounts].map(([unit, { value, measure }]) => ({
-      amount: { value, unit },
+    amounts: [...amounts].map(([unit, { value, stock, measure }]) => ({
+      amount: { value: value - stockOnce(stock), unit },
       ...(measure === undefined ? {} : { measure }),
     })),
   }));
