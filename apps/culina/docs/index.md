@@ -94,4 +94,4 @@ file per change.
 
 - [Native Linux app](native-linux.md) - Cook's Notebook as a GTK 4 and libadwaita app on GJS (`packages/linux`): Cook, the one list of the shipped dishes under the dish filter with "Only with what I have" and the order "Use up first", a dish with amounts per portion, cooking step by step, ticking the stock of the shown space, joining a space by link; what it shares with the web app, what 0.1 leaves out, the alignment of the ingredient list, build, release, packaging and what nobody verified.
 - [Development](development.md) - Setup, commands, layout, the engine's purity rule, the app build, generated validators, tests and service worker, CI (jobs `check` and `e2e`) and the network hosts.
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned.

@@ -79,4 +79,4 @@ file per change.
 - [Development](development.md) - Setup, commands, layout, the app shell and how to add a screen, service worker and update flow, e2e test, the engine's purity rule, the CI jobs and the hosts the research needed.
 - [Deployment](deployment.md) - Where the app is hosted (Cloudflare Workers static assets, at domus.nexumia.de/mixtura/ with the other apps; the only host), the `_headers` file and the caching of each file, the deploy job with and without secrets, the owner's one-time steps with the exact token permission, what was verified.
 - [Install](install.md) - Public address, how to install on Android, Linux desktop and a Phosh phone (browser support from MDN, device steps marked as unchecked), updates, offline use, where the data lives, removal (mixtura.nexumia.de).
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned.
