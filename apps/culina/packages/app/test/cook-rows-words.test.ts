@@ -2,7 +2,7 @@
 // German sentences, a shipped ratio card is named as on the Ratios screen, and a group or a whole in
 // stock that covers a line is named. The rows are built in English here (the test language); the
 // German strings are checked on their own. Not proved: the German screen (e2e/everyday-stock.mjs).
-import type { MakeableCandidate } from '@culina/engine';
+import type { MakeableCandidate, MakeableLineReport } from '@culina/engine';
 import { expect, test } from 'vitest';
 import { cookStringsDe } from '../src/de/strings-cook';
 import { appStringsDe } from '../src/de/strings-app';
@@ -50,6 +50,39 @@ test('a shipped ratio card is named by the strings, a role in a sentence in lowe
   expect(row.name).toBe('Pasta dough');
   expect(row.reason).toContain('covers egg, fat');
   expect(row.lacks).toEqual(['flour']);
+});
+
+test('a food in two lines is named once (issue 302): missing, and short with both amounts needed', () => {
+  const line = (
+    index: number,
+    id: string,
+    more: Partial<MakeableLineReport> & Pick<MakeableLineReport, 'status'>,
+  ): MakeableLineReport => ({
+    index,
+    ref: { kind: 'ingredient' as const, id },
+    optional: false,
+    items: [],
+    ...more,
+  });
+  const g = (value: number) => ({ value, unit: 'g' as const });
+  const row = cookRow(
+    {
+      ...template,
+      kind: 'dish',
+      lacking: 3,
+      lines: [
+        line(0, 'crumbs', { status: 'missing', need: g(80) }),
+        line(1, 'butter', { status: 'short', need: g(30), have: g(10) }),
+        line(2, 'crumbs', { status: 'missing' }),
+        line(3, 'butter', { status: 'short', need: g(40), have: g(10) }),
+        line(4, 'egg', { status: 'missing' }),
+        line(5, 'thyme', { status: 'missing', optional: true }),
+      ],
+    },
+    look,
+    () => [],
+  );
+  expect(row.lacks).toEqual(['crumbs', 'butter (10 g in stock, 70 g needed)', 'Egg']);
 });
 
 test('a group in stock that covers a line is named', () => {

@@ -302,6 +302,7 @@ export {
   DEFAULT_DISH_ROLES,
   KITCHEN_ROLE,
   dishReport,
+  lackingFoods,
   makeable,
   openDishRoles,
   rankCandidates,

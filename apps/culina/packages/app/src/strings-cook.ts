@@ -54,9 +54,9 @@ export const cookStrings = {
   becomeHeading: 'What it can become',
   /** Under a dish of "What it can become": the pan's ingredients it uses. */
   becomeUses: (names: string): string => `uses: ${names}`,
-  /** One or two lines the dish lacks, named. */
+  /** One or two foods the dish lacks, named. */
   becomeLacks: (names: string): string => `lacks: ${names}`,
-  /** More than two lines lacking: how many. */
+  /** More than two foods lacking: how many. */
   becomeLacksMore: (n: number): string => `lacks ${n} more`,
   /** @param ticked - How many ingredients are ticked. */
   becomeNone: (ticked: number): string =>

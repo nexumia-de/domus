@@ -913,7 +913,12 @@ line's own, never to top up a short amount.
 - **Optional lines** never count as lacking and add no role.
 
 **Partial matches.** `options.maxMissing` (default 0) is the number of
-required lines that may be `missing` or `short`. A candidate is listed when
+foods that may lack: the ingredients and components whose required lines are
+`missing` or `short`, each counted once however many lines name it
+(`lackingFoods`, issue 302: breadcrumbs in a meat loaf and as its coating are
+one thing to get). `lacking` is that number, and the app names the same list;
+two `short` lines of one food in one unit need both amounts together. A
+candidate is listed when
 it lacks at most that many and at least one required line is there;
 `complete` means none lacking, `have-amount-unknown` counts as there.
 

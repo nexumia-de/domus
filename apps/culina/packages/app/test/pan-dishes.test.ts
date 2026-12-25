@@ -5,14 +5,18 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { classicReport, lackingItems } from '@culina/engine';
 import { dishEntriesByKey } from '../src/browse/entries';
 import type { DishEntry } from '../src/browse/entry';
 import { resetCatalogue } from '../src/catalogue/load';
 import { asChosen, resetChoices } from '../src/classics/choices';
 import { classicOf, loadContent, resetContent } from '../src/classics/content';
 import { loadNames } from '../src/classics/names';
+import { classicsWithin } from '../src/cook/classic-finder';
+import { classicLookup, classicRow } from '../src/cook/classic-rows';
 import { shippedNow } from '../src/cook/entries';
 import type { CookSource } from '../src/cook/input';
+import { lookupOf } from '../src/cook/lookup';
 import {
   MAX_LACKING,
   MAX_LACKING_TOGETHER,
@@ -48,6 +52,7 @@ const TOMATO = 'fdc-170457';
 const CHICKEN = 'fdc-group-chicken';
 const CAULIFLOWER = 'fdc-169986';
 const BARLEY = 'fdc-170284';
+const BREADCRUMBS = 'fdc-174928';
 const SALMON = 'fdc-173686';
 const PRESELECTION = STAPLES.map((s) => s.id);
 /** The owner's pan of 2026-11-27 (carrots, mushrooms and onions in coconut oil), with rice. */
@@ -346,6 +351,52 @@ describe('what may be offered', () => {
 
   test('control: an empty pan gives nothing', () => {
     expect(become([])).toEqual([]);
+  });
+});
+
+describe('a food that several lines of a dish use (issue 302)', () => {
+  const BEEF = 'fdc-174036';
+
+  test('the shipped Frikandelle, breadcrumbs in the mass and as the coating, names them once', () => {
+    const loaf = must(classicOf('frikandelle'));
+    const crumbs = must(loaf.components).flatMap((c) => c.lines);
+    expect(crumbs.filter((l) => l.ref?.id === BREADCRUMBS)).toHaveLength(2);
+    const found = must(become([BEEF]).find((d) => d.entry.id === 'frikandelle'));
+    expect(found).toMatchObject({ lacking: 1, lacks: ['Breadcrumbs'] });
+    expect(lacksLine(found)).toBe('lacks: Breadcrumbs');
+  });
+
+  test('the shopping list’s reading of the same dish has them once too, with the amount of the mass', () => {
+    const report = classicReport({
+      classic: must(classicOf('frikandelle')),
+      ingredients: [...shippedNow().catalogue.values()].map(({ id, parentId }) => ({
+        id,
+        ...(parentId === undefined ? {} : { parentId }),
+      })),
+      stock: [],
+      today: TODAY,
+    });
+    if (!report.ok) throw new Error(report.error.code);
+    const { items } = lackingItems(report, (ref) => ref.id);
+    const crumbs = items.filter((i) => i.ref.id === BREADCRUMBS);
+    expect(crumbs.map((i) => i.amounts.length)).toEqual([1]);
+  });
+
+  test('no shipped dish names a food twice, and each counts what it names', () => {
+    const within = classicsWithin(
+      shippedNow().classics,
+      { ...EMPTY, stock: panStock([ONION], []) },
+      shippedNow().catalogue,
+      TODAY,
+      99,
+      'en',
+    );
+    if (!within.ok) throw new Error('the finder failed');
+    const look = classicLookup(within.ingredients, lookupOf(EMPTY), 'en');
+    const rows = within.candidates.map((c) => classicRow(c, look));
+    expect(rows.length).toBeGreaterThan(20);
+    expect(rows.filter((r) => new Set(r.lacks).size !== r.lacks.length)).toEqual([]);
+    expect(rows.filter((r) => r.lacks.length !== r.lacking)).toEqual([]);
   });
 });
 

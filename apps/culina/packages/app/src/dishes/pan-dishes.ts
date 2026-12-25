@@ -3,7 +3,7 @@
 // one presence-only item per pan ingredient and one always-there item per staple; nothing is
 // written to the stock. A frame is asked again with each other filling of its slots, and the
 // filling that uses the most of the pan is the one offered. Ranked by how many pan ingredients a
-// dish uses, then what is only the food itself last, then by fewest lacking lines; a dish that uses
+// dish uses, then what is only the food itself last, then by fewest lacking foods; a dish that uses
 // none is left out, and so is one that lacks more than `MAX_LACKING`, unless nothing within that
 // puts the pan's foods together (`offerable`). Every status is the finder's; this file only counts and orders. Pure: `today` and
 // every record come in. The work comes in steps (`panDishesSteps`), so a screen can draw between.
@@ -27,7 +27,7 @@ import type { IngredientRecord, StockRecord } from '../records';
 import { filled, otherFillings, type Filling } from './fillings';
 import { dishOf } from './ideas';
 
-/** The most required lines an offered dish may lack (the rule of issue 38). */
+/** The most foods an offered dish may lack (the rule of issue 38), each counted once. */
 export const MAX_LACKING = 3;
 
 /**
@@ -51,9 +51,9 @@ export interface PanDish {
   entry: DishEntry;
   /** The pan's ingredients the dish uses, in the order of the pan. */
   uses: string[];
-  /** Required lines missing or short, as the finder counts them. */
+  /** Foods missing or short, as the finder counts them: each once, however many lines use it. */
   lacking: number;
-  /** Those lines, named in the finder's words. */
+  /** Those foods, named in the finder's words. */
   lacks: string[];
   /** A frame offered with another filling than the one chosen: slot index to component. */
   filling?: Filling;

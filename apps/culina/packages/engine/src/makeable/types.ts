@@ -181,7 +181,7 @@ export interface MakeableCandidate {
   name: string;
   /** No required line is missing or short. */
   complete: boolean;
-  /** Required lines that are missing or short. */
+  /** Foods (or components) whose required lines are missing or short, each once (`lackingFoods`). */
   lacking: number;
   lines: MakeableLineReport[];
   /** Absent when no stock item with a use-by date is used. */

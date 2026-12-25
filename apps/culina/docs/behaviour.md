@@ -2713,7 +2713,7 @@ shipped, under the one filter, with:
   is placed too (`useUpMarks` in `src/cook/one-list.ts`, asked by
   `src/dishes/use-up-order.ts`). The row then also says which item sets its
   place, "uses the Leek with 1 day left" (or "past use by", "use by today"),
-  and for a dish that lacks lines how many, "lacks 2" (German "noch 2
+  and for a dish that lacks foods how many, "lacks 2" (German "noch 2
   nötig"), since such a dish can stand above complete ones. With no dated
   item a quiet line says so; when the finder cannot read the notebook (a
   broken ingredient tree) the order places nothing and no such line is
@@ -2901,7 +2901,7 @@ uses <ingredient>" only.
   line, "uses the Leek with 1 day left; covers aromatic, sauce" (the engine's
   urgency item and days, or "nothing it uses has a use-by date", then the
   roles covered, or "no roles recorded"); "Lacks: Thyme, Cream (100 g there,
-  200 g needed)" for both origins; the substitutes, "with Salted butter in
+  200 g needed)" for both origins, a food once however many lines use it, as "lacks N" counts it; the substitutes, "with Salted butter in
   place of Unsalted butter" (a sibling, or a shipped substitute effect, for
   own and shipped dishes alike), and where a group or a whole in stock covers a
   line by the engine's group or part rule, "Egg in stock counts for Egg,
@@ -3337,15 +3337,15 @@ without "Save as dish".
   anywhere else, and the notebook's own stock is not read (no inventory).
   - **Which dishes**: those that use at least one pan ingredient (a line of
     the dish takes its item: its own, a group or a part, a sibling or a
-    declared substitute, as the finder says) and lack at most three required
-    lines (`MAX_LACKING`). Only when no such dish puts the foods together (uses
+    declared substitute, as the finder says) and lack at most three
+    foods (`MAX_LACKING`; a food in two lines of the recipe counts once, issue 302). Only when no such dish puts the foods together (uses
     two of them, or the one that is ticked) may one that does lack up to five
     (`MAX_LACKING_TOGETHER`, issue 228): chicken, cauliflower and rice have no
-    dish of two within three lines, and the rice plate with chicken lacks
+    dish of two within three foods, and the rice plate with chicken lacks
     five. A dish of two foods that lacks six or more is still not offered.
     Ranked by how many pan ingredients a dish uses, then a dish that is
     nothing but the food itself with water and salt last (plain steamed rice,
-    a boiled egg), then by fewest lacking lines, then own before shipped in the finder's
+    a boiled egg), then by fewest lacking foods, then own before shipped in the finder's
     order. A shipped dish and the own copy of it are one dish.
   - **Frames** are asked again with every other filling of their slots
     (`src/dishes/fillings.ts`, as "Without shopping" does): the filling that
@@ -3357,7 +3357,7 @@ without "Save as dish".
     for tomato and barley with the tomato chosen.
   - **A row**: the dish's name, "uses: Onions, Carrots" (the pan's names, in
     the order of its chips, the order they go in), and, when it lacks something, "lacks: Green peas" (one
-    or two lines named, in the finder's words) or "lacks 3 more". No score.
+    or two foods named, each once, in the finder's words) or "lacks 3 more". No score.
     German "Was daraus werden kann", "nutzt: …", "braucht noch: …", "noch 3 nötig".
   - **Nothing found**: one quiet line, "Nothing in the app uses these yet.",
     and no heading. With one ingredient no row says what it uses.

@@ -229,7 +229,8 @@ Errors use `error_code` and `error_detail` as elsewhere (`invalid-tree`,
 `invalid-date`, `cycle`, `invalid-template`). Covered: exact match, a
 parent line taking a descendant, a group in stock covering a member
 (`group-in-stock-*`: nearest group, short, own first, before a sibling, state)
-and, with `groupInStock` off, not (`group-in-stock-off`), a whole covering a
+and, with `groupInStock` off, not (`group-in-stock-off`), a food in several
+lines lacking once (`partial-one-food-*`, `partial-two-foods-in-three-lines`), a whole covering a
 part (`part-*`), the kitchen's water (`kitchen-water-*`, `template-water-*`),
 a group covering a template role (`template-group-covers-role`), sibling substitution on, off, earliest use-by and for a class line, a
 short substitute keeping the amount, state mismatch (cooked line and raw

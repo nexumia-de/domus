@@ -21,6 +21,7 @@ import type {
 export { rank as rankCandidates } from './rank';
 export { KITCHEN_ROLE } from './context';
 export type { RankedCandidate } from './rank';
+export { lackingFoods } from './lacking-foods';
 export { stockForRole } from './for-role';
 export { usesIngredient } from './uses';
 export type { UsesIngredientResult } from './uses';
