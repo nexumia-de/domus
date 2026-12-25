@@ -16,7 +16,7 @@ import type {
 } from '@culina/engine';
 import type { DishEntry } from '../browse/entry';
 import { entryKey } from '../browse/entry';
-import { classicsWithin, withCatalogue } from '../cook/classic-finder';
+import { classicsAsker, withCatalogue } from '../cook/classic-finder';
 import type { Shipped } from '../cook/finder';
 import { cookInput } from '../cook/input';
 import type { CookSource } from '../cook/input';
@@ -43,7 +43,8 @@ const SALT = 'fdc-173468';
 
 /**
  * Shipped dishes and other fillings asked of the finder in one step. One pass over all of them
- * takes about half a second on a desktop and two on a slow phone; a step of 8 stays near 50 ms.
+ * takes about 50 ms in a browser on a desktop and a quarter of a second with the CPU slowed four
+ * times, where a step of 8 stays below 20 ms.
  */
 export const STEP = 8;
 
@@ -189,16 +190,17 @@ export function* panDishesSteps(
   const all = [...shipped.classics, ...variants];
   const candidates: ClassicCandidate[] = [];
   let ingredients: ReadonlyMap<string, IngredientRecord> | undefined;
+  // The stock and the tree are read once for all steps: that takes longer than judging the dishes.
+  const ask = classicsAsker(
+    source,
+    shipped.catalogue,
+    input.today,
+    MAX_LACKING_TOGETHER,
+    shipped.lang,
+  );
   for (let at = 0; at < all.length; at += step) {
     yield;
-    const chunk = classicsWithin(
-      all.slice(at, at + step),
-      source,
-      shipped.catalogue,
-      input.today,
-      MAX_LACKING_TOGETHER,
-      shipped.lang,
-    );
+    const chunk = ask(all.slice(at, at + step));
     // As one call: a finder error leaves out every shipped dish.
     if (!chunk.ok) {
       ingredients = undefined;

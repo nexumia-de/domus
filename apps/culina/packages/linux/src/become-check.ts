@@ -1,12 +1,15 @@
 // "What it can become" in real GJS, without a window (`npm run smoke -w @culina/linux`, started by
 // scripts/become-check.mjs): the dishes of many pans, one after the other, from the app's idle
-// turns (src/ui/idle.ts) on the shipped content. Each has to come: GJS before 1.81.90 drops a callback
-// that falls between two steps of a garbage collection, and before `idleTurns` finished those collections the
-// work stopped for good in one of these pans. The script that starts it also reads GJS's own log.
+// turns (src/ui/idle.ts) on the shipped content, then turns that make many objects. Each has to come:
+// GJS before 1.81.90 drops a callback that falls between two steps of a garbage collection, and before
+// `idleTurns` finished those collections the work stopped for good in one of these pans. Since a pan
+// makes far fewer objects (issue 298) the pans alone no longer show that; the turns after them do.
+// The script that starts it also reads GJS's own log.
 import '@nexumia-de/gjs/language';
 import GLib from 'gi://GLib';
 import { createMemoryStore } from '@nexumia-de/hospes';
-import { STAPLES, startersOf } from '@culina/app/core';
+import { classicsMakeable } from '@culina/engine';
+import { STAPLES, dishClassics, startersOf } from '@culina/app/core';
 import { installWebPlatform, randomBytes } from '@nexumia-de/gjs';
 import { exit, version } from 'system';
 import { createCanBecome } from './can-become';
@@ -16,8 +19,12 @@ import { idleTurns } from './ui/idle';
 declare const __CONTENT__: unknown;
 declare const __CATALOGUE__: unknown;
 
-/** The pans asked for, one after the other (each about a second on a desktop). */
+/** The pans asked for, one after the other (each about a third of a second on a desktop). */
 const PANS = 8;
+
+/** Turns after the pans, and how often each builds the finder's ingredient tree. */
+const TURNS = 400;
+const TREES = 4;
 
 // GJS's own `print`; the DOM types know another `print`.
 const { print, printerr } = globalThis as unknown as Record<
@@ -50,20 +57,42 @@ const session = createSession({
 
 const say = (good: boolean, text: string): void => print(`${good ? 'ok  ' : 'FAIL'} ${text}`);
 let answered = 0;
+let turned = 0;
+
+/** Turns that each build the finder's ingredient tree again and let it go. */
+const litter = (turns: ReturnType<typeof idleTurns>): void =>
+  turns.later(() => {
+    for (let n = 0; n < TREES; n += 1) {
+      const found = classicsMakeable({
+        ingredients: [...session.catalogue().values()].map(({ id, parentId }) => ({
+          id,
+          ...(parentId === undefined ? {} : { parentId }),
+        })),
+        stock: [],
+        today: '2026-12-24',
+        classics: dishClassics().slice(0, 1),
+      });
+      if (!found.ok) throw new Error(found.error.code);
+    }
+    turned += 1;
+    if (turned < TURNS) litter(turns);
+    else loop.quit();
+  });
 
 const run = async (): Promise<void> => {
   await session.open();
   const foods = startersOf([...session.catalogue().values()], [], 'en').map((food) => food.id);
+  const turns = idleTurns();
   const work = createCanBecome({
     session,
     lang: 'en',
     today: () => '2026-12-24',
-    ...idleTurns(),
+    ...turns,
   }).work(() => {
     if (work.busy()) return;
     if ((work.now()?.dishes.length ?? 0) > 0) answered += 1;
     if (answered < PANS) next();
-    else loop.quit();
+    else litter(turns);
   });
   /** Another pan of two each time; asked from a turn of its own, as a tap does. */
   const next = (): void => {
@@ -81,8 +110,6 @@ void run().catch((error: unknown) => {
 });
 loop.run();
 const took = Math.round(GLib.get_monotonic_time() / 1000 - started);
-say(
-  answered === PANS,
-  `${answered} of ${PANS} pans have their dishes, ${took} ms (GJS ${version})`,
-);
-exit(answered === PANS ? 0 : 1);
+say(answered === PANS, `${answered} of ${PANS} pans have their dishes (GJS ${version})`);
+say(turned === TURNS, `${turned} of ${TURNS} turns with many objects came, ${took} ms in all`);
+exit(answered === PANS && turned === TURNS ? 0 : 1);

@@ -1,11 +1,11 @@
 // The finder's question for the shipped classics: what the stock allows for each, judged by the
-// engine's `classicsMakeable` (the same finder as for the notebook's own dishes, on the derived
+// engine's `classicsFinder` (the same finder as for the notebook's own dishes, on the derived
 // dish). The ingredient tree is the notebook's, completed by the shipped catalogue, so that a line
 // naming a group ("Milk") is met by stock of a member that the notebook has not copied the group
 // of. No rule and no arithmetic here. The web app merges the result with its own dishes
 // (./one-list.ts); `findClassics`, with the nearest when nothing fits, serves the native Linux app,
 // which narrows by the dish filter itself.
-import { classicsMakeable } from '@culina/engine';
+import { classicsFinder } from '@culina/engine';
 import type { Classic, ClassicCandidate, Lang } from '@culina/engine';
 import type { IngredientRecord } from '../records';
 import type { CookFilters } from '../prefs';
@@ -48,6 +48,37 @@ export type ClassicsWithin =
       ingredients: ReadonlyMap<string, IngredientRecord>;
     };
 
+/**
+ * `classicsWithin` for classics asked a few at a time: the ingredients and the stock are read once,
+ * here and on the first call.
+ */
+export const classicsAsker = (
+  source: CookSource,
+  catalogue: ReadonlyMap<string, IngredientRecord>,
+  today: string,
+  maxMissing: number,
+  lang: Lang,
+): ((classics: readonly Classic[]) => ClassicsWithin) => {
+  const ingredients = withCatalogue(source.ingredients, catalogue);
+  const base = cookInput({ ...source, ingredients }, today);
+  const ask = classicsFinder({
+    ingredients: base.ingredients,
+    stock: base.stock,
+    today: base.today,
+    ...(base.facts === undefined ? {} : { facts: base.facts }),
+    // The shipped substitute effects, as for an own dish (engine vectors declared-substitute*).
+    ...(base.substitutes === undefined ? {} : { substitutes: base.substitutes }),
+    ...(base.parts === undefined ? {} : { parts: base.parts }),
+    lang,
+    options: { maxMissing },
+  });
+  const byId = new Map(ingredients.map((i) => [i.id, i]));
+  return (classics) => {
+    const found = ask(classics);
+    return found.ok ? { ok: true, candidates: found.candidates, ingredients: byId } : { ok: false };
+  };
+};
+
 /** Every classic the stock allows with at most `maxMissing` lines lacking, as the engine says. */
 export const classicsWithin = (
   classics: readonly Classic[],
@@ -56,28 +87,7 @@ export const classicsWithin = (
   today: string,
   maxMissing: number,
   lang: Lang,
-): ClassicsWithin => {
-  const ingredients = withCatalogue(source.ingredients, catalogue);
-  const base = cookInput({ ...source, ingredients }, today);
-  const found = classicsMakeable({
-    ingredients: base.ingredients,
-    stock: base.stock,
-    today: base.today,
-    ...(base.facts === undefined ? {} : { facts: base.facts }),
-    // The shipped substitute effects, as for an own dish (engine vectors declared-substitute*).
-    ...(base.substitutes === undefined ? {} : { substitutes: base.substitutes }),
-    ...(base.parts === undefined ? {} : { parts: base.parts }),
-    classics,
-    lang,
-    options: { maxMissing },
-  });
-  if (!found.ok) return { ok: false };
-  return {
-    ok: true,
-    candidates: found.candidates,
-    ingredients: new Map(ingredients.map((i) => [i.id, i])),
-  };
-};
+): ClassicsWithin => classicsAsker(source, catalogue, today, maxMissing, lang)(classics);
 
 const passes = (c: ClassicCandidate, filters: CookFilters): boolean =>
   filters.role === undefined || c.roles.includes(filters.role);
