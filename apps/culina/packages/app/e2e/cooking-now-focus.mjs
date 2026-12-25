@@ -1,9 +1,9 @@
 // The keyboard focus on "Cooking now" and "What I have" when an answer comes in late and the screen
 // draws itself again (issue 283), at 360 x 720: whatever control had the focus has it afterwards and
 // nothing scrolls. The dishes of "What it can become" and the pairings are held back by the test
-// until the control has the focus. Also "Show N more" with the keyboard: the focus stays on it, and
-// goes to the first row it added when nothing more is left to show. Not proved: a screen reader,
-// a browser other than Chromium.
+// until the control has the focus. Also "Show N more" with the keyboard (issue 288): every press
+// gives the focus to the first row it added, inside the window, and a key held down ticks nothing.
+// Not proved: a screen reader, a browser other than Chromium.
 import { check, until, watch } from './harness.mjs';
 import { holdSlices } from './late-answers.mjs';
 
@@ -25,9 +25,12 @@ const focused = (page) =>
 const settled = (page) => page.locator('.cooking-results:not([aria-busy])').waitFor();
 const chip = (page, id) => page.locator(`.cooking-chip[data-id="${id}"]`);
 
-const open = async (browser, server, action, pairings = Promise.resolve()) => {
+const PHONE = { width: 360, height: 720 };
+const DESKTOP = { width: 1000, height: 700 };
+
+const open = async (browser, server, action, pairings = Promise.resolve(), viewport = PHONE) => {
   const context = await browser.newContext({
-    viewport: { width: 360, height: 720 },
+    viewport,
     locale: 'en-GB',
     serviceWorkers: 'block',
   });
@@ -70,6 +73,45 @@ const duringDishes = async (page, label, control) => {
   await settled(page);
 };
 
+/** The row with the focus: where it stands among the rows of `list`, and whether all of it is seen. */
+const focusedRow = (list) =>
+  list.evaluate((root) => {
+    const row = document.activeElement;
+    const { top, bottom, left, width } = row.getBoundingClientRect();
+    const seen = [top + 2, bottom - 2].every((y) =>
+      row.contains(document.elementFromPoint(left + width / 2, y)),
+    );
+    return { at: [...root.querySelectorAll('.cooking-row')].indexOf(row), seen, top, bottom };
+  });
+
+/**
+ * Presses the last "Show more" of `list` with Enter, the button at the lower edge of the window,
+ * where a row, which is taller, has the least room. The key is held down for a moment.
+ */
+const pressMore = async (page, label, list, left) => {
+  const more = list.locator('.cooking-more').last();
+  const rows = list.locator('.cooking-row');
+  const chips = await page.locator('.cooking-chip').count();
+  const before = await rows.count();
+  await more.focus();
+  await more.evaluate((n) => n.scrollIntoView({ block: 'end' }));
+  await page.keyboard.down('Enter');
+  const { at, seen, top, bottom } = await focusedRow(list);
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  const after = await rows.count();
+  check(
+    after > before && (await more.count()) === left && at === before && seen,
+    `${label} gives it to the first row it added, in view (row ${at} of ${before} -> ${after}, ${Math.round(top)} to ${Math.round(bottom)} px)`,
+  );
+  check(
+    (await page.locator('.cooking-chip').count()) === chips,
+    `${label}: Enter held down ticks nothing`,
+  );
+  await page.keyboard.press('Tab');
+  check((await focusedRow(list)).at === before + 1, `${label}: Tab goes on to the next added row`);
+};
+
 const dishes = async (browser, server) => {
   const { context, page, problems } = await open(browser, server, 'now');
   await tickFound(page, 'carrots', CARROTS);
@@ -89,30 +131,27 @@ const dishes = async (browser, server) => {
   for (const [name, control] of controls) await duringDishes(page, `${label} ${name}`, control);
 
   // "Show more" with the keyboard. The group shows all it has with one press.
-  const more = group.locator('.cooking-more');
-  const shown = await group.locator('.cooking-row').count();
-  await more.focus();
-  await page.keyboard.press('Enter');
-  check(
-    (await more.count()) === 0 &&
-      (await group
-        .locator('.cooking-row')
-        .nth(shown)
-        .evaluate((n) => n === document.activeElement)),
-    `${label} the last "Show more" gives it to the first row it added (row ${shown + 1})`,
-  );
-  // "Everything else" of the one list has hundreds.
+  await pressMore(page, `${label} the last "Show more"`, group, 0);
+  // "Everything else" of the one list has hundreds, and so has what a search finds.
   await page.getByLabel('All in one list, by fit').check();
-  const rows = await page.locator('.cooking-row').count();
-  await page.locator('.cooking-more').last().focus();
-  await page.keyboard.press('Enter');
-  const last = page.locator('.cooking-more').last();
-  check(
-    (await page.locator('.cooking-row').count()) > rows &&
-      (await last.evaluate((n) => n === document.activeElement)),
-    `${label} "Show more" keeps it when pressed while more is left`,
-  );
+  const rest = page.locator('.cooking-results');
+  await pressMore(page, `${label} "Show more" with more left`, rest, 1);
+  await pressMore(page, `${label} "Show more" pressed again`, rest, 1);
+  await page.getByLabel('Search an ingredient').fill('a');
+  await page.locator('.cooking-list-heading', { hasText: 'Found' }).waitFor();
+  await pressMore(page, `${label} "Show more" of what a search found`, rest, 1);
   check(problems.length === 0, `${label} no console errors or foreign requests ${problems}`);
+  await context.close();
+};
+
+/** The same press at the desktop size, where the navigation is at the side. */
+const desktop = async (browser, server) => {
+  const { context, page } = await open(browser, server, 'now', undefined, DESKTOP);
+  await tickFound(page, 'carrots', CARROTS);
+  await settled(page);
+  await page.getByLabel('All in one list, by fit').check();
+  const list = page.locator('.cooking-results');
+  await pressMore(page, '1000px cooking now, focus: "Show more"', list, 1);
   await context.close();
 };
 
@@ -150,5 +189,6 @@ const pairings = async (browser, server) => {
 
 export const cookingNowFocus = async (browser, server) => {
   await dishes(browser, server);
+  await desktop(browser, server);
   await pairings(browser, server);
 };

@@ -11,7 +11,7 @@ import type { StageText } from '../../stage/view';
 import { el } from '../../shell/el';
 import type { IngredientRecord } from '../../records';
 import { strings } from '../../strings';
-import { focusStillIn, keepFocusAs } from '../editor/form-bits';
+import { keepFocusAs } from '../editor/form-bits';
 import { fold } from '../fold';
 
 const t = strings.cooking;
@@ -56,6 +56,10 @@ const rowItem = (row: CookingRow, on: RowHandlers, fit: boolean): HTMLElement =>
     button.append(line);
   }
   button.addEventListener('click', () => on.onAdd(row.ingredient));
+  // Enter held down on "Show more" repeats on the row that gets the focus: it must not tick it.
+  button.addEventListener('keydown', (e) => {
+    if (e.repeat && e.key === 'Enter') e.preventDefault();
+  });
   item.append(button);
   return item;
 };
@@ -71,8 +75,9 @@ const lastIn = (ul: Element | null): string | undefined =>
   ul?.querySelector<HTMLElement>('li:last-child .cooking-row')?.dataset['id'];
 
 /**
- * "Show 40 more" under a list. The focus stays on it over the redraw (`key` tells the lists apart);
- * when nothing more is left to show, it goes to the first row that was added.
+ * "Show 40 more" under a list. Pressed with the focus on it, the focus goes to the first row that was
+ * added, which stands where the button was; the button itself is now far below (issue 288). A redraw
+ * by a late answer leaves the focus on it (`key` tells the lists apart).
  */
 export const moreButton = (n: number, key: string, onMore: () => void): HTMLButtonElement => {
   const more = el('button', 'btn quiet cooking-more', t.more(n));
@@ -81,12 +86,14 @@ export const moreButton = (n: number, key: string, onMore: () => void): HTMLButt
   more.addEventListener('click', () => {
     const last = document.activeElement === more ? lastIn(more.previousElementSibling) : undefined;
     onMore();
-    if (last === undefined || !focusStillIn(null)) return;
-    document
+    if (last === undefined) return;
+    const added = document
       .querySelector(`.cooking-row[data-id="${last}"]`)
       ?.closest('li')
-      ?.nextElementSibling?.querySelector('button')
-      ?.focus({ preventScroll: true });
+      ?.nextElementSibling?.querySelector('button');
+    added?.focus({ preventScroll: true });
+    // A row is taller than the button: at the lower edge the page moves by what is cut off.
+    added?.scrollIntoView({ block: 'nearest' });
   });
   return more;
 };
