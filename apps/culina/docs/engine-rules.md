@@ -1015,7 +1015,7 @@ classic it calls `deriveClassic` (portions default 2, `lang` default `en`),
 writes the dish out as slots (every classic component is expanded into its
 own lines, so the finder names the ingredient that lacks, not the component;
 a line takes the role of the slot that names its component; the line's state
-is not asked) and hands the dish to `makeable`. Only the components a slot
+is not asked) and hands the dish to `makeable`'s rule for dishes (`dishCandidates`). Only the components a slot
 reaches count: the alternatives of a base are neither lacking nor named in
 `notInCatalogue` (`test/classics-base.test.ts`). The input is `makeable`'s
 (`ingredients`, `stock`, `today`, `facts`, `substitutes`, `options`) with
@@ -1045,6 +1045,14 @@ listed, as for an own dish.
 - A line without an amount is only asked for by presence; an amount in a unit
   the stock cannot be converted to is `have-amount-unknown`, as for any dish.
 - A component that names itself is expanded once.
+
+`classicsFinder(input)` is the same question for classics asked a few at a
+time ("What it can become" works in steps): it takes the input without
+`classics` and returns a function from classics to the result of
+`classicsMakeable`. The ingredient tree and the stock are read once, on the
+first classic, which takes far longer than judging one; `classicsMakeable` is
+one call of it (`test/classics-finder.test.ts`: the same answers and errors, and
+the tree read as often for four classics as for one).
 
 Vectors: `packages/engine/vectors/classics-makeable/`, kind
 `classics_makeable` ([vector format](vectors.md#kind-of-the-classics-in-the-finder)),

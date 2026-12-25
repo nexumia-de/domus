@@ -3,7 +3,7 @@
 // logic: the statuses, substitutions, roles and urgency are the finder's. A line that is still
 // `wanted` has no catalogue ingredient to look for in the stock; it never counts as lacking and is
 // reported apart (`notInCatalogue`). Water is not asked for at all. Pure: today comes in.
-import { dishReport, makeable } from '../makeable';
+import { dishCandidates, dishReport } from '../makeable';
 import type {
   MakeableCandidate,
   MakeableDish,
@@ -11,6 +11,7 @@ import type {
   MakeableInput,
   MakeableLineReport,
 } from '../makeable';
+import { buildContext } from '../makeable/context';
 import { rank } from '../makeable/rank';
 import { pickText } from '../text/i18n';
 import type { I18nText, Lang } from '../text/i18n';
@@ -197,23 +198,45 @@ export function classicReport(input: ClassicReportInput): ClassicReportResult {
  *   first error: a `makeable` error or a `deriveClassic` error, with the classic's id.
  */
 export function classicsMakeable(input: ClassicsMakeableInput): ClassicsMakeableResult {
-  const { classics, portions, lang, ...rest } = input;
+  const { classics, ...rest } = input;
+  return classicsFinder(rest)(classics);
+}
+
+/**
+ * `classicsMakeable` for classics asked a few at a time against the same stock: the ingredient tree
+ * and the stock are read once, on the first classic, not again on every call. Reading them takes far
+ * longer than judging a dish.
+ *
+ * @param input - As for `classicsMakeable`, without the classics; not to be changed afterwards.
+ * @returns Per call what `classicsMakeable` returns for those classics.
+ */
+export function classicsFinder(
+  input: Omit<ClassicsMakeableInput, 'classics'>,
+): (classics: readonly Classic[]) => ClassicsMakeableResult {
+  let built: ReturnType<typeof buildContext> | undefined;
+  return (classics) => judge(input, classics, () => (built ??= buildContext(input)));
+}
+
+function judge(
+  { portions, lang, options }: Omit<ClassicsMakeableInput, 'classics'>,
+  classics: readonly Classic[],
+  context: () => ReturnType<typeof buildContext>,
+): ClassicsMakeableResult {
   const language = lang ?? 'en';
   const out: { candidate: MakeableCandidate; classic: Classic; names: string[] }[] = [];
   for (const classic of classics) {
     const made = classicDish(classic, portions, language);
     if (!made.ok) return { ok: false, error: { code: made.code, classic: classic.id } };
     const { dish, names } = made;
-    const found = makeable({ ...rest, dishes: [dish] });
+    const built = context();
+    const found = built.ok ? dishCandidates(built.ctx, [dish], options) : built;
     if (!found.ok) {
       return {
         ok: false,
         error: { code: found.error.code, classic: classic.id, error: found.error },
       };
     }
-    for (const candidate of found.candidates) {
-      if (candidate.kind === 'dish') out.push({ candidate, classic, names });
-    }
+    for (const candidate of found.candidates) out.push({ candidate, classic, names });
   }
   // The same ranking contract as `makeable`, so a list of own dishes and classics can be ranked
   // as one (`rankCandidates`).

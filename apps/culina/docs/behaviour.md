@@ -3376,9 +3376,11 @@ without "Save as dish".
     alone offer Sauerbraten, lacking the beef: the old block's rule that the
     pan cover half a dish kept it out; the issue's rule shows what it lacks
     instead.
-  - **Cost**: the finder over 121 shipped dishes and 151 other fillings takes
-    about half a second on a desktop and about two seconds with the CPU
-    slowed four times (as a slow phone); it is asked only when the pan
+  - **Cost**: the finder over the shipped dishes and the other fillings takes
+    about 50 ms in Chromium on a desktop and about a quarter of a second with
+    the CPU slowed four times (as a slow phone), measured 2026-12-25; before the
+    ingredient tree was read once for all of them (issue 298) about 400 ms and
+    1.3 to 1.9 s. It is asked only when the pan
     changes, not on a key in the search. It runs after the tap is drawn, in
     steps of eight dishes (`panDishesSteps`, `STEP`) and slices of at most
     30 ms (`src/dishes/in-slices.ts`), so the chip, "What fits" and the keys never wait for it; the

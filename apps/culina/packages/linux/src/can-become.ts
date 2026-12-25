@@ -16,8 +16,8 @@ import {
 import type { Session } from './session';
 
 /**
- * Dishes asked of the finder in one step, fewer than on the web: GJS takes about twice as long for
- * one (a step of 8 near 25 ms on a desktop), and a turn cannot end within a step.
+ * Dishes asked of the finder in one step, fewer than on the web: GJS takes several times as long
+ * for one (a step of 4 up to 15 ms on a desktop), and a turn cannot end within a step.
  */
 const STEP = 4;
 /** At most this many dishes, as on the web. */

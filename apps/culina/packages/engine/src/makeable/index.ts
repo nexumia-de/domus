@@ -95,6 +95,17 @@ function records(
 }
 
 /**
+ * The dishes `makeable` lists, unranked, for a context that is already built: many dishes asked one
+ * by one against the same stock (`classicsFinder`) share the tree and the resolved stock.
+ */
+export const dishCandidates = (
+  ctx: Context,
+  dishes: readonly MakeableDish[],
+  options: MakeableInput['options'],
+): Listed =>
+  records(ctx, 'dish', dishes, options?.maxMissing ?? 0, options?.dishRoles ?? DEFAULT_DISH_ROLES);
+
+/**
  * @param input - Ingredients (the tree), components, dishes, ratio templates, stock, `today`,
  *   optional facts for unit conversion and options (`siblingSubstitution`, `maxMissing`,
  *   `dishRoles`).
@@ -110,7 +121,7 @@ export function makeable(input: MakeableInput): MakeableResult {
   const dishRoles = input.options?.dishRoles ?? DEFAULT_DISH_ROLES;
   const parts = [
     records(ctx, 'component', input.components ?? [], maxMissing, dishRoles),
-    records(ctx, 'dish', input.dishes ?? [], maxMissing, dishRoles),
+    dishCandidates(ctx, input.dishes ?? [], input.options),
     templateCandidates(ctx, input.templates ?? [], maxMissing),
   ];
   const all: MakeableCandidate[] = [];
