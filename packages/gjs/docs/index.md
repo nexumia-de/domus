@@ -16,7 +16,7 @@ package used from this repository. Rules for agents:
 
 - [Platform pieces](platform.md) - What GJS lacks and how each piece is filled (Web Crypto subset, random bytes, `fetch`, files, `structuredClone`), joining a space by link, the preferences file, the style, the file list of the package, which GJS drops callbacks during a garbage collection, and what each check proves.
 - [Tooling](tooling.md) - The shared build, the smoke check in real GJS, the recorded-data runner and the Broadway session that the apps' screen checks use; what an app passes in.
-- [Dependencies](dependencies.md) - The two runtime libraries with exact versions and licences, and the development tools.
+- [Dependencies](dependencies.md) - The two runtime libraries with their licences, the development tools, and where the versions are pinned.
 
 # History
 
