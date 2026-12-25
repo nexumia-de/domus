@@ -467,7 +467,7 @@ export type { CopyComponentResult } from './classics/copy-component';
 export type { CopiedComponent, CopiedDish, CopyOptions, CopyResult, Origin } from './classics/copy';
 export { resolveSourceUnit } from './classics/units';
 export type { UnitSize } from './classics/units';
-export { classicReport, classicsMakeable, isWater } from './classics/makeable';
+export { classicReport, classicsFinder, classicsMakeable, isWater } from './classics/makeable';
 export type {
   ClassicCandidate,
   ClassicReportInput,

@@ -1,8 +1,8 @@
 // Runs src/become-check.ts in GJS and reads its log: "What it can become" for many pans, none of
 // whose turns GJS may drop. A run that stops for good (what a dropped turn does) is ended after a
 // while and fails. Called by smoke.mjs.
-// When a collection begins differs from run to run: without the call of `gc` in src/ui/idle.ts 8 of 12
-// single runs failed, with it none of 9 (GJS 1.80, 2026-12-24;
+// When a collection begins differs from run to run: without the call of `gc` in src/ui/idle.ts 5 of 9
+// single runs failed, with it none of 6 (GJS 1.80, 2026-12-25, with the turns after the pans;
 // GJS 1.81.90 and later drop nothing). So it runs three times, at the same time.
 import { execFile } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
