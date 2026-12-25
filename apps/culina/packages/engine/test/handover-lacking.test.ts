@@ -4,7 +4,13 @@
 // stand-ins here (the app gives the catalogue's kitchen names and its own amount words), and
 // nothing is written to a list (the app's handOver tests do that).
 import { describe, expect, test } from 'vitest';
-import { chooseAlternative, classicReport, dishReport, lackingItems } from '../src/index';
+import {
+  chooseAlternative,
+  classicReport,
+  dishReport,
+  lackingFoods,
+  lackingItems,
+} from '../src/index';
 import { freeLines, lackingLines } from '../src/handover/lacking';
 import type {
   Amount,
@@ -381,9 +387,97 @@ describe('lackingLines on an own dish', () => {
     expect(butter([g(50), g(80)], [raw, cooked, either], ['raw', 'cooked'])).toEqual(['90 g']);
   });
 
-  test('a line that is there by itself is not asked for, also where the stock does not cover both', () => {
+  test('a line the stock covers by itself counts once another line is short of the same stock (issue 334)', () => {
+    const stock = [item('s1', 'i-butter', g(20))];
+    expect(butter([g(10), g(80)], stock)).toEqual(['70 g']);
+    expect(butter([g(80), g(10)], stock)).toEqual(['70 g']);
+    expect(butter([g(10), g(80), g(50)], stock)).toEqual(['120 g']);
+    // Two items: the 10 g line takes the first alone, the 80 g line both.
+    expect(butter([g(10), g(80)], [...stock, item('s2', 'i-butter', g(5))])).toEqual(['65 g']);
+  });
+
+  test('two lines that each fit but not together do not lack; a line in another unit is not added', () => {
     expect(butter([g(50), g(80)], [item('s1', 'i-butter', g(100))])).toEqual([]);
-    expect(butter([g(10), g(80)], [item('s1', 'i-butter', g(20))])).toEqual(['60 g']);
+    expect(butter([{ value: 0.01, unit: 'kg' }, g(80)], [item('s1', 'i-butter', g(20))])).toEqual([
+      '60 g',
+    ]);
+  });
+
+  test('a line covered by stock of another state is not added to the short one', () => {
+    const raw = { ...item('s1', 'i-butter', g(20)), state: 'raw' as const };
+    const cooked = { ...item('s2', 'i-butter', g(30)), state: 'cooked' as const };
+    expect(butter([g(10), g(80)], [raw, cooked], ['raw', 'cooked'])).toEqual(['50 g']);
+  });
+
+  /** Butter in a dough (10 g, with flour) and 80 g beside it; the dough slot can be optional. */
+  const withDough = (stock: MakeableStockItem[], optional = false) => {
+    const report = dishReport(
+      {
+        ingredients: [...ingredients, { id: 'i-fat' }, { id: 'i-lard', parentId: 'i-fat' }].map(
+          (i) => (i.id === 'i-butter' ? { ...i, parentId: 'i-fat' } : i),
+        ),
+        components: [
+          {
+            id: 'c-dough',
+            version: { family: 'c-dough', date: '2026-11-01' },
+            name: 'Dough',
+            lines: [
+              { ref: { kind: 'ingredient', id: 'i-flour' }, amount: g(100) },
+              { ref: { kind: 'ingredient', id: 'i-butter' }, amount: g(10) },
+            ],
+          },
+        ],
+        dishes: [
+          {
+            id: 'd-pie',
+            version: { family: 'd-pie', date: '2026-11-01' },
+            name: 'Pie',
+            slots: [
+              { role: 'starch', ref: { kind: 'component', id: 'c-dough' }, optional },
+              { role: 'main', ref: { kind: 'ingredient', id: 'i-butter' }, amount: g(80) },
+            ],
+          },
+        ],
+        stock,
+        today: '2026-11-24',
+      },
+      'd-pie',
+    );
+    if (!report.ok) throw new Error(report.error.code);
+    return {
+      list: lackingLines(report, options).lines.map((l) => [l.ingredientId, l.amount]),
+      rows: lackingFoods(report.lines).map((l) => [l.ref?.id, l.have?.value, l.need?.value]),
+    };
+  };
+
+  test('the line that is there can be inside a component, made or not; an optional one does not count', () => {
+    const flour = item('s1', 'i-flour', g(500));
+    const twenty = item('s2', 'i-butter', g(20));
+    expect(withDough([flour, twenty])).toEqual({
+      list: [['i-butter', '70 g']],
+      rows: [['i-butter', 20, 90]],
+    });
+    expect(withDough([flour, twenty], true).list).toEqual([['i-butter', '60 g']]);
+    // Without flour the dough lacks: the list gets its lines; the row names the dough itself, so
+    // the butter beside it is what the other line needs.
+    expect(withDough([twenty])).toEqual({
+      list: [
+        ['i-flour', '100 g'],
+        ['i-butter', '70 g'],
+      ],
+      rows: [
+        ['c-dough', undefined, undefined],
+        ['i-butter', 20, 80],
+      ],
+    });
+  });
+
+  test('a sibling that stands in for both lines counts once too', () => {
+    const lard = item('s2', 'i-lard', g(20));
+    expect(withDough([item('s1', 'i-flour', g(500)), lard])).toEqual({
+      list: [['i-butter', '70 g']],
+      rows: [['i-butter', 20, 90]],
+    });
   });
 
   test('a dish that is not there is said so', () => {

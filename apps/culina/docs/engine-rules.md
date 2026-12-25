@@ -907,9 +907,16 @@ line's own, never to top up a short amount.
   `have`. Why: the finder answers whether the food is there, and the daily
   flow keeps no amounts; sharing the stock out would need an order of the
   lines the recipe does not give. What reads the report must not take the
-  same stock off twice: `lackingItems` (the hand-over to the shopping list)
-  adds the needs of the lacking lines of one food in one unit and takes off
-  what is there once, by the stock `items` (issue 331).
+  same stock off twice: `foodNeed` (`src/makeable/food-need.ts`) adds the
+  needs of the lacking lines of one food in one unit and counts what is
+  there once, by the stock `items` (issue 331). Once a line is `short`, the
+  needs of the food's required `have` and `have-by-substitution` lines in
+  that unit count too when all their `items` are among the short line's,
+  also in the `parts` of a component that is made (issue 334): butter 10 g
+  and 80 g with 20 g in stock need 90 g. `lackingItems` (the hand-over to
+  the shopping list) and `lackingFoods` (the rows) both read it. Not
+  covered: lines that share only some of their items, and two foods that
+  use one item (butter and salted butter).
 - **Nested components.** A line that refers to a component is satisfied
   either by a stock item that is that prepared component (`source:
 'stock'`) or, when there is none, by making it from its own lines
@@ -925,8 +932,9 @@ foods that may lack: the ingredients and components whose required lines are
 `missing` or `short`, each counted once however many lines name it
 (`lackingFoods`, issue 302: breadcrumbs in a meat loaf and as its coating are
 one thing to get). `lacking` is that number, and the app names the same list;
-two `short` lines of one food in one unit need both amounts together. A
-candidate is listed when
+a `short` food has the need and the stock of all its lines in that unit
+together (`foodNeed`, above); a component that cannot be made is named itself,
+without its lines. A candidate is listed when
 it lacks at most that many and at least one required line is there;
 `complete` means none lacking, `have-amount-unknown` counts as there.
 

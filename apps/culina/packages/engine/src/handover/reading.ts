@@ -3,10 +3,11 @@
 // many lack without carrying the list's rules and data (the dish page's offer, roadmap goal 11).
 // A line lacks when it is `missing` or `short`; a line that is there by substitution, through a
 // group or a whole, an optional line and the kitchen's water do not (water always reports
-// `have`). Pure.
+// `have`). Its need still counts where another line of the food is short of the same stock. Pure.
 import type { HouseholdMeasure } from '../amounts/round';
 import type { Amount, UnitId } from '../amounts/types';
 import type { ComponentRef } from '../components/types';
+import { foodNeed, lackingNeed } from '../makeable/food-need';
 import type { MakeableLineReport } from '../makeable/types';
 
 /** The finder's report of one dish: its name and a report per line. */
@@ -36,61 +37,51 @@ export interface LackingItems {
   free: string[];
 }
 
-/** What the lacking lines of one ingredient need in one unit, and the stock its short lines name. */
-interface Needed {
-  value: number;
-  stock: { items: readonly string[]; value: number }[];
+const lacks = (line: MakeableLineReport): boolean =>
+  line.status === 'missing' || line.status === 'short';
+
+/** A required line of an ingredient, with the spoon or cup the source wrote for it. */
+interface FoodLine {
+  line: MakeableLineReport;
   measure?: HouseholdMeasure;
 }
 
-/** The need of a lacking line; none when unknown or, for `short`, not comparable with the stock. */
-function lackingNeed(line: MakeableLineReport): Amount | undefined {
-  if (line.status === 'short' && line.have?.unit !== line.need?.unit) return undefined;
-  return line.need;
-}
-
-/**
- * What is there for the short lines of one ingredient, each stock item counted once: the finder
- * judges every line against the whole stock, so two lines name the same 20 g (issue 331). Lines of
- * different states can name different items. Where two lines share only some of their items, the
- * report does not say how much is in which, and the larger stock counts: rather too much on the
- * list than too little.
- */
-function stockOnce(stock: Needed['stock']): number {
-  const counted = new Set<string>();
-  let sum = 0;
-  for (const { items, value } of [...stock].sort((a, b) => b.value - a.value)) {
-    if (items.some((id) => counted.has(id))) continue;
-    for (const id of items) counted.add(id);
-    sum += value;
+/** What lacks of one ingredient per unit, in the order of its lacking lines. */
+function amountsOf(lines: readonly FoodLine[]): LackingItem['amounts'] {
+  const reports = lines.map((l) => l.line);
+  const units = new Map<UnitId, HouseholdMeasure | undefined>();
+  for (const { line, measure } of lines) {
+    const unit = lackingNeed(line)?.unit;
+    if (unit !== undefined) units.set(unit, units.get(unit) ?? measure);
   }
-  return sum;
+  return [...units].map(([unit, measure]) => {
+    const { need, have } = foodNeed(reports, unit);
+    return {
+      amount: { value: need - have, unit },
+      ...(measure === undefined ? {} : { measure }),
+    };
+  });
 }
-
-const lacks = (line: MakeableLineReport): boolean =>
-  !line.optional && (line.status === 'missing' || line.status === 'short');
 
 /**
  * What a dish lacks: one item per catalogue ingredient (amounts of one ingredient in one unit
  * added up, less what is there of it once; other units beside them), and the free names. A line that
- * is there by itself is not read. A sub-component that could not be made gives the lines it lacks.
+ * is there by itself counts only where another line is short of the same stock (`foodNeed`), also
+ * inside a sub-component that is made. A sub-component that could not be made gives the lines it
+ * lacks.
  * @param nameOf - The name of a component without lines to look at, for `free`.
  */
 export function lackingItems(
   report: LackingReport,
   nameOf: (ref: ComponentRef) => string,
 ): LackingItems {
-  const byId = new Map<
-    string,
-    {
-      ref: ComponentRef;
-      amounts: Map<UnitId, Needed>;
-    }
-  >();
+  const byId = new Map<string, FoodLine[]>();
+  /** The ingredients that lack, in the order of their first lacking line. */
+  const lacking = new Map<string, ComponentRef>();
   const free: string[] = [...(report.notInCatalogue ?? [])];
   const walk = (lines: readonly MakeableLineReport[], top: boolean): void => {
     for (const line of lines) {
-      if (!lacks(line)) continue;
+      if (line.optional) continue;
       if (line.parts !== undefined && line.parts.length > 0) {
         walk(line.parts, false);
         continue;
@@ -98,34 +89,17 @@ export function lackingItems(
       const ref = line.ref;
       if (ref === undefined) continue;
       if (ref.kind !== 'ingredient') {
-        free.push(nameOf(ref));
+        if (lacks(line)) free.push(nameOf(ref));
         continue;
       }
-      const known = byId.get(ref.id) ?? { ref, amounts: new Map() };
-      const need = lackingNeed(line);
-      if (need !== undefined) {
-        const was = known.amounts.get(need.unit);
-        const measure = was?.measure ?? (top ? report.measures?.[line.index] : undefined);
-        const there =
-          line.status === 'short' && line.have !== undefined
-            ? [{ items: line.items, value: line.have.value }]
-            : [];
-        known.amounts.set(need.unit, {
-          value: (was?.value ?? 0) + need.value,
-          stock: [...(was?.stock ?? []), ...there],
-          ...(measure === undefined ? {} : { measure }),
-        });
-      }
+      const measure = top ? report.measures?.[line.index] : undefined;
+      const known = byId.get(ref.id) ?? [];
+      known.push({ line, ...(measure === undefined ? {} : { measure }) });
       byId.set(ref.id, known);
+      if (lacks(line) && !lacking.has(ref.id)) lacking.set(ref.id, ref);
     }
   };
   walk(report.lines, true);
-  const items = [...byId.values()].map(({ ref, amounts }): LackingItem => ({
-    ref,
-    amounts: [...amounts].map(([unit, { value, stock, measure }]) => ({
-      amount: { value: value - stockOnce(stock), unit },
-      ...(measure === undefined ? {} : { measure }),
-    })),
-  }));
+  const items = [...lacking].map(([id, ref]) => ({ ref, amounts: amountsOf(byId.get(id) ?? []) }));
   return { items, free: [...new Set(free)] };
 }
