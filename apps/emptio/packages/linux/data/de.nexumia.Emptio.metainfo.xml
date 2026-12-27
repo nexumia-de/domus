@@ -37,14 +37,32 @@
   <screenshots>
     <screenshot type="default">
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.2/list-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.4.0/list-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>The shopping list, sorted by when it is needed</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.3.2/list-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/emptio-v0.4.0/list-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.4.0" date="2026-12-27">
+      <description>
+        <ul>
+          <li>Recognised Words, under Categories: say yourself which category a word belongs to, such as “Tofu” under Fruit &amp; vegetables, and see which words the app knows already.</li>
+          <li>An amount typed before the name, like “2 kg potatoes” or “3x lemons”, goes into an amount field above it.</li>
+          <li>The buttons at the bottom of Create Space and Report a Problem are plain buttons instead of rounded pills, and short messages and hints no longer end with a period.</li>
+          <li>Ticking an entry offers Undo, an Undo on the screen always belongs to the last thing you did, and the message no longer covers the add field.</li>
+          <li>Short messages stay a second longer, and those with Undo go after 8 seconds instead of 10, as in the web app.</li>
+          <li>Undo no longer puts removed entries into the list of another space when you choose that space in the preferences first; choosing a space takes the message away.</li>
+          <li>When joining or creating a space fails, the whole message stands at the field to change, and an access token entered afterwards has its own button to join.</li>
+          <li>German names like “Glutenfreier Teig” no longer land among the dairy products.</li>
+          <li>Long messages about KitchenOwl in the preferences are no longer cut off.</li>
+          <li>A message at the bottom that is too long for one line now shows its whole text instead of ending in “…”, with larger text too.</li>
+          <li>A sync older than a day, of a space or of KitchenOwl, shows its date in words and on your local day, such as “20 Nov 2026”, instead of “2026-11-20”.</li>
+          <li>Eggplant, green beans, washing powder, coconut cream and non-alcoholic aperitifs go to the right category on their own.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.2" date="2026-12-17">
       <description>
         <ul>
