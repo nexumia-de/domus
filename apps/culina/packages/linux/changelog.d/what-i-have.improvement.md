@@ -1,1 +1,0 @@
-The new page "What I have" starts with common foods to tick instead of the whole ingredient list, a search lists the food itself first and is ready for the next word after a tap, and "Cook with these" opens "Cooking now" with the same foods.
