@@ -39,14 +39,37 @@
   <screenshots>
     <screenshot type="default">
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.2/drinks-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.3.0/drinks-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>All drinks, with what is missing for each</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.2.2/drinks-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/mixtura-v0.3.0/drinks-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.3.0" date="2026-12-27">
+      <description>
+        <ul>
+          <li>A drink's page puts everything you are missing on the household's shopping list with one tap, with Undo.</li>
+          <li>The buttons at the bottom of Create Space and Report a Problem are plain buttons instead of rounded pills, and short messages and hints no longer end with a period.</li>
+          <li>On a German device ingredients, amounts, methods and glasses are German; the search finds German and English names.</li>
+          <li>Searching for a drink or a bottle now lists the exact name first, and finds names with “&amp;”, hyphens and apostrophes however you type them.</li>
+          <li>A new message replaces the one before at once instead of waiting for it.</li>
+          <li>Short messages stay a second longer, and those with Undo go after 8 seconds instead of 10, as in the web app.</li>
+          <li>Undo of “Clear all” no longer marks the bottles in another space when you choose that space in the preferences first; choosing a space takes the message away.</li>
+          <li>Clearing a single bottle now says “Cleared 1 mark”, not “Cleared 1 marks”.</li>
+          <li>When joining or creating a space fails, the whole message stands at the field to change, and an access token entered afterwards has its own button to join.</li>
+          <li>On the shopping list, German names like "Glutenfreier Teig" no longer land among the dairy products.</li>
+          <li>A message at the bottom that is too long for one line now shows its whole text instead of ending in “…”.</li>
+          <li>A sync older than a day shows its date in words and on your local day, such as “20 Nov 2026”, instead of “2026-11-20”.</li>
+          <li>A message no longer covers the search field at the bottom.</li>
+          <li>With larger text, long messages at the bottom no longer lose letters at their corners or edge.</li>
+          <li>With very large text, long messages at the bottom fit on the screen, with Undo under the text.</li>
+          <li>On the shopping list, coconut cream stands with the pantry goods and a non-alcoholic aperitif with the drinks.</li>
+          <li>The Undo button of a message at the bottom is no longer cut off when the text beside it is long.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.2" date="2026-12-17">
       <description>
         <ul>
