@@ -11,6 +11,7 @@ import { cooktoolsStringsDe } from './strings-cooktools';
 import { stockStringsDe } from './strings-stock';
 import { tasteStringsDe } from './strings-taste';
 import { handOverStringsDe } from './strings-handover';
+import { unitNamesDe } from '../shared/unit-names';
 
 export const appStringsDe: typeof appStrings = {
   appName: "Cook's Workbench",
@@ -39,7 +40,7 @@ export const appStringsDe: typeof appStrings = {
         'Teile, die du einmal zubereitest und in vielen Gerichten nutzt, mit ihrer Ausbeute.',
     },
     dishes: {
-      title: 'Gerichte',
+      title: 'Eigene',
       empty: 'Kein Gericht hat diesen Namen.',
       guidanceSummary: 'Was hier hineingehört',
       guidance:
@@ -80,11 +81,11 @@ export const appStringsDe: typeof appStrings = {
     starch: 'eine Stärkebeilage',
   },
   notebook: {
-    tabDishes: 'Eigene',
-    sectionsLabel: 'Teile des Notizbuchs',
+    sectionsLabel: 'Teile von Meins',
     backToMine: 'Zurück zu Meins',
     searchLabel: 'Nach Namen suchen',
-    /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
+    /** The groups of the lists of Mine: the favourites (My dishes), the own, the shipped ones (Components). */
+    groupFavourites: 'Favoriten',
     groupOwn: 'In meinem Notizbuch',
     groupShipped: 'Mit der App geliefert',
     toTaste: 'nach Geschmack',
@@ -222,6 +223,9 @@ export const appStringsDe: typeof appStrings = {
     verdictNoteLabel: 'Eine Zeile dazu (optional)',
     verdictSkip: 'Überspringen',
     verdictSaved: 'Gespeichert.',
+    verdictKeptToday: 'Gespeichert und als heute gekocht vermerkt.',
+    verdictKept: 'Urteil gespeichert.',
+    verdictUndone: 'Rückgängig gemacht.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Letztes Mal: ${label}` : `Letztes Mal: ${label} – ${note}`,
     lastNote: (note: string): string => `Letztes Mal: ${note}`,
@@ -432,7 +436,7 @@ export const appStringsDe: typeof appStrings = {
     components:
       'Noch nichts hier. Schreibe deine erste Komponente oder starte mit einem Verhältnis.',
     dishes:
-      'Noch nichts Eigenes. Lege ein Gericht an oder übernimm eines aus „Kochen“, um es zu ändern.',
+      'Noch nichts Eigenes. Lege ein Gericht an oder übernimm eines aus „Gerichte“, um es zu ändern.',
     addExamples: 'Beispieldaten hinzufügen',
     examplesHint:
       'Beispieleinträge, als Beispiele markiert; bearbeite oder lösche sie wie deine eigenen.',
@@ -1042,13 +1046,13 @@ export const appStringsDe: typeof appStrings = {
     rowOrigin: { own: 'Mein Gericht', shipped: 'Mitgeliefert' },
     /** The start screen: every dish under the one filter, then the tools. */
     startListLabel: 'Passende Gerichte',
-    /** The heading of Cook's group of frames, the app's own compositions (tacos, ramen, pizza). */
+    /** The heading of the group of frames, the app's own compositions (tacos, ramen, pizza). */
     groupFrames: 'Zusammengestellt',
-    /** The heading of Cook's group of dishes that state no course. */
+    /** The heading of the group of dishes that state no course. */
     groupNoCourse: 'Ohne Gang',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Meine', shipped: 'Mitgelieferte' },
-    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    /** The list of Dishes: the button that opens the sheet with the filter and the order. */
     filterButton: 'Filter',
     /** Its name for assistive technology, with the number of active choices. */
     filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} gewählt`),
@@ -1084,24 +1088,7 @@ export const appStringsDe: typeof appStrings = {
       'Dieser Eintrag hat einen Wert, der nicht erlaubt ist, deshalb wurde er nicht gespeichert.',
     notFound: 'Dieser Eintrag existiert nicht mehr.',
   },
-  units: {
-    g: 'g',
-    kg: 'kg',
-    oz: 'oz',
-    lb: 'lb',
-    ml: 'ml',
-    l: 'l',
-    tsp: 'TL',
-    tbsp: 'EL',
-    cup: 'Tasse',
-    'imp-floz': 'Flüssigunze (brit.)',
-    'imp-gill': 'Gill (brit.)',
-    'imp-pint': 'Pint (brit.)',
-    'imp-quart': 'Quart (brit.)',
-    count: 'Stück',
-    'count-one': 'Stück',
-    percent: '%',
-  },
+  units: unitNamesDe,
   aLittle: 'etwas',
   exactBeside: (shown: string, exact: string): string => `${shown} (${exact})`,
 };

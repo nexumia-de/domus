@@ -1,4 +1,4 @@
-// The confirmation of a hand-over and the message after it, on a shipped dish's page (roadmap
+// The confirmation of a hand-over and the message after it, on a dish's page (roadmap
 // goal 11). Built as a module of its own (`hand-over.js`, build.mjs), loaded by main.js when the
 // cook first opens the confirmation (./offer.ts): it carries the list package's rules and usual
 // items, which main.js does not. It shares no module state with main.js, so it imports only pure
@@ -8,7 +8,8 @@
 //
 // The confirmation is an inline section under the offer, as the dish page opens its other choices
 // (Swap, the closed sections): the lacking lines with their amounts as they will be written,
-// ticked unless this page put them on the list already; the names the catalogue lacks unticked;
+// ticked unless the list has answered this page for them already; with nothing in stock the usual staples
+// apart and unticked; the names the catalogue lacks unticked;
 // the space, when the household has more than one; a word when the list could not be synced
 // lately; one button. Escape and Cancel close it and give the focus back to the offer. After the
 // write the message says what happened, in a status line of the page, with the amounts that
@@ -19,15 +20,12 @@
 import { freeLines, lackingLines } from '@culina/engine';
 import type { Amount, HouseholdMeasure, LackingReport } from '@culina/engine';
 import type { SpaceView, SyncStatus } from '@nexumia-de/hospes';
-import {
-  finalOutcome,
-  handOver,
-  undoHandOver,
-  type UndoOutcome,
-} from '../../shared-list/hand-over';
+import { undoSaid, writtenNames, type UndoOutcome } from '@nexumia-de/list';
+import { answered, handedLine } from '../../shared-list/handed';
+import { finalOutcome, handOver, undoHandOver } from '../../shared-list/hand-over';
 import type { StockSpace } from '../../shared-stock/space';
 export { goneListing } from '../../shared-list/gone';
-import { handOverSaid, undoSaid, writtenNames } from '../../shared-list/words';
+import { handOverSaid } from '../../shared-list/words';
 import { el } from '../../shell/el';
 import type { handOverStrings } from '../../strings-handover';
 import type { HandOverSession } from './session';
@@ -44,9 +42,17 @@ export interface HandOverLack {
   report: LackingReport;
   nameOf: (ref: { kind: string; id: string }) => string;
   amountText: (amount: Amount, measure?: HouseholdMeasure) => string;
-  /** The dish's title in the cook's language and its key (`shipped:<id>`, the filling included). */
+  /**
+   * The dish's title in the cook's language and its key (`shipped:<id>`, `own:<family>`, the
+   * filling included).
+   */
   title: string;
   dish: string;
+  /**
+   * Only while the stock holds nothing: the ingredient ids most kitchens have. They stand apart,
+   * unticked, and the cook is asked to untick what is there.
+   */
+  usual?: ReadonlySet<string>;
 }
 
 /** The running app, from main.js. */
@@ -83,14 +89,18 @@ const confirmSection = (lack: HandOverLack, parts: HandOverParts): HTMLElement =
   const all = [...found.lines, ...freeLines(found.free, { title: lack.title, dish: lack.dish })];
   const free = new Set(found.free.map((n) => `free:${n}`));
   const amountOf = new Map(all.map((l) => [keyOf(l), l.amount?.trim() ?? '']));
+  const usual = (line: { ingredientId?: string }): boolean =>
+    line.ingredientId !== undefined && lack.usual?.has(line.ingredientId) === true;
+  const atHome = new Set(found.lines.filter(usual).map(keyOf));
   /**
-   * A line is ticked by the cook's choice, else unless it is free or this page listed it with the
-   * amount asked now (at other portions it is ticked, and the hand-over says what differs).
+   * A line is ticked by the cook's choice, else unless it is free, usual at home or the list has
+   * answered this page for the amount asked now, with that amount or another: it would only say
+   * "already" once more (at other portions it is ticked, and the hand-over says what differs).
    */
   const settled = (key: string): boolean =>
-    session.handed.has(key) && session.handedAt.get(key) === amountOf.get(key);
+    answered(session.handed.get(key), amountOf.get(key) ?? '');
   const ticked = (key: string): boolean =>
-    session.choice.get(key) ?? !(free.has(key) || settled(key));
+    session.choice.get(key) ?? !(free.has(key) || atHome.has(key) || settled(key));
 
   const section = el('section', 'handover-confirm');
   section.id = 'handover-confirm';
@@ -125,18 +135,35 @@ const confirmSection = (lack: HandOverLack, parts: HandOverParts): HTMLElement =
     return item;
   };
 
-  const list = el('ul', 'tick-choices handover-lines');
-  list.setAttribute('aria-label', w.linesLabel);
-  for (const line of found.lines) list.append(row(line.name, line.amount, keyOf(line)));
-  section.append(list);
-  if (found.free.length > 0) {
-    const freeHeading = el('p', 'muted handover-free-heading', w.freeHeading);
-    freeHeading.id = 'handover-free-heading';
-    const names = el('ul', 'tick-choices handover-lines handover-free');
-    names.setAttribute('aria-labelledby', freeHeading.id);
-    for (const name of found.free) names.append(row(name, undefined, `free:${name}`));
-    section.append(freeHeading, names);
+  const asked = found.lines.filter((l) => !usual(l));
+  if (asked.length > 0) {
+    if (lack.usual !== undefined) section.append(el('p', 'muted handover-group', w.untick));
+    const list = el('ul', 'tick-choices handover-lines');
+    list.setAttribute('aria-label', w.linesLabel);
+    for (const line of asked) list.append(row(line.name, line.amount, keyOf(line)));
+    section.append(list);
   }
+  /** Lines that start unticked, under a heading that says why. */
+  const apart = (kind: 'usual' | 'free', text: string, rows: HTMLElement[]): void => {
+    if (rows.length === 0) return;
+    const over = el('p', 'muted handover-group', text);
+    over.id = `handover-${kind}-heading`;
+    const names = el('ul', `tick-choices handover-lines handover-${kind}`);
+    names.setAttribute('aria-labelledby', over.id);
+    names.append(...rows);
+    section.append(over, names);
+  };
+  const staples = found.lines.filter(usual);
+  apart(
+    'usual',
+    w.usualHeading,
+    staples.map((l) => row(l.name, l.amount, keyOf(l))),
+  );
+  apart(
+    'free',
+    w.freeHeading,
+    found.free.map((name) => row(name, undefined, `free:${name}`)),
+  );
   const { spaces, used } = env.spaces();
   if (spaces.length > 1 && used !== undefined)
     section.append(el('p', 'note-quiet handover-space', w.space(used.name)));
@@ -177,8 +204,7 @@ const confirmSection = (lack: HandOverLack, parts: HandOverParts): HTMLElement =
         lines.forEach((line, i) => {
           const input = inputs[i];
           if (input === undefined || line.outcome === 'empty') return;
-          session.handed.add(keyOf(input));
-          session.handedAt.set(keyOf(input), input.amount?.trim() ?? '');
+          session.handed.set(keyOf(input), handedLine(line, input.amount));
           // On the list now: the next opening leaves it unticked, whatever the cook ticked.
           session.choice.delete(keyOf(input));
           if (line.id !== undefined && line.outcome !== 'already') keys.set(line.id, keyOf(input));
@@ -230,7 +256,6 @@ const undoAll = async (
     const key = keys.get(id);
     if (key === undefined || stays.has(id)) continue;
     session.handed.delete(key);
-    session.handedAt.delete(key);
   }
   return { done, names };
 };

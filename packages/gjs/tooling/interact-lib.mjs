@@ -46,10 +46,17 @@ export async function stopAll() {
   for (const session of [...live]) await session.stop();
 }
 
+/** The lines of a session's app log that name a defect (JS errors, GTK criticals), with what GJS blames. */
+export const defects = (session) =>
+  session.log
+    .split('\n')
+    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError|offending/.test(line));
+
 export class Session {
   /**
-   * @param {{ appId: string, dataEnv: string, gjsFile: string, dataDir: string, width: number, height: number, lang?: 'en' | 'de' }} o
-   *   `dataEnv` is the variable that points the app at a folder of recorded data.
+   * @param {{ appId: string, dataEnv: string, gjsFile: string, dataDir: string, width: number, height: number, lang?: 'en' | 'de', textScale?: number }} o
+   *   `dataEnv` is the variable that points the app at a folder of recorded data; `textScale` is
+   *   the desktop's text size, 1.25 for text at 125 %.
    */
   constructor(o) {
     this.o = o;
@@ -82,9 +89,10 @@ export class Session {
     const [address, pid] = bus.stdout.trim().split('\n');
     this.busPid = Number(pid);
     this.bus = address;
-    // Broadway reports gtk-xft-dpi as unset; give 96 dpi (toolkit quirk).
+    // Broadway reports gtk-xft-dpi as unset; give 96 dpi (toolkit quirk), more for larger text.
+    const dpi = Math.round(96 * 1024 * (this.o.textScale ?? 1));
     mkdirSync(join(this.work, 'xdg/gtk-4.0'), { recursive: true });
-    writeFileSync(join(this.work, 'xdg/gtk-4.0/settings.ini'), '[Settings]\ngtk-xft-dpi=98304\n');
+    writeFileSync(join(this.work, 'xdg/gtk-4.0/settings.ini'), `[Settings]\ngtk-xft-dpi=${dpi}\n`);
     this.spawn(
       'gtk4-broadwayd',
       ['--address', '127.0.0.1', '--port', String(port), `:${display}`],
@@ -250,8 +258,10 @@ export class Session {
     await this.page.waitForTimeout(600);
   }
 
+  /** A screenshot with the pointer in the corner, so no widget is drawn as hovered. */
   async shot(file) {
-    await this.page.mouse.move(this.o.width - 1, this.o.height - 1);
+    // In steps: after one jump out of a widget GTK kept its hover shade now and then, for seconds.
+    await this.page.mouse.move(this.o.width - 1, this.o.height - 1, { steps: 5 });
     await this.page.waitForTimeout(300);
     if (file) await this.page.screenshot({ path: file });
   }

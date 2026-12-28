@@ -62,13 +62,13 @@ export const feedbackEn: FeedbackTexts = {
   failed: {
     'no-access':
       'GitHub did not accept the token. Check that it may write issues in this repository.',
-    offline: 'GitHub cannot be reached right now.',
-    failed: 'GitHub did not create the issue.',
+    offline: 'GitHub cannot be reached right now',
+    failed: 'GitHub did not create the issue',
   },
   thanks: 'Thank You',
-  thanksText: 'The issue is on GitHub.',
+  thanksText: 'The issue is on GitHub',
   viewIssue: 'View Issue',
-  pasteRest: 'The text was too long for the address; the whole text is on the clipboard to paste.',
+  pasteRest: 'The text was too long for the address; the whole text is on the clipboard to paste',
 };
 
 export const feedbackDe: FeedbackTexts = {
@@ -97,12 +97,12 @@ export const feedbackDe: FeedbackTexts = {
   failed: {
     'no-access':
       'GitHub hat das Token nicht angenommen. Darf es Issues in diesem Repository schreiben?',
-    offline: 'GitHub ist gerade nicht erreichbar.',
-    failed: 'GitHub hat das Issue nicht angelegt.',
+    offline: 'GitHub ist gerade nicht erreichbar',
+    failed: 'GitHub hat das Issue nicht angelegt',
   },
   thanks: 'Danke',
-  thanksText: 'Das Issue ist auf GitHub.',
+  thanksText: 'Das Issue ist auf GitHub',
   viewIssue: 'Issue ansehen',
   pasteRest:
-    'Der Text war zu lang für die Adresse; der ganze Text liegt zum Einfügen in der Zwischenablage.',
+    'Der Text war zu lang für die Adresse; der ganze Text liegt zum Einfügen in der Zwischenablage',
 };

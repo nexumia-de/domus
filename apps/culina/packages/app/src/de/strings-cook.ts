@@ -33,17 +33,20 @@ export const cookStringsDe: typeof cookStrings = {
   favouritesNone: 'Noch kein Gericht ist als Favorit markiert, die Liste steht nach Name.',
   ideasHeading: 'Ideen für heute',
   ideasListLabel: 'Ideen für heute',
-  ideaProven: 'Bewährt',
-  ideaClose: 'Neu, aber nah dran',
-  ideaSeason: 'Hat Saison',
   ideasOther: 'Andere Ideen',
   ideasOtherLabel: 'Andere Ideen für heute zeigen',
   ideasFilter: (choices: string): string => `Nur Gerichte, die zu deiner Lust passen: ${choices}`,
   ago: (days: number): string =>
     days < 60 ? `vor ${Math.floor(days / 7)} Wochen` : `vor ${Math.floor(days / 30)} Monaten`,
-  becomeHeading: 'Das kann daraus werden',
-  ideaAgainKind: 'Schon gekocht',
+  becomeHeading: 'Was daraus werden kann',
+  becomeUses: (names: string): string => `nutzt: ${names}`,
+  becomeLacks: (names: string): string => `braucht noch: ${names}`,
+  becomeLacksMore: (n: number): string => `noch ${n} nötig`,
+  becomeNone: (ticked: number): string =>
+    `Noch nichts in der App verwendet diese ${ticked === 1 ? 'Zutat' : 'Zutaten'}.`,
   ideaNew: 'Noch nicht gekocht',
+  ideaQuick: 'Wenn es schnell gehen soll',
+  ideaKnown: 'Ein bekannter Klassiker',
   agoRecent: (days: number): string =>
     days < 7 ? 'diese Woche' : days < 14 ? 'letzte Woche' : `vor ${Math.floor(days / 7)} Wochen`,
   ideaAgain: (ago: string): string => `Gekocht ${ago}`,
@@ -52,6 +55,7 @@ export const cookStringsDe: typeof cookStrings = {
   ideaElseLabel: 'Eine andere Idee statt dieser zeigen',
   cravingsLabel: 'Wonach ist dir?',
   timeShort: { quick: 'Schnell', medium: 'Mittel', long: 'Aufwendig' },
+  timeSpan: { quick: 'unter 30 Min.', medium: '30 bis 60 Min.', long: 'über 60 Min.' },
   timeFull: {
     quick: 'Schnell · unter 30 Min.',
     medium: 'Mittel · 30 bis 60 Min.',
@@ -75,7 +79,9 @@ export const cookStringsDe: typeof cookStrings = {
   ideaProvenFavourite: (ago: string): string => `Ein Favorit, zuletzt gekocht ${ago}`,
   ideaProvenGood: (ago: string): string => `Es ist gut gelaufen, zuletzt gekocht ${ago}`,
   ideaProvenOwn: (ago: string): string => `Eines deiner Gerichte, zuletzt gekocht ${ago}`,
-  ideaCloseLike: (name: string, shared: string): string => `Ähnlich wie „${name}“: ${shared}`,
+  ideaCloseOption: (name: string, option: string): string =>
+    `„${name}“ ist gelungen. Diesmal mit: ${option}`,
+  ideaCloseLike: (name: string, shared: string): string => `Neu, ähnlich wie „${name}“: ${shared}`,
   ideaSeasonNames: (names: string): string => `Hat Saison: ${names}`,
   tabStock: 'Vorrat',
   backToCook: 'Zurück zu Heute',
@@ -132,15 +138,7 @@ export const cookStringsDe: typeof cookStrings = {
   needsHeading: 'Braucht',
   notInCatalogue: (names: string): string =>
     `Noch nicht im Katalog, deshalb nicht gezählt: ${names}`,
-  // Start from one ingredient
-  startSummary: 'Von einer Zutat ausgehen',
-  startHint:
-    'Eigene Komponenten und Gerichte, die sie verwenden, oder etwas, wofür sie einspringen kann.',
-  startStock: 'Aus dem Vorrat',
-  startSearchLabel: 'In deinen Zutaten suchen',
-  startFound: 'Gefundene Zutaten',
-  startNone: 'Keine deiner Zutaten hat diesen Namen.',
-  startNoStock: 'Noch nichts angehakt, such also nach dem Namen.',
+  // What uses one ingredient
   startFoundThrough: (name: string): string => `auch ${name} genannt`,
   withHeading: (name: string): string => `Was ${name} verwendet`,
   withNote:

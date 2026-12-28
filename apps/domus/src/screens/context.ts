@@ -1,6 +1,6 @@
 import type { Deps } from '../logic/actions';
 import type { Strings } from '../strings';
-import type { Lang } from '../prefs';
+import type { Lang } from '@nexumia-de/hospes';
 
 /**
  * What a screen says about its page for the frame's header: the title, and on a subpage the way

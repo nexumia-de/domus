@@ -338,6 +338,29 @@ const runsOfParts = (
   return { order, runs, asWritten };
 };
 
+/** One component a dish makes: how many runs of it, and whether a made batch is in stock. */
+export interface DishRun {
+  component: ComponentRecord;
+  runs: number;
+  /** Ready in stock: it is not made, nor what is below it. */
+  ready: boolean;
+}
+
+/** The components a dish makes for some portions, in the order and the runs its page shows them. */
+export function dishRuns(
+  nb: Notebook,
+  dish: DishRecord,
+  portions: number,
+  ready?: (componentId: string) => boolean,
+): DishRun[] {
+  const { order, runs } = runsOfParts(nb, dish, slotRows(nb, dish, portions), ready);
+  return order.flatMap((id): DishRun[] => {
+    const component = nb.components.find((c) => c.id === id);
+    if (component === undefined) return [];
+    return [{ component, runs: runs.get(id) ?? 1, ready: ready?.(id) === true }];
+  });
+}
+
 /**
  * The parts of a whole dish: each component it makes (those of its slots in the order of the
  * slots, each with the components its lines name, `runsOfParts`), once per component, with its

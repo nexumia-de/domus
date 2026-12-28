@@ -1,4 +1,4 @@
-// Texts of Cook and the finder: the one list's switch and order, start from one ingredient. Wording never
+// Texts of Today, Dishes and the finder: the one list's switch and order, what uses one ingredient. Wording never
 // judges: a recipe lacks a line, it is not wrong; an item with days left is information.
 const MONTHS = [
   'Jan',
@@ -44,9 +44,6 @@ export const cookStrings = {
   // Today's ideas (docs/behaviour.md, Today's ideas)
   ideasHeading: 'Ideas for today',
   ideasListLabel: 'Ideas for today',
-  ideaProven: 'Proven',
-  ideaClose: 'New, but close',
-  ideaSeason: 'In season',
   ideasOther: 'Other ideas',
   ideasOtherLabel: 'Show other ideas for today',
   /** A quiet line while the dish filter narrows the ideas: "Only dishes that fit what you feel like: Without meat and fish". */
@@ -54,9 +51,19 @@ export const cookStrings = {
   /** How long ago a dish was cooked, from four weeks on. */
   ago: (days: number): string =>
     days < 60 ? `${Math.floor(days / 7)} weeks ago` : `${Math.floor(days / 30)} months ago`,
-  becomeHeading: 'This can become',
-  ideaAgainKind: 'Cooked before',
+  becomeHeading: 'What it can become',
+  /** Under a dish of "What it can become": the pan's ingredients it uses. */
+  becomeUses: (names: string): string => `uses: ${names}`,
+  /** One or two foods the dish lacks, named. */
+  becomeLacks: (names: string): string => `lacks: ${names}`,
+  /** More than two foods lacking: how many. */
+  becomeLacksMore: (n: number): string => `lacks ${n} more`,
+  /** @param ticked - How many ingredients are ticked. */
+  becomeNone: (ticked: number): string =>
+    `Nothing in the app uses ${ticked === 1 ? 'this' : 'these'} yet.`,
   ideaNew: 'Not cooked yet',
+  ideaQuick: 'For when time is short',
+  ideaKnown: 'A well-known classic',
   /** How long ago a dish was cooked, under four weeks. */
   agoRecent: (days: number): string =>
     days < 7 ? 'this week' : days < 14 ? 'last week' : `${Math.floor(days / 7)} weeks ago`,
@@ -65,8 +72,9 @@ export const cookStrings = {
   ideaElse: 'Something else',
   ideaElseLabel: 'Show another idea instead of this one',
   cravingsLabel: 'What do you feel like?',
-  /** The time bands: the short word of a row or card, and the full line of the dish page. */
+  /** The time bands: the short word of a row, the minutes of an idea card and the full line of the dish page. */
   timeShort: { quick: 'Quick', medium: 'Medium', long: 'Long' },
+  timeSpan: { quick: 'under 30 min', medium: '30 to 60 min', long: 'over 60 min' },
   timeFull: {
     quick: 'Quick · under 30 min',
     medium: 'Medium · 30 to 60 min',
@@ -91,9 +99,11 @@ export const cookStrings = {
   ideaProvenFavourite: (ago: string): string => `A favourite, last cooked ${ago}`,
   ideaProvenGood: (ago: string): string => `It went well, last cooked ${ago}`,
   ideaProvenOwn: (ago: string): string => `One of your dishes, last cooked ${ago}`,
-  ideaCloseLike: (name: string, shared: string): string => `Like your ${name}: ${shared}`,
+  ideaCloseOption: (name: string, option: string): string =>
+    `“${name}” went well. This time with: ${option}`,
+  ideaCloseLike: (name: string, shared: string): string => `New, like your ${name}: ${shared}`,
   ideaSeasonNames: (names: string): string => `In season: ${names}`,
-  /** The way from Cook to the stock screen, and that screen's title. */
+  /** The way from Today to the stock screen, and that screen's title. */
   tabStock: 'Stock',
   backToCook: 'Back to Today',
   /** "As of 18 Nov 2026": the day the ranking was made for, `YYYY-MM-DD` in. */
@@ -156,14 +166,7 @@ export const cookStrings = {
   needsHeading: 'Needs',
   /** The lines the catalogue has no ingredient for yet; they are not counted. */
   notInCatalogue: (names: string): string => `Not in the catalogue yet, so not counted: ${names}`,
-  // Start from one ingredient
-  startSummary: 'Start from one ingredient',
-  startHint: 'Own components and dishes that use it, or something it can stand in for.',
-  startStock: 'From stock',
-  startSearchLabel: 'Search your ingredients',
-  startFound: 'Ingredients found',
-  startNone: 'No ingredient of yours has that name.',
-  startNoStock: 'Nothing ticked yet, so search by name.',
+  // What uses one ingredient
   startFoundThrough: (name: string): string => `also called ${name}`,
   withHeading: (name: string): string => `What uses ${name}`,
   withNote:

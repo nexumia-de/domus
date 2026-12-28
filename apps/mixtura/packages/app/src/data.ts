@@ -15,6 +15,7 @@ import {
   type CollectionSync,
   type Store as SharedStore,
 } from '@nexumia-de/hospes';
+import { CATEGORIES, LIST } from '@nexumia-de/list';
 import { RATINGS_COLLECTION } from './ratings/source';
 import { invalidateRatings } from './ratings/state';
 import { PREFERRED_COLLECTION, TASTING_COLLECTION } from './tasting/source';
@@ -23,6 +24,9 @@ import { STOCK_COLLECTION } from './stock/source';
 import { invalidateStock } from './stock/state';
 import { GITHUB_API } from './env';
 import { type Store } from './state';
+import { seedInGerman } from './de/seed';
+import { reasonOf } from './error-text';
+import { appLang } from './lang';
 import { strings } from './strings';
 import { nowInstant } from './today';
 import {
@@ -105,7 +109,7 @@ export function connect(app: Store<AppState>): Connection {
         (error: unknown) =>
           patch({
             [key]: previous[key],
-            saveError: toStoreError(error).message,
+            saveError: reasonOf(error),
           } as Partial<AppState>),
       );
     }
@@ -117,7 +121,8 @@ export function connect(app: Store<AppState>): Connection {
     local = null;
 
     try {
-      seed = await loadSeed();
+      const loaded = await loadSeed();
+      seed = appLang === 'de' ? seedInGerman(loaded) : loaded;
       patch({ seed: { kind: 'ready' } });
     } catch (error) {
       seed = emptySeed;
@@ -190,13 +195,17 @@ export function connect(app: Store<AppState>): Connection {
   const sync = createCollectionSync({
     store: shared,
     // `space` brings the persons the Household app adds (docs/ratings.md); `preferred` and
-    // `tasting` are the versions' marks and notes (docs/tasting.md).
+    // `tasting` are the versions' marks and notes (docs/tasting.md). `list` is the shopping list,
+    // which Mixtura writes (shopping/put-on-list.ts), so an entry leaves the device without Emptio
+    // open; `list-categories` are the household's words for its categories, read only.
     collections: [
       STOCK_COLLECTION,
       RATINGS_COLLECTION,
       PREFERRED_COLLECTION,
       TASTING_COLLECTION,
       SPACE_COLLECTION,
+      LIST,
+      CATEGORIES,
     ],
     adapter: (storage) => adapterFor(storage, { apiBase: GITHUB_API }),
     now: nowInstant,

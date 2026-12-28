@@ -71,8 +71,8 @@
             "original": "uno spicchio d'aglio"
           },
           "note": {
-            "en": "One clove, cut into four or five pieces.",
-            "de": "Eine Zehe, in vier oder fünf Stücke geschnitten."
+            "en": "Cut into four or five pieces per clove.",
+            "de": "In vier oder fünf Stücke pro Zehe geschnitten."
           }
         },
         {
@@ -139,7 +139,7 @@
         {
           "text": {
             "en": "Put the chicken on the heat in the lard.",
-            "de": "Das Huhn mit dem Schweinefett in den Topf geben und auf den Herd stellen."
+            "de": "Das Huhn mit dem Schweineschmalz in den Topf geben und auf den Herd stellen."
           },
           "action": "heat",
           "uses": ["chicken", "lard"]

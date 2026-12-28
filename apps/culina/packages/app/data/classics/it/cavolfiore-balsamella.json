@@ -41,8 +41,8 @@
             "original": "una grossa palla di cavolfiore"
           },
           "note": {
-            "en": "One large head (una grossa palla).",
-            "de": "Ein großer Kopf (una grossa palla)."
+            "en": "Large (una grossa palla).",
+            "de": "Groß (una grossa palla)."
           },
           "sourceNote": {
             "en": "The source gives no weight.",
@@ -196,8 +196,8 @@
             "id": "fdc-group-butter"
           },
           "note": {
-            "en": "A piece the size of an egg (del volume di un uovo).",
-            "de": "Ein Stück von der Größe eines Eis (del volume di un uovo)."
+            "en": "A piece the size of an egg per half litre of milk (del volume di un uovo).",
+            "de": "Ein Stück von der Größe eines Eis pro halben Liter Milch (del volume di un uovo)."
           },
           "sourceNote": {
             "en": "The book gives no weight, so no amount.",
@@ -211,8 +211,8 @@
             "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "One spoonful (una cucchiaiata).",
-            "de": "Ein Löffel (una cucchiaiata)."
+            "en": "One spoonful per half litre of milk (una cucchiaiata).",
+            "de": "Ein Löffel pro halben Liter Milch (una cucchiaiata)."
           },
           "sourceNote": {
             "en": "The book gives no size for the spoon, so no amount. The 1891 OCR reads 'tanna'. The sentence names the flour (il burro e la farina), and the 1985 edition reads 'una cucchiaiata di farina'.",

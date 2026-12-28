@@ -1,17 +1,18 @@
-// The way back from a dish to the list it was opened from (Cook's one list or the Notebook's
-// Dishes), with the filter as
+// The way back from a dish to the list it was opened from (the one list of Dishes or My
+// dishes under Mine), with the filter as
 // the user left it: a link inside the app never changes the filter. A row of the list notes where
 // it was tapped; the dish screen then marks its history entry with that list, so that "Back to
 // the list" is the browser's back while the entry before it is that list (also after a reload or
 // a trip to the cook screen and back). A dish opened any other way (a bookmark, a link from
-// elsewhere) leads to the list the dish belongs to: an own dish to the Notebook's Dishes, a shipped
-// one to Cook. A history entry marked by an older version with the start screen (#/start, gone
-// since docs/decisions/cook-screen.md) counts as Cook, which took its place.
+// elsewhere) leads to the list the dish belongs to: an own dish to My dishes, a shipped
+// one to Dishes. A history entry marked by an older version with the start screen (#/start, gone
+// since docs/decisions/cook-screen.md) counts as Dishes. The mark of the one list is `cook`, the
+// name it had, so that the entries of older versions keep working.
 import { hashFor, type Route } from '../router';
 import type { PageBack } from '../shell/page-head';
 import { strings } from '../strings';
 
-/** Cook's one list, or the Notebook's Dishes (own and shipped, a plain list). */
+/** The one list of Dishes (`cook`), or My dishes under Mine (the own ones and the favourites). */
 export type ListScreen = 'cook' | 'dishes';
 
 interface FromList {
@@ -34,7 +35,7 @@ const listOf = (state: unknown): ListScreen | undefined => {
 };
 
 /** The list this dish screen's history entry was opened from, if any. */
-const openedFrom = (): ListScreen | undefined => {
+export const openedFrom = (): ListScreen | undefined => {
   try {
     if (tapped !== undefined && window.location.hash === tapped.hash) {
       // Kept beside what the entry holds already (the shell's id for the place: shell/place.ts).

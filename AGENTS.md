@@ -34,7 +34,7 @@ imports them.
   shared package when a second app needs it, never in advance and never
   as a copy, and its users change in the same commit; a bug in it is
   fixed there. A shared package's public entry is a contract: a changed
-  export gets a line in its `docs/log.md`.
+  export gets an entry in its `docs/log.d/`.
 - **One shell.** Header, navigation, settings, sync display, toasts and
   banners are shared ([decision](docs/decisions/shared-shell.md)); an
   app builds none of its own.
@@ -72,11 +72,13 @@ From a study of another agent-built project on 2026-11-20
 
 ## Before committing
 
-1. From the root `npm run check:<part>` for every part you changed
-   (`model`, `host`, `list`, `gjs`, `mixtura`, `culina`, `emptio`,
-   `domus`); `npm run check` when you changed `packages/`, a root file or
-   more than one part; after a change to a screen also
-   `npm run e2e -w <app>` (`mixtura`, `culina`, `emptio`, `@domus/app`).
+1. `scripts/check.sh <part>` for the part you changed (`model`, `host`,
+   `list`, `gjs`, `mixtura`, `culina`, `emptio`, `domus`), what its CI
+   job runs, and `scripts/check.sh root`; `scripts/check.sh` alone (all
+   of these) when you changed `packages/`, a root file or more than one
+   part; after a change to a screen also `scripts/check.sh <app> e2e`.
+   It installs what is missing ([checks](docs/development.md#checks)).
    A part's `AGENTS.md` names further checks.
-2. The part's `docs/` (and `docs/log.md`) in the same commit; what
-   concerns the whole repository goes into the root `docs/`.
+2. The part's `docs/` in the same commit, with the log entry as a new
+   file in its `docs/log.d/`; what concerns the whole repository goes
+   into the root `docs/`.

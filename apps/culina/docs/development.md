@@ -92,7 +92,8 @@ TypeScript, installed for that build only).
 `packages/engine/src/**` may not use the clock (`Date`, `performance`),
 randomness (`Math.random`, `crypto`), `console`, DOM or host globals
 (`window`, `document`, `navigator`, `indexedDB`, `fetch`, `localStorage`,
-`process`) or import from `packages/app`; time and random numbers come in
+`process`) or import from `packages/app` or a host package
+(`@nexumia-de/hospes`, `@nexumia-de/gjs`); time and random numbers come in
 as input. ESLint enforces it in `eslint.config.js`;
 `packages/engine/test/purity.test.ts` lints sources that must fail, so
 the rule cannot be removed silently.
@@ -212,6 +213,10 @@ one SPARQL query, `SELECT ?i ?l WHERE { ?i wdt:P1978 ?n . FILTER(?n IN
 the queries below; only when it has no item is an own name written (done on
 2026-11-24 for salt pork and the spirit: no item, the snapshot not
 refreshed).
+
+The English aliases, `tools/catalogue/names-en-own.json`
+([rules](ingredient-catalogue.md#english-aliases)), are merged by the same two
+commands; an entry needs none.
 
 Hosts tested on 2026-11-18 and again on 2026-11-23 (the catalogue was rebuilt and the snapshot refreshed that day), all answered 200 through the proxy:
 

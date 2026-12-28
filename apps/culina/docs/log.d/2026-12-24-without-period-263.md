@@ -1,0 +1,1 @@
+- **Update** (native app, [no trailing period](../native-linux.md#one-sentence-without-its-period)): `withoutPeriod` moved to `@nexumia-de/gjs/periods`, because Mixtura's native app needs it too ([issue 263](https://github.com/nexumia-de/domus/issues/263)). A toast too long for one line now stands on several.

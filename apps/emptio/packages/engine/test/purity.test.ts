@@ -23,6 +23,10 @@ describe('the engine is pure', () => {
     ['storage', 'export const s = localStorage.length;', 'no-restricted-globals'],
     ['logging', "console.log('x');", 'no-console'],
     ['the app', "import '@emptio/app';", 'no-restricted-imports'],
+    ['the host package', "import '@nexumia-de/hospes';", 'no-restricted-imports'],
+    ['a file of the host package', "import '@nexumia-de/hospes/frame';", 'no-restricted-imports'],
+    ['the gjs package', "import '@nexumia-de/gjs';", 'no-restricted-imports'],
+    ['a file of the gjs package', "import '@nexumia-de/gjs/language';", 'no-restricted-imports'],
   ])('rejects %s', async (_what, code, rule) => {
     expect(await rulesBroken(code, engineFile)).toContain(rule);
   });

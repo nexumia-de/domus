@@ -6,7 +6,7 @@ okf_version: '0.2'
 
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF v0.2) bundle. One file per concept, YAML frontmatter, plain markdown
-links. Change history is in [log.md](log.md).
+links. Change history is in [log.md](log.md); entries since 2026-12-23 are files in `log.d/`.
 
 # Plan
 
@@ -21,13 +21,13 @@ links. Change history is in [log.md](log.md).
 
 - [Data model](data-model.md) - Category and store with fields and ids (the entry is in the shared list package), what is derived, records in collections of a space, limits of merging.
 - [Engine rules](engine-rules.md) - Order at home and in a store, hiding, what the add field offers; the sort key, the category of a new entry and adding what is already there are in the shared list package; later rules in outline.
-- [Test vector format](vectors.md) - JSON shape of the worked examples, the engine's three kinds, how the files are checked; the kinds of rules 4 and 5 are in the list package.
+- [Test vector format](vectors.md) - JSON shape of the worked examples, the engine's four kinds, how the files are checked; the kinds of rules 4 and 5 are in the list package.
 
 # Reference
 
 - [Starting categories and usual items](categories.md) - The 19 categories in English and German, the mapping from USDA food groups, usual household goods, taxonomies not used.
 - [List orderings](list-orderings.md) - Unlucky orders of events around the list with the test that pins each, and the ones no test pins.
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use; none at run time yet.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned; at run time two crypto libraries in the native app only.
 
 # Development
 

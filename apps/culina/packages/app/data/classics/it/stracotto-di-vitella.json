@@ -198,8 +198,8 @@
         },
         {
           "text": {
-            "en": "Cut the carnesecca into small dice.",
-            "de": "Die Carnesecca in kleine Würfel schneiden."
+            "en": "Cut the salt pork into small dice.",
+            "de": "Den Salzspeck in kleine Würfel schneiden."
           },
           "technique": "knife-cuts",
           "uses": ["carnesecca"]

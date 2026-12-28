@@ -1,7 +1,7 @@
-// Turns the lines of a component, dish or template into a candidate: lacking lines, roles
+// Turns the lines of a component, dish or template into a candidate: lacking foods, roles
 // covered, the items used and the urgency they set. No ranking here.
 import type { Context } from './context';
-import { lacks } from './evaluate';
+import { lackingFoods } from './lacking-foods';
 import type {
   MakeableCandidate,
   MakeableLineReport,
@@ -51,7 +51,7 @@ function urgencyOf(ctx: Context, used: readonly string[]): MakeableUrgency | und
 }
 
 /**
- * The candidate of a line list, or undefined when it is not listed: more required lines
+ * The candidate of a line list, or undefined when it is not listed: more foods
  * lacking than `maxMissing`, or no line at all that is there.
  */
 export function summarize(
@@ -60,7 +60,7 @@ export function summarize(
   lines: MakeableLineReport[],
   maxMissing: number,
 ): MakeableCandidate | undefined {
-  const lacking = lines.filter((l) => !l.optional && lacks(l.status)).length;
+  const lacking = lackingFoods(lines).length;
   if (lacking > maxMissing || !lines.some((l) => counts(l) && there(l))) return undefined;
   const alwaysIds = new Set(ctx.items.filter((i) => i.always === true).map((i) => i.id));
   const used = [...new Set(lines.flatMap(usedBy))].filter((id) => !alwaysIds.has(id)).sort();

@@ -7,11 +7,11 @@ import {
   categoriesOf,
   dayText,
   editEntry,
-  originText,
   removeEntries,
   restoreEntries,
+  whyText,
 } from '@emptio/app/core';
-import { editOnTap } from '@nexumia-de/gjs';
+import { TOAST_ROOM, editOnTap } from '@nexumia-de/gjs';
 import type { Page, Ui } from './context';
 
 export function entryPage(ui: Ui, id: string): Page {
@@ -51,14 +51,8 @@ export function entryPage(ui: Ui, id: string): Page {
   /** A day in words: undefined for today. */
   const when = (at: string): string | undefined => dayText(at, ui.now(), ui.lang);
   // The app a recipe came from by its visible name, as the web entry screen says it.
-  const origins = entry.origins
-    .map((origin) => originText(origin, entry.addedAt, t, when))
-    .join(' ');
   const why = new Gtk.Label({
-    label:
-      entry.bought === undefined
-        ? origins
-        : `${origins} ${t.entry.boughtOn(when(entry.bought.at))}`,
+    label: whyText(entry, t, when),
     wrap: true,
     xalign: 0,
     css_classes: ['dimmed', 'caption'],
@@ -90,6 +84,7 @@ export function entryPage(ui: Ui, id: string): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   body.append(fields);
   body.append(why);

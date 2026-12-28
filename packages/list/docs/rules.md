@@ -33,9 +33,17 @@ units. No locale of the device is used (`sortKey`, `compareText`).
 # 4. Category of a new entry
 
 Input: the name, the catalogue's match for it if any (an ingredient id
-with a category), and the household's earlier entries
-(`newEntryCategory`).
+with a category), the household's earlier entries, and the household's
+own words ([below](#words-of-the-household)) (`newEntryCategory`).
 
+0. If a word of the household's own decides what the name is recognised
+   as (step 3 with the words, `recognise`), its category. This is before
+   the earlier entries on purpose (2026-12-22, issue 163): an entry's
+   category may only be what was guessed before the household said the
+   guess is wrong, and nothing in the entry tells a guess from a choice.
+   The price: where a word of the household holds a name, a category
+   chosen on one entry of that name is not repeated for the next; a
+   longer word is the way to say it.
 1. If an earlier entry has the same ingredient id, or no ingredient id
    and the same sort key, the category of the latest such entry (by
    `addedAt`). The household's choice wins over the catalogue.
@@ -51,15 +59,45 @@ with a category), and the household's earlier entries
       `en`, `es`, `er` or `nen`), or the longest item the word ends
       with, the head of a German compound ("Vollmilch" is milk,
       "Wildschwein" is Schwein and not Wein). Only items of one word
-      and four letters or more are looked for inside a word.
+      and four letters or more are looked for inside a word. A word in
+      "-freier" or "-feier" does not end with "Eier" ("Glutenfreier
+      Teig", "Geburtstagsfeier"): at its end only an item, or a word of
+      the household, at least as long as that ending is found. "Hofeier"
+      and "Dorfeier" are eggs all the same (`EGGS` in the code), also
+      at the end of a longer word ("Bauernhofeier").
 4. Otherwise `other`.
 
 Step 3 is a guess from a short list and is wrong for some names (a
 compound whose head is another department). The household corrects it
-on the entry, and step 1 keeps that choice from then on.
+on the entry, and step 1 keeps that choice while the entry is on the list
+(also bought, until it is cleared); a word of its own keeps it for good.
 
 The category ids are Emptio's starting categories; Emptio's
 `categories-data.test.ts` checks that every usual item belongs to one.
+
+## Words of the household
+
+The household can say itself which words mean which category (issue 163;
+Emptio's page [Recognised words](../../../apps/emptio/docs/behaviour.md#recognised-words)).
+They are the field `words` of a category's record in the collection
+`list-categories` ([data model](../../../apps/emptio/docs/data-model.md#category));
+`categoryWordsOf` reads them from the records. Every app that puts
+something on the list passes them (`words` of `planAdd`'s deps, or of
+`newEntryCategory`).
+
+They are tried in step 3 together with the usual items, by the same
+comparison: a run of whole words first, the longest; then, word by word
+from the last, a plural, then the end of a compound (one word, four
+letters or more), the longest. Of the same length the household's goes
+before the usual one, so the same word is moved to another category, and
+"Tofu" also decides "Räuchertofu". A longer usual item still wins: "Wein"
+given to Drinks does not take "Wildschwein" (Schwein), "Milch" does not
+take "Kokosmilch", which is an item itself.
+
+A word stands under one category. Two devices can give it to two while
+offline; then the record written later has it, on every device
+(`updatedAt`, then the key). What is no text or has no letter or digit is
+not read and left as it is.
 
 ## Usual items
 
@@ -108,6 +146,11 @@ optional texts are trimmed and left out when empty; the priority is
 `soon` unless given; the category is given or decided by rule 4; a
 joined record keeps the fields another app wrote (`valueFor`).
 
+`words` in the deps are the household's own words for rule 4. The caller
+reads them before the change of the list, from another collection, so a
+word given in that moment counts from the next addition on
+([orderings](orderings.md)).
+
 Two inputs beyond what a person types, both optional:
 
 - `origins`: why it is on the list; default `[{ kind: 'typed' }]`.
@@ -117,10 +160,35 @@ Two inputs beyond what a person types, both optional:
   from an earlier entry, so step 1 decides). Culina passes the usual
   item of the name as the category, so that its butter lands in Dairy
   and not in Other when the household never had butter on the list.
+  Its `ingredientId` may be left out (since 2026-12-23): then it is only
+  a category for a free name, step 1 looks for the name, and the entry
+  gets no id. Mixtura passes `alcohol` so for whatever has alcohol
+  ("Crème de cassis" would be a cream of the bathroom by step 3).
 
 `planAdds` puts several things in one change, each on the records as
 the ones before left them, so two lines of the same thing make one
-entry. Culina's `handOver` uses it; Emptio's `addToList` uses `planAdd`.
+entry. `handOverEdit` uses it; Emptio's `addToList` uses `planAdd`.
+
+## Handing over and Undo
+
+What Culina and Mixtura do when they put things on the list
+(`src/hand-over.ts`; in Culina until 2026-12-23, moved when Mixtura
+needed it):
+
+- `handOverEdit(records, inputs, deps)` gives the edit and, per line,
+  what happened: `added`, `joined` (an open entry was raised, rule 5),
+  `already` (its open entry names this recipe: nothing is written) or
+  `empty`; and the records written with their values before and after.
+  Each recipe origin it writes keeps the amount the recipe asked for
+  ([entry](entry.md)), and an `already` line gives it back as `handed`
+  beside `listed` and `asked`; two lines of one recipe on one entry join
+  theirs as rule 5 joins the entry's.
+- `undoHandOverEdit(records, writes)` takes back what is still exactly
+  as written: a new entry goes, a joined one gets its value before; one
+  ticked, edited or removed since is left and named.
+- `handOverTexts`, `handOverSummary` and `undoSaid` are the words for
+  both, in English and German, so that the apps say them alike. What
+  only one app says (Culina's amounts that differ) stays there.
 
 # Open weaknesses
 

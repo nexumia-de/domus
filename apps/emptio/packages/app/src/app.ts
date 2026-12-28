@@ -12,7 +12,7 @@ import {
   type SyncStatus,
 } from '@nexumia-de/hospes';
 import type { CategoryChange } from '@emptio/engine';
-import { LIST, entriesOf, type Entry } from '@nexumia-de/list';
+import { LIST, categoryWordsOf, entriesOf, type CategoryWords, type Entry } from '@nexumia-de/list';
 import { CATEGORIES, COLLECTIONS, KITCHENOWL, categoryChangesOf } from './list/model';
 import type { ListDeps } from './list/actions';
 import { bridgeCycle } from './kitchenowl/bridge';
@@ -36,6 +36,8 @@ export interface AppState {
   space?: SpaceView;
   entries: Entry[];
   changes: CategoryChange[];
+  /** The household's own words by category (rule 4 of the list package). */
+  words: CategoryWords[];
   /** The KitchenOwl list the shown space is connected to. */
   kitchenowl?: KitchenowlConfig;
 }
@@ -67,6 +69,11 @@ export interface AppOptions extends ListDeps {
   /** For tests: the loops' timers. */
   setTimer?: CollectionSyncOptions['setTimer'];
   clearTimer?: CollectionSyncOptions['clearTimer'];
+  /**
+   * Called when a person's action starts, before anything is written: the page takes the message
+   * of the action before away, so an Undo on the screen always belongs to the last one.
+   */
+  onAct?: () => void;
 }
 
 export interface App {
@@ -109,7 +116,7 @@ export function createApp(options: AppOptions): App {
   const { store, now, newId, prefs, names } = options;
   const deps: ListDeps = { store, now, newId };
   const listeners = new Set<() => void>();
-  let current: AppState = { phase: 'loading', spaces: [], entries: [], changes: [] };
+  let current: AppState = { phase: 'loading', spaces: [], entries: [], changes: [], words: [] };
   let stopped = false;
   /** Reads are numbered so that a slow one never overwrites a later one. */
   let reads = 0;
@@ -237,15 +244,16 @@ export function createApp(options: AppOptions): App {
     }
     const counts = new Map([...lists].map(([id, entries]) => [id, entries.length]));
     const space = pickSpace(spaces, prefs.get(KEYS.space), counts);
-    if (space === undefined) return { phase: 'ready', spaces, entries: [], changes: [] };
-    const changes = categoryChangesOf((await store.readCollection(space.id, CATEGORIES)).records);
+    if (space === undefined) return { phase: 'ready', spaces, entries: [], changes: [], words: [] };
+    const categories = (await store.readCollection(space.id, CATEGORIES)).records;
     const kitchenowl = configOf((await store.readCollection(space.id, KITCHENOWL)).records);
     return {
       phase: 'ready',
       spaces,
       space,
       entries: lists.get(space.id) ?? [],
-      changes,
+      changes: categoryChangesOf(categories),
+      words: categoryWordsOf(categories),
       ...(kitchenowl === undefined ? {} : { kitchenowl }),
     };
   }
@@ -258,7 +266,7 @@ export function createApp(options: AppOptions): App {
       next = await read();
     } catch {
       // No IndexedDB (a private window): the app says so and offers to try again.
-      next = { phase: 'failed', spaces: [], entries: [], changes: [] };
+      next = { phase: 'failed', spaces: [], entries: [], changes: [], words: [] };
     }
     if (stopped || mine !== reads) return;
     current = next;
@@ -286,6 +294,7 @@ export function createApp(options: AppOptions): App {
     async act(action) {
       const space = current.space;
       if (space === undefined) return undefined;
+      options.onAct?.();
       let result;
       try {
         result = await action(deps, space.id);

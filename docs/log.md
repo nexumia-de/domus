@@ -1,5 +1,17 @@
 # Log
 
+## 2026-12-22 (no trailing period, issue 207)
+
+- **Decided by the agent** ([copy](design.md#copy)): one sentence that stands alone ends without a period in the native apps, in Emptio's web app and in the shared Report a Problem dialog; Culina, Mixtura and Household keep it on the web. Reason: Emptio's texts are short hints and toasts, used by both of its apps; Culina's 334 such texts stand in paragraphs beside each other, where the period parts them.
+
+## 2026-12-22 (engines import no host package, issue 191)
+
+- **Update**: `npm run boundaries` treats every app's engine (`apps/<app>/packages/engine`) as pure, like materia and the list package: its `src/` may not name `@nexumia-de/hospes` or `@nexumia-de/gjs`, a pure part's `src/` may not leave it by a relative path, and an engine's may not name another package of its own app (`@<app>/app`, `@<app>/linux`). New `scripts/check-boundaries.test.mjs`, which `npm run boundaries` runs first ([development](development.md#boundaries)). The three apps' ESLint rules for the engine forbid the host packages too. No engine imported one.
+
+## 2026-12-22 (the frame of the native apps, issue 192)
+
+- **Update**: steps 5 and 10 of the [shared shell](decisions/shared-shell.md) are done: toasts, main menu, About dialog, style row and join group of the three native apps are in `packages/gjs` ([gjs log](../packages/gjs/docs/log.md)); native toasts have the web's timing (5 s, 8 s with Undo).
+
 ## 2026-12-17 (the toolkit's page composition rules in the native apps, issue 188)
 
 - **Fix**: no bottom bar button of the native apps is a `pill` any more (toolkit adaptive rule 10): Culina's `barButton` and its Back and Next while cooking, the shared Create Space page (`packages/gjs/src/spaces.ts`) and the Report a Problem dialog (`report-dialog.ts`); they keep their 44 px (56 px while cooking). Mixtura's native hint "Try another word" has no trailing period (P8). `dim-label`, deprecated in libadwaita 1.7, is `dimmed` in all three native apps. New `npm run gtk-classes` (`scripts/check-gtk-classes.mjs`, in `npm run check` and CI's `root-checks`) fails on a deprecated class ([development](development.md#gtk-classes)). Logs of [Culina](../apps/culina/docs/log.md), [Mixtura](../apps/mixtura/docs/log.md), [Emptio](../apps/emptio/docs/log.md) and [gjs](../packages/gjs/docs/log.md).

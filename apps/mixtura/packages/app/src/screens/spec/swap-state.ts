@@ -5,7 +5,9 @@
 // amount steps are tested without a browser (docs/screens-browse.md#swap-mode).
 
 import { parseAmount, toBase, UNITS, type UnitId } from '@mixtura/engine';
+import { strings } from '../../strings';
 import type { SpecLine } from '../browse/types';
+import { swapStrings } from './swap-strings';
 
 /** An amount in the unit it was entered in. */
 export interface SwapAmount {
@@ -179,12 +181,13 @@ export function parseSwapAmount(text: string, lineUnit: string): SwapAmountText 
   const unitLess = /^[\d.\s/]+$/.test(typed);
   // A bare number is read with any unit and then takes the line's own.
   const parsed = parseAmount(unitLess ? `${typed} ml` : typed);
-  if (!parsed.ok) return { ok: false, message: parsed.error.message };
+  if (!parsed.ok)
+    return { ok: false, message: strings.amountReason(parsed.error.code, parsed.error.message) };
   const value = parsed.value.value;
   const unit = unitLess && UNIT_IDS.has(lineUnit) ? lineUnit : parsed.value.unit;
-  if (!UNIT_IDS.has(unit)) return { ok: false, message: 'Not an amount to pour.' };
+  if (!UNIT_IDS.has(unit)) return { ok: false, message: swapStrings.notPoured };
   if (!(value >= MIN_AMOUNT && value <= MAX_AMOUNT)) {
-    return { ok: false, message: `Enter an amount from ${MIN_AMOUNT} up to ${MAX_AMOUNT}.` };
+    return { ok: false, message: swapStrings.amountRange(MIN_AMOUNT, MAX_AMOUNT) };
   }
   return { ok: true, amount: { value, unit } };
 }

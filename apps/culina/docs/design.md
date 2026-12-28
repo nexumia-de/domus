@@ -178,8 +178,9 @@ destination. Spacing `--sp-1` 4, `--sp-2` 8, `--sp-3` 12, `--sp-4` 16,
   content on the right (the header and the rail stay in view; the app's name is in neither, only in
   the document title), content at most `--content-w` wide. **Test:**
   `e2e/smoke.mjs` (bottom bar at 360 px, side column at 1000 px), `e2e/navigation.mjs`.
-- **Parts of a destination.** The Notebook has two parts (components,
-  dishes), a row of equal links at the top of its screens (`.section-tabs`, bordered, 44 px high); the current one is
+- **Parts of a destination.** Mine has three parts (My dishes, Components,
+  Variety), a row of links at the top of its screens (`.section-tabs`, bordered, 44 px high; no word
+  breaks, also in the list column of 16 rem); the current one is
   tinted, bold and has a bar, not colour alone, and the row is a group, not a
   second navigation landmark.
 - **Touch targets at least 44 x 44 px**: navigation links, summaries and
@@ -242,18 +243,19 @@ changing.
 
 `#/cook`, `#/cook/<id>/with` ([behaviour](behaviour.md#cook),
 [decision](decisions/cook-screen.md)). **Cook** is one screen with no parts
-and no views at the top (issue 102): the h1 in the frame's header; one row
-with "Cooking now" and a quiet 44 px button "Stock" (the stock); the
+and no views at the top (issue 102): the h1 in the frame's header; the
 one-time staples offer as one line (a quiet "Set up your staples" on
-`--accent-soft` and a 44 px cross named "Not now"); today's ideas; then one row
+`--accent-soft` and a 44 px cross named "Not now"); today's ideas, with "I
+have … what can it become?" (the name and a muted line, full width) right
+under the first; "All dishes" and "Stock" as two quiet 44 px buttons; on
+Dishes one row
 with the search field (its label read, not shown: the placeholder says it)
 and the **Filter** button (a line icon, the word and, while choices are
 active, their number in an `--accent` pill); under it the active choices as
 chips (`.filter-chips`, the look of the pan's chips in Cooking now: a pill
 with the name and a ×, 44 px high, a tap drops the choice; an order other
 than by name is a chip too); the count and the rows of the one list, whose
-quiet line adds "uses the Leek with 1 day left" in the order Use up first;
-then "Start from one ingredient", closed. **The sheet** (`.filter-sheet`, a
+quiet line adds "uses the Leek with 1 day left" in the order Use up first. **The sheet** (`.filter-sheet`, a
 modal `<dialog>`: from the bottom at full width on a phone, a centred panel
 of at most 36 rem from 720 px; `--surface`, a `--border` outline, the
 `--scrim` backdrop) has the title "Filter" and a 44 px cross, the tick "Only
@@ -274,10 +276,15 @@ view links at the top (until 2026-11-22) are gone. Screenshots:
 first, `cook-have-*` with the tick set, `cook-ideas-*` with today's ideas
 on top, [behaviour](behaviour.md#todays-ideas)).
 
-**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): a
-link under the title, the first in its row and as wide as the row leaves
-beside "Stock" (the name and a muted line; owner's answer A on issue
-19 kept it its own link, issue 102 put "Stock" beside it), and on its
+**What I have** (`#/cook/have`, [behaviour](behaviour.md#what-i-have)): one
+muted line, the search field, then "Common foods": sixteen foods as pills
+(`.cooking-starter`, the chip's shape without a ×, 44 px high, wrapping; all
+on the first screen at 360 x 720). With something ticked: "Ticked" and the
+chips, "Cook with these" (primary) and "Start over", the search field, "What
+it can become", "What fits". A search replaces everything under the field by
+"Ingredients found". Screenshots: `docs/screenshots/what-i-have-*`.
+
+**Cooking now** (`#/cook/now`, [behaviour](behaviour.md#cooking-now)): on its
 screen the title and the back arrow in the
 frame's header, one muted line, then the pan (an h2 and chips: a pill with
 the name and a ×, 44 px high, wrapping, in stage order with a muted line
@@ -285,10 +292,12 @@ saying so), the buttons "Save as dish" (primary) and "Start over", the
 dish editor's "What it may still need" while the pan holds something, folded
 behind one line (`screens/fold.ts`, the look of the random pick's folds) whose
 quiet text names the effects nothing brings yet, then the
-search field, the list under "What fits": sections with a heading (Strong
-fit, Good fit, Might work, Everything else), each `.rows` with at most eight
-buttons and a quiet "Show N more", the name in one line, then muted lines for
-what it goes with ("goes with …") and when it goes in; under the list the
+search field, the list under "What fits": the tick "All in one list, by fit",
+then a fold per role (`fold.ts`: the role, the number of ingredients in the
+quiet colour), each `.rows` with at first four buttons and a quiet "Show N
+more"; in one list sections with a heading instead (Strong fit, Good fit,
+Might work, Everything else), eight buttons each. The name in one line, then
+muted lines for its fit (by role) and what it goes with ("goes with …") and when it goes in; under the list the
 folded "What it may still need". The section is words, not colour. `styles/cook.css`.
 Screenshots: `docs/screenshots/cooking-now-*` (the owner's pan; `-list` the
 ranked list with its stage lines).
@@ -296,7 +305,7 @@ ranked list with its stage lines).
 # Classics screens
 
 `#/classic/<id>`, `#/classic/<id>/cook` ([behaviour](behaviour.md#classics));
-the shipped dishes are listed on Cook. Lists use the `.rows` style with 44 px rows. The recipe is
+the shipped dishes are listed on Dishes. Lists use the `.rows` style with 44 px rows. The recipe is
 a two-column grid per line: the amount (bold, left, as wide as its longest word, at most 8 rem) and the name, with the
 cooking note and "settled by us" in muted text below; a line without an amount is its
 name alone from the left edge (`.recipe-line-bare`); the source's wording and the remarks about the
@@ -307,7 +316,7 @@ sticks above the bottom navigation** (`.cook-buttons`: `--surface`, a `--border`
 `bottom: var(--nav-real-h)`, `--nav-real-h` being the measured height of the bar, which grows with
 two-line German labels); the technique note is a box with
 `--accent-soft` and a `--border` outline, its "why" behind a 44 px summary; a handling note is the same box under it, no louder. "Instead" is a quiet 44 px button in the second column of a line; its panel spans the line and holds one outlined card per replacement. The
-dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside Cook's list (`.split`, `.cook-pane`), as an own dish beside the Notebook's; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
+dish screen is one reading column of at most `--content-w` (`.dish-card`) and from 720 px stands beside the list of Dishes (`.split`, `.cook-pane`), as an own dish, or a favourite opened there, beside My dishes; a quiet line under the dish's quiet line says what the star in the header is for (`.favourite-status`, replaced by the sentence for the last tap) and the copy button is a `--fs-sm` quiet button, so that the first ingredient stays on the first screen at 360 x 720. The
 dish screen runs name, portions, ingredients, method, the day it was last
 cooked with "Cooked today" and the verdict, and
 then Nutrition per portion and Source, each a closed `<details>`
@@ -319,7 +328,9 @@ that sticks above the bottom navigation like Cooking's Back and Next
 it is on every screen of the page (issue 102); a dish without steps has no
 bar. Source holds the one-line citation, the link, how it was checked and "Remarks on the source" as a
 plain list. What was left out of the nutrition is a second `<details>` inside it. The whole recipe is a `<details>` too. Nutrition is a two-column list (names left, numbers right, bold, a `--divider` line between rows) in plain text colour: no colour, bar or icon carries a meaning. Tokens only, in
-`styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`.
+`styles/classics.css` and `styles/nutrition.css`. Screenshots: `docs/screenshots/classics-*`. The name in full on the page's
+first line and the section after a verdict ([behaviour](behaviour.md#the-name-of-the-dish)):
+`docs/screenshots/dish-name-*`, `docs/screenshots/dish-judged-*`.
 
 # Stock screens
 
@@ -426,39 +437,43 @@ of the one setting, a test for equal keys and arguments.
 
 Made by `npm run screenshots -w @culina/app` (Chromium, scale 2).
 
-| Screen                       | Image                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------------- |
-| Ratios, 360 x 720 light      | ![Ratios, light](screenshots/ratios-360x720-light.png)                          |
-| Ratios, 360 x 720 dark       | ![Ratios, dark](screenshots/ratios-360x720-dark.png)                            |
-| Settings, 360 x 720          | ![Settings](screenshots/settings-360x720-light.png)                             |
-| Erase question, light        | ![Erase question, light](screenshots/settings-erase-360x720-light.png)          |
-| Erase question, dark         | ![Erase question, dark](screenshots/settings-erase-360x720-dark.png)            |
-| Ratios, 1000 x 700           | ![Ratios, desktop](screenshots/ratios-1000x700-light.png)                       |
-| Ratio list, 360 x 720        | ![Ratio list](screenshots/ratio-list-360x720-light.png)                         |
-| Ratio card, 360 light        | ![Ratio card, light](screenshots/ratio-card-360x720-light.png)                  |
-| Ratio card, 360 dark         | ![Ratio card, dark](screenshots/ratio-card-360x720-dark.png)                    |
-| Ratio card, 1000 x 700       | ![Ratio card, desktop](screenshots/ratio-card-1000x700-light.png)               |
-| Component, 360 x 720         | ![Component](screenshots/component-360x720-light.png)                           |
-| Components list, 360 x 720   | ![Components list](screenshots/components-list-360x720-light.png)               |
-| Components list, 1000 x 700  | ![Components list, desktop](screenshots/components-list-1000x700-light.png)     |
-| Notebook dishes, 360 x 720   | ![Notebook dishes](screenshots/dishes-list-360x720-light.png)                   |
-| Notebook dishes, 1000 x 700  | ![Notebook dishes, desktop](screenshots/dishes-list-1000x700-light.png)         |
-| Shipped component, 360       | ![Shipped component](screenshots/component-shipped-360x720-light.png)           |
-| Shipped component, 1000      | ![Shipped component, desktop](screenshots/component-shipped-1000x700-light.png) |
-| Dish, 360 x 720 light        | ![Dish, light](screenshots/dish-360x720-light.png)                              |
-| Dish, 360 x 720 dark         | ![Dish, dark](screenshots/dish-360x720-dark.png)                                |
-| Dish, 1000 x 700             | ![Dish, desktop](screenshots/dish-1000x700-light.png)                           |
-| Component editor, 360 light  | ![Component editor, light](screenshots/editor-component-360x720-light.png)      |
-| Component editor, 360 dark   | ![Component editor, dark](screenshots/editor-component-360x720-dark.png)        |
-| Component editor, 1000 x 700 | ![Component editor, desktop](screenshots/editor-component-1000x700-light.png)   |
-| Ingredient picker, 360 x 720 | ![Picker](screenshots/editor-picker-360x720-light.png)                          |
-| Dish editor, 360 x 720       | ![Dish editor](screenshots/editor-dish-360x720-light.png)                       |
-| Dish editor, 1000 x 700      | ![Dish editor, desktop](screenshots/editor-dish-1000x700-light.png)             |
-| History, 360 x 720 light     | ![History, light](screenshots/history-360x720-light.png)                        |
-| History, 360 x 720 dark      | ![History, dark](screenshots/history-360x720-dark.png)                          |
-| History, 1000 x 700          | ![History, desktop](screenshots/history-1000x700-light.png)                     |
-| Older version, 360 x 720     | ![Older version](screenshots/version-old-360x720-light.png)                     |
-| Older version, 1000 x 700    | ![Older version, desktop](screenshots/version-old-1000x700-light.png)           |
+| Screen                                  | Image                                                                                  |
+| --------------------------------------- | -------------------------------------------------------------------------------------- |
+| Ratios, 360 x 720 light                 | ![Ratios, light](screenshots/ratios-360x720-light.png)                                 |
+| Ratios, 360 x 720 dark                  | ![Ratios, dark](screenshots/ratios-360x720-dark.png)                                   |
+| Settings, 360 x 720                     | ![Settings](screenshots/settings-360x720-light.png)                                    |
+| Erase question, light                   | ![Erase question, light](screenshots/settings-erase-360x720-light.png)                 |
+| Erase question, dark                    | ![Erase question, dark](screenshots/settings-erase-360x720-dark.png)                   |
+| Ratios, 1000 x 700                      | ![Ratios, desktop](screenshots/ratios-1000x700-light.png)                              |
+| Ratio list, 360 x 720                   | ![Ratio list](screenshots/ratio-list-360x720-light.png)                                |
+| Ratio card, 360 light                   | ![Ratio card, light](screenshots/ratio-card-360x720-light.png)                         |
+| Ratio card, 360 dark                    | ![Ratio card, dark](screenshots/ratio-card-360x720-dark.png)                           |
+| Ratio card, 1000 x 700                  | ![Ratio card, desktop](screenshots/ratio-card-1000x700-light.png)                      |
+| Component, 360 x 720                    | ![Component](screenshots/component-360x720-light.png)                                  |
+| Components list, 360 x 720              | ![Components list](screenshots/components-list-360x720-light.png)                      |
+| Components list, 1000 x 700             | ![Components list, desktop](screenshots/components-list-1000x700-light.png)            |
+| My dishes, favourites, 360 light        | ![My dishes with favourites, light](screenshots/mine-favourites-360x720-light.png)     |
+| My dishes, favourites, 360 dark         | ![My dishes with favourites, dark](screenshots/mine-favourites-360x720-dark.png)       |
+| My dishes, a favourite open, 1280 light | ![A favourite beside My dishes, light](screenshots/mine-favourites-1280x820-light.png) |
+| My dishes, a favourite open, 1280 dark  | ![A favourite beside My dishes, dark](screenshots/mine-favourites-1280x820-dark.png)   |
+| Notebook dishes, 360 x 720              | ![Notebook dishes](screenshots/dishes-list-360x720-light.png)                          |
+| Notebook dishes, 1000 x 700             | ![Notebook dishes, desktop](screenshots/dishes-list-1000x700-light.png)                |
+| Shipped component, 360                  | ![Shipped component](screenshots/component-shipped-360x720-light.png)                  |
+| Shipped component, 1000                 | ![Shipped component, desktop](screenshots/component-shipped-1000x700-light.png)        |
+| Dish, 360 x 720 light                   | ![Dish, light](screenshots/dish-360x720-light.png)                                     |
+| Dish, 360 x 720 dark                    | ![Dish, dark](screenshots/dish-360x720-dark.png)                                       |
+| Dish, 1000 x 700                        | ![Dish, desktop](screenshots/dish-1000x700-light.png)                                  |
+| Component editor, 360 light             | ![Component editor, light](screenshots/editor-component-360x720-light.png)             |
+| Component editor, 360 dark              | ![Component editor, dark](screenshots/editor-component-360x720-dark.png)               |
+| Component editor, 1000 x 700            | ![Component editor, desktop](screenshots/editor-component-1000x700-light.png)          |
+| Ingredient picker, 360 x 720            | ![Picker](screenshots/editor-picker-360x720-light.png)                                 |
+| Dish editor, 360 x 720                  | ![Dish editor](screenshots/editor-dish-360x720-light.png)                              |
+| Dish editor, 1000 x 700                 | ![Dish editor, desktop](screenshots/editor-dish-1000x700-light.png)                    |
+| History, 360 x 720 light                | ![History, light](screenshots/history-360x720-light.png)                               |
+| History, 360 x 720 dark                 | ![History, dark](screenshots/history-360x720-dark.png)                                 |
+| History, 1000 x 700                     | ![History, desktop](screenshots/history-1000x700-light.png)                            |
+| Older version, 360 x 720                | ![Older version](screenshots/version-old-360x720-light.png)                            |
+| Older version, 1000 x 700               | ![Older version, desktop](screenshots/version-old-1000x700-light.png)                  |
 
 [^wcag]: W3C, WCAG 2.2, <https://www.w3.org/TR/WCAG22/>, read 2026-11-18.
 

@@ -46,14 +46,51 @@
   <screenshots>
     <screenshot type="default">
       <caption>Choose what to cook from the classics</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.3.0/dishes-phone-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.4.0/dishes-phone-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Choose what to cook from the classics</caption>
-      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.3.0/dishes-desktop-light.png</image>
+      <image>https://github.com/nexumia-de/domus/releases/download/culina-v0.4.0/dishes-desktop-light.png</image>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.4.0" date="2026-12-27">
+      <description>
+        <ul>
+          <li>A dish you put together names combinations that work, what each part brings, and ends with how to taste and adjust.</li>
+          <li>A dish page shows what goes with it, and the new "Cooking now" page lets you tick what is in the pan and see which ingredients fit, when to add them and what the pan may still need.</li>
+          <li>The new page "Your staples" lets you mark what you always have at home, so "Without shopping" works in this app too.</li>
+          <li>"What I have" and "Cooking now" show up to five dishes your ticked foods can become; a tap opens the dish.</li>
+          <li>Buttons in the bottom bars, also while cooking and on Create Space and Report a Problem, are plain buttons instead of rounded pills, and short messages and hints no longer end with a period.</li>
+          <li>Cook and "What it can become" find the dishes your food allows several times faster.</li>
+          <li>What fits in "Cooking now" and "What I have" is grouped by role: vegetable, protein, spice, sauce or finish.</li>
+          <li>The first page is called "Dishes", and "What I have" is the highlighted button at the bottom instead of "Stock".</li>
+          <li>The ingredient search knows more everyday words, such as minced beef, courgette and prawns.</li>
+          <li>Hints, notes and messages of a single sentence no longer end with a period.</li>
+          <li>A new message replaces the one before at once instead of waiting for it.</li>
+          <li>Short messages stay a second longer, and those with Undo go after 8 seconds instead of 10, as in the web app.</li>
+          <li>The new page "What I have" starts with common foods to tick instead of the whole ingredient list, a search lists the food itself first and is ready for the next word after a tap, and "Cook with these" opens "Cooking now" with the same foods.</li>
+          <li>The names of the ingredients of a dish stand in one column, also beside an amount that takes two lines.</li>
+          <li>Undo in the stock no longer changes another space when you choose that space in the preferences first; choosing a space takes the message away.</li>
+          <li>When joining or creating a space fails, the whole message stands at the field to change, and an access token entered afterwards has its own button to join.</li>
+          <li>"Cooking now" says where to change "Without meat and fish": in the filter of the dishes.</li>
+          <li>The steps of a recipe call a food what its ingredient list calls it, for example eggplant and spring onions.</li>
+          <li>On the shopping list, German names like "Glutenfreier Teig" no longer land among the dairy products.</li>
+          <li>A food that a dish is missing is named and counted once, even when the recipe uses it twice.</li>
+          <li>A message at the bottom that is too long for one line now shows its whole text instead of ending in “…”.</li>
+          <li>The notes beside the ingredients of a dish no longer name amounts for another number of persons than the list: they give the weight of one piece, or say the amount per egg, per litre or for every 4 persons.</li>
+          <li>A dish no longer lists its parts a second time under “For the dish”, and an optional part says so in its heading.</li>
+          <li>The steps of a recipe no longer name amounts for another number of persons than the ingredient list: they leave the number out, name a share or say it per person.</li>
+          <li>The search on "Stock" lists the food itself first: "salt" finds salt before butter with salt.</li>
+          <li>A sync older than a day shows its date in words and on your local day, such as “20 Nov 2026”, instead of “2026-11-20”.</li>
+          <li>A message no longer covers the search field at the bottom.</li>
+          <li>With larger text, long messages at the bottom no longer lose letters at their corners or edge.</li>
+          <li>With very large text, long messages at the bottom fit on the screen, with Undo under the text.</li>
+          <li>On the shopping list, coconut cream stands with the pantry goods.</li>
+          <li>The Undo button of a message at the bottom is no longer cut off when the text beside it is long.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-12-11">
       <description>
         <ul>

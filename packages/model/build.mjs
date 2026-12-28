@@ -1,7 +1,7 @@
 // Builds the package: one dependency-free ES module (dist/materia.mjs), the
 // declarations (dist/index.d.ts and one file per module) and a check that the
 // bundle has no DOM, Node-only, clock or randomness reference. Runs as
-// `prepare`, so an app that installs the package from a git tag gets dist/.
+// `prepare`, so `npm ci` at the root gives the apps dist/.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync, rmSync, statSync } from 'node:fs';

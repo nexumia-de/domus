@@ -39,7 +39,7 @@
     },
     {
       "id": "tsp",
-      "symbols": ["tsp", "teaspoon", "teaspoons"],
+      "symbols": ["tsp", "teaspoon", "teaspoons", "TL", "Teelöffel"],
       "kind": "volume",
       "value": 5,
       "status": "convention",
@@ -48,7 +48,7 @@
     },
     {
       "id": "tbsp",
-      "symbols": ["tbsp", "tablespoon", "tablespoons"],
+      "symbols": ["tbsp", "tablespoon", "tablespoons", "EL", "Esslöffel"],
       "kind": "volume",
       "value": 15,
       "status": "convention",
@@ -57,7 +57,7 @@
     },
     {
       "id": "barspoon",
-      "symbols": ["bsp", "bar spoon", "barspoon", "bar spoons", "barspoons"],
+      "symbols": ["bsp", "bar spoon", "barspoon", "bar spoons", "barspoons", "BL", "Barlöffel"],
       "kind": "volume",
       "value": 5,
       "status": "convention",
@@ -66,7 +66,7 @@
     },
     {
       "id": "dash",
-      "symbols": ["dash", "dashes"],
+      "symbols": ["dash", "dashes", "Spritzer"],
       "kind": "volume",
       "value": 0.92,
       "status": "convention",
@@ -75,7 +75,7 @@
     },
     {
       "id": "drop",
-      "symbols": ["drop", "drops"],
+      "symbols": ["drop", "drops", "Tropfen"],
       "kind": "volume",
       "value": 0.05,
       "status": "convention",
@@ -84,7 +84,7 @@
     },
     {
       "id": "splash",
-      "symbols": ["splash", "splashes"],
+      "symbols": ["splash", "splashes", "Schuss"],
       "kind": "volume",
       "value": 5,
       "status": "convention",
@@ -93,7 +93,7 @@
     },
     {
       "id": "top",
-      "symbols": ["top", "top up", "top with"],
+      "symbols": ["top", "top up", "top with", "auffüllen", "auffüllen mit"],
       "kind": "fill",
       "value": null,
       "status": "convention",
@@ -120,7 +120,7 @@
     },
     {
       "id": "whole",
-      "symbols": ["whole", "wholes"],
+      "symbols": ["whole", "wholes", "ganz", "ganze", "ganzer", "ganzes"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -129,7 +129,7 @@
     },
     {
       "id": "slice",
-      "symbols": ["slice", "slices"],
+      "symbols": ["slice", "slices", "Scheibe", "Scheiben"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -138,7 +138,7 @@
     },
     {
       "id": "leaf",
-      "symbols": ["leaf", "leaves"],
+      "symbols": ["leaf", "leaves", "Blatt", "Blätter"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -147,7 +147,7 @@
     },
     {
       "id": "sprig",
-      "symbols": ["sprig", "sprigs"],
+      "symbols": ["sprig", "sprigs", "Zweig", "Zweige"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -156,7 +156,7 @@
     },
     {
       "id": "wedge",
-      "symbols": ["wedge", "wedges"],
+      "symbols": ["wedge", "wedges", "Spalte", "Spalten"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -165,7 +165,7 @@
     },
     {
       "id": "piece",
-      "symbols": ["piece", "pieces"],
+      "symbols": ["piece", "pieces", "Stück", "Stücke"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -174,7 +174,7 @@
     },
     {
       "id": "pinch",
-      "symbols": ["pinch", "pinches"],
+      "symbols": ["pinch", "pinches", "Prise", "Prisen"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -183,7 +183,7 @@
     },
     {
       "id": "cube",
-      "symbols": ["cube", "cubes"],
+      "symbols": ["cube", "cubes", "Würfel"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -192,7 +192,7 @@
     },
     {
       "id": "peel",
-      "symbols": ["peel", "peels"],
+      "symbols": ["peel", "peels", "Zeste", "Zesten"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -201,7 +201,7 @@
     },
     {
       "id": "stalk",
-      "symbols": ["stalk", "stalks"],
+      "symbols": ["stalk", "stalks", "Stängel"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -210,7 +210,7 @@
     },
     {
       "id": "scoop",
-      "symbols": ["scoop", "scoops"],
+      "symbols": ["scoop", "scoops", "Kugel", "Kugeln"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -219,7 +219,7 @@
     },
     {
       "id": "chunk",
-      "symbols": ["chunk", "chunks"],
+      "symbols": ["chunk", "chunks", "Brocken"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -228,7 +228,7 @@
     },
     {
       "id": "yolk",
-      "symbols": ["yolk", "yolks"],
+      "symbols": ["yolk", "yolks", "Eigelb", "Eigelbe"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -237,7 +237,7 @@
     },
     {
       "id": "stick",
-      "symbols": ["stick", "sticks"],
+      "symbols": ["stick", "sticks", "Stange", "Stangen"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -246,7 +246,7 @@
     },
     {
       "id": "bean",
-      "symbols": ["bean", "beans"],
+      "symbols": ["bean", "beans", "Bohne", "Bohnen"],
       "kind": "count",
       "value": null,
       "status": "convention",
@@ -255,7 +255,7 @@
     },
     {
       "id": "capsule",
-      "symbols": ["capsule", "capsules"],
+      "symbols": ["capsule", "capsules", "Kapsel", "Kapseln"],
       "kind": "count",
       "value": null,
       "status": "convention",

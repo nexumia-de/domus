@@ -4,6 +4,7 @@ import { deriveClassic, pickText } from '@culina/engine';
 import type { Classic, DerivedLine, DerivedRange, Lang } from '@culina/engine';
 import { strings } from '../strings';
 import { countedLine, lineAmountText, type NounOf } from './amounts';
+import { componentsNamed, withoutRepeats } from './dish-slots';
 
 const t = strings.classics;
 
@@ -34,6 +35,8 @@ export interface ComponentView {
   note?: string;
   /** A framework's ingredient part: its one line names it, so it is listed without a heading. */
   plain?: true;
+  /** The dish does without it: its slot is optional and has no line of its own (`withoutRepeats`). */
+  optional?: true;
 }
 
 /** What the source section lists apart from the one-line source: remarks about lines and steps. */
@@ -51,7 +54,7 @@ export interface DishView {
   persons: { value: number; basis: 'stated' | 'settled' };
   portions: number;
   components: ComponentView[];
-  /** The slots of the dish itself (what goes with the components). */
+  /** The slots of the dish itself (what goes with the components), without those that only name a component above. */
   slots: LineView[];
   check: Classic['check'];
   sourceRemarks: SourceRemarks;
@@ -120,7 +123,7 @@ export function dishView(
       optional,
     };
   };
-  const components = derived.components.map((c, ci): ComponentView => {
+  const parts = derived.components.map((c, ci): ComponentView => {
     const source = classic.components?.[ci];
     const plain = classic.frame === true && source?.from === undefined && c.lines.length === 1;
     return {
@@ -132,9 +135,12 @@ export function dishView(
       ),
     };
   });
-  const slots = derived.dish.slots.map((slot, i) =>
-    lineView(slot, undefined, i, classic.slots[i]?.settled === true, slot.optional === true),
-  );
+  const slotLines = derived.dish.slots.map((slot, i) => ({
+    line: lineView(slot, undefined, i, classic.slots[i]?.settled === true, slot.optional === true),
+    component: slot.ref?.kind === 'component' ? slot.ref.id : undefined,
+  }));
+  const named = componentsNamed(derived.components);
+  const { components, slots } = withoutRepeats(parts, slotLines, named);
   const remarks: SourceRemarks = {
     lines: [...components.flatMap((c) => c.lines), ...slots]
       .filter((l) => l.original !== undefined || l.sourceNote !== undefined)

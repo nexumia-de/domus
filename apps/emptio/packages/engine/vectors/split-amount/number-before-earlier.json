@@ -1,0 +1,19 @@
+{
+  "kind": "split-amount",
+  "title": "A number alone is an amount before the name of an earlier entry, whatever its case",
+  "input": {
+    "typed": ["2 blue pens", "2 red pens"],
+    "earlier": ["Blue pens"]
+  },
+  "expected": {
+    "entries": [
+      {
+        "name": "blue pens",
+        "amount": "2"
+      },
+      {
+        "name": "2 red pens"
+      }
+    ]
+  }
+}

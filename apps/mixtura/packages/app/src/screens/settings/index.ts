@@ -1,15 +1,16 @@
-// Settings and About (built by #17), with Report a Problem. Choosing a value applies at once.
+// Settings (built by #17). Choosing a value applies at once. About is about.ts.
 
 import { ALCOHOL_PRESETS, type AlcoholPreset } from '@mixtura/engine';
-import { feedbackEn, householdHref } from '@nexumia-de/hospes';
-import { displayEn, displaySettings, openReportDialog, segmented } from '@nexumia-de/hospes/frame';
+import { householdHref } from '@nexumia-de/hospes';
+import { displayDe, displayEn, displaySettings, segmented } from '@nexumia-de/hospes/frame';
 import { type Theme, type Units } from '../../app-state';
 import { type YesNo } from '../../store';
 import { h, icon } from '../../dom';
+import { appLang, readLangChoice, writeLangChoice } from '../../lang';
 import { type Screen, type ScreenContext } from '../../screen';
 import { strings } from '../../strings';
 import { saveShortcuts } from '../../shortcuts-pref';
-import { version } from '../../version';
+import { about, leaveAbout } from './about';
 import { dataRow, dataView, reminderBanner } from './data';
 
 /** A choice of a few as the frame's segmented buttons (design D2), the words of the app. */
@@ -106,6 +107,26 @@ function settings(context: ScreenContext): HTMLElement {
     h(
       'div',
       { class: 'card' },
+      // Language and theme: the same control and words in every app (the frame's).
+      displaySettings({
+        texts: appLang === 'de' ? displayDe : displayEn,
+        lang: {
+          current: readLangChoice(),
+          pick: (choice) => {
+            // The texts are chosen when the app starts (lang.ts).
+            const kept = writeLangChoice(choice);
+            if (kept) location.reload();
+            return kept;
+          },
+        },
+        theme: {
+          current: state.theme,
+          pick: (theme: Theme) => {
+            store.set({ theme });
+            return true;
+          },
+        },
+      }),
       choice<Units>('units', s.units, s.unitValues, state.units, (units) => store.set({ units })),
       h('span', { class: 'hint' }, s.unitsHint),
       ...alcoholSettings(context),
@@ -115,17 +136,6 @@ function settings(context: ScreenContext): HTMLElement {
         store.set({ shortcuts });
       }),
       h('span', { class: 'hint' }, s.shortcutsHint),
-      // The theme: the same control and words in every app (the frame's); Mixtura is English only.
-      displaySettings({
-        texts: displayEn,
-        theme: {
-          current: state.theme,
-          pick: (theme: Theme) => {
-            store.set({ theme });
-            return true;
-          },
-        },
-      }),
       h(
         'div',
         { class: 'field' },
@@ -145,34 +155,6 @@ function settings(context: ScreenContext): HTMLElement {
       dataRow(state),
       navRow(householdHref(), s.household, s.householdHint),
       navRow('#/about', s.about, s.aboutHint),
-    ),
-  );
-}
-
-function about(): HTMLElement {
-  const a = strings.about;
-  return h(
-    'div',
-    { class: 'card' },
-    h('h2', {}, strings.appName),
-    h('span', {}, `${a.version} ${version}`),
-    h('span', {}, a.licence),
-    h('span', { class: 'hint' }, a.updates),
-    // Report a problem or an idea as a GitHub issue (docs/feedback.md in the root).
-    h(
-      'button',
-      {
-        class: 'btn btn--tonal',
-        type: 'button',
-        onclick: () =>
-          openReportDialog({
-            texts: feedbackEn,
-            appName: strings.appName,
-            app: 'Drink Builder',
-            version,
-          }),
-      },
-      feedbackEn.open,
     ),
   );
 }
@@ -198,6 +180,7 @@ export const screens: Screen[] = [
     destination: 'settings',
     pushed: true,
     match: (route) => route.path.length === 1 && route.path[0] === 'about',
-    view: () => ({ title: strings.titles.about, body: about() }),
+    view: (context) => ({ title: strings.titles.about, body: about(context) }),
+    leave: leaveAbout,
   },
 ];

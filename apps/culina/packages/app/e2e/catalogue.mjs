@@ -1,6 +1,6 @@
 // The ingredient catalogue in the picker: an empty notebook, search, pick, amounts by volume and
 // by piece against the engine, reload, offline under the service worker, a failed load, 360 px;
-// German names are in catalogue-german.mjs.
+// German names are in catalogue-german.mjs, the second pick by the same word in catalogue-again.mjs.
 import { check, watch } from './harness.mjs';
 import {
   addLine,
@@ -11,6 +11,7 @@ import {
   searchBox,
   setAmount,
 } from './catalogue-helpers.mjs';
+import { catalogueAgain } from './catalogue-again.mjs';
 import { catalogueGerman } from './catalogue-german.mjs';
 import { catalogueTree } from './catalogue-tree.mjs';
 import { engine } from './notebook-fixture.mjs';
@@ -329,6 +330,7 @@ export const catalogue = async (browser, server) => {
   await latePick(browser, origin);
   await catalogueTree(browser, origin);
   await catalogueGerman(browser, origin);
+  await catalogueAgain(browser, origin);
   await offline(browser, origin);
   await unavailable(browser, origin);
 };

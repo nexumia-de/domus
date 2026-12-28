@@ -12,6 +12,11 @@ export interface Ctx {
   isOnline: () => boolean;
   /** Says something in the live region of the page; `undo` adds a button to it. */
   say(text: string, undo?: { label: string; run: () => void }): void;
+  /**
+   * Shows another space's list. An Undo works on the space shown, so the message of the other
+   * space's list goes.
+   */
+  showSpace(id: string): void;
   go(hash: string): void;
 }
 

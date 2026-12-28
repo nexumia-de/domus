@@ -1,5 +1,5 @@
 // The empty states of the finder from one ingredient, each with the way forward: nothing ticked
-// (also on Cook's list under "Only with what I have"), nothing in the notebook, or nothing that
+// (also on the list of Dishes under "Only with what I have"), nothing in the notebook, or nothing that
 // matches, in which case the nearest candidates under the same choices are named with what they
 // lack.
 import type { Found } from '../../cook/finder';

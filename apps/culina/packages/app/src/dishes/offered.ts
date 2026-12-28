@@ -1,4 +1,4 @@
-// Which dishes may be offered as an idea outside the walk of Today ("This can become", the dishes
+// Which dishes may be offered as an idea outside the walk of Today ("What it can become", the dishes
 // of the next skill): never one marked "Not for me" (a shipped dish and its own copy are one dish,
 // as in the walk), and with "Without meat and fish" on only one known to be without. Pure.
 import type { Verdict } from '@culina/engine';

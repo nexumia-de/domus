@@ -1,7 +1,7 @@
 // The rows of the stock tree: per node a check box (the whole row is the
-// button, 44 px high at least), name, a line saying the state in words, and
-// for groups an open/close button. Shape and words carry the state, never
-// colour alone.
+// button, 44 px high at least), name, how many drinks use it, and for groups
+// what is marked in them and an open/close button. The tick carries the state,
+// never colour alone. In a list of search hits a row says where it belongs.
 
 import * as glyph from '../../components/glyphs';
 import { h } from '../../dom';
@@ -19,21 +19,10 @@ export interface TreeActions {
   writable: boolean;
 }
 
-function stateWord(node: StockNode): string {
-  if (node.present) return strings.stock.inStock;
-  return node.tracked ? strings.stock.out : strings.stock.notTracked;
-}
-
-function subLine(node: StockNode, group: boolean): string {
+function subLine({ node, path }: Row): string {
   const parts: string[] = [];
-  if (node.children.length === 0) parts.push(stateWord(node));
+  if (path) parts.push(path);
   if (node.batches > 0) parts.push(batchStrings.count(node.batches));
-  else if (!group) {
-    // The group's own count is at the end of its row.
-    if (node.level !== 'group') parts.push(strings.stock.levels[node.level]);
-    if (node.present) parts.push(strings.stock.inStock);
-    parts.push(strings.stock.productsMarked(node.marked, node.leaves));
-  }
   if (node.drinks > 0) parts.push(strings.stock.inDrinks(node.drinks));
   return parts.join(' · ');
 }
@@ -90,17 +79,18 @@ function spacesButton(node: StockNode, depth: number, actions: TreeActions): HTM
 function rowOf(row: Row, actions: TreeActions): HTMLElement {
   const { node, depth } = row;
   const open = row.expanded === true;
-  const group = depth === 0;
-  const counts = node.children.length > 0 && group;
+  const group = depth === 0 && row.path === undefined;
+  const sub = subLine(row);
   const main = h(
     'span',
     { class: 'row-main' },
     h('span', { class: 'row-title' }, node.name),
-    h('span', { class: 'row-sub' }, subLine(node, depth === 0)),
+    sub !== '' && h('span', { class: 'row-sub' }, sub),
   );
   const end =
-    counts &&
-    h('span', { class: 'row-end num' }, strings.stock.leafCount(node.marked, node.leaves));
+    row.expanded !== null &&
+    node.marked > 0 &&
+    h('span', { class: 'row-end num' }, strings.stock.summary(node.marked));
   const attrs = { 'data-row': node.id, 'data-parent': row.parentId ?? undefined };
   const style = `padding-left: calc(var(--sp-2) + ${depth * 20}px)`;
   if (node.synthetic) {

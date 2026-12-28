@@ -2,8 +2,8 @@
 // hand-over module (`hand-over.js`, src/screens/hand-over/chunk.ts): the list package's rules and
 // usual items stay out of main.js (test/build.test.ts), so main.js reaches this only through the
 // module it loads when the first staple goes. Tests import it directly.
-import { OTHER_CATEGORY, usualCategory } from '@nexumia-de/list';
-import { handOverGone, undoHandOver, type HandOver, type UndoOutcome } from './hand-over';
+import { OTHER_CATEGORY, usualCategory, type UndoOutcome } from '@nexumia-de/list';
+import { handOverGone, undoHandOver, type HandOver } from './hand-over';
 import type { ChangeResult, StockSpace } from '../shared-stock/space';
 
 /** What the notebook needs of the list for a staple that is gone. */

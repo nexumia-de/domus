@@ -1,6 +1,6 @@
 // #/dishes/<id> and #/classic/<id>: one dish, whatever its origin, drawn from one view model
-// (`src/dishes/shown.ts`). Top to bottom: the name with the favourite toggle, the original name
-// where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
+// (`src/dishes/shown.ts`). Top to bottom: the name in full (./dish-name.ts; the header has
+// it cut to two lines, with the favourite toggle), the original name where there is one, the quiet line (course, cuisine, meat, origin), the note; what the dish can do (an own dish: its
 // version, Edit and the rest; a shipped dish: Keep in my notebook); the characters; the portions
 // (kept in memory per dish, so the cook screen cooks them); the ingredient lines per component
 // and for the dish; for an own dish the role slots with Swap; today's learning point (the first
@@ -58,16 +58,20 @@ import { dishCooklangAction } from './cooklang-action';
 import { dishList } from './dish-list';
 import { favouriteToggle } from './favourite-toggle';
 import { cookedSection } from './dish-cooked';
+import { dishName } from './dish-name';
 import { keepButton } from './classics/finish';
 import { combinationRow, questionsBlock, whyBlock } from './classics/framework-blocks';
 import { pointBlock } from './classics/learning-point';
 import { nutritionDetails } from './classics/nutrition-block';
 import { pairingDetails } from './classics/pairing-block';
+import { pairingLinesOf } from '../pairing/goes-with';
 import { ingredientsBlock, methodBlock } from './classics/recipe';
 import { sourceDetails } from './classics/source-block';
+import { basedOnLine, variationBlock } from './classics/variation';
 import { insteadFor } from './classics/substitute-block';
 import { pageHead, type PageHead, type PageBack } from '../shell/page-head';
-import { backToList } from './list-return';
+import { dishesPaneBeside } from './dishes-pane';
+import { backToList, openedFrom } from './list-return';
 import { detailActions } from './detail-actions';
 import { courseLabel, cuisineLabel } from './dish-filter';
 import { likeSection } from './dish-like';
@@ -75,6 +79,7 @@ import { learnBlock } from './dish-learn';
 import { slotsSection } from './dish-slots';
 import { storeText } from './editor/store-text';
 import { handOverOffer } from './hand-over/offer';
+import { offeredClassic, offeredOwn } from './hand-over/offered-dish';
 import { rawBlock } from './raw-table';
 import { seasonLine } from './season-line';
 import { stepper } from './stepper';
@@ -109,10 +114,10 @@ interface DishPage {
   /** Under the name: the version and its actions, or Keep in my notebook. */
   head: (portions: () => number) => HTMLElement[];
   /**
-   * Right under the ingredients: the offer to put what the stock lacks on the shopping list (a
-   * shipped dish, ./hand-over/offer.ts).
+   * Right under the ingredients: the offer to put what the stock lacks on the shopping list
+   * (./hand-over/offer.ts).
    */
-  offer?: (portions: number, redraw: () => void) => HTMLElement[];
+  offer: (portions: number, redraw: () => void) => HTMLElement[];
   /** Under the ingredients: the slots of an own dish with Swap. */
   afterIngredients?: (dish: ShownDish, redraw: () => void) => HTMLElement[];
   /** Under the method: what goes in, all the way down, for an own dish. */
@@ -131,12 +136,13 @@ const dishPage = (page: DishPage): HTMLElement => {
   const lang = currentLang();
   const { back } = page;
   const favourite = favouriteToggle(page.favourite.origin, page.favourite.id);
-  // The name (and the name in the dish's own language) and the favourite star stand in the header.
+  // The name and the favourite star stand in the header, the name in full on the page's first line.
   const headOf = (title: string): PageHead => ({ title, back, actions: [favourite.button] });
   const setHead = pageHead(headOf(page.title));
   const quiet = el('p', 'muted dish-quiet');
   const original = el('p', 'muted dish-original');
-  card.append(quiet, original, favourite.status);
+  const name = dishName(page.title);
+  card.append(name.element, quiet, original, favourite.status);
   let portions = portionsOf(page.id, page.startPortions);
   card.append(...page.head(() => portions));
 
@@ -173,6 +179,7 @@ const dishPage = (page: DishPage): HTMLElement => {
     }
     const { dish } = shown;
     setHead(headOf(dish.name));
+    name.set(dish.name);
     // The name in the dish's own language, only where it differs from the one shown.
     const differs = dish.originalName !== undefined && dish.originalName !== dish.name;
     original.hidden = !differs;
@@ -205,7 +212,7 @@ const dishPage = (page: DishPage): HTMLElement => {
         dishEntries(),
       ),
       ingredientsBlock(dish.components, dish.slots, instead),
-      ...(page.offer?.(portions, draw) ?? []),
+      ...page.offer(portions, draw),
       ...(page.afterIngredients?.(dish, draw) ?? []),
       ...(point === undefined ? [] : [pointBlock(point, lang)]),
       ...(method === undefined ? [] : [method]),
@@ -219,11 +226,7 @@ const dishPage = (page: DishPage): HTMLElement => {
     );
     likeHost.replaceChildren(...(like === undefined ? [] : [like]));
     nutrition.draw(dish.nutrition);
-    pairing.draw(
-      [...dish.components.flatMap((c) => c.lines), ...dish.slots].flatMap((line) =>
-        line.ingredient === undefined ? [] : [{ ingredient: line.ingredient, name: line.name }],
-      ),
-    );
+    pairing.draw(pairingLinesOf([...dish.components.flatMap((c) => c.lines), ...dish.slots]));
     // "About this recipe": everything on where the dish comes from, closed, one tap down.
     const wasOpen = sourceHost.querySelector('details')?.open === true;
     const lead = [
@@ -300,13 +303,18 @@ export const stockOptions = {
 };
 
 /**
- * A shipped dish stands beside Cook's one list from 720 px, as an own dish stands beside the
- * Notebook's list; on a phone the list is hidden and the dish is its own screen.
+ * A shipped dish stands beside the list it was opened from, from 720 px: the one list of Dishes, or
+ * My dishes for a favourite opened there (an own dish always stands beside My dishes); on a phone
+ * the list is hidden and the dish is its own screen.
  */
-const besideCookList = (card: HTMLElement, id: string): HTMLElement => {
+const besideList = (card: HTMLElement, id: string): HTMLElement => {
   const screen = el('section', 'screen split has-detail classic-screen');
+  if (openedFrom() === 'dishes') {
+    screen.append(dishesPaneBeside(id, 'shipped'), card);
+    return screen;
+  }
   const pane = el('section', 'split-list cook-pane');
-  // Named like the Notebook's pane beside a dish: the frame's header holds the dish's name.
+  // Named like the pane of My dishes beside a dish: the frame's header holds the dish's name.
   pane.setAttribute('aria-label', strings.cook.listTitle);
   pane.append(
     dishList({
@@ -334,6 +342,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
   }
   const lang = currentLang();
   let refillKeep: () => void = () => undefined;
+  const variations = variationBlock(classic, () => portionsOf(classic.id), lang);
   const page = dishPage({
     id: classic.id,
     card,
@@ -357,13 +366,15 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       refillKeep = fill;
       return [box];
     },
-    offer: (portions, redraw) => handOverOffer(classic, portions, lang, redraw),
+    offer: (portions, redraw) => handOverOffer(offeredClassic(classic, portions), lang, redraw),
     cooked: cookedSection('shipped', classic.id),
     afterIngredients: (_dish, redraw) => {
       // A frame: why each part is there (docs/behaviour.md#what-a-frame-says), under the choice.
       const why = whyBlock(classic, lang, techniques());
       const choices = fillingChoices(classic, lang);
-      if (choices.length === 0) return why === undefined ? [] : [why];
+      const mine = el('section', 'variation-block');
+      mine.append(...variations());
+      if (choices.length === 0) return why === undefined ? [mine] : [mine, why];
       const box = el('section', 'filling-choices');
       box.append(el('h2', undefined, t.fillingHeading));
       const combinations = combinationRow(classic, lang, (k) => {
@@ -373,7 +384,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
       });
       if (combinations !== undefined) box.append(combinations);
       for (const choice of choices) {
-        // The label wraps the control; the select is the field (44 px high), as on Cook's filter.
+        // The label wraps the control; the select is the field (44 px high), as on the filter of Dishes.
         const label = el('label', 'filling-choice');
         const select = el('select', 'field');
         select.dataset['slot'] = String(choice.slotIndex);
@@ -395,7 +406,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
         label.append(el('span', 'field-label', roleLabel(choice.role)), select);
         box.append(label);
       }
-      return why === undefined ? [box] : [box, why];
+      return why === undefined ? [box, mine] : [box, mine, why];
     },
     afterMethod: () => {
       const questions = questionsBlock(classic, lang);
@@ -405,7 +416,7 @@ export const classicScreen = (id: string | undefined): HTMLElement => {
     likeKey: entryKey('shipped', classic.id),
     favourite: { origin: 'shipped', id: classic.id },
   });
-  return besideCookList(page, classic.id);
+  return besideList(page, classic.id);
 };
 
 export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
@@ -473,10 +484,17 @@ export const dishDetail = (nb: Notebook, dish: DishRecord): HTMLElement => {
     head: () => [
       ...(dish.note === undefined ? [] : [el('p', 'muted', dish.note)]),
       versionLines('dishes', dish),
+      ...basedOnLine(dish, currentLang()),
       ...(isHead ? [detailActions('dishes', dish.id, dish.name)] : []),
       dishCooklangAction(dish),
       versionSection('dishes', dish),
     ],
+    offer: (portions, draw) =>
+      handOverOffer(
+        offeredOwn(nb, dish, current().dish, portions, stockOptions.ready),
+        currentLang(),
+        draw,
+      ),
     afterIngredients: (view, draw) => {
       redraw = draw;
       const { dish: shown, swapped } = current();

@@ -49,7 +49,8 @@ export const renderScreen = (route: Route, param?: string, action?: Action): HTM
   if (action === 'random' && route === 'dishes') return randomDishScreen();
   if (action === 'import' && route === 'settings') return importScreen();
   if (route === 'cook' && action === 'with') return cookScreen(param);
-  if (route === 'cook' && action === 'now') return cookingNowScreen();
+  if (route === 'cook' && action === 'have') return cookingNowScreen('have');
+  if (route === 'cook' && action === 'now') return cookingNowScreen('cooking');
   if (route === 'stock' && action === 'add') return stockAddScreen();
   if (route === 'stock' && action === 'staples') return staplesScreen();
   if (route === 'stock' && action === 'edit') return stockEditScreen(param);

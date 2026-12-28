@@ -10,7 +10,9 @@ import {
   type IngredientTree,
   type UnitId,
 } from '@mixtura/engine';
+import { appLang } from '../../lang';
 import { strings } from '../../strings';
+import { decimal } from '../../written';
 import type { SpecLine } from '../browse/types';
 import { servingsFor, pourMl, type BatchTarget } from './batch-target';
 import { listNames } from './format';
@@ -42,8 +44,8 @@ export interface BatchVM {
 }
 
 const text = (value: number, unit: UnitId, system: DisplaySystem): string => {
-  const f = formatAmount({ value, unit }, { system, precision: 'batch' });
-  return f.ok ? f.value : `${value} ${unit}`;
+  const f = formatAmount({ value, unit }, { system, precision: 'batch', lang: appLang });
+  return f.ok ? f.value : `${decimal(String(value))} ${unit}`;
 };
 
 export function batchVM(
@@ -111,7 +113,9 @@ export function batchVM(
     else if (Math.abs(line.roundingError) >= 0.5) {
       const sign = line.roundingError > 0 ? '+' : '−';
       const unit = line.rounded.unit === 'g' ? 'g' : 'ml';
-      vm.note = strings.batch.rounded(`${sign}${Math.abs(line.roundingError).toFixed(1)} ${unit}`);
+      vm.note = strings.batch.rounded(
+        `${sign}${decimal(Math.abs(line.roundingError).toFixed(1))} ${unit}`,
+      );
     }
     return vm;
   });
@@ -158,9 +162,7 @@ export function batchVM(
     const gerund =
       (strings.balance.gerunds as Record<string, string | undefined>)[dilution.method] ??
       dilution.method;
-    notes.push(
-      strings.batch.dilutionBasis(gerund.toLowerCase(), Math.round(dilution.fraction * 100), basis),
-    );
+    notes.push(strings.batch.dilutionBasis(gerund, Math.round(dilution.fraction * 100), basis));
   }
   if (batch.servedSeparately.length) {
     notes.push(

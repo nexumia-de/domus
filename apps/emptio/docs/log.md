@@ -1,5 +1,27 @@
 # Log
 
+## 2026-12-22 (issue 218)
+
+- **Fix** (native interaction check, found with [issue 218](https://github.com/nexumia-de/domus/issues/218)): step 13 taps the pencil in the middle of a row, worked out from how far the list moved. It tapped at a fixed height, but the flicked list comes to rest a few px differently in each run (206 to 210 px seen), and at 206 and 208 px the tap missed the pencil: "the pencil opens the name" and "renaming keeps the list where it was scrolled to" failed. No change to the app.
+
+## 2026-12-22 (issue 207)
+
+- **Fix** ([copy](../../../docs/design.md#copy)): the 28 single-sentence texts of `strings.ts` and `strings-de.ts` end without a period, on the web and natively ("Nothing on the list"). The line on the entry screen that says why something is on the list parts its reasons with a dot ("Added by hand on 24 Nov 2026 · Bought today"), worded once for both apps by the new `whyText` (`src/list/origin.ts`). Tests: `packages/linux/test/strings.test.ts` › "nor does one of the web app …" (fails on dc60a125), `packages/app/test/origin.test.ts` › "several reasons …". Older screenshots still show the periods.
+
+## 2026-12-22 (issue 191)
+
+- **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
+
+## 2026-12-22 (issue 192)
+
+- **Update** (native app, issue 192): toast, main menu, About dialog, style row and join group come from `@nexumia-de/gjs`; the app's copies are gone. The app core no longer exports `THEMES` and `themeOf`, which only the native app took from it. A toast stays 5 s, one with Undo 8 s (was 4 s and 10 s), as in the web app.
+
+## 2026-12-22 (issue 163)
+
+- **Creation** ([issue 163](https://github.com/nexumia-de/domus/issues/163), [behaviour](behaviour.md#recognised-words), [data model](data-model.md#category), [rule 4](../../../packages/list/docs/rules.md#words-of-the-household)): **Recognised words**, on the web and natively. The household says which words mean which category; its words go before the built-in ones and before what an earlier entry of that name had. They are the new field `words` of a category's record, so they sync with the space. The rule is the list package's, so KitchenOwl's items and Culina's hand-over follow it too. Tests: `test/words.test.ts`, two in `test/app.test.ts`, one in `test/kitchenowl.test.ts`, `e2e/words-scenario.mjs`, step 14 of `interact.mjs`. The e2e Tab check now counts the headings of folded groups (`summary`) too. Screenshots `screenshots/web-words-360x720-light.png`, `web-words-360x720-dark-de.png`, `native-words-360x720-light.png`, `native-new-word-360x720-light.png`, and the Categories pages again (web and native). Not verified: a phone, a screen reader, the German texts by a native speaker.
+- **Fix** (review of [#209](https://github.com/nexumia-de/domus/pull/209)): the new CSS had cut `.category-name .tag` in two, so the word form had no margin and the Hidden tag in Categories lost its override; a rename or hide of a category that had lost a word to another (two devices offline) took the word back; a word in a record that is no category counted but was listed nowhere (now under Other); Undo of a removal took a word back from a category another device gave it meanwhile; natively a second tap on Add wrote twice and closed Recognised words too. Tests: three in `test/words.test.ts` (they fail on 152dc0a9).
+- **Fix** ([issue 202](https://github.com/nexumia-de/domus/issues/202), native app): Categories did not open at all under libadwaita 1.5, which the app says it supports: `Adw.ButtonRow` is from 1.6 (the Flatpak's runtime has it). The row that adds a category is an `AdwActionRow` with a plus now. That was the cause of the 10 failing checks of `interact.mjs` on 2743a642: they typed into the list page. With the row, and the coordinates read again (the new first row moves the list down), all of them pass under libadwaita 1.5.
+
 ## 2026-12-17 (issue 188)
 
 - **Fix** (issue 188, native app): `dim-label` is `dimmed` (libadwaita 1.7) on the entry page and for bought entries in the list.

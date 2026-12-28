@@ -157,7 +157,10 @@ display, toast or banner of its own.
   app adds its own sections (its data, export and erase).
 - **A toast leaves room**: the page keeps space under its last row while
   a toast shows, so it covers nothing. The frame's toaster sets
-  `--toast-space`; what scrolls adds it to its bottom padding.
+  `--toast-space`; what scrolls adds it to its bottom padding. In a
+  native app `createToasts` of `packages/gjs` puts the toast above the
+  bottom bar of the shown page, and what scrolls has the class
+  `TOAST_ROOM`.
 - **The sync icon "on this device only"** is a screen with a slash (not
   shared), never a phone; from 720 px the words "On this device only"
   stand beside it. Its toast offers **Set up sync** (Household's Connect
@@ -197,9 +200,19 @@ display, toast or banner of its own.
 - English is canonical, German is complete. A thing that several apps
   show has one English and one German word, listed under
   [words](#words); the German terms of the kitchen are
-  [Culina's table](../apps/culina/docs/design.md#german).
+  [Culina's table](../apps/culina/docs/design.md#german), those of the bar
+  [Mixtura's](../apps/mixtura/docs/ui-strings.md#german).
 - **The same choice has the same words in every app.** The theme: Follow
   device / Light / Dark (German: Wie das Gerät / Hell / Dunkel).
+- **A period stands between sentences.** One sentence that stands alone
+  (a title, a hint, a row, a banner, a toast) ends without one in every
+  native app (the toolkit's rule P8), in Emptio on the web, whose strings
+  its native app shows, and in the shared Report a Problem dialog.
+  Culina, Mixtura and Household keep the period on the web, where such
+  texts stand beside each other in paragraphs; Culina's native app takes
+  it off where it draws a text, all but the steps of a recipe
+  ([#207](https://github.com/nexumia-de/domus/issues/207)). The check is
+  [`trailingPeriods`](../packages/gjs/docs/platform.md).
 - Capitalisation is an [open question](#questions-for-the-owner).
 
 # Words

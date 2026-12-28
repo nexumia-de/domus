@@ -10,10 +10,11 @@ import {
   isEntryValue,
   newEntryCategory,
   valueFor,
+  type CategoryWords,
   type Entry,
 } from '@nexumia-de/list';
 import { localChange } from '@nexumia-de/hospes';
-import type { ListDeps } from '../list/actions';
+import { wordsOf, type ListDeps } from '../list/actions';
 import {
   KitchenowlError,
   createKitchenowlClient,
@@ -36,13 +37,18 @@ export type BridgeResult =
 const failureOf = (error: unknown): KitchenowlFailure =>
   error instanceof KitchenowlError ? error.failure : 'refused';
 
-function applyStep(step: EntryStep, entries: Entry[], now: string): Entry | null {
+function applyStep(
+  step: EntryStep,
+  entries: Entry[],
+  words: readonly CategoryWords[],
+  now: string,
+): Entry | null {
   const entry = entries.find((e) => e.id === step.id);
   if (step.kind === 'import') {
     return {
       id: step.id,
       name: step.name,
-      categoryId: newEntryCategory({ name: step.name, earlier: entries }),
+      categoryId: newEntryCategory({ name: step.name, earlier: entries, words }),
       priority: DEFAULT_PRIORITY,
       ...(step.amount.trim() === '' ? {} : { amount: step.amount.trim() }),
       addedAt: now,
@@ -62,6 +68,7 @@ function applyStep(step: EntryStep, entries: Entry[], now: string): Entry | null
 async function writeEntries(deps: ListDeps, spaceId: string, steps: EntryStep[]): Promise<boolean> {
   if (steps.length === 0) return false;
   let changed = false;
+  const words = await wordsOf(deps, spaceId);
   await localChange(deps.store, spaceId, LIST, deps.now, (records) => {
     const entries = entriesOf(records);
     const keys = new Set(records.map((r) => r.key));
@@ -70,7 +77,7 @@ async function writeEntries(deps: ListDeps, spaceId: string, steps: EntryStep[])
     for (const step of steps) {
       // An imported id that exists in any form was made by another device, or removed since.
       if (step.kind === 'import' && keys.has(step.id)) continue;
-      const next = applyStep(step, entries, now);
+      const next = applyStep(step, entries, words, now);
       if (next === null) continue;
       const stored = records.find((r) => r.key === next.id && r.deleted !== true)?.value;
       if (step.kind !== 'import' && !isEntryValue(stored)) continue;

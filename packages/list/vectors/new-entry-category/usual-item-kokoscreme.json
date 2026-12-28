@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Coconut cream stands with the coconut milk, not with the creams of the bathroom it ends like",
+  "input": {
+    "name": "Kokoscreme",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "pantry"
+  }
+}

@@ -27,6 +27,8 @@
   "exports": {
     "./core": "./src/core.ts",
     "./make-classics.mjs": "./make-classics.mjs",
-    "./catalogue.json": "./data/ingredient-catalogue.json"
+    "./catalogue.json": "./data/ingredient-catalogue.json",
+    "./flavour-pairings.json": "./data/flavour-pairings.json",
+    "./flavour-links.json": "./data/flavour-links.json"
   }
 }

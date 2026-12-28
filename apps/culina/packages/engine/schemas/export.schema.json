@@ -14,7 +14,7 @@
       "const": "culina-export"
     },
     "formatVersion": {
-      "const": 6
+      "const": 7
     },
     "seedVersion": {
       "description": "Version of the seed data the exported ids refer to.",

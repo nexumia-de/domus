@@ -18,8 +18,8 @@ const NAMES = {
 const HEADINGS = {
   start: 'Today',
   ratios: 'Ratios',
-  components: 'Components',
-  dishes: 'Dishes',
+  components: 'Mine',
+  dishes: 'Mine',
   cook: 'Today',
   settings: 'Settings',
   classics: 'Dishes',
@@ -145,11 +145,11 @@ const shellAt = async (browser, origin, width, height) => {
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Mine' }).waitFor();
   const focused = await page.evaluate(
     () => document.activeElement.tagName + ':' + document.activeElement.textContent,
   );
-  check(focused === 'H1:Components', `${width}px: after keyboard navigation the heading has focus`);
+  check(focused === 'H1:Mine', `${width}px: after keyboard navigation the heading has focus`);
   await page.goBack();
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
   check(true, `${width}px: browser back returns to Ratios (one back stack)`);
@@ -237,7 +237,7 @@ const offline = async (browser, origin, label) => {
   await page.reload();
   await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
   await page.getByRole('navigation').getByRole('link', { name: 'Mine' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Mine' }).waitFor();
   await page.getByRole('link', { name: 'Dishes', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Dishes' }).waitFor();
   await page.goto(new URL('#/settings', page.url()).href);

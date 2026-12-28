@@ -10,13 +10,15 @@ dependency, no domain rules.
 
 ## Use
 
-The package is not on a registry. Install it from a version tag; its
-`prepare` script builds it:
+The package is not on a registry and has no version tags. The parts of
+this repository name its version and get it from the npm workspace; its
+`prepare` script builds it on `npm ci`
+([how](docs/development.md#how-the-apps-use-it)):
 
 ```json
 {
   "dependencies": {
-    "@nexumia-de/materia": "github:nexumia-de/materia#v0.1.0"
+    "@nexumia-de/materia": "0.3.0"
   }
 }
 ```

@@ -9,7 +9,8 @@ import { ingredientFormSheet } from '../../components/ingredient-form-sheet';
 import { replace } from '../../navigation';
 import { type ScreenContext } from '../../screen';
 import { changeStock, stockState, withPresent } from '../../stock/state';
-import { newUserId, StoreError } from '../../store';
+import { newUserId } from '../../store';
+import { reasonOf } from '../../error-text';
 import { strings } from '../../strings';
 import { say } from '../../shell/frame';
 import { refreshBrowse } from '../browse/load';
@@ -73,7 +74,7 @@ async function save(context: ScreenContext, model: BrowseModel): Promise<void> {
   try {
     await local.ingredients.put(record);
   } catch (error) {
-    state = { ...open, saving: false, error: t.saveFailed((error as Error).message) };
+    state = { ...open, saving: false, error: t.saveFailed(reasonOf(error)) };
     return redraw(context);
   }
   await refreshBrowse(context.store, context.data.catalog());
@@ -88,8 +89,7 @@ async function save(context: ScreenContext, model: BrowseModel): Promise<void> {
       .delete(record.id)
       .then(() => refreshBrowse(context.store, context.data.catalog()))
       .catch((error: unknown) => {
-        const reason = error instanceof StoreError ? error.message : (error as Error).message;
-        say(t.saveFailed(reason));
+        say(t.saveFailed(reasonOf(error)));
       });
   });
 }

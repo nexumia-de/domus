@@ -2,10 +2,13 @@
 import { readFileSync } from 'node:fs';
 
 /** [r, g, b] of the viewport pixel, by decoding a screenshot in the page. */
-export async function pixelAt(s, x, y) {
+export const pixelAt = async (s, x, y) => (await pixelsAt(s, [[x, y]]))[0];
+
+/** The same for several pixels [x, y], all from one screenshot. */
+export async function pixelsAt(s, points) {
   const png = await s.page.screenshot();
   return s.page.evaluate(
-    async ([data, x, y]) => {
+    async ([data, points]) => {
       const img = new Image();
       img.src = `data:image/png;base64,${data}`;
       await img.decode();
@@ -14,9 +17,9 @@ export async function pixelAt(s, x, y) {
       c.height = img.height;
       const g = c.getContext('2d');
       g.drawImage(img, 0, 0);
-      return [...g.getImageData(x, y, 1, 1).data];
+      return points.map(([x, y]) => [...g.getImageData(x, y, 1, 1).data]);
     },
-    [png.toString('base64'), x, y],
+    [png.toString('base64'), points],
   );
 }
 

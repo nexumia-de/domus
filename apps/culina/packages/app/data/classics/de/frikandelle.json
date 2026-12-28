@@ -205,15 +205,15 @@
         {
           "text": {
             "en": "Mix in the eggs, the salt, the mace, the crumbs and the cold water.",
-            "de": "Eier, Salz, Muskatblüte, Brösel und das kalte Wasser untermischen."
+            "de": "Eier, Salz, Macis, Semmelbrösel und das kalte Wasser untermischen."
           },
           "action": "mix",
           "uses": ["egg", "salt", "mace", "crumbs", "water"]
         },
         {
           "text": {
-            "en": "Shape the mass into a round loaf, smooth it with a wet hand and sprinkle it with crushed rusk.",
-            "de": "Die Masse zu einem runden Laib formen, mit der nassen Hand glatt machen und mit gestoßenem Zwieback bestreuen."
+            "en": "Shape the mass into a round loaf, smooth it with a wet hand and sprinkle it with breadcrumbs.",
+            "de": "Die Masse zu einem runden Laib formen, mit der nassen Hand glatt machen und mit Semmelbröseln bestreuen."
           },
           "action": "shape",
           "uses": ["coating"]

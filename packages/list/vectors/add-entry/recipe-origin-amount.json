@@ -1,0 +1,81 @@
+{
+  "kind": "add-entry",
+  "title": "A recipe origin keeps the amount its recipe asked for: two lines of one dish join theirs, another dish on the same entry keeps its own",
+  "input": {
+    "entries": [
+      {
+        "id": "e1",
+        "name": "Flour",
+        "ingredientId": "fdc-169761",
+        "categoryId": "baking",
+        "priority": "soon",
+        "amount": "200 g",
+        "addedAt": "2026-12-24T08:00:00Z",
+        "origins": [
+          {
+            "kind": "recipe",
+            "app": "culina",
+            "title": "Shortbread",
+            "dish": "shipped:a",
+            "amount": "200 g"
+          }
+        ]
+      }
+    ],
+    "add": {
+      "id": "e2",
+      "name": "Flour",
+      "ingredientId": "fdc-169761",
+      "categoryId": "baking",
+      "priority": "soon",
+      "amount": "2 tbsp",
+      "addedAt": "2026-12-24T09:00:00Z",
+      "origins": [
+        {
+          "kind": "recipe",
+          "app": "culina",
+          "title": "Shortbread",
+          "dish": "shipped:a",
+          "amount": "2 tbsp"
+        },
+        {
+          "kind": "recipe",
+          "app": "culina",
+          "title": "Bread",
+          "dish": "shipped:b",
+          "amount": "2 tbsp"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "joinedWith": "e1",
+    "entries": [
+      {
+        "id": "e1",
+        "name": "Flour",
+        "ingredientId": "fdc-169761",
+        "categoryId": "baking",
+        "priority": "soon",
+        "amount": "200 g + 2 tbsp",
+        "addedAt": "2026-12-24T08:00:00Z",
+        "origins": [
+          {
+            "kind": "recipe",
+            "app": "culina",
+            "title": "Shortbread",
+            "dish": "shipped:a",
+            "amount": "200 g + 2 tbsp"
+          },
+          {
+            "kind": "recipe",
+            "app": "culina",
+            "title": "Bread",
+            "dish": "shipped:b",
+            "amount": "2 tbsp"
+          }
+        ]
+      }
+    ]
+  }
+}

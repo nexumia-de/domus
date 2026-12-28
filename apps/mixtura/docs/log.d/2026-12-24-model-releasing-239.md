@@ -1,0 +1,1 @@
+- **Update** ([issue 239](https://github.com/nexumia-de/domus/issues/239)): [stock sync](../decisions/stock-sync.md) says at the top that materia has no version tags since 2026-11-19, so "The owner tags" in its order of work is history; [engine](../engine.md) says the engine uses materia from this repository.

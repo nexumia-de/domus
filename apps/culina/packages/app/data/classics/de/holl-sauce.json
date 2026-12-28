@@ -142,7 +142,7 @@
         {
           "text": {
             "en": "Add half water and half white wine, the mace and the sugar.",
-            "de": "Halb Wasser, halb weißen Wein, dazu Muskatblüte und Zucker geben."
+            "de": "Halb Wasser, halb weißen Wein, dazu Macis und Zucker geben."
           },
           "action": "add",
           "uses": ["water", "wine", "mace", "sugar"]

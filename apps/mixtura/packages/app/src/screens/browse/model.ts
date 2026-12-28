@@ -16,7 +16,8 @@ import {
   type IngredientTree,
   type PreparedSpec,
 } from '@mixtura/engine';
-import { normalise } from './normalise';
+import { namesOf } from './english-name';
+import { searchText } from './search';
 import { preparedLookup } from './prepared';
 import type { Ingredient, SpecData, Template } from './types';
 
@@ -38,7 +39,7 @@ export interface ModelInput {
 export interface Drink {
   spec: SpecData;
   origin: 'seed' | 'user';
-  /** Normalised name, ingredient names and tags, for search. */
+  /** Name, ingredient names (in both languages) and tags as `searchText`, for search. */
   search: string;
 }
 
@@ -109,6 +110,17 @@ export function newestVersions<T extends { spec: SpecData }>(all: readonly T[]):
   return newestOfEach(all).filter((e) => e.spec.status !== 'retired');
 }
 
+/**
+ * A built-in drink without the status its record carries: the seed says
+ * `draft` for every drink because the schema wants a status, but a status is
+ * what a person gives a drink of their own. The record itself is not changed.
+ */
+function withoutStatus(spec: SpecData): SpecData {
+  const read = { ...spec };
+  delete read.status;
+  return read;
+}
+
 /** The family a base ingredient belongs to: its ancestor just below the root category. */
 export function familyOf(tree: IngredientTree, id: string): string {
   const chain = [id, ...(ancestors(tree, id) ?? [])];
@@ -131,7 +143,11 @@ export function buildModel(input: ModelInput): ModelResult {
   const tree = built.tree;
   const ingredientName = (id: string): string | undefined => getIngredient(tree, id)?.name;
 
-  const specById = new Map(input.specs.map((s) => [s.value.id, s.value]));
+  const specs = input.specs.map(({ value, origin }) => ({
+    value: origin === 'seed' ? withoutStatus(value) : value,
+    origin,
+  }));
+  const specById = new Map(specs.map((s) => [s.value.id, s.value]));
   const preparedLineages = new Set(
     input.ingredients.flatMap((i) => {
       const spec = i.prepared ? specById.get(i.prepared.specId) : undefined;
@@ -140,22 +156,20 @@ export function buildModel(input: ModelInput): ModelResult {
   );
   const preparedSpecs = preparedLookup(tree, input.ingredients, specById);
   const byLineageId = new Map<string, SpecData[]>();
-  for (const { value } of input.specs) {
+  for (const { value } of specs) {
     const list = byLineageId.get(value.lineageId) ?? [];
     list.push(value);
     byLineageId.set(value.lineageId, list);
   }
   for (const list of byLineageId.values()) list.sort((a, b) => a.version - b.version);
-  const familySpecs: FamilySpec[] = input.specs.map(({ value }) => ({
+  const familySpecs: FamilySpec[] = specs.map(({ value }) => ({
     id: value.id,
     lineageId: value.lineageId,
     version: value.version,
     ...(value.parentId !== undefined && { parentId: value.parentId }),
     ...(value.createdAt !== undefined && { createdAt: value.createdAt }),
   }));
-  const everyDrink: Drink[] = newestOfEach(
-    input.specs.map((s) => ({ spec: s.value, origin: s.origin })),
-  )
+  const everyDrink: Drink[] = newestOfEach(specs.map((s) => ({ spec: s.value, origin: s.origin })))
     .map(({ spec, origin }) => {
       const words = [spec.name, ...(spec.tags ?? [])];
       for (const line of spec.lines) {
@@ -163,11 +177,10 @@ export function buildModel(input: ModelInput): ModelResult {
           line.ingredientId,
           ...(line.substitutes ?? []).map((s) => s.ingredientId),
         ]) {
-          const name = ingredientName(id);
-          if (name) words.push(name);
+          words.push(...namesOf(getIngredient(tree, id)));
         }
       }
-      return { spec, origin, search: normalise(words.join(' | ')) };
+      return { spec, origin, search: searchText(words.join(' | ')) };
     })
     .sort((a, b) => byName(a.spec, b.spec));
   // The recipe of a prepared ingredient opens by its address but is not a drink in the list.

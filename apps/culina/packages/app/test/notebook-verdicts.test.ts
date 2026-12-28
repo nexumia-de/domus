@@ -147,7 +147,7 @@ describe('the export file of format 6', () => {
     await giveVerdict('shipped', SHIPPED, 'good', 'less salt');
     await giveVerdict('own', OWN, 'okay');
     const text = await exportText();
-    expect(JSON.parse(text)).toMatchObject({ formatVersion: 6 });
+    expect(JSON.parse(text)).toMatchObject({ formatVersion: 7 });
     await startWithStock({ examples: false });
     expect(verdictOf('shipped', SHIPPED)).toBeUndefined();
     const content = read(text);

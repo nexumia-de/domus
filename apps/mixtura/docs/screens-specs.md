@@ -362,7 +362,8 @@ value as `lines[].topMl`.
 Versions and status (Draft, On menu, Retired) belong to the user's own
 specs. A built-in (seed) drink has neither on screen: its spec screen
 shows the tag **Built-in** instead of "Version 1" and "Draft", and the
-Versions screen is offered only for the user's own drinks; Edit copies
+Versions screen is offered only for the user's own drinks (opened by its
+address, a built-in drink's version shows no status either); Edit copies
 it into the user's drinks as version 1 ([#77](https://github.com/nexumia-de/mixtura/issues/77)).
 
 Built by [#26](https://github.com/nexumia-de/mixtura/issues/26). URL
@@ -432,7 +433,8 @@ What differs from the issue and the text above, and why:
   it is not a new version. A save that changes the content carries the status
   and the log forward. The drinks list gains a **Status** filter
   (`?status=draft|on-menu|retired`); retired drinks are hidden unless the
-  filter asks for them, and stay out of "makeable". Part of
+  filter asks for them, and stay out of "makeable". Built-in drinks have no
+  status and are under none of the three. Part of
   [#75](https://github.com/nexumia-de/mixtura/issues/75); the rest of it stays open.
 - **Routes** are `#/drinks/<id>/versions` (`?pick=1,3` the chosen versions,
   `?a=1&b=3` the diff) and `#/drinks/<id>/v/<n>`, not `/history`.

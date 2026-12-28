@@ -59,14 +59,14 @@ keeps drink rules apart from the general model, in two files that
 | `src/drink.ts` | Drink-specific: the drink ingredient (ABV, sugar, acid, drink roles) and its inherited properties, prepared-ingredient figures, balance figures, dilution, matching and variants of drink templates, comparing drink versions, usual-range check, the six root templates, batching with water |
 
 Since 2026-11-18 the general model, except amounts and the export
-exchange, is not in this repository: `model.ts` re-exports it from
-[materia](../../../packages/model), the package shared with Culina, which the engine installs from an
-exact git tag ([shared model](shared-model.md#extraction-order),
+exchange, is not in the engine: `model.ts` re-exports it from
+[materia](../../../packages/model), the package shared with Culina, which the engine uses from this
+repository ([shared model](shared-model.md#extraction-order),
 [decision](decisions/shared-model.md)). `drink.ts` and the drink folders
 import the generic functions from `@nexumia-de/materia` and pass the
 drink lists. The build bundles materia into `dist/engine.mjs`, so the
 app sees one engine as before. A bug in a general function is fixed in
-materia, followed by a new tag and a bump here.
+materia, in the same commit as what it changes here.
 
 # API
 
@@ -119,6 +119,7 @@ others return result objects as documented in their module files
 | `toBase` | `(amount: Amount, overrides?: UnitOverrides): Result<{ value: number; kind: "mass" \| "volume"; }>` | The amount in the base unit of its kind: ml for volume, g for mass. |
 | `toGrams` | `(amount: Amount, overrides?: UnitOverrides): Result<number>` | The mass of an amount. |
 | `toMl` | `(amount: Amount, overrides?: UnitOverrides): Result<number>` | The volume of an amount. |
+| `unitText` | `(unit: UnitId, value: number, lang?: AmountLang): string` | The word or symbol a unit is shown with. |
 | `unitValue` | `(id: UnitId, overrides?: UnitOverrides): number \| null` | The size of one unit. |
 | `unlockRanking` | `(index: StockIndex, stock: readonly StockEntry[], options?: StockOptions): UnlockResult` | Ranks the ingredients not in stock by the specs each would make makeable on its own. |
 | `addDays` | `(text: string, days: number): string \| undefined` | The calendar date `days` after a `YYYY-MM-DD` date; undefined for an invalid date or a non-integer count. |

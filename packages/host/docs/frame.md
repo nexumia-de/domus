@@ -38,12 +38,56 @@ pieces that were the same in every app.
 - `householdHref(spaceId?, page?)` (main entry): `../`, a space
   `../#/spaces/<id>`, or its Connect a storage `…/connect`, the routes
   of Household one folder above every app.
-- The title wraps to at most four lines and then ends in an ellipsis
+- The title wraps to at most four lines (five with hyphens, see below; two in Culina, whose dish page has the name in full) and then ends in an ellipsis
   (`-webkit-line-clamp: 4`), in every app: a long title stays whole at
   the large text sizes (WCAG 1.4.4, 1.4.10) without a tall header (two and three lines cut "Daiquiri: versions" at 320 px and 200 % text, where the title column is 148 px wide and needs four, found by Mixtura's `e2e/reflow.mjs`). Mixtura's own
   override (unlimited wrapping) is gone.
+- No word of the title is broken without a hyphen
+  ([issue 152](https://github.com/nexumia-de/domus/issues/152): "Einstellunge/n"
+  in Emptio at 320 px). `src/frame/title-fit.ts` measures the title when it
+  is shown and when its width or the text size changes. A title whose words
+  fit is left alone. Otherwise the heading gets `data-wrap="hyphens"`
+  (`hyphens: auto`, by the page's `lang`, and a fifth line: hyphens leave
+  lines shorter, and with four they cut off "Daiquiri: Versionen" at 320 px and
+  200 % text), a no-break space wraps like any other, and while a word is
+  still too wide the longest words get soft hyphens where a syllable starts
+  (`softHyphens`): Chromium leaves a capitalised English word whole
+  ("Mayonnaise") and no dictionary has "Humuhumunukunukuapua'a". These places
+  are not always the ones of a dictionary ("Eins-tel-lun-gen").
+  Only when even a syllable is wider than the line, `data-wrap="anywhere"`
+  breaks at any letter (short words at 320 px and more than 200 % text, or in
+  Culina's 104 px at 200 %). At 200 % text a long title can still end in an
+  ellipsis: fewer of the shipped titles than with four lines broken at any
+  letter, but a few that those held (such as "Griechischer Bauernsalat" in
+  DejaVu Sans) now need a sixth line.
+  The text of the `h1` then holds soft hyphens (U+00AD).
+  [Before and after](screenshots/title-hyphens-320-de.png) in Emptio (title
+  drawn a quarter larger, for a wider system font), Culina and Mixtura.
+  **Test:**
+  `test/title-fit.test.ts` (the places); `testing/title.mjs`
+  (`titleFault`), at 320 px in English and German in Emptio's
+  `e2e/title-scenario.mjs`, Culina's `e2e/title-words.mjs`, Mixtura's
+  `e2e/reflow.mjs` and Household's `narrow` in `e2e/scenario.mjs`. Not
+  checked: a real phone, Firefox, Safari, a screen reader.
+- `pressHold(screen)`: `run(redraw)` redraws now or, while a finger or a
+  mouse button is down on `screen`, once the press has ended and its click
+  is through ([issue 255](https://github.com/nexumia-de/domus/issues/255),
+  [issue 286](https://github.com/nexumia-de/domus/issues/286)). A button
+  replaced between press and release gets no click. The hold ends just
+  before the handlers of the click, so what a tap does redraws at once;
+  what waited follows after the event. It also ends when the finger
+  scrolls or has dragged something (with a mouse: an element that captured
+  the pointer), and 0.3 s after a release without a
+  click. A press on a `select` holds nothing: its list may swallow the
+  release. Culina's "What I have" and "Cooking now" send only late answers
+  through it, Mixtura every redraw (its page is drawn as a whole).
+  **Test:** `test/press-hold.test.ts`; in Chromium, with the mouse and a
+  touch, Culina's `e2e/tap-during-answer.mjs` and Mixtura's
+  `e2e/late-answer.mjs`. Not checked: a real phone, Firefox, Safari, a
+  `select` outside headless Chromium.
 - `createToaster()`: one toast at a time, in the colours of the theme,
-  gone after 5 s (8 s when it has an action), with an optional Undo.
+  gone after 5 s (8 s when it has an action; `TOAST_MS` of the main entry,
+  which the native apps' toasts read too), with an optional Undo.
   The same in every app. It stays while focus is in it and the time
   starts again afterwards (WCAG 2.2.1: a keyboard user on Undo is not
   cut off; 8 s is the time for a hand to reach Undo, where Emptio's
@@ -85,7 +129,11 @@ pieces that were the same in every app.
   has two) and the theme of every settings page, with the shared words
   `displayEn` / `displayDe` (Follow device / Light / Dark, Wie das Gerät
   / Hell / Dunkel). The app keeps and applies a value in `pick`, which
-  says whether it was kept; when not, a line says so.
+  says whether it was kept; when not, a line says so. Which language a
+  choice means is `resolveLang(choice, navigator.languages)` of the main
+  entry (`src/lang.ts`): German when chosen or when the device's first
+  language is German, else English; `parseLangChoice` reads a stored
+  value.
 - `openReportDialog({ texts, appName, app, version })`: the Report a
   Problem dialog of the web apps, a modal `<dialog>` with its own
   stylesheet `@nexumia-de/hospes/report-dialog.css`; the token is kept by
@@ -109,7 +157,8 @@ positioned container at the lower edge of its content.
 ## Tested
 
 `test/frame.test.ts` pins `syncDisplay` and `worstStatus`;
-`test/display-texts.test.ts` the words of the theme and the language. The DOM is checked in the apps'
+`test/display-texts.test.ts` the words of the theme and the language;
+`test/lang.test.ts` which language a choice means. The DOM is checked in the apps'
 browser checks (Emptio's: header per page, sync icon, banner with Retry,
 toast in both colour schemes with Undo and its timing; the segmented
 theme and language in Emptio's, Culina's and Household's; the bar and

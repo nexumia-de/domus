@@ -18,7 +18,7 @@ export function failedStatus(reason: string): HTMLElement {
     { class: 'status' },
     h('h2', {}, strings.browse.loadFailedTitle),
     h('p', {}, strings.browse.loadFailedText),
-    h('p', { class: 'note' }, reason),
+    h('p', { class: 'note' }, strings.browse.loadDetail(reason)),
   );
 }
 

@@ -2,8 +2,15 @@
 // allow; the search and the two buttons are in a bottom bar within reach of the thumb.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import { statusText } from '@nexumia-de/hospes';
-import { hasStock, normalise, type Availability, type Drink } from '@mixtura/app/core';
+import {
+  hasStock,
+  matchesSearch,
+  orderDrinks,
+  type Availability,
+  type Drink,
+} from '@mixtura/app/core';
 import { bottlesPage } from './bottles-page';
 import { joinNames } from '../strings';
 import { clear, type Page, type Ui } from './context';
@@ -33,6 +40,7 @@ export function drinksPage(ui: Ui, menu: any): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   const scrolled = new Gtk.ScrolledWindow({
     hscrollbar_policy: Gtk.PolicyType.NEVER,
@@ -219,10 +227,13 @@ export function drinksPage(ui: Ui, menu: any): Page {
     const derived = state.derived;
     const states = derived?.states;
     const atHand = hasStock(model, state.records);
-    const words = normalise(query).split(' ').filter(Boolean);
-    const found = model.drinks.filter((d) => words.every((w) => d.search.includes(w)));
+    const found = orderDrinks(
+      model,
+      model.drinks.filter((d) => matchesSearch(d, query)),
+      query,
+    );
 
-    let groups: { heading: string; drinks: Drink[] }[];
+    let groups: { heading: string; drinks: readonly Drink[] }[];
     if (only.get_active()) {
       const of = (kind: Availability['kind']): Drink[] =>
         found.filter((d) => states?.get(d.spec.id)?.kind === kind);

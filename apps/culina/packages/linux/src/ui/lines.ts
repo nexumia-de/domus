@@ -6,6 +6,8 @@
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import type { LineView } from '@culina/app/core';
+import { amountLines } from '../amount-lines';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 import type { Ui } from './context';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -27,13 +29,13 @@ export function lineList(
       line.optional ? ui.s.classics.optional : undefined,
       line.settled ? ui.s.classics.settledMark : undefined,
     ].filter((note): note is string => note !== undefined);
-    if (notes.length > 0) row.set_subtitle(notes.join(' · '));
+    if (notes.length > 0) row.set_subtitle(notes.map(withoutPeriod).join(' · '));
     // A line without an amount keeps an empty cell, so every name stands in one column.
     const label = new Gtk.Label({
-      label: line.amount ?? line.amountWord ?? '',
-      wrap: true,
+      // A label that wraps by itself may get less than its natural width, row by row, and its name
+      // then stood out of the column (issue 174). With its own line breaks it is never narrower.
+      label: amountLines(line.amount ?? line.amountWord ?? '').join('\n'),
       width_chars: 8,
-      max_width_chars: 16,
       xalign: 0,
       valign: Gtk.Align.CENTER,
       use_markup: false,

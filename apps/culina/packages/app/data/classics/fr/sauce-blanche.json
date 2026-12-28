@@ -105,8 +105,8 @@
             "original": "3 décilitres d'eau chaude"
           },
           "note": {
-            "en": "Hot. 250 ml go in first; the remaining 50 ml are kept back to thin the sauce if needed.",
-            "de": "Heiß. Zuerst kommen 250 ml hinein; die übrigen 50 ml bleiben zurück, um die Sauce bei Bedarf zu verdünnen."
+            "en": "Hot. Most of it goes in first; about a sixth is kept back to thin the sauce if needed.",
+            "de": "Heiß. Zuerst kommt das meiste hinein; etwa ein Sechstel bleibt zurück, um die Sauce bei Bedarf zu verdünnen."
           }
         },
         {
@@ -133,8 +133,8 @@
       "steps": [
         {
           "text": {
-            "en": "In a saucepan of 1 litre, work the 30 g of butter and the flour into a paste.",
-            "de": "In einer Kasserolle mit 1 Liter Inhalt die 30 g Butter und das Mehl zu einer Paste verarbeiten."
+            "en": "In a small saucepan, work the first measure of butter and the flour into a paste.",
+            "de": "In einer kleinen Kasserolle die erste Buttermenge und das Mehl zu einer Paste verarbeiten."
           },
           "action": "mix",
           "uses": ["butter-paste", "flour"],
@@ -153,8 +153,8 @@
         },
         {
           "text": {
-            "en": "Pour in 250 ml of the hot water.",
-            "de": "250 ml des heißen Wassers zugießen."
+            "en": "Pour in the hot water, but keep about a sixth of it back.",
+            "de": "Das heiße Wasser zugießen, aber etwa ein Sechstel davon zurückbehalten."
           },
           "action": "pour",
           "uses": ["water"]
@@ -176,16 +176,16 @@
         },
         {
           "text": {
-            "en": "Add the 60 g of butter in pieces, take the pan off the heat and stir until the butter has melted completely.",
-            "de": "Die 60 g Butter in Stücken zugeben, die Kasserolle vom Feuer nehmen und rühren, bis die Butter ganz geschmolzen ist."
+            "en": "Add the second measure of butter in pieces, take the pan off the heat and stir until the butter has melted completely.",
+            "de": "Die zweite Buttermenge in Stücken zugeben, die Kasserolle vom Feuer nehmen und rühren, bis die Butter ganz geschmolzen ist."
           },
           "action": "stir",
           "uses": ["butter-finish"]
         },
         {
           "text": {
-            "en": "Serve; with the butter the sauce comes to 400 ml.",
-            "de": "Servieren; mit der Butter ergibt die Sauce 400 ml."
+            "en": "Serve; with the butter the sauce comes to 100 ml per person.",
+            "de": "Servieren; mit der Butter ergibt die Sauce 100 ml pro Person."
           },
           "action": "serve"
         }

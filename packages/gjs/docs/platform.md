@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Platform pieces
-description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the accent and the focus of a pushed page, with what the checks prove and what nobody verified.
+description: What GJS lacks (Web Crypto, random bytes, fetch, files, structuredClone) and how src/ fills each behind the interface the host package already takes, joining, creating and leaving a space, text fields in a list that scrolls by touch, the preferences file, the style helpers, the toasts, the app menu with the About dialog, the preferences' choice rows and join group, the accent and the focus of a pushed page, which GJS drops callbacks during a garbage collection, with what the checks prove and what nobody verified.
 tags: [gjs, platform, crypto, fetch, files, native]
 generated: { by: claude-code, at: 2026-11-21 }
 sources:
@@ -11,6 +11,9 @@ sources:
   - id: emptio
     title: 'Emptio: native Linux app (where these pieces were first built)'
     url: ../../../apps/emptio/docs/native-linux.md
+  - id: gjs-news
+    title: 'GJS: NEWS, "callbacks: fix sweeping check for incremental GC" (!859, !950) under 1.81.90, and the source at the tags named (read 2026-12-24)'
+    url: https://github.com/GNOME/gjs/blob/1.90.0/NEWS
 ---
 
 # Platform pieces
@@ -60,8 +63,14 @@ data of the checks and for tests; it is a separate entry
   `trailingPeriods(texts)` lists the dotted paths of the texts of one
   sentence that end with a period (the toolkit's page composition rule
   P8); a function is called with numbers, a text with a line break and
-  the abbreviations "Min." and "Std." are left alone. The strings test of
-  each native app and the shared texts' test call it.
+  the abbreviations "Min.", "Std." and "Sek." are left alone. The strings
+  test of each native app and the shared texts' test call it.
+  `hasTrailingPeriod(text)` says the same of one text; the period of an
+  initial ("E. Smith") begins no second sentence. `withoutPeriod(text)`
+  takes it off a text written for the web, where a page draws it:
+  Culina's native app does it everywhere
+  ([native app](../../../apps/culina/docs/native-linux.md)), Mixtura's
+  with the list package's words.
 - **`create.ts`** (pure): `createFromForm(form, deps, { publicAllowed })`
   creates a space from the native form: a name, and a GitHub repository
   with a token or a WebDAV folder (https address, user name and password
@@ -84,10 +93,82 @@ data of the checks and for tests; it is a separate entry
   group of every native app: a row per space with a check button to show
   it and a button to leave it, and a row **Create a Space** that pushes a
   page onto the preferences dialog (swipe back leaves it; Create sits in
-  the bottom bar, within reach of the thumb).
+  the bottom bar, within reach of the thumb). Choosing another space takes
+  the window's toast away first (`clearToast`): its Undo would work on the
+  space chosen (issue 236).
   [Spaces in the preferences](#spaces-in-the-preferences).
 - **`rows.ts`** (GTK): `editOnTap(row)`.
   [Text fields in a scrolling list](#text-fields-in-a-scrolling-list).
+- **`toasts.ts`** (GTK): `createToasts(nav)`, the `AdwToastOverlay` that is
+  the window's content and `toast(text, undo)` for the app's pages: 5 s, 8 s
+  with Undo, the web frame's timing (`TOAST_MS` of the host package, one
+  constant for both). The text is never read as markup. One too long for
+  a line beside the buttons stands on as many lines as it needs, at most
+  420 px wide (a toast's own title ends in "…", and "Alle 2 standen sch…"
+  said nothing at 360 px, issue 263); a word longer than a line is
+  broken, so the button stays on the screen. The label requests the height
+  of its lines as well as its width: GTK gives a row's children the row's
+  height, and a wrapping label in a row lower than its lines asks for the
+  width at which its text fits that height. It took that width from the
+  button ("Rüc…" beside "14 Markierungen entfernt", issue 316). Where it makes
+  the toast lower, the button stands under the text instead of beside it: at
+  200 % a phone leaves about 50 px beside "Rückgängig", and the text ran over
+  the window's edge on 20 lines (issue 325). The two heights are compared, so
+  there is no text size or width to choose; at 100 % and 360 px the texts of
+  the check keep the button beside them. libadwaita has no such layout, so
+  that button is one of ours in the toast's custom title. A new toast takes
+  the place of the one before, as in the web frame (libadwaita would let
+  it wait, and the Undo on the screen would belong to an older action,
+  issue 227); `clear()` takes it away for an action that says nothing, and
+  `notice(text)` says what is no action of the person ("Syncing …") only
+  while no Undo shows. The toast stands 12 px above
+  the bottom bar of the shown page, whatever its height
+  (`toast-place.ts` follows the `bottom-bar-height` of the page's
+  `AdwToolbarView`, also while a toast shows). That property changes while
+  GTK allocates the page; a style changed there reaches the toast with the
+  size measured before, and GTK logs criticals from `gtk_widget_measure`.
+  So the margin changes in a tick callback, at the start of the next frame
+  (issue 268). The same style sheet limits the corners of every toast, a
+  dialog's too, to a radius of 30 px: libadwaita draws a pill of any height,
+  and at six lines its corners took the first and last letters (text at
+  125 %, issue 322). A toast of one line stays a pill. A scrolling column with
+  the style class `TOAST_ROOM` gets the toast's height as room under its
+  last row meanwhile, so
+  a toast covers nothing (issue 232). The overlay is around the
+  navigation view and not inside a page, so a toast outlives the page it
+  was said on (Remove on an entry goes back to the list). `dialogToasts(dialog)` is for a preferences
+  dialog: `say(text)` shows the whole text on as many lines as it needs
+  (a toast's own title has one line and ends in "…" at 360 px, issue 217),
+  as wide as the dialog's content has room for (a limit of 28 characters
+  pushed it over the window's edge at 150 %, issue 322),
+  for 8 s, a new one replaces the old one, and `dismiss()` takes it away.
+  Only for what belongs to no field.
+- **`field-message.ts`** (GTK): `fieldMessage(field)`, what is wrong with a
+  text field, said at the field: `line` is a row for the group right above
+  the field, `say(text)` shows it whole, marks the field (`error`, and
+  invalid for a screen reader), focuses it and scrolls both into view;
+  typing into the field or `clear()` takes it away. Not a toast, because a
+  toast covered the very field at the bottom of the page. `say` returns
+  false and says nothing when the field is not on the screen (the page was
+  left while the storage was asked, the other storage was chosen); the caller
+  then says it in a toast.
+- **`app-menu.ts`** (GTK): `installAppMenu(application, options)` returns the
+  main menu and adds its actions: the app's own `entries` (Emptio's Sync Now
+  with Ctrl+R and Categories), Preferences, Report a Problem and About. The
+  About dialog's developer, licence, website, `issue_url` and support link
+  are the same in every app; the comments and a legal section for data that
+  is not the project's own are parameters.
+- **`choice.ts`** (pure): `STYLES` and `choiceOf(list, stored)`, the stored
+  choice or the first of the list. **`choice-row.ts`** (GTK):
+  `choiceRow(options)`, a combo row that keeps a choice in the preferences
+  file at once (Mixtura's units), and `styleRow({ texts, prefs, key })`,
+  Follow System, Light or Dark, drawn at once.
+- **`join-group.ts`** (GTK): `joinGroup(options)`, the preferences' Join a
+  Space group: the link and the token, each with an apply button that joins
+  (the link's own goes once it is used, so a token entered afterwards needs
+  one). An error is said at the field to change (`field-message.ts`), and
+  what the token field says goes when the link changes; a
+  joined space closes the dialog, is shown and said in the window.
 - **`style.ts`**: `applyStyle('system' | 'light' | 'dark')` for
   libadwaita's colour scheme, and `addStyle(css)` for the app's one
   stylesheet (its accent colour and the 44 px controls).
@@ -255,21 +336,88 @@ No phone was used.
   refused colours. Not that libadwaita draws them: the apps' screenshots
   and Emptio's interaction check (its add and Save buttons measured in
   the accent) show that, under libadwaita 1.7 in Broadway.
+- `test/choice.test.ts`: `choiceOf` with a known choice, none and an
+  unknown one.
+- `createToasts`, `app-menu.ts` and `choice-row.ts` have no test of their
+  own: the apps' interaction checks use the toast with Undo and open
+  Preferences and About through their actions; Emptio's step 3b pins that
+  a new toast replaces the old one and `clear()`, its step 13c the room under the last row, its step 3c a bar
+  that grows; Mixtura's and Culina's use the search field while a toast shows (issue 232). `notice` is not pinned.
+  `interact-messages.mjs` pins that a long text with Undo shows whole at 360 px, that its Undo works and that a short text has one line (fails
+  on 666259c8), and that a word longer than a line leaves the Undo on the screen (fails on 23f3c5bd),
+  and that seven texts of growing length, from below one line to three, stand whole beside a whole Undo or Rückgängig
+  (fails on 79afee37); not a newer libadwaita than 1.5 or the room under a toast of several lines.
+  `interact-large-text.mjs` pins that the letters of three long toasts, one of them a dialog's, stand on the toast with
+  2 px around each line, at 100 %, 125 %, 150 % and 200 % in German and 125 % and 200 % in English (up to 150 % fails on
+  9e23130a), that every line is in the window (fails on 6598bcc2, German at 200 %) and that the Undo beside or under the
+  text works; not text above 200 %, a second tap on an Undo under the text while its toast fades, the dark style, a newer
+  libadwaita than 1.5 or a phone.
+- `field-message.ts`, `dialogToasts`, `join-group.ts` and the errors of the
+  Create a Space page are checked by `tooling/interact-messages.mjs`
+  ([tooling](tooling.md#broadway)) at 360 × 720 in English and German under
+  libadwaita 1.5: each message is whole and in view, its field marked and
+  focused, a token applied from its own row joins the space, and an answer
+  about the token that comes after its page was left is a toast. Not the
+  on-screen keyboard, a screen reader or a real phone; the look at GitHub
+  is a fake that refuses.
 - `keepFocusOff` is checked by Emptio's interaction check: a key typed
   on the opened entry page goes into no field (fails without it: the
   name became "x").
 - `rows.ts` is checked by the package's own interaction check
   (`tooling/interact-rows.mjs`, above); `spaces.ts` by each app's
-  interaction check: create a space against the fake GitHub and leave
-  it ([tooling](tooling.md#broadway)).
+  interaction check: choose another space while a toast offers Undo,
+  create a space against the fake GitHub and leave it ([tooling](tooling.md#broadway)).
 - `src/smoke.ts` (run by each app, [tooling](tooling.md#smoke)): in real
   GJS, the fixed vector, random bytes, the file store, and two folders as
   two devices through sync cycles against the fake of GitHub's API on
   localhost; the sealed file holds none of the record's text; the spaces
   file is private (mode 600).
 
+# Garbage collection
+
+GJS collects garbage in steps. Before 1.81.90 it dropped every callback
+that fell between two steps of a sweep ("Attempting to run a JS callback
+during garbage collection"): an idle source or timer never came back, and
+taps were lost. GJS 1.81.90 narrowed that guard[^gjs-news]: up to 1.81.2
+`gi/function.cpp` and `gi/value.cpp` ask `gjs->sweeping()`, which stays true
+from the first step of a sweep to its last (read at 1.80.2, 1.81.1 and
+1.81.2; gone at 1.81.90, 1.82.0, 1.84.0, 1.86.0, 1.88.0 and 1.90.0). Now
+they ask `JS::RuntimeHeapIsCollecting()` (read at 1.88.0 and 1.90.0), which
+is true only while the collector itself runs. So a newer GJS can still log
+the message, for a callback the collector itself sets off (an object
+destroyed by it), but an idle source, a timer or a tap from the main loop is
+never dropped.
+
+**The installed apps are not affected.** Their Flatpaks use the GNOME 51
+runtime; GNOME 51's GJS is the 1.90 series, so no work in them (Culina's
+flavour data, Cook's list and finder, the long lists of Mixtura and
+Emptio) needs to finish a collection. Tried on 2026-12-24 with "What it
+can become", the work that is known to stop, without its workaround:
+
+| GJS                                        | Runs that stopped for good |
+| ------------------------------------------ | -------------------------- |
+| 1.80.2 (Ubuntu 24.04, the checks' system)  | 3 of 4                     |
+| 1.90.0 (Ubuntu's package, not the runtime) | 0 of 8                     |
+
+Reading the flavour data in an idle source, with 40 timer calls after it
+that each make 4000 objects, lost nothing in 12 runs on either.
+
+Any work, not only that of one page: five idle sources that only make
+objects beside a timer of 20 ms, for 12 s. On 1.80.2 both went silent for
+good after less than 2 s, on 1.90.0 neither did (30 045 idle turns, the
+longest pause 16 ms).
+
+**Ubuntu 24.04 is affected**, where CI's smoke checks and the interaction
+checks run: a check that hangs there with the message above in GJS's log
+has met this and not a defect of the app. `idleTurns` in Culina
+(`apps/culina/packages/linux/src/ui/idle.ts`) finishes a collection on such
+a GJS, because its smoke check needs it. It moves here when a second check
+does.
+
 # Not verified
 
+- GJS in the GNOME 51 runtime itself: Flathub is not reachable from the
+  cloud environment, so 1.90.0 was tried from Ubuntu 26.10's package.
 - The `gi://` calls have no types (`gi.d.ts`); the smoke run and the
   apps' screen checks are what checks them.
 - A second process on the same folder: the file store expects one.

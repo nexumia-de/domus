@@ -1,0 +1,1 @@
+- **Update** ([issue 223](https://github.com/nexumia-de/domus/issues/223)): the [CI section](../development.md#ci) names `scripts/check.sh mixtura`, which the job `mixtura-check` runs now.

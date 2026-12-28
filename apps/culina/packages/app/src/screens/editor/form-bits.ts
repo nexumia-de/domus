@@ -161,13 +161,27 @@ export const keptFocus = (root: HTMLElement): KeptFocus | undefined => {
 };
 
 /** Focuses the control that stands for the kept one after a redraw. */
-export const restoreFocus = (root: HTMLElement, kept: KeptFocus | undefined): void => {
+export const restoreFocus = (
+  root: HTMLElement,
+  kept: KeptFocus | undefined,
+  options?: FocusOptions,
+): void => {
   if (kept === undefined) return;
   const target = root.querySelector<HTMLElement>(`[data-keep="${kept.key}"]`);
   if (target === null) return;
-  target.focus();
+  target.focus(options);
   if (target instanceof HTMLInputElement && kept.caret !== undefined)
     target.setSelectionRange(kept.caret, kept.caret);
+};
+
+/**
+ * Runs `draw`, which may put controls of `root` in anew, and gives the focus back to the one that had
+ * it. Nothing scrolls: an answer that comes in late must not pull the page to that control.
+ */
+export const drawKeepingFocus = (root: HTMLElement, draw: () => void): void => {
+  const kept = keptFocus(root);
+  draw();
+  restoreFocus(root, kept, { preventScroll: true });
 };
 
 /** True while the focus is in `node` or nowhere: only then may a late pick move it. */

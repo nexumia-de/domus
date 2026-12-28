@@ -111,19 +111,20 @@ built app from a local static server in a fresh Chromium profile at both
 sizes and checks the four destinations, back navigation, touch targets, no
 horizontal overflow, the theme, a reload and a deep link with the network
 off, no request outside the origin, and the update flow with a second
-"build". `e2e/browse.mjs` covers the browse screens ([screens](screens-browse.md#as-built-18-19)) and prints the list numbers below; `e2e/list-keys.mjs` covers the sort menu, the arrow keys, the shortcuts and the filters sheet's focus ([as built](screens-browse.md#as-built-75)); `e2e/alcohol.mjs` covers the alcohol filters and their presets ([screens](screens-browse.md#as-built-37-alcohol-filters)); `e2e/store.mjs` covers the local store in the same way ([store](store.md#tests)); `e2e/exchange.mjs` covers export, import, Undo and the reminder ([export format](export-format.md#tests)); `e2e/editor.mjs` covers the spec editor ([as built](screens-specs.md#as-built-25)); `e2e/versions.mjs` covers versions, notes, status, riffs, the family and their export and import ([as built](screens-specs.md#as-built-26)); `e2e/shelf-variants.mjs` covers batch dates (host clock set with Playwright's fixed time) and variant riffs ([as built](non-alcoholic.md#as-built-37)); `e2e/substitutes.mjs` covers substitutes, the in-stock mark and the storage text ([as built](screens-specs.md#as-built-89)); `e2e/spaces.mjs` covers the spaces line and sheet on Stock ([spaces](screens-stock-settings.md#spaces)); `e2e/spec-stock.mjs` covers the stock panel on the spec screen ([as built](screens-browse.md#as-built-82-stock-panel-on-the-spec-screen)); `e2e/save-interrupt.mjs` cuts a save off at four points and checks that the edit survives ([as built](screens-specs.md#as-built-25)); a script that imports a file goes through Import File and the file chooser (`e2e/import-file.mjs`) or waits for Import File to be enabled first (`openData` in `exchange.mjs`): the hidden input drops a file set before the store is open (issue 85). `--throttle=N` (CPU slowed N times) and `--slow-frames=MS` (animation frames delayed) on `editor.mjs` and `exchange.mjs` show the races a fast machine hides. `node e2e/walk.mjs 360 720 --docs` also writes the screenshots in
+"build". `e2e/browse.mjs` covers the browse screens ([screens](screens-browse.md#as-built-18-19)) and prints the list numbers below; `e2e/about.mjs` covers the notice, the licence text and the links of About; `e2e/shopping-list.mjs` covers the way to the shopping list; `e2e/list-keys.mjs` covers the sort menu, the arrow keys, the shortcuts and the filters sheet's focus ([as built](screens-browse.md#as-built-75)); `e2e/alcohol.mjs` covers the alcohol filters and their presets ([screens](screens-browse.md#as-built-37-alcohol-filters)); `e2e/store.mjs` covers the local store in the same way ([store](store.md#tests)); `e2e/exchange.mjs` covers export, import, Undo and the reminder ([export format](export-format.md#tests)); `e2e/editor.mjs` covers the spec editor ([as built](screens-specs.md#as-built-25)); `e2e/versions.mjs` covers versions, notes, status, riffs, the family and their export and import ([as built](screens-specs.md#as-built-26)); `e2e/shelf-variants.mjs` covers batch dates (host clock set with Playwright's fixed time) and variant riffs ([as built](non-alcoholic.md#as-built-37)); `e2e/substitutes.mjs` covers substitutes, the in-stock mark and the storage text ([as built](screens-specs.md#as-built-89)); `e2e/spaces.mjs` covers the spaces line and sheet on Stock ([spaces](screens-stock-settings.md#spaces)); `e2e/spec-stock.mjs` covers the stock panel on the spec screen ([as built](screens-browse.md#as-built-82-stock-panel-on-the-spec-screen)); `e2e/save-interrupt.mjs` cuts a save off at four points and checks that the edit survives ([as built](screens-specs.md#as-built-25)); a script that imports a file goes through Import File and the file chooser (`e2e/import-file.mjs`) or waits for Import File to be enabled first (`openData` in `exchange.mjs`): the hidden input drops a file set before the store is open (issue 85). `--throttle=N` (CPU slowed N times) and `--slow-frames=MS` (animation frames delayed) on `editor.mjs` and `exchange.mjs` show the races a fast machine hides. `node e2e/walk.mjs 360 720 --docs` also writes the screenshots in
 `docs/screenshots/` at scale 2. Playwright (pinned, see
 [dependencies](dependencies.md)) uses its own browser; where that is not
 installed and another Chromium build is, set `MIXTURA_CHROMIUM` to its
 binary (the cloud image has headless shell build 1243:
 `/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`).
-`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). `e2e/run.mjs` lists every script with its sizes and runs them one after another; `--shard=I/N` runs every Nth of them, and a new script goes into its list. CI runs it as the three jobs `mixtura-e2e (1/3)` to `(3/3)` after `npx playwright install --with-deps chromium` (in one job the scripts took over 9 minutes).
+`e2e/a11y.mjs` is the [accessibility pass](accessibility.md); `e2e/breakpoint.mjs` walks dark mode at 839 and 840 px; `e2e/german.mjs` walks every screen in English and German side by side and fails on a text that is the same in both ([German](ui-strings.md#german); `--docs` writes `german-*.png`); `e2e/dark.mjs` takes the dark screenshots ([overview](screenshots.md)). `e2e/run.mjs` lists every script with its sizes and runs them one after another; `--shard=I/N` runs every Nth of them, and a new script goes into its list. CI runs it as the three jobs `mixtura-e2e (1/3)` to `(3/3)` after `npx playwright install --with-deps chromium` (in one job the scripts took over 9 minutes).
 
 **Slow-device pass.** Every script takes `--throttle=N` and
 `--slow-frames=MS`; `npm run e2e:slow -w @mixtura/app` (`e2e/run.mjs
 --slow`) runs the scripts of its list at
 both sizes with `--throttle=4 --slow-frames=100` (about 8 minutes; CI jobs
-`mixtura-e2e-slow (1/3)` to `(3/3)`). It found no race when it was added (2026-11-17). Timing
+`mixtura-e2e-slow (1/3)` to `(3/3)`). It found no race when it was added (2026-11-17); on 2026-12-24 it found
+notes lost to a redraw ([tasting](tasting.md#a-redraw-at-a-bad-moment)), which `e2e/late-answer.mjs` now checks on purpose, with the open [sort menu](screens-browse.md#as-built-75). Timing
 budgets (the swap redraw under 50 ms) are only printed in that run, because
 `--slow-frames` delays the frame they wait for. A failure there is a race
 to fix at its cause with a wait for a specific condition: no retry, sleep or
@@ -144,7 +145,8 @@ about 13 ms on the host.
 `packages/engine/src/**` may not use the clock (`Date`, `performance`),
 randomness (`Math.random`, `crypto`), `console`, DOM or host globals
 (`window`, `document`, `navigator`, `indexedDB`, `fetch`, `localStorage`,
-`process`) or import from `packages/app`; time and random numbers come in
+`process`) or import from `packages/app` or a host package
+(`@nexumia-de/hospes`, `@nexumia-de/gjs`); time and random numbers come in
 as input. ESLint enforces it in `eslint.config.js`;
 `packages/engine/test/purity.test.ts` lints fixture files that must fail,
 so the rule cannot be removed silently
@@ -155,7 +157,7 @@ so the rule cannot be removed silently
 The workflow is the one of the repository, `.github/workflows/ci.yml` at
 the root ([development of the repository](../../../docs/development.md)).
 Mixtura has three jobs in it, run when Mixtura, the host package or the
-model changed: `mixtura-check` runs `npm ci` and `npm run check:mixtura`;
+model changed: `mixtura-check` runs `scripts/check.sh mixtura`;
 `mixtura-e2e` runs the browser scripts (including the accessibility
 pass) and `mixtura-e2e-slow` the slow-device pass above, each split over
 three jobs. There is no job
@@ -178,9 +180,9 @@ storage API (a custom scheme, a WebView), the app registers nothing, ignores
 a refused registration and reports persistence as unsupported;
 `e2e/no-sw.mjs` removes both APIs and checks browse, a spec and the store.
 
-The job `deploy-cloudflare` (same file) deploys the build artifact of the run to
-Cloudflare Workers static assets after `check` passed and skips with a notice
-while the secrets are missing; see [deployment](deployment.md). It is the only host: GitHub Pages
+The job `site-deploy` (same file) builds the site with every app and deploys it to
+Cloudflare Workers static assets on a push to `main` and skips with a notice
+while the secrets are missing; see [deployment](deployment.md#the-deploy-job). It is the only host: GitHub Pages
 (`pages.yml`) was never switched on and was removed on 2026-11-18.
 
 ## Web app manifest
@@ -253,15 +255,15 @@ The deployment ([deployment](deployment.md)) was written from
 `developers.cloudflare.com` (the `.md` form of each page, answered 200 through
 the session proxy on 2026-11-17), `registry.npmjs.org` (wrangler 4.158.0, the
 local `wrangler dev` and `--dry-run`), `raw.githubusercontent.com` (the
-action's `action.yml` and README, the licence texts of `cloudflare/workers-sdk`)
+licence texts of `cloudflare/workers-sdk`)
 and `github.com` release downloads (actionlint). At run time the deploy job
-needs `api.cloudflare.com` (wrangler), `registry.npmjs.org` (the action installs
-wrangler) and the `workers.dev` and `nexumia.de` addresses of the smoke check;
+needs `api.cloudflare.com` (wrangler), `registry.npmjs.org` (`npm ci`, and `npx`
+fetches wrangler) and `domus.nexumia.de`, which it asks at the end;
 the job runs on GitHub's runners. **Unverified from this session:**
 `api.cloudflare.com`, which was not called.
 
 The CI workflow runs on GitHub's runners and needs GitHub itself, the npm
-registry for `npm ci` and, for `deploy-cloudflare`, Cloudflare's API, all of
+registry for `npm ci` and, for `site-deploy`, Cloudflare's API, all of
 which GitHub-hosted runners reach. The install guide was checked
 against `raw.githubusercontent.com/mdn/content` because `developer.mozilla.org`,
 `support.google.com`, `web.dev`, `help.gnome.org` and `support.mozilla.org`
@@ -389,6 +391,26 @@ pubmed.ncbi.nlm.nih.gov
 pmc.ncbi.nlm.nih.gov
 eutils.ncbi.nlm.nih.gov
 www.ebi.ac.uk
+```
+
+For the acid of liqueurs, vermouth, bitters and cranberry juice (#171),
+blocked on 2026-12-23 (`CONNECT tunnel failed, response 403`; `WebFetch`
+did not resolve the first and the last one), among them hosts that
+answered on 2026-11-17:
+
+```
+pmc.ncbi.nlm.nih.gov
+pubmed.ncbi.nlm.nih.gov
+eutils.ncbi.nlm.nih.gov
+www.ebi.ac.uk
+doi.org
+www.mdpi.com
+link.springer.com
+pubs.rsc.org
+dergipark.org.tr
+www.managementjournal.usamv.ro
+cookingissues.com
+www.popsci.com
 ```
 
 Needed for [non-alcoholic](non-alcoholic.md), reachable on 2026-11-17

@@ -384,7 +384,7 @@ const phone = async (browser, origin) => {
   // Unknown ids
   await open(page, origin, 'components/nope');
   check(
-    (await page.getByRole('heading', { level: 1 }).innerText()) === 'Components' &&
+    (await page.getByRole('heading', { level: 1 }).innerText()) === 'Mine' &&
       (await page.locator('.note-quiet').first().innerText()) ===
         'That component is not in the notebook.' &&
       page.url().endsWith('#/components/nope'),
@@ -518,7 +518,7 @@ const offline = async (browser, origin) => {
   const page = await context.newPage();
   await seed(page, origin);
   await page.goto(`${origin}#/dishes`);
-  await page.getByRole('heading', { level: 1, name: 'Dishes' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Mine' }).waitFor();
   await controlled(page);
   await context.setOffline(true);
   await page.goto(new URL(`#/dishes/${PLATE}`, page.url()).href);

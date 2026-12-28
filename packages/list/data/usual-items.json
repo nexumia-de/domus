@@ -73,6 +73,7 @@
         "Rote Bete",
         "Kürbis",
         "Fenchel",
+        "Grüne Bohnen",
         "Spargel",
         "Pilze",
         "Champignons",
@@ -113,6 +114,7 @@
         "Bell pepper",
         "Courgette",
         "Aubergine",
+        "Eggplant",
         "Potato",
         "Potatoes",
         "Sweet potato",
@@ -134,6 +136,7 @@
         "Beetroot",
         "Pumpkin",
         "Fennel",
+        "Green beans",
         "Asparagus",
         "Mushrooms",
         "Sweetcorn",
@@ -345,6 +348,7 @@
         "Konserven",
         "Thunfisch",
         "Kokosmilch",
+        "Kokoscreme",
         "Oliven",
         "Gewürzgurken",
         "Sauerkraut",
@@ -372,6 +376,8 @@
         "Tins",
         "Tuna",
         "Coconut milk",
+        "Coconut cream",
+        "Cream of coconut",
         "Olives",
         "Pickles",
         "Baked beans"
@@ -580,7 +586,8 @@
         "Kakaopulver",
         "Tonic",
         "Ginger Ale",
-        "Energydrink"
+        "Energydrink",
+        "Alkoholfreier Aperitif"
       ],
       "en": [
         "Water",
@@ -596,7 +603,8 @@
         "Tea",
         "Tea bags",
         "Squash",
-        "Tonic water"
+        "Tonic water",
+        "Non-alcoholic aperitif"
       ]
     },
     "alcohol": {
@@ -692,6 +700,7 @@
         "Dishwasher tabs",
         "Dishwasher tablets",
         "Rinse aid",
+        "Washing powder",
         "Laundry detergent",
         "Detergent",
         "Fabric softener",

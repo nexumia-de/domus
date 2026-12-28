@@ -1,11 +1,12 @@
 // The words of the theme and the language, the same in every web app (docs/design.md#copy).
 // Pure.
+import type { LangChoice } from '../lang';
+
+export { LANG_CHOICES, type LangChoice } from '../lang';
 export type ThemeChoice = 'system' | 'light' | 'dark';
-export type LangChoice = 'device' | 'en' | 'de';
 
 /** In the order they are offered. */
 export const THEME_CHOICES: readonly ThemeChoice[] = ['system', 'light', 'dark'];
-export const LANG_CHOICES: readonly LangChoice[] = ['device', 'en', 'de'];
 
 export interface DisplayTexts {
   theme: string;

@@ -125,7 +125,7 @@ export const useUpWithin = (
 export const rolesOf = (candidates: readonly AnyCandidate[]): string[] =>
   [...new Set(candidates.flatMap((c) => c.roles))].sort();
 
-/** Why a dish stands where it does in Cook's order "Use up first": the item that sets it. */
+/** Why a dish stands where it does in the order "Use up first": the item that sets it. */
 export interface UseUpMark {
   /** Its place among the dishes that use a dated item, 0 first. */
   rank: number;
@@ -133,14 +133,14 @@ export interface UseUpMark {
   itemId: string;
   daysLeft: number;
   /**
-   * Required lines the dish lacks (0: complete). The order is asked at the finder's wide
-   * threshold, so a dish that lacks lines can stand above complete ones; the row says so.
+   * Foods the dish lacks, each once (0: complete). The order is asked at the finder's wide
+   * threshold, so a dish that lacks foods can stand above complete ones; the row says so.
    */
   lacking: number;
 }
 
 /**
- * Cook's order "Use up first" (docs/decisions/cook-screen.md): the dishes that use a stock item
+ * The order "Use up first" (docs/decisions/cook-screen.md): the dishes that use a stock item
  * with a use-by date, in the engine's one ranking (`rankCandidates`: the nearest use-by first),
  * keyed by entry. A dish that uses no dated item has no mark; the list puts it after, by name.
  */

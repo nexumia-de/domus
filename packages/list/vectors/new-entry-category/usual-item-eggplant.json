@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Culina's own word for an aubergine is a vegetable, not Other",
+  "input": {
+    "name": "Eggplant",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "produce"
+  }
+}

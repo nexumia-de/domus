@@ -34,8 +34,8 @@ plan, bridge, config), shared by both apps through `@emptio/app/core`.
 | `priority`, `categoryId`, `note`, `origins` | Not sent; they stay in Emptio                                      |
 
 An item that comes from KitchenOwl becomes an entry with priority
-_soon_, the category rule 4 gives (what the household gave the same
-thing before), origin `typed`, and the id
+_soon_, the category rule 4 gives (the household's own words, what it
+gave the same thing before), origin `typed`, and the id
 `kitchenowl-<list>-<item>-<when it was put on the list>`.
 
 # Links

@@ -11,6 +11,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deriveDensity, deriveUnitWeight, isBasic, nameOf } from './derive.mjs';
+import { mergeEnglishNames } from './english-names.mjs';
 import { groupRows } from './group.mjs';
 import { nutritionOf } from './nutrition.mjs';
 import { mergeOwnNames, ownNamesDataset } from './own-names.mjs';
@@ -32,6 +33,7 @@ export const USUAL = JSON.parse(readFileSync(usualFile, 'utf8'));
 
 const snapshotFile = fileURLToPath(new URL('./wikidata-de.json', import.meta.url));
 const ownNamesFile = fileURLToPath(new URL('./names-de-own.json', import.meta.url));
+const englishNamesFile = fileURLToPath(new URL('./names-en-own.json', import.meta.url));
 const kitchenNamesFile = fileURLToPath(new URL('./kitchen-names.json', import.meta.url));
 const unitsFile = fileURLToPath(new URL('../../packages/engine/data/units.json', import.meta.url));
 const defaultOut = fileURLToPath(
@@ -192,8 +194,14 @@ const main = () => {
   const own = mergeOwnNames(generated, ownNames);
   if (own.unknown.length > 0)
     throw new Error(`names-de-own.json: unknown ids ${own.unknown.join(', ')}`);
+  // The everyday English words the catalogue's names do not hold, as aliases.
+  const englishText = readFileSync(englishNamesFile);
+  const englishNames = JSON.parse(englishText.toString('utf8'));
+  const english = mergeEnglishNames(own.ingredients, englishNames);
+  if (english.unknown.length > 0)
+    throw new Error(`names-en-own.json: unknown ids ${english.unknown.join(', ')}`);
   // The usual member of a parent whose rows do not agree (a judgement, usual.json).
-  const usual = applyUsual(own.ingredients, USUAL);
+  const usual = applyUsual(english.ingredients, USUAL);
   // The name a cook writes, beside the catalogue's own (a judgement, kitchen-names.json).
   const kitchenText = readFileSync(kitchenNamesFile);
   const kitchen = mergeKitchenNames(usual, JSON.parse(kitchenText.toString('utf8')));
@@ -227,6 +235,10 @@ const main = () => {
     ownNamesDataset: ownNamesDataset(
       ownNames,
       createHash('sha256').update(ownNamesText).digest('hex'),
+    ),
+    englishNamesDataset: ownNamesDataset(
+      englishNames,
+      createHash('sha256').update(englishText).digest('hex'),
     ),
     kitchenNamesDataset: {
       name: 'Kitchen names for catalogue entries, written for the project by an AI model',

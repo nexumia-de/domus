@@ -1,5 +1,5 @@
 /* Today (docs/decisions/useful-first.md): the craving chips, the main idea card, the smaller ideas
-   and "This can become". Tokens only; at 360 px the page has no horizontal scroll. */
+   and "What it can become" on Cooking now. Tokens only; at 360 px the page has no horizontal scroll. */
 /* One row that scrolls sideways inside itself, so the main idea stays in view at 360 x 720; the
    page itself never scrolls sideways. A focused chip scrolls into view (keyboard). */
 .craving-chips {
@@ -78,6 +78,15 @@
 
 .cooking-become-list {
   margin-bottom: var(--sp-4);
+}
+
+/* A dish's name, what it uses and what it lacks read as one group. */
+.become-row {
+  row-gap: var(--sp-1);
+}
+
+.cooking-become-none {
+  margin: 0 0 var(--sp-4);
 }
 
 .last-note {

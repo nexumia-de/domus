@@ -166,8 +166,8 @@
             "id": "fdc-group-oil-vegetable"
           },
           "note": {
-            "en": "Fine oil (olio fine), one spoonful (una cucchiaiata).",
-            "de": "Feines Öl (olio fine), ein Löffel (una cucchiaiata)."
+            "en": "Fine oil (olio fine), one spoonful per egg (una cucchiaiata).",
+            "de": "Feines Öl (olio fine), ein Löffel pro Ei (una cucchiaiata)."
           },
           "sourceNote": {
             "en": "The book gives no size for the spoon, so no amount.",
@@ -181,8 +181,8 @@
             "id": "fdc-174815"
           },
           "note": {
-            "en": "One spoonful (una cucchiaiata). Acquavite is a spirit of no named kind.",
-            "de": "Ein Löffel (una cucchiaiata). Acquavite ist eine Spirituose ohne genannte Sorte."
+            "en": "One spoonful per egg (una cucchiaiata). Acquavite is a spirit of no named kind.",
+            "de": "Ein Löffel pro Ei (una cucchiaiata). Acquavite ist eine Spirituose ohne genannte Sorte."
           },
           "sourceNote": {
             "en": "The book gives no size for the spoon, so no amount.",
@@ -201,8 +201,8 @@
             "original": "Uova, N. 1"
           },
           "note": {
-            "en": "One egg (uova, N. 1): the yolk goes into the batter, the white is beaten and added just before use.",
-            "de": "Ein Ei (Uova, N. 1): das Eigelb kommt in den Teig, das Eiweiß wird geschlagen und kurz vor dem Gebrauch zugegeben."
+            "en": "The yolk goes into the batter, the white is beaten and added just before use.",
+            "de": "Das Eigelb kommt in den Teig, das Eiweiß wird geschlagen und kurz vor dem Gebrauch zugegeben."
           }
         },
         {

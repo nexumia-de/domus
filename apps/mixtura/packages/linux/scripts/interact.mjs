@@ -9,10 +9,11 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
-import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
+import { Session, defects, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
+import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import { difference } from '@nexumia-de/gjs/tooling/interact-pixels';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
+import { putWhatItLacks } from './interact-list.mjs';
 
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -34,7 +35,8 @@ const BACK = [23, 28];
 const CLEAR_ALL = [208, 32];
 const FIRST_GROUP = [180, 105];
 const FIRST_SWITCH = [311, 160];
-const UNDO = [268, 672];
+// Above the bottom bar (issue 232).
+const UNDO = [268, 618];
 
 const seed = (name, lang = 'en') => {
   const dir = join(root, name);
@@ -67,11 +69,6 @@ const changedSince = async (s, earlier, name) => {
   await s.shot(now);
   return difference(s, earlier, now);
 };
-/** A line of the app's own log that names a defect (JS errors, GTK criticals). */
-const defects = (s) =>
-  s.log
-    .split('\n')
-    .filter((line) => /CRITICAL|JS ERROR|Unhandled|TypeError|ReferenceError/.test(line));
 
 async function main() {
   const gjsFile = await bundleApp();
@@ -122,6 +119,17 @@ async function main() {
     }
   }
 
+  // From a drink to the shopping list (issue 263): "2 to 2", the second row.
+  await putWhatItLacks({
+    dir: seed('lacks'),
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    shot: shotName,
+    check,
+    defects,
+    lacks: ['Absinthe', 'Aperol'],
+    at: { drink: [180, 195], put: [180, 145], undo: [270, 680] },
+  });
+
   // Marking bottles writes the collection `stock`, clearing and Undo, searching.
   const dir = seed('bottles');
   let before;
@@ -158,6 +166,9 @@ async function main() {
       await sleep(600);
       check(present(dir).length === bar, 'Undo marks them in again', `${present(dir).length}`);
 
+      // The toast covers nothing (issue 232): the search can be used while it shows.
+      await s.click(...CLEAR_ALL);
+      await sleep(500);
       await s.click(...SEARCH);
       await s.type('gin');
       await sleep(800);
@@ -165,9 +176,22 @@ async function main() {
       await s.click(180, 125);
       await sleep(500);
       check(
-        present(dir).length !== bar,
-        'a switch in the search results marks a bottle too',
+        present(dir).length === 1,
+        'a search typed while the toast shows finds a bottle, and its switch marks it',
         `${present(dir).length}`,
+      );
+
+      // A page opened while the toast shows (issue 268).
+      await s.click(...BACK);
+      await s.click(...BOTTLES);
+      await s.click(...CLEAR_ALL);
+      await s.click(...BACK);
+      const list = shotName('15-drinks-with-toast');
+      await s.shot(list);
+      await s.click(...FIRST_ROW);
+      check(
+        (await changedSince(s, list, '16-drink-with-toast')) > 0.05,
+        'a drink opens while the toast shows',
       );
       check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));
     } finally {
@@ -253,6 +277,18 @@ async function main() {
       leaveFirst: [301, 442],
       confirmShort: [254, 443],
     },
+  });
+
+  // Undo after another space was chosen (issue 236): "Clear all" of the bottles.
+  await chooseTakesUndo({
+    dir: seed('choose'),
+    collection: 'stock',
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    open: (s) => s.click(...BOTTLES),
+    act: (s) => s.click(...CLEAR_ALL),
+    shot: shotName,
+    check,
+    at: { chooseSecond: [180, 466], undo: UNDO },
   });
 
   // Desktop size, one screenshot.

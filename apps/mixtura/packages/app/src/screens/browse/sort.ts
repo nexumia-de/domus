@@ -1,9 +1,11 @@
 // The order of the drinks list as a pure module: the sort id lives in the
 // address (`sort=`), the default (name) is left out of it
 // (docs/screens-browse.md#as-built-75). Sorting is stable, and the model
-// hands the drinks over by name, so every tie falls back to the name.
+// hands the drinks over by name, so every tie falls back to the name. A search has
+// its own order, best match first (search.ts).
 
 import type { BrowseModel, Drink } from './model';
+import { searchBy, searchWords } from './search';
 
 export const SORT_IDS = ['name', 'changed', 'template'] as const;
 export type SortId = (typeof SORT_IDS)[number];
@@ -58,4 +60,18 @@ export function sortDrinks(model: BrowseModel, drinks: readonly Drink[], sort: S
     });
   }
   return list;
+}
+
+/**
+ * The drinks in the order a list shows them: best match first while something is searched for,
+ * else in the chosen order.
+ */
+export function orderDrinks(
+  model: BrowseModel,
+  drinks: readonly Drink[],
+  q: string,
+  sort: SortId = DEFAULT_SORT,
+): readonly Drink[] {
+  if (searchWords(q).length === 0) return sortDrinks(model, drinks, sort);
+  return searchBy(drinks, q, (d) => ({ name: d.spec.name, other: d.search }));
 }

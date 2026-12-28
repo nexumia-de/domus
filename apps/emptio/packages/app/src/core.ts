@@ -17,14 +17,18 @@ export {
   setPriority,
 } from './list/actions';
 export type { EntryEdit, ListDeps, NewEntry } from './list/actions';
+export { typedEntry } from './list/typed';
+export type { AmountField } from './list/typed';
 export { categoriesOf, orderOf } from './list/categories';
+export { builtInWords, categoryNow, ownWords, removeWord, setWord } from './list/words';
+export type { OwnWord } from './list/words';
 export { dayText } from './list/day';
-export { appName, originText } from './list/origin';
+export { appName, originText, whyText } from './list/origin';
 export type { Category } from './list/categories';
 export { CATEGORIES, COLLECTIONS } from './list/model';
 export { LIST } from '@nexumia-de/list';
 export { ago, statusText } from './list/status';
-export { KEYS, THEMES, autoSyncOf, themeOf } from './prefs';
+export { KEYS, autoSyncOf } from './prefs';
 export type { Lang, Prefs, Theme } from './prefs';
 export { stringsEn } from './strings';
 export type { Strings } from './strings';

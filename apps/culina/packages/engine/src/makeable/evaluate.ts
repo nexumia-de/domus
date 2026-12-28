@@ -124,6 +124,7 @@ export function evaluateLine(
     source: 'stock',
     items: ids(c.used),
     ...(c.have !== undefined ? { have: c.have } : {}),
+    ...(c.holds !== undefined ? { holds: c.holds } : {}),
     ...extra,
   });
 

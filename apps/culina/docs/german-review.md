@@ -363,7 +363,7 @@ English texts changed with them, where the flaw was the same:
   other work.
 
   _Note of 2026-11-24:_ the German name of the unit of pieces is
-  "Stück" now (`units.count` in `src/de/strings-app.ts`, since the work
+  "Stück" now (`units.count` in `src/shared/unit-names.ts`, since the work
   on amounts of 2026-11-21, pinned by `test/amounts-written.test.ts`),
   no longer "Stk."; the egg's kitchen name is "Eier". How a line of
   eggs reads on a dish page today was not looked at.

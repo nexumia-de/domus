@@ -20,6 +20,8 @@ export interface Ui {
   units(): DisplaySystem;
   /** A toast at the bottom; `undo` adds its button. */
   toast(text: string, undo?: { label: string; run: () => void }): void;
+  /** Takes the toast away, with its Undo. */
+  clearToast(): void;
 }
 
 /** A page of the navigation view and what redraws it when the state changed. */

@@ -2,9 +2,10 @@
 // with one choice marked (`menuitemradio`): the button opens the menu below
 // it, the arrow keys, Home and End move between the items, Escape closes and
 // returns to the button, Tab closes and moves on, a tap outside closes. The
-// menu is drawn in place, so its open state is not in the address: a redraw
-// of the page closes it. Choosing an item hands focus back to the button
-// before the page redraws (shell/render.ts restores focus by `data-focus`).
+// menu is drawn in place and its open state is not in the address: a redraw
+// of the page builds a closed one, which shell/open-menu.ts opens again.
+// Button and items carry `data-focus`, by which shell/render.ts gives the
+// focus back; choosing an item hands it to the button before the page redraws.
 
 import { h } from '../dom';
 import * as glyph from './glyphs';
@@ -16,6 +17,21 @@ export interface MenuItem {
 }
 
 let counter = 0;
+
+/** Shows the menu of a button without moving the focus. */
+const showing = new WeakMap<Element, () => void>();
+
+/** The `data-focus` of the button whose menu is open in `root`. */
+export function openMenuKey(root: HTMLElement): string | null {
+  const button = root.querySelector('[aria-haspopup="menu"][aria-expanded="true"]');
+  return button?.getAttribute('data-focus') ?? null;
+}
+
+/** Opens the menu of the button `key` in `root`, if there is one; the focus stays where it is. */
+export function showMenu(root: HTMLElement, key: string): void {
+  const button = root.querySelector(`[aria-haspopup="menu"][data-focus="${key}"]`);
+  if (button) showing.get(button)?.();
+}
 
 export function menuButton(options: {
   /** Accessible name and tooltip of the button. */
@@ -53,6 +69,7 @@ export function menuButton(options: {
         role: 'menuitemradio',
         'aria-checked': String(item.checked),
         tabindex: '-1',
+        'data-focus': `${options.focusKey}:${item.id}`,
         onclick: () => {
           button.focus();
           close(false);
@@ -80,16 +97,20 @@ export function menuButton(options: {
     document.removeEventListener('pointerdown', outside, true);
     if (refocus) button.focus();
   }
-  function open(which: 'checked' | 'first' | 'last'): void {
+  function show(): void {
     menu.hidden = false;
     button.setAttribute('aria-expanded', 'true');
     document.addEventListener('pointerdown', outside, true);
+  }
+  function open(which: 'checked' | 'first' | 'last'): void {
+    show();
     const checked = options.items.findIndex((item) => item.checked);
     const index =
       which === 'last' ? entries.length - 1 : which === 'first' ? 0 : Math.max(checked, 0);
     entries[index]?.focus();
   }
 
+  showing.set(button, show);
   button.addEventListener('click', () => (menu.hidden ? open('checked') : close(true)));
   button.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;

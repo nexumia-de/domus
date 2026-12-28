@@ -1,6 +1,6 @@
 // Dishes (docs/decisions/useful-first.md, route #/browse): the one list of every dish, own and
 // shipped, under the one filter, with "Only with what I have" and the order "Use up first"
-// (../dish-list.ts). It was the lower half of Cook (docs/decisions/cook-screen.md).
+// (../dish-list.ts). It was the lower half of the former Cook screen (docs/decisions/cook-screen.md).
 import { storeProblem } from '../../notebook';
 import { el } from '../../shell/el';
 import { pageHead } from '../../shell/page-head';

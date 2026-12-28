@@ -56,12 +56,17 @@ The starting categories ([categories](categories.md)) are data of the
 app with fixed ids and are not stored. A record exists only for what
 the household changed:
 
-| Field    | Type           | Meaning                                            |
-| -------- | -------------- | -------------------------------------------------- |
-| `name`   | text, optional | The household's name; for an own category required |
-| `hidden` | true, optional | A starting category the household does not use     |
+| Field    | Type                    | Meaning                                                                                                                                        |
+| -------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`   | text, optional          | The household's name; for an own category required                                                                                             |
+| `hidden` | true, optional          | A starting category the household does not use                                                                                                 |
+| `words`  | list of texts, optional | The household's own words that send a new entry here ([rule 4](../../../packages/list/docs/rules.md#words-of-the-household)); since 2026-12-22 |
 
-An own category has an id made by the app. `other` cannot be hidden.
+An own category has an id made by the app. `other` cannot be hidden, but
+can have words. A word is in one record; giving it to another category
+takes it out of the first in the same change. `words` needs no migration:
+records without it read as before, and a version that does not know the
+field keeps it when it renames or hides a category.
 
 # Store
 
@@ -92,6 +97,10 @@ Records merge by materia's rules: per key the later `updatedAt` wins.
 - Two people changing the same entry offline: the later write wins as a
   whole. One ticking while the other edits the note loses one of the
   two. Accepted, because an entry is small and short-lived.
+- Two people giving words to the same category offline, or one renaming
+  it meanwhile: the later write wins as a whole, and one word has to be
+  given again. Accepted, because words are given rarely; a record per
+  word would show up in older versions as a category without a name.
 - A ticked entry removed on one device and un-ticked on another: the
   later write wins.
 

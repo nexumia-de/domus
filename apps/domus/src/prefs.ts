@@ -1,14 +1,13 @@
 // Language and theme, kept in localStorage like the sibling apps. Storage may be missing
 // or throw; the page then follows the device. Nothing else is kept there: no secret, no
 // token, no space.
+import { parseLangChoice, type LangChoice } from '@nexumia-de/hospes';
+
 export const THEME_KEY = 'domus.theme';
 export const LANG_KEY = 'domus.lang';
 
 export const THEMES = ['system', 'light', 'dark'] as const;
 export type Theme = (typeof THEMES)[number];
-export const LANG_CHOICES = ['device', 'en', 'de'] as const;
-export type LangChoice = (typeof LANG_CHOICES)[number];
-export type Lang = 'en' | 'de';
 
 export interface KeyValueStore {
   getItem(key: string): string | null;
@@ -57,16 +56,7 @@ export const applyTheme = (
   else root.setAttribute('data-theme', theme);
 };
 
-export const parseLangChoice = (value: unknown): LangChoice =>
-  LANG_CHOICES.find((choice) => choice === value) ?? 'device';
 export const readLangChoice = (store: KeyValueStore | null): LangChoice =>
   parseLangChoice(read(store, LANG_KEY));
 export const writeLangChoice = (store: KeyValueStore | null, choice: LangChoice): boolean =>
   write(store, LANG_KEY, choice);
-
-/** German when chosen, or when the device's first language is German; otherwise English. */
-export const resolveLang = (choice: LangChoice, device: readonly string[]): Lang => {
-  if (choice !== 'device') return choice;
-  const first = device[0]?.toLowerCase() ?? 'en';
-  return first === 'de' || first.startsWith('de-') ? 'de' : 'en';
-};

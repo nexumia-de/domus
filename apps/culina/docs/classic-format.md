@@ -432,6 +432,81 @@ ingredient); `time` (`s`, `min`, `h`) and `temperature` (`C`, `F`) **as the
 source gives them**, one number or a range with `to`. A word ("moderate oven")
 or another scale goes into the text.
 
+### No amount in a step
+
+Since 2026-12-23 (issue 225). The ingredient list follows the portions and a
+step's text does not: "the 450 ml of water" stood above 225 ml in the list,
+because every dish opens at 2 portions. So a step names no amount, in neither
+language:
+
+- **Leave the number out** where the step can do without it ("Put the rice and
+  the water into a pot"): "You use" shows the scaled amount under the step.
+  Two lines of one ingredient are "the first measure of butter" and "the second
+  measure of butter", in the order of the lines.
+- **A part of a line is a share**: "two thirds of the oil", "keep about a sixth
+  of it back".
+- **What is no line, and the number of pieces, is said per person**: "2 per
+  person", "about 50 ml of their cooking liquid per person", "one of 150 g per
+  person". The size of one piece may stand ("about 60 ml of batter for each
+  pancake").
+- **A pan** is named by how full it gets ("a pan that it fills to three
+  quarters"), not by its litres. A number of pieces, yolks or eggs is an amount
+  too ("the ten egg yolks" are five at 2 portions).
+
+Times, temperatures and lengths stay. `packages/app/step-amounts.mjs` finds the
+rest; `test/step-amounts.test.ts` holds every shipped dish, frame and pack dish
+to it, and `npm run validate:content` says it for one file. A number that is no
+amount ("two forks") is listed in `MARKED_AMOUNTS` there, with the reason. The
+check knows numbers, masses, volumes and spoons; "a ladle of broth" or "a pinch"
+passes, so read for those.
+
+#### Nor in the note beside an ingredient
+
+Since 2026-12-23 ([issue 233](https://github.com/nexumia-de/domus/issues/233)).
+"About 600 g" stood beside 2½ tomatoes: it was the weight of five. The `note` of
+a line follows the same rule, in both languages:
+
+- **The weight or measure of one piece**: "about 120 g each", "about 40 ml per
+  lemon", "about 17 g per tablespoon", "about 7 g per sachet".
+- **No count that the list shows anyway**: "Cloves, sliced.", not "Three
+  cloves, sliced."; also not for one ("Clove.").
+- **An amount that is only in the note**, because the source measures with a
+  spoon or a size nobody knows, is said per something the list has: "one
+  spoonful per egg", "for every 2 egg yolks a piece the size of an egg"; where
+  nothing fits, "for every 4 persons a handful", with the number of persons of
+  the recipe. In German "pro Ei", "für je 2 Eigelb". One use of several is a
+  share ("a third of it for the whites").
+- **How the source measured** ("the décilitre is 0.1 litre", "a pan that holds
+  4 litres") is a `sourceNote`.
+
+The same test and `npm run validate:content` read the notes. Beside the numbers
+they know one piece, vessel or handful ("one clove", "a deep plate full", "a
+piece the size of an egg"); "a pinch", "a little" and "a few leaves" pass, as
+they name no amount.
+
+### One food, one name
+
+Since 2026-12-23 ([issue 258](https://github.com/nexumia-de/domus/issues/258)).
+The list said "Eggplant" and the steps of the same recipe "aubergine". A step
+calls a food what the ingredient list calls it, which is the catalogue's
+[kitchen name](ingredient-catalogue.md#kitchen-names), in both languages: spring
+onions, not scallions; "Karotten", not "Möhren"; "Eigelb", not "Dotter".
+
+- **Shorter is fine**: "the oil" for "Olive oil", "the rice", "the meat".
+- **The kind is fine** where the list has only the general name: "the spaghetti"
+  for "Dried pasta", "die Champignons" for "Pilze"; so is the general word
+  ("das Huhn").
+- **The source's own word** goes into the note beside the line ("Ghee.",
+  "Carnesecca is salted pork belly"), not into the steps.
+- **What the pot holds** has its own name: the broth of a pot-au-feu is no
+  ingredient of it.
+
+`packages/app/step-names.mjs` has the table of second names;
+`test/step-names.test.ts` holds every shipped step to it, and `npm run
+validate:content` says it for one file. It looks only at the foods a step
+`uses` and knows only the words of the table: add a pair when you meet a new one.
+The name of a dish is not a step: "Garlic prawns" stays.
+
 ## What was settled
 
 Where the source is vague, we settle and say so. Every settled thing is an
@@ -552,7 +627,9 @@ it, and so does every list that judges the dish: Cook's row, the
 filter, "Only with what I have", "Use up first" and the random pick
 (since 2026-11-24, [behaviour](behaviour.md#cook)). The choice lasts
 while the app is open and is not stored: after a reload the frame is
-shipped again, on its page and in the lists alike. Keep
+shipped again, on its page and in the lists alike. One action stores it,
+since 2026-12-22: ["Save as my variation"](behaviour.md#my-variation) makes
+an own dish of it, linked back by `basedOn`. Keep
 copies the base with every alternative, so Swap offers them in the
 notebook. A frame's "without meat and fish" follows the parts in the
 dish. A first build listed an alternative among the ingredients, seen in a

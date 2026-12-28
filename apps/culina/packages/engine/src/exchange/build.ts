@@ -6,9 +6,10 @@ export const EXPORT_FORMAT = 'culina-export';
 /**
  * 1: the first file. 2: without `stock`. 3: with `skills`, the techniques marked as learned. 4: with
  * `cooked`, the date each own dish was last cooked. 5: with `favourites`, the dishes marked.
- * 6: `cooked` for shipped dishes too (with an origin), with `verdicts` (docs/data-model.md#export-file).
+ * 6: `cooked` for shipped dishes too (with an origin), with `verdicts`.
+ * 7: a dish may say what it is `basedOn` (docs/data-model.md#export-file).
  */
-export const EXPORT_VERSION = 6;
+export const EXPORT_VERSION = 7;
 
 const byId = (a: ExportRecord, b: ExportRecord): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 

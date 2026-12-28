@@ -42,12 +42,17 @@ the list, bottom = the input.**
   offers **Set up sync** instead, which opens Household's Connect a
   storage for the space (issue 97;
   [screenshot](screenshots/sync-toast-device-only-360x720.png)). Only on an error a slim banner under the header
-  says "Sync failed." with Retry. Offline is not an error.
+  says "Sync failed" with Retry. Offline is not an error.
 - **Toast**: what was done last is a short message at the lower edge of
   the content, above the add field, in the theme's tokens (`--surface-2`,
   `--text`, accent for Undo), gone after 5 s (8 s with Undo, held while focus is on it). Adding an
   entry offers Undo (removes it); raising one that was there, clearing
-  and removing offer Undo as before. A toast is a live region.
+  and removing offer Undo as before. [Ticking](#the-list) offers it too.
+  **Undo always means the last thing done**: a new toast replaces the one
+  before, and an action that says nothing itself (Save on an entry, a
+  category renamed) takes the older one away as soon as it starts, as
+  does showing another space's list (in the header or in Settings); Add
+  with an empty field is no action. A toast is a live region.
 - **Dock**: the add field is the only permanent element at the bottom.
 
 Only the content scrolls, so header and add field are always there; the
@@ -62,13 +67,24 @@ the content stays centred and header and add field span the window.
   (Now, Soon, Sometime; Soon unless chosen) and an optional amount as
   free text show above it. After adding, the field is empty again and
   keeps the focus.
+- **An amount typed before the name** ("2 kg potatoes", "500g Mehl",
+  "3x lemons", "2 Packungen Butter", "6 eggs") goes into the amount field
+  while it is typed, so it is seen before Add
+  ([rule](engine-rules.md#an-amount-typed-before-the-name),
+  [screenshot](screenshots/web-amount-360x720-light.png),
+  [dark, German](screenshots/web-amount-360x720-dark-de.png)); the entry
+  is "potatoes" with 2 kg and joins "Potatoes" when that is open. The
+  text in the add field is not changed under the person's fingers. An
+  amount written there wins over the one read; one cleared there was
+  none, and the name stays as typed. The native app does the same (issue 232).
 - **Suggestions** appear above the field while typing, in one row that
   scrolls sideways: the household's earlier entries whose name matches
   ([rule](engine-rules.md#what-the-add-field-offers)), at most six; one
   that is open says "on the list". A tap adds it.
 - **Twice the same** ([rule 5](engine-rules.md#5-twice-the-same)): adding
   what is already open raises that entry and says so.
-- **Category** of a new entry: the one the household last gave the same
+- **Category** of a new entry: the one of the household's own
+  [word](#recognised-words) in its name; otherwise the one it last gave the same
   thing; otherwise the one of the usual item the name means ("Milch",
   "Bio-Tomaten", "Vollkornbrot", "toilet paper"), from a
   [list of the project](categories.md#usual-items); otherwise Other
@@ -78,7 +94,12 @@ the content stays centred and header and add field span the window.
 - **Open entries** by priority, under each priority by category, then by
   name ([rule 1](engine-rules.md#1-order-at-home)), as chosen under
   [filter and sort](#filter-and-sort). A tick box of 44 px marks an
-  entry as bought; the rest of the row opens it.
+  entry as bought; the rest of the row opens it. Ticking says "Bread
+  bought" with Undo, which opens the entry again at its place
+  ([screenshot](screenshots/web-list-ticked-360x720-light.png)); taking a
+  tick away says "Bread is back on the list", without Undo (one more tap
+  ticks it). Of several ticks in a row the message, and Undo, is about
+  the last.
 - **Bought** entries stand below, the latest first, with their count.
   "Clear bought" removes them and offers Undo.
 - What was done last is a [toast](#the-frame).
@@ -140,11 +161,45 @@ Remove): one control column (one grid for all rows), so long and short
 names give rows of one height and every pencil stands in one column (as
 the native page, which keeps its pencil button and has the same bin). A starting category that is as shipped again has no record.
 Entries of a hidden or removed category are listed under Other.
+Above the list a link leads to [Recognised words](#recognised-words).
 The rows are drawn again on every change of the app's state (a change
 here, a cycle, its status); the control that had the keyboard focus gets
 it back (the same part of the same category). When that category is gone
 (removed here or on another device), the row that takes its place gets
 the focus, the add field when no row is left (issue 125).
+
+# Recognised words
+
+Which words in a name give a new entry its category (`#/words`, reached
+from Categories, whose back arrow it has; issue 163, 2026-12-22;
+[rule 4](../../../packages/list/docs/rules.md#words-of-the-household)).
+Natively the same as a page of its own
+([native app](native-linux.md)).
+
+- **New word**: a word (or several) and a category. While it is typed the
+  page says where a new entry of that name goes now, by the same rule as
+  the add field, and the category follows that until one is chosen. Add
+  gives the word to the category; one that had another moves there. One
+  without a letter or digit is refused with a toast.
+- **Your words**: each with its category, in the order of the
+  categories, and a bin that acts at once with Undo. Undo puts the word
+  back only while no category has it (another device may have given it
+  one meanwhile). A word in a record that is no category shown here
+  (another app or version wrote it) sends entries to Other and is listed
+  there, so it can be taken away. Natively, Add writes once and goes
+  back only from the new word's page.
+- **Built-in words**: the usual items of each category, folded, in the
+  language of the page (the ones of both languages are recognised), to be
+  read. One the household gave a category itself is not listed there.
+- What is on the list keeps its category: a word counts for what is added
+  from then on. A word of a hidden category still counts; the entry is
+  listed under Other, as for every hidden category.
+- Words are the space's: every device of the household has them, Culina's
+  hand-over and KitchenOwl's items use them too.
+
+One page for all words instead of a list inside every category (the
+first plan on the issue): a person knows the word that went wrong, not
+the category it is in, and the rows of Categories stay as they are.
 
 # Settings
 

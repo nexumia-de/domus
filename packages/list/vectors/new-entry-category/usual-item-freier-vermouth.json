@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Alkoholfreier\" ends like \"Eier\" and is none; vermouth is not known",
+  "input": {
+    "name": "Alkoholfreier Wermut",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}

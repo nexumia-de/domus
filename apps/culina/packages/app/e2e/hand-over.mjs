@@ -3,7 +3,7 @@
 // and opened with one click; the confirmation, the message, a hand-over that writes nothing,
 // one Undo for every hand-over of the page, other portions with the amounts that differ, a free
 // name ticked by hand, a refused write; in English at 360 px and in German at a wide width, on
-// the real shipped files with a prepared stock (four eggs). In English also: the module that does
+// the real shipped files with a prepared stock (four eggs; nothing in stock: ./hand-over-fresh.mjs). In English also: the module that does
 // not load, and a module of another build. The list is read straight from the shared database
 // `domus`, without app code. Not proved here: that Emptio shows the entries (the site e2e,
 // scripts/site-e2e.mjs, does), two spaces (unit tests), a real phone or screen reader, a list
@@ -16,7 +16,7 @@ import { addStock } from './stock-helpers.mjs';
 const EGG = 'fdc-group-egg-whole';
 
 /** The live entries of the list of every space: `{ key, value }`. */
-const listEntries = (page) =>
+export const listEntries = (page) =>
   page.evaluate(
     () =>
       new Promise((resolve, reject) => {
@@ -171,10 +171,6 @@ const run = async (browser, server, lang, width) => {
   const page = await context.newPage();
   await load(page, server.origin, 'classic/frikandelle');
   await page.locator('.recipe-block').first().waitFor();
-  check(
-    (await page.locator('.handover').count()) === 0,
-    `${label}: with nothing in stock there is no offer (an empty stock would offer every line)`,
-  );
   await stockEggs(page, 4);
 
   // Reached by the app's own navigation: the Cook list, then the dish's row.
@@ -379,12 +375,30 @@ const run = async (browser, server, lang, width) => {
       (await listEntries(page)).some((e) => e.value.name === t.egg),
     `${label}: at other portions the eggs are put on; one sentence says three amounts differ, the line is listed apart from the status (${differences.join('; ')})`,
   );
-  await waitCount(page, t.offerDone(n + 1));
-  await portionsBy(page, t, -4);
-  await waitCount(page, t.offerSome(n, n - 3));
+  // The list holds three of them at other amounts: they do not count as "as needed now".
   check(
-    (await page.getByRole('button', { name: t.open }).count()) === 1,
-    `${label}: back at the portions handed first, the amount differs from the last hand-over and the offer keeps its button`,
+    (await countText(page)) === t.offerSome(n + 1, n - 2),
+    `${label}: lines the list holds at another amount are not counted (${await countText(page)})`,
+  );
+  await page.getByRole('button', { name: t.open }).click();
+  await section.waitFor();
+  check(
+    (await lineBoxes.count()) === n + 1 &&
+      (await lineBoxes.evaluateAll((b) => b.every((x) => !x.checked))) &&
+      (await section.locator('.handover-put').isDisabled()),
+    `${label}: what the list answered for these portions is not ticked again`,
+  );
+  await page.keyboard.press('Escape');
+  await section.waitFor({ state: 'detached' });
+  await portionsBy(page, t, -4);
+  await page.waitForFunction(
+    (was) => document.querySelector('.handover-count')?.textContent !== was,
+    t.offerSome(n + 1, n - 2),
+  );
+  check(
+    (await countText(page)) === t.offerDone(n) &&
+      (await page.getByRole('button', { name: t.open }).count()) === 0,
+    `${label}: back at the portions handed first, the list holds what is needed: said, no button (${await countText(page)})`,
   );
   await page.getByRole('button', { name: t.undo }).click();
   await page.waitForFunction(() => document.querySelector('.handover-undo') === null);

@@ -60,7 +60,8 @@ of it: it changes what the app puts first.
 ## Not decided
 
 Whether the "My dishes" tab and the origin filter of the list should merge
-(the notebook still has its own list of own dishes); a time band needs data
+(the notebook still has its own list of own dishes; since 2026-12-23 it is the
+tab Mine opens on and begins with the favourites, agent's decision, issue 257); a time band needs data
 the dishes do not carry yet (issue 63).
 
 [^owner]: The owner in the session of 2026-12-20.

@@ -7,7 +7,7 @@ okf_version: '0.2'
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF v0.2) bundle for the Household app at the root of the address. The
 whole repository's knowledge is in the [root bundle](../../../docs/index.md).
-Change history is in [log.md](log.md).
+Change history is in [log.md](log.md); entries since 2026-12-23 are files in `log.d/`.
 
 # Specifications
 
@@ -19,4 +19,4 @@ Change history is in [log.md](log.md).
 
 # History
 
-- [Log](log.md) - What changed and when.
+- [Log](log.md) - What changed and when; since 2026-12-23 in `log.d/`.

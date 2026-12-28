@@ -271,8 +271,8 @@ has no screen and no framework in it.
 `createCollectionSync({ store, collections, adapter, now, onChange, intervalMs?, manual?, isVisible?, isOnline? })`
 is what an app starts once. It reads the spaces of the device and keeps
 one loop per shared space; a run of the loop is one cycle for each of
-the app's `collections` (Mixtura and Culina `stock`, Emptio `list` and
-`list-categories`), each in its own file. It came from Mixtura on
+the app's `collections` (Mixtura `stock`, Culina `stock`, `list` and
+`list-categories`, Emptio `list`, `list-categories` and `kitchenowl`), each in its own file. It came from Mixtura on
 2026-11-20, when Emptio needed the same.
 
 - `refresh()` reads the spaces again and makes the loops match: a space
@@ -286,7 +286,7 @@ the app's `collections` (Mixtura and Culina `stock`, Emptio `list` and
   does not know the storage type), for the app's collections together.
   `status(spaceId, collection)` (since 2026-11-24): the same for one
   collection alone, with its own last good cycle and its own failure,
-  so that an app with two collections (Culina: `stock` and `list`)
+  so that an app with two collections (Culina: `stock` and `list`, among others)
   shows on a screen the state of the collection that screen is about.
 - `onChange('records')` when a cycle changed local records or the set of
   spaces changed: the screens read again. `onChange('status')` otherwise.

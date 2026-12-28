@@ -44,9 +44,26 @@ export const STAPLES: readonly Staple[] = [
   { id: 'fdc-174277' }, // soy sauce
 ];
 
+/**
+ * What a kitchen the app knows nothing of is taken to have, for the shopping list of a dish: the
+ * staples above and the plain oils a dish may name instead of sunflower or olive oil.
+ */
+export const USUAL_IN_KITCHEN: readonly string[] = [
+  ...STAPLES.map((s) => s.id),
+  'fdc-172336', // canola oil
+  'fdc-group-oil-vegetable',
+];
+
 /** The ingredient ids that are staples now: ticked as always there. */
 export const stapleIds = (stock: readonly StockRecord[]): string[] =>
   stock.flatMap((i) => (i.ref.kind === 'ingredient' && i.always === true ? [i.ref.id] : []));
+
+/**
+ * The staples a dish may count on, each once: the ones there, or before any is set up (`setUp`: one
+ * is there or out) the whole list, so that no cook starting out is judged by an empty kitchen.
+ */
+export const assumedStaples = (stock: readonly StockRecord[], setUp: boolean): string[] =>
+  setUp ? [...new Set(stapleIds(stock))] : STAPLES.map((s) => s.id);
 
 /**
  * The staples the cook starts from: the ones already set up, those that are there and those that
@@ -68,8 +85,10 @@ export const listedStaples = (
 
 const DETAIL = ['amount', 'state', 'storage', 'preparedOn', 'useBy', 'note'] as const;
 
+/** Always there and nothing entered besides. */
+export const isBareStapleDetail = (detail: Omit<StockRecord, 'id' | 'ref'>): boolean =>
+  detail.always === true && DETAIL.every((k) => detail[k] === undefined);
+
 /** A staple as set up: always there and nothing entered besides, so the list shows it by name only. */
 export const isBareStaple = (item: StockRecord): boolean =>
-  item.ref.kind === 'ingredient' &&
-  item.always === true &&
-  DETAIL.every((k) => item[k] === undefined);
+  item.ref.kind === 'ingredient' && isBareStapleDetail(item);

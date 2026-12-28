@@ -92,7 +92,7 @@
             "unit": "g",
             "original": "1 hecto de sucre en poudre (printed \"1 liecto\")"
           },
-          "note": {
+          "sourceNote": {
             "en": "The hecto is a metric unit: 100 g.",
             "de": "Das Hekto ist eine metrische Einheit: 100 g."
           }
@@ -112,8 +112,8 @@
       "steps": [
         {
           "text": {
-            "en": "Bring the milk to the boil in a pan of two litres.",
-            "de": "Die Milch in einem Topf mit zwei Litern Inhalt zum Kochen bringen."
+            "en": "Bring the milk to the boil in a pan that it fills to half.",
+            "de": "Die Milch in einem Topf, den sie zur Hälfte füllt, zum Kochen bringen."
           },
           "technique": "boil",
           "uses": ["milk"]
@@ -152,8 +152,8 @@
         },
         {
           "text": {
-            "en": "Put six portions of the whites into the boiling milk, each the size of an egg, not touching each other.",
-            "de": "Sechs Portionen Eischnee, je so groß wie ein Ei, in die kochende Milch geben; sie dürfen sich nicht berühren."
+            "en": "Put portions of the whites, each the size of an egg, into the boiling milk, only as many at a time as do not touch each other.",
+            "de": "Den Eischnee in Portionen, je so groß wie ein Ei, in die kochende Milch geben, nur so viele auf einmal, dass sie sich nicht berühren."
           },
           "action": "add",
           "uses": ["egg-white", "sugar-whites"]
@@ -240,12 +240,12 @@
             "id": "fdc-167749"
           },
           "note": {
-            "en": "\"I râpure de citron\": one grating of lemon.",
-            "de": "„I râpure de citron“: etwas abgeriebene Zitronenschale."
+            "en": "A little grated lemon peel.",
+            "de": "Etwas abgeriebene Zitronenschale."
           },
           "sourceNote": {
-            "en": "The book does not state its size, so no amount is given.",
-            "de": "Das Buch nennt ihre Größe nicht, daher steht hier keine Menge."
+            "en": "The book does not state its size, so no amount is given. The source says \"I râpure de citron\", one grating of lemon.",
+            "de": "Das Buch nennt ihre Größe nicht, daher steht hier keine Menge. Die Quelle sagt „I râpure de citron“, einmal abgeriebene Zitrone."
           }
         },
         {
@@ -259,7 +259,7 @@
             "unit": "l",
             "original": "5 décilitres de lait"
           },
-          "note": {
+          "sourceNote": {
             "en": "The décilitre is a metric unit: 0.1 litre, so 5 décilitres are 0.5 litre.",
             "de": "Der Deziliter ist eine metrische Einheit: 0,1 Liter; 5 Deziliter sind also 0,5 Liter."
           }
@@ -276,8 +276,12 @@
             "original": "30 grammes de sucre"
           },
           "note": {
-            "en": "Added to the custard in the snow eggs recipe, on top of the 80 g of the rice cake.",
-            "de": "Im Rezept der Eier im Schnee zur Creme gegeben, zusätzlich zu den 80 g des Reiskuchens."
+            "en": "Stirred into the finished custard.",
+            "de": "Kommt in die fertige Creme."
+          },
+          "sourceNote": {
+            "en": "The snow eggs recipe adds this sugar to the custard, on top of the 80 g of the book's rice cake.",
+            "de": "Das Rezept der Eier im Schnee gibt diesen Zucker zur Creme, zusätzlich zu den 80 g des Reiskuchens."
           }
         }
       ],
@@ -318,8 +322,8 @@
         },
         {
           "text": {
-            "en": "Stir in the 30 g of sugar.",
-            "de": "Die 30 g Zucker einrühren."
+            "en": "Stir in the second measure of sugar.",
+            "de": "Die zweite Zuckermenge einrühren."
           },
           "action": "stir",
           "uses": ["sugar-added"]

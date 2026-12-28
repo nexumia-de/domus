@@ -8,7 +8,7 @@
 // history entry. Every former destination is reachable from Cook in at most two taps, the stock
 // from anywhere in two.
 import { check, watch } from './harness.mjs';
-import { overflow } from './measure.mjs';
+import { brokenWords, overflow } from './measure.mjs';
 
 const LANGS = {
   en: {
@@ -16,13 +16,14 @@ const LANGS = {
     tools: 'Tools',
     settings: 'Settings',
     stockLink: 'Stock',
-    notebookParts: ['Components', 'My dishes', 'Variety'],
+    notebookParts: ['My dishes', 'Components', 'Variety'],
     titles: {
       cook: 'Today',
       browse: 'Dishes',
       stock: 'Stock',
-      components: 'Components',
-      dishes: 'Dishes',
+      components: 'Mine',
+      dishes: 'Mine',
+      variety: 'Mine',
       ratios: 'Ratios',
       settings: 'Settings',
     },
@@ -32,13 +33,14 @@ const LANGS = {
     tools: 'Werkzeuge',
     settings: 'Einstellungen',
     stockLink: 'Vorrat',
-    notebookParts: ['Komponenten', 'Eigene', 'Vielfalt'],
+    notebookParts: ['Eigene', 'Komponenten', 'Vielfalt'],
     titles: {
       cook: 'Heute',
       browse: 'Gerichte',
       stock: 'Vorrat',
-      components: 'Komponenten',
-      dishes: 'Gerichte',
+      components: 'Meins',
+      dishes: 'Meins',
+      variety: 'Meins',
       ratios: 'Verhältnisse',
       settings: 'Einstellungen',
     },
@@ -238,10 +240,11 @@ const parts = async (browser, origin, lang, width) => {
     );
   }
   const CASES = [
-    ['components', L.titles.components, 'Notebook', L.notebookParts, L.notebookParts[0]],
-    ['dishes', L.titles.dishes, 'Notebook', L.notebookParts, L.notebookParts[1]],
+    ['dishes', L.titles.dishes, L.notebookParts, L.notebookParts[0]],
+    ['components', L.titles.components, L.notebookParts, L.notebookParts[1]],
+    ['variety', L.titles.variety, L.notebookParts, L.notebookParts[2]],
   ];
-  for (const [route, title, , names, now] of CASES) {
+  for (const [route, title, names, now] of CASES) {
     await go(page, origin, route, title);
     const name = L.names[2];
     check(
@@ -256,6 +259,11 @@ const parts = async (browser, origin, lang, width) => {
       .locator('.section-tab')
       .evaluateAll((n) => n.filter((x) => x.getBoundingClientRect().height < 44).length);
     check(small === 0, `${label} #/${route}: the tabs are at least 44 px high`);
+    const docTitle = await page.title();
+    check(
+      docTitle.startsWith(`${now} - ${title} - `),
+      `${label} #/${route}: the document's title names the part too (${docTitle})`,
+    );
   }
   await context.close();
 };
@@ -396,6 +404,34 @@ const opened = async (browser, origin, lang) => {
   await context.close();
 };
 
+/**
+ * The tabs of Mine: no word breaks and nothing is cut off, on the phone and in the list column
+ * beside a page (from 720 px), alone and with a detail open.
+ */
+const tabWords = async (browser, origin, lang) => {
+  const L = LANGS[lang];
+  const { context, page } = await open(browser, origin, lang, 320, 820);
+  for (const route of ['dishes', 'components', 'variety', 'components/oeufs-a-la-neige.custard']) {
+    await goAny(page, origin, route);
+    for (const width of [320, 360, 720, 1000, 1280]) {
+      await page.setViewportSize({ width, height: 820 });
+      const found = await page.evaluate(() => {
+        const list = document.querySelector('.section-tab-list');
+        return {
+          over: list.scrollWidth - list.clientWidth,
+          names: [...list.querySelectorAll('.section-tab')].map((a) => a.textContent),
+        };
+      });
+      const broken = await brokenWords(page, '.section-tab');
+      check(
+        broken.length === 0 && found.over <= 0 && found.names.join() === L.notebookParts.join(),
+        `${lang} ${width}px #/${route}: no tab breaks inside a word or is cut off (${broken.join()}, ${found.over}, ${found.names})`,
+      );
+    }
+  }
+  await context.close();
+};
+
 /** Every former destination is reachable from Cook in at most two taps. */
 const taps = async (browser, origin, lang) => {
   const L = LANGS[lang];
@@ -411,8 +447,8 @@ const taps = async (browser, origin, lang) => {
     ['Today', '#/cook', [() => nav(cook)]],
     ['Dishes', '#/browse', [() => nav(dishes)]],
     ['Ratios', '#/ratios', [() => nav(notebook), tools]],
-    ['Components', '#/components', [() => nav(notebook)]],
-    ['My dishes', '#/dishes', [() => nav(notebook), () => tab(L.notebookParts[1])]],
+    ['My dishes', '#/dishes', [() => nav(notebook)]],
+    ['Components', '#/components', [() => nav(notebook), () => tab(L.notebookParts[1])]],
     ['Stock', '#/stock', [stock]],
     ['Settings', '#/settings', [() => page.locator('header .settings-link')]],
   ];
@@ -476,6 +512,7 @@ export const navigation = async (browser, server) => {
     }
     await opened(browser, origin, lang);
     await taps(browser, origin, lang);
+    await tabWords(browser, origin, lang);
     await rail(browser, origin, lang);
   }
 };

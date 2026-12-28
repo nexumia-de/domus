@@ -25,13 +25,13 @@ Mixtura[^mixtura].
 
 # Screens
 
-| Screen   | Route                                                                                            | Today                                                                                                                                                                                                                                                                                                                                          | Source                                               |
-| -------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Ratios   | `#/ratios`, `#/ratios/<id>`                                                                      | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                                                          | `src/screens/ratios.ts`                              |
-| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety` | Three parts, Components, Dishes and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; Dishes lists the own dishes, for editing and building on ([components](#components), [dishes](#dishes))                                                                                                                  | `src/screens/components.ts`, `src/screens/dishes.ts` |
-| Cook     | `#/cook`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook`              | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, the way to "Cooking now" and "Start from one ingredient"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
-| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                    | Reached from Cook, "Stock": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                                             | `src/screens/stock/`                                 |
-| Settings | `#/settings` (the gear in the header)                                                            | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                                                | `src/screens/settings.ts`                            |
+| Screen   | Route                                                                                              | Today                                                                                                                                                                                                                                                                                                              | Source                                               |
+| -------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| Ratios   | `#/ratios`, `#/ratios/<id>`                                                                        | The ratio list and the ratio cards ([below](#ratios))                                                                                                                                                                                                                                                              | `src/screens/ratios.ts`                              |
+| Notebook | `#/components`, `#/components/<id>`, `#/dishes`, `#/dishes/<id>`, `#/dishes/random`, `#/variety`   | Called Mine since 2026-12-20. Three parts, My dishes, Components and Variety (`#/variety`, [below](#variety)): the lists and the screens of one entry; My dishes lists the favourites and the own dishes ([below](#mine-says-where-one-is-2026-12-23), [components](#components), [dishes](#dishes))               | `src/screens/components.ts`, `src/screens/dishes.ts` |
+| Cook     | `#/cook`, `#/cook/have`, `#/cook/now`, `#/cook/<id>/with`, `#/classic/<id>`, `#/classic/<id>/cook` | One screen: the one list of every dish, own and shipped, under the one filter, with "Only with what I have" and the order "Use up first", the way to the stock, and the way to "What I have"; the first screen ([below](#cook), [the one list](#one-filter-over-every-dish), [decision](decisions/cook-screen.md)) | `src/screens/cook/`, `src/screens/dish-list.ts`      |
+| Stock    | `#/stock`, `#/stock/add`, `#/stock/<id>/edit`                                                      | Reached from Cook, "Stock": the list, the quick entry and the detail of one item ([below](#stock))                                                                                                                                                                                                                 | `src/screens/stock/`                                 |
+| Settings | `#/settings` (the gear in the header)                                                              | Language and theme (Follow device, Light, Dark: the frame's segmented buttons), Your data (export, import, reminder; [below](#export-and-import)), the statement that data stays on the device, the engine name                                                                                                    | `src/screens/settings.ts`                            |
 
 An unknown route (`#/nope`, empty), and the old start screen `#/start`,
 show Cook and rewrite the URL to `#/cook` without a new history entry. The
@@ -224,7 +224,7 @@ with `aria-current`. **Test:** `e2e/components.mjs` at 360 and 1000 px.
 
 **Shipped components in the same list** (since 2026-11-22, issue 44 point 4,
 decided by the owner). The list (`src/screens/notebook-list.ts`, the same
-pane as the Notebook's Dishes; rows in `src/components/list.ts`) holds the notebook's components and every component
+pane as My dishes; rows in `src/components/list.ts`) holds the notebook's components and every component
 of every shipped dish and base, a base's alternatives included
 (`shippedEntries` in `src/components/shipped.ts`): 82 from the 68 dishes on
 2026-11-23. Two groups, each under a heading: "In my notebook" first (in its
@@ -409,8 +409,9 @@ serves `#/dishes/<id>/cook`, `#/components/<id>/cook` and
 column of at most `--content-w` (720 px, `.dish-card`), so its rows do not
 run the width of a wide window (the name and the star stand in the frame's
 header). From 720 px
-it stands beside a list as an own dish stands beside the Notebook's Dishes: a
-shipped dish (`#/classic/<id>`) beside Cook's one list (`.cook-pane`, named
+it stands beside a list as an own dish stands beside My dishes: a
+shipped dish (`#/classic/<id>`), unless it is a favourite opened from My
+dishes, beside Cook's one list (`.cook-pane`, named
 "Cook" for assistive technology like the Notebook's pane beside a dish: the
 dish list with its filter, the dish shown marked `aria-current`; the arrow back
 in the header is hidden there); on a phone the list is hidden and the dish is
@@ -420,7 +421,8 @@ German: the column at most 720 px beside the list, the star in the header,
 the list hidden on a phone, the onion as a figure and its noun, the two texts).
 Not proved: a real desktop window, a screen reader, the pane with a long list.
 
-- **Top to bottom, for both:** Back; the name; the original name (only a
+- **Top to bottom, for both:** Back; the name in full
+  ([below](#the-name-of-the-dish)); the original name (only a
   shipped dish has one); the **quiet line**: course, cuisine, "Without
   meat and fish" or "With meat or fish", and the origin ("In my notebook",
   "Shipped with the app"), each part only where it is known (an own
@@ -439,7 +441,8 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   [dish characters](dish-characters.md#a-kept-copy-is-judged-like-its-shipped-dish-2026-11-24));
   **Test:** `test/kept-characters.test.ts`); the character chips (without "with meat" and "with fish", which
   the quiet line says); **Portions**; **Ingredients**, a heading per
-  component and "For the dish", each line with its amount for the
+  component and, where something is left for it, "For the dish"
+  ([no part twice](#no-part-twice)), each line with its amount for the
   portions, its note, "optional", the settled mark of a shipped line and
   "Instead" where there are substitutes; for an own dish the role slots
   with Swap ([below](#dishes)); **Method**, every step grouped by the part
@@ -492,7 +495,8 @@ Not proved: a real desktop window, a screen reader, the pane with a long list.
   amounts came out too large without a word. Parts come in the order the
   notebook keeps components (by name). A component ready in stock still
   lists its lines, and what is below it is not made.
-  **Test:** `test/dish-nested-run.test.ts`, `test/kept-characters.test.ts`. The "For the dish" lines are the slots with their totals.
+  **Test:** `test/dish-nested-run.test.ts`, `test/kept-characters.test.ts`. The "For the dish" lines are the slots with their totals; a component without a total of its own is not repeated there
+  ([no part twice](#no-part-twice)).
   The role slot table below says the same totals again, with the role,
   the amount per portion and Swap.
 - **An own dish's method** lists every step the cook screen cooks, the
@@ -852,6 +856,21 @@ with `cook-ready.ts`, `cook-step.ts`, `cook-timers.ts`, `cook-rescue.ts`).
 - Pinned by `test/cook-timers.test.ts`, `test/timer-store.test.ts`, `test/ticker.test.ts`,
   `test/rescue.test.ts`, `e2e/cooking-tools.mjs`.
 
+## The name of the dish
+
+Since 2026-12-23 ([issue 258](https://github.com/nexumia-de/domus/issues/258)).
+The header has room for two lines of a name at most ("Ordinary cocido (boil…"),
+so the first line of a dish's page is its name in full, on as many lines as it
+takes (`src/screens/dish-name.ts`), own and shipped, on a phone and beside the
+list. As in the native app the name stands there once: while that line is in view
+the header does not paint its title, and once it has scrolled away the header
+names the dish. The header's title stays the page's `h1` for a screen reader
+throughout, and the line is not read a second time. A browser without
+`IntersectionObserver` or `:has()` shows both.
+**Test:** `e2e/dish-name.mjs` (two long names and a short one, 360 and 1000 px,
+English and German; control: the header alone cuts the long ones off at 360 px).
+Not proved: a real phone, a screen reader.
+
 ## The date a dish was cooked
 
 Built on 2026-11-24 under the owner's answer of 2026-11-23 ("the notebook
@@ -889,7 +908,8 @@ no time, no list of earlier days and no count, so it is no food diary
   line, which says what was done ("Date removed.", "Datum entfernt."), takes
   the focus. A
   store that refuses the write says why there (the store's sentence) and the
-  day stays as it was.
+  day stays as it was. A verdict given on the page sets the day too
+  ([below](#verdict-after-cooking)).
 - **Shown where own dishes are listed**: the Notebook's Dishes and Cook's
   list end the quiet line of an own dish with a kept day with "cooked 3 Nov
   2026" (German "gekocht am 03.11.2026"), in every order; a dish with no day
@@ -1041,7 +1061,17 @@ note of an existing line are kept as they are.
   components, for a sub-component line); an ingredient is created on the
   spot with a name, an optional role, an optional yield (percent of the
   purchased weight) and an optional shelf life, all with the source `user`.
-  Nothing is looked up outside the device.
+  Nothing is looked up outside the device. An ingredient is found by every
+  name it has (`searchNotebook`, `src/shared/notebook-search.ts`): what was
+  picked as "courgette" is found by that word again, and the row says
+  "Zucchini" with "Courgettes" below it, marked with its `lang`. Rows whose
+  shown name has the text come first. A copy taken earlier is searched with
+  the catalogue's [English aliases](ingredient-catalogue.md#english-aliases) of
+  today, from the moment the catalogue is loaded; nothing is written. Rows
+  that this changes nothing in stay, with their focus. Until
+  2026-12-24 only the shown name was searched, and the picker offered to
+  create the food a second time (issue 305). **Test:**
+  `test/notebook-search.test.ts`, `e2e/catalogue-again.mjs`.
 - **From the catalogue.** In the ingredient picker (a component line, a
   dish slot) a section "From the catalogue" sits below the user's own
   entries and the search text filters it too. With no text it says how many
@@ -1062,8 +1092,9 @@ note of an existing line are kept as they are.
   (`shared/names.ts`: all searchable names of a record) that the import matcher
   and the stock entry can use later. In the English app a row found through
   another language shows that name beside the English one, marked with its
-  `lang`, so "Rosenkohl" gives "Brussels sprouts Rosenkohl by volume"; a row
-  found by its English name shows no second name. **In the German app the
+  `lang`, so "Rosenkohl" gives "Brussels sprouts Rosenkohl by volume"; so does
+  one found through an [English alias](ingredient-catalogue.md#english-aliases)
+  ("Courgettes"); a row found by its own English name shows no second name. **In the German app the
   German name leads and the English name stands beside it** (marked `lang="en"`):
   "Rosenkohl" with "Brussels sprouts" below it, however it was found; an entry
   without a German name shows its English name as it is, with nothing beside
@@ -1443,11 +1474,28 @@ dish, own or shipped, frames included: the latest verdict and note only
 - **After "Cooked today".** The dish page's "Cooked today" opens the same
   prompt under the day's line (the focus stays on the status line, as
   before); it closes after a verdict or "Skip".
+- **A verdict on the dish page marks the dish as cooked today** (since
+  2026-12-23, [issue 258](https://github.com/nexumia-de/domus/issues/258);
+  before, "Good" left "Not marked as cooked yet." above "Last time: good"). The
+  day is the device's, as with "Cooked today", and replaces an earlier one, also
+  when the verdict is changed on a later day; a dish marked for today already is
+  not written again. The toast says "Kept, and marked as cooked today."
+  ("Gespeichert und als heute gekocht vermerkt."), or "Verdict kept." when the
+  day was there, and its one **Undo** takes back what was written: the verdict
+  and the day go back to what they were before. The focus goes to the verdict's
+  line, after Undo to the status line ("Undone."). Anything else done in the
+  section takes the Undo away. Both or neither: when the store refuses the
+  verdict, the day goes back, and when it refuses the day in an Undo, the
+  verdict stays (`src/notebook/verdict-today.ts`). When the page is drawn anew
+  under the toast (the stock is read again when the page comes to the front), it follows the Undo and a
+  toast says "Undone." At the end of
+  cooking the verdict keeps no day of its own: Finish has kept it, and a verdict
+  after midnight does not move it.
 - **Shown as one quiet line** on the dish page, own or shipped: "Last time:
   good – less salt" ("Letztes Mal: gut – weniger Salz"), or "No verdict yet."
   ("Noch kein Urteil."). **Change** ("Ändern", "Give a verdict" / "Urteil
   geben" while none is given) opens the prompt with the note filled in; a new
-  verdict replaces the old one, note included. "Remove the verdict" ("Urteil
+  verdict replaces the old one, note included, and marks today. "Remove the verdict" ("Urteil
   entfernen") takes it away. The line says nothing about when.
 - **Store refuses:** the prompt says the store's sentence and stays open.
 - **Read by others** through `cookedDishes()` and `verdictOf(origin, id)` of
@@ -1456,6 +1504,8 @@ dish, own or shipped, frames included: the latest verdict and note only
 - **Not here:** the verdict is not in the lists' rows (today's ideas use it), the
   native Linux app neither shows nor writes it (it has no export reader, so format 6
   does not touch it).
+- **Test:** `test/notebook-verdicts.test.ts`, `test/verdict-today.test.ts`,
+  `e2e/dish-verdict.mjs`, `e2e/dish-verdict-today.mjs`.
 
 ## Today's learning point
 
@@ -1581,8 +1631,8 @@ the techniques the steps of each dish name ([technique pages](#technique-pages))
 filter. Culina's goal is more varied, not more often, so the page shows breadth and what was left
 aside, and rewards nothing.
 
-- **Where.** `#/variety`, the third part of the Notebook next to Components and Dishes (the bar
-  and the rail mark Notebook). The owner's issue named the Notebook or the profile place of issue
+- **Where.** `#/variety`, the third part of Mine next to My dishes and Components (the bar
+  and the rail mark Mine). The owner's issue named the Notebook or the profile place of issue
   50, which does not exist yet; moving the part there later is a link, not a rebuild.
 - **The window** (`packages/engine/src/variety/variety.ts`, pure, `today` comes in from the host):
   "In the last 12 months" is every day after the same day a year ago; "Not for a long time" is
@@ -1635,8 +1685,8 @@ cooked ([data model](data-model.md#favourite), no food diary).
   stays as it was. The focus stays on the star. A second tap while a write is
   running does nothing.
 - **What the star is for** is said in one quiet line under the quiet line
-  (the status line's place) until the star is tapped ("The star marks a favourite for Cook.", German "Der Stern:
-  Favorit für Kochen."); the button under it on a shipped dish is named for
+  (the status line's place) until the star is tapped ("The star marks a favourite.", German "Der Stern
+  markiert einen Favoriten."); the button under it on a shipped dish is named for
   what it does, "Copy to my notebook to change it" (German "In mein Notizbuch
   kopieren, um es zu ändern"), and the note "It becomes version 1 of your own
   dish, with its source named" stays at the end of cooking. Two actions, each
@@ -1649,6 +1699,9 @@ cooked ([data model](data-model.md#favourite), no food diary).
   line ("Favourite", German "Favorit"). The row has no toggle of its own: it is
   one link, and a second target of 44 px on a 360 px row would crowd the name
   and the quiet line. The toggle is one tap away on the dish page.
+- **Under Mine** (since 2026-12-23, issue 257) My dishes begins with the list
+  **Favourites** ("Favoriten"): every marked dish, shipped or own, by name,
+  absent when there is none ([Mine](#mine-says-where-one-is-2026-12-23)).
 - **"Favourites only"** ("Nur Favoriten") is a tick of the one dish filter,
   with the other choices (it narrows like they do, shows in the folded
   filter's summary and is kept with the filter on this device).
@@ -1668,9 +1721,10 @@ cooked ([data model](data-model.md#favourite), no food diary).
 `test/cook-favourites.test.ts` (filter, order, kept choices),
 `test/store-favourites.test.ts` (the store kind and the migration of a database
 from before it), `test/backup-favourites.test.ts` (export, import, older file,
-a mark without its dish), `e2e/dish-favourite.mjs` (360 px, English and
-German). Not verified: a screen reader on the star and the status line, a real
-device, desktop width.
+a mark without its dish), `test/dishes-notebook-list.test.ts` (the rows under
+Mine), `e2e/dish-favourite.mjs` (360 px, and 1280 px with My dishes beside a
+favourite, English and German). Not verified: a screen reader on the star and
+the status line, a real device.
 
 ## In season
 
@@ -2047,16 +2101,18 @@ own; the origin is only a choice of the filter.
   page is closed; the filter is the stored one, shared with the random pick,
   and survives a reload. Where the browser cannot store it, it holds until
   the page is closed.
-- **The Notebook's Dishes are the user's own (since 2026-11-23,
-  [decision](decisions/sauces-are-parts.md)).** `#/dishes` is a plain list
+- **My dishes are the user's own (since 2026-11-23,
+  [decision](decisions/sauces-are-parts.md)), below the favourites (since 2026-12-23,
+  [Mine](#mine-says-where-one-is-2026-12-23)).** `#/dishes` is a plain list
   (`src/screens/notebook-list.ts`, rows in `src/dishes/list.ts`, search in
   `src/shared/notebook-rows.ts`): the user's own dishes in their order; a
   row has the name and a quiet line (course, cuisine); the search by name,
-  "Add a dish" and "Put a dish together at random". No shipped dish and no
-  choice of origin: the shipped dishes are on Cook, and "Keep in my
+  "Add a dish" and "Put a dish together at random". No shipped dish but the
+  favourites and no
+  choice of origin: the shipped dishes are on Dishes, and "Keep in my
   notebook" on one brings a copy here. No dish filter, no "Only with what I
-  have", no "Use up first": those are Cook's. A notebook without a dish of
-  its own says so, names Cook as the place to keep one from, and offers its
+  have", no "Use up first": those are on Dishes. A notebook without a dish of
+  its own says so, names Dishes as the place to keep one from, and offers its
   example data. Until 2026-11-23 the shipped dishes stood here too, under
   "Shipped with the app", with a select "From". **Test:**
   `test/dishes-notebook-list.test.ts`, `e2e/dish-browse.mjs`,
@@ -2070,8 +2126,8 @@ own; the origin is only a choice of the filter.
   Cook, it is the browser's back to Cook, so the list is as the user left it
   (also after the cook screen and back); opened any other way (a bookmark, a
   link from elsewhere) it leads to the list the dish belongs to: an own dish
-  to `#/dishes`, a shipped one to `#/cook`. Opened from a row of the
-  Notebook's Dishes (own or shipped), it is the browser's back to that list. A history
+  to `#/dishes`, a shipped one to `#/cook`. Opened from a row of
+  My dishes (own or a shipped favourite), it is the browser's back to that list. A history
   entry marked by an older version (from Start or the old Dishes list) is
   still a way back. It never changes the filter. The own dish's link hides
   from 720 px, where the list stands beside it. Since 2026-11-24 the way
@@ -2107,10 +2163,9 @@ own; the origin is only a choice of the filter.
   a screen reader announcing the row, a real phone, scrolling by touch
   (the check scrolls by script), the German texts (the mechanism has
   none).
-- **The first screen at 360 x 720** (issue 102). On Cook "Cooking now" and
-  the way to the stock in one row, the one-time staples offer in one line,
-  today's ideas, then the search and Filter in one row, the chips and the
-  rows ("Start from one ingredient" follows the list). The first dish, an
+- **The first screen at 360 x 720** (issue 102). On Today the one-time
+  staples offer in one line, then the ideas; the entry "I have …" under the
+  first idea is on the first screen too (issue 228). The first dish, an
   idea or else the first row, starts in the upper half of the screen, with
   the staples offer still showing (`e2e/dish-browse.mjs`: 354 of 720 with
   the two fictional dishes, in Chromium with the local font; not measured
@@ -2164,9 +2219,14 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
 ([decision](decisions/stock-in-spaces.md)).
 
 - **Tick what you have** (`#/stock/add`). A list to tick from: the
-  notebook's ingredients and components by name, then the catalogue by
+  notebook's ingredients and components by name (the search finds an
+  ingredient by its other names too, as in the
+  [picker](#ingredient-picker)), then the catalogue by
   search (the picker's catalogue section; choosing copies the entry and
-  its parents into the notebook and ticks it, with a toast and Undo).
+  its parents into the notebook and ticks it, with a toast and Undo; a thing
+  another device has put in stock already is left as it is, and the toast
+  says it is in stock without an Undo, issue 250, `e2e/stock-already.mjs`;
+  a quick double tap on a catalogue entry is one pick).
   Many ticks in a row without leaving the screen; each is saved at once and
   stores nothing but `present: true` under the key of the thing. Ticking
   again unticks (`present: false`, the record stays), with the toast and
@@ -2190,12 +2250,20 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   preselection, 31 catalogue ingredients of a central European home kitchen
   (`src/stock/staples.ts`; the list is the app's judgement and says so on the
   screen), all ticked; the cook unticks what is not there and adds others
-  from the catalogue search. "Save staples" writes each ticked entry as a
+  by the search below it: first "Your notebook", the notebook's ingredients
+  that are not in the list yet, by every name as in the
+  [picker](#ingredient-picker) and only while there is a search text that
+  finds one, then the catalogue, which leaves out what the notebook has
+  (`src/screens/stock/staples-notebook.ts`; until 2026-12-24 only the
+  catalogue was searched, so a food picked in an editor before could not be
+  added, issue 307). A tap adds the food ticked. "Save staples" writes each ticked entry as a
   stock item that is there and always there (`present: true`, `always: true`,
   no amount, no date; the catalogue entry is copied into the notebook first,
   as the picker does) and takes away the ones unticked since (one with an
   amount, state or date keeps it and loses only "always there"); the toast
-  has Undo for the whole save. The list names only what the catalogue or the
+  has Undo for the whole save. Save is one change of the stock
+  (`src/shared-stock/staples-edit.ts`, since 2026-12-23), whole or not at all,
+  and it and its Undo go to the space used when Save was tapped. The list names only what the catalogue or the
   notebook can name: nothing while the catalogue loads, and an entry it
   cannot name is neither shown nor written. On a later visit the ticked ones are those set up,
   the rest of the list stays offered. Nothing is assumed silently: an
@@ -2209,19 +2277,22 @@ Texts: `src/strings-stock.ts`. Since 2026-11-20 the stock is the collection
   detail), then "Other things", the stock as before, shown only when it has
   rows. **Test:** `test/staples.test.ts` (ids exist, none twice, first visit
   and later visit, a staple counts as there in the finder and an unticked one
-  does not), `e2e/staples.mjs` (360 px, English and German: the offer, set
+  does not), `test/staples-save.test.ts` (the save and its Undo, with two
+  spaces), `e2e/staples.mjs` (360 px, English and German: the offer, set
   up, untick two, written fields, Undo, the hand-over offer asks for salt
   until it is a staple and not for the eggs the staple "Egg" covers; an
   amount kept on untick; no id while the catalogue loads; nothing written
-  without the catalogue), `e2e/everyday-stock.mjs`. Not in the native Linux
-  app.
+  without the catalogue), `e2e/staples-notebook.mjs` (a food picked in an
+  editor, the cook's own one, an amount in stock kept),
+  `e2e/everyday-stock.mjs`. The native Linux app has
+  [the same](native-linux.md#your-staples) since issue 143.
 - **A staple that is gone** (issue 40, 2026-12-02). Each staple on the stock
   screen is a chip with the name, which opens the item, and a button "It's
   gone" ("Ist alle") at its end. One tap does two things and says it with one
   toast, "Salt is on the shopping list." and Undo for both: the staple goes
   on the shopping list of the space as one entry (its name in the cook's
   language, its ingredient, no amount, the origin "staple"; the category is
-  the household's earlier choice or the usual item of the name, as for every
+  the household's own word, its earlier choice or the usual item of the name, as for every
   entry), and the staple goes out of the stock and stays a staple. Where the
   list already has an open entry for that ingredient, nothing is written to
   the list (rule 5 would only raise it; it is left as it is). The list is
@@ -2265,8 +2336,9 @@ false`). The list's rules and usual items are in the hand-over module
   `e2e/staples-gone.mjs` (360 px, English and German: gone, entry in the
   list, "gone, on the list", Undo, entry ticked as Emptio ticks it, back on the
   next start, by hand and Undo). Orderings:
-  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). Not
-  in the native Linux app.
+  [stock orderings](stock-orderings.md#a-staple-that-is-gone-issue-40). The
+  native Linux app has [the same](native-linux.md#your-staples) since issue
+  143, without the list entry in a space on this device only.
 - **The list** (`#/stock`). Sorted by use by where one is known (nearest
   first), then by name. A row shows the name and only what was entered
   (amount, state, "always there") and the remaining days in plain words:
@@ -2279,7 +2351,10 @@ false`). The list's rules and usual items are in the hand-over module
   and Undo.
 - **The space** (on the list). "Stock of Home" names the space whose stock
   is shown; with more than one space on the device a choice ("Stock of")
-  that the device remembers (`culina.space`). Below it the sync status in
+  that the device remembers (`culina.space`). Choosing another space takes a
+  toast and its Undo away at once (issue 241, `e2e/stock-undo-space.mjs`): the
+  Undo is about the space before. When another tab chose it, the toast stays
+  and its Undo writes to the space the action wrote to (issue 242). Below it the sync status in
   a few words (on this device only, not synced yet, syncing, in step with
   the household, not in step and why), updated in place, and a link to the
   space in the Household app, where spaces are made, shared and given a
@@ -2311,39 +2386,67 @@ false`). The list's rules and usual items are in the hand-over module
 Built on 2026-11-24 in two steps ([roadmap](roadmap.md), goal 11): the
 engine's reading of a dish, the lines as the list will hold them and
 the write into the list; then the offer on the page of a **shipped dish
-or frame** in the web app. Culina keeps no shopping list of its own
+or frame** in the web app; since 2026-12-23 (issue 226) also without a
+stock and for own dishes. Culina keeps no shopping list of its own
 (`AGENTS.md`). The native Linux app has no screen for it
 ([native app](native-linux.md)).
 
 ## The offer on a dish's page
 
-- **Where and when.** Right under the ingredients of a shipped dish
-  (a frame with the filling the cook chose, at the portions shown), one
-  quiet line and a button: "The stock lacks 6 ingredients for this." /
-  "Put on the shopping list" ("Laut Vorrat sind dafür noch 6 Zutaten
-  nötig." / "Auf die Einkaufsliste"; 1: "The stock lacks 1 ingredient
-  for this.", "Laut Vorrat ist dafür noch 1 Zutat nötig."). It counts
-  the catalogue ingredients that lack (`lackingItems`, the same reading
-  `lackingLines` writes from), and follows a change of portions or
+- **Where and when.** Right under the ingredients of every dish, shipped
+  (a frame with the filling the cook chose) or own, at the portions
+  shown, one quiet line and a button: "The stock lacks 6 ingredients for
+  this." / "Put on the shopping list" ("Laut Vorrat sind dafür noch 6
+  Zutaten nötig." / "Auf die Einkaufsliste"; 1: "The stock lacks 1
+  ingredient for this.", "Laut Vorrat ist dafür noch 1 Zutat nötig.").
+  It counts the catalogue ingredients that lack (`lackingItems`, the same
+  reading `lackingLines` writes from), and follows a change of portions or
   filling at once. **Nothing at all** when nothing lacks, when the
-  shared database cannot be opened, before the catalogue is loaded, and
-  when the stock holds **no item at all**: with an empty stock every
-  line lacks, so every dish would offer its whole list, which is noise
-  for a household that does not keep its stock in the app, not help
-  (an owner question, [roadmap](roadmap.md) goal 11). The names the
-  catalogue lacks (frikandelle's kidney suet) are not counted: no stock
-  can hold them, so they would lack on every visit.
+  shared database cannot be opened, and before the catalogue is loaded.
+  The names the catalogue lacks (frikandelle's kidney suet) are not
+  counted: no stock can hold them, so they would lack on every visit.
+- **With nothing in stock** (issue 226; no item there and no staple that
+  is out) the offer stands too, so that the way to the list asks for no
+  setting up. The line says what the dish needs, not what a stock lacks:
+  "This needs 16 ingredients." ("Dafür braucht es 16 Zutaten."). The
+  confirmation has two groups: "Untick what you have." ("Nimm den Haken
+  weg, wo du etwas schon hast.") over the lines, ticked, and "Usually in
+  the kitchen: tick what you need" ("Meist schon in der Küche: hake an,
+  was du brauchst") over what most kitchens have, unticked. That is the list
+  "Your staples" starts from and the plain oils a dish may name instead
+  (canola, vegetable: `USUAL_IN_KITCHEN`), read by the finder with those
+  things as the only stock and without siblings or substitutes
+  (`usualIds`): the staple "Flour" stands for a dish's plain flour, but
+  butter does not stand for its lard. An optional line is not asked for,
+  as with a stock. Nothing is written to the stock. One item in stock is
+  a stock: the offer then says what lacks, as above.
 - **What this page put on the list counts.** After a hand-over the line
   says "The stock lacks 6 ingredients for this; 4 of them on the
   shopping list as needed now." ("…, 4 davon wie jetzt gebraucht auf
   der Einkaufsliste."), and when all of them are there "The 6 ingredients the stock lacks for this are on
   the shopping list." ("Die 6 Zutaten, die laut Vorrat dafür nötig
   sind, stehen auf der Einkaufsliste.") **without a button**. Only what
-  this page handed over (or found there, `already`) **with the amount
-  needed now** counts: at other portions or with another filling a line
-  handed at another amount is not counted, the button stays and the
-  confirmation ticks that line again, so the hand-over says what
-  differs. After Undo, what it took off, put back as before this dish,
+  this page handed over (or found there, `already`) and what the list
+  holds **with the amount needed now** counts (`src/shared-list/handed.ts`):
+  at other portions or with another filling a line handed at another
+  amount is not counted, the button stays and the confirmation ticks
+  that line again, so the hand-over says what differs. Where it then
+  says that the list kept another amount (issue 246), the line counts
+  by the amount on the list, not by the one asked: it is not counted,
+  the button stays, and the confirmation leaves it unticked for this
+  amount, since it would only say "already" once more; the cook can
+  still tick it (it was removed in Emptio since). Back at the portions
+  the list was written for it counts again. The list holds a line at the
+  amount needed when it holds **this dish's** amount
+  (issue 295): of an entry other dishes or a person share ("200 g +
+  300 g") the part this dish put there counts, which the list keeps in
+  the dish's origin, as long as it still stands in the entry's amount;
+  after an edit in Emptio the whole amount counts, and the same for a
+  shared entry written before 2026-12-24, whose parts nobody can tell
+  apart. The same amount in the other language ("3 Stück", "3 pcs"; "7,5
+  g", "7.5 g") is the same (`src/shared-list/amount-text.ts`); nothing
+  is converted. The message after the hand-over follows the same rule.
+  After Undo, what it took off, put back as before this dish,
   found removed or found ticked as bought in the shopping list no longer
   counts; an entry edited there since is still on the list and counts; the list itself is not read on a draw (that would be one
   database read on every draw of every dish page, for a line that the
@@ -2351,17 +2454,21 @@ or frame** in the web app. Culina keeps no shopping list of its own
   the page offers again, and a second hand-over says "already". An
   entry ticked or removed in Emptio while the page is open is not seen
   by the line.
-- **Own dishes are not offered.** The finder can report one
-  (`dishReport`), but only at the dish's stored portions and without
-  the fillings swapped on its page, and its amounts have no spoon of a
-  source; the list would get other amounts than the page shows. A
-  later step, with the portions and the swaps passed to the report
-  (owner question).
+- **Own dishes** (issue 226) are asked for at the portions shown and with
+  the fillings swapped for now (`ownDishLines`,
+  `src/shared-list/own-dish.ts`): the ingredients of every component the
+  dish makes, by the runs its page shows (`dishRuns`), and its own
+  ingredients. Grams are the page's; pieces stay pieces ("3 pcs" where
+  the page says 150 g of egg), since a shop sells eggs; a line that
+  cannot be weighed goes as written. A component of which a batch is in
+  stock is not bought for, as the page does not cook it. The dish's key
+  is `own:<family>`, so a later version is the same dish, with
+  `#<slot>=<component>` for each filling swapped.
 - **The confirmation** opens in place under the offer (an inline
   section, as Swap and the closed sections of the dish page open; the
   app has no dialog): "For the shopping list", one checkbox per line
-  with the amount as it will be written, ticked unless this page put it
-  on the list already; under "Not in the catalogue, no amount" the free
+  with the amount as it will be written, ticked unless the list has
+  answered this page for it at this amount already; under "Not in the catalogue, no amount" the free
   names, unticked; "Goes on the shopping list of the space “Home”."
   ("Kommt auf die Einkaufsliste des Raums „Home“.") when the household
   has more than one space; "The shopping list could not be synced
@@ -2390,7 +2497,10 @@ or frame** in the web app. Culina keeps no shopping list of its own
   Liste eine andere Menge, als das Gericht jetzt braucht; die Liste
   blieb unverändert."), and the lines follow **outside the status line**
   in a plain list ("Breadcrumbs: on the list 28 g, needed now 85 g",
-  "Semmelbrösel: auf der Liste 28 g, jetzt gebraucht 85 g"), so a screen
+  "Semmelbrösel: auf der Liste 28 g, jetzt gebraucht 85 g"; for a shared
+  entry with this dish's part: "Flour: on the list 200 g + 300 g, 300 g
+  of it for this dish, needed now 450 g", "… davon 300 g für dieses
+  Gericht, …"), so a screen
   reader announces one sentence, not sixteen. Beside it **Undo** (while
   something this page wrote can be taken back) and **Open the shopping
   list**, a link to `../emptio/` in a new tab, so the recipe and its
@@ -2412,12 +2522,12 @@ or frame** in the web app. Culina keeps no shopping list of its own
   the burrito's salt, made by the shipped sauce and joined by the
   guacamole's, is "taken off", not "back as before".
 - **Undo** says what is true of the list afterwards: "Taken off the
-  list: Beef; Butter." (entries it had added), "Back as before, without
-  this dish: Salt." (an entry it had added this dish's amount to, which
+  list: Beef; Butter." (entries it had added), "Back as before:
+  Salt." (an entry it had added this dish's amount to, which
   stays), "Left on the list, ticked or changed since: Cream.", "No
   longer on the list: Eggs." (removed in the shopping list since);
   "Nothing was taken back." first when it took nothing. German: "Von
-  der Liste genommen: …", "Wieder wie vorher, ohne dieses Gericht: …",
+  der Liste genommen: …", "Wieder wie vorher: …",
   "Auf der Liste gelassen, seither abgehakt oder geändert: …", "Nicht
   mehr auf der Liste: …", "Es wurde nichts zurückgenommen.". A refused
   Undo says "The shopping list could not be written. Nothing was taken
@@ -2466,17 +2576,27 @@ in Emptio in between …', `packages/engine/test/handover-lacking.test.ts`
 › 'lackingItems …' (the count is the lines written),
 `test/build.test.ts` (the module of its own; the same build id in both
 files), `e2e/hand-over.mjs` (English at 360 px, German at 1280 px, the
-real shipped files and four eggs in stock: no offer with an empty
-stock; the dish reached from the Cook list, by its address and by Back,
+real shipped files and four eggs in stock: the dish reached from the Cook list, by its address and by Back,
 each opened with one click; the offer under the ingredients, portions
 4 → 8 → 4 and the burrito's sauce, focus and Escape, one line unticked
 and a free name ticked by hand, the message and its focus without a
 ring, the list read from the database, the offer counting what was put
 on, a hand-over that writes nothing keeping Undo, one Undo for two, a
-refused write, other portions with the differing amount listed apart;
+refused write, other portions with the differing amount listed apart,
+not counted and not ticked again;
 in English the module that does not load and one of another build), and
 the site e2e (`scripts/site-e2e.mjs`: Emptio shows the entries with
-their amounts and the dish; Undo leaves the entry ticked there). Not
+their amounts and the dish; Undo leaves the entry ticked there). Without
+a stock and for an own dish: `e2e/hand-over-fresh.mjs` (360 x 720,
+English and German: both groups, the list read from the database, Undo,
+the stock still empty, an own dish's grams on its page, the burrito
+handed over again at other portions after a reload,
+and the burrito and the white sauce on one entry of salt, each again in
+the other language), `test/hand-over-handed.test.ts` (which lines count
+as needed now), `test/hand-over-amount-text.test.ts` (one amount in two
+languages),
+`test/hand-over-lines.test.ts` › 'usualIds …', `test/hand-over-own.test.ts`
+(portions, a swap, a batch in stock, the grams of the page). Not
 proved: a screen reader, a real phone, two spaces and a failed list
 sync on the screen (both drawn from values the unit tests of the write
 pin, not seen in a browser), the installed app's link, a refused write
@@ -2505,14 +2625,31 @@ module with its id changed).
   base-unit figure. For `missing` the need, for `short` the need less
   what is there; none when the source gives none (frikandelle's beef).
   One ingredient in two lines in one unit is added up first ("Salt: 3
-  tsp" for the burrito with guacamole). A spoon-sized amount of a staple
-  (salt, flour for dusting) is handed like any other line when it lacks,
-  in the recipe's spoon; the confirmation lets the cook untick it. The
+  tsp" for the burrito with guacamole), and what is there is taken off
+  that sum once: butter 50 g and 80 g with 20 g in stock ask for 110 g
+  (issue 331). A line the stock covers by itself counts in that sum once
+  another line of the food is short of the same stock, also inside a
+  component that is made: butter 10 g and 80 g with 20 g in stock ask for
+  70 g (issue 334). A stock item that two foods of the dish could use is
+  taken off one of them, first the food it is itself: butter 50 g and salted
+  butter 80 g with 20 g of salted butter in stock ask for 50 g and 60 g
+  (issue 336). Two lines that each fit but not together (50 g and
+  80 g with 100 g in stock) are not asked for, and lines in different
+  units are each asked less the whole stock
+  ([rule](engine-rules.md#what-the-stock-allows)). The rows of "Cooking
+  now" name the same need and stock ("20 g in stock, 90 g needed"); only a
+  component that cannot be made is named there itself, without its lines.
+  A spoon-sized amount
+  of a staple (salt, flour for dusting) is handed like any other line
+  when it lacks, in the recipe's spoon; the confirmation lets the cook
+  untick it. The
   priority is `soon` (Emptio's default), the origin
   `{ kind: 'recipe', app: 'culina', title: <dish in the cook's language>, dish: <key> }`
   with the key `shipped:<id>` (and `#<filling>` where one was chosen),
   and the category is rule 4 of the list package with the usual item of
-  the name as the catalogue's category.
+  the name as the catalogue's category; the household's own words, which
+  it gives in Emptio, go before it (`withWords`, from the collection
+  `list-categories`, which Culina keeps in step and only reads).
 - **Free names**: lines the catalogue lacks (a classic's `wanted` names,
   frikandelle's "Nierenfett" and "Wacholderbeeren") come back apart and
   are not put on the list by themselves; `freeListLines` makes list input
@@ -2530,8 +2667,8 @@ module with its id changed).
   doubled). Per line the result says `added`, `joined` (an entry that was
   there), `already` (an open entry of the same thing already names this
   dish, by its key, or by its title for an entry without a key; with the
-  amount on the list and the amount asked now, so the screen can say when
-  they differ) or `empty` (no name; nothing written). A failed write
+  amount on the list, the amount asked now and the one this dish put
+  there, so the screen can say when they differ) or `empty` (no name; nothing written). A failed write
   writes nothing and says `unavailable`.
 - **Undo** (`undoHandOver`) works from the stored values: a record that
   is still what the hand-over wrote goes back (a new entry is removed
@@ -2591,7 +2728,7 @@ shipped, under the one filter, with:
   is placed too (`useUpMarks` in `src/cook/one-list.ts`, asked by
   `src/dishes/use-up-order.ts`). The row then also says which item sets its
   place, "uses the Leek with 1 day left" (or "past use by", "use by today"),
-  and for a dish that lacks lines how many, "lacks 2" (German "noch 2
+  and for a dish that lacks foods how many, "lacks 2" (German "noch 2
   nötig"), since such a dish can stand above complete ones. With no dated
   item a quiet line says so; when the finder cannot read the notebook (a
   broken ingredient tree) the order places nothing and no such line is
@@ -2720,8 +2857,9 @@ shipped, under the one filter, with:
   build reads the order `not-cooked` as by name).
 - **The stock** is one tap away: "Stock" (German "Vorrat") beside
   the title opens `#/stock`, its own screen under Cook, with "Back to Cook".
-- **Start from one ingredient**, a closed section under the list, opens
-  "What uses <ingredient>" (`#/cook/<id>/with`, below).
+- **Start from one ingredient**, a closed section here until 2026-12-23, went
+  into [What I have](#what-i-have) (issue 228), which leads on to "What uses
+  <ingredient>" (`#/cook/<id>/with`, below).
 - **The old addresses** keep working, without a new history entry:
   `#/start` is no route any more and opens the default route, Cook;
   `#/cook/use-up` keeps the order "Use up first" and is replaced by `#/cook`
@@ -2778,7 +2916,7 @@ uses <ingredient>" only.
   line, "uses the Leek with 1 day left; covers aromatic, sauce" (the engine's
   urgency item and days, or "nothing it uses has a use-by date", then the
   roles covered, or "no roles recorded"); "Lacks: Thyme, Cream (100 g there,
-  200 g needed)" for both origins; the substitutes, "with Salted butter in
+  200 g needed)" for both origins, a food once however many lines use it, as "lacks N" counts it; the substitutes, "with Salted butter in
   place of Unsalted butter" (a sibling, or a shipped substitute effect, for
   own and shipped dishes alike), and where a group or a whole in stock covers a
   line by the engine's group or part rule, "Egg in stock counts for Egg,
@@ -2834,10 +2972,10 @@ uses <ingredient>" only.
   read; the two old fields fall away the next time the finder writes its
   choices. An unreadable entry is the default, never an error. **Test:**
   `test/cook-old-entry.test.ts`, `e2e/cook.mjs`.
-- **Start from one ingredient** (`#/cook/<ingredientId>/with`, heading
-  "What uses Leek"): a section at the top lists the ticked ingredients and
-  a search over the notebook's ingredients by every name (English and
-  German, through `shared/names.ts`). The list keeps the engine's order and
+- **What uses one ingredient** (`#/cook/<ingredientId>/with`, heading
+  "What uses Leek"): reached from [What I have](#what-i-have) with that one
+  ingredient of the notebook ticked ("What of mine uses Leek"), and back
+  there by the arrow. The list keeps the engine's order and
   only own components and dishes that use the ingredient or one it can
   stand in for (`usesIngredient`); "Show everything" leaves it. No shipped
   dish is listed here: the engine has no "uses" question for them yet. The
@@ -2882,68 +3020,91 @@ uses <ingredient>" only.
 Package 3 of [useful first](decisions/useful-first.md); it replaces the
 three-row draw described under "Today's ideas" below (its reasons stay).
 
-- **One walk over every dish** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
-  eligible dish is in one order: proven, new but close and in season take
-  turns, then never-cooked dishes ("Not cooked yet"), then dishes cooked
-  before ("Cooked last week"). Inside a rank the order is seeded by the day and
-  a cycle counter, and spread over the cuisines (round robin), so a first
-  start with no history gives in season first, then a mix of cuisines. "Not
-  for me" dishes are never in it; the filter ("Without meat and fish", others
-  from Dishes) narrows it; a shipped dish and its copy are one. The walk wraps
-  into the next cycle (new seed) only after every dish was shown; a page that crosses the wrap skips a dish it
-  already shows, so two or three dishes never stand twice on one screen.
-- **Today** shows the chips, the **main idea** (large card: kind, name, course
-  and cuisine, one reason line, "Cook this" opening the dish, "Something else"
-  stepping one place on at once) and the next two as rows; "Other ideas" steps
-  three. The place is kept until the page closes, reset on a chip change.
+- **What can be an idea** (`src/dishes/idea-dishes.ts`, since 2026-12-23, issue
+  229): a main course, a soup that is a meal, and an own dish that states no
+  course. Side dishes, sauces, starters, breakfast, snacks, desserts and
+  baking are none, a favourite neither, unless a chip or the filter of Dishes
+  asks for the course: **Soup** brings the light soups (miso soup, milk soups)
+  after the others, **Sweet** desserts and baking. A single part with a course
+  of its own (burger patties, broth, pizza dough) is never one. Which soups are
+  light, which recipes are single parts and which dishes are well known are
+  three short lists by id, a judgement of the project; a kept copy counts as
+  its dish, a [variation](#my-variation) as a dish of its own. **A filter no
+  meal passes** (a cuisine or a character only side dishes have) gives the
+  dishes it keeps, so that the section and its chips never go because of it.
+- **One walk over these dishes** (`src/dishes/walk.ts`, pure; `walkIdeas`). Every
+  one is in one order. The reasons take turns: proven, new but close, in
+  season, well known, quick; then never-cooked dishes ("Not cooked yet"), then
+  dishes cooked before ("Cooked last week") and light soups. **Without history** the first
+  three are so one in season, one well-known dish and one under 30 minutes.
+  Inside a reason the order is seeded by the day and a cycle counter, and
+  spread over the cuisines (round robin). "Not for me" dishes are never in it;
+  the filter ("Without meat and fish", others from Dishes) narrows it; a
+  shipped dish and its copy are one. The walk wraps into the next cycle (new
+  seed) only after every dish was shown; a page that crosses the wrap skips a
+  dish it already shows, so two or three dishes never stand twice on one screen.
+- **The first idea of the day is a main course** where one is left that was not
+  cooked lately (a soup in season comes second), unless a chip or the filter
+  asks for a course.
+- **From Monday to Friday the long dishes** (over 60 minutes) come after all
+  others, so "Something else" does not bring one until every shorter dish was
+  shown; at the weekend they stand among the others. The weekday is that of
+  the app's clock (`isWeekday` of `today()`). An own dish has no time and is
+  never held back; a copy kept from a shipped dish has that dish's time.
+- **The three on the screen differ** (`src/dishes/spread.ts`): any three in a row
+  share no food in season and are not twice the same course of the same
+  cuisine, as long as another dish is left; a dish cooked before does not come
+  forward for it (across the wrap this is not looked at).
+- **Today** shows the chips, the **main idea** (large card: name, course,
+  cuisine and time, one reason line, "Cook this" opening the dish, "Something
+  else" stepping one place on at once) and the next two as rows; "Other ideas"
+  steps three. With one idea alone neither button is there. The time is in minutes ("over 60 min"), the reason stands once:
+  the word above the name ("In season", "Proven") is gone since 2026-12-23. The
+  place is kept until the page closes, reset on a chip change.
 - **Craving chips** (`src/dishes/cravings.ts`, a judgement of the project over
   the time band, the dish characters and courses): Quick (time band quick,
   [time of a dish](dish-times.md)), Cosy (creamy, rich, braised), Fresh
   (light, lemony, uncooked), Crisp (crisp, fried), Spicy, From the oven,
   Soup (course), Sweet (dessert, baking, sweet). A chip is offered only when
-  some dish fits it. The chips are one row that scrolls sideways inside
+  some dish that can be an idea fits it. The chips are one row that scrolls sideways inside
   itself (the page does not; a focused chip scrolls into view), so the main
   idea stays whole above the bottom bar at 360 x 720. **No "Pasta & rice"**: the data has no pasta or rice
-  character. Dish rows, idea cards and the dish page say the time band; the
+  character. Dish rows and the dish page say the time band, idea cards its minutes; the
   Dishes filter has "Quick". "Without meat" is the one kept
   filter setting, shown as a chip; a change redraws the ideas at once (and a
   change in another tab, `storage` event). Several chips combine (all must
   fit); when none does, one line says so and the nearest dishes (fit one,
   the most first) are the ideas, never an empty screen.
-- **"I have …"**: the entry to Cooking now is the one clear second action under
-  the ideas. On Cooking now, **"This can become"** is the first block of the
-  result: up to five dishes (own and shipped) with a line that is a pan
-  ingredient, a group above it or a member below (`src/dishes/become.ts`).
-  Lines the kitchen has anyway (the staples, or their preselection before
-  they are set up, and kitchen water) and a seasoning or garnish the pan does
-  not name (offer role spice or finish: parsley, lemon juice) count for neither
-  side; of the rest
-  the pan must cover at least half (`MIN_SHARE`), so onions and carrots do not
-  offer a pot roast. Ranked by the share of the dish covered times the share
-  of the pan used. Dishes marked "Not for me" (the own copy and its shipped
-  dish are one) are left out, and with "Without meat and fish" on every dish
-  not known to be without (`src/dishes/offered.ts`).
-  The pairing bands are unchanged.
+- **"I have … what can it become?"** stands right under the main idea (issue
+  228; before, under all three ideas) and opens [What I have](#what-i-have). It
+  is the one entry of its kind on Today: "Start from one ingredient" went into
+  it, and "All dishes" and "Stock" follow the ideas as two quiet buttons.
+  There, **"What it can become"** is the first block of the
+  result ([below](#what-i-have), issue 38); until 2026-12-22 it was "This
+  can become", a share of each dish's lines without the finder, replaced by it.
 - **After "Good"**: the dish page shows "Last time: <note>" above the
   ingredients and one line "Next time, change one thing": for a frame, change
   a filling; for a dish with a swappable slot, swap one ingredient; else the
   closest dish by "Dishes like this" as a link; otherwise nothing
   (`src/dishes/next-time.ts`, `src/screens/dish-learn.ts`).
-- Pinned by `test/cook-ideas.test.ts`, `test/next-time-become.test.ts`,
-  `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not proved: that every dish is
-  reached on the real content (unit test only), a real clock, which dishes a chip
-  finds on the real content, the verdict line refreshing without a redraw of
+- Pinned by `test/cook-ideas.test.ts`, `test/idea-dishes.test.ts` (the shipped
+  dishes without history, every fifth day of a year; Quick, Soup and Sweet),
+  `test/next-time.test.ts`, `e2e/cook-ideas.mjs`, `e2e/cook-today.mjs`. Not
+  proved: that every dish is reached on the real content (unit test only), a
+  real clock, whether a cook would sort the three lists the same way, the verdict line refreshing without a redraw of
   the dish page.
 
 ## Today's ideas
 
+The rules for the kinds of idea; which dishes can be one, their order and
+the card are in [the walk](#choosing-the-walk-the-main-idea-the-cravings-2026-12-20)
+above, which wins where the two differ.
+
 Since 2026-12-02 (issue 23; [daily flow](decisions/daily-flow.md)). At the top
 of Cook, under the title, the staples offer and above the search, a section
 **"Ideas for today"** (German "Ideen für heute") shows up to three dishes,
-own or shipped, frames included, with no input and no stock. Each row has
-the kind of idea ("Proven" / "Bewährt", "New, but close" / "Neu, aber nah
-dran", "In season" / "Hat Saison"), the dish as a link to its page, and one
-line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
+own or shipped, frames included, with no input and no stock. Each has the
+dish as a link to its page and one line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
 `src/dishes/ideas.ts` (`todaysIdeas`).
 
 - **Proven**: a favourite, or a dish whose verdict is "Good" (the day it was
@@ -2958,13 +3119,18 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   are one dish: either's day counts for both) that is like a dish the cook
   cooked or marked as a favourite, by the measure of
   [Dishes like this](#dishes-like-this) (`likeness`); the model with the best
-  share names the reason: "Like your Risotto: Creamy, Starchy". The measure
+  share names the reason: "New, like your Risotto: Creamy, Starchy". The measure
   is conservative: on the shipped content 29 of 121 dishes are like another
-  at all. **Not built**: "the same frame or base with another filling": a
-  frame cooked with another filling is the same dish here (no filling is
-  kept per cooking), and another option of a framework slot and a variation
-  that went well are the later sources of issues 68 and 70; the slot takes
-  further candidates without a change of its rule.
+  at all. **Second source** (since 2026-12-22, issue 70): a frame with a
+  [variation](#my-variation) whose verdict is "Good" is offered with one
+  option of that variation changed for one not cooked yet: "“Sunday salad”
+  went well. This time with: Fresh mint". The tap opens the frame with that
+  filling chosen. Cooked are the options of the variations with a day or a
+  verdict and, when the frame itself was cooked, the shipped ones (its
+  filling is not kept per cooking). The option must fit the filter and the
+  cravings as the frame does; with "Without shopping" on there is none. A
+  slot the cook edited so that its option is not known offers nothing. This
+  source holds also when the frame itself was cooked lately.
 - **In season** (replacing "something different" now that
   [the season table](#in-season) exists): a dish with produce harvested in
   the cook's calendar month, by the table, as the dish page asks it
@@ -2972,8 +3138,12 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   optional line not counted). Reason: "In season: Asparagus" and, on its own
   line, "The app's judgement, for Germany." Left out in a month when no dish
   has any. It does not need a day: a dish cooked yesterday may be in season.
+- **Well known** and **quick** (since 2026-12-23): a never-cooked dish of the
+  start set (`WELL_KNOWN`: Thai red curry, burgers, tacos, pizza …), "A
+  well-known classic", and one under 30 minutes, "For when time is short".
+  With the chip or the filter Quick on, no reason says "quick": all are.
 - **A "Not for me" verdict** ([verdict](#verdict-after-cooking)) keeps a dish
-  out of all three and out of the models of "like"; on a shipped dish or on
+  out of all ideas and out of the models of "like"; on a shipped dish or on
   its copy in the notebook it wins over another verdict on the other. No idea
   draws on the dated stock or "Use up first".
 - **The one dish filter applies** to what is offered (origin, course,
@@ -2995,7 +3165,7 @@ line of why. `src/screens/cook/ideas.ts` draws it; the rules are pure in
   that the ideas do not change before the eyes; where the catalogue is there
   already (the way back from a dish) it is drawn at once, so that the list
   below keeps the place the list-place scroll restores.
-- **Layout**: three rows of the list style, the kind in muted text above the
+- **Layout**: a card and two rows of the list style, the reason under the
   name; at 360 px every target is at least 44 px and nothing scrolls
   sideways.
 
@@ -3009,16 +3179,89 @@ real device's clock, a screen reader, whether 28 days is the right "long",
 whether the cook finds the reasons enough (a judgement of the agent, for
 the owner's review).
 
+# What I have
+
+`#/cook/have` (German "Was ich habe"; issue 228, 2026-12-23), opened by
+"I have … what can it become?" on Today: the cook ticks what is at hand and
+sees which dishes it can become and what fits with it. The ticked foods are
+the same set as the pan of [Cooking now](#cooking-now), which "Cook with
+these" opens; one screen module draws both (`cookingNowScreen(phase)`,
+`src/screens/cook/cooking-now.ts`), and the words that differ stand under
+`have` in `src/strings-cooking.ts` (`phaseWords`, `src/cooking/words.ts`).
+Everything under [Cooking now](#cooking-now) holds here too, but for this:
+
+- **No pan yet.** The heading is "Ticked", the chips stand in the order
+  ticked, no row says when to add, and "What it may still need" and "Save as
+  dish" are not here: they come with "Cooking now".
+- **Before anything is ticked** there is no list of the catalogue (it began
+  with Abiyuch and Acerola) but sixteen common foods as buttons under "Common foods" (`src/cooking/starters.ts`: chicken, ground beef, fish, eggs,
+  potatoes, carrots, tomatoes, bell peppers, zucchini, broccoli, cauliflower,
+  mushrooms, spinach, leeks, cabbage, cheese). The choice is the project's
+  own, not from a source; staples (rice, pasta, onions) are taken to be there
+  and are found by the search. After a tap on one the others stay, to pick
+  from; they go once something is ticked another way. "Without meat and fish"
+  takes out the chicken, the beef and the fish. The same in Cooking now with
+  an empty pan. A button has the name the chip has after the tap.
+- **Another word for a food** finds it and is named on the row: "minced beef"
+  gives "Ground beef, also called Minced beef"
+  ([English aliases](ingredient-catalogue.md#english-aliases)).
+- **The search** ("Search an ingredient") lists the food itself first
+  (`nameRank`, `src/shared/name-rank.ts`): the exact name, singular and plural
+  alike ("potato", "Potatoes"); a name that begins with the word ("Egg
+  whites"); one that begins with the letters ("Eggplant"); one with the words
+  in it in any order ("coconut oil", "Oil, coconut"); the letters anywhere.
+  Within a rank a hit in the shown name comes before one in another name, and
+  short names before long ones. Letters found only in a name of the other
+  language come after all of these ("ham" is not the parsnip, German alias
+  Hammelmöhre); of two foods whose other name is the word, the one with kinds
+  comes first ("Paprika": the vegetable, then the powder). Of a group and its kinds under the very same
+  shown name ("Tomatoes" twice, ten times "Milch") only the group is listed,
+  as nothing on the row tells them apart and the finder counts the group for
+  each kind. While a word is typed the results stand alone right under the
+  field.
+- **A tap on a result** ticks it, empties the field and leaves the focus
+  there, so the next word can be typed at once; a screen reader is told
+  "Chicken is ticked." A tap on a common food or on a fit does not open the
+  keyboard.
+- **A tap counts also when an answer comes in under the finger** (issue 255,
+  here and in Cooking now). The pairings and "What it can become" arrive
+  later and redraw the list; while a finger or the mouse button is down on the
+  screen they wait until the click is through, the finger scrolls away, or
+  0.3 s after a release without a click (`pressHold` of
+  the [frame](../../../packages/host/docs/frame.md)). Before, the pressed row was replaced: the tap
+  did nothing or, with a touch, ticked the food that had moved under the
+  finger.
+- **One ticked food** already shows what it can become (from two on until
+  2026-12-23). With one ingredient of the notebook ticked, "What of mine uses
+  Leek" opens the own components and dishes with it
+  ([What uses one ingredient](#cook)).
+
+**Test:** `test/have-search.test.ts` (search order and common foods on the
+shipped catalogue), `test/pan-dishes.test.ts` (the ranking for the three
+foods of the issue), `e2e/what-i-have.mjs` (the walkthrough at 360 x 720 in
+English and German and at 1000 x 700), `e2e/tap-during-answer.mjs` and the
+host package's `test/press-hold.test.ts` (an answer during a press, held back by the test),
+`e2e/cook.mjs` (on to "What uses
+Leek"). Not proved: a real phone's keyboard and touch, a screen reader, whether these
+sixteen foods are the ones a cook has. Screenshots:
+[nothing ticked](screenshots/what-i-have-empty-360x720-light.png),
+[three foods](screenshots/what-i-have-360x720-light.png),
+[dark](screenshots/what-i-have-360x720-dark.png),
+[German](screenshots/what-i-have-de-360x720-light.png),
+[desktop](screenshots/what-i-have-1000x700-light.png).
+
 # Cooking now
 
 `#/cook/now` (German "Ich koche gerade"; issue 19, phase 2 of the
-[daily flow](decisions/daily-flow.md)): the cook ticks what is in the pan
-and sees every ingredient ranked by how well it fits with it. Reached from
-Cook by one link under the title, "Cooking now" with the line "Tick what is
-in the pan and see what fits." The route is an action of Cook (the
-navigation shows Cook), its own entry in the one back stack; the frame's
-header has the title and the arrow "Back to Cook". It is not in the native
-Linux app (issue 25).
+[daily flow](decisions/daily-flow.md)): the same ticked ingredients once they
+are in the pan: the order they go in, when to add another, what the pan may
+still need, and every ingredient ranked by how well it fits. Reached from
+[What I have](#what-i-have) by "Cook with these" (until 2026-12-23 from Today
+directly). The route is an action of Cook (the
+navigation shows Today), its own entry in the one back stack; the frame's
+header has the title and the arrow "Back to What I have". The native Linux app
+has both since 2026-12-23 ([native app](native-linux.md#screens)),
+without "Save as dish".
 
 - **The pan.** Chips at the top under "In the pan", each a button that takes
   the ingredient out (its name says "Remove Carrots from the pan"), with a
@@ -3030,14 +3273,14 @@ Linux app (issue 25).
   knows." Nothing in the
   pan: "Nothing in the pan yet. Tap an ingredient below or search for one."
   and no buttons. No text field is focused when the screen opens, and a tap
-  on a row of the list does not open the keyboard (the focus moves to the
-  heading "In the pan").
+  on a fit does not open the keyboard (the focus moves to the
+  heading "In the pan"); after a tap on a search result it stays in the field.
 - **What fits (rewritten 2026-12-20, [kitchen affinities](kitchen-affinities.md)).**
-  Under the search field, after "This can become", every ingredient of the
+  Under the search field, after "What it can become", every ingredient of the
   catalogue and of the notebook that is not in the pan, ranked by `fitView`
-  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown in
-  sections, each with its heading and at most eight rows and a "Show N more"
-  (40 at a time): **Strong fit** (what cooks combine with several of the
+  ([engine rules](engine-rules.md#pairing-fit-in-bands)) and shown by role
+  (next point) or in one list in sections by fit, each with its heading and
+  at most eight rows and a "Show N more" (40 at a time): **Strong fit** (what cooks combine with several of the
   pan's ingredients, or with the one, for a pan of one), **Good fit** (with
   one), **Might work** (only shared flavour compounds, FlavorDB, from the
   `FIT_SOME` score) and **Everything else** (little fit and no data, in the
@@ -3055,8 +3298,116 @@ Linux app (issue 25).
   table at once, before the flavour data has come in (and without it when it
   did not load). An ingredient that stands for an ingredient in the pan, or
   for a group of one, is left out (`outsidePan`).
-  The screen reads, top to bottom: the pan, the search, "This can become",
+  The screen reads, top to bottom: the pan, the search, "What it can become",
   "What fits", then the folded "What it may still need" (below).
+- **By role (issue 210, 2026-12-23).** What fits stands in the groups of
+  [the dish editor's "Goes with"](#dishes): "Another vegetable", "A protein",
+  "A spice or aromatic", "Something for the sauce", "To finish", "Something
+  else" (`offerRoleOf`, `src/pairing/roles.ts`), in What I have too. Each is a
+  fold with the number of its ingredients, open at first with four rows
+  (`ROLE_ROWS`) and "Show N more"; inside, the strong fits come first and each
+  row says its fit in words before the reason ("Strong fit · goes with
+  Carrots"), as no heading does. A role nothing fits is not drawn. What
+  fits little or has no data is one last group, "Little fit or no data",
+  closed at first: divided by role it would put foods that do not fit under
+  "What fits" ("Everything else" would read like "Something else"). A folded
+  group stays so while the screen is open. The tick **All in one list, by
+  fit** above the groups gives the sections by fit instead, as the list was
+  until then; it is kept on the device under `culina.cookingList`
+  (`{ oneList }`, `src/prefs.ts`; anything unreadable is by role) and holds
+  for both screens. The search still finds across the groups and shows one
+  list. Under the list a line says that the grouping is the app's judgement.
+  Both shells call `src/cooking/role-groups.ts` (`partsOf`, `partHeading`,
+  `fitWord`). Decided by the agent: the rows at first, what is closed, and
+  that "one list" keeps its headings by fit. Screenshots:
+  [by role](screenshots/cooking-now-list-360x720-light.png),
+  [one list](screenshots/cooking-now-one-list-360x720-light.png),
+  [German, dark](screenshots/cooking-now-list-de-360x720-dark.png),
+  [desktop](screenshots/cooking-now-list-1000x700-light.png).
+- **The keyboard focus stays (issue 283, 2026-12-24, here and in What I
+  have).** The screen draws its chips, common foods and list anew on a change of the pan and
+  again when the pairings or "What it can become" come in. The control that
+  had the focus (a chip, a common food, a dish, the switch, the heading of a
+  group, a row, "Show N more", "What it may still need") has it afterwards,
+  and the page does not scroll to it (`drawKeepingFocus` and `keepFocusAs`,
+  `src/screens/editor/form-bits.ts`). A control the new list no longer
+  holds, such as a dish the changed pan does not offer, cannot keep it.
+- **"Show N more" hands the focus on (issue 288, 2026-12-25, here and in
+  What I have).** Every press with the focus on it gives the focus to the
+  first row it added, which stands where the button was; the button itself is
+  then far below, and Tab goes on through the added rows. Where that row, taller than
+  the button, would be cut off or lie behind the bottom navigation, the page
+  moves just enough to show it. Enter held down does not tick the row
+  (decided by the agent). Code: `moreButton`, `src/screens/cook/cooking-rows.ts`.
+- **What it can become (issue 38, 2026-12-22).** From one ingredient in the
+  pan (two until 2026-12-23), under the search: up to five dishes, own and shipped, that the finder
+  ([what the stock allows](engine-rules.md#what-the-stock-allows)) allows
+  with a stock made in memory of the pan and the staples, and nothing else
+  (`src/dishes/pan-dishes.ts`). Each pan ingredient is an item with no
+  amount, each staple an item marked always there; a staple in the pan
+  counts once, as the pan's. The staples are the ones set up on "Your
+  staples"; before any is set up (none there, none gone) the preselection
+  of that screen, so a pan is not judged against an empty kitchen (decided
+  by the agent, as the old block did). Nothing is written to the stock or
+  anywhere else, and the notebook's own stock is not read (no inventory).
+  - **Which dishes**: those that use at least one pan ingredient (a line of
+    the dish takes its item: its own, a group or a part, a sibling or a
+    declared substitute, as the finder says) and lack at most three
+    foods (`MAX_LACKING`; a food in two lines of the recipe counts once, issue 302). Only when no such dish puts the foods together (uses
+    two of them, or the one that is ticked) may one that does lack up to five
+    (`MAX_LACKING_TOGETHER`, issue 228): chicken, cauliflower and rice have no
+    dish of two within three foods, and the rice plate with chicken lacks
+    five. A dish of two foods that lacks six or more is still not offered.
+    Ranked by how many pan ingredients a dish uses, then a dish that is
+    nothing but the food itself with water and salt last (plain steamed rice,
+    a boiled egg), then by fewest lacking foods, then own before shipped in the finder's
+    order. A shipped dish and the own copy of it are one dish.
+  - **Frames** are asked again with every other filling of their slots
+    (`src/dishes/fillings.ts`, as "Without shopping" does): the filling that
+    uses the most of the pan, then lacks least, then changes fewest slots, is
+    the one offered. A tap on such a row chooses that filling first, as the
+    frame's page would (kept while the app is open, never stored), and opens
+    the dish. A slot takes one option, so for cucumber, tomato and pearl
+    barley the grain salad comes with barley and cucumber (as shipped), and
+    for tomato and barley with the tomato chosen.
+  - **A row**: the dish's name, "uses: Onions, Carrots" (the pan's names, in
+    the order of its chips, the order they go in), and, when it lacks something, "lacks: Green peas" (one
+    or two foods named, each once, in the finder's words) or "lacks 3 more". No score.
+    German "Was daraus werden kann", "nutzt: …", "braucht noch: …", "noch 3 nötig".
+  - **Nothing found**: one quiet line, "Nothing in the app uses these yet.",
+    and no heading. With one ingredient no row says what it uses.
+  - **Filters**: a dish marked "Not for me" is left out; with "Without meat
+    and fish" on, a dish not known to be without, and a frame whose filling
+    has meat or fish (the flag of that filling, which
+    `test/frame-options.test.ts` pins to the filter).
+  - **What the shipped data gives** (2026-12-22, preselected staples): for
+    the owner's pan of carrots, mushrooms, onions and coconut oil with rice:
+    egg fried rice (lacks nothing), green pea soup (lacks the peas), Mexican
+    red rice (lacks tomatoes), the rice plate with a stir-fry (lacks tomatoes
+    and cucumber) and vegetable broth (lacks 3). Not the rice bowl: each of
+    its 48 fillings lacks at least four lines (salmon or tofu, edamame,
+    cucumber, sake). No shipped dish with mushrooms comes within three
+    lacking lines, so the mushrooms are used by none. Carrots and onions
+    alone offer Sauerbraten, lacking the beef: the old block's rule that the
+    pan cover half a dish kept it out; the issue's rule shows what it lacks
+    instead.
+  - **Cost**: the finder over the shipped dishes and the other fillings takes
+    about 50 ms in Chromium on a desktop and about a quarter of a second with
+    the CPU slowed four times (as a slow phone), measured 2026-12-25; before the
+    ingredient tree was read once for all of them (issue 298) about 400 ms and
+    1.3 to 1.9 s. It is asked only when the pan
+    changes, not on a key in the search. It runs after the tap is drawn, in
+    steps of eight dishes (`panDishesSteps`, `STEP`) and slices of at most
+    30 ms (`src/dishes/in-slices.ts`), so the chip, "What fits" and the keys never wait for it; the
+    finder's ranking is a total order, so the steps give the list of one
+    pass. Until the answer is in, the rows of the pan before stay and the
+    results say they are busy (`aria-busy`); a newer pan drops the work for
+    an older one; a step that fails ends the busy state with no section.
+    Found in review on 2026-12-22: as one pass, the tapped chip appeared
+    about 2.1 s after the tap at 4x slowdown.
+  - Screenshots: [light](screenshots/cooking-become-360x720-light.png),
+    [dark](screenshots/cooking-become-360x720-dark.png),
+    [German](screenshots/cooking-become-de-360x720-light.png).
 - **One row per flavour entity.** The catalogue has 780 entries and the data
   one entity for, say, twenty kinds of milk; ranked one by one they would
   fill the first pages with one fit. The list shows the entry that names its
@@ -3066,20 +3417,18 @@ Linux app (issue 25).
   milk, are listed once. A search finds each of them."). A search shows every
   entry that matches, so "buttermilk" finds all its kinds. Entries without an
   entity and the cook's own ingredients (not in the catalogue) are all shown.
-  Only a ranked list is folded: with an empty pan (also after "Start over")
-  or one the data does not know, the list holds every entry by name.
   The ranking itself (`fitView`) is over every entry. Decided by the agent,
   not by the owner: the issue says "every catalogue ingredient ranked".
 - **Without a ranking.** While the pan is empty nothing can be ranked: the
-  list is by name, without sections, with a line that says so ("Show 40 more"
-  pages it). With a pan nothing in the data knows, a quiet line says so and
-  the list is by name too. While the flavour data loads, or when it did not,
+  common foods stand there instead of a list ([above](#what-i-have)). With a
+  pan nothing in the data knows, a quiet line says so and there is no list
+  either; the search finds everything (by name until 2026-12-23). While the flavour data loads, or when it did not,
   a quiet line says so; the table's rows are there already.
 - **Search in the list.** One search field ("Search an ingredient") filters
   the list by every name, English and German and the aliases
-  (`matchesAnyName`, `src/shared/names.ts`; "kase" finds "Käse"). A found
-  ingredient keeps its section and reason, so "ginger" shows at once how well
-  it fits; when it was found through a name other than the shown one, the
+  (`nameRank`, [the order](#what-i-have); "kase" finds "Käse"), "Show 40
+  more" at a time. What it finds is one list without the groups; each row
+  keeps its reason, so "ginger" shows at once what it goes with; when it was found through a name other than the shown one, the
   row says "also called …". A tap on a row adds the ingredient to the pan.
   Nothing found: "No ingredient has that name."
 - **Kept across a reload.** The pan is a draft in the drafts store
@@ -3108,7 +3457,7 @@ Linux app (issue 25).
   the cook made up), as the filter leaves out a dish it cannot tell. One
   quiet line says so: "Without meat and fish is on: meat and fish are not
   offered. 5 ingredients the catalogue cannot tell are left out too. You
-  can change it on Cook." What the catalogue cannot know (a plant food that
+  can change it in the filter of the dishes." What the catalogue cannot know (a plant food that
   holds meat in fact, stock, fish sauce) is as above: not judged. The pan
   itself is not edited by the filter.
 - **What it may still need.** Under the pan's buttons, while the pan holds
@@ -3137,20 +3486,44 @@ the first rows are what the data gives, not a recommendation (for the
 owner's pan of carrots, mushrooms, onions and coconut oil they are butter, milk,
 cheddar, pork, beef and chicken). A real phone's keyboard was not tried.
 
+**Test of "What it can become":** `test/pan-dishes.test.ts` (the stock
+made in memory, the notebook's stock not read and nothing written to it, the
+owner's pan on the shipped data, the ranking, the grain salad with each
+filling and the tap that chooses it, the filter with its control, "Not for
+me", an own dish, the section from two ingredients, the lacking words),
+the steps giving the list of one pass,
+`e2e/cooking-become.mjs` (360 px, English and German: no section for one
+ingredient, rows with what they use and lack, layout, the quiet line, the
+grain salad opened with the tomatoes chosen, nothing in the stock, the tapped
+chip drawn while the section is still worked out, no task of a tick of 250 ms
+or more in at least one of up to three readings, "uses" in the order of the
+chips). Not proved: a real phone, the time on one (the bound on a task is
+measured on the machine that runs the check), a tick that is slow only now and
+then.
+
 **Test:** `test/cooking-now.test.ts` (the pan draft, the slots, what is
 offered with the filter on and the control without it, the ranking on the
 shipped files with the owner's pan, what is left out while the data did not
 load, Undo of Start over, one row per entity, the search by every name),
-`test/router-cook.test.ts`, `e2e/cooking-now.mjs` (360 px, English and
+`test/router-cook.test.ts`, `test/cooking-role-groups.test.ts` (the groups on
+the shipped files, nothing lost or twice, band order, one list as the
+control, the kept choice), `e2e/cooking-now.mjs` (360 px, English and
 German: the way in, nothing focused, the owner's pan ticked by the search,
-the list redrawn with bands, paging, ginger's band by search and a tap that
+the groups by role, folding, "Show more" of one group, the switch by
+keyboard and after a reload, the one list with its bands, paging, ginger's band by search and a tap that
 adds it, a reload that keeps the pan, Undo, Start over, no data under its
 heading, Save as dish with one slot per ingredient and no amount, nothing in
 the stock, the filter with its control, the list by name again after Start
 over, the chips in stage order, ginger
 "At the start, with the onions", "What it may still need" as one closed
 line naming sour and not savoury with the search field on the first screen,
-and opened by a tap with the hint for nothing sour).
+and opened by a tap with the hint for nothing sour; the switch keeps the
+focus when the dishes come in after the press), `e2e/cooking-now-focus.mjs`
+(each control named above with the focus while the dishes or the pairings,
+held back by the test, come in; "Show more" by keyboard at the lower edge of
+the window, at 360 and 1000 px: the first added row has the focus and is in view, Enter held
+down ticks nothing, Tab goes to the next row). Not proved for the
+focus: a screen reader, a browser other than Chromium.
 
 # Classics
 
@@ -3173,11 +3546,11 @@ view logic is in `src/classics/` (no DOM), the screens in
   origins since 2026-11-21, [dishes](#dishes)). In this order, so that the
   ingredients are on the first screen at 360 x 720: the name, the original
   name, the quiet line (course, cuisine, meat flag, "Shipped with the
-  app"); what the star is for ("The star marks a favourite for Cook.") and the
+  app"); what the star is for ("The star marks a favourite.") and the
   copy button, **Copy to my notebook to change it**, which keeps the dish as
   version 1 of an own dish (the end of cooking still says "Keep in my
   notebook"); the characters; a portions stepper, default 2; the ingredient lines per component and
-  for the dish; [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
+  for the dish ([no part twice](#no-part-twice)); [today's learning point](#todays-learning-point) where the dish has one; "Cook step by step"; the whole method; [Dishes like this](#dishes-like-this) where there are any; then, each closed behind
   a tap (`<details>`), **Goes with** (below), **Nutrition per portion** (below) and **Source**. **The
   app does no arithmetic**: amounts come from `deriveClassic` and are only
   rounded for display with the shared helpers (`formatMass` for grams,
@@ -3189,6 +3562,22 @@ view logic is in `src/classics/` (no DOM), the screens in
   carries a quiet star (a screen reader hears "amount set by us, see About
   this recipe"), and "About this recipe" says what the star means. The words
   are no longer in the row (useful first); the native app still shows them.
+- <a id="no-part-twice"></a>**No part twice** (issue 142, 2026-12-23; shipped and own dishes, on the
+  dish page, in "Get ready" and "Whole recipe", and in the native app). A slot filled by a component whose
+  lines stand above under its name gets no line under "For the dish" unless the
+  line says more than the name: an amount, "to taste", a note or the
+  settled mark. An own dish whose slot has an amount therefore keeps the
+  line with its total; a kept frame, whose slots have none, does not. "For the
+  dish" is left out when nothing remains (the burrito, the grain salad,
+  every recipe of one component) and holds the plain ingredients where
+  there are some (the pizza's mozzarella). **"optional" is not lost with the line:** it
+  stands beside the component's heading ("Fresh tomato salsa optional"), or on the
+  line of a part listed without a heading, unless another slot or component
+  needs that component. A component that has no lines or is not in the
+  notebook keeps its line, since nothing above names it. One rule for all:
+  `withoutRepeats` (`src/classics/dish-slots.ts`). **Test:**
+  `test/dish-slots.test.ts` (every shipped recipe and frame, own dishes),
+  `e2e/dish-parts.mjs`. Screenshots `screenshots/dish-parts-*`.
 - **What a line shows and what is behind the Source tap.** Running text is
   what helps the cook: the name, the amount, the line's cooking `note`
   ("Boiled potatoes, cut into slices."), "optional" and the settled mark. **A
@@ -3401,14 +3790,51 @@ screen says, besides its parts:
   shows its answer and, under it, "A judgement of this app, written by an
   AI model. Nobody has cooked it." (or "Source: …" for a sourced one).
 
-The native Linux app shows none of these yet
-([153](https://github.com/nexumia-de/domus/issues/153)).
-Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
+The native Linux app shows the same since 2026-12-23
+([native](native-linux.md#what-a-frame-says)). Which combination the dish
+shows and filling the slots from one are `src/classics/combinations.ts`,
+for both apps. Tests: `test/frame-texts.test.ts` (the build's refusals, every shipped
 frame has the texts, the wording rule in both languages, the step and the
 combinations), `e2e/frame-texts.mjs` (the grain salad in English and
 German at 360 px, the cook screen, the burger plate as a frame without
 a choice). Not proved: that the texts are good cooking (nobody cooked any
 frame), a real phone, a screen reader.
+
+## My variation
+
+Since 2026-12-22 (issue 70, [frameworks](decisions/frameworks.md), point
+3). The page of every shipped dish, frame or not, has **"Save as my
+variation"** ("Als meine Variante speichern") under "Choose what goes in",
+or under the ingredients where nothing can be chosen.
+
+- **Saving.** The button opens a name field in place, offered as the dish's
+  name with the options chosen in place of the shipped ones ("Grain salad
+  (Bulgur)"; without a choice the name alone). A name not touched follows a
+  later choice, a typed one stays. Save copies the dish as Keep does (the
+  chosen fillings in it, the alternatives for Swap beside it, the portions
+  shown), with that name and the link `basedOn`
+  ([data model](data-model.md#dish)), and opens the own dish. An empty name
+  says so and saves nothing. A dish with an ingredient the catalogue lacks
+  has no button, as it has no Keep.
+- **The link, both ways.** The own dish says "Based on: Grain salad" under
+  its version, with the way back. The shipped page lists **"My
+  variations"**, each with its [verdict](#verdict-after-cooking) where it has
+  one; without a variation there is no list. Deleting the dish takes its row
+  away, Undo brings it back. "Copy to my notebook to change it" and "Keep in
+  my notebook" stay as they were and set no link.
+- **A variation is a dish of its own** for the day, the verdict and the
+  ideas: "Not for me" on it leaves the frame on offer, which a plain copy's
+  does not (`dishOf`, `src/dishes/ideas.ts`).
+- **"New, but close"** has it as a second source
+  ([today's ideas](#todays-ideas)).
+- **Files**: `src/classics/variation.ts` (name, list),
+  `src/screens/classics/variation.ts`, `src/dishes/variation-option.ts`. The
+  native Linux app has no notebook and shows none of it.
+- **Tests**: `test/my-variation.test.ts` (saving with controls, edit, restore
+  and "Make a variation" keep the link, delete and Undo, export and import,
+  a version 6 file, the ideas), `e2e/my-variation.mjs` (English and German at
+  360 px). Screenshots `screenshots/my-variation-*`. Not proved: a real
+  phone, a screen reader, two tabs.
 
 # Language
 
@@ -3475,12 +3901,12 @@ destinations Cook, Notebook, Ratios described below and in
 screens do.
 
 - **Three destinations** (`NAV_ENTRIES`: `today`, `dishes`, `mine`; German
-  Heute, Gerichte, Meins). **Today** is `#/cook`: "Cooking now", the way to
-  the stock, the staples offer, the ideas, "Start from one ingredient" and
-  the link "All dishes". **Dishes** is the new route `#/browse`: the one
+  Heute, Gerichte, Meins). **Today** is `#/cook`: the staples offer, the
+  ideas with "I have … what can it become?" right under the first, and the
+  links "All dishes" and "Stock". **Dishes** is the new route `#/browse`: the one
   list with search and filter (`src/screens/cook/browse-screen.ts`, the
-  list that was the lower half of Cook). **Mine** opens the notebook's
-  Components; its tabs are Components, My dishes and Variety, and under
+  list that was the lower half of Cook). **Mine** opens on
+  My dishes (until 2026-12-23 on Components); its tabs are My dishes, Components and Variety, and under
   them three quiet links: Techniques, Stock, Tools (the ratios).
 - **Old addresses keep working.** `#/start` and an unknown hash open
   Today; `#/classics[/<country>]` and `#/cook/use-up` are replaced by
@@ -3502,6 +3928,36 @@ screens do.
   `e2e/dish-season.mjs`. **Not proven:** the time band on a card (the
   dishes carry no time yet); a real phone; the ideas on Today do not
   react to a filter set on Dishes until Today is opened again.
+
+# Mine says where one is (2026-12-23)
+
+[Issue 257](https://github.com/nexumia-de/domus/issues/257).
+
+- **The header says "Mine"** ("Meins") on My dishes, Components and Variety;
+  the tab says which of them it is. The document's title names both ("My
+  dishes - Mine - Cook's Workbench"), so that browser tabs and the history can
+  be told apart. An entry opened from a list has its own name in the header, as
+  before. Skills, Tools and Stock keep their own titles and the arrow back.
+- **My dishes is the first tab and the one that opens** (`NAV_ROUTE`); "Back to
+  Mine" leads there too.
+- **Favourites** stand at the top of My dishes, above "In my notebook":
+  shipped and own, by name, with course, cuisine and the day last cooked. While
+  both kinds are listed an own one says "My dish", because a copy kept from a
+  shipped dish has its name. An own favourite stands in both lists. The search
+  narrows both. Without a favourite there is no such list and no heading.
+- **A favourite opened there** stays under Mine, "Back to the list" leads back
+  to My dishes, and from 720 px My dishes stands beside it, not the one list
+  of Dishes; the list follows the star and the day it was cooked.
+- **Components** lists the own ones, then the shipped ones, as before.
+- **The tabs** never break inside a word: each is at least as wide as its
+  longest word, and "My dishes" takes two lines where the column is narrow.
+- **Test:** `test/router-cook.test.ts`, `test/strings.test.ts` (no part has the
+  name of a destination), `test/dishes-notebook-list.test.ts`,
+  `e2e/navigation.mjs` (header, first tab, document title; the tabs at 320, 360,
+  720, 1000 and 1280 px in both languages, also with the wide font),
+  `e2e/dish-favourite.mjs`, `e2e/components-shipped.mjs` (the order of the two
+  groups). **Not proven:** a screen reader, which hears "Mine" on each of the
+  three tabs; a real device.
 
 # Navigation
 
@@ -3538,7 +3994,7 @@ screens do.
   up first", `#/classics` and `#/classics/<country>` open Cook with the
   shipped dishes chosen; `#/components`, `#/dishes`, `#/stock`, `#/stock/add`,
   `#/stock/<id>/edit`, `#/cook/<id>/with` and `#/settings` are as before. The
-  Notebook entry opens on Components.
+  Notebook entry opened on Components (Mine opens on My dishes since 2026-12-23).
 - **The header is the frame's** (`@nexumia-de/hospes/frame`, [frame](../../../packages/host/docs/frame.md);
   issue 49, step 3 of the [shared shell](../../../docs/decisions/shared-shell.md)): on every page it
   shows the page's title (the one `<h1>` of the page; the app's name is not in it, only in the document
@@ -3688,7 +4144,7 @@ the rail from 720 px, with an optional action such as "Undo". **It goes by itsel
 8 seconds with Undo** (the same in every app; until 2026-12-06 Culina's own took 10 seconds), it
 stays while focus is in it, **and it goes when the user goes to another screen** (the shell dismisses it on every navigation; a navigation within half a second of
 the toast belongs to the action that showed it, such as Save followed by the opened record, and
-keeps it). Undo after that is gone, as the [import](#the-import-screen) text says for a
+keeps it). It also goes, however new, when another space is chosen on the Stock screen. Undo after that is gone, as the [import](#the-import-screen) text says for a
 reload. While a toast shows, the page has room under its last row (`--toast-space` on the
 root, the bottom padding of the main area), so the toast never covers the last row of a list.
 **Test:** `e2e/stock.mjs`.

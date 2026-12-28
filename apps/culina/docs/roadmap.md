@@ -39,13 +39,13 @@ it. Tracking issue [26](https://github.com/nexumia-de/domus/issues/26).
 One agent works through the phases in order, since the issues share the
 Cook screen and these documents.
 
-| Phase          | Issues, in order                                                                                                                                                                                                      | Goal below |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish (built), 23 today's ideas (built), 42 one learning point (built)                            | 4, 5, 9    |
-| Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                            |            |
-| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become, 70 my variation, 40 a staple that is gone | 7, 8       |
-| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says (built); then 72 technique pages (built), 73 variety this year (built)                                            | 5, 7, 9    |
-| Later          | 31 Davidis 1849 (built); the native app (25 and its follow-ups); sync of the notebook (goal 10)                                                                                                                       | 8, 10      |
+| Phase          | Issues, in order                                                                                                                                                                                                                      | Goal below |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1. The core    | 39 staples (built), 69 without shopping (built), 43 the day and the verdict (built), 41 season (built), 63 time of a dish (built), 23 today's ideas (built), 42 one learning point (built)                                            | 4, 5, 9    |
+| Pause          | the owner cooks with it and gives verdicts                                                                                                                                                                                            |            |
+| 2. Cooking now | 49 the shared frame, 54 the destination of a dish, 19 the screen (built), 20 when to add, 21 what it still needs, 22 by role, 68 frameworks (built), 38 what it can become (built), 70 my variation (built), 40 a staple that is gone | 7, 8       |
+| 3. Every base  | 64 the 31 older dishes taken apart, then every common base by family, with 71 what a framework says (built); then 72 technique pages (built), 73 variety this year (built)                                                            | 5, 7, 9    |
+| Later          | 31 Davidis 1849 (built); the native app (25 built 2026-12-22; its follow-ups); sync of the notebook (goal 10)                                                                                                                         | 8, 10      |
 
 "Without meat and fish", the one filter kept on the device, holds for
 every screen of the daily flow.
@@ -157,12 +157,15 @@ pages (72) and a view of variety without streaks (73).
    (owner, 2026-11-23, [decision](decisions/flavordb.md)), built the
    same day: the data (936 ingredients), its links to the catalogue
    (630 of 720), "Goes with" on the dish screen and, in the dish editor,
-   while a dish is put together (a tap adds an offer as a slot). Not
-   built: in the native app; components as offers. **Offers by role** are
+   while a dish is put together (a tap adds an offer as a slot), and
+   since 2026-12-22 in the native app (issue 25,
+   [native app](native-linux.md#screens)) with "Cooking now". Not
+   built: components as offers. **Offers by role** are
    built in the dish editor (issue 22, 2026-12-02): "Goes with" groups its
    offers as vegetable, protein, spice, sauce and finish, and a tap goes to
-   a slot of that role; the same grouping in "Cooking now" waits for that
-   screen (issue 19). **What a dish still
+   a slot of that role; "Cooking now" and "What I have" group what fits
+   in the same way in both apps, with a switch to one list by fit (issue 210,
+   2026-12-23, [behaviour](behaviour.md#cooking-now)). **What a dish still
    needs waits for the owner**: where that data comes from
    ([building kit](decisions/building-kit.md), the open point);
    no data set with a usable licence was found
@@ -172,7 +175,8 @@ pages (72) and a view of variety without streaks (73).
    a "Cooking now" screen ranks every ingredient by fit in bands, when to
    add and what the pan still needs come from two tables written by an AI
    model and marked as judgement, and offers by role and the native app
-   follow; issues 18 to 22 and 25 under the tracking issue 26. Fit in
+   follow; issues 18 to 22 and 25 under the tracking issue 26 (25, the
+   native app's "Goes with" and "Cooking now", built 2026-12-22). Fit in
    bands is built (issue 18), and so is the screen "Cooking now" (issue 19,
    [behaviour](behaviour.md#cooking-now), 2026-12-06): the pan ticked by a
    search, every ingredient ranked in bands with when it goes in, kept across
@@ -182,7 +186,8 @@ pages (72) and a view of variety without streaks (73).
    agent, and the dish editor's "What it may still need"; "Cooking now" shows it too (issue 19, [behaviour](behaviour.md#cooking-now), 2026-12-06), and the book's checklist follows. **Added on 2026-11-28**
    ([daily flow](decisions/daily-flow.md)): "Cooking now" is also the
    "I have" step, nothing ticked is written to the stock, and what the
-   ticked ingredients can become is issue 38.
+   ticked ingredients can become is issue 38, built on 2026-12-22 with the
+   finder over the pan and the staples ([behaviour](behaviour.md#cooking-now)).
 9. **Finding faster.** What the question "what do I feel like" still
    needs without new data ([plan](feel-like-plan.md)): something like
    this dish is built (2026-11-24, "Dishes like this" on a dish page,
@@ -240,10 +245,10 @@ pages (72) and a view of variety without streaks (73).
     place (lines with amounts, free names unticked, the space when there
     are several, a word when the list could not be synced), then a
     message with Undo and a link to Emptio
-    ([behaviour](behaviour.md#the-offer-on-a-dishs-page)); no offer with
-    an empty stock; the code and the usual items load with the
-    confirmation (`hand-over.js`). Left: the offer for own dishes (the
-    finder reports them only at their stored portions, without swaps);
+    ([behaviour](behaviour.md#the-offer-on-a-dishs-page)); the code and
+    the usual items load with the confirmation (`hand-over.js`). Since
+    2026-12-23 (issue 226) also with nothing in stock, the usual staples
+    unticked, and for own dishes as their page shows them. Left:
     the screen in the native Linux app; the page closing right after a
     hand-over can still lose it (list orderings). Open for the owner: the name of
     the package; the two weaknesses of rule 5 a hand-over meets
@@ -254,13 +259,10 @@ pages (72) and a view of variety without streaks (73).
     Culina's, and the result names it); the same frame handed again
     with another filling (now another dish: its lines join the open
     entries, where "instead" is probably meant); pieces without a word
-    for the thing's form (garlic "6 pcs": cloves or heads); whether an
-    empty stock should offer the whole dish after all (now: no offer);
+    for the thing's form (garlic "6 pcs": cloves or heads);
     whether the link to Emptio should open in the same tab, as the
     links to the Household app do (now: a new tab, so Undo stays);
-    whether own dishes get the offer once the finder can report them
-    at the portions and swaps of their page (now: shipped dishes and
-    frames only); whether the offer should read the list on every draw
+    whether the offer should read the list on every draw
     (now: it counts only what the page itself put on it).
 
 # Later

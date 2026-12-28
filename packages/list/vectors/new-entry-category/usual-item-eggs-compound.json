@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Eggs are still found at the end of a compound",
+  "input": {
+    "name": "Bio-Freilandeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}

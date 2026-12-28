@@ -1,4 +1,4 @@
-// The sheet of Cook's list (docs/design.md#cooks-list): a modal <dialog> with a title and a
+// The sheet of the list of Dishes (docs/design.md#cooks-list): a modal <dialog> with a title and a
 // close button, the controls the caller puts into `body`, and at its foot "Show all" (while a
 // choice is active) and "Show <n> dishes", which closes it over the list. The list behind it is
 // drawn again on every change, so closing applies nothing: it only uncovers. Escape, the cross and

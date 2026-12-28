@@ -7,6 +7,7 @@ import { replace } from '../../navigation';
 import { type ScreenContext } from '../../screen';
 import { newUserId, restoreVersion, systemClock } from '../../store';
 import { say } from '../../shell/frame';
+import { reasonOf } from '../../error-text';
 import { strings } from '../../strings';
 import { movePreferred } from '../../tasting/state';
 import { refreshBrowse } from '../browse/load';
@@ -38,6 +39,6 @@ export async function restore(context: ScreenContext, lineageId: string, n: numb
     const said = vs.restored(saved.name, n, saved.version);
     say(markFailed ? `${said}. ${strings.tasting.preferredFailed}` : said);
   } catch (error) {
-    say(vs.restoreFailed((error as Error).message));
+    say(vs.restoreFailed(reasonOf(error)));
   }
 }

@@ -1,5 +1,22 @@
 # Log
 
+## 2026-12-22 (issue 218)
+
+- **Fix** (interaction checks, issue 218): `Session.shot` moves the pointer to the corner in 5 steps instead of one jump. After a jump out of a switch GTK now and then kept drawing it as hovered until the next motion (2 of 8 screenshots in Culina's order of steps, 0 of 8 with the steps; GTK 4.14, Broadway), and a later comparison failed. The cause in GTK or Broadway is not known. No export changed. [Tooling](tooling.md#broadway).
+
+## 2026-12-22 (issue 207)
+
+- **Update**: new export `hasTrailingPeriod` in `@nexumia-de/gjs/periods`; `trailingPeriods` uses it. It knows "Sek." as an abbreviation, and an initial ("E. Smith") no longer counts as the end of a sentence. `test/texts.test.ts` also checks the Report a Problem dialog's texts ([platform](platform.md)).
+
+## 2026-12-22 (issue 217)
+
+- **Fix** (issue 217): what is wrong when joining or creating a space is readable at 360 px. An error about a field stands whole right above that field, which is marked and focused (new `field-message.ts`); it was a toast of one line that ended in "…" and covered the field. The token row has an apply button of its own: after "This invitation carries no access" nothing on the page could try again. What belongs to no field stays a toast, now with its whole text. **New exports**: `fieldMessage` (`FieldMessage`), `dialogToasts` (`DialogToasts`); no other export changed. New check `npm run interact:messages` (`tooling/interact-messages.mjs`, `src/messages-check.ts`: 13 steps in each language); on 78103081 it fails. `npm run interact` runs it after the check of the rows (`interact:rows`). [Platform](platform.md#around-the-pieces), [tooling](tooling.md#broadway).
+- **Fix** (review of pull request 219): an answer about a field that is not on the screen any more (Create a Space left while the storage was asked) is said in a toast; the first version of this change said nothing. `FieldMessage.say` returns whether it was said. The message about a missing token goes when the invitation link changes.
+
+## 2026-12-22 (issue 192)
+
+- **Update** (issue 192): the frame pieces the three native apps each had a copy of live here now ([platform](platform.md#around-the-pieces)). **New exports**: `createToasts` (`Toasts`, `ToastUndo`), `installAppMenu` (`AppMenuOptions`, `MenuEntry`), `STYLES`, `choiceOf`, `choiceRow` (`ChoiceRowOptions`), `styleRow`, `joinGroup` (`JoinGroupOptions`). `Style` is defined in `choice.ts` now and exported as before; no other export changed. **Changed for users**: a toast stays 5 s (was 4 s), one with Undo 8 s (was 10 s), as on the web. Test: `test/choice.test.ts` (1); the GTK parts are covered by the apps' interaction checks only.
+
 ## 2026-12-22 (pull request 183)
 
 - **Update**: `@noble/hashes` 2.4.0 to 2.5.0 (HKDF-SHA-256 in `subtle.ts`; its SHA-256 was rewritten for speed). The documents now also name `@noble/ciphers` 2.5.0, which pull request 182 had brought in without them. Licence texts unchanged (MIT). No change to an export. [Dependencies](dependencies.md).

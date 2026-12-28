@@ -67,7 +67,7 @@ export interface MakeableOptions {
    * member, reported in the line's `through`. Default true.
    */
   groupInStock?: boolean;
-  /** Lines that may be missing or short and still list the candidate. Default 0. */
+  /** Foods that may be missing or short, each once (`lackingFoods`), and still list the candidate. Default 0. */
   maxMissing?: number;
   /** The roles a dish is asked to fill, for `openRoles`. Default `DEFAULT_DISH_ROLES`. */
   dishRoles?: readonly string[];
@@ -104,6 +104,14 @@ export interface MakeableInput {
   /** Density and unit weight per ingredient id, for converting between units. */
   facts?: Readonly<Record<string, IngredientFacts | undefined>>;
   options?: MakeableOptions;
+}
+
+/** What one stock item that fits a line holds, in the unit of the line's `need`. */
+export interface MakeableHolding {
+  itemId: string;
+  /** What the item is itself: the line's food, a kind of it, or what stands in for it. */
+  ref: ComponentRef;
+  value: number;
 }
 
 export type MakeableLineStatus =
@@ -159,6 +167,11 @@ export interface MakeableLineReport {
   need?: Amount;
   /** Known stock in the line's unit, for `short` and `have-amount-unknown`. */
   have?: Amount;
+  /**
+   * With `have`: every item that fits the line and has a known amount, used or not, so that what
+   * reads several lines can count an item once (`foodNeeds`).
+   */
+  holds?: MakeableHolding[];
   /** Items of the right ingredient whose state does not fit the line. */
   stateMismatch?: string[];
   /** The lines of a sub-component, when it is made or could not be made. */
@@ -181,7 +194,7 @@ export interface MakeableCandidate {
   name: string;
   /** No required line is missing or short. */
   complete: boolean;
-  /** Required lines that are missing or short. */
+  /** Foods (or components) whose required lines are missing or short, each once (`lackingFoods`). */
   lacking: number;
   lines: MakeableLineReport[];
   /** Absent when no stock item with a use-by date is used. */

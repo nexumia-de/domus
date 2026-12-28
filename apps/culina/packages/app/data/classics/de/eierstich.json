@@ -89,8 +89,8 @@
       "steps": [
         {
           "text": {
-            "en": "Butter a small heatproof bowl or mould of about 500 ml.",
-            "de": "Eine kleine hitzefeste Schüssel oder Form von etwa 500 ml ausbuttern."
+            "en": "Butter a heatproof bowl or mould that the eggs and the milk will fill to a little more than half.",
+            "de": "Eine hitzefeste Schüssel oder Form ausbuttern, die Eier und Milch zu gut der Hälfte füllen."
           },
           "action": "grease",
           "uses": ["butter"]

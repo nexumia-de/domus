@@ -144,7 +144,7 @@ export const listPlace = async (browser, server) => {
   // Left by the navigation and back: the scroll as it was, the focus on a link in the band, not on
   // the heading thousands of pixels above.
   await page.locator('.app-nav').getByRole('link', { name: 'Mine' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Mine' }).waitFor();
   await atTop(page, `${label}: the Notebook from the navigation`);
   await page.goBack();
   await cookReady(page);
@@ -191,14 +191,15 @@ export const listPlace = async (browser, server) => {
 
   // The Notebook's Components: a shipped component far down, opened and left by the browser's back.
   await page.locator('.app-nav').getByRole('link', { name: 'Mine' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
+  await page.locator('.section-tab', { hasText: 'Components' }).click();
+  await page.locator('.components-screen').waitFor();
   const component = page.locator('main a.row-link').last();
   const cName = await component.locator('.entry-name').innerText();
   const cBefore = await placeRow(component);
   await component.click();
   await page.getByRole('heading', { level: 1, name: cName }).waitFor();
   await page.goBack();
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor();
+  await page.locator('.components-screen').waitFor();
   placeKept(await where(page, cBefore.href), cBefore, `${label}: browser back from ${cName}`);
 
   // The list changed meanwhile: another tab chooses "Main course"; the dessert is gone.

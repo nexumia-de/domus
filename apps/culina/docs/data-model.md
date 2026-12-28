@@ -411,6 +411,7 @@ One stored record is one [version](#version).
 | `course`     | string          | no       | Where it sits in a meal: the course list of a [classic](#classic)             |
 | `cuisine`    | string          | no       | Whose kitchen it is: `de`, `it`, `fr` or `es`                                 |
 | `characters` | object          | no       | The cook's correction of the computed characters: `add`, `remove`; see below  |
+| `basedOn`    | id              | no       | The shipped dish or frame it is the cook's variation of; see below            |
 | `slots`      | array of object | yes      | `role`, `ref` (ingredient or component), optional `amount`, `optional`, `key` |
 | `steps`      | array of object | no       | The assembly: what is done with the fillings; see below                       |
 | `version`    | object          | yes      | See [Version](#version)                                                       |
@@ -472,6 +473,19 @@ migration. It belongs to the version like the other fields.
 **Why a difference and not the whole set:** a stored set would freeze
 the dish; with a difference a changed recipe still changes the
 characters the cook did not touch.
+
+**What a variation is based on (since 2026-12-22, issue 70).** `basedOn`
+is the id of the shipped dish or frame the cook saved this dish from with
+["Save as my variation"](behaviour.md#my-variation), the only action that
+writes it. The options chosen are the dish's own slots and components, so
+nothing else is stored: the shipped page's list "My variations" is every
+own dish (the head of a family) with its id there, derived each time. The
+editor does not change it, and every version keeps it (Save, Restore, Keep
+as my version); "Make a variation" copies it, since the copy is based on
+the same frame. **Not the same as `x-origin`**, which every kept copy has
+and which says where the text came from: a copy kept to change it is no
+variation until the cook says so, and none is guessed for the copies kept
+before. An id this build does not ship is kept and shown nowhere.
 
 **Assembly (since 2026-11-20).** `steps` are [steps](#steps) of the same
 shape as a component's, for what is done once the fillings are made
@@ -669,10 +683,11 @@ entries of the shared collection `list` of the used space, in the shape
 of the list package's [entry](../../../packages/list/docs/entry.md), with the origin
 `{ kind: 'recipe', app: 'culina', title, dish }` (`title` in the cook's
 language; `dish` the key of the dish, `shipped:<id>` with `#<filling>`
-where one was chosen, the same in every language) and Culina's catalogue
-id as `ingredientId`
+where one was chosen, or `own:<family>` of an own dish with
+`#<slot>=<component>` for a filling swapped for now, the same in every
+language) and the ingredient's id in Culina as `ingredientId`
 ([behaviour](behaviour.md#handing-what-a-dish-lacks-to-the-shopping-list)).
-The amount is text as the dish's page writes it. The portions a dish was
+The amount is text as the dish's page writes it, pieces as whole pieces. The portions a dish was
 handed over at are not kept. A staple that is gone ("It's gone",
 [stock item](#a-staple-that-is-out)) is written as an entry with the origin
 `{ kind: 'staple' }`, its name in the cook's language, its catalogue id as
@@ -730,14 +745,14 @@ line's `role` is the slot's, as before.
 `src/pairing/roles.ts`, 2026-12-02, issue 22) are a second vocabulary on the
 same ingredients: the roles a cook looks for while cooking, `vegetable`,
 `protein`, `spice`, `sauce` and `finish`, and `other` for what none of them
-places. They group the offers of "Goes with" (and, later, of "Cooking now"); no
+places. They group the offers of "Goes with" and "Cooking now"; no
 ratio card and no dish asks for them, so they are not in the `roles` of an
 entry and the finder does not list them. The section holds the order of the
 groups, `fromRoles` (the existing roles that stand for one: crunch and garnish
 for finish, acid for sauce), 13 USDA food categories (vegetables, fruit,
 legumes, the meats, fish, spices and herbs, fats and oils, soups and sauces,
-nuts and seeds), 38 rows for single groups or foods that the category gets
-wrong (the dried beans below groups that also hold green ones, cheese, milk,
+nuts and seeds), 40 rows for single groups or foods that the category gets
+wrong (coriander leaves and lime juice, since 2026-12-23; the dried beans below groups that also hold green ones, cheese, milk,
 vinegar, mustard, wine, nut butters and coconut milk; garlic, onions, shallots
 and fresh ginger are aromatics, the owner's decision of 2026-12-02) and `slotRoles`, the role of a dish an offer of each
 role goes to. Every row says why in `basis`; all are judgements written by an
@@ -1056,7 +1071,8 @@ kind `verdicts`. Schema: `verdict.schema.json`. Built on 2026-11-28.
   [date a dish was cooked](#date-a-dish-was-cooked) is, with the origin in the
   id for the same reason.
 - **Who writes it**: the prompt at the end of cooking step by step and after
-  "Cooked today", and the dish page ([behaviour](behaviour.md#verdict-after-cooking)).
+  "Cooked today", and the dish page, where the verdict also keeps today as the
+  [day](#date-a-dish-was-cooked) ([behaviour](behaviour.md#verdict-after-cooking)).
 - **Read through two pure functions** of the engine: `cookedDishes(records)`
   (which dishes have a day) and `verdictOf(records, origin, dish)`; the
   notebook offers them without the store (`cookedDishes()`, `verdictOf(origin,
@@ -1177,6 +1193,7 @@ export. One JSON file, generated by `tools/catalogue/build.mjs`
 | `refuseDataset`       | object   | no       | `name`, `file`, `sha256`, `licence` of the file the yields' refuse percentages come from                                                                                                                  |
 | `namesDataset`        | object   | no       | `name`, `file`, `sha256`, `retrieved`, `licence` of the Wikidata snapshot the German names come from                                                                                                      |
 | `ownNamesDataset`     | object   | no       | the same five fields for the project's own German names (`tools/catalogue/names-de-own.json`)                                                                                                             |
+| `englishNamesDataset` | object   | no       | the same five fields for the project's own English aliases (`tools/catalogue/names-en-own.json`)                                                                                                          |
 | `kitchenNamesDataset` | object   | no       | name, file, sha256 and licence of the kitchen names (`tools/catalogue/kitchen-names.json`), merged as `x-kitchen`, with its optional `piece` (what a counted entry is called, one and many, per language) |
 | `generatedBy`         | string   | yes      | `tools/catalogue/build.mjs`                                                                                                                                                                               |
 | `ingredients`         | array    | yes      | Ingredient records, sorted by `id`, each valid against `ingredient.schema.json`                                                                                                                           |
@@ -1188,7 +1205,8 @@ export. One JSON file, generated by `tools/catalogue/build.mjs`
   refuse percentage of the source, `source` naming file, NDB number, FDC id
   and refuse text), optionally `parentId`, optionally `names` (German name
   and aliases from Wikidata, `source` naming the item, NDB number and
-  snapshot date: [German names](ingredient-catalogue.md#german-names)),
+  snapshot date: [German names](ingredient-catalogue.md#german-names); under
+  `en` the project's [English aliases](ingredient-catalogue.md#english-aliases)),
   optionally `x-nutrition` (above), and an extension field `x-fdc` (`id`,
   `description`, `category`) with the
   source's full description and USDA's food category
@@ -1228,7 +1246,7 @@ One JSON file with everything the user entered, validated by
 | Field           | Type     | Required | Meaning                      |
 | --------------- | -------- | -------- | ---------------------------- |
 | `format`        | constant | yes      | `culina-export`              |
-| `formatVersion` | integer  | yes      | `6`                          |
+| `formatVersion` | integer  | yes      | `7`                          |
 | `seedVersion`   | string   | no       | Seed data the ids refer to   |
 | `exportedAt`    | instant  | no       | Supplied by the host         |
 | `ingredients`   | array    | no       | Ingredient records           |
@@ -1245,7 +1263,7 @@ One JSON file with everything the user entered, validated by
 ```json
 {
   "format": "culina-export",
-  "formatVersion": 6,
+  "formatVersion": 7,
   "seedVersion": "0",
   "exportedAt": "2026-11-17T12:00:00Z",
   "components": [],
@@ -1324,6 +1342,16 @@ One JSON file with everything the user entered, validated by
   `parse-an-older-reader-refuses-version-6`, `parse-refuses-a-verdict-that-is-none`,
   `round-trip-everything`. The native Linux app has no export reader
   (it reads no file of this format), so the new version does not touch it.
+- **Version 7 (2026-12-22): `basedOn` of a dish.** The
+  [link of a variation](#dish) is the user's own and is in the dish's
+  record. The migration 6 to 7 changes nothing (no dish written by version 6
+  has it), and an app that reads up to version 6 refuses a version 7 file as
+  newer (`newer-version`) instead of failing on the field. "Replace
+  everything" treats the kinds of a version 6 file as before. Vectors:
+  `parse-reads-based-on-of-version-7`, `parse-reads-version-6-without-based-on`,
+  `parse-an-older-reader-refuses-version-7`,
+  `parse-refuses-a-based-on-that-is-no-id`, `round-trip-everything`. The local
+  store needs no migration: the field is optional and no stored row changes.
 - Identity: importing never overwrites a seed entity, and a user id that
   exists is merged or replaced by the user's choice. Built in issue 18 in
   the engine (`buildExport`, `parseExport`, `planMerge`; [exchange](exchange.md)),

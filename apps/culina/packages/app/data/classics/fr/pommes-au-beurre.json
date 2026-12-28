@@ -127,8 +127,8 @@
         },
         {
           "text": {
-            "en": "Melt 40 g of butter and pour it over the apples.",
-            "de": "40 g Butter schmelzen und über die Äpfel gießen."
+            "en": "Melt the butter and pour it over the apples.",
+            "de": "Die Butter schmelzen und über die Äpfel gießen."
           },
           "action": "pour",
           "uses": ["butter"]

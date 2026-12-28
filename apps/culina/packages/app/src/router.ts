@@ -1,12 +1,13 @@
 /**
- * Hash router: Cook #/cook, the one list of every dish (docs/decisions/cook-screen.md), which is
- * also the default route; the old addresses #/start, #/cook/use-up and #/classics[/<country>]
+ * Hash router: Today #/cook, which is also the default route; Dishes #/browse, the one list of every
+ * dish (docs/decisions/useful-first.md); the old addresses #/start, #/cook/use-up and #/classics[/<country>]
  * (redirected by main.ts, without a new history entry), the classic #/classic/<id>[/cook], #/ratios[/<templateId>], the technique pages #/techniques[/<id>], the variety view #/variety, #/components[/<id>], #/dishes[/<id>], #/settings, and the
  * editors #/components/new, #/components/<id>/edit, #/dishes/new, #/dishes/<id>/edit, the random pick
  * #/dishes/random, and the
  * history screens #/components/<id>/history, #/dishes/<id>/history, the import screen
  * #/settings/import, the stock screens #/stock, #/stock/add and #/stock/<id>/edit, and the
- * finder from one ingredient #/cook/<ingredientId>/with and "Cooking now" #/cook/now. The back stack
+ * finder from one ingredient #/cook/<ingredientId>/with, "What I have" #/cook/have and "Cooking now"
+ * #/cook/now. The back stack
  * is the browser history.
  */
 export const ROUTES = [
@@ -23,7 +24,7 @@ export const ROUTES = [
   'settings',
 ] as const;
 export type Route = (typeof ROUTES)[number];
-/** An empty or unknown hash, and the old start screen #/start (no route any more), open Cook. */
+/** An empty or unknown hash, and the old start screen #/start (no route any more), open Today. */
 export const DEFAULT_ROUTE: Route = 'cook';
 
 /**
@@ -36,11 +37,11 @@ export const DEFAULT_ROUTE: Route = 'cook';
 export const NAV_ENTRIES = ['today', 'dishes', 'mine'] as const;
 export type NavEntry = (typeof NAV_ENTRIES)[number];
 
-/** The route a navigation entry opens; Mine opens on the notebook's Components. */
+/** The route a navigation entry opens; Mine opens on My dishes. */
 export const NAV_ROUTE: Record<NavEntry, Route> = {
   today: 'cook',
   dishes: 'browse',
-  mine: 'components',
+  mine: 'dishes',
 };
 
 /** A dish screen: a shipped dish (with its cooking mode) or an own dish, by its id (edit, history, cook). */
@@ -49,9 +50,9 @@ export const isDishScreen = (route: Route, param: string | undefined): boolean =
 
 /**
  * The destination a route is shown under; Settings (the gear) is none of them. A dish screen is
- * shown under the destination it was opened from (`openedFrom`: Cook, the Notebook); opened any
+ * shown under the destination it was opened from (`openedFrom`); opened any
  * other way (an address, a reload of an entry that knows none) under the one whose list its back
- * link leads to: a shipped dish under Cook, an own dish under the Notebook.
+ * link leads to: a shipped dish under Dishes, an own dish under Mine.
  */
 export const navEntryFor = (
   route: Route,
@@ -80,10 +81,13 @@ export const navEntryFor = (
   }
 };
 
-/** The second segment of the old address #/cook/use-up: Cook in the order "Use up first". */
+/** The second segment of the old address #/cook/use-up: Dishes in the order "Use up first". */
 export const USE_UP = 'use-up';
-/** The second segment of #/cook/now, the "Cooking now" screen: a word, not an ingredient id. */
-const NOW = 'now';
+/**
+ * The second segments of #/cook/have ("What I have") and #/cook/now ("Cooking now"): words, not
+ * ingredient ids.
+ */
+const TICKED = ['have', 'now'] as const;
 
 /** Routes whose hash may carry one more segment (a template, component or dish id). */
 const WITH_PARAM: readonly Route[] = [
@@ -99,7 +103,17 @@ const WITH_PARAM: readonly Route[] = [
 
 /** The editors: a new record, or the record in `param` edited; `with`: the finder from one ingredient. */
 export type Action =
-  'new' | 'edit' | 'history' | 'import' | 'add' | 'with' | 'cook' | 'random' | 'staples' | 'now';
+  | 'new'
+  | 'edit'
+  | 'history'
+  | 'import'
+  | 'add'
+  | 'with'
+  | 'cook'
+  | 'random'
+  | 'staples'
+  | 'have'
+  | 'now';
 const WITH_ACTION: readonly Route[] = ['components', 'dishes'];
 
 export const hashFor = (route: Route, param?: string, action?: Action): string => {
@@ -107,7 +121,7 @@ export const hashFor = (route: Route, param?: string, action?: Action): string =
   if (action === 'import') return `#/${route}/import`;
   if (action === 'add') return `#/${route}/add`;
   if (action === 'staples') return `#/${route}/staples`;
-  if (action === 'now') return `#/${route}/now`;
+  if (action === 'have' || action === 'now') return `#/${route}/${action}`;
   if (action === 'random') return `#/${route}/random`;
   if (!param) return `#/${route}`;
   const base = `#/${route}/${encodeURIComponent(param)}`;
@@ -138,9 +152,10 @@ export const actionFromHash = (hash: string): Action | undefined => {
   }
   if (routeFromHash(hash) === 'cook') {
     // #/cook/<ingredientId>/with; #/cook/use-up is an old address (redirected), not an ingredient;
-    // #/cook/now is "Cooking now".
+    // #/cook/have is "What I have", #/cook/now "Cooking now".
     const [, second, third] = segments(hash);
-    if (second === NOW && third === undefined) return 'now';
+    const ticked = TICKED.find((word) => word === second);
+    if (ticked !== undefined && third === undefined) return ticked;
     return second && second !== USE_UP && third === 'with' ? 'with' : undefined;
   }
   if (routeFromHash(hash) === 'stock') {
@@ -164,13 +179,15 @@ export const actionFromHash = (hash: string): Action | undefined => {
   return second && (third === 'edit' || third === 'history') ? third : undefined;
 };
 
+/** The actions whose word stands where an id would. */
+const WORDS: readonly Action[] = ['new', 'add', 'random', ...TICKED];
+
 /** The second path segment, decoded, for routes that take one; otherwise undefined. */
 export const paramFromHash = (hash: string): string | undefined => {
   if (!WITH_PARAM.includes(routeFromHash(hash))) return undefined;
   const raw = segments(hash)[1];
   const action = actionFromHash(hash);
-  if (!raw || action === 'new' || action === 'add' || action === 'random' || action === 'now')
-    return undefined;
+  if (!raw || (action !== undefined && WORDS.includes(action))) return undefined;
   try {
     return decodeURIComponent(raw);
   } catch {

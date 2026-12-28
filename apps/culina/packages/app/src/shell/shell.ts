@@ -178,7 +178,7 @@ export const mountShell = (root: HTMLElement): Shell => {
   );
   /**
    * A screen draws parts of itself again once the catalogue is read, just after it is shown (the
-   * dish screen, Cook's list); the link given the focus on the way back may go with them, and the
+   * dish screen, the list of Dishes); the link given the focus on the way back may go with them, and the
    * focus to the page. For a second, or until the next key or tap, the link of the same address
    * that is drawn in its place takes the focus back; a button (no address) is found again by its
    * words (the dish's "Instead", issue 102).
@@ -264,7 +264,7 @@ export const mountShell = (root: HTMLElement): Shell => {
   const takeHead = (head: PageHead): void => {
     if (shown === undefined) return;
     frameTop.show(head, shown);
-    document.title = `${head.title} - ${strings.appName}`;
+    document.title = `${head.documentTitle ?? head.title} - ${strings.appName}`;
   };
 
   return {

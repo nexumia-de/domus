@@ -21,6 +21,163 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2026-12-24: review of pull request 320 (Native apps: the Undo button of a toast is whole, issue 316)
+
+- **Written by**: one agent (Claude Code): the height request in `packages/gjs/src/toasts.ts`, the `next-toast` cases, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 316 and the rules; `interact:messages` with the new and the old `toasts.ts` (old: 2 of 7 `next-toast` cases fail in English, 4 of 7 in German, everything else passes); the screenshots of both side by side at 360 x 720 light; with a throwaway script the same texts at 125 % text size and in a window 1000 px wide, every button whole.
+- **Findings, fixed**: none.
+- **Findings, left**: at 125 % a toast of six lines loses its first and last letters in its round corners (issue 322); the old code cut the button there instead.
+- **Counts**: the checks of all parts and the root; the smoke and interaction checks of the three native apps (Mixtura 39, Emptio 64, Culina 120 lines) and `interact:toasts` (14); the browser suites of the four web apps and the site check. One slow Mixtura step timed out while three suites ran side by side and passed alone.
+- **Not verified**: the Flatpaks and a libadwaita newer than 1.5, a real phone, dark style, a screen reader.
+
+## 2026-12-24: review of pull request 313 (Mixtura native: what a drink lacks on the shopping list, issue 263)
+
+- **Written by**: one agent (Claude Code): the button on the drink's page, the list writer shared with the web app, the sync loop, the toast of several lines in `packages/gjs`, tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 263 and the rules; the interaction checks of the three native apps and `interact:messages`; the screenshots of the new step at 360 x 720 light, and of the long toast in German.
+- **Findings, fixed**: a word longer than a toast's line made the toast wider than a phone's window and pushed Undo over its edge; before the pull request such a text ended in "…" and Undo stayed. `toasts.ts` breaks the word; 'long-word: the text and its Undo show whole' in `packages/gjs/tooling/interact-messages.mjs` fails on 23f3c5bd, the long-toast cases of that file pass before and after.
+- **Findings, left**: none.
+- **Counts**: the checks of every part but `model`, `host` and `domus`, which the pull request does not touch; 38 lines of Mixtura's native interaction check.
+- **Not verified**: the web browser suites here (they passed in CI on 23f3c5bd, and the review changed no web code), the Flatpak builds with the review's fix, a real phone, dark style, a screen reader.
+
+## 2026-12-24: review of pull request 300 (Culina: no Undo after a catalogue pick of what is in stock, issue 250)
+
+- **Written by**: one agent (Claude Code): `tick` and its Undo in `src/notebook/stock.ts`, the toast in `stock-add.ts`, tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, with one forked reviewer for the diff: the diff against issue 250 and the rules; the unit tests with the two source files of 6c79ba5b, where the two new ones and the changed one of issue 242 fail and the other 16 pass; the toast at 360 x 720 light and 1000 x 700 dark.
+- **Findings, fixed**: a quick double tap on a catalogue entry was two picks; the second found the thing there, and its toast without Undo took the place of the first one's. `catalogue-section.ts` ignores a tap on an entry that is still being copied; 'a double tap on an entry is one pick' in `e2e/stock-already.mjs` fails on efe47ad0, the other checks of that file pass before and after.
+- **Findings, left**: none.
+- **Counts**: Culina 1367 engine, 2014 app and 72 native tests; all 64 browser suites, in four parallel parts; the root checks; the site check.
+- **Not verified by anyone**: two real devices, a real storage, a phone; the native jobs (`culina-linux-check`, `culina-flatpak`) ran only in CI.
+
+## 2026-12-24: review of pull request 287 (one check command, issue 223)
+
+- **Written by**: one agent (Claude Code): `scripts/check.sh`, its test, the jobs of `ci.yml`, the docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, with one forked reviewer for the diff: each job's old steps against the script's (same npm scripts, permissions, triggers, names and artifacts), the lock and the install, the docs that name the old steps.
+- **Findings, fixed**: a failed build of the model leaves `dist/index.d.ts`, so the next run took it for a good build and could print `check: passed.` on a model that CI rejects. The script removes the file now; 'a failed build of the model is not taken for a build by the next run' in `scripts/check.test.mjs` fails on fcd46543, the nine other cases pass before and after. Mixtura's CI section still named the old command.
+- **Findings, left**: the CI sections of Culina, Emptio and the model describe the jobs of their old repositories, as before this change.
+- **Not verified by anyone**: `playwright install --with-deps` in a session without a Chromium; the test only checks that it is called.
+
+## 2026-12-24: review of pull request 281 (Culina: "Cooking now" by role, issue 210)
+
+- **Written by**: one agent (Claude Code): `src/cooking/role-groups.ts`, both shells' lists, two rows of `ingredient-roles.json`, tests, docs, screenshots.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, by itself without further reviewers: the diff against issue 210 and the rules; the groups of the owner's pan read food by food; the two new role rows (coriander leaves to finish, lime juice for the sauce, both agreed with); over 21 pans, that every row with a fit has a reason to say it with (3601 rows); the committed screenshots.
+- **Findings, fixed**: none in the code; this entry was missing.
+- **Findings, left**: none.
+- **Counts**: Culina 1367 engine, 1991 app and 65 native tests; all 63 browser suites, those of the pairing lists also in CI's font; 101 native interaction checks; the site check.
+- **Not verified by anyone**: a real phone, a screen reader, whether a cook would sort every food into the same role.
+
+## 2026-12-23: review of pull request 275 (Mixtura: acid value for pineapple juice, issue 171)
+
+- **Written by**: one agent (Claude Code): the value in `packages/engine/data/mixtura/values.json`, the seed version, two tests, the counts in `seed-data.md`.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, by itself without further reviewers: the diff against issue 171 and the rules; the value against the one the checked classics already use; the table of counts, counted again over all 639 drinks with the app's model, with and without the value; both tests with the `values.json` of 3aad1916, where they fail and the other cases of their two files pass.
+- **Findings, fixed**: none.
+- **Findings, left**: the notice that names the paper is shown in the native app's About only; the web app's About never showed the seed's notice ([issue 277](https://github.com/nexumia-de/domus/issues/277)).
+- **Counts**: Mixtura 1769 engine, 579 app and 14 native tests.
+- **Not verified by anyone in this pull request**: the paper itself. Its page was read on 2026-11-17 for the classics and was blocked for the writer and the reviewer. It does not say which acid the 0.57 % is expressed as, while the citrus values are citric acid.
+
+## 2026-12-23: review of pull request 272 (Frame: header titles and hyphens, issue 152)
+
+- **Written by**: one agent (Claude Code): `packages/host/src/frame/title-fit.ts`, `testing/title.mjs`, the four apps' browser checks, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 152 and the rules, the two red jobs on 96f91d30, and all shipped dish and drink names (about 1390 per language) laid out at 104 and 148 px in DejaVu Sans and Liberation Sans with the old CSS, the first version and the fixed one. The reviewer wrote the fixes; nobody else has checked those.
+- **Findings, fixed**: with CI's font (DejaVu Sans) hyphens made "Daiquiri: Versionen" a line longer at 320 px and 200 % text, so its end was cut off (`mixtura-e2e`, `reflow.mjs`), hence a fifth line (not in Culina, whose header keeps its two); "Sauerb-ra-ten" was too wide for its line and broke without a hyphen (`culina-e2e`, `title-words.mjs`), hence pairs such as "br" stay together; "Whiskey Peach Smash" holds a no-break space and broke inside a word (new route in `reflow.mjs`). All three fail on 96f91d30 in that font and pass now; in Liberation Sans `reflow.mjs` passed there too. At 100 % text no shipped name is broken without a hyphen in either font.
+- **Findings, left**: at 200 % text a few names that four lines broken at any letter held now need a sixth line; in all, fewer are cut off than before.
+- **Counts**: host 298 tests; the browser suites of all four apps in CI's font.
+- **Not verified by anyone**: a real phone, Firefox, Safari, a screen reader reading a title with soft hyphens.
+
+## 2026-12-23: review of pull request 264 (Culina: the dish page's name and verdict, one name per food, issue 258)
+
+- **Written by**: one agent (Claude Code): `src/screens/dish-name.ts`, `src/notebook/verdict-today.ts`, `step-names.mjs`, the step texts of 30 recipes, their tests, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 258 and the rules, every changed recipe text, four of the eight new screenshots; a code review (one forked reviewer, 4 findings, all confirmed). The reviewer wrote the fixes; nobody else has checked those.
+- **Findings, fixed**: an action tapped while a verdict was being written ran in between, so the toast could say "marked as cooked today" with no day kept; an Undo the store refused half way took back the verdict and left the day; a page drawn anew under the toast kept showing what its Undo had taken back; three files were not formatted, which made `culina-check` red. The two new cases of `test/verdict-today.test.ts` and the new checks of `e2e/dish-verdict-today.mjs` fail on 69112b85; its earlier cases pass before and after.
+- **Counts**: Culina 1367 engine, 1970 app and 50 native tests (with `main` at d87c4086); 62 browser scenarios in four parallel parts.
+- **Not verified by anyone**: a real phone, a screen reader, two real tabs, the Flatpak builds, second names of foods the table does not know.
+
+## 2026-12-23: review of pull request 256 (Culina: a tap during a late answer, issue 255)
+
+- **Written by**: one agent (Claude Code): `src/shell/press-hold.ts`, its use in "What I have" and "Cooking now", `e2e/tap-during-answer.mjs`, `test/press-hold.test.ts`, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 255 and the rules; a code review (one forked reviewer, 1 finding); the new browser check with the fix and with the `cooking-now.ts` of 191f60e2; all 60 parts of Culina's e2e in three parallel groups. The commands run on the head are in the pull request's last comment.
+- **Findings, fixed**: `e2e/tap-during-answer.mjs` could pass without the fix. On a busy machine the slices of "What it can become" outlasted its wait of 1.5 s, so the dishes came after the release ("What I have", mouse, passed once on the old code). All slices now run within the press: in four runs, two at a time beside two with the fix, the same five taps and the scroll fail on the old code.
+- **Findings, left**: a click ends the hold also while a second finger is down. The tap that clicks redraws the rows itself, so holding on would save nothing, and a lost release would hold the answers back for good.
+- **Not verified by anyone**: a real phone, a real slow connection, Firefox and WebKit; that the red `culina-e2e` on `main` of 2026-12-23 had this cause.
+
+## 2026-12-23: review of pull request 252 (Culina: today's ideas are dinners, issue 229)
+
+- **Written by**: one agent (Claude Code): which dishes can be an idea (`idea-dishes.ts`), the order of the walk and `spread.ts`, the idea card, tests, screenshots, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 229 and the rules; a code review (one forked reviewer, 5 findings, each checked against the code or on the shipped dishes); the walk printed for the tenth of every month with Soup, for five days without a chip and under seven filters. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: `culina-check` was red (`walk.ts` not formatted). A filter that keeps only side dishes (cuisine Great Britain, character "crisp") hid the whole section with its chips. With Soup, a light soup in season led from June on (white flour soup on 10 June). A dish cooked last week came before new ones where it alone differed. A saved variation counted as the dish it came from (never an idea, or "A well-known classic"). Six cases of `test/idea-dishes.test.ts` and `test/cook-ideas.test.ts` fail on 4e95ccc4, the other 37 pass before and after. "Something else" did nothing where one idea is left (`e2e/cook-ideas.mjs`).
+- **Not verified by anyone**: a phone, a screen reader, whether a cook would sort the three lists the same way.
+
+## 2026-12-23: review of pull request 249 (Culina: "What I have", issue 228)
+
+- **Written by**: one agent (Claude Code): the screen "What I have" on the web and in the native app, the common foods, the order of the search (`name-rank.ts`), the ranking of "What it can become", tests, screenshots, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 228 and the rules, read by itself without further reviewers; some sixty common words typed into the search order by a throwaway script in both languages; Culina's checks, web e2e and native interaction check, with six of the screenshots looked at. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: `culina-check` was red (four files not formatted). Three words gave a wrong first row: "ham" Parsnips (German alias Hammelmöhre), "Paprika" the powder, "Eis" the eggs (three cases of `test/have-search.test.ts` fail on 3862ec76; the other search cases pass before and after).
+- **Findings, left**: the search does not know "minced beef", which the screen offers as a button ([issue 251](https://github.com/nexumia-de/domus/issues/251)).
+- **Not verified by anyone**: a phone and whether its keyboard stays open between two words, a screen reader, Firefox and WebKit, the Flatpak, whether the sixteen foods are the ones a cook has.
+
+## 2026-12-23: review of pull request 235 (Shopping List: ticking offers Undo, issue 227)
+
+- **Written by**: one agent (Claude Code): the toast of a tick, `onAct` of `createApp`, `createToasts` replacing the old toast, the raised toast of the native app, `tick-scenario.mjs`, step 3b of the native interaction check, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 227 and the rules; a code review (one forked reviewer, 4 findings, each checked against the code); Emptio's e2e and native interaction check with its screenshots looked at. The commands run on the merged head are in the pull request's last comment.
+- **Findings, fixed**: choosing another space in the web app's Settings kept the older Undo, which then worked on the other space (`switchStage`: the Settings check fails on 8e507bf3 in all three runs, the header's passes before and after). Native: the raised toast lay over the last row and the list could not be scrolled past it, against the design rule "a toast leaves room" (a new check in step 13c fails on 8e507bf3; the other 54 checks pass there).
+- **Findings, left**: natively the Undo stays after switching the space ([issue 236](https://github.com/nexumia-de/domus/issues/236)); an action that says nothing, started while a tick is still being written, is followed by the tick's toast; an Undo that cannot be written says nothing, as every Undo of the app before this change.
+- **Not verified by anyone**: a phone, a screen reader, the Flatpak's libadwaita (1.5 here), the room for the toast on the native pages other than the list.
+
+## 2026-12-22: review of pull request 219 (errors at the field in the native apps, issue 217)
+
+- **Written by**: one agent (Claude Code): `fieldMessage` and `dialogToasts` in `packages/gjs`, Join a Space and Create a Space on them, Emptio's KitchenOwl messages, the check `interact:messages`, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 217 and the rules; a code review (one forked reviewer, no findings); `check:gjs` and the root's `npm run check`; `npm run smoke` of the three native apps; `interact:rows`; `interact:messages` with its screenshots looked at; `npm run interact`: Emptio 49 of 49, Mixtura 30 of 30, Culina 55 of 59 with the four failures of [issue 218](https://github.com/nexumia-de/domus/issues/218). By a throwaway script at 1000 × 700 in dark: an empty link, a wrong one, one already here, an empty name, a token applied with Enter.
+- **Findings, fixed**: an error about a field was said nowhere when Create a Space was left while the storage was asked (a toast before this change); the message about a missing token stayed when another link was put in. Each has a step in `interact:messages` in both languages that fails on 0872226e; the other 22 steps pass there and after the fix (26 of 26).
+- **Findings, left**: none.
+- **Not verified by anyone**: a phone, the on-screen keyboard, a screen reader, the Flatpak's libadwaita (1.5 here), the WebDAV address error and the KitchenOwl messages on the screen, the change of storage during a creation.
+
+## 2026-12-22: review of pull request 216 (the frame of the native apps, issue 192)
+
+- **Written by**: one agent (Claude Code): `createToasts`, `installAppMenu`, `choiceRow`, `styleRow` and `joinGroup` in `packages/gjs`, `TOAST_MS` in the host package, the three native apps on them, a test, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 192 and the rules, each removed copy compared with its replacement; a code review (one forked reviewer); `check:gjs`, `check:host`, `check:culina`, `check:emptio`, `check:mixtura`; `npm run smoke` of the three native apps; `npm run interact` with screenshots: Emptio 49 of 49, Mixtura 30 of 30, Culina 55 of 59 with the same four failures on `main` (2ed27af3). By a throwaway script in Broadway at 360 × 720, in all three apps: the choice Dark drawn and kept, a wrong link refused, a valid one joined against a fake GitHub (a space named "Tom & Ada", shown as written), the joined toast gone after 5.0 to 5.1 s; in Emptio the toast with Undo gone after about 8 s.
+- **Findings, fixed**: none; no code was changed.
+- **Findings, left**: the error for an invitation without access is cut off at 360 px, as before this change ([issue 217](https://github.com/nexumia-de/domus/issues/217)). With four interaction checks running at once Emptio's failed two steps of the category rename; with two at once it passed, on the branch and on `main`.
+- **Not verified by anyone**: a phone, the pages under the Flatpak's libadwaita (1.5 here), the web frame's toast by hand (its defaults are the same numbers).
+
+## 2026-12-22: review of pull request 213 (Culina: "Save as my variation", issue 70)
+
+- **Written by**: one agent (Claude Code): `basedOn` in the dish record and export format 7, the form and "My variations" on the shipped page, "Based on" on the own dish, the second source of "New, but close", tests, e2e, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it, alone: the diff against issue 70 and the rules; the parts of `npm run check:culina`, `boundaries` and `words`; all 56 browser scripts (3164 checks, in three parallel parts against one build); a notebook written by the released culina-v0.3.0 in Chromium, then opened by this build on the same address: the stored rows are identical and open, its version 6 file imports, two presses of Enter save one variation, and v0.3.0 refuses the version 7 file and changes nothing; the committed screenshots looked at (four of six).
+- **Findings, fixed**: `culina-check` was red on 614fefcc: `test/pan-dishes.test.ts` › "the steps give the list of one pass …" (from pull request 212) ran three pans in one test and passed the 5 s limit on the runner; one test per pan now, same assertions. The empty status line of the form was `display: none`, so a screen reader could miss its first message; no test pins this.
+- **Findings, left**: a frame and a variation of it with the same filling can both stand in "What it can become" and in today's ideas, since a variation is a dish of its own; an ingredient the notebook holds under another id than the catalogue leaves its slot unknown, so no other option is offered from it.
+- **Not verified by anyone**: a real phone, a screen reader, two tabs, the German texts by a native speaker.
+
+## 2026-12-22: review of pull request 214 (an app's engine imports no host package, issue 191)
+
+- **Written by**: one agent (Claude Code): `scripts/check-boundaries.mjs` with the engines as pure parts, its test, the ESLint rules of the three engines with their purity cases, docs.
+- **Reviewed by**: one agent (Claude Code) that wrote none of it: the diff against issue 191 and the rules; nine probe imports appended to Emptio's `suggest.ts`, each run through the script and ESLint; `npm run check`.
+- **Findings, fixed**: an engine could still name its app's native package (`@<app>/linux`), which imports the host packages; neither check saw it. The script now refuses every other package of the engine's own app (test 'the source of an engine names no other package of its own app' fails on 5362c2ea; the script's five other tests pass before and after).
+- **Findings, left**: started by an absolute path through a symbolic link, the script takes itself for imported and passes without scanning, as `check-words.mjs` and `check-gtk-classes.mjs` do; `npm run boundaries` is not affected. ESLint's rule does not see a dynamic `import()`; the script does.
+- **Not proven**: the script's tests call `problem` with paths and names; that a real file is scanned was only tried by hand with the probes.
+
+## 2026-12-22: review of pull request 212 (Culina: "What it can become" on Cooking now, issue 38)
+
+- **Written by**: one agent (Claude Code): `src/dishes/pan-dishes.ts` (the stock made in memory, the finder over own and shipped dishes and every other filling of a frame, the ranking), `src/dishes/fillings.ts` out of "Without shopping", the section on Cooking now, the removal of "This can become", tests, e2e, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 38 and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:culina`; `npm run e2e -w culina` (3117 checks, then again after the fixes); the section driven in Chromium at 360 × 720 with the CPU slowed four times; the screenshots retaken with Inter and looked at (English light and dark, German).
+- **Findings, fixed**: the finder ran in one pass inside the tap, so the tapped chip and every key waited for it: a 537 ms long task on this machine and the chip drawn 2.1 s after the tap at 4x slowdown; now in steps of eight dishes after the tap is drawn (46–68 ms to the chip at 4x), the list unchanged since the engine's ranking is a total order. The e2e checks "drawn while … still being worked out" and "no task … 250 ms or more" fail on bcf61849, and `test/pan-dishes.test.ts` › "worked out in steps" pins the same list. A failing step would have left the results busy for good. "uses: …" named the pan in tap order, not in the order of its chips (the e2e check fails on 2212f0a0). `docs/native-linux.md` still said "This can become".
+- **Findings, left**: a pan that stays the same keeps its answer when the notebook changes meanwhile (a sync, a staple); the slices of a pan go on for up to about two seconds after leaving the screen; a dish lacking one or two lines that the row cannot name says "lacks 1 more"; a catalogue name with a comma ("Oil, coconut") reads as two in "uses: …" (the app's names, as on the chips).
+- **Not verified by anyone**: a real phone and the time on one, a screen reader with `aria-busy`, a large own notebook (the own dishes are asked in one step), the German texts by a native speaker.
+
+## 2026-12-22: review of pull request 211 (Culina native app: "Goes with" and "Cooking now", issue 25)
+
+- **Written by**: one agent (Claude Code), continuing uncommitted work of an earlier, interrupted run: the native "Goes with" and "Cooking now" pages, the shared functions moved out of the web screens (`cooking/sections.ts`, `taste/words.ts`, `pairingLinesOf`), the pairing files compiled in, tests, interact checks, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against issue 25 and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:culina`; `npm run smoke -w @culina/linux`; `npm run interact -w @culina/linux` with screenshots; "Goes with" and a pan kept from before retaken at 360 × 720 and looked at.
+- **Findings, fixed**: the cached ranking of "Cooking now" ignored the catalogue, which the session reads after start, so the page opened before that showed an empty list, and the search found nothing, until the pan changed (test 'a catalogue read after the page was first asked is ranked, not the empty one of before' fails on 08dfc1e6, passes after); a pan kept from before that showed only once the catalogue was read never read the flavour data ("loading" stayed); "Proven together" said "written by an AI model" on the closed row of the dish page, against Culina's rule that this stands one tap down, now inside the opened row; "Goes with" showed "Loading" and ranked again on every change of portions.
+- **Findings, left**: each redraw of "Cooking now" compares the whole view as JSON (a few milliseconds); the review's note that the search's `quiet` guard does nothing is wrong (`GtkSearchEntry` sends `search-changed` at once when the text becomes empty).
+- **Not verified by anyone**: a phone, swiping back, a screen reader, the German texts by a native speaker, the pages under the Flatpak's libadwaita.
+
+## 2026-12-22: review of pull request 209 (Shopping List: recognised words, issues 163 and 202)
+
+- **Written by**: one agent (Claude Code): the household's words in the list package (`categoryWordsOf`, `recognise`, rule 4), Emptio's Recognised words page on the web and natively, Culina's hand-over and KitchenOwl's items with the words, the native Categories page under libadwaita 1.5 (issue 202), tests, vectors, screenshots and docs.
+- **Reviewed by**: one agent (Claude Code, Opus 5.5) that wrote none of it: the diff against both issues and the rules; a code review (one forked reviewer, each finding checked against the code); `npm run check:list`, `check:emptio`, the root format, boundary and word checks; `npm run e2e -w emptio` (423 checks); `npm run smoke` and `npm run interact -w @emptio/linux` (49 checks, libadwaita 1.5 in Broadway); the Words page retaken at 360 × 720 (English light, German dark) and looked at.
+- **Findings, fixed**: the new CSS block had cut `.category-name .tag` in two (the Hidden tag lost its override); a rename or hide of a category that lost a word to another took the word back (the whole record's `updatedAt` decides); a word in a record that is no category counted but was listed nowhere; Undo of a removal took a word back from a category another device gave it meanwhile; natively a double tap on Add wrote twice and also closed Recognised words. Three tests in Emptio's `test/words.test.ts` fail on 152dc0a9 and pass after.
+- **Findings, left**: `setWord` writes over a starting category's record that is no category value (`hidden: false`), as `changeCategory` already did before; such a record only comes from a foreign writer.
+- **Not verified by anyone**: a phone, a screen reader, two real devices, the German texts by a native speaker, the pages under the Flatpak's libadwaita.
+
 ## 2026-12-22: review of pull request 199 (the date of an old sync, issue 193)
 
 - **Written by**: one agent (Claude Code): hospes' `ago` with the local day in words and `locale` in `StatusWords`, `AgoWords`, the words of every app and of `@nexumia-de/gjs`, Household without its copy of `ago`, the tests and docs. A first review by another agent approved it with one nit.

@@ -25,7 +25,7 @@ const catalogue = JSON.parse(
 ) as { ingredients: IngredientRecord[] };
 const byId = new Map(catalogue.ingredients.map((r) => [r.id, r]));
 const lookup: Lookup = (id) => byId.get(id);
-// The name as shown: the kitchen name where the catalogue has one ("Ground beef, 80% lean").
+// The name as shown: the kitchen name where the catalogue has one ("Ground beef").
 const nameOf = (id: string): string => {
   const record = byId.get(id);
   return record === undefined ? id : displayName(record, 'en');

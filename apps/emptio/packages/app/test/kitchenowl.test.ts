@@ -6,6 +6,7 @@
 import { expect, test, vi } from 'vitest';
 import { createMemoryStore, type Store } from '@nexumia-de/hospes';
 import { addToList, editEntry, removeEntries, setBought } from '../src/list/actions';
+import { setWord } from '../src/list/words';
 import { LIST, entriesOf } from '@nexumia-de/list';
 import { bridgeCycle } from '../src/kitchenowl/bridge';
 import { KitchenowlError, type KitchenowlClient } from '../src/kitchenowl/client';
@@ -71,6 +72,16 @@ test('what is on either list appears on the other, with its amount', async () =>
   const before = ko.state.requests;
   expect(await bridgeCycle(d, space, ko.client)).toEqual({ state: 'synced', changed: false });
   expect(ko.state.requests).toBe(before + 1);
+});
+
+test('what KitchenOwl brings gets the category of the household’s own word (issue 163)', async () => {
+  const { d, space } = await connected();
+  const ko = fakeKitchenowl();
+  await setWord(d, space, 'produce', 'Tofu');
+  ko.person.add('Räuchertofu', '');
+  await bridgeCycle(d, space, ko.client);
+  const entries = entriesOf((await d.store.readCollection(space, LIST)).records);
+  expect(entries).toMatchObject([{ name: 'Räuchertofu', categoryId: 'produce' }]);
 });
 
 test('the same thing on both lists becomes one, by its sort key', async () => {

@@ -1,4 +1,10 @@
-import { adapterFor, createIdbStore, householdHref } from '@nexumia-de/hospes';
+import {
+  adapterFor,
+  createIdbStore,
+  householdHref,
+  parseLangChoice,
+  resolveLang,
+} from '@nexumia-de/hospes';
 import {
   createHeader,
   createSyncIndicator,
@@ -10,7 +16,7 @@ import {
 import { createApp } from './app';
 import { h } from './dom';
 import { GITHUB_API } from './env';
-import { KEYS, browserPrefs, langChoiceOf, langFor } from './prefs';
+import { KEYS, browserPrefs } from './prefs';
 import { pullToSync } from './pull';
 import { hashFor, parseHash, type Route } from './router';
 import { categoriesScreen } from './screens/categories';
@@ -18,12 +24,16 @@ import type { Ctx, Screen } from './screens/context';
 import { entryScreen } from './screens/entry';
 import { listScreen } from './screens/list';
 import { settingsScreen } from './screens/settings';
+import { wordsScreen } from './screens/words';
 import { stringsEn } from './strings';
 import { stringsDe } from './strings-de';
 import { registerServiceWorker } from './sw-register';
 
 const prefs = browserPrefs();
-const lang = langFor(langChoiceOf(prefs.get(KEYS.lang)), globalThis.navigator?.languages ?? []);
+const lang = resolveLang(
+  parseLangChoice(prefs.get(KEYS.lang)),
+  globalThis.navigator?.languages ?? [],
+);
 const t = lang === 'de' ? stringsDe : stringsEn;
 document.documentElement.lang = lang;
 document.title = t.appName;
@@ -32,6 +42,9 @@ const root = document.getElementById('app');
 if (root) {
   const now = (): string => new Date().toISOString();
   const isOnline = (): boolean => navigator.onLine !== false;
+  // What was said last: a short toast over the lower edge of the content, with Undo where there
+  // is one; for screen readers it is a live region. An action takes the one before away.
+  const toaster = createToaster();
   const app = createApp({
     store: createIdbStore(),
     now,
@@ -42,11 +55,9 @@ if (root) {
     isOnline,
     // Only to the KitchenOwl server a space was connected to (docs/kitchenowl.md).
     fetch: (url, init) => globalThis.fetch(url, init),
+    onAct: () => toaster.clear(),
   });
 
-  // What was said last: a short toast over the lower edge of the content, with Undo where there
-  // is one; for screen readers it is a live region.
-  const toaster = createToaster();
   const ctx: Ctx = {
     app,
     t,
@@ -55,6 +66,10 @@ if (root) {
     now,
     isOnline,
     say: (text, undo) => toaster.say(text, undo),
+    showSpace(id) {
+      toaster.clear();
+      void app.choose(id);
+    },
     go(hash) {
       window.location.hash = hash;
     },
@@ -112,6 +127,8 @@ if (root) {
         return entryScreen(ctx, route.id);
       case 'categories':
         return categoriesScreen(ctx);
+      case 'words':
+        return wordsScreen(ctx);
       case 'settings':
         return settingsScreen(ctx);
     }
@@ -119,6 +136,12 @@ if (root) {
 
   let screen: Screen | undefined;
   let route: Route = parseHash(window.location.hash);
+
+  /** Where the back arrow leads: the page a screen is reached from. */
+  function backOf(route: Route): string {
+    if (route.name === 'words') return hashFor.categories;
+    return route.name === 'categories' ? hashFor.settings : hashFor.list;
+  }
 
   /** With more than one space the list says which one it shows, and switches. */
   function spaceSwitch(): HTMLElement | undefined {
@@ -135,7 +158,7 @@ if (root) {
       { class: 'space-select', 'aria-label': t.list.listOf },
       ...spaces.map((s) => h('option', { value: s.id, selected: s.id === space.id }, s.name)),
     );
-    select.addEventListener('change', () => void app.choose(select.value));
+    select.addEventListener('change', () => ctx.showSpace(select.value));
     return select;
   }
 
@@ -152,15 +175,16 @@ if (root) {
         ? {}
         : {
             back: {
-              href: route.name === 'categories' ? hashFor.settings : hashFor.list,
+              href: backOf(route),
               label: t.nav.back,
             },
           }),
       ...(subtitle ? { subtitle } : {}),
       actions: [sync.button, settingsLink],
     });
-    // Categories is reached from Settings, so Settings stays the current destination there.
-    if (route.name === 'settings' || route.name === 'categories') {
+    // Categories is reached from Settings, and the words from Categories, so Settings stays the
+    // current destination there.
+    if (route.name === 'settings' || route.name === 'categories' || route.name === 'words') {
       settingsLink.setAttribute('aria-current', 'page');
     } else {
       settingsLink.removeAttribute('aria-current');

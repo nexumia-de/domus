@@ -11,8 +11,8 @@ const ROUTES = {
   start: ['Heute', 'Heute'],
   classics: ['Gerichte', 'Gerichte'],
   ratios: ['Meins', 'Verhältnisse'],
-  components: ['Meins', 'Komponenten'],
-  dishes: ['Meins', 'Gerichte'],
+  components: ['Meins', 'Meins'],
+  dishes: ['Meins', 'Meins'],
   cook: ['Heute', 'Heute'],
   stock: ['Meins', 'Vorrat'],
   // Settings is the gear in the header on a phone: no entry of the bar is marked.
@@ -310,7 +310,7 @@ const readerFixes = async (browser, origin) => {
   check((await ring()) === 'none', `${label}: after a tap the focused heading shows no ring`);
   await page.locator('nav .fr-nav-link:visible', { hasText: 'Meins' }).focus();
   await page.keyboard.press('Enter');
-  await heading(page, 'Komponenten').waitFor();
+  await heading(page, 'Meins').waitFor();
   const keyRing = await ring();
   check(keyRing === 'none', `${label}: after a key the focused heading shows no ring either`);
 

@@ -154,8 +154,8 @@
       "steps": [
         {
           "text": {
-            "en": "Bring the water to the boil in a pan of 2 litres and put in the macaroni.",
-            "de": "Das Wasser in einem Topf mit 2 Litern Inhalt zum Kochen bringen und die Makkaroni hineingeben."
+            "en": "Bring the water to the boil in a pan that it fills to three quarters and put in the macaroni.",
+            "de": "Das Wasser in einem Topf, den es zu drei Vierteln füllt, zum Kochen bringen und die Makkaroni hineingeben."
           },
           "action": "add",
           "uses": ["water", "macaroni"]
@@ -198,7 +198,7 @@
         },
         {
           "text": {
-            "en": "Grate the two cheeses.",
+            "en": "Grate both cheeses.",
             "de": "Die beiden Käse reiben."
           },
           "action": "grate",
@@ -222,8 +222,8 @@
         },
         {
           "text": {
-            "en": "If the cheese turns oily, put the pan back on the heat with 100 ml more milk and stir for 1 minute.",
-            "de": "Wird der Käse ölig, den Topf mit 100 ml mehr Milch wieder aufs Feuer setzen und 1 Minute rühren."
+            "en": "If the cheese turns oily, put the pan back on the heat with half as much milk again and stir for 1 minute.",
+            "de": "Wird der Käse ölig, den Topf mit noch einmal halb so viel Milch wieder aufs Feuer setzen und 1 Minute rühren."
           },
           "action": "stir",
           "uses": ["milk"],

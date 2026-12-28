@@ -170,9 +170,13 @@ await targets('in Settings');
 await docShot('settings');
 await shot('alcohol-settings');
 await page.reload({ waitUntil: 'load' });
-await page.getByRole('button', { name: 'Up to 15 %' }).waitFor();
+// The page is drawn with the defaults first and again when the stored settings are read.
+const kept = page.locator('button[aria-pressed="true"]', { hasText: 'Up to 15 %' });
 expect(
-  (await page.getByRole('button', { name: 'Up to 15 %' }).getAttribute('aria-pressed')) === 'true',
+  await kept.waitFor().then(
+    () => true,
+    () => false,
+  ),
   'the chosen line is kept over a reload',
 );
 await page.goto(`${site.url}#/drinks?alcohol=low`);

@@ -4,7 +4,7 @@ import { h } from '../dom';
 import { householdHref } from '@nexumia-de/hospes';
 import { strings } from '../strings';
 import type { TastingLine } from '../tasting/state';
-import { TASTING_MAX } from '../tasting/source';
+import { cleanTasting, TASTING_MAX } from '../tasting/source';
 
 export interface TastingCardVM {
   specId: string;
@@ -14,8 +14,12 @@ export interface TastingCardVM {
   spaceId: string;
 }
 
-/** What was typed and not saved yet, by version: a redraw (a sync, a toast) keeps it. */
-const typed = new Map<string, string>();
+/**
+ * What was typed, by version, until it is read back as this person's note: a redraw (a sync, a
+ * toast) keeps it. `sent`: saved or on its way. Dropped when sent, a redraw before the read showed
+ * an empty field, and a second tap on Save note then removed the note (issue 286).
+ */
+const typed = new Map<string, { text: string; sent: boolean }>();
 
 /** The notes as a list, empty when there are none. */
 export function tastingList(notes: readonly TastingLine[]): HTMLElement | null {
@@ -46,6 +50,8 @@ export function tastingCard(
   if (!vm) return null;
   const t = strings.tasting;
   const mine = vm.notes.find((n) => n.mine)?.text ?? '';
+  const kept = typed.get(vm.specId);
+  if (kept?.sent && (cleanTasting(kept.text) ?? '') === mine) typed.delete(vm.specId);
   const input = h('textarea', {
     class: 'input input--area',
     id: `tasting-${vm.specId}`,
@@ -54,11 +60,13 @@ export function tastingCard(
     maxlength: TASTING_MAX,
     placeholder: t.placeholder,
     'data-tasting-input': '',
-    oninput: (event) => typed.set(vm.specId, (event.target as HTMLTextAreaElement).value),
+    'data-focus': 'tasting',
+    oninput: (event) =>
+      typed.set(vm.specId, { text: (event.target as HTMLTextAreaElement).value, sent: false }),
   });
-  input.value = typed.get(vm.specId) ?? mine;
+  input.value = typed.get(vm.specId)?.text ?? mine;
   const send = (text: string): void => {
-    typed.delete(vm.specId);
+    typed.set(vm.specId, { text, sent: true });
     write(vm.specId, text);
   };
   return h(
@@ -81,6 +89,7 @@ export function tastingCard(
                 type: 'button',
                 class: 'btn btn--tonal',
                 'data-action': 'tasting-save',
+                'data-focus': 'tasting-save',
                 onclick: () => send(input.value),
               },
               t.save,

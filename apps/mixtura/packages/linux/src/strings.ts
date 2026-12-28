@@ -1,6 +1,6 @@
-// Every text of the native app, English and German. The drinks and the ingredients
-// are the built-in data's own names (English). The web app has English texts only, so
-// nothing here is shared with it. The style, the spaces, joining, the sync status words and the
+// Every text of the native app, English and German. The words of the built-in data
+// (ingredients, methods, glasses) and of amounts are the web app's in both languages
+// (`seedInGerman`, `amountText`); the names of drinks are the data's own. The style, the spaces, joining, the sync status words and the
 // support link are shared with the other native apps (`@nexumia-de/gjs/texts`).
 import { sharedDe, sharedEn } from '@nexumia-de/gjs/texts';
 
@@ -55,6 +55,7 @@ export const textsEn = {
     substitute: 'You can make this drink if you use a substitute',
     missingOne: (name: string) => `You are missing one ingredient: ${name}`,
     missingMany: (n: number) => `You are missing ${n} ingredients`,
+    toBuy: (names: string) => `To buy: ${names}`,
     source: (name: string) => `Source: ${name}`,
   },
   bottles: {
@@ -64,9 +65,9 @@ export const textsEn = {
     inDrinks: (n: number) => (n === 1 ? 'In 1 drink' : `In ${n} drinks`),
     none: 'No bottle matches',
     other: 'Other',
-    more: (n: number) => `${n} more match. Narrow the search.`,
+    more: (n: number) => `${n} more ${n === 1 ? 'matches' : 'match'}. Narrow the search.`,
     clear: 'Clear all',
-    cleared: (n: number) => `Cleared ${n} marks`,
+    cleared: (n: number) => (n === 1 ? 'Cleared 1 mark' : `Cleared ${n} marks`),
     undo: 'Undo',
   },
   preferences: {
@@ -148,6 +149,7 @@ export const textsDe: Texts = {
     substitute: 'Du kannst diesen Drink mit einem Ersatz machen',
     missingOne: (name) => `Es fehlt eine Zutat: ${name}`,
     missingMany: (n) => `Es fehlen ${n} Zutaten`,
+    toBuy: (names) => `Zu kaufen: ${names}`,
     source: (name) => `Quelle: ${name}`,
   },
   bottles: {
@@ -157,9 +159,9 @@ export const textsDe: Texts = {
     inDrinks: (n) => (n === 1 ? 'In 1 Drink' : `In ${n} Drinks`),
     none: 'Keine Flasche passt',
     other: 'Sonstiges',
-    more: (n) => `${n} weitere passen. Die Suche eingrenzen.`,
+    more: (n) => `${n} weitere ${n === 1 ? 'passt' : 'passen'}. Die Suche eingrenzen.`,
     clear: 'Alle abwählen',
-    cleared: (n) => `${n} Markierungen entfernt`,
+    cleared: (n) => (n === 1 ? '1 Markierung entfernt' : `${n} Markierungen entfernt`),
     undo: 'Rückgängig',
   },
   preferences: {

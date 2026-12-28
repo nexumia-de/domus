@@ -17,7 +17,9 @@ import type { PairingLine } from '../../pairing/view';
 import { el } from '../../shell/el';
 import { strings } from '../../strings';
 import { knownWithoutMeatAndFish, tasteView } from '../../taste/view';
+import { needText, needsSummary } from '../../taste/words';
 import { fold } from '../fold';
+import { keepFocusAs } from './form-bits';
 
 const t = strings.taste;
 
@@ -40,6 +42,7 @@ export const tasteNeeds = (options: {
     const folded = fold('taste-needs', t.heading, false);
     folded.body.append(body);
     element = folded.element;
+    keepFocusAs(folded.summary, 'taste-needs');
     setSummary = folded.setChoices;
   } else {
     element = el('section', 'taste-needs');
@@ -72,28 +75,14 @@ export const tasteNeeds = (options: {
         ? { allowed: (id: string) => knownWithoutMeatAndFish(id, lookup, catalogueBelow) }
         : {}),
     });
-    setSummary(
-      view.needs.length === 0
-        ? t.short.covered
-        : view.needs.map((need) => t.short[need.effect]).join(', '),
-    );
+    setSummary(needsSummary(view, t));
     const parts: HTMLElement[] = [];
     if (view.needs.length === 0) {
       parts.push(el('p', 'taste-needs-covered', t.covered));
     } else {
       const list = el('ul', 'taste-needs-list');
       for (const need of view.needs) {
-        const { ask, add } = t.words[need.effect];
-        const offers = need.offers.map((o) => t.offer(o.name, o.with.join(', ')));
-        const joined =
-          offers.length < 2
-            ? offers.join('')
-            : `${offers.slice(0, -1).join(', ')} ${t.or} ${offers.at(-1)}`;
-        const item = el(
-          'li',
-          'taste-need',
-          offers.length === 0 ? t.hintBare(ask, add) : t.hint(ask, add, joined),
-        );
+        const item = el('li', 'taste-need', needText(need, t));
         item.dataset['effect'] = need.effect;
         list.append(item);
       }

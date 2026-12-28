@@ -1,15 +1,16 @@
 // Cooking one step at a time: the step, the lines it uses with their amounts, its time and
 // temperature as the source gives them, the note of a technique the first time it comes, and
 // large Back and Next buttons in the bottom bar. The screen stays on while the page is open. The
-// dish is the one the dish page shows: as it is cooked, with the cook's choice of filling.
+// dish is the one the dish page shows: as it is cooked, with the cook's choice of filling;
+// a frame ends with "Taste and adjust".
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import { pickText, type Classic } from '@culina/engine';
-import { cookView, portionsOf, setStep, stepOf, techniques, type StepView } from '@culina/app/core';
-import { clear, column, text, titled, type Page, type Ui } from './context';
+import { portionsOf, setStep, stepOf, type StepView } from '@culina/app/core';
+import { clear, column, prose, statusPage, text, titled, type Page, type Ui } from './context';
 import { lineList } from './lines';
+import { techniqueGroup } from './technique';
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export function cookPage(ui: Ui, id: string): Page {
   const { t, s } = ui;
   const classic = ui.session.dish(id);
@@ -44,15 +45,13 @@ export function cookPage(ui: Ui, id: string): Page {
   });
 
   if (classic === undefined) {
-    body.append(new Adw.StatusPage({ title: s.classics.unknownDish, vexpand: true }));
+    body.append(statusPage({ title: s.classics.unknownDish, vexpand: true }));
     bar.set_visible(false);
     return { page, update: () => undefined };
   }
   const dish: Classic = classic;
-  const steps: StepView[] = (() => {
-    const made = cookView(classic, portions, ui.lang, ui.nameOf, techniques(), new Set());
-    return made.ok ? made.steps : [];
-  })();
+  const made = ui.session.shown(classic.id, portions, ui.nameOf);
+  const steps: StepView[] = made?.ok === true ? made.dish.steps : [];
   const total = steps.length;
 
   let release: (() => void) | undefined;
@@ -72,35 +71,6 @@ export function cookPage(ui: Ui, id: string): Page {
   back.connect('clicked', () => go(stepOf(classic.id) - 1));
   next.connect('clicked', () => go(stepOf(classic.id) + 1));
 
-  function technique(step: StepView): any {
-    const tech = step.technique;
-    if (tech === undefined) return null;
-    const group = new Adw.PreferencesGroup({
-      title: s.classics.noteHeading(pickText(tech.name, ui.lang)),
-    });
-    const watch = new Adw.ActionRow({ use_markup: false });
-    watch.set_title(pickText(tech.watch, ui.lang));
-    group.add(watch);
-    const more = new Adw.ExpanderRow({ title: s.classics.noteMore, use_markup: false });
-    const why = new Adw.ActionRow({ use_markup: false });
-    why.set_title(pickText(tech.why, ui.lang));
-    more.add_row(why);
-    for (const source of tech.sources) {
-      const row = new Adw.ActionRow({ use_markup: false });
-      const line = s.classics.noteSource(
-        s.classics.noteLevel[source.level ?? tech.level],
-        source.title,
-        source.place,
-      );
-      row.set_title(
-        source.isbn === undefined ? line : s.classics.noteSourceBook(line, source.isbn),
-      );
-      more.add_row(row);
-    }
-    group.add(more);
-    return group;
-  }
-
   function draw(): void {
     clear(body);
     const at = Math.min(stepOf(dish.id), total);
@@ -111,10 +81,10 @@ export function cookPage(ui: Ui, id: string): Page {
     if (at >= total) {
       head.title.set_subtitle(t.cook.done);
       body.append(
-        new Adw.StatusPage({
+        statusPage({
           icon_name: 'emblem-ok-symbolic',
           title: s.classics.doneHeading,
-          description: total === 0 ? s.classics.noSteps : null,
+          description: total === 0 ? s.classics.noSteps : undefined,
           vexpand: true,
         }),
       );
@@ -124,7 +94,7 @@ export function cookPage(ui: Ui, id: string): Page {
     head.title.set_subtitle(t.cook.stepOf(step.number, total));
     body.append(text(s.classics.stepHeading(step.number, total), 'title-2'));
     body.append(text(s.classics.stepFrom(step.component), 'dimmed'));
-    body.append(text(step.text, 'title-4'));
+    body.append(prose(step.text, 'title-4'));
     const facts = [
       step.time === undefined ? undefined : s.classics.timeLabel(step.time),
       step.temperature === undefined ? undefined : s.classics.temperatureLabel(step.temperature),
@@ -135,10 +105,7 @@ export function cookPage(ui: Ui, id: string): Page {
       uses.add(lineList(ui, step.lines));
       body.append(uses);
     }
-    if (step.note) {
-      const note = technique(step);
-      if (note !== null) body.append(note);
-    }
+    if (step.note && step.technique !== undefined) body.append(techniqueGroup(ui, step.technique));
   }
   // Cooking starts at the first step, as on the web.
   setStep(classic.id, 0);

@@ -3,15 +3,7 @@
 import { describe, expect, test } from 'vitest';
 import { categoriesOf, orderOf } from '../src/list/categories';
 import { statusText } from '../src/list/status';
-import {
-  KEYS,
-  applyTheme,
-  autoSyncOf,
-  langChoiceOf,
-  langFor,
-  prefsOn,
-  themeOf,
-} from '../src/prefs';
+import { KEYS, applyTheme, autoSyncOf, prefsOn, themeOf } from '../src/prefs';
 import { PULL_THRESHOLD_PX, pullStateOf, pullTurn, pulledOut } from '../src/pull';
 import { hashFor, parseHash } from '../src/router';
 import { stringsEn } from '../src/strings';
@@ -86,6 +78,7 @@ describe('the router', () => {
     expect(parseHash('')).toEqual({ name: 'list' });
     expect(parseHash('#/')).toEqual({ name: 'list' });
     expect(parseHash(hashFor.categories)).toEqual({ name: 'categories' });
+    expect(parseHash(hashFor.words)).toEqual({ name: 'words' });
     expect(parseHash(hashFor.settings)).toEqual({ name: 'settings' });
     expect(parseHash(hashFor.entry('e-1/a b'))).toEqual({ name: 'entry', id: 'e-1/a b' });
     expect(parseHash('#/entry/')).toEqual({ name: 'list' });
@@ -110,14 +103,9 @@ describe('prefs', () => {
     expect(prefsOn(null).set(KEYS.theme, 'dark')).toBe(false);
   });
 
-  test('language and theme', () => {
+  test('the theme', () => {
     expect(themeOf('dark')).toBe('dark');
     expect(themeOf('neon')).toBe('system');
-    expect(langChoiceOf(null)).toBe('device');
-    expect(langFor('device', ['de-AT', 'en'])).toBe('de');
-    expect(langFor('device', ['fr', 'de'])).toBe('en');
-    expect(langFor('device', [])).toBe('en');
-    expect(langFor('en', ['de'])).toBe('en');
     const calls: string[] = [];
     const root = {
       setAttribute: (n: string, v: string) => void calls.push(`${n}=${v}`),

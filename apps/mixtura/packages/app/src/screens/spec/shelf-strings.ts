@@ -1,7 +1,10 @@
 // Fixed texts of the batch card of a prepared ingredient (#37). Neutral words:
 // a date that has passed is a fact about the batch, never an alarm; the app
 // proposes no shelf life and no storage.
-export const shelfStrings = {
+import { shelfStringsDe } from '../../de/strings-shelf';
+import { inLang } from '../../lang';
+
+export const shelfStringsEn = {
   title: 'Your batch',
   shelfLife: (days: number) => `Shelf life: ${days} ${days === 1 ? 'day' : 'days'}`,
   limitedBy: (name: string) => `set by ${name}`,
@@ -33,3 +36,5 @@ export const shelfStrings = {
   usedUpToast: (name: string) => `${name} marked as used up`,
   readOnly: 'Batches cannot be recorded because the data could not be opened.',
 };
+
+export const shelfStrings = inLang(shelfStringsEn, shelfStringsDe);

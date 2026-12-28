@@ -1,12 +1,11 @@
 // What the cook reads of a hand-over (src/shared-list/words.ts): the offer for 0, 1 and n lines
 // lacking and when this page listed some or all of them, the message after the write (joined
-// lines, lines already there, amounts that differ), Undo's sentence against the list as it is;
-// exact strings in English and German. What this does not prove: that the dish page shows them
+// lines, lines already there, amounts that differ; Undo's sentence: packages/list); exact strings in English and German. What this does not prove: that the dish page shows them
 // where it should (e2e/hand-over.mjs), and that the outcomes come from a real write
 // (test/hand-over.test.ts); the lines here are made up as the write returns them.
 import { describe, expect, test } from 'vitest';
-import type { HandOverLine, UndoOutcome } from '../src/shared-list/hand-over';
-import { handOverSaid, offerText, undoSaid, writtenNames } from '../src/shared-list/words';
+import type { HandOverLine } from '@nexumia-de/list';
+import { handOverSaid, offerText } from '../src/shared-list/words';
 import { handOverStringsDe } from '../src/de/strings-handover';
 import { handOverStrings } from '../src/strings-handover';
 
@@ -22,15 +21,6 @@ const line = (
   outcome,
   ...(outcome === 'empty' ? {} : { id: `u-${name}` }),
   ...extra,
-});
-
-const outcome = (over: Partial<UndoOutcome>): UndoOutcome => ({
-  undone: [],
-  kept: [],
-  restored: [],
-  gone: [],
-  bought: [],
-  ...over,
 });
 
 describe('the offer', () => {
@@ -71,6 +61,33 @@ describe('the offer', () => {
     expect(offerText(1, de, 1)?.text).toBe(
       'Die 1 Zutat, die laut Vorrat dafür nötig ist, steht auf der Einkaufsliste.',
     );
+  });
+});
+
+describe('the offer while the stock holds nothing', () => {
+  const text = (count: number, w: typeof en, listed = 0) => offerText(count, w, listed, false);
+  test('says what the dish needs, not what the stock lacks', () => {
+    expect(text(0, en)).toBeUndefined();
+    expect(text(1, en)).toEqual({ text: 'This needs 1 ingredient.', button: true });
+    expect(text(6, en)?.text).toBe('This needs 6 ingredients.');
+    expect(text(1, de)?.text).toBe('Dafür braucht es 1 Zutat.');
+    expect(text(6, de)?.text).toBe('Dafür braucht es 6 Zutaten.');
+  });
+  test('some and all of them on the list from this page', () => {
+    expect(text(6, en, 4)).toEqual({
+      text: 'This needs 6 ingredients; 4 of them on the shopping list as needed now.',
+      button: true,
+    });
+    expect(text(6, de, 4)?.text).toBe(
+      'Dafür braucht es 6 Zutaten, 4 davon wie jetzt gebraucht auf der Einkaufsliste.',
+    );
+    expect(text(6, en, 6)).toEqual({
+      text: 'The 6 ingredients this needs are on the shopping list.',
+      button: false,
+    });
+    expect(text(1, en, 1)?.text).toBe('The 1 ingredient this needs is on the shopping list.');
+    expect(text(6, de, 6)?.text).toBe('Die 6 Zutaten dafür stehen auf der Einkaufsliste.');
+    expect(text(1, de, 1)?.text).toBe('Die 1 Zutat dafür steht auf der Einkaufsliste.');
   });
 });
 
@@ -123,6 +140,28 @@ describe('the message after a hand-over', () => {
     expect(handOverSaid(two, en).text).toBe('All 2 were on the shopping list already.');
     expect(handOverSaid(two, de).text).toBe('Alle 2 standen schon auf der Einkaufsliste.');
   });
+  test('an entry shared with another dish: covered is not said to differ, else whose part is said', () => {
+    const flour = (asked: string) => [
+      line('Flour', 'already', { listed: '200 g + 300 g', asked, handed: '300 g' }),
+    ];
+    expect(handOverSaid(flour('300 g'), en)).toEqual({
+      text: 'Flour: on the shopping list already.',
+      differences: [],
+    });
+    expect(handOverSaid(flour('200 g'), en).differences).toEqual([
+      'Flour: on the list 200 g + 300 g, 300 g of it for this dish, needed now 200 g',
+    ]);
+    expect(handOverSaid(flour('200 g'), de).differences).toEqual([
+      'Flour: auf der Liste 200 g + 300 g, davon 300 g für dieses Gericht, jetzt gebraucht 200 g',
+    ]);
+  });
+  test('the same amount in the other language does not differ', () => {
+    const lines = [
+      line('Eggs', 'already', { listed: '3 Stück', asked: '3 pcs' }),
+      line('Yeast', 'already', { listed: '7,5 g', asked: '7.5 g', handed: '7,5 g' }),
+    ];
+    expect(handOverSaid(lines, en).differences).toEqual([]);
+  });
   test('amounts that differ: one sentence in the message, the lines apart; an equal one is not listed', () => {
     const lines = [
       line('Butter', 'already', { listed: '200 g', asked: '300 g' }),
@@ -147,62 +186,5 @@ describe('the message after a hand-over', () => {
         'Tomatoes: auf der Liste ohne Menge, jetzt gebraucht 3 pcs',
       ],
     });
-  });
-});
-
-describe('Undo', () => {
-  const lines = [line('Butter', 'added'), line('Salt', 'joined'), line('Eggs', 'already')];
-  const names = writtenNames(lines);
-  test('the names are those of the entries written: an already line is never among them', () => {
-    expect([...names]).toEqual([
-      ['u-Butter', 'Butter'],
-      ['u-Salt', 'Salt'],
-    ]);
-    // The same entry as an already line of this hand-over and as a written line of another dish
-    // is named by the written line only.
-    const shared = [line('Sahne', 'added', { id: 'u-x' }), line('Cream', 'already', { id: 'u-x' })];
-    expect(writtenNames(shared).get('u-x')).toBe('Sahne');
-    expect(writtenNames([line('Eggs', 'already')]).size).toBe(0);
-  });
-  test('an added entry is taken off the list', () => {
-    const done = outcome({ undone: ['u-Butter'] });
-    expect(undoSaid(names, done, en)).toBe('Taken off the list: Butter.');
-    expect(undoSaid(names, done, de)).toBe('Von der Liste genommen: Butter.');
-  });
-  test('a joined entry stays, back as it was before this dish', () => {
-    const done = outcome({ undone: ['u-Butter', 'u-Salt'], restored: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. Back as before, without this dish: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Wieder wie vorher, ohne dieses Gericht: Salt.',
-    );
-  });
-  test('an entry ticked or changed since is left', () => {
-    const done = outcome({ undone: ['u-Butter'], kept: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. Left on the list, ticked or changed since: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Auf der Liste gelassen, seither abgehakt oder geändert: Salt.',
-    );
-  });
-  test('an entry removed in the shopping list since is said to be no longer on it', () => {
-    const done = outcome({ undone: ['u-Butter'], kept: ['u-Salt'], gone: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Taken off the list: Butter. No longer on the list: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Von der Liste genommen: Butter. Nicht mehr auf der Liste: Salt.',
-    );
-  });
-  test('nothing taken back: said first, then why', () => {
-    const done = outcome({ kept: ['u-Butter', 'u-Salt'], gone: ['u-Salt'] });
-    expect(undoSaid(names, done, en)).toBe(
-      'Nothing was taken back. Left on the list, ticked or changed since: Butter. No longer on the list: Salt.',
-    );
-    expect(undoSaid(names, done, de)).toBe(
-      'Es wurde nichts zurückgenommen. Auf der Liste gelassen, seither abgehakt oder geändert: Butter. Nicht mehr auf der Liste: Salt.',
-    );
   });
 });

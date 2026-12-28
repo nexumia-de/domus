@@ -5,7 +5,7 @@ import { decimalsOf, decimalText, mixedText, trimmedText } from './number-text';
 import { parseAmount } from './parse';
 import { onPourGrid, roundForDisplay, roundingFor } from './rounding';
 import { fail, ok } from './types';
-import type { Amount, DisplaySystem, Result, UnitId, UnitOverrides } from './types';
+import type { Amount, AmountLang, DisplaySystem, Result, UnitId, UnitOverrides } from './types';
 
 export type FormatOptions = {
   system?: DisplaySystem; // default metric
@@ -17,6 +17,8 @@ export type FormatOptions = {
    * measure (`roundingError`); default `pour`: bar pours (docs/units.md#display-and-rounding).
    */
   precision?: 'pour' | 'batch';
+  /** The language of the unit words and the decimal mark; default English. */
+  lang?: AmountLang;
 };
 
 export type Formatted = {
@@ -68,14 +70,49 @@ const WORDS: Partial<Record<UnitId, [string, string]>> = {
   capsule: ['capsule', 'capsules'],
 };
 
+/** German: one and more than one. Every word is also read by `parseAmount` (data/units.json). */
+const WORDS_DE: Partial<Record<UnitId, [string, string]>> = {
+  tsp: ['TL', 'TL'],
+  tbsp: ['EL', 'EL'],
+  barspoon: ['Barlöffel', 'Barlöffel'],
+  dash: ['Dash', 'Dashes'],
+  drop: ['Tropfen', 'Tropfen'],
+  splash: ['Schuss', 'Schuss'],
+  top: ['auffüllen', 'auffüllen'],
+  whole: ['ganz', 'ganze'],
+  leaf: ['Blatt', 'Blätter'],
+  pinch: ['Prise', 'Prisen'],
+  peel: ['Zeste', 'Zesten'],
+  slice: ['Scheibe', 'Scheiben'],
+  sprig: ['Zweig', 'Zweige'],
+  wedge: ['Spalte', 'Spalten'],
+  piece: ['Stück', 'Stück'],
+  cube: ['Würfel', 'Würfel'],
+  stalk: ['Stängel', 'Stängel'],
+  scoop: ['Kugel', 'Kugeln'],
+  chunk: ['Brocken', 'Brocken'],
+  yolk: ['Eigelb', 'Eigelbe'],
+  stick: ['Stange', 'Stangen'],
+  bean: ['Bohne', 'Bohnen'],
+  capsule: ['Kapsel', 'Kapseln'],
+};
+
 const SYMBOL: Partial<Record<UnitId, string>> = {
   oz_us: 'oz',
   oz_imp: 'imp oz',
   oz_mass: 'oz av',
 };
 
-function unitText(unit: UnitId, value: number): string {
-  const words = WORDS[unit];
+/**
+ * The word or symbol a unit is shown with.
+ *
+ * @param unit - Unit id.
+ * @param value - The amount it stands behind; above 1 takes the plural.
+ * @param lang - Default English.
+ * @returns For example `dashes`, `oz` or, in German, `Tropfen`.
+ */
+export function unitText(unit: UnitId, value: number, lang: AmountLang = 'en'): string {
+  const words = (lang === 'de' ? WORDS_DE : WORDS)[unit];
   if (words) return value <= 1 ? words[0] : words[1];
   return SYMBOL[unit] ?? unit;
 }
@@ -123,7 +160,10 @@ export function formatAmountDetailed(
         : (unit === 'ml' && !batch) || exact
           ? trimmedText(rounded, decimalsOf(step))
           : decimalText(rounded, decimalsOf(step));
-  return ok({ text: `${number} ${unitText(unit, rounded)}`, shown, step });
+  const lang = options.lang ?? 'en';
+  // German writes a decimal comma; fractions (`1½`, `1 1/16`) have no mark.
+  const written = lang === 'de' ? number.replace('.', ',') : number;
+  return ok({ text: `${written} ${unitText(unit, rounded, lang)}`, shown, step });
 }
 
 /**

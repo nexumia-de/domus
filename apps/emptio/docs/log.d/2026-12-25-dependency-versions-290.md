@@ -1,0 +1,1 @@
+- **Update** ([issue 290](https://github.com/nexumia-de/domus/issues/290)): [dependencies](../dependencies.md) names package, licence and use and links to the files that pin the versions. Its own version column was out of date, because the update pull requests change only the pins. The link to the licence works again.

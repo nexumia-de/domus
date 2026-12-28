@@ -1,4 +1,4 @@
-// The active choices of Cook's list as chips under its search row (docs/design.md#cooks-list): one
+// The active choices of Dishes as chips under its search row (docs/design.md#cooks-list): one
 // button each, its name and a cross; a tap drops that choice. The look is that of the pan's chips
 // in "Cooking now". The list is hidden while nothing is chosen.
 import { el } from '../shell/el';

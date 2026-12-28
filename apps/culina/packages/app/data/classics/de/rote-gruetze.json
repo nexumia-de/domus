@@ -127,8 +127,8 @@
       "steps": [
         {
           "text": {
-            "en": "Cook the ground rice with the sugar, the lemon peel, the cinnamon and the salt, stirring all the time, until it is quite stiff and soft.",
-            "de": "Den gemahlenen Reis mit Zucker, Zitronenschale, Zimt und Salz unter ständigem Rühren ganz steif und weich kochen."
+            "en": "Cook the rice flour with the sugar, the lemon peel, the cinnamon and the salt, stirring all the time, until it is quite stiff and soft.",
+            "de": "Das Reismehl mit Zucker, Zitronenschale, Zimt und Salz unter ständigem Rühren ganz steif und weich kochen."
           },
           "action": "cook",
           "uses": ["rice", "water", "sugar", "lemon", "cinnamon", "salt"]

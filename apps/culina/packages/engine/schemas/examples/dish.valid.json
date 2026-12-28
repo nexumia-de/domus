@@ -3,6 +3,7 @@
   "name": "Roast carrots with yoghurt sauce",
   "portions": 2,
   "course": "main",
+  "basedOn": "rice-bowl",
   "characters": { "add": ["crisp"], "remove": ["fried"] },
   "slots": [
     {

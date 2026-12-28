@@ -61,7 +61,11 @@ navigation, toasts and sync display. Three reasons:
    shared words) in all four apps; one `--header-h` set by the frame.
 5. Native apps: the texts each app still copies (join, status, style)
    come from `@nexumia-de/gjs/texts`; the frame pieces of the three
-   native apps move into `packages/gjs`.
+   native apps move into `packages/gjs`: **done** (texts 2026-11-21, frame
+   pieces 2026-12-22, issue 192): `createToasts`, `installAppMenu` (menu and
+   About dialog), `styleRow` and `joinGroup`, beside the `spacesGroup` and
+   the Report a Problem dialog that were there
+   ([platform pieces](../../packages/gjs/docs/platform.md)).
 
 ## Still app-own after the unification of 2026-11-21
 
@@ -85,11 +89,14 @@ Mixtura's native apps. What is left, as steps:
 9. **Emptio's web status words** (`strings.ts`, `status`) still copy the
    host's `StatusWords` with other wording ("Synced …", "Sync failed.");
    the web apps should share one set of words like the native apps do.
-10. **The frame of the native apps** (header, toasts, banners in
-    `packages/gjs`): the three native apps still build their own
-    `Adw.Toast` (the same copy in each `main.ts`: 4 s, 10 s with Undo,
-    which differs from the web frame's 5 s / 8 s) and banners; one helper
-    in `packages/gjs`, with the web timing, replaces the three copies.
+10. **The frame of the native apps**: **done** (2026-12-22, issue 192):
+    the three copies of the toast (4 s, 10 s with Undo) are one helper in
+    `packages/gjs` with the web frame's 5 s and 8 s, read from one constant
+    (`TOAST_MS` in `packages/host`); so are the main menu, the About dialog
+    and the style and join parts of the preferences. No native app has a
+    banner of its own; the first that needs one adds it to `packages/gjs`.
+    The header bars stay with the pages: each is a plain `AdwHeaderBar`
+    with the page's own buttons.
 11. **Culina's web app** is step 3, done; its navigation and the theme
     and language of its settings are the frame's since step 4. What is
     left of its shell is its own: the backup reminder banner. Settings

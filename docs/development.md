@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Development
-description: The layout of the repository, the one npm workspace and its lockfile, the checks from the root and per part, the boundaries and words checks, CI, how the four histories were imported, and what still points at the old repositories.
+description: The layout of the repository, the one npm workspace and its lockfile, the one check command (scripts/check.sh) from the root and per part, the boundaries and words checks, CI, how the four histories were imported, and what still points at the old repositories.
 tags: [development, workspace, checks, ci, boundaries, import]
 generated: { by: claude-code, at: 2026-11-19 }
 sources:
@@ -39,7 +39,7 @@ npm ci
 ```
 
 There is one `package-lock.json`; `apps/domus` is a workspace of its own
-(`@domus/app`, its tooling files are its own, `qrcode-generator` 2.0.4 is
+(`@domus/app`, its tooling files are its own, `qrcode-generator` is
 its one dependency besides the two shared packages). The development dependencies are in
 the root `package.json`; a part declares only what it alone needs.
 `npm ci` also builds `packages/model/dist` (its `prepare` script), which
@@ -47,23 +47,65 @@ the engines of Mixtura and Culina import.
 
 ## Checks
 
-From the root:
+```sh
+scripts/check.sh
+```
 
-| Command                 | What                                                                                                                   |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `npm run check`         | everything below, in this order                                                                                        |
-| `npm run format:check`  | Prettier on the root files (not `apps/`, not `packages/`)                                                              |
-| `npm run boundaries`    | no app imports another app, no shared package imports an app, no pure package (`model`, `list`) imports a host package |
-| `npm run words`         | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                          |
-| `npm run gtk-classes`   | no native source (`apps/<app>/packages/linux/src`, `packages/gjs/src`) uses a GTK style class libadwaita deprecated    |
-| `npm run check:model`   | materia: format, lint, typecheck, tests, build                                                                         |
-| `npm run check:host`    | hospes: format, lint, typecheck, tests                                                                                 |
-| `npm run check:list`    | the list package: format, lint, typecheck, tests                                                                       |
-| `npm run check:gjs`     | gjs: format, lint, typecheck, tests                                                                                    |
-| `npm run check:mixtura` | Mixtura: format, lint, typecheck, tests, build (native app too)                                                        |
-| `npm run check:culina`  | Culina: format, lint, typecheck, tests                                                                                 |
-| `npm run check:emptio`  | Emptio: format, lint, typecheck, tests                                                                                 |
-| `npm run check:domus`   | Household: format, lint, typecheck, tests                                                                              |
+The one command for the checks, in a session and in CI: the jobs of
+`.github/workflows/ci.yml` call it with their part, so the two cannot
+drift apart. It stops at the first failure and prints `check: passed.` at
+the end. `npm run check` is the same command.
+
+| Command                             | CI job               | What                                                                             |
+| ----------------------------------- | -------------------- | -------------------------------------------------------------------------------- |
+| `scripts/check.sh`                  | none                 | `root` and every part, about three minutes                                       |
+| `scripts/check.sh root`             | `root-checks`        | the checks that span the parts                                                   |
+| `scripts/check.sh <part>`           | `<part>-check`       | one part: `model`, `host`, `list`, `gjs`, `mixtura`, `culina`, `emptio`, `domus` |
+| `scripts/check.sh <app> e2e`        | `<app>-e2e`          | the browser checks of `mixtura`, `culina`, `emptio` or `domus`                   |
+| `scripts/check.sh mixtura e2e:slow` | `mixtura-e2e-slow`   | the same on a slow device                                                        |
+| `scripts/check.sh model pack`       | `model-pack-install` | packs the model and installs it into an empty project                            |
+| `scripts/check.sh site`             | `site-check`         | builds the whole address and checks it ([deployment](deployment.md))             |
+
+Arguments after `e2e` go to the browser script
+(`scripts/check.sh mixtura e2e --shard=1/3`).
+
+- **Install.** It runs `npm ci` when `node_modules` is missing or older
+  than `package-lock.json`, and builds the model again when its source is
+  newer than its build: the apps import the build, and CI always has a
+  new one. Runs side by side do this one after the other.
+- **Side by side** in one checkout run only different parts, and `model`
+  (also `model pack`) alone: it deletes and rebuilds what the apps
+  import, and `mixtura` then fails with type errors (seen on
+  2026-12-24). Mixtura's check and browser checks build the same folders
+  too. CI has a checkout per job.
+- **Chromium** for the browser checks: the one in
+  `PLAYWRIGHT_CHROMIUM_PATH`, Playwright's own, the one in `PLAYWRIGHT_BROWSERS_PATH` of a
+  cloud session, otherwise `playwright install --with-deps` (needs root
+  or `sudo`).
+- **Not covered:** the native apps' jobs (`<app>-linux-check`,
+  `<app>-flatpak`; the commands are in each native package's
+  `AGENTS.md`), the `Changelog` checks and the deploy.
+- `scripts/check.test.mjs` runs the script with stand-ins for npm and
+  npx and compares its parts with `package.json` and `ci.yml`.
+
+The npm scripts it runs, also to be used alone:
+
+| Command                 | What                                                                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run check:root`    | the five below, in this order                                                                                                        |
+| `npm run format:check`  | Prettier on the root files (not `apps/`, not `packages/`)                                                                            |
+| `npm run boundaries`    | no app imports another app, no shared package imports an app, no pure part (`model`, `list`, an app's engine) imports a host package |
+| `npm run words`         | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                                        |
+| `npm run gtk-classes`   | no native source (`apps/<app>/packages/linux/src`, `packages/gjs/src`) uses a GTK style class libadwaita deprecated                  |
+| `npm run check-command` | the tests of `scripts/check.sh`                                                                                                      |
+| `npm run check:model`   | materia: format, lint, typecheck, tests, build                                                                                       |
+| `npm run check:host`    | hospes: format, lint, typecheck, tests                                                                                               |
+| `npm run check:list`    | the list package: format, lint, typecheck, tests                                                                                     |
+| `npm run check:gjs`     | gjs: format, lint, typecheck, tests                                                                                                  |
+| `npm run check:mixtura` | Mixtura: format, lint, typecheck, tests, build (native app too)                                                                      |
+| `npm run check:culina`  | Culina: format, lint, typecheck, tests                                                                                               |
+| `npm run check:emptio`  | Emptio: format, lint, typecheck, tests                                                                                               |
+| `npm run check:domus`   | Household: format, lint, typecheck, tests                                                                                            |
 
 `npm run build:site` and `npm run e2e:site` build and check the whole
 address ([deployment](deployment.md)). The browser checks of Household
@@ -157,9 +199,14 @@ another app (`@<app>/…`; the scope of an app is its folder's name, so
 `@domus/wrangler-pin` is not read because `tools/` is not scanned and
 nothing imports it). It does not read Markdown, JSON or build
 configuration, and it does not follow re-exports of installed packages.
-Since 2026-11-24 it also fails when a file under `src/` of a pure
-shared package (`packages/model`, `packages/list`) names a host package
-(`@nexumia-de/hospes`, `@nexumia-de/gjs`); their tests may.
+It also fails when a file under `src/` of a pure part names a host
+package (`@nexumia-de/hospes`, `@nexumia-de/gjs`) or leaves that part by
+a relative path; its tests may. The pure parts are `packages/model` and
+`packages/list` (since 2026-11-24) and every app's engine,
+`apps/<app>/packages/engine` (since 2026-12-22). An engine's `src/` may
+not name another package of its own app either (`@<app>/app`,
+`@<app>/linux`), since those use the host packages.
+`scripts/check-boundaries.test.mjs` runs first.
 
 ## How the histories were imported
 
@@ -187,6 +234,7 @@ favour of the root ones.
 ## Open points
 
 - The tags `materia-v0.2.0` and `materia-v0.3.0` are not on the remote.
+  Nothing uses them, so nobody has to push them.
 - Each part's own documents still describe some things as they were in
   its own repository (pinning by tag, the CI of that repository). The
   decision records were left as they were written; where they are

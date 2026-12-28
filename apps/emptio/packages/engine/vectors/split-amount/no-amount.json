@@ -1,0 +1,52 @@
+{
+  "kind": "split-amount",
+  "title": "What has no amount in front, or nothing after it, is the name as typed",
+  "input": {
+    "typed": [
+      "potatoes",
+      "2 kg",
+      "3x",
+      "potatoes 2 kg",
+      "8x4 deodorant spray",
+      "100% juice",
+      "1,5% Milch",
+      "2 head & shoulders",
+      "4711",
+      ""
+    ]
+  },
+  "expected": {
+    "entries": [
+      {
+        "name": "potatoes"
+      },
+      {
+        "name": "2 kg"
+      },
+      {
+        "name": "3x"
+      },
+      {
+        "name": "potatoes 2 kg"
+      },
+      {
+        "name": "8x4 deodorant spray"
+      },
+      {
+        "name": "100% juice"
+      },
+      {
+        "name": "1,5% Milch"
+      },
+      {
+        "name": "2 head & shoulders"
+      },
+      {
+        "name": "4711"
+      },
+      {
+        "name": ""
+      }
+    ]
+  }
+}

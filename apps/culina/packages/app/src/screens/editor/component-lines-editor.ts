@@ -59,6 +59,7 @@ export const linesEditor = (form: ComponentForm, changed: () => void): LinesEdit
       return listIngredients().map((i) => ({
         ref: { kind: 'ingredient' as const, id: i.id },
         name: displayName(i, appLang),
+        record: i,
         ...(i.roles === undefined ? {} : { meta: i.roles.map(roleLabel).join(', ') }),
       }));
     }

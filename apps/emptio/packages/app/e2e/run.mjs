@@ -16,12 +16,16 @@ import {
   newDevice,
   serveDir,
 } from '@nexumia-de/hospes/testing/browser';
+import { amountStage } from './amount-scenario.mjs';
 import { categoriesStage, entryStage } from './entry-scenario.mjs';
 import { syncIconStage, toastStage, viewStage } from './frame-scenario.mjs';
 import { clearStage, listStage } from './scenario.mjs';
 import { offlineStage, screensStage, settingsStage } from './settings-scenario.mjs';
+import { switchStage, tickStage } from './tick-scenario.mjs';
+import { titleStage } from './title-scenario.mjs';
 import { reportStage } from './report-scenario.mjs';
 import { syncStage } from './sync-scenario.mjs';
+import { wordsStage } from './words-scenario.mjs';
 import { kitchenowlStage } from './kitchenowl-scenario.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'emptio-e2e-'));
@@ -61,11 +65,16 @@ const only = process.env.E2E_ONLY?.split(',');
 const stages = [
   listStage,
   toastStage,
+  tickStage,
+  switchStage,
+  amountStage,
   syncIconStage,
   viewStage,
   entryStage,
   categoriesStage,
+  wordsStage,
   screensStage,
+  titleStage,
   reportStage,
   clearStage,
   settingsStage,

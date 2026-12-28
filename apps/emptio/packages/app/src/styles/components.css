@@ -472,6 +472,58 @@ button.danger {
   margin-left: 0;
 }
 
+/* The words that give a category (issue 163) */
+
+.word-form {
+  margin-bottom: var(--sp-5);
+}
+
+/* Room for the line and the field's focus ring, so nothing moves when a word is typed. */
+.word-now {
+  min-height: 1.5em;
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+.words {
+  margin-bottom: var(--sp-5);
+}
+
+.word {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.word-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.word-category {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.built-in {
+  border-bottom: 1px solid var(--divider);
+}
+
+.built-in summary {
+  min-height: var(--target);
+  padding: var(--sp-2) 0;
+  line-height: calc(var(--target) - 2 * var(--sp-2));
+  cursor: pointer;
+}
+
+.built-in p {
+  margin: 0 0 var(--sp-3);
+  overflow-wrap: anywhere;
+}
+
 .category-name svg {
   flex: none;
   width: 18px;

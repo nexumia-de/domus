@@ -40,6 +40,10 @@ describe('own values', () => {
     expect(lime?.valueSources?.acid?.name).toMatch(/^Penniston/);
     expect(lime?.source?.name).toBe('Bar Assistant public data');
     expect(lime?.assumed ?? []).not.toContain('acid');
+    const pineapple = applied.find((i) => i.id === 'pineapple-juice');
+    expect(pineapple?.acid).toBe(0.57);
+    expect(pineapple?.valueSources?.acid?.name).toMatch(/^Yusufali/);
+    expect(pineapple?.assumed ?? []).not.toContain('acid');
     const spirits = applied.find((i) => i.id === 'spirits');
     expect(spirits?.acid).toBe(0);
     expect(spirits?.assumed).toEqual(['acid', 'role']);

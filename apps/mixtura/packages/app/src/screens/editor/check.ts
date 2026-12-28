@@ -203,7 +203,7 @@ function figuresOf(
   const result = computePrepared(tree, lookup, 'draft-prepared');
   if (!result.ok) {
     return {
-      reason: result.errors[0]?.message ?? t.prepared.noFigure,
+      reason: t.prepared.reason(result.errors[0]?.message ?? t.prepared.noFigure),
       cycle: result.errors.some((e) => e.code === 'prepared-cycle'),
     };
   }
@@ -213,7 +213,7 @@ function figuresOf(
     ...(abv.value !== undefined && { abv: abv.value }),
     ...(sugar.value !== undefined && { sugar: sugar.value }),
     ...(acid.value !== undefined && { acid: acid.value }),
-    ...(reasons.length > 0 && { reason: reasons.join('. ') }),
+    ...(reasons.length > 0 && { reason: t.prepared.reason(reasons.join('. ')) }),
   };
 }
 
@@ -249,7 +249,7 @@ function checkPrepared(
   if (out.yield) {
     const base: Ingredient = {
       id: p.ingredientId || 'draft-prepared',
-      name: draft.name || 'Prepared',
+      name: draft.name || t.picker.prepared,
       level: 'product',
     };
     const figures = figuresOf(model, lines, out.yield, base);

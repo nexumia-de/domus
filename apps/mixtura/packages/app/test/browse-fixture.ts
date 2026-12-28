@@ -4,7 +4,7 @@ import { ROOT_TEMPLATES } from '@mixtura/engine';
 import { assembleSeed } from '../seed-assemble.mjs';
 import { buildModel, type BrowseModel, type ModelInput } from '../src/screens/browse/model';
 import type { Ingredient, SpecData, Template } from '../src/screens/browse/types';
-import { parseSeed } from '../src/store';
+import { parseSeed, type Seed } from '../src/store';
 
 const ing = (id: string, name: string, extra: Partial<Ingredient> = {}): Ingredient => ({
   id,
@@ -106,8 +106,12 @@ export const fixtureSpecs: SpecData[] = [
     ['rum', 60],
     ['lime', 30],
   ]),
-  fixtureSpec('Retired One', [['rum', 60]], { status: 'retired', method: 'stir' }),
 ];
+// The user's own: a built-in drink has no status, so only an own one can be retired.
+export const retiredOne = fixtureSpec('Retired One', [['rum', 60]], {
+  status: 'retired',
+  method: 'stir',
+});
 // A second, newer version of the Gimlet: the list shows only this one.
 export const gimletV2: SpecData = {
   ...(fixtureSpecs[1] as SpecData),
@@ -137,7 +141,10 @@ export function fixtureInput(extraSpecs: SpecData[] = [gimletV2]): ModelInput {
       value: value as Template,
       origin: 'seed' as const,
     })),
-    specs: [...fixtureSpecs, ...extraSpecs].map((value) => ({ value, origin: 'seed' as const })),
+    specs: [
+      ...[...fixtureSpecs, ...extraSpecs].map((value) => ({ value, origin: 'seed' as const })),
+      { value: retiredOne, origin: 'user' as const },
+    ],
     vocabulary,
     seedVersion: 'fixture',
   };
@@ -149,9 +156,9 @@ export function fixtureModel(): BrowseModel {
   return built.model;
 }
 
-/** The seed the build ships, as the browse model. */
-export function seedModel(): BrowseModel {
-  const seed = parseSeed(JSON.parse(JSON.stringify(assembleSeed())));
+/** The seed the build ships, as the browse model; `change` puts other words over it (de/seed.ts). */
+export function seedModel(change: (seed: Seed) => Seed = (seed) => seed): BrowseModel {
+  const seed = change(parseSeed(JSON.parse(JSON.stringify(assembleSeed()))));
   const built = buildModel({
     ingredients: seed.ingredients,
     templates: seed.templates.map((value) => ({

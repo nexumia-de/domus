@@ -4,6 +4,7 @@
 
 import type { Role, SpecData, SpecLine, Template } from '../browse/types';
 import { storedText } from './amount-entry';
+import { editorStrings } from './strings';
 import type { Draft, DraftLine, DraftPrepared, DraftSubstitute, Target } from './types';
 
 export const noPrepared: DraftPrepared = {
@@ -101,7 +102,7 @@ export function draftFromSpec(
     glass: spec.glass ?? '',
     garnish: spec.garnish ?? '',
     notes: spec.notes ?? '',
-    status: origin === 'seed' ? 'draft' : spec.status,
+    status: (origin === 'user' && spec.status) || 'draft',
     prepared: prepared ? { on: true, ...prepared } : noPrepared,
     keep,
     nextKey: spec.lines.length + 1,
@@ -116,7 +117,7 @@ export function draftFromSpec(
 export function riffDraft(
   spec: SpecData,
   lines: readonly SpecLine[] = spec.lines,
-  suffix = 'riff',
+  suffix: string = editorStrings.riffSuffix,
 ): Draft {
   const keep: Draft['keep'] = {
     ...(spec.tags && { tags: spec.tags }),

@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "A usual item that is the whole word beats the household's word at its end (Kokosmilch is pantry)",
+  "input": {
+    "name": "Kokosmilch",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "drinks",
+        "words": ["Milch"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "pantry"
+  }
+}

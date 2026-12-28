@@ -9,12 +9,16 @@ import { localChange, type Store } from '@nexumia-de/hospes';
 import {
   LIST,
   OTHER_CATEGORY,
+  categoryWordsOf,
   entriesOf,
   isEntryValue,
   planAdd,
   valueFor,
+  wordKey,
+  type CategoryWords,
   type Entry,
   type Priority,
+  type StoredRecord,
 } from '@nexumia-de/list';
 import { CATEGORIES, isCategoryValue } from './model';
 
@@ -42,9 +46,17 @@ const text = (value: string | undefined): string | undefined => {
   return trimmed === undefined || trimmed === '' ? undefined : trimmed;
 };
 
+/** The household's own words of a space, for rule 4; read just before the list is changed. */
+export const wordsOf = async (
+  deps: Pick<ListDeps, 'store'>,
+  spaceId: string,
+): Promise<CategoryWords[]> =>
+  categoryWordsOf((await deps.store.readCollection(spaceId, CATEGORIES)).records);
+
 /**
  * Puts something on the list. What is already open is raised instead (rule 5); the category
- * is the one the household last gave the same thing (rule 4) unless one is given.
+ * is the one rule 4 gives (the household's own words, what it last gave the same thing, the
+ * usual items) unless one is given.
  * @returns The id of the entry and whether an open one was raised; null for an empty name.
  */
 export async function addToList(
@@ -54,9 +66,10 @@ export async function addToList(
 ): Promise<{ id: string; joined: boolean } | null> {
   if (input.name.trim() === '') return null;
   let result: { id: string; joined: boolean } | null = null;
+  const words = await wordsOf(deps, spaceId);
   await localChange(deps.store, spaceId, LIST, deps.now, (records) => {
     // Rules 4 and 5 on the records as stored now; the shared list package plans the write.
-    const plan = planAdd(records, input, deps);
+    const plan = planAdd(records, input, { ...deps, words });
     if (plan === null) return {};
     result = { id: plan.id, joined: plan.joined };
     return { put: [plan.put] };
@@ -181,6 +194,32 @@ export async function restoreEntries(
   });
 }
 
+/**
+ * A category's value without the words that another category holds now (two devices gave a word
+ * to two while offline; `categoryWordsOf` gives it to the record written later). Written as it was,
+ * a rename or a hide would make this record the later one and move the word back to it.
+ */
+function settled(
+  records: readonly StoredRecord[],
+  id: string,
+  value: Record<string, unknown>,
+): Record<string, unknown> {
+  const stored = value['words'];
+  if (!Array.isArray(stored)) return value;
+  const held = new Set(
+    categoryWordsOf(records)
+      .filter((c) => c.categoryId === id)
+      .flatMap((c) => c.words.map(wordKey)),
+  );
+  // What is no word is left as it is, as `categoryWordsOf` leaves it out.
+  const words = stored.filter(
+    (word) => typeof word !== 'string' || wordKey(word) === '' || held.has(wordKey(word)),
+  );
+  const { words: _words, ...rest } = value;
+  void _words;
+  return words.length === 0 ? rest : { ...rest, words };
+}
+
 /** Changes the record of a category by `change`, which gets the value as stored now. */
 async function changeCategory(
   deps: ListDeps,
@@ -194,7 +233,7 @@ async function changeCategory(
       record !== undefined && isCategoryValue(record.value)
         ? { ...(record.value as Record<string, unknown>) }
         : {};
-    const value = change(stored);
+    const value = change(settled(records, id, stored));
     if (value === null) return {};
     // A starting category that is as shipped again needs no record.
     return Object.keys(value).length === 0 ? { remove: [id] } : { put: [{ key: id, value }] };

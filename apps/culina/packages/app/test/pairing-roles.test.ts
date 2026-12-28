@@ -78,6 +78,8 @@ test('the foods a cook looks for are in their groups', () => {
   expect(offerRoleOf('fdc-group-vinegar', lookup)).toBe('sauce');
   expect(offerRoleOf('fdc-group-milk', lookup)).toBe('sauce');
   expect(roleOf(/^Basil, fresh/)).toBe('finish');
+  expect(roleOf(/^Coriander leaves/)).toBe('finish');
+  expect(roleOf(/^Lime juice/)).toBe('sauce');
   expect(offerRoleOf('fdc-group-nuts', lookup)).toBe('finish');
   expect(offerRoleOf('fdc-group-peanuts', lookup)).toBe('finish');
   expect(roleOf(/^Rice, white/)).toBe('other');

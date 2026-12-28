@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Alkoholfreier\" ends like \"Eier\" and is none; punch is not known",
+  "input": {
+    "name": "Alkoholfreier Punsch",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}

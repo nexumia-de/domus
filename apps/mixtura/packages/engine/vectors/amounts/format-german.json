@@ -1,0 +1,201 @@
+{
+  "id": "format-german",
+  "description": "Amounts in German: the unit words, a decimal comma, fractions as they are; the rounding is the same as in English",
+  "kind": "format",
+  "cases": [
+    {
+      "name": "22.5 ml metric",
+      "input": {
+        "value": 22.5,
+        "unit": "ml",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "22,5 ml"
+      }
+    },
+    {
+      "name": "22.5 ml us",
+      "input": {
+        "value": 22.5,
+        "unit": "ml",
+        "system": "us",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "¾ oz"
+      }
+    },
+    {
+      "name": "1.5 oz_us metric",
+      "input": {
+        "value": 1.5,
+        "unit": "oz_us",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "45 ml"
+      }
+    },
+    {
+      "name": "1.5 oz_us us",
+      "input": {
+        "value": 1.5,
+        "unit": "oz_us",
+        "system": "us",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1½ oz"
+      }
+    },
+    {
+      "name": "1 dash metric",
+      "input": {
+        "value": 1,
+        "unit": "dash",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1 Dash"
+      }
+    },
+    {
+      "name": "2 dash metric",
+      "input": {
+        "value": 2,
+        "unit": "dash",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "2 Dashes"
+      }
+    },
+    {
+      "name": "3 drop metric",
+      "input": {
+        "value": 3,
+        "unit": "drop",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "3 Tropfen"
+      }
+    },
+    {
+      "name": "8 leaf metric",
+      "input": {
+        "value": 8,
+        "unit": "leaf",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "8 Blätter"
+      }
+    },
+    {
+      "name": "1 leaf us",
+      "input": {
+        "value": 1,
+        "unit": "leaf",
+        "system": "us",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1 Blatt"
+      }
+    },
+    {
+      "name": "0.5 slice metric",
+      "input": {
+        "value": 0.5,
+        "unit": "slice",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "½ Scheibe"
+      }
+    },
+    {
+      "name": "1.5 slice metric",
+      "input": {
+        "value": 1.5,
+        "unit": "slice",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1½ Scheiben"
+      }
+    },
+    {
+      "name": "1 whole metric",
+      "input": {
+        "value": 1,
+        "unit": "whole",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1 ganz"
+      }
+    },
+    {
+      "name": "2 whole metric",
+      "input": {
+        "value": 2,
+        "unit": "whole",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "2 ganze"
+      }
+    },
+    {
+      "name": "2 tsp metric",
+      "input": {
+        "value": 2,
+        "unit": "tsp",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "2 TL"
+      }
+    },
+    {
+      "name": "1 tbsp metric",
+      "input": {
+        "value": 1,
+        "unit": "tbsp",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "1 EL"
+      }
+    },
+    {
+      "name": "4.25 cl metric",
+      "input": {
+        "value": 4.25,
+        "unit": "cl",
+        "system": "metric",
+        "lang": "de"
+      },
+      "expected": {
+        "text": "4,25 cl"
+      }
+    }
+  ],
+  "tolerance": 1e-9,
+  "source": "docs/units.md, German words (own wording)"
+}

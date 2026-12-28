@@ -9,4 +9,8 @@ declare module 'gi://*' {
 declare module 'system' {
   export const programArgs: string[];
   export function exit(code: number): never;
+  /** A full garbage collection, now. */
+  export function gc(): void;
+  /** GJS's version as one number: 1.80.2 is 18002. */
+  export const version: number;
 }

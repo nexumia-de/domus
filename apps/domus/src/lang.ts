@@ -1,6 +1,7 @@
 // The language of the app's own texts, chosen once when the app starts; a change of the setting
 // reloads the page (display.ts), so this never changes while the app runs.
-import { browserStore, readLangChoice, resolveLang, type Lang } from './prefs';
+import { resolveLang, type Lang } from '@nexumia-de/hospes';
+import { browserStore, readLangChoice } from './prefs';
 import { stringsEn, type Strings } from './strings';
 import { stringsDe } from './strings-de';
 

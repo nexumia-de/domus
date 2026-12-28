@@ -257,10 +257,8 @@ export function specVM(
   } else tags.push({ text: strings.spec.noTemplate });
   if (options.origin === 'seed') tags.push({ text: strings.spec.builtIn });
   else {
-    tags.push(
-      { text: strings.spec.version(spec.version) },
-      { text: strings.spec.status[spec.status] },
-    );
+    tags.push({ text: strings.spec.version(spec.version) });
+    if (spec.status) tags.push({ text: strings.spec.status[spec.status] });
   }
 
   const address = `#/drinks/${encodeURIComponent(spec.lineageId)}`;

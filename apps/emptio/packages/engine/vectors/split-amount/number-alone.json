@@ -1,0 +1,42 @@
+{
+  "kind": "split-amount",
+  "title": "A number alone is an amount only before one word that means a usual item",
+  "input": {
+    "typed": [
+      "6 eggs",
+      "4 Bio-Zitronen",
+      "7 Up",
+      "3 Wetter Taft",
+      "5 Minuten Terrine",
+      "2 in 1 shampoo",
+      "60 Watt Glühbirnen"
+    ]
+  },
+  "expected": {
+    "entries": [
+      {
+        "name": "eggs",
+        "amount": "6"
+      },
+      {
+        "name": "Bio-Zitronen",
+        "amount": "4"
+      },
+      {
+        "name": "7 Up"
+      },
+      {
+        "name": "3 Wetter Taft"
+      },
+      {
+        "name": "5 Minuten Terrine"
+      },
+      {
+        "name": "2 in 1 shampoo"
+      },
+      {
+        "name": "60 Watt Glühbirnen"
+      }
+    ]
+  }
+}

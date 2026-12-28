@@ -2,13 +2,24 @@ import type { Lang } from '@culina/engine';
 import type { Strings } from '@culina/app/core';
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
+import type { CanBecome } from '../can-become';
+import type { CookingNow } from '../cooking-now';
+import type { Flavour } from '../flavour';
 import type { Session } from '../session';
 import type { Texts } from '../strings';
+import { withoutPeriod } from '@nexumia-de/gjs/periods';
 
 /** What every page gets. `Gtk` and `Adw` objects are untyped here (packages/gjs/src/gi.d.ts). */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Ui {
   session: Session;
+  /** The pairing data and "Goes with" (read on first use). */
+  flavour: Flavour;
+  /** "Cooking now": the pan and what fits with it. */
+  cookingNow: CookingNow;
+  /** "What it can become": the dishes the pan and the staples allow. */
+  canBecome: CanBecome;
   /** The native app's own texts. */
   t: Texts;
   /** The web app's texts (dishes, steps, the finder), in the same language. */
@@ -23,6 +34,8 @@ export interface Ui {
   window: any;
   /** A toast at the bottom; `undo` adds its button. */
   toast(text: string, undo?: { label: string; run: () => void }): void;
+  /** Takes the toast away, with its Undo. */
+  clearToast(): void;
   /** Keeps the screen on while cooking; returns the way to let it sleep again. */
   keepAwake(reason: string): () => void;
   /** The name of a catalogue ingredient in the content language. */
@@ -51,6 +64,7 @@ export function column(): { scrolled: any; body: any } {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   const scrolled = new Gtk.ScrolledWindow({
     hscrollbar_policy: Gtk.PolicyType.NEVER,
@@ -77,8 +91,34 @@ export function barButton(label: string, suggested: boolean, run: () => void): a
   return button;
 }
 
-/** A label that wraps and shows text as it is (no markup). */
+/** A label that wraps (no markup); one sentence stands without its period (P8). */
 export function text(label: string, ...classes: string[]): any {
+  return prose(withoutPeriod(label), ...classes);
+}
+
+/** A row that only says something; one sentence stands without its period (P8). */
+export function textRow(title: string, ...classes: string[]): any {
+  const row = new Adw.ActionRow({ use_markup: false, title_lines: 0, css_classes: classes });
+  row.set_title(withoutPeriod(title));
+  return row;
+}
+
+/** A status page; its title and description stand without a period (P8). */
+export function statusPage(props: {
+  title: string;
+  description?: string;
+  [prop: string]: unknown;
+}): any {
+  const { title, description, ...rest } = props;
+  return new Adw.StatusPage({
+    ...rest,
+    title: withoutPeriod(title),
+    description: description === undefined ? null : withoutPeriod(description),
+  });
+}
+
+/** A label that wraps and shows the text exactly as it is: a step of a recipe. */
+export function prose(label: string, ...classes: string[]): any {
   return new Gtk.Label({
     label,
     wrap: true,

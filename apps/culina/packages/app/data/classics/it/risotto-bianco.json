@@ -78,8 +78,8 @@
             "unit": "g"
           },
           "note": {
-            "en": "Salted; 20 g for the onion, 30 g at the end.",
-            "de": "Gesalzen; 20 g für die Zwiebel, 30 g zum Schluss."
+            "en": "Salted; two fifths for the onion, the rest at the end.",
+            "de": "Gesalzen; zwei Fünftel für die Zwiebel, der Rest zum Schluss."
           }
         },
         {
@@ -150,8 +150,8 @@
         },
         {
           "text": {
-            "en": "Melt 20 g of the butter in a wide, heavy pot over medium heat, add the onion and cook for 4 to 5 minutes, stirring, until soft and translucent.",
-            "de": "20 g der Butter in einem breiten, schweren Topf bei mittlerer Hitze schmelzen, die Zwiebel dazugeben und 4 bis 5 Minuten unter Rühren glasig und weich dünsten."
+            "en": "Melt two fifths of the butter in a wide, heavy pot over medium heat, add the onion and cook for 4 to 5 minutes, stirring, until soft and translucent.",
+            "de": "Zwei Fünftel der Butter in einem breiten, schweren Topf bei mittlerer Hitze schmelzen, die Zwiebel dazugeben und 4 bis 5 Minuten unter Rühren glasig und weich dünsten."
           },
           "technique": "sweat",
           "uses": ["butter", "onion"],

@@ -4,6 +4,7 @@ import { check, until, watch } from './harness.mjs';
 import { engine } from './notebook-fixture.mjs';
 import {
   addNewIngredient,
+  draftName,
   figures,
   formReady,
   layout,
@@ -300,6 +301,12 @@ const drafts = async (page, origin) => {
     window.location.hash = '#/ratios';
   });
   await page.getByRole('heading', { level: 1, name: 'Ratios' }).waitFor();
+  // One read, not a repeated one: it waits behind the write that leaving started and does not wait
+  // for the autosave's pause. Without it `open` can throw the page away while that write still runs.
+  check(
+    (await draftName(page, 'component:new')) === 'Half written',
+    `${label}: leaving the screen writes the draft at once`,
+  );
   await open(page, origin, 'components/new');
   await formReady(page);
   check(

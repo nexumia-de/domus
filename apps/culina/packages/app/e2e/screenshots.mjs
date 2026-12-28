@@ -25,6 +25,30 @@ const SAUCE = 'components/example-pan-sauce';
 const SHIPPED = 'components/oeufs-a-la-neige.snow-eggs';
 const shippedListed = (page) => page.locator('.notebook-row-shipped').first().waitFor();
 const ownListed = (page) => page.locator('.notebook-row-own').first().waitFor();
+// My dishes with favourites: two shipped dishes and an own one; on the desktop one of them is open.
+const starredListed = async (page) => {
+  await ownListed(page);
+  const own = (await page.locator('.notebook-row-own').first().getAttribute('href'))
+    .split('/')
+    .pop();
+  for (const [origin, dish] of [
+    ['shipped', 'souffle-parmesan'],
+    ['shipped', 'tacos'],
+    ['own', own],
+  ])
+    await page.evaluate(async (r) => (await globalThis.__culinaStore).store.put('favourites', r), {
+      id: `favourite-${origin}-${dish}`,
+      origin,
+      dish,
+    });
+  await page.reload();
+  await page.locator('.notebook-row-shipped').first().waitFor();
+};
+const starredOpen = async (page) => {
+  await starredListed(page);
+  await page.locator('.notebook-row-shipped').first().click();
+  await page.locator('.classic-card h2').first().waitFor();
+};
 const editorReady = (page) => page.getByLabel('Name', { exact: true }).waitFor();
 const picking = async (page) => {
   await editorReady(page);
@@ -172,7 +196,7 @@ const filterOpen = async (page) => {
   await page.locator('.dish-filter-open').click();
   await page.getByLabel('Course', { exact: true }).selectOption({ index: 1 });
 };
-// Cook with today's ideas (docs/behaviour.md, Today's ideas): the gratin a favourite cooked six weeks
+// Cook with today's ideas (docs/behaviour.md, Today's ideas): the cheese soufflé a favourite cooked six weeks
 // before the clock (15 May 2026), an own asparagus dish, as e2e/cook-ideas.mjs sets them.
 const IDEAS_NOW = '&e2e-store&e2e-now=2026-05-15T10:00:00Z';
 const withIdeas = async (page) => {
@@ -202,14 +226,14 @@ const withIdeas = async (page) => {
     ],
   });
   await put('favourites', {
-    id: 'favourite-shipped-gratin-dauphinois',
+    id: 'favourite-shipped-souffle-parmesan',
     origin: 'shipped',
-    dish: 'gratin-dauphinois',
+    dish: 'souffle-parmesan',
   });
   await put('cooked', {
-    id: 'cooked-shipped-gratin-dauphinois',
+    id: 'cooked-shipped-souffle-parmesan',
     origin: 'shipped',
-    dish: 'gratin-dauphinois',
+    dish: 'souffle-parmesan',
     date: '2026-04-01',
   });
   await page.reload();
@@ -322,6 +346,50 @@ const shots = [
     true,
   ],
   // The Notebook's Dishes: the own dishes in one plain list.
+  [
+    'mine-favourites-360x720-light.png',
+    360,
+    720,
+    'light',
+    'dishes',
+    starredListed,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'dishes',
+    starredListed,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-1280x820-light.png',
+    1280,
+    820,
+    'light',
+    'dishes',
+    starredOpen,
+    false,
+    true,
+    '&e2e-store',
+  ],
+  [
+    'mine-favourites-1280x820-dark.png',
+    1280,
+    820,
+    'dark',
+    'dishes',
+    starredOpen,
+    false,
+    true,
+    '&e2e-store',
+  ],
   ['dishes-list-360x720-light.png', 360, 720, 'light', 'dishes', ownListed, false, true],
   ['dishes-list-1000x700-light.png', 1000, 700, 'light', 'dishes', ownListed, false, true],
   ['component-shipped-360x720-light.png', 360, 720, 'light', SHIPPED, undefined, true, true],
@@ -634,6 +702,19 @@ shots.push(
   ['framework-1000x700-light.png', 1000, 700, 'light', GRAIN_SALAD, grainSaladChosen, false],
 );
 
+// The parts of a frame named once (issue 142): the end of the burrito's ingredients, with the
+// optional salsa marked in its heading and no "For the dish" under it.
+const lastPart = async (page) => {
+  await page
+    .locator('.recipe-block:not(.method-block) h3')
+    .last()
+    .evaluate((h) => h.scrollIntoView({ block: 'center' }));
+};
+shots.push(
+  ['dish-parts-360x720-light.png', 360, 720, 'light', 'classic/burrito', lastPart, false],
+  ['dish-parts-360x720-dark.png', 360, 720, 'dark', 'classic/burrito', lastPart, false],
+);
+
 // What a framework says (issue 71): a combination tapped and why each part is there; then the
 // last step "Taste and adjust" and a question opened.
 const frameCombination = async (page) => {
@@ -761,9 +842,9 @@ shots.push(
 
 // "Cooking now" with the owner's pan (carrots, mushrooms, onions, coconut oil), ticked through its
 // search as e2e/cooking-now.mjs does; `list` scrolls to the ranked list with its stage lines,
-// `needs` opens the folded "What it may still need".
+// `needs` opens the folded "What it may still need", `become` scrolls to "What it can become".
 const cookingNow =
-  (terms, list = false, needs = false) =>
+  (terms, list = false, needs = false, become = false) =>
   async (page) => {
     const search = page.locator('.cooking-now input[type="search"]');
     for (const [term, id] of terms) {
@@ -772,12 +853,18 @@ const cookingNow =
       await page.locator(`.cooking-chip[data-id="${id}"]`).waitFor();
     }
     await search.fill('');
+    await page.locator('.cooking-results:not([aria-busy])').waitFor();
     await page.locator('.taste-need').first().waitFor({ state: 'attached' });
-    await page.locator('.cooking-section-heading').first().waitFor();
+    await page.locator('.cooking-group').first().waitFor();
     if (needs) {
       const summary = page.locator('.cooking-now .taste-needs summary');
       await summary.click();
       await summary.evaluate((n) => n.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+      return;
+    }
+    if (become) {
+      await page.locator('.cooking-become-heading').evaluate((h) => h.scrollIntoView());
       await page.evaluate(() => globalThis.scrollBy(0, -70));
       return;
     }
@@ -802,6 +889,34 @@ shots.push(
   ['cooking-now-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-360x720-dark.png', 360, 720, 'dark', 'cook/now', cookingNow(PAN_EN)],
   ['cooking-now-list-360x720-light.png', 360, 720, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  ['cooking-now-list-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN, true)],
+  [
+    'cooking-now-list-de-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'cook/now',
+    cookingNow(PAN_DE, true),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
+  [
+    'cooking-now-one-list-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    async (page) => {
+      await cookingNow(PAN_EN)(page);
+      const oneList = page.locator('.cooking-one-list input');
+      await oneList.check();
+      await oneList.evaluate((n) => n.blur());
+      await page.locator('.cooking-list-heading').evaluate((h) => h.scrollIntoView());
+      await page.evaluate(() => globalThis.scrollBy(0, -70));
+    },
+  ],
   [
     'cooking-now-needs-360x720-light.png',
     360,
@@ -823,6 +938,61 @@ shots.push(
     'de-DE',
   ],
   ['cooking-now-1000x700-light.png', 1000, 700, 'light', 'cook/now', cookingNow(PAN_EN)],
+);
+// "What I have" (issue 228): the common foods before anything is ticked, and the three foods of the
+// issue ticked, a word and a tap on the first row each, without the focus ring of the field.
+const nothingTicked = async (page) => page.locator('.cooking-starter').first().waitFor();
+const ticked = (words) => async (page) => {
+  const search = page.locator('.cooking-now input[type="search"]');
+  for (const word of words) {
+    await search.fill(word);
+    await page.locator('.cooking-row').first().click();
+  }
+  await page.locator('.cooking-results:not([aria-busy]) .become-row').first().waitFor();
+  await page.locator('.cooking-group').first().waitFor();
+  await search.evaluate((n) => n.blur());
+  await page.evaluate(() => globalThis.scrollTo(0, 0));
+};
+const HAVE_EN = ticked(['chicken', 'cauliflower', 'rice']);
+const HAVE_DE = ticked(['huhn', 'blumenkohl', 'reis']);
+const german = [false, false, undefined, 'de-DE'];
+shots.push(
+  ['what-i-have-empty-360x720-light.png', 360, 720, 'light', 'cook/have', nothingTicked],
+  [
+    'what-i-have-empty-de-360x720-dark.png',
+    360,
+    720,
+    'dark',
+    'cook/have',
+    nothingTicked,
+    ...german,
+  ],
+  ['what-i-have-empty-1000x700-light.png', 1000, 700, 'light', 'cook/have', nothingTicked],
+  ['what-i-have-360x720-light.png', 360, 720, 'light', 'cook/have', HAVE_EN],
+  ['what-i-have-360x720-dark.png', 360, 720, 'dark', 'cook/have', HAVE_EN],
+  ['what-i-have-de-360x720-light.png', 360, 720, 'light', 'cook/have', HAVE_DE, ...german],
+  ['what-i-have-1000x700-light.png', 1000, 700, 'light', 'cook/have', HAVE_EN],
+);
+// "What it can become" (issue 38) for the owner's pan with rice, ticked first: with the others in
+// the pan the group is past the first rows of its band.
+const BECOME_EN = [['rice', 'fdc-group-rice'], ...PAN_EN];
+const BECOME_DE = [['reis', 'fdc-group-rice'], ...PAN_DE];
+const become = (terms) => cookingNow(terms, false, false, true);
+shots.push(
+  ['cooking-become-360x720-light.png', 360, 720, 'light', 'cook/now', become(BECOME_EN)],
+  ['cooking-become-360x720-dark.png', 360, 720, 'dark', 'cook/now', become(BECOME_EN)],
+  [
+    'cooking-become-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    'cook/now',
+    become(BECOME_DE),
+    false,
+    false,
+    undefined,
+    'de-DE',
+  ],
 );
 
 // Variety (issue 73): five shipped dishes cooked on the days of e2e/variety.mjs, on 3 December 2026.
@@ -881,6 +1051,129 @@ shots.push(
     VARIETY_QUERY,
   ],
 );
+
+// "Save as my variation" on the grain salad with bulgur (issue 70): the name open in place, then the
+// frame with the variation saved and judged, and the own dish with the way back.
+const variationOpen = async (page) => {
+  await page.locator('.filling-choice select').first().selectOption({ index: 1 });
+  await page.locator('.variation-open').click();
+};
+const variationSaved = async (page) => {
+  await variationOpen(page);
+  await page.locator('.variation-form .keep-button').click();
+  await page.locator('.based-on').waitFor();
+};
+const variationListed = async (page) => {
+  await variationSaved(page);
+  await page.locator('.dish-verdict-change').click();
+  await page.locator('.verdict-good').click();
+  await page.locator('.verdict-prompt').waitFor({ state: 'detached' });
+  await page.locator('.based-on a').click();
+  await page.locator('.my-variations').waitFor();
+  await page.locator('.fr-toast, .toast').first().waitFor({ state: 'hidden' });
+  await page.locator('.my-variations').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+};
+const VARIATION = 'classic/grain-salad';
+const VQ = '&e2e-store&e2e-now=2026-12-22T08:00:00Z';
+shots.push(
+  [
+    'my-variation-name-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationOpen,
+    false,
+    false,
+    VQ,
+  ],
+  [
+    'my-variation-dish-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationSaved,
+    false,
+    false,
+    VQ,
+  ],
+  [
+    'my-variation-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+  ],
+  ['my-variation-360x720-dark.png', 360, 720, 'dark', VARIATION, variationListed, false, false, VQ],
+  [
+    'my-variation-de-360x720-light.png',
+    360,
+    720,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+    'de-DE',
+  ],
+  [
+    'my-variation-1000x700-light.png',
+    1000,
+    700,
+    'light',
+    VARIATION,
+    variationListed,
+    false,
+    false,
+    VQ,
+  ],
+);
+
+// The dish page (issue 258): a long name in full on the first screen, and the section after a
+// verdict, with the day it set and the Undo.
+const LONG_NAME = 'classic/cocido-ordinario';
+const judged = async (page) => {
+  await page.locator('.dish-verdict-change').click();
+  await page.locator('.verdict-good').click();
+  await page.locator('.fr-toast-action').waitFor();
+  await page.locator('.dish-cooked').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+};
+const named = (page) => page.locator('.recipe-line').first().waitFor();
+for (const [width, height] of [
+  [360, 720],
+  [1000, 700],
+])
+  for (const scheme of ['light', 'dark'])
+    shots.push(
+      [
+        `dish-name-${width}x${height}-${scheme}.png`,
+        width,
+        height,
+        scheme,
+        LONG_NAME,
+        named,
+        false,
+        false,
+        VQ,
+      ],
+      [
+        `dish-judged-${width}x${height}-${scheme}.png`,
+        width,
+        height,
+        scheme,
+        LONG_NAME,
+        judged,
+        false,
+        false,
+        VQ,
+      ],
+    );
 
 buildApp();
 mkdirSync(out, { recursive: true });

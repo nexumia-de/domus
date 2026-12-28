@@ -32,6 +32,16 @@ test('console is forbidden in the engine', async () => {
   expect(found.map((m) => m.ruleId)).toContain('no-console');
 });
 
+test.each([
+  '@nexumia-de/hospes',
+  '@nexumia-de/hospes/frame',
+  '@nexumia-de/gjs',
+  '@nexumia-de/gjs/language',
+])('the engine may not import %s', async (name) => {
+  const found = await messages(`import '${name}';\n`);
+  expect(found.map((m) => m.ruleId)).toContain('no-restricted-imports');
+});
+
 test('pure code passes', async () => {
   expect(await messages('export const one = (): number => 1;\n')).toEqual([]);
 });

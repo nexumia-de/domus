@@ -14,6 +14,7 @@ import { composeFrame } from '../compose-frames.mjs';
 import type { FrameFile } from '../compose-frames.mjs';
 import { LEVERS, MAX_QUESTIONS } from '../frame-texts.mjs';
 import { asChosen, chooseFilling, fillingChoices, resetChoices } from '../src/classics/choices';
+import { chooseCombination, combinationChoices } from '../src/classics/combinations';
 import {
   combinationFilling,
   combinationViews,
@@ -332,6 +333,23 @@ describe('the views of the dish screen', () => {
     expect(used.some((id) => nameOf(id ?? '').startsWith('Peppers, jalapeno'))).toBe(true);
     expect(taco.framework?.taste?.levers).toEqual(['salty', 'sour', 'hot']);
     expect(frameOf('pizza-margherita').framework?.taste?.levers).toEqual(['salty', 'sweet', 'fat']);
+  });
+
+  test('every combination of every frame can be chosen, and then it alone is the one shown', () => {
+    resetChoices();
+    let chosen = 0;
+    for (const frame of FRAMES) {
+      combinationChoices(frame, 'en').forEach(({ shown }, k) => {
+        // False where the dish shows it already (as shipped, or the one chosen before).
+        expect(chooseCombination(frame, 'en', k), frame.id).toBe(!shown || k > 0);
+        const now = combinationChoices(frame, 'en').map((c) => c.shown);
+        expect(now, frame.id).toEqual(now.map((_, i) => i === k));
+        chosen++;
+      });
+      expect(chooseCombination(frame, 'en', 99), frame.id).toBe(false);
+    }
+    expect(chosen).toBeGreaterThan(10);
+    resetChoices();
   });
 
   test('a combination fills each slot with a choice; a slot it does not name keeps the shipped filling', () => {

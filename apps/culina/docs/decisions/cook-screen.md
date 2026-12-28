@@ -95,8 +95,9 @@ Each is the agent's choice, for the owner's review.
   showed what the stock allows: as the navigation's address it is opened by
   every tap on Cook, so turning the switch on there would turn it on with
   every tap and take away the user's choice. **For the owner's review.**
-- **"Start from one ingredient" stays** as a closed section under Cook's
-  list, and `#/cook/<id>/with` ("What uses <ingredient>") stays the
+- **"Start from one ingredient" stays** (until 2026-12-23, when it went into
+  "What I have", [issue 228](https://github.com/nexumia-de/domus/issues/228))
+  as a closed section under Cook's list, and `#/cook/<id>/with` ("What uses <ingredient>") stays the
   finder's screen for one ingredient, with its ranking, its reasons and its
   two choices. It is the only place where components and ratio cards are
   still ranked by what the stock allows.

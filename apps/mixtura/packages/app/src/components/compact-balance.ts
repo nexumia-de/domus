@@ -6,9 +6,15 @@
 import { h } from '../dom';
 import type { CompactItem } from '../screens/spec/balance-vm';
 import { swapStrings } from '../screens/spec/swap-strings';
+import { strings } from '../strings';
 import * as glyph from './glyphs';
 
-const ICON = { Within: glyph.within, Below: glyph.below, Above: glyph.above } as const;
+const word = strings.balance.position;
+const ICON: Record<string, (() => SVGElement) | undefined> = {
+  [word.within]: glyph.within,
+  [word.below]: glyph.below,
+  [word.above]: glyph.above,
+};
 
 export function compactBar(items: readonly CompactItem[]): HTMLElement {
   return h(
@@ -22,7 +28,7 @@ export function compactBar(items: readonly CompactItem[]): HTMLElement {
       hidden: items.length === 0,
     },
     ...items.map((item) => {
-      const icon = item.positionShort ? ICON[item.positionShort as keyof typeof ICON] : undefined;
+      const icon = item.positionShort ? ICON[item.positionShort] : undefined;
       return h(
         'span',
         { class: 'compact-item' },

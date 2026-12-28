@@ -6,6 +6,7 @@ import { expect, test } from 'vitest';
 import { createMemoryStore, type Store, type StoredSpace } from '@nexumia-de/hospes';
 import { CHANGE_DELAY_MS, createApp, type App, type AppOptions } from '../src/app';
 import { addCategory, addToList, clearBought, editEntry, setBought } from '../src/list/actions';
+import { setWord } from '../src/list/words';
 import { KEYS } from '../src/prefs';
 import { connectKitchenowl } from '../src/kitchenowl/config';
 import { fakeFetch, fakeKitchenowl } from './kitchenowl-fake';
@@ -60,6 +61,20 @@ test('the first start makes a space on this device only, and nothing is sent', a
   expect(app.state().entries).toMatchObject([{ name: 'Milk' }]);
   expect(app.status(state.space?.id ?? '')).toEqual({ kind: 'device-only' });
   expect(storage.state.reads + storage.state.writes).toBe(0);
+  app.stop();
+});
+
+test('an action tells the page before it writes, so the message of the one before goes', async () => {
+  const seen: string[] = [];
+  const app = appOn(createMemoryStore(), undefined, undefined, undefined, {
+    onAct: () => seen.push('told'),
+  });
+  await app.act(async () => seen.push('no space yet'));
+  await app.load();
+  await app.syncNow();
+  expect(seen).toEqual([]);
+  await app.act(async () => seen.push('acted'));
+  expect(seen).toEqual(['told', 'acted']);
   app.stop();
 });
 
@@ -182,6 +197,31 @@ test('two devices share a list: an entry, a tick, a clearing and a category trav
   await a.wake();
   await b.wake();
   expect(b.state().entries).toEqual([]);
+  a.stop();
+  b.stop();
+});
+
+test('a word of the household travels: the other device sorts a new entry by it (issue 163)', async () => {
+  const { a, b } = await twoDevices();
+  await a.act((deps, id) => setWord(deps, id, 'produce', 'Tofu'));
+  await a.wake();
+  await b.wake();
+  expect(b.state().words).toEqual([{ categoryId: 'produce', words: ['Tofu'] }]);
+  await b.act((deps, id) => addToList(deps, id, { name: 'Räuchertofu' }));
+  expect(b.state().entries).toMatchObject([{ name: 'Räuchertofu', categoryId: 'produce' }]);
+  a.stop();
+  b.stop();
+});
+
+test('two devices give words to one category offline: the later write wins whole', async () => {
+  const { storage, a, b } = await twoDevices();
+  storage.state.down = true;
+  await a.act((deps, id) => setWord(deps, id, 'produce', 'Tofu'));
+  await b.act((deps, id) => setWord(deps, id, 'produce', 'Seitan'));
+  storage.state.down = false;
+  for (const app of [a, b, a]) await app.wake();
+  expect(a.state().words).toEqual(b.state().words);
+  expect(a.state().words.flatMap((c) => c.words)).toHaveLength(1);
   a.stop();
   b.stop();
 });

@@ -4,7 +4,8 @@
 
 import type { BrowseModel } from '../browse/model';
 import type { Ingredient } from '../browse/types';
-import { normalise } from '../browse/normalise';
+import { namesOf } from '../browse/english-name';
+import { searchText } from '../browse/search';
 import { pathOf, searchIngredients } from '../spec/ingredient-search';
 import { isUserId } from '../../store';
 import type { PickerState } from './session';
@@ -89,7 +90,9 @@ export function pickerVM(
   const base = { query, focus: state.focus, recent: [] as PickRow[] };
   if (text !== '') {
     const found = searchIngredients(model, text);
-    const exact = found.some((id) => normalise(model.ingredientName(id) ?? '') === normalise(text));
+    const exact = found.some((id) =>
+      namesOf(model.tree.byId.get(id)).some((name) => searchText(name) === searchText(text)),
+    );
     return {
       ...base,
       mode: 'search',

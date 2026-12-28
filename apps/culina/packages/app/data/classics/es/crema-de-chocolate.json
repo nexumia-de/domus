@@ -114,8 +114,8 @@
         },
         {
           "text": {
-            "en": "When it is cold or nearly cold, beat in the five yolks a little at a time, thinning with the mixture, as in the coffee cream on the previous page.",
-            "de": "Wenn die Masse kalt oder fast kalt ist, die fünf Eigelb nach und nach einschlagen und dabei mit der Masse verdünnen, wie bei der Kaffeecreme auf der Vorseite."
+            "en": "When it is cold or nearly cold, beat in the yolks a little at a time, thinning with the mixture, as in the coffee cream on the previous page.",
+            "de": "Wenn die Masse kalt oder fast kalt ist, die Eigelbe nach und nach einschlagen und dabei mit der Masse verdünnen, wie bei der Kaffeecreme auf der Vorseite."
           },
           "action": "whisk",
           "uses": ["yolk"]

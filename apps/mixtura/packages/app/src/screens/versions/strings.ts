@@ -1,9 +1,12 @@
 // Texts of the versions, diff and family screens and of their links on the
 // spec screen (docs/ui-strings.md, "Versions and family").
 
+import { versionStringsDe } from '../../de/strings-versions';
+import { inLang } from '../../lang';
+
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 
-export const versionStrings = {
+export const versionStringsEn = {
   // The spec screen
   riffOf: (name: string) => `Riff of ${name}`,
   parentGone: 'Parent not available',
@@ -103,3 +106,5 @@ export const versionStrings = {
   openDrink: (name: string) => `Open ${name}`,
   compareWithParent: 'Compare with parent',
 } as const;
+
+export const versionStrings = inLang(versionStringsEn, versionStringsDe);

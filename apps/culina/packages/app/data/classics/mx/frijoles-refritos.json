@@ -131,8 +131,8 @@
         },
         {
           "text": {
-            "en": "Put the beans into a pot with the water, the half onion in one piece and the garlic.",
-            "de": "Die Bohnen mit dem Wasser, der halben Zwiebel am Stück und dem Knoblauch in einen Topf geben."
+            "en": "Put the beans into a pot with the water, the onion for the pot in one piece and the garlic.",
+            "de": "Die Bohnen mit dem Wasser, der Zwiebel für den Topf am Stück und dem Knoblauch in einen Topf geben."
           },
           "action": "add",
           "uses": ["beans", "water", "onion-pot", "garlic"]
@@ -171,8 +171,8 @@
         },
         {
           "text": {
-            "en": "Lift the beans and the garlic out of the pot with a slotted spoon, add them to the pan with about 200 ml of their cooking liquid.",
-            "de": "Die Bohnen und den Knoblauch mit einer Schaumkelle aus dem Topf heben, in die Pfanne geben und etwa 200 ml ihrer Kochflüssigkeit dazugießen."
+            "en": "Lift the beans and the garlic out of the pot with a slotted spoon, add them to the pan with about 50 ml of their cooking liquid per person.",
+            "de": "Die Bohnen und den Knoblauch mit einer Schaumkelle aus dem Topf heben, in die Pfanne geben und etwa 50 ml ihrer Kochflüssigkeit pro Person dazugießen."
           },
           "action": "add",
           "uses": ["beans", "garlic"]

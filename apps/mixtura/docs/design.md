@@ -56,7 +56,8 @@ this file wins and the mock-up is fixed.
   the on-screen keyboard; bottom bars stay visible; nothing is focused
   when a screen opens.
 - **Visible focus.** Every focusable element shows a 3 px outline in
-  `--focus` with 2 px offset; never removed. Tab order follows reading
+  `--focus` with 2 px offset; never removed. A search field has it around
+  the whole field, not around the input inside its border. Tab order follows reading
   order.
 - **Labels.** Every icon-only button has an accessible name and a
   tooltip on desktop; icons are `aria-hidden`.
@@ -255,7 +256,10 @@ checked at 360 × 720 and at 1200 × 800, in light and in dark.
       sideways scrolling; sizes around text are `rem` or `min-height`
       (never a fixed height), flex and grid children have `min-width: 0`,
       long words break (`overflow-wrap: anywhere`), the bottom bar's labels
-      wrap. `e2e/reflow.mjs` checks every route.
+      wrap. In the action bar no word is broken without a hyphen: labels
+      hyphenate, and a button whose longest piece does not fit moves to a
+      second row ([before and after](screenshots/action-bar-320-de.png)).
+      `e2e/reflow.mjs` checks every route.
 - [ ] Every tappable element is at least 44 × 44 px with 8 px between
       neighbours.
 - [ ] The most used actions are in the bottom bar; destructive ones are

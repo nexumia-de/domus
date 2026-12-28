@@ -8,6 +8,7 @@ import { entryOfClassic, entryOfDish, type DishEntry, type Origin } from '../bro
 import type { Lookup } from '../characters/classes';
 import type { NounOf } from '../classics/amounts';
 import { cookView, type StepView } from '../classics/cook-view';
+import { componentsNamed, withoutRepeats } from '../classics/dish-slots';
 import { dishView } from '../classics/dish-view';
 import { tasteStep } from '../classics/framework-view';
 import type { ComponentView, DishView, LineView, NameOf } from '../classics/dish-view';
@@ -44,7 +45,7 @@ export interface ShownDish {
   portions: number;
   /** The ingredient lines per component, with their amounts for the portions. */
   components: ComponentView[];
-  /** The lines of the dish itself: what goes with the components, with their totals. */
+  /** The lines of the dish itself: what goes with the components, and a component's total where it has one. */
   slots: LineView[];
   /** Every step for cooking, in order: the components', then the dish's own. */
   steps: StepView[];
@@ -146,7 +147,8 @@ const textField = (dish: DishRecord, field: string): string | undefined => {
 /**
  * A dish of the notebook as shown for some portions. A component that fills a slot is a group of
  * lines with the amounts the dish needs of it; the slots are the dish's own lines with their
- * totals; the steps are those `dishCookView` cooks.
+ * totals (a component without a total is named by its group alone); the steps are those
+ * `dishCookView` cooks.
  *
  * @param nb - The notebook.
  * @param dish - The dish as shown (with any filling swapped for now already applied).
@@ -194,18 +196,8 @@ export function shownOfDish(
   );
   const own = parts[parts.length - 1];
   const ownSteps = partSteps(parts, ctx.lang, ctx.known, ctx.learned);
-  return {
-    origin: 'own',
-    id: dish.id,
-    name: dish.name,
-    ...(course === undefined ? {} : { course }),
-    ...(cuisine === undefined ? {} : { cuisine }),
-    ...(entry.meatFree === undefined ? {} : { meatFree: entry.meatFree }),
-    ...timeOf(entry.time, ownSteps),
-    ...(dish.note === undefined ? {} : { note: dish.note }),
-    characters: withoutMeatFlags(entry.characters),
-    portions,
-    components: parts.flatMap((p) =>
+  const shown = withoutRepeats(
+    parts.flatMap((p): ComponentView[] =>
       p.componentId === undefined
         ? []
         : [
@@ -217,7 +209,26 @@ export function shownOfDish(
             },
           ],
     ),
-    slots: own === undefined ? [] : [...own.lines],
+    // The dish's own lines are its slots, one each and in their order (`dishParts`).
+    (own?.lines ?? []).map((line, i) => {
+      const ref = dish.slots[i]?.ref;
+      return { line, component: ref?.kind === 'component' ? ref.id : undefined };
+    }),
+    componentsNamed(nb.components.filter((c) => parts.some((p) => p.componentId === c.id))),
+  );
+  return {
+    origin: 'own',
+    id: dish.id,
+    name: dish.name,
+    ...(course === undefined ? {} : { course }),
+    ...(cuisine === undefined ? {} : { cuisine }),
+    ...(entry.meatFree === undefined ? {} : { meatFree: entry.meatFree }),
+    ...timeOf(entry.time, ownSteps),
+    ...(dish.note === undefined ? {} : { note: dish.note }),
+    characters: withoutMeatFlags(entry.characters),
+    portions,
+    components: shown.components,
+    slots: shown.slots,
     steps: ownSteps,
     nutrition,
     entry,

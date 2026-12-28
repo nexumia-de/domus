@@ -41,6 +41,14 @@ export const lineList = (
   return list;
 };
 
+/** The heading of a component's lines, with "optional" beside the name where the dish does without it. */
+export const partHeading = (component: ComponentView): HTMLElement => {
+  const heading = el('h3', undefined, component.name);
+  if (component.optional === true)
+    heading.append(' ', el('span', 'part-optional muted', t.optional));
+  return heading;
+};
+
 /**
  * The ingredients: a heading per component and one for the dish's own slots. A framework's
  * ingredient parts (`plain`) come first, as lines without a heading, which would only repeat them.
@@ -56,7 +64,7 @@ export const ingredientsBlock = (
   if (plain.length > 0) block.append(lineList(plain, t.ingredientsHeading, extra));
   for (const c of components) {
     if (c.lines.length === 0 || c.plain === true) continue;
-    block.append(el('h3', undefined, c.name));
+    block.append(partHeading(c));
     if (c.note !== undefined) block.append(el('p', 'note-quiet part-note', c.note));
     block.append(lineList(c.lines, c.name, extra));
   }

@@ -10,8 +10,8 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { bundleApp, bundleAppWith } from './interact-build.mjs';
-import { Session, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
-import { createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
+import { Session, defects, sleep, stopAll } from '@nexumia-de/gjs/tooling/interact-lib';
+import { chooseTakesUndo, createAndLeave } from '@nexumia-de/gjs/tooling/interact-spaces';
 import {
   heightOf,
   isNear,
@@ -34,6 +34,8 @@ const check = (good, text, detail = '') => {
 
 // Coordinates at 360x720, from the screenshots.
 const FIELD = [100, 686];
+/** The amount, above the add field while a name is typed. */
+const AMOUNT = [180, 636];
 const PRESSING = [240, 686];
 const ADD = [322, 686];
 const NOW_CHOICE = [246, 540];
@@ -43,21 +45,35 @@ const TICK_BREAD_BOUGHT = [43, 570];
 const REMOVE = [180, 416];
 const SAVE = [180, 686];
 const NAME = [180, 90];
-const UNDO = [268, 672];
+const UNDO = [268, 618];
 const CLEAR_BOUGHT = [296, 575];
 // A row of the scrolled long list (step 13c).
 const TICK_LONG = [43, 193];
-const FIRST_SWITCH = [262, 148];
+// The last row of that list, scrolled to its end while a toast shows (its room is 46 px).
+const TICK_LAST = [43, 557];
+const FIRST_SWITCH = [241, 222];
 // The pencils of the categories at 360x720 are one column at the right.
-const PENCIL_X = 315;
+const PENCIL_X = 302;
 // The first category at 1000x700: its name, its pencil; the row that adds one, at the end.
-const WIDE_FIRST_NAME = [243, 130];
-const WIDE_FIRST_PENCIL = [750, 130];
-const WIDE_SECOND_PENCIL = [750, 189];
-const WIDE_ADD = [500, 653];
+const WIDE_FIRST_NAME = [281, 204];
+const WIDE_FIRST_PENCIL = [742, 204];
+const WIDE_SECOND_PENCIL = [742, 263];
+const WIDE_ADD = [500, 649];
 // Scrolled to the end at 1000x700: the remove button of "Garden"; the header bar.
-const WIDE_GARDEN_REMOVE = [672, 525];
+const WIDE_GARDEN_REMOVE = [672, 516];
 const WIDE_HEADER = [300, 22];
+// The recognised words (step 14): their row on the categories page, the bar's button, the fields of
+// the page New Word, the first choice of its open list, the remove button of the first own word.
+const WORDS_AT = {
+  row: [180, 85],
+  bar: [180, 686],
+  word: [120, 85],
+  category: [180, 140],
+  firstChoice: [224, 205],
+  remove: [302, 192],
+  undo: UNDO,
+  back: [22, 22],
+};
 // The preferences (a bottom sheet at 360x720), the page Create a Space and the confirmation.
 const SPACES_AT = {
   createRow: [180, 410],
@@ -220,6 +236,130 @@ async function main() {
     }
   }
 
+  // 3b (issue 227): the toast with Undo belongs to the last action. An older one used to stay, and
+  // a new one waited behind it.
+  {
+    const tdir = seed('tick');
+    const s = forAScreen(360, 720, tdir, gjsFile);
+    const bought = (name) => named(tdir, name)?.value?.bought !== undefined;
+    const said = () => live(tdir).map((r) => [r.value.name, r.value.bought !== undefined]);
+    try {
+      await s.start();
+      const start = join(root, 'tick-start.png');
+      await s.shot(start);
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.shot(shotName('03b-ticked-toast'));
+      const ticked = bought('Bread');
+      await s.click(...UNDO);
+      await sleep(500);
+      check(ticked && !bought('Bread'), 'Undo after a tick opens the entry again', said());
+      await sleep(500);
+      const back = shotName('03b-tick-undone') ?? join(root, 'tick-back.png');
+      await s.shot(back);
+      const diff = await difference(s, start, back);
+      check(diff < 0.002, 'the entry is back at its place, the toast is gone', diff);
+
+      await addTyped(s, 'Soap');
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        !bought('Bread') && named(tdir, 'Soap')?.deleted !== true,
+        'add, tick, Undo: the ticked entry is open again and the added one stays',
+        said(),
+      );
+
+      // Two ticks at once: Toilet paper is the first row once Bread is bought.
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await s.click(...TICK_BREAD);
+      await sleep(700);
+      await s.shot(shotName('03b-second-tick'));
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        bought('Bread') && !bought('Toilet paper'),
+        'a second tick replaces the toast: Undo is for the last one',
+        said(),
+      );
+
+      // An action that says nothing (adding, natively) takes the toast away: no Undo to press.
+      await s.click(...TICK_BREAD);
+      await sleep(500);
+      await addTyped(s, 'Salt');
+      await s.shot(shotName('03b-added-no-toast'));
+      await s.click(...UNDO);
+      await sleep(500);
+      check(
+        bought('Toilet paper') && named(tdir, 'Salt')?.deleted !== true,
+        'an action without a message takes the older toast away',
+        said(),
+      );
+
+      // A page opened while the toast shows (issue 268). The tap before opened Bread, which lies
+      // where Undo was; back on the list Apples is ticked and then the entry below it is opened.
+      await s.click(...WORDS_AT.back);
+      await s.click(...TICK_BREAD);
+      check(bought('Apples'), 'back on the list a tick marks the first entry bought', said());
+      await s.click(...ROW.bread);
+      await s.shot(shotName('03b-entry-with-toast'));
+      check(!(await isListPage(s)), 'an entry opens while the toast shows');
+      check(defects(s).length === 0, 'no error in the app log', defects(s).join(' | '));
+    } finally {
+      await s.stop();
+    }
+  }
+
+  // 3c (issue 232): an amount typed before the name shows in the field above it before Add, and
+  // becomes the entry's amount; the same thing joins the entry then.
+  {
+    const adir = seed('amount');
+    const s = forAScreen(360, 720, adir, gjsFile);
+    const thing = (name) => live(adir).filter((r) => r.value.name === name);
+    const said = () => live(adir).map((r) => [r.value.name, r.value.amount]);
+    try {
+      await s.start();
+      await s.click(...FIELD);
+      await s.type('2 kg Potatoes');
+      await sleep(500);
+      await s.shot(shotName('03c-amount-read'));
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        thing('Potatoes')[0]?.value.amount === '2 kg',
+        'an amount typed before the name is the amount of the entry',
+        JSON.stringify(said()),
+      );
+      await addTyped(s, 'potatoes');
+      await s.shot(shotName('03c-joined'));
+      check(
+        thing('Potatoes').length === 1 && thing('potatoes').length === 0,
+        'the same thing without an amount joins it',
+        JSON.stringify(said()),
+      );
+      // The toast "already on the list" is on the screen now.
+      await s.click(...FIELD);
+      await s.type('3x Lemons');
+      await sleep(300);
+      await s.shot(shotName('03c-toast-over-taller-bar'));
+      await s.click(...AMOUNT);
+      await s.press('End');
+      for (let i = 0; i < 2; i++) await s.press('Backspace');
+      await s.type('4');
+      await s.press('Enter');
+      await sleep(500);
+      check(
+        thing('Lemons')[0]?.value.amount === '4',
+        'an amount changed in its field wins; a toast covers neither field',
+        JSON.stringify(said()),
+      );
+    } finally {
+      await s.stop();
+    }
+  }
+
   // 4-7, then 9 on the same folder.
   const dir = seed('flow');
   let beforeStop;
@@ -315,7 +455,7 @@ async function main() {
         'Undo restores the bought records',
         bought.map((n) => named(dir, n)?.deleted).join(),
       );
-      await sleep(11000); // the toast goes
+      await sleep(9000); // the toast goes (8 s with Undo)
       beforeStop = shotName('09-before-restart');
       await s.shot(beforeStop ?? join(root, 'before.png'));
       beforeStop ??= join(root, 'before.png');
@@ -430,8 +570,12 @@ async function main() {
         categories() === kept,
         'the drag focused no field: typing and Enter afterwards rename no category',
       );
+      // The middle of the row nearest to the middle of the screen, from how far the list moved: rows
+      // are 59 px apart, one had its middle at 424 after 210 px. A fixed y = 400 was the very edge of
+      // that pencil and missed it after 206 or 208 px (issue 218).
+      const row = 385 + ((((634 - moved.dy - 385) % 59) + 59) % 59);
       // The proof: a tap on a name, then a key and Enter.
-      await s.touch(120, 400);
+      await s.touch(120, row);
       await s.type('y');
       await s.press('Enter');
       await sleep(500);
@@ -440,14 +584,14 @@ async function main() {
       // The pencil of the same row opens its field with the cursor at the end; Escape closes it.
       const atRest = join(root, 'pencil-before.png');
       await s.shot(atRest);
-      await s.touch(PENCIL_X, 400);
+      await s.touch(PENCIL_X, row);
       await sleep(500);
       await s.shot(shotName('13-categories-pencil'));
       await s.type('W');
       await s.press('Escape');
       await sleep(500);
       check(categories() === kept, 'Escape closes the field of a pencil without renaming');
-      await s.touch(PENCIL_X, 400);
+      await s.touch(PENCIL_X, row);
       await sleep(500);
       await s.type('Z');
       await s.press('Enter');
@@ -503,6 +647,20 @@ async function main() {
         kept.dy === 0 && kept.rest < 0.05,
         'ticking an entry keeps the list where it was scrolled to',
         `the list above the tick moved ${kept.dy} px, ${(kept.rest * 100).toFixed(1)} % differ`,
+      );
+      // The toast of that tick covers no row: the list scrolls on until its last row is above it.
+      // (Without the room the last row ends under the toast and this tap is on the row before.)
+      await s.touch(180, 500, 180, 200);
+      await sleep(500);
+      await s.shot(shotName('13c-room-for-the-toast'));
+      const last = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      await s.touch(...TICK_LAST);
+      await sleep(700);
+      const still = ['Butter', 'Rice'].filter((n) => named(ldir, n)?.value?.bought !== undefined);
+      check(
+        last.length === 2 && still.join() === 'Rice',
+        'while a toast shows, the last row can be scrolled above it and tapped',
+        `still bought: ${still.join(', ')}`,
       );
     } finally {
       await s.stop();
@@ -627,6 +785,61 @@ async function main() {
     }
   }
 
+  // 14: the recognised words (issue 163): a word of the household is added with a category, taken
+  // away, brought back by Undo, and a new entry that holds it goes to that category.
+  {
+    const wdir = seed('words');
+    const s = forAScreen(360, 720, wdir, gjsFile);
+    try {
+      await s.start();
+      s.activate('categories');
+      await s.page.waitForTimeout(1000);
+      await s.click(...WORDS_AT.row);
+      await s.shot(shotName('14-words'));
+      const wordsOf = () =>
+        JSON.stringify(
+          read(wdir, '.list-categories.json').find((r) => r.key === 'produce')?.value?.words,
+        );
+      await s.click(...WORDS_AT.bar);
+      await s.type('z');
+      await s.click(...WORDS_AT.word);
+      await s.type('Tofu');
+      await sleep(300);
+      await s.shot(shotName('14-new-word'));
+      await s.click(...WORDS_AT.category);
+      await s.click(...WORDS_AT.firstChoice);
+      await s.click(...WORDS_AT.bar);
+      await sleep(500);
+      await s.shot(shotName('14-added'));
+      check(
+        wordsOf() === '["Tofu"]',
+        'a word is added to the chosen category (and a key before the field was tapped goes nowhere)',
+        wordsOf(),
+      );
+      await s.click(...WORDS_AT.remove);
+      await sleep(500);
+      await s.shot(shotName('14-removed'));
+      check(wordsOf() === undefined, 'the bin takes the word away', wordsOf());
+      await s.click(...WORDS_AT.undo);
+      await sleep(500);
+      await s.shot(shotName('14-undone'));
+      check(wordsOf() === '["Tofu"]', 'Undo brings the word back', wordsOf());
+      await sleep(4000); // the toast leaves the add bar
+      await s.click(...WORDS_AT.back);
+      await s.click(...WORDS_AT.back);
+      await addTyped(s, 'Smoked tofu');
+      await s.shot(shotName('14-entry'));
+      const entry = list(wdir).find((r) => r.value?.name === 'Smoked tofu');
+      check(
+        entry?.value?.categoryId === 'produce',
+        'a new entry that holds the word gets its category',
+        JSON.stringify(entry),
+      );
+    } finally {
+      await s.stop();
+    }
+  }
+
   // Spaces: create a space in the preferences (a fake GitHub on localhost, compiled in as the
   // address), then leave it; the steps are the shared ones of the native apps.
   await createAndLeave({
@@ -637,6 +850,17 @@ async function main() {
     shot: shotName,
     check,
     at: SPACES_AT,
+  });
+
+  // Undo after another space was chosen (issue 236): "Clear bought" would write its entries there.
+  await chooseTakesUndo({
+    dir: seed('choose'),
+    collection: 'list',
+    session: (dir) => forAScreen(360, 720, dir, gjsFile),
+    act: (s) => s.click(...CLEAR_BOUGHT),
+    shot: shotName,
+    check,
+    at: { chooseSecond: [180, 407], undo: UNDO },
   });
 
   // Desktop size, one screenshot.

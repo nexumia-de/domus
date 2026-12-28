@@ -1,9 +1,11 @@
 // The native app: GTK 4 and libadwaita on GJS, the same drinks, stock and balance as the
 // web app, from the same engine, built-in data and sync (docs/native-linux.md).
+// The language module comes first: the web app's code (amounts) reads the device's language when
+// it loads.
+import { deviceLang } from '@nexumia-de/gjs/language';
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Gtk from 'gi://Gtk?version=4.0';
 import { exit, programArgs } from 'system';
 import {
   adapterFor,
@@ -13,25 +15,28 @@ import {
   testGithub,
 } from '@nexumia-de/hospes';
 import {
+  STYLES,
   accentCss,
   addStyle,
   applyStyle,
+  choiceOf,
+  createToasts,
   filePrefs,
   gioFiles,
   type CreateDeps,
+  installAppMenu,
   installWebPlatform,
   keepFocusOff,
   randomBytes,
-  installReport,
-  reportIssueUrl,
   soupFetch,
 } from '@nexumia-de/gjs';
+import { newUserId } from '@mixtura/app/core';
 import type { DisplaySystem } from '@mixtura/engine';
 import { PREFS, createSession } from './session';
 import { textsDe, textsEn } from './strings';
 import type { Page, Ui } from './ui/context';
 import { drinksPage } from './ui/drinks-page';
-import { STYLES, UNIT_SYSTEMS, choiceOf, showPreferences } from './ui/preferences';
+import { UNIT_SYSTEMS, showPreferences } from './ui/preferences';
 
 declare const __APP_ID__: string;
 declare const __VERSION__: string;
@@ -40,7 +45,7 @@ declare const __SEED__: unknown;
 
 installWebPlatform(randomBytes);
 
-const lang = /^de([_.@-]|$)/.test(GLib.get_language_names()[0] ?? '') ? 'de' : 'en';
+const lang = deviceLang();
 const t = lang === 'de' ? textsDe : textsEn;
 const feedback = lang === 'de' ? feedbackDe : feedbackEn;
 
@@ -89,7 +94,9 @@ application.connect('activate', () => {
   const session = createSession({
     store,
     seed: __SEED__,
+    lang,
     now,
+    newId: newUserId,
     prefs,
     names: { home: t.preferences.homeSpace, unnamed: t.preferences.unnamedSpace },
     adapter,
@@ -98,7 +105,7 @@ application.connect('activate', () => {
   const model = session.model();
 
   const nav = new Adw.NavigationView();
-  const toasts = new Adw.ToastOverlay({ child: nav });
+  const toasts = createToasts(nav);
   const window = new Adw.ApplicationWindow({
     application,
     title: t.appName,
@@ -106,7 +113,7 @@ application.connect('activate', () => {
     default_height: 720,
     width_request: 360,
     height_request: 294,
-    content: toasts,
+    content: toasts.overlay,
   });
   window.connect('close-request', () => {
     session.stop();
@@ -138,50 +145,23 @@ application.connect('activate', () => {
     },
     window,
     units: () => choiceOf(UNIT_SYSTEMS, prefs.get(PREFS.units)) as DisplaySystem,
-    toast(text, undo) {
-      const toast = new Adw.Toast({ title: text, use_markup: false, timeout: undo ? 10 : 4 });
-      if (undo) {
-        toast.set_button_label(undo.label);
-        toast.connect('button-clicked', undo.run);
-      }
-      toasts.add_toast(toast);
-    },
+    toast: toasts.toast,
+    clearToast: toasts.clear,
   };
 
-  const menu = new Gio.Menu();
-  menu.append(t.menu.preferences, 'app.preferences');
-  menu.append(feedback.open, 'app.report-problem');
-  menu.append(t.menu.about, 'app.about');
-  installReport(application, {
-    texts: feedback,
-    appName: t.appName,
-    app: REPORT_APP,
-    version: __VERSION__,
-    fetch,
-  });
-  const action = (name: string, run: () => void): void => {
-    const made = new Gio.SimpleAction({ name });
-    made.connect('activate', run);
-    application.add_action(made);
-  };
-  action('preferences', () => showPreferences(ui, store, setup));
-  action('about', () => {
-    const about = new Adw.AboutDialog({
-      application_name: t.appName,
-      application_icon: __APP_ID__,
-      version: __VERSION__,
-      developer_name: 'nexumia',
+  const menu = installAppMenu(application, {
+    window,
+    labels: t.menu,
+    showPreferences: () => showPreferences(ui, store, setup),
+    report: { texts: feedback, appName: t.appName, app: REPORT_APP, version: __VERSION__, fetch },
+    about: {
       comments: t.about.comments,
-      license_type: Gtk.License.AGPL_3_0,
-      website: 'https://github.com/nexumia-de/domus',
-      issue_url: reportIssueUrl(REPORT_APP, __VERSION__),
-    });
-    about.add_link(t.support, 'https://liberapay.com/suitably');
-    // The recipes and ingredients are Bar Assistant's public data (MIT): its notice is shown.
-    if (model.attribution) {
-      about.add_legal_section(t.about.data, null, Gtk.License.CUSTOM, model.attribution.notice);
-    }
-    about.present(window);
+      support: t.support,
+      // The recipes and ingredients are Bar Assistant's public data (MIT): its notice is shown.
+      ...(model.attribution && {
+        legal: { title: t.about.data, notice: model.attribution.notice },
+      }),
+    },
   });
 
   const list = drinksPage(ui, menu);

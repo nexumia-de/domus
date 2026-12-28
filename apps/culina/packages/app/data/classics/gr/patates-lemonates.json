@@ -59,8 +59,8 @@
             "unit": "ml"
           },
           "note": {
-            "en": "Freshly squeezed, about 1.5 lemons.",
-            "de": "Frisch gepresst, etwa 1,5 Zitronen."
+            "en": "Freshly squeezed, about 40 ml per lemon.",
+            "de": "Frisch gepresst, etwa 40 ml pro Zitrone."
           }
         },
         {
@@ -74,8 +74,8 @@
             "unit": "count"
           },
           "note": {
-            "en": "Three cloves.",
-            "de": "Drei Zehen."
+            "en": "Cloves.",
+            "de": "Zehen."
           }
         },
         {

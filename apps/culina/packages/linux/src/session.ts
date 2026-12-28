@@ -6,7 +6,8 @@
 // finder with `readyKeysOf` and `useUpFrom`, kept under the web app's `culina.cookList`), in the
 // web app's groups (`groupRows`), "Without shopping" (the web app's `withoutShoppingOf` on the
 // staples of the stock, with the filling it names for a frame), and a shipped dish as it is cooked
-// with the cook's choice of filling (the web app's `classics/choices.ts`). The screens read
+// with the cook's choice of filling (the web app's `classics/choices.ts`) and what a frame says
+// (`shownOfClassic`, `classics/combinations.ts`). The screens read
 // `state()` and are told when it changed.
 // No `gi://` here, so Node tests run it.
 import type { Classic, Lang } from '@culina/engine';
@@ -20,13 +21,14 @@ import {
   SPACE_KEY,
   applyFillings,
   asChosen,
+  chooseCombination,
   chooseFilling,
   classics,
+  combinationChoices,
   dishClassics,
   fillingChoices,
   framesNow,
   groupRows,
-  hasStaples,
   createStockSpace,
   dishListView,
   entryOfClassic,
@@ -36,21 +38,24 @@ import {
   matchesFilter,
   monthOf,
   offeredBy,
-  outStapleOf,
   parseCookList,
   parseDishFilter,
   readyKeysOf,
   restoreEdit,
   SEASONS,
   seasonNames,
+  shownOfClassic,
+  techniques,
   tickEdit,
   untickEdit,
   useUpFrom,
   withoutShoppingOf,
+  type CombinationChoice,
   type CookList,
   type CookSource,
   type DishEntry,
   type DishFilter,
+  type Filling,
   type FillingChoice,
   type IngredientRecord,
   type ListRow,
@@ -58,12 +63,15 @@ import {
   type Offered,
   type RowGroup,
   type SeasonLine,
+  type ShownResult,
   type StockRecord,
   type StockSpace,
   type StockSpaceOptions,
   type StockUndo,
   type UseUpNow,
 } from '@culina/app/core';
+import { findFoods, type FoundFood } from './find-foods';
+import { createStaples, type Staples } from './staples';
 
 /** The keys of the preferences file; the style is the app's, the others are the web app's. */
 export const PREFS = {
@@ -115,6 +123,8 @@ export interface SessionOptions {
   /** The day the finder ranks for, `YYYY-MM-DD`. */
   today: () => string;
   now: () => string;
+  /** A new id, for an entry of the shopping list ("It's gone"). */
+  newId: () => string;
   prefs: { get(key: string): string | null; set(key: string, value: string): boolean };
   names: { home: string; unnamed: string };
   adapter: StockSpaceOptions['adapter'];
@@ -130,6 +140,11 @@ export interface Session {
   open(): Promise<boolean>;
   /** The ingredients of the catalogue by id (empty until `open`). */
   catalogue(): ReadonlyMap<string, IngredientRecord>;
+  /**
+   * The catalogue's foods with a name that matches, the food itself first; none for an empty text.
+   * One in `keep` that matches is listed even where a group of the same name stands for it.
+   */
+  find(query: string, keep?: ReadonlySet<string>): FoundFood[];
   state(): SessionState;
   /** Calls `listener` after every change of the state or of a sync status; returns the way to stop. */
   subscribe(listener: () => void): () => void;
@@ -170,6 +185,12 @@ export interface Session {
    */
   dish(id: string): Classic | undefined;
   /**
+   * The same dish for some portions, as the web app's dish and cook screens show it
+   * (`shownOfClassic`): the lines, the source and the steps, a frame's with "Taste and adjust" last.
+   * No technique counts as learned (no skills store here). Undefined for an id the content lacks.
+   */
+  shown(id: string, portions: number, nameOf: (id: string) => string): ShownResult | undefined;
+  /**
    * What of a dish's lines is harvested in the month of the app's clock, by the season table: the
    * names of the table's entries in the order of the lines, each once, an optional line not counted;
    * empty when there is none (the web app's line "In season now").
@@ -184,12 +205,26 @@ export interface Session {
    * Cook's list judge the frame as chosen, and the subscribers are told. @returns whether it changed.
    */
   chooseFilling(id: string, slotIndex: number, componentId: string): boolean;
+  /**
+   * Fills several slots at once, as a dish of "What it can become" was offered (the web app's
+   * `applyFillings`); told once, otherwise as `chooseFilling`.
+   */
+  applyFilling(id: string, filling: Filling): void;
+  /** A frame's named combinations and which one the dish shows now; empty for a dish without any. */
+  combinations(id: string): CombinationChoice[];
+  /**
+   * Fills every slot with a choice as the combination at `index` says (the web app's
+   * `chooseCombination`); told once, otherwise as `chooseFilling`. @returns whether it changed.
+   */
+  chooseCombination(id: string, index: number): boolean;
   /** Marks an ingredient as there. @returns false when nothing could be written. */
   tick(ingredientId: string): Promise<boolean>;
   /** Marks it as not there. @returns what Undo needs, or undefined when it was not there or nothing could be written. */
   untick(ingredientId: string): Promise<StockUndo | undefined>;
   /** Takes an untick back. */
   restore(undo: StockUndo): Promise<boolean>;
+  /** "Your staples" of the shown space. */
+  staples: Staples;
   status(): SyncStatus | undefined;
   /** The window came to the front or the connection is back. */
   wake(): void;
@@ -226,8 +261,6 @@ export function createSession(options: SessionOptions): Session {
         noShopping?: Set<string>;
       }
     | undefined;
-  /** An item of the shown space is a staple that is out (`present: false`, `always: true`). */
-  let staplesOut = false;
   /** The entries, made once the catalogue is read (the characters need it). */
   const allEntries = (): DishEntry[] => {
     const now = dishClassics();
@@ -266,12 +299,6 @@ export function createSession(options: SessionOptions): Session {
       new Set(itemsFromRecords(records, resolve).map((item) => item.ref.id)).size,
     onRecords: () => {
       const read = space.state();
-      staplesOut = read.records.some(
-        (record) =>
-          record.deleted !== true &&
-          resolve(record.key) !== undefined &&
-          outStapleOf(record.value) !== undefined,
-      );
       current = {
         phase: content ? read.phase : 'no-content',
         spaces: read.spaces,
@@ -285,6 +312,15 @@ export function createSession(options: SessionOptions): Session {
     ...(options.isOnline ? { isOnline: options.isOnline } : {}),
     ...(options.setTimer ? { setTimer: options.setTimer } : {}),
     ...(options.clearTimer ? { clearTimer: options.clearTimer } : {}),
+  });
+
+  const staples = createStaples({
+    space,
+    catalogue: () => names,
+    stock: () => current.stock,
+    lang,
+    now: options.now,
+    newId: options.newId,
   });
 
   const asFetch = (value: unknown) => () =>
@@ -339,6 +375,13 @@ export function createSession(options: SessionOptions): Session {
     return found.keys;
   };
 
+  /** A dish as shipped, its alternatives still in it. */
+  const shipped = (id: string): Classic | undefined => classics().find((c) => c.id === id);
+  const dish = (id: string): Classic | undefined => {
+    const classic = shipped(id);
+    return classic === undefined ? undefined : asChosen(classic);
+  };
+
   return {
     async open() {
       const shipped = await loadContent(asFetch(options.content));
@@ -351,6 +394,7 @@ export function createSession(options: SessionOptions): Session {
       return content;
     },
     catalogue: () => names,
+    find: (query, keep) => findFoods(names, query, lang, keep),
     state: () => current,
     subscribe(listener) {
       listeners.add(listener);
@@ -425,21 +469,39 @@ export function createSession(options: SessionOptions): Session {
         total: view.total,
         ...(useUp === undefined ? {} : { useUp }),
         noStock: list.have && current.stock.length === 0,
-        noStaples: !hasStaples(source) && !staplesOut,
+        noStaples: staples.now().length === 0,
       };
     },
-    dish(id) {
-      const classic = classics().find((c) => c.id === id);
-      return classic === undefined ? undefined : asChosen(classic);
+    dish,
+    shown(id, portions, nameOf) {
+      const classic = dish(id);
+      if (classic === undefined) return undefined;
+      const lookup = (key: string): IngredientRecord | undefined => names.get(key);
+      const known = techniques();
+      return shownOfClassic(classic, portions, { lang, nameOf, lookup, known, learned: new Set() });
     },
     fillings(id) {
-      const classic = classics().find((c) => c.id === id);
+      const classic = shipped(id);
       return classic === undefined ? [] : fillingChoices(classic, lang);
     },
     chooseFilling(id, slotIndex, componentId) {
-      const classic = classics().find((c) => c.id === id);
+      const classic = shipped(id);
       if (classic === undefined || !chooseFilling(classic, slotIndex, componentId)) return false;
       // Cook's list judges the frame as chosen (`dishClassics`): the pages that show it draw again.
+      tell();
+      return true;
+    },
+    applyFilling(id, filling) {
+      applyFillings(new Map([[id, filling]]));
+      tell();
+    },
+    combinations(id) {
+      const classic = shipped(id);
+      return classic === undefined ? [] : combinationChoices(classic, lang);
+    },
+    chooseCombination(id, index) {
+      const classic = shipped(id);
+      if (classic === undefined || !chooseCombination(classic, lang, index)) return false;
       tell();
       return true;
     },
@@ -459,6 +521,7 @@ export function createSession(options: SessionOptions): Session {
     async restore(undo) {
       return (await change((records) => restoreEdit(records, undo))).ok;
     },
+    staples,
     status: () => space.status(),
     wake: () => space.wake(),
     stop() {

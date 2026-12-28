@@ -99,7 +99,8 @@ part [#33](https://github.com/nexumia-de/mixtura/issues/33). Destination
   muted status (text, no border or fill: it cannot be tapped):
   **Can make** with a check in the accent, or "Missing X" (one missing
   ingredient named; "Missing 3" when more). With the filter "Can make
-  now" or "With a substitute" on, no row says it. Sorted by name; the sort
+  now" or "With a substitute" on, no row says it. Sorted by name, a search by
+  [best match](#search-order); the sort
   can be changed in the overflow menu (Name, Recently changed,
   Template). Retired drinks are hidden unless the status filter says so.
   On desktop the selected drink's spec is the detail pane.
@@ -136,7 +137,8 @@ Filters button on desktop. Mock-up: [html](mockups/filters.html),
   bold when on): **Availability** (Can make now, Missing one, Any),
   **Alcohol** (Without alcohol (calculated), Low ABV; the lines are
   chosen in Settings, [as built](#as-built-37-alcohol-filters)), **Template** (the root templates
-  and their variants), **Status** (Draft, On menu, Retired). Sticky
+  and their variants), **Status** (Draft, On menu, Retired; only those some
+  drink has, [as built](#as-built-75)). Sticky
   bottom bar: Clear Filters and **Show N Drinks** (the count updates
   live).
 - **Actions.** Toggle chips; Show N Drinks closes the sheet; back or
@@ -270,8 +272,9 @@ template) forced some of it.
   list address so Back restores the scroll position (also after a reload,
   session storage). Balance is computed per row when the row is drawn, and for
   all drinks only when a strength filter or the filters sheet asks.
-- **Search** is case- and accent-insensitive over name, ingredient names
-  (substitutes too) and tags; every word must be found as a substring.
+- **Search** covers name, ingredient names (substitutes too) and tags; every
+  word must be found as a substring, and the best match comes first
+  ([search order](#search-order)).
   Typing is debounced by 200 ms and rewrites the current history entry.
 - **Filters** (one value per group, tap again to clear): Template, Method,
   Base (the families of the base-role ingredients, matched with `isA`) and
@@ -449,6 +452,8 @@ stock: {prepared ingredient}`, `Substitute: Sugar for Simple Syrup` (a listed
   the toast has Undo) and **Buy Next** (`#/stock/buy-next?open=<id>`). A line
   missing several parts of a prepared ingredient names them and offers
   neither button.
+- **To buy.** One button under the rows puts all that is missing on the
+  shopping list ([#244](screens-stock-settings.md#on-the-shopping-list-244)).
 - **Derived.** `screens/spec/stock-panel-vm.ts` runs the engine's
   `makeableSpecs` in the mode with substitutes, retired drinks included, once
   per stock records object and browse model, and reads each line's
@@ -471,17 +476,29 @@ after the WAI-ARIA Authoring Practices.
   `sort=template`; Name has none), kept when filters change and carried to
   the spec address, so the list beside a drink keeps its order. A
   non-default order is said in a line under the count ("Sorted by Recently
-  changed"), the button's name says it too. Order is
+  changed"), the button's name says it too. While a search is typed the
+  list has [its own order](#search-order), so the button and the line are
+  not there; the choice stays in the address and applies again when the
+  search is cleared. Order is
   `screens/browse/sort.ts`; the button is `components/menu-button.ts`. The
   menu is drawn in place: Enter, Space, click or Arrow Down open it (focus on
   the marked choice; Arrow Up opens it at the last), Arrow Up and Down wrap,
   Home and End jump, Escape closes and returns to the button, Tab closes
   and moves on, a tap outside closes, choosing closes and keeps focus on the
-  button. Items are 44 px high. Its open state is not in the address, so a
-  redraw closes it.
+  button. Items are 44 px high. Its open state is not in the address: a
+  redraw at the same address (a sync, a read that ends late) opens the menu
+  again with the focus on the same entry (`shell/open-menu.ts`,
+  [issue 291](https://github.com/nexumia-de/domus/issues/291)); one that
+  goes to another address leaves it closed.
 - **Status filter.** Already built with #18 (the Status group of the
   filters sheet, the chip "Status: ...", retired drinks only under it);
   the earlier note that it was missing was wrong. Unit-tested now.
+  Since 2026-12-23 ([issue 260](https://github.com/nexumia-de/domus/issues/260)):
+  a built-in drink has no status, so it is in no count and under no status.
+  The group offers only the statuses some drink has and is left out while
+  the user gave none; the hint on retired drinks stands only beside Retired.
+  The seed's records keep `draft` (the schema wants a status); `buildModel`
+  leaves it out while reading, stored records are read as they are.
 - **Arrow keys.** The rows are links with one tab stop (roving tabindex): the
   open drink, else the first row. Arrow Down and Up move focus between the
   rows, from the search field Arrow Down enters the list, Arrow Up from
@@ -512,3 +529,30 @@ after the WAI-ARIA Authoring Practices.
   as kept, at New Drink; an untouched start leaves nothing behind. (Before,
   one `new` draft was reused, so New Drink on a template could open an empty
   editor.)
+
+# Search order
+
+Since 2026-12-23 ([issue 230](https://github.com/nexumia-de/domus/issues/230)):
+one order for every search by name, in `screens/browse/search.ts`
+(`searchBy`). The drinks list, the stock, the editor's "Choose ingredient",
+the swap sheet and the native app's Drinks and Bottles use it.
+
+1. The exact name: "negroni" lists Negroni first of 32.
+2. Names that start with the query.
+3. Names in which every word of the query starts a word.
+4. Names that contain every word somewhere ("gin" in Virgin).
+5. Found by something else: a drink by its ingredients and tags, a stock
+   entry by the name of a group it is in.
+
+An ingredient shown in German counts by its German or its English name,
+whichever fits better; so "lime juice" and "Limettensaft" both list the lime
+juice first, a drink is found by either name of its ingredients, and a group
+by either of its own ([German names](seed-data.md#german-names)).
+
+Within a rank by the name shown. What does not matter (`searchText`): case, accents, "ß" for "ss",
+punctuation with hyphens ("old-fashioned"), apostrophes of either shape
+("bees knees", "bee's knees" for Bee’s Knees); "&" is "and", "№" is "no". A
+query without a letter or digit is no search. The chosen sort applies only
+when nothing is searched for.
+
+Vectors: `packages/app/test/search-rank.test.ts`, on the built-in data.

@@ -1,0 +1,47 @@
+{
+  "kind": "split-amount",
+  "title": "A number with a unit before the name is the amount, as it was typed; the unit may touch the number",
+  "input": {
+    "typed": [
+      "2 kg potatoes",
+      "500g Mehl",
+      "  1,5   l  Milch ",
+      "½ l cream",
+      "1 1/2 lb mince",
+      "2-3 Pfund Äpfel",
+      "3 x 500 g Nudeln"
+    ]
+  },
+  "expected": {
+    "entries": [
+      {
+        "name": "potatoes",
+        "amount": "2 kg"
+      },
+      {
+        "name": "Mehl",
+        "amount": "500g"
+      },
+      {
+        "name": "Milch",
+        "amount": "1,5 l"
+      },
+      {
+        "name": "cream",
+        "amount": "½ l"
+      },
+      {
+        "name": "mince",
+        "amount": "1 1/2 lb"
+      },
+      {
+        "name": "Äpfel",
+        "amount": "2-3 Pfund"
+      },
+      {
+        "name": "Nudeln",
+        "amount": "3 x 500 g"
+      }
+    ]
+  }
+}

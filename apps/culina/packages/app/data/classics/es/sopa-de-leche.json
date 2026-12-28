@@ -84,8 +84,8 @@
             "id": "fdc-171320"
           },
           "note": {
-            "en": "One small stick of cinnamon (una astillita de canela).",
-            "de": "Ein kleines Stück Zimtstange (una astillita de canela)."
+            "en": "One small stick of cinnamon for every 2 litres of milk (una astillita de canela).",
+            "de": "Ein kleines Stück Zimtstange für je 2 Liter Milch (una astillita de canela)."
           },
           "sourceNote": {
             "en": "The size is not read in the book, so the line has no amount.",
@@ -139,8 +139,8 @@
         },
         {
           "text": {
-            "en": "Take a third of the cooked milk in another pot, off the heat, and dissolve the six egg yolks in it.",
-            "de": "Ein Drittel der gekochten Milch in einem anderen Topf abseits der Hitze mit den sechs Eigelb verrühren."
+            "en": "Take a third of the cooked milk in another pot, off the heat, and dissolve the egg yolks in it.",
+            "de": "Ein Drittel der gekochten Milch in einem anderen Topf abseits der Hitze mit den Eigelben verrühren."
           },
           "action": "mix",
           "uses": ["milk", "egg-yolk"]

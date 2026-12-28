@@ -18,13 +18,25 @@ const originKey = (origin: Origin): string => {
     : `recipe\0${origin.app}\0${origin.title}`;
 };
 
+/** Two lines of one recipe on one entry: its amount is both, joined as the entry's amounts are. */
+const joinOrigin = (old: Origin, added: Origin): Origin => {
+  if (old.kind !== 'recipe' || added.kind !== 'recipe') return old;
+  const amount = joinText(old.amount, added.amount);
+  return amount === old.amount || amount === undefined ? old : { ...old, amount };
+};
+
 function joinOrigins(old: readonly Origin[], added: readonly Origin[]): Origin[] {
-  const seen = new Set<string>();
+  const at = new Map<string, number>();
   const out: Origin[] = [];
   for (const origin of [...old, ...added]) {
     const key = originKey(origin);
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const i = at.get(key);
+    const same = i === undefined ? undefined : out[i];
+    if (i !== undefined && same !== undefined) {
+      out[i] = joinOrigin(same, origin);
+      continue;
+    }
+    at.set(key, out.length);
     out.push(origin);
   }
   return out;

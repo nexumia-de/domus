@@ -39,6 +39,8 @@ export interface DishForm {
   cuisine?: string;
   /** The cook's correction of the characters, as the record stores it; absent for none. */
   characters?: StoredCorrection;
+  /** The shipped dish this is a variation of; not edited, kept through a save. */
+  basedOn?: string;
   note: string;
   slots: SlotForm[];
   /** The assembly steps; a draft written before they existed has none. */
@@ -83,6 +85,7 @@ export const dishFormFromRecord = (dish: DishRecord): DishForm => ({
   course: dish.course ?? '',
   cuisine: dish.cuisine ?? '',
   ...(dish.characters === undefined ? {} : { characters: dish.characters }),
+  ...(dish.basedOn === undefined ? {} : { basedOn: dish.basedOn }),
   note: dish.note ?? '',
   slots: dish.slots.map((s) => ({
     role: s.role,
@@ -161,6 +164,7 @@ export const dishFormToRecord = (form: DishForm, today: string): DishResult => {
       ...(course === undefined ? {} : { course }),
       ...(cuisine === undefined ? {} : { cuisine }),
       ...(characters === undefined ? {} : { characters }),
+      ...(form.basedOn === undefined ? {} : { basedOn: form.basedOn }),
       slots,
       ...(steps.length === 0 ? {} : { steps }),
       version: form.version ?? { family: form.id, date: today },

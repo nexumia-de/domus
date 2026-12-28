@@ -1,11 +1,16 @@
 // Texts of the spec editor (docs/ui-strings.md, "Editor"). Constants, like
 // the other screens, so a later translation finds them in one place.
 
-export const editorStrings = {
+import { editorStringsDe } from '../../de/strings-editor';
+import { inLang } from '../../lang';
+
+export const editorStringsEn = {
   titleNew: 'New Drink',
   titleEdit: (name: string) => `Edit ${name}`,
   titleCopy: (name: string) => `Edit ${name}`,
   titleRiff: (name: string) => `Riff on ${name}`,
+  /** What the name of a new riff ends with. */
+  riffSuffix: 'riff',
   riffOf: (name: string) => `A new drink, a riff on ${name}. ${name} stays as it is.`,
   draftKept: 'Draft kept',
   restored: 'Your unsaved changes were restored.',
@@ -84,6 +89,8 @@ export const editorStrings = {
     figures: 'Computed from the lines',
     noFigure: 'No figure',
     usedIn: (n: number) => `Used in ${n} ${n === 1 ? 'drink' : 'drinks'}`,
+    /** Why there is no figure, in the engine's own words. */
+    reason: (message: string) => message,
     self: 'A prepared ingredient cannot contain itself.',
     offRefused: (name: string, users: string) =>
       `${name} is still used by ${users}, so it stays a prepared ingredient. Change those drinks first.`,
@@ -97,7 +104,7 @@ export const editorStrings = {
   discardAria: 'Discard the changes and return to the saved drink',
   saved: (name: string) => `Saved ${name}`,
   savedVersion: (name: string, version: number) => `Saved ${name} as version ${version}`,
-  statusSaved: (name: string, status: string) => `${name} is now ${status}`,
+  statusSaved: (name: string, status: string) => `${name} is now ${status.toLowerCase()}`,
   nothingToSave: 'Nothing has changed, so nothing was saved.',
   riffNote: (name: string, version: number) => `Riff on ${name} v${version}`,
   saveSheet: {
@@ -189,3 +196,5 @@ export const editorStrings = {
     savedEdit: (name: string) => `Saved ${name}`,
   },
 } as const;
+
+export const editorStrings = inLang(editorStringsEn, editorStringsDe);

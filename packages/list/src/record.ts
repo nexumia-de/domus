@@ -62,3 +62,7 @@ export function entriesOf(records: readonly StoredRecord[]): Entry[] {
   }
   return entries;
 }
+
+/** The live value stored under a key, or undefined (no record, or a removal marker). */
+export const storedValue = (records: readonly StoredRecord[], key: string): unknown =>
+  records.find((r) => r.key === key && r.deleted !== true)?.value;

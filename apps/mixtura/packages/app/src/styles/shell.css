@@ -122,7 +122,21 @@
   border-top: 1px solid var(--divider);
 }
 
+/* Three buttons share 296 px on the narrowest screen. A label breaks between words, then with the
+   browser's hyphens; one whose longest piece still does not fit moves to a second row. */
+.actionbar,
+.bar-buttons,
+.editor-buttons {
+  flex-wrap: wrap;
+}
+
 .actionbar .btn {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 var(--target);
+  min-width: min-content;
+  max-width: 100%;
+  padding-inline: var(--sp-1);
+  /* Not `anywhere`: that would let min-content shrink to a letter. */
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }

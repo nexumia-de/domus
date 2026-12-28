@@ -79,8 +79,11 @@ export function flavoursOf(
 }
 
 const round = (n: number): number => Math.round(n * 1000) / 1000;
-const weigh = (molecules: readonly number[], weights: ReadonlyMap<number, number>): number =>
-  molecules.reduce((sum, id) => sum + (weights.get(id) ?? 0), 0);
+const weigh = (molecules: readonly number[], weights: ReadonlyMap<number, number>): number => {
+  let sum = 0;
+  for (const id of molecules) sum += weights.get(id) ?? 0;
+  return sum;
+};
 
 /**
  * The ingredients that go with the one asked for, best first: by overlap, then by the number of
@@ -126,6 +129,12 @@ export function pairingsFor(
   }));
 }
 
+/** The weight two ingredients share over the weight of all their molecules. */
+const overlapFrom = (both: number, a: number, b: number): number => {
+  const either = a + b - both;
+  return either > 0 ? both / either : 0;
+};
+
 /** The overlap of two ingredients: 0 when they share fewer than `minShared` molecules. */
 function overlapOf(
   a: PairingEntity,
@@ -135,9 +144,8 @@ function overlapOf(
 ): { overlap: number; shared: number[] } {
   const shared = sharedMolecules(a.molecules, b.molecules);
   if (shared.length < minShared) return { overlap: 0, shared: [] };
-  const both = weigh(shared, weights);
-  const either = weigh(a.molecules, weights) + weigh(b.molecules, weights) - both;
-  return { overlap: either > 0 ? both / either : 0, shared };
+  const whole = [weigh(a.molecules, weights), weigh(b.molecules, weights)] as const;
+  return { overlap: overlapFrom(weigh(shared, weights), ...whole), shared };
 }
 
 /**
@@ -155,18 +163,30 @@ export function pairingBaselines(
 ): Map<number, PairingBaseline> {
   const minShared = options.minShared ?? MIN_SHARED;
   const minMolecules = options.minMolecules ?? MIN_MOLECULES;
-  const known = data.entities.filter((e) => e.molecules.length >= minMolecules);
+  // Family and whole weight once per ingredient, not once per pair: with hundreds of thousands of
+  // pairs GJS took up to 5 s for it on "Cooking now", depending on what had run before (#207).
+  const known = data.entities
+    .filter((e) => e.molecules.length >= minMolecules)
+    .map(({ id, category, molecules }) => ({
+      id,
+      family: familyOf(category),
+      molecules,
+      whole: weigh(molecules, weights),
+    }));
   const out = new Map<number, PairingBaseline>();
   for (const entity of known) {
     if (ids !== undefined && !ids.has(entity.id)) continue;
-    const family = familyOf(entity.category);
     let n = 0;
     let sum = 0;
     let squares = 0;
     for (const other of known) {
       if (other.id === entity.id) continue;
-      if (options.sameFamily !== true && familyOf(other.category) === family) continue;
-      const { overlap } = overlapOf(entity, other, minShared, weights);
+      if (options.sameFamily !== true && other.family === entity.family) continue;
+      const shared = sharedMolecules(entity.molecules, other.molecules);
+      const overlap =
+        shared.length < minShared
+          ? 0
+          : overlapFrom(weigh(shared, weights), entity.whole, other.whole);
       n += 1;
       sum += overlap;
       squares += overlap * overlap;

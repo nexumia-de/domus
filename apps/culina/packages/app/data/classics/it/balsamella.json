@@ -36,8 +36,8 @@
             "id": "fdc-group-butter"
           },
           "note": {
-            "en": "A piece the size of an egg; a little more, kneaded with flour, if the sauce turns out thin.",
-            "de": "Ein Stück von der Größe eines Eis; etwas mehr, mit Mehl verknetet, falls die Sauce dünn gerät."
+            "en": "A piece the size of an egg per half litre of milk; a little more, kneaded with flour, if the sauce turns out thin.",
+            "de": "Ein Stück von der Größe eines Eis pro halben Liter Milch; etwas mehr, mit Mehl verknetet, falls die Sauce dünn gerät."
           },
           "sourceNote": {
             "en": "Source wording: 'un pezzo di burro del volume di un uovo'. The book gives no weight, so no amount.",
@@ -51,8 +51,8 @@
             "id": "fdc-group-wheat-flour"
           },
           "note": {
-            "en": "One spoonful.",
-            "de": "Ein Löffel."
+            "en": "One spoonful per half litre of milk.",
+            "de": "Ein Löffel pro halben Liter Milch."
           },
           "sourceNote": {
             "en": "Source wording: 'una cucchiaiata di farina'. The book gives no weight for a spoonful of flour, so no amount.",

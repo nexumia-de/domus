@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Washing powder is for the laundry, not Other",
+  "input": {
+    "name": "Washing powder",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "cleaning"
+  }
+}

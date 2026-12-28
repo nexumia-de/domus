@@ -11,7 +11,7 @@ import { strings } from '../../strings';
 import {
   activeFilters,
   RATING_VALUES,
-  STATUS_VALUES,
+  statusCounts,
   withFilter,
   withoutFilters,
   type FilterKey,
@@ -57,6 +57,7 @@ function groups(
   const words = strings.browse.availability;
   const empty = !stock || stock.states.size === 0;
   const n = stock?.counts;
+  const statuses = statusCounts(model);
   return [
     {
       key: 'makeable',
@@ -72,14 +73,12 @@ function groups(
     {
       key: 'status',
       title: strings.browse.groups.status,
-      choices: STATUS_VALUES.map((id) => ({
+      choices: statuses.map(({ id, count }) => ({
         id,
-        label: withCount(
-          strings.spec.status[id],
-          model.allDrinks.filter((d) => d.spec.status === id).length,
-        ),
+        label: withCount(strings.spec.status[id], count),
       })),
-      hint: strings.browse.statusHint,
+      // The hint names the choice Retired, so it stands only beside it.
+      hint: statuses.some(({ id }) => id === 'retired') ? strings.browse.statusHint : undefined,
     },
     {
       key: 'rating',
@@ -116,10 +115,12 @@ function alcoholHint(model: BrowseModel, t: AlcoholThresholds): string {
   const a = strings.browse.alcohol;
   const without =
     t.withoutBound === 'upTo' && t.withoutPct === 0
-      ? 'exactly 0 %'
-      : `${t.withoutBound === 'below' ? 'below' : 'up to'} ${t.withoutPct} %`;
+      ? a.exactlyNone
+      : t.withoutBound === 'below'
+        ? a.below(t.withoutPct)
+        : a.upTo(t.withoutPct);
   const tally = tallyAlcohol(model, model.drinks, t);
-  return `${a.hint(without, `up to ${t.lowPct} %`)} ${a.tally(tally.none, tally.low, tally.unknown)}`;
+  return `${a.hint(without, a.upTo(t.lowPct))} ${a.tally(tally.none, tally.low, tally.unknown)}`;
 }
 
 function chip(label: string, on: boolean, toggle: () => void, disabled = false): HTMLElement {
@@ -146,7 +147,9 @@ export function filtersSheet(
   actions: SheetActions,
 ): HTMLElement {
   const active = activeFilters(filters).length > 0;
-  const groupEls = groups(model, stock, thresholds).map((group) =>
+  // A group without choices is left out: Status, while the user gave no drink one.
+  const shown = groups(model, stock, thresholds).filter((group) => group.choices.length > 0);
+  const groupEls = shown.map((group) =>
     h(
       'section',
       { class: 'sheet-group', 'aria-label': group.title },

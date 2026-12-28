@@ -63,7 +63,7 @@ export const MAX_LACKING = 3;
 export interface CookFilters {
   /** Only what covers this role; undefined: any. */
   role?: string;
-  /** Lines that may be lacking, 0 to `MAX_LACKING`. */
+  /** Foods that may be lacking, 0 to `MAX_LACKING`. */
   lacking: number;
 }
 
@@ -142,7 +142,7 @@ export const writeCookFilters = (store: KeyValueStore | null, filters: CookFilte
 };
 
 /**
- * The two choices of Cook's one list (docs/decisions/cook-screen.md), kept like the theme: "Only
+ * The two choices of the one list of Dishes (docs/decisions/cook-screen.md), kept like the theme: "Only
  * with what I have" and the order, by name, "Use up first", "Not cooked for long" (`not-cooked`,
  * since 2026-11-24) or "Favourites first" (`favourites`, since 2026-11-27); an older build reads
  * either of the last two as by name. What the user feels like is the one
@@ -188,6 +188,42 @@ export const writeCookList = (store: KeyValueStore | null, list: CookList): bool
   }
 };
 
+/**
+ * How "What fits" of "What I have" and "Cooking now" is shown (issue 210): grouped by role, or all
+ * in one list by fit. Kept like the theme; anything unreadable is by role.
+ */
+export const COOKING_LIST_KEY = 'culina.cookingList';
+
+export interface CookingListChoice {
+  oneList: boolean;
+}
+
+export const parseCookingList = (value: unknown): CookingListChoice => ({
+  oneList: rawOf(value)?.oneList === true,
+});
+
+export const readCookingList = (store: KeyValueStore | null): CookingListChoice => {
+  try {
+    return parseCookingList(store?.getItem(COOKING_LIST_KEY));
+  } catch {
+    return { oneList: false };
+  }
+};
+
+/** False when the choice could not be kept (no storage, quota, private mode). */
+export const writeCookingList = (
+  store: KeyValueStore | null,
+  choice: CookingListChoice,
+): boolean => {
+  try {
+    if (!store) return false;
+    store.setItem(COOKING_LIST_KEY, JSON.stringify(choice));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 /** Which space's stock this device shows (docs/decisions/stock-in-spaces.md); a space id. */
 export const SPACE_KEY = 'culina.space';
 
@@ -210,5 +246,5 @@ export const writeSpaceChoice = (store: KeyValueStore | null, id: string): boole
   }
 };
 
-/** Set once the cook has set up the staples or declined the offer on Cook; the offer is made once. */
+/** Set once the cook has set up the staples or declined the offer on Today; the offer is made once. */
 export const STAPLES_OFFER_KEY = 'culina.staples-offer';

@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "After a word in \"-freier\" the known thing decides",
+  "input": {
+    "name": "Zuckerfreier Eistee",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "drinks"
+  }
+}

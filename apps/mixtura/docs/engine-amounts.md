@@ -29,7 +29,7 @@ and never throw for user input.
 | `number-text.ts` | decimals and mixed numbers with glyphs                                               |
 | `format.ts`      | `formatAmount`, `formatAmountDetailed`, `displayUnit` for `metric`, `us`, `imperial` |
 
-Format options: `system` (`metric`, `us`, `imperial`), `overrides`, `entered` (the user's text, kept if it still says the amount) and `precision`: `pour` (default, [pour rule](units.md#display-and-rounding)) or `batch` (whole millilitres, no exact pour amounts; the precision whose error batches report as `roundingError`).
+Format options: `system` (`metric`, `us`, `imperial`), `lang` (`en` default, `de`: German unit words and a decimal comma, [German words](units.md#german-words)), `overrides`, `entered` (the user's text, kept if it still says the amount) and `precision`: `pour` (default, [pour rule](units.md#display-and-rounding)) or `batch` (whole millilitres, no exact pour amounts; the precision whose error batches report as `roundingError`).
 
 Behaviour worth knowing:
 

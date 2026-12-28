@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Dorfeier\" are eggs although they end like \"Feier\"",
+  "input": {
+    "name": "Dorfeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}

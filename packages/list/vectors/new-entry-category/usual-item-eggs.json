@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "Eggs are dairy",
+  "input": {
+    "name": "Eier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}

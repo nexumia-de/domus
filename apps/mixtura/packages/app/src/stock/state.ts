@@ -8,7 +8,8 @@
 import { type AppState } from '../app-state';
 import { type AppData } from '../data';
 import { type Store } from '../state';
-import { toStoreError, type LocalStore, type StockFields, type StockRecord } from '../store';
+import { type LocalStore, type StockFields, type StockRecord } from '../store';
+import { reasonOf } from '../error-text';
 import { strings } from '../strings';
 import { say } from '../shell/frame';
 import { nowInstant } from '../today';
@@ -276,7 +277,7 @@ export function changeStock(context: StockContext, changes: readonly StockChange
         setRecords(entry, before);
         bump(context.store);
       }
-      say(`${strings.data.notSaved}. ${toStoreError(error).message}`);
+      say(`${strings.data.notSaved}. ${reasonOf(error)}`);
     } finally {
       // Written, or put back on the screen and said so: either way nothing is left to write.
       pending?.remove(noted);

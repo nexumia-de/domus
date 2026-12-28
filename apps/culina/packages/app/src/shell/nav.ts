@@ -14,8 +14,8 @@ export interface Nav {
 }
 
 /**
- * The frame's navigation with three destinations (Cook, Notebook, Ratios;
- * docs/decisions/cook-screen.md): the bottom bar on phones, the rail from 720 px (CSS only).
+ * The frame's navigation with three destinations (Today, Dishes, Mine;
+ * docs/decisions/useful-first.md): the bottom bar on phones, the rail from 720 px (CSS only).
  * Settings is the gear in the header at every width.
  */
 export const createNav = (): Nav => {

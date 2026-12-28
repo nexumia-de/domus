@@ -7,6 +7,7 @@ import { destinationOf, rootOf } from '../destinations';
 import { h } from '../dom';
 import { back } from '../navigation';
 import { resolve, type Screen, type ScreenContext } from '../screen';
+import { strings } from '../strings';
 import { deviceOnlyShown, shownStatus } from '../stock/shown-status';
 import { type Store } from '../state';
 import { notFound } from './not-found';
@@ -17,6 +18,7 @@ import { inertBehindModal } from './modal';
 import { type Frame } from './frame';
 import { panes } from './panes';
 import { trackLeave } from './leave';
+import { captureMenu, restoreMenu } from './open-menu';
 import { captureScroll, restoreScroll } from './scroll';
 
 export interface Shell {
@@ -52,11 +54,12 @@ export function render(root: HTMLElement, shell: Shell): void {
   // A sheet holding the focus itself (it takes it when it opens) keeps it through a redraw.
   const sheetFocused = active?.getAttribute('data-sheet');
   const caret =
-    active instanceof HTMLInputElement
+    active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement
       ? { start: active.selectionStart, end: active.selectionEnd }
       : null;
   active?.dispatchEvent(new Event('search-cancel'));
   const scroll = captureScroll(root);
+  const menu = captureMenu(root, state.route);
   shell.frame.show({
     view,
     route: state.route,
@@ -84,8 +87,9 @@ export function render(root: HTMLElement, shell: Shell): void {
   for (const node of shell.frame.top) node.removeAttribute('inert');
   inertBehindModal(app);
   trapFocus(app);
-  document.title = `${view.title} - Drink Builder`;
+  document.title = `${view.title} - ${strings.appName}`;
   restoreScroll(root, state.route, scroll, view.list !== undefined);
+  restoreMenu(root, menu);
   if (toastFocused) {
     shell.frame.toast
       .querySelector<HTMLElement>('.fr-toast-action')
@@ -109,7 +113,11 @@ export function render(root: HTMLElement, shell: Shell): void {
     again.value = active.value;
     again.dispatchEvent(new Event('input'));
   }
-  if (again instanceof HTMLInputElement && caret?.start != null && caret.end != null) {
+  if (
+    (again instanceof HTMLInputElement || again instanceof HTMLTextAreaElement) &&
+    caret?.start != null &&
+    caret.end != null
+  ) {
     again.setSelectionRange(caret.start, caret.end);
   }
 }

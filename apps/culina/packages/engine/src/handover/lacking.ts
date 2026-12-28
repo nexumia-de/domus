@@ -27,7 +27,7 @@ export interface LackingOptions {
   title?: string;
   /**
    * What the dish is, the same in every language (`shipped:<id>`, a chosen filling included;
-   * `own:<id>`): kept in the origin as `dish`, so that the dish is known again whatever its title.
+   * `own:<family>`): kept in the origin as `dish`, so that the dish is known again whatever its title.
    */
   dish?: string;
 }

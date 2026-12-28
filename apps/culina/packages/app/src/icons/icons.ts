@@ -6,7 +6,7 @@ export type IconName = NavEntry | 'settings' | 'star' | 'filter' | 'close';
 const PATHS: Record<IconName, string> = {
   // A five-pointed star: the favourite toggle (filled while it is on).
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
-  // Three lines, each shorter: the filter of Cook's list.
+  // Three lines, each shorter: the filter of Dishes.
   filter: '<path d="M4 7h16M7 12h10M10 17h4"/>',
   // A cross: closes a sheet, drops a chip, puts an offer away.
   close: '<path d="M6 6l12 12M18 6L6 18"/>',

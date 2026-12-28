@@ -1,37 +1,40 @@
 ---
 type: Reference
 title: Dependencies
-description: Every dependency of Culina with exact version, licence and use.
+description: Every dependency of Culina with licence and use, and where its version is pinned.
 tags: [dependencies, licences]
 generated: { by: claude-code/2.1.326, at: 2026-11-18 }
 ---
 
 # Dependencies
 
-Versions are pinned exactly in `package.json` and equal Mixtura's, so
-both repositories stay aligned; the lockfile pins the rest. Licences read
-from each package's `package.json` in `node_modules`. Culina itself is
-AGPL-3.0-or-later ([LICENSE](../LICENSE)). The runtime dependencies
-are materia and hospes, the owner's own shared code under the same licence; all
-others are development only and MIT or Apache-2.0, compatible with it.
+Versions are not repeated here, because only the pinned ones are kept up
+to date: the root [`package.json`](../../../package.json) pins the tools
+exactly for every part,
+[`packages/app/package.json`](../packages/app/package.json) what only
+the app needs, the lockfile the rest. Licences read from each package's
+`package.json` in `node_modules`. Culina itself is AGPL-3.0-or-later
+([LICENSE](../../../LICENSE)). The runtime dependencies are materia and
+hospes, the owner's own shared code under the same licence; all others
+are development only and MIT or Apache-2.0, compatible with it.
 
 ## Runtime
 
-| Package               | Version | Licence           | Use                                                                                                                                                                                                                                                                           |
-| --------------------- | ------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@nexumia-de/materia` | 0.2.0   | AGPL-3.0-or-later | The general model shared with Mixtura (ingredient tree, templates, specs, stock, shelf life, sync formats); a git dependency of `@culina/engine` at tag `v0.2.0` (commit `588d744`); no dependency of its own ([decision](decisions/shared-model.md))                         |
-| `@nexumia-de/hospes`  | 0.1.0   | AGPL-3.0-or-later | The host code of the repository (`packages/host`, a workspace package, linked by `npm install`): spaces, the shared database `domus`, the sync cycle and loop and the storage adapters, used for stock ([decision](decisions/stock-in-spaces.md)); it depends on materia only |
+| Package               | Licence           | Use                                                                                                                                                                                                                                                                           |
+| --------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@nexumia-de/materia` | AGPL-3.0-or-later | The general model shared with Mixtura (ingredient tree, templates, specs, stock, shelf life, sync formats); used by `@culina/engine` from the repository (`packages/model`, a workspace package); no dependency of its own ([decision](decisions/shared-model.md))            |
+| `@nexumia-de/hospes`  | AGPL-3.0-or-later | The host code of the repository (`packages/host`, a workspace package, linked by `npm install`): spaces, the shared database `domus`, the sync cycle and loop and the storage adapters, used for stock ([decision](decisions/stock-in-spaces.md)); it depends on materia only |
 
 Licence read from `LICENSE` and `package.json` in
-`node_modules/@nexumia-de/materia`. Its tag is raised by hand (the owner
-sets tags in materia); Dependabot does not follow git tags of this form.
+`node_modules/@nexumia-de/materia`. It has no tags and no releases
+([development](../../../packages/model/docs/development.md#changing-it)).
 
 ## Native Linux app
 
 `packages/linux` (`@culina/linux`) adds no dependency of its own. Its
 bundle contains what the web app uses (the engine, materia, hospes, Ajv's
 two helpers) and what the other native apps bundle:
-`@noble/ciphers` and `@noble/hashes` 2.5.0 (MIT, through
+`@noble/ciphers` and `@noble/hashes` (MIT, through
 `@nexumia-de/gjs`, [dependencies](../../../packages/gjs/docs/dependencies.md)).
 It runs on GJS, GTK 4, libadwaita and libsoup 3 of the GNOME runtime
 (LGPL), which it uses and does not ship. The data compiled into the bundle
@@ -41,20 +44,20 @@ is the one listed under Data below; its notice is installed as
 
 ## Development only
 
-| Package             | Version | Licence    | Use                                                                                                     |
-| ------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------- |
-| `typescript`        | 6.0.3   | Apache-2.0 | Type checking                                                                                           |
-| `vitest`            | 5.1.0   | MIT        | Tests                                                                                                   |
-| `eslint`            | 10.14.0 | MIT        | Lint                                                                                                    |
-| `@eslint/js`        | 10.0.1  | MIT        | Lint rules                                                                                              |
-| `typescript-eslint` | 8.72.2  | MIT        | Lint for TypeScript                                                                                     |
-| `globals`           | 17.14.0 | MIT        | Lint globals for scripts                                                                                |
-| `ajv`               | 8.17.1  | MIT        | JSON Schema 2020-12 validation in schema tests (same version as Mixtura)                                |
-| `fake-indexeddb`    | 6.2.8   | Apache-2.0 | IndexedDB in the store's unit tests (the app package; same version as Mixtura)                          |
-| `prettier`          | 3.9.10  | MIT        | Formatting                                                                                              |
-| `@types/node`       | 22.20.5 | MIT        | Types for tests (Node 22 in CI)                                                                         |
-| `esbuild`           | 0.28.2  | MIT        | Builds the app bundle, stylesheet and service worker (same version as Mixtura)                          |
-| `playwright`        | 1.65.0  | Apache-2.0 | Browser tests, screenshots and PNG icons; the library, not `@playwright/test` (same version as Mixtura) |
+| Package             | Licence    | Use                                                                           |
+| ------------------- | ---------- | ----------------------------------------------------------------------------- |
+| `typescript`        | Apache-2.0 | Type checking                                                                 |
+| `vitest`            | MIT        | Tests                                                                         |
+| `eslint`            | MIT        | Lint                                                                          |
+| `@eslint/js`        | MIT        | Lint rules                                                                    |
+| `typescript-eslint` | MIT        | Lint for TypeScript                                                           |
+| `globals`           | MIT        | Lint globals for scripts                                                      |
+| `ajv`               | MIT        | JSON Schema 2020-12 validation in schema tests                                |
+| `fake-indexeddb`    | Apache-2.0 | IndexedDB in the store's unit tests (the app package)                         |
+| `prettier`          | MIT        | Formatting                                                                    |
+| `@types/node`       | MIT        | Types for tests (Node 22 in CI)                                               |
+| `esbuild`           | MIT        | Builds the app bundle, stylesheet and service worker                          |
+| `playwright`        | Apache-2.0 | Browser tests, screenshots and PNG icons; the library, not `@playwright/test` |
 
 Licences of `esbuild` and `playwright` read on 2026-11-18 from `node_modules`:
 `esbuild/package.json` says MIT and `LICENSE.md` is the MIT text;
@@ -72,11 +75,11 @@ Licence of `fake-indexeddb` read on 2026-11-18 from
 `node_modules/fake-indexeddb`: `package.json` says Apache-2.0 and `LICENSE`
 is the Apache License 2.0 text. Used in tests only.
 
-**`ajv` also ships, in part.** Besides validating in tests, Ajv 8.17.1
+**`ajv` also ships, in part.** Besides validating in tests, Ajv
 (MIT; `package.json` and `LICENSE` read on 2026-11-18) generates the
 store's validators at build time (`packages/app/compile-schemas.mjs`,
 standalone code). The generated code imports two small runtime helpers,
-`ajv/dist/runtime/equal` (which uses `fast-deep-equal` 3.1.3, MIT) and
+`ajv/dist/runtime/equal` (which uses `fast-deep-equal`, MIT) and
 `ajv/dist/runtime/ucs2length`, and esbuild puts them into `main.js`. The
 Ajv compiler itself does not ship. Both are MIT, compatible with the
 AGPL. Size: see the [log](log.md).
@@ -95,6 +98,7 @@ AGPL. Size: see the [log](log.md).
 | Henriette Davidis, Praktisches Kochbuch, 4th edition, Bielefeld 1849, transcription of the Deutsches Textarchiv (not committed; the German classics take amounts from it and write the method in their own words)                                                                                      | Read 2026-11-22 and 2026-12-02                                 | Book: public domain (author died 1876). Transcription: CC BY-SA 4.0 (book page, "Verfügbarkeit"); each dish file names the DTA in its source line and links the page image | Amounts and units of the eleven German classics (`packages/app/data/classics/de/`), the method in the project's words ([Davidis 1849](davidis-1849.md)) |
 | Maaß- und Gewichtsordnung für die Preußischen Staaten, 16 May 1816, §§ 13, 18, 21: the sizes of the Prussian pound, Loth and Quart in `packages/engine/data/source-units.json`, read in the German Wikipedia article "Alte Maße und Gewichte (Preußen)"                                                | Read 2026-12-02                                                | The law: public domain. The article: CC BY-SA 4.0 (only numbers taken)                                                                                                     | Gram and millilitre sizes of the book's Pfund, Loth and Maß, read by the engine for the classics' source amounts only                                   |
 | The project's own German names, `tools/catalogue/names-de-own.json` (committed; a translation of the USDA descriptions by the project, 2026-11-19)                                                                                                                                                     | Written 2026-11-19                                             | AGPL-3.0-or-later (the licence of this repository)                                                                                                                         | German names of the 517 catalogue entries Wikidata has no name for, merged by `tools/catalogue/build.mjs` or `tools/catalogue/merge-own-names.mjs`      |
+| The project's own English aliases, `tools/catalogue/names-en-own.json` (committed; everyday words, written by an AI model)                                                                                                                                                                             | Written 2026-12-24                                             | AGPL-3.0-or-later (the licence of this repository)                                                                                                                         | English aliases of 81 catalogue entries, merged by `tools/catalogue/build.mjs` or `tools/catalogue/merge-own-names.mjs`                                 |
 
 Licence read on `https://fdc.nal.usda.gov/` (section Licensing) on
 2026-11-18: public domain, published under CC0 1.0 Universal; no
@@ -109,11 +113,13 @@ envelope and every name's `source` name it anyway. Details:
 ## Deploy tool
 
 Not installed by `npm ci`: the job `deploy` runs it with `npx`, at the
-version pinned in `tools/wrangler/package.json` (the same as Mixtura's).
+version pinned in
+[`tools/wrangler/package.json`](../../../tools/wrangler/package.json)
+(the same as Mixtura's).
 
-| Package    | Version | Licence           | Use                                                                                                                |
-| ---------- | ------- | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `wrangler` | 4.176.0 | MIT OR Apache-2.0 | Uploads `packages/app/dist` to Cloudflare Workers static assets ([deployment](deployment.md)); nothing of it ships |
+| Package    | Licence           | Use                                                                                                                |
+| ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `wrangler` | MIT OR Apache-2.0 | Uploads `packages/app/dist` to Cloudflare Workers static assets ([deployment](deployment.md)); nothing of it ships |
 
 Licence read on 2026-11-18 from `wrangler/package.json` in the npx cache,
 again for 4.171.0 on 2026-12-07 and for 4.176.0 on 2026-12-22.
@@ -121,9 +127,10 @@ It is a tool that runs in CI, not linked into the app.
 
 ## GitHub Actions
 
-| Action               | Version | Use                      |
-| -------------------- | ------- | ------------------------ |
-| `actions/checkout`   | v7.0.1  | Checkout in CI           |
-| `actions/setup-node` | v7.1.0  | Node and npm cache in CI |
+| Action               | Use                      |
+| -------------------- | ------------------------ |
+| `actions/checkout`   | Checkout in CI           |
+| `actions/setup-node` | Node and npm cache in CI |
 
-Both are pinned to a commit SHA in `.github/workflows/ci.yml`.
+Both are pinned to a commit SHA, with the release as comment, in
+[`ci.yml`](../../../.github/workflows/ci.yml).

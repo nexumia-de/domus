@@ -7,6 +7,7 @@ import {
   matchingNames,
   searchableNames,
   startsWithAnyName,
+  withEnglishNames,
 } from '../src/shared/names';
 
 const buttermilk = {
@@ -49,6 +50,27 @@ describe('shared name predicate', () => {
       'Sauermilch',
       'Kärnemilch',
     ]);
+  });
+  test('found through an English alias: named, but not beside a hit in the name or kitchen name', () => {
+    const zucchini = {
+      name: 'Squash, summer, zucchini',
+      names: { en: { name: 'Squash, summer, zucchini', aliases: ['Courgettes'], source: 'x' } },
+      'x-kitchen': { en: 'Zucchini', de: 'Zucchini' },
+    };
+    expect(foundThrough(zucchini, 'courgette')).toEqual({ lang: 'en', name: 'Courgettes' });
+    expect(foundThrough(zucchini, 'zucchini')).toBeUndefined();
+    expect(foundThrough(zucchini, 'squash')).toBeUndefined();
+  });
+  test('the English aliases of the shipped entry go to a copy, whose own names stay', () => {
+    const en = { name: 'Garlic', aliases: ['Ail'], source: 'x' };
+    const de = { name: 'Knofi', source: 'y' };
+    const shipped = { name: 'Garlic', names: { en, de: { name: 'Knoblauch', source: 'x' } } };
+    expect(withEnglishNames({ name: 'My garlic', names: { de } }, shipped)).toEqual({
+      name: 'My garlic',
+      names: { de, en },
+    });
+    expect(withEnglishNames(plain, buttermilk)).toBe(plain);
+    expect(withEnglishNames(plain, undefined)).toBe(plain);
   });
   test('found through: the other-language name, only when the English name does not match', () => {
     expect(foundThrough(buttermilk, 'buttermilch')).toEqual({ lang: 'de', name: 'Buttermilch' });

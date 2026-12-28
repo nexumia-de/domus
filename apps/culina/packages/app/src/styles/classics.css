@@ -95,6 +95,12 @@
   margin: var(--sp-3) 0 var(--sp-1);
 }
 
+/* "optional" beside the name of a part the dish does without. */
+.part-optional {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
 /* The hand-over under the ingredients: the quiet offer, the confirmation opened in place, the
    message after it (src/screens/hand-over). */
 .handover {
@@ -143,7 +149,7 @@
   white-space: nowrap;
 }
 
-.handover-free-heading {
+.handover-group {
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-sm);
 }
@@ -535,9 +541,18 @@
 }
 
 /* The page of a dish is one reading column: its rows do not run the width of a wide window, and the
-   star stays near the name. Beside Cook's or the Notebook's list it is the column after the list. */
+   star stays near the name. Beside a list it is the column after the list. */
 .dish-card {
   max-width: var(--content-w);
+}
+
+/* The name in full, the first line of the page. */
+.dish-name {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 /* What the star is for, one quiet line under the name; and the copy button's long name on one line. */
@@ -695,4 +710,28 @@
 .timer-banner .fr-banner-action {
   color: var(--text);
   font-weight: 600;
+}
+
+/* "Save as my variation" and "My variations" (src/screens/classics/variation.ts). */
+.variation-block {
+  margin-block: var(--sp-3);
+}
+
+.variation-form {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.variation-form[hidden],
+.variation-open[hidden] {
+  display: none;
+}
+
+/* Never display: none, or a screen reader may miss the first text put into it. */
+.variation-save [role='status']:empty {
+  margin: 0;
+}
+
+.based-on {
+  margin: 0 0 var(--sp-1);
 }

@@ -1,0 +1,41 @@
+{
+  "id": "parse-reads-based-on-of-version-7",
+  "description": "A version 7 file holds a dish that says which shipped dish it is a variation of",
+  "inputs": {
+    "kind": "export_parse",
+    "file": {
+      "format": "culina-export",
+      "formatVersion": 7,
+      "dishes": [
+        {
+          "id": "u-00000000-0000-4000-8000-000000000014",
+          "name": "Grain salad (Bulgur)",
+          "basedOn": "grain-salad",
+          "slots": [
+            {
+              "role": "starch",
+              "ref": {
+                "kind": "ingredient",
+                "id": "bulgur"
+              }
+            }
+          ],
+          "version": {
+            "family": "u-00000000-0000-4000-8000-000000000014",
+            "date": "2026-12-22"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "ok": true,
+    "counts": {
+      "dishes": 1
+    },
+    "formatVersion": 7,
+    "fileVersion": 7
+  },
+  "tolerance": 0,
+  "source": "Synthetic example: the rule is structural (export version 7 lets a dish say what it is based on), no kitchen figure is involved."
+}

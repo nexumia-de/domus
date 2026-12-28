@@ -63,7 +63,9 @@ The slow-device options of `e2e/browser.mjs` apply to this script too (about 3 m
   row wraps. `e2e/reflow.mjs` walks 17 routes (including versions and
   family) at 360 px with text at 200 %, and at 320 px with text at 100 % and
   200 %, and fails on sideways scrolling (`scrollWidth > clientWidth`) or
-  clipped titles, labels and row titles.
+  clipped titles, labels and row titles, and on a word of the
+  header title or of an action bar label broken without a hyphen
+  ([#271](https://github.com/nexumia-de/domus/issues/271)).
 - **Save reason line over the focused field** ([#100](https://github.com/nexumia-de/mixtura/issues/100)):
   the reason under Save appears and goes while the user types, which shrank
   the scroll area under the focused Notes field. `shell/keep-focus-visible.ts`

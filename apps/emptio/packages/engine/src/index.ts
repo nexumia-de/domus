@@ -5,6 +5,8 @@ export { categoryPosition, homeOrder } from './home-order';
 export type { OrderEntry } from './home-order';
 export { categoryOrder } from './category';
 export type { CategoryChange } from './category';
+export { splitAmount } from './amount';
+export type { TypedEntry } from './amount';
 export { suggest } from './suggest';
 export type { SuggestEntry, Suggestion } from './suggest';
 export { STARTING_CATEGORIES, STARTING_CATEGORIES_SOURCE } from './starting-categories';

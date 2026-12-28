@@ -1,8 +1,12 @@
 # Log
 
-## 2026-12-22 (wrangler 4.176.0, pull request 204)
+## 2026-12-22 (issue 191)
 
-- **Update**: the deploy tool's row in [dependencies](dependencies.md) says 4.176.0, the version `tools/wrangler/package.json` pins; it still said 4.171.0 after the bump to 4.173.1 (pull request 184). Licence unchanged (MIT OR Apache-2.0, read from the 4.176.0 package). `wrangler@4.176.0 deploy --dry-run` reads the site's `wrangler.jsonc` (57 files) and both `tools/forward` configs; `wrangler dev` of `tools/forward/culina.jsonc` answers 301 to `https://domus.nexumia.de/culina/`. Not proved: a real deploy (it runs on `main`).
+- **Update**: ESLint also forbids the engine to import a host package (`@nexumia-de/hospes`, `@nexumia-de/gjs`), pinned by `packages/engine/test/purity.test.ts` ([development](development.md), [root log](../../../docs/log.md)).
+
+## 2026-12-22 (issue 192)
+
+- **Update** (native app, issue 192): toast, main menu, About dialog, style row and join group come from `@nexumia-de/gjs`; the app's copies are gone. The units row is the shared `choiceRow`. A toast stays 5 s, one with Undo 8 s (was 4 s and 10 s), as in the web app.
 
 ## 2026-12-17 (issue 193)
 

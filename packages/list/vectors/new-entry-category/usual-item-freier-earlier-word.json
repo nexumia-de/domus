@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "A word in \"-freier\" is passed over, the words before it are still looked at",
+  "input": {
+    "name": "Milch, laktosefreier Ersatz",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}

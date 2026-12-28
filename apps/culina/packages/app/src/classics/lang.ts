@@ -2,15 +2,10 @@
 // (strings.ts), the names of ingredients and the content of dishes and notes. Kept in localStorage
 // like the theme.
 import type { Lang } from '@culina/engine';
+import { parseLangChoice, resolveLang, type LangChoice } from '@nexumia-de/hospes';
 import { browserStore, type KeyValueStore } from '../prefs';
 
 export const LANG_KEY = 'culina.lang';
-export const LANG_CHOICES = ['device', 'en', 'de'] as const;
-export type LangChoice = (typeof LANG_CHOICES)[number];
-
-/** Anything that is not a known choice means Follow device. */
-export const parseLangChoice = (value: unknown): LangChoice =>
-  LANG_CHOICES.find((choice) => choice === value) ?? 'device';
 
 export const readLangChoice = (store: KeyValueStore | null): LangChoice => {
   try {
@@ -29,19 +24,6 @@ export const writeLangChoice = (store: KeyValueStore | null, choice: LangChoice)
   } catch {
     return false;
   }
-};
-
-/**
- * The language to show.
- *
- * @param choice - The stored choice.
- * @param device - The device's languages, most wanted first (`navigator.languages`).
- * @returns German when chosen or when the device's first language is German; otherwise English.
- */
-export const resolveLang = (choice: LangChoice, device: readonly string[]): Lang => {
-  if (choice !== 'device') return choice;
-  const first = device[0]?.toLowerCase() ?? 'en';
-  return first === 'de' || first.startsWith('de-') ? 'de' : 'en';
 };
 
 /** The language to show now. */

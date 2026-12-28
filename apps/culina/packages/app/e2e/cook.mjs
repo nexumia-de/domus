@@ -3,7 +3,7 @@
 // own dishes the engine finds complete, "Use up first" puts the dish that uses the nearest use-by
 // first and says the item, with nothing ticked the switch offers the way to tick, with no dated
 // item the order says so, the stock is one tap away and leads back, the injected clock moves the
-// days. "What uses <ingredient>" (#/cook/<id>/with, started on Cook, also by a German name) is the
+// days. "What uses <ingredient>" (#/cook/<id>/with, reached from "What I have", also by a German name) is the
 // engine's ranking of what uses it, every entry with its reason, the finder's own two choices that
 // survive a reload, an old country or meat choice that narrows nothing, the empty states with the
 // nearest. 360 px without horizontal scroll, 1000 px, no console error or foreign request, offline.
@@ -341,15 +341,11 @@ const filters = async (browser, origin) => {
 
 const start = async (browser, origin) => {
   const { context, page, problems } = await fresh(browser, origin);
-  await reopen(page, origin, 'cook');
-  await page.locator('.cook-start summary').click();
-  const fromStock = await text(page, '.cook-start .cook-picks .cook-pick');
-  check(
-    fromStock.includes('Leek') && !fromStock.includes('Garlic'),
-    `${label}: the ingredients that are there can be picked on Cook (${fromStock.join(', ')})`,
-  );
-  await layout(page, `${label} (start open)`);
-  await page.getByRole('link', { name: 'Leek', exact: true }).click();
+  // From "What I have" with the leek ticked, found by its German alias.
+  await reopen(page, origin, 'cook/have');
+  await page.getByLabel('Search an ingredient').fill('porree');
+  await page.locator('.cooking-row[data-id="cook-leek"]').click();
+  await page.getByRole('link', { name: 'What of mine uses Leek' }).click();
   await page.getByRole('heading', { level: 1, name: 'What uses Leek' }).waitFor();
   check(
     page.url().endsWith('#/cook/cook-leek/with') &&
@@ -373,29 +369,11 @@ const start = async (browser, origin) => {
     `${label}: the start is explained and can be left`,
   );
   await layout(page, `${label} (from one ingredient)`);
-  // By search, through the German name and an alias.
   await page.getByRole('link', { name: 'Show everything' }).click();
   await page.getByRole('heading', { level: 1, name: 'Today', exact: true }).waitFor();
   check(page.url().endsWith('#/cook'), `${label}: "Show everything" is Today again`);
-  await page.locator('.cook-start summary').click();
-  const search = page.getByLabel('Search your ingredients');
-  await search.fill('zwiebel');
-  const hit = page.locator('.cook-found .cook-pick');
-  await hit.first().waitFor();
-  check(
-    (await hit.allInnerTexts()).join('|').replace(/\s+/g, ' ').startsWith('Onion'),
-    `${label}: the search finds an ingredient by its German name`,
-  );
-  await search.fill('porree');
-  await hit.first().waitFor();
-  check(
-    (await hit.first().innerText()).replace(/\s+/g, ' ').includes('Leek'),
-    `${label}: the search finds an ingredient by a German alias and says what it found`,
-  );
-  await search.fill('nothing like this');
-  await page.getByText('No ingredient of yours has that name.').waitFor();
-  await search.fill('Joghurt');
-  await hit.first().click();
+  const yoghurt = data.ingredients.find((i) => i.name === 'Yoghurt');
+  await reopen(page, origin, `cook/${yoghurt.id}/with`);
   await page.getByRole('heading', { level: 1, name: 'What uses Yoghurt' }).waitFor();
   check(
     (await page.locator('.cook-list').count()) > 0 !==

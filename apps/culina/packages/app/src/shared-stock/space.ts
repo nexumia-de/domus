@@ -17,7 +17,7 @@ import {
   type SyncStatus,
 } from '@nexumia-de/hospes';
 import type { ComponentRef } from '@culina/engine';
-import { LIST } from '@nexumia-de/list';
+import { CATEGORIES, LIST } from '@nexumia-de/list';
 import { returning } from '../stock/gone-staples';
 import { readSpaceChoice, writeSpaceChoice, type KeyValueStore } from '../prefs';
 import type { Store as OwnStore } from '../store';
@@ -34,6 +34,11 @@ export interface StockSpaceState {
   records: readonly SyncRecord[];
   /** The records of the collection `list` of the used space: what a staple that is gone waits on. */
   list: readonly SyncRecord[];
+  /**
+   * The records of the collection `list-categories` of the used space, which Emptio writes: the
+   * household's own words, by which a hand-over finds a category. Culina only reads them.
+   */
+  categories: readonly SyncRecord[];
 }
 
 export interface StockSpaceOptions {
@@ -66,8 +71,11 @@ export interface ChangeTarget {
   spaceId?: string;
 }
 
-/** The collections Culina keeps in step: its stock, and the list it hands lines to. */
-export const SYNCED: readonly string[] = [STOCK, LIST];
+/**
+ * The collections Culina keeps in step: its stock, the list it hands lines to, and the
+ * household's words for the categories of that list.
+ */
+export const SYNCED: readonly string[] = [STOCK, LIST, CATEGORIES];
 
 export interface StockSpace {
   state(): StockSpaceState;
@@ -101,7 +109,13 @@ export interface StockSpace {
 export function createStockSpace(options: StockSpaceOptions): StockSpace {
   const { shared, now, prefs, names } = options;
   const statusListeners = new Set<() => void>();
-  let current: StockSpaceState = { phase: 'loading', spaces: [], records: [], list: [] };
+  let current: StockSpaceState = {
+    phase: 'loading',
+    spaces: [],
+    records: [],
+    list: [],
+    categories: [],
+  };
   let stopped = false;
   let reads = 0;
   let bringing = false;
@@ -135,7 +149,8 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
       [...bySpace].map(([id, records]) => [id, options.shownCount(records)] as const),
     );
     const space = pickSpace(spaces, readSpaceChoice(prefs), counts);
-    if (space === undefined) return { phase: 'ready', spaces, records: [], list: [] };
+    if (space === undefined)
+      return { phase: 'ready', spaces, records: [], list: [], categories: [] };
     // The old items move once, into the space that is used; a failure tries again next start.
     if (move === undefined && options.legacy) {
       move = await moveLegacyStock({ ...options.legacy, shared, spaceId: space.id, now });
@@ -144,7 +159,15 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
       }
     }
     const list = (await shared.readCollection(space.id, LIST)).records;
-    return { phase: 'ready', spaces, space, records: bySpace.get(space.id) ?? [], list };
+    const categories = (await shared.readCollection(space.id, CATEGORIES)).records;
+    return {
+      phase: 'ready',
+      spaces,
+      space,
+      records: bySpace.get(space.id) ?? [],
+      list,
+      categories,
+    };
   }
 
   async function load(): Promise<void> {
@@ -155,7 +178,7 @@ export function createStockSpace(options: StockSpaceOptions): StockSpace {
       next = await read();
     } catch {
       // No IndexedDB for the shared database (a private window): the stock screen says so.
-      next = { phase: 'failed', spaces: [], records: [], list: [] };
+      next = { phase: 'failed', spaces: [], records: [], list: [], categories: [] };
     }
     if (stopped || mine !== reads) return;
     current = next;

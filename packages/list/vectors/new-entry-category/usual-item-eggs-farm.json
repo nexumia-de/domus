@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "\"Hofeier\" are eggs, also at the end of a longer word",
+  "input": {
+    "name": "Bauernhofeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "dairy"
+  }
+}

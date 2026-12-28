@@ -7,7 +7,7 @@ import { ALCOHOL_THRESHOLDS, isA, type AlcoholThresholds } from '@mixtura/engine
 import type { Availability } from '../../stock/derived';
 import { alcoholOf } from './alcohol';
 import type { BrowseModel, Drink } from './model';
-import { normalise } from './normalise';
+import { searchWords } from './search';
 import { bandOf, inBand } from './strength';
 import { RATINGS, type Rating } from '../../ratings/source';
 
@@ -21,7 +21,7 @@ export interface Filters {
   makeable?: string;
   /** `none` or `low`: the alcohol class of the engine under the thresholds of Settings. */
   alcohol?: string;
-  /** `draft`, `on-menu` or `retired`: the status the user set; retired drinks show only under this filter. */
+  /** `draft`, `on-menu` or `retired`: the status the user set, which no built-in drink has; retired drinks show only under this filter. */
   status?: string;
   /** A rating of this device's person, `unrated`, or `together` (docs/ratings.md#filter). */
   rating?: string;
@@ -98,8 +98,7 @@ export function activeFilters(filters: Filters): FilterKey[] {
 
 /** Search words are all required, each as a substring of the drink's search text. */
 export function matchesSearch(drink: Drink, q: string): boolean {
-  const words = normalise(q).split(' ').filter(Boolean);
-  return words.every((word) => drink.search.includes(word));
+  return searchWords(q).every((word) => drink.search.includes(word));
 }
 
 export function matchesFilters(
@@ -132,6 +131,16 @@ export function matchesFilters(
     if (!band || abv === undefined || !inBand(band, abv)) return false;
   }
   return true;
+}
+
+/** The statuses some drink has, with their number of drinks; empty while the user gave none. */
+export function statusCounts(
+  model: BrowseModel,
+): { id: (typeof STATUS_VALUES)[number]; count: number }[] {
+  return STATUS_VALUES.map((id) => ({
+    id,
+    count: model.allDrinks.filter((d) => d.spec.status === id).length,
+  })).filter(({ count }) => count > 0);
 }
 
 /** The drinks a list starts from: retired ones are in it only when the status filter asks for them. */

@@ -1,7 +1,7 @@
 // Why an entry is on the list, in words: typed on a day (list/day.ts), from a recipe of another app (by that
 // app's visible name, not its id), or a staple. The web entry screen and the native entry page say
 // it the same way.
-import type { Origin } from '@nexumia-de/list';
+import type { Entry, Origin } from '@nexumia-de/list';
 import type { Strings } from '../strings';
 
 /** The visible names of the apps that put recipes on the list; an unknown id is shown as it is. */
@@ -28,3 +28,14 @@ export const originText = (
     : origin.kind === 'recipe'
       ? t.entry.recipe(appName(origin.app), origin.title)
       : t.entry.staple;
+
+/** Why an entry is on the list and when it was bought, as one line. */
+export const whyText = (
+  entry: Pick<Entry, 'origins' | 'addedAt' | 'bought'>,
+  t: Pick<Strings, 'entry'>,
+  when: (at: string) => string | undefined,
+): string =>
+  [
+    ...entry.origins.map((origin) => originText(origin, entry.addedAt, t, when)),
+    ...(entry.bought === undefined ? [] : [t.entry.boughtOn(when(entry.bought.at))]),
+  ].join(' · ');

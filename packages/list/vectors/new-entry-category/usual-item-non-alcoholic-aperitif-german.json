@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "An aperitif without alcohol is a drink; \"Alkoholfreier\" ends like \"Eier\" and is none",
+  "input": {
+    "name": "Alkoholfreier Aperitif",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "drinks"
+  }
+}

@@ -1,6 +1,9 @@
 // Fixed texts of the stock panel on the spec screen (#82). Neutral words; a
 // state is always a word and a shape, never a colour alone.
-export const stockStrings = {
+import { stockStringsDe } from '../../de/strings-stock';
+import { inLang } from '../../lang';
+
+export const stockStringsEn = {
   title: 'Stock',
   tagMakeable: 'Can make',
   tagSubstitute: 'With substitute',
@@ -23,3 +26,5 @@ export const stockStrings = {
   buyNextAria: (name: string) => `Open ${name} in Buy Next`,
   readOnly: 'Stock cannot be changed because the data could not be opened.',
 };
+
+export const stockStrings = inLang(stockStringsEn, stockStringsDe);

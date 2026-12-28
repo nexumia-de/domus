@@ -7,8 +7,10 @@ import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
 import type { SpaceView, Store } from '@nexumia-de/hospes';
 import { STORAGE_KINDS, createFromForm, type CreateDeps, type CreateForm } from './create';
+import { fieldMessage } from './field-message';
 import { editOnTap } from './rows';
 import type { SharedTexts } from './texts';
+import { dialogToasts } from './toasts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -34,6 +36,11 @@ export interface SpacesGroupOptions {
   dialog: any;
   /** A toast in the main window, for what is said after the dialog closed. */
   toast: (text: string) => void;
+  /**
+   * Takes the main window's toast away (`Toasts.clear`): an Undo offered in the space shown before
+   * would work on the one chosen now (issue 236).
+   */
+  clearToast: () => void;
   /** The app's CSS class for a control a finger taps (at least 44 px). */
   targetClass: string;
 }
@@ -75,7 +82,7 @@ function leave(o: SpacesGroupOptions, space: SpaceView): void {
           // The app reads its spaces again; with none left it makes a new one on this device.
           o.host.wake();
         },
-        () => dialog.add_toast(new Adw.Toast({ title: t.failure.write })),
+        () => dialogToasts(dialog).say(t.failure.write),
       );
     },
   );
@@ -92,7 +99,9 @@ function createPage(o: SpacesGroupOptions): any {
     title: c.storage,
     model: Gtk.StringList.new(STORAGE_KINDS.map((k) => c.kinds[k])),
   });
+  const atName = fieldMessage(name);
   const first = new Adw.PreferencesGroup();
+  first.add(atName.line);
   first.add(name);
   first.add(kind);
   page.add(first);
@@ -100,8 +109,9 @@ function createPage(o: SpacesGroupOptions): any {
   const repository = editOnTap(new Adw.EntryRow({ title: c.repository }));
   const token = editOnTap(new Adw.PasswordEntryRow({ title: c.token }));
   const github = new Adw.PreferencesGroup({ description: c.tokenHint });
-  github.add(repository);
-  github.add(token);
+  const atRepository = fieldMessage(repository);
+  const atToken = fieldMessage(token);
+  for (const row of [atRepository.line, repository, atToken.line, token]) github.add(row);
   page.add(github);
 
   const address = editOnTap(
@@ -110,6 +120,8 @@ function createPage(o: SpacesGroupOptions): any {
   const user = editOnTap(new Adw.EntryRow({ title: c.user }));
   const password = editOnTap(new Adw.PasswordEntryRow({ title: c.password }));
   const webdav = new Adw.PreferencesGroup({ description: c.webdavHint, visible: false });
+  const atAddress = fieldMessage(address);
+  webdav.add(atAddress.line);
   webdav.add(address);
   webdav.add(user);
   webdav.add(password);
@@ -143,9 +155,20 @@ function createPage(o: SpacesGroupOptions): any {
     user: user.get_text(),
     password: password.get_text(),
   });
-  const say = (text: string): void => dialog.add_toast(new Adw.Toast({ title: text }));
+  const { say, dismiss } = dialogToasts(dialog);
+  navigation.connect('hidden', dismiss);
+  /** The field each error is about. */
+  const at = {
+    name: atName,
+    repository: atRepository,
+    token: atToken,
+    address: atAddress,
+    readonly: atToken,
+  };
 
   const run = (publicAllowed: boolean): void => {
+    dismiss();
+    for (const field of Object.values(at)) field.clear();
     button.set_sensitive(false);
     button.set_label(c.creating);
     void createFromForm(form(), o.setup, { publicAllowed })
@@ -175,7 +198,8 @@ function createPage(o: SpacesGroupOptions): any {
           const failures: Record<string, string> = t.status.failures;
           return say(c.errors.failed(failures[done.failure] ?? t.status.failures.other));
         }
-        say(c.errors[done.error]);
+        // The answer can come after the page was left or the other storage was chosen.
+        if (!at[done.error].say(c.errors[done.error])) say(c.errors[done.error]);
       })
       .catch(() => {
         button.set_sensitive(true);
@@ -204,7 +228,10 @@ export function spacesGroup(o: SpacesGroupOptions): any {
     if (first === null) first = choose;
     else choose.set_group(first);
     choose.connect('toggled', () => {
-      if (choose.get_active() && space.id !== host.state().space?.id) void host.choose(space.id);
+      if (!choose.get_active() || space.id === host.state().space?.id) return;
+      // Here and not in `choose`: joining and creating say so in a toast first and choose after.
+      o.clearToast();
+      void host.choose(space.id);
     });
     line.add_prefix(choose);
     line.set_activatable_widget(choose);

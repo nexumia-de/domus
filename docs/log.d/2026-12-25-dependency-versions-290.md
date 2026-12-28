@@ -1,0 +1,2 @@
+- **Update** ([issue 290](https://github.com/nexumia-de/domus/issues/290)): the `dependencies.md` of every part and [development](../development.md) no longer repeat versions; they link to the `package.json` or workflow that pins them, which the update pull requests keep current.
+- **Decided by the agent**: versions stay where they date a finding (the version a licence was read from, a measurement); those do not go stale.

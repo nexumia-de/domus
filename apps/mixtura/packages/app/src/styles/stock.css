@@ -151,9 +151,28 @@
   white-space: normal;
 }
 
-.buy-have {
+.buy-actions {
+  display: flex;
   flex: none;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
   align-self: center;
+}
+
+/* On a phone the two buttons stand under the text, in line with it. */
+@media (max-width: 839px) {
+  .buy-row {
+    flex-wrap: wrap;
+  }
+
+  .buy-main {
+    flex-basis: calc(100% - 28px - var(--sp-2));
+  }
+
+  .buy-actions {
+    flex: 1 1 100%;
+    padding-inline-start: calc(28px + var(--sp-2));
+  }
 }
 
 .buy-mode {

@@ -3,7 +3,7 @@
     "source": "Mixtura",
     "holder": "Mixtura contributors",
     "licence": "AGPL-3.0-or-later",
-    "notice": "Non-alcoholic ingredient classes and nominal example drinks: written for Drink Builder from docs/non-alcoholic.md, AGPL-3.0-or-later. Every ABV, sugar, acid and shelf-life value carries its evidence status; values without a source stay absent."
+    "notice": "Non-alcoholic ingredient classes and nominal example drinks: written for Drink Builder, AGPL-3.0-or-later. Every ABV, sugar, acid and shelf-life value carries its evidence status; values without a source stay absent."
   },
   "specs": [
     {

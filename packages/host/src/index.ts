@@ -9,6 +9,9 @@ export {
 } from './webdav-connection';
 export { fileUrl, folderUrls, pathSegments } from './webdav-url';
 
+// The language an app shows (docs/frame.md).
+export { LANG_CHOICES, parseLangChoice, resolveLang, type Lang, type LangChoice } from './lang';
+
 // The GitHub storage and the registry of storage types (docs/github.md).
 export { createGithubAdapter, type GithubOptions } from './github';
 export {
@@ -126,6 +129,7 @@ export {
   type GithubVerdict,
 } from './space-setup';
 export { ago, statusText, type AgoWords, type StatusWords } from './status-text';
+export { TOAST_MS } from './toast-time';
 
 // Report a problem from the app as a GitHub issue (docs/feedback.md).
 export * from './feedback/index';

@@ -1,23 +1,10 @@
-/* Cook (docs/decisions/cook-screen.md): the one list's switch and order, the way to the stock,
+/* Today and Dishes (docs/decisions/useful-first.md): the one list's switch and order, the way to the stock,
    and the finder from one ingredient with its filters and entries. */
-.cook-title-row {
+.cook-more-row {
   display: flex;
-  align-items: stretch;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   margin-bottom: var(--sp-3);
-}
-
-.cook-title-row .cooking-entry {
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-  padding-inline: var(--sp-3);
-}
-
-.cook-title-row .cook-stock-link {
-  flex: 0 1 auto;
-  max-width: 7rem;
-  padding-inline: var(--sp-3);
 }
 
 .cook-list-choices {
@@ -44,22 +31,9 @@
   margin-top: var(--sp-3);
 }
 
-.cook-start {
-  margin-bottom: var(--sp-3);
-}
-
-.cook-start-heading,
 .cook-nearest-heading {
   margin: var(--sp-3) 0 var(--sp-2);
   font-size: var(--fs-md);
-}
-
-.cook-picks {
-  margin-bottom: var(--sp-3);
-}
-
-.cook-pick {
-  justify-content: space-between;
 }
 
 .cook-head {
@@ -120,7 +94,7 @@
   flex: 1 1 auto;
 }
 
-/* Today's ideas: three rows, each with what kind of idea it is, the dish and why. */
+/* Today's ideas (docs/behaviour.md): the section, its heading and the smaller rows. */
 .cook-ideas {
   margin-bottom: var(--sp-4);
 }
@@ -134,11 +108,6 @@
   margin: 0 0 var(--sp-2);
 }
 
-.idea-kind {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
 .idea-row .entry-name {
   overflow-wrap: anywhere;
 }
@@ -147,7 +116,8 @@
   margin-top: var(--sp-2);
 }
 
-/* "Cooking now": the way in from Cook, the pan with its chips, and the ranked list. */
+/* "What I have" and "Cooking now": the way in from Today, the ticked foods as chips, the foods
+   offered at the start, and the ranked list. */
 .cooking-entry {
   display: flex;
   flex-direction: column;
@@ -171,6 +141,7 @@
 }
 
 .cooking-pan-heading,
+.cooking-starters-heading,
 .cooking-list-heading {
   margin: 0 0 var(--sp-2);
   font-size: var(--fs-md);
@@ -197,6 +168,7 @@
 }
 
 .cooking-chip,
+.cooking-starter,
 .filter-chip {
   display: inline-flex;
   align-items: center;
@@ -219,6 +191,14 @@
   display: none;
 }
 
+.cooking-starters {
+  margin: var(--sp-3) 0;
+}
+
+.cooking-mine-with {
+  margin-bottom: var(--sp-4);
+}
+
 .cooking-results {
   margin-top: var(--sp-3);
 }
@@ -231,6 +211,16 @@
   font-size: var(--fs-md);
   text-align: start;
   cursor: pointer;
+  /* "Show more" brings the row into view: clear of the header and of the navigation at the bottom. */
+  scroll-margin-block: calc(var(--header-h) + var(--sp-3))
+    calc(var(--nav-real-h, var(--nav-h)) + var(--sp-3));
+}
+
+/* The navigation is a rail at the side. */
+@media (min-width: 720px) {
+  .cooking-row {
+    scroll-margin-bottom: var(--sp-3);
+  }
 }
 
 .cooking-band {
@@ -240,6 +230,15 @@
 .cooking-nodata-heading {
   margin: var(--sp-4) 0 var(--sp-1);
   font-size: var(--fs-md);
+}
+
+.cooking-one-list {
+  margin-bottom: var(--sp-2);
+}
+
+/* A group by role (issue 210): the fold's line is the heading of its rows. */
+.cooking-group {
+  margin-bottom: var(--sp-3);
 }
 
 .cooking-more {

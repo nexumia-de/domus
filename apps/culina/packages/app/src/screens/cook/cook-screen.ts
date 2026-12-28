@@ -1,9 +1,9 @@
-// "What uses <ingredient>", #/cook/<id>/with: started from one ingredient on Cook (./start.ts), the
+// "What uses <ingredient>", #/cook/<id>/with: from the one ticked ingredient of "What I have"
+// (./cooking-now.ts), the
 // finder's list of the own components and dishes that use it or something it can stand in for, in
 // the engine's one ranking, each entry with its reason, and the finder's own two choices, role and
-// how much may lack (`culina.cook`). The dish filter of Cook's list does not narrow it. The rest of
-// the former finder screen went with docs/decisions/cook-screen.md: Cook is the one list
-// (./cook-list.ts). No arithmetic here: statuses and numbers are the engine's.
+// how much may lack (`culina.cook`). The filter of Dishes does not narrow it. The rest of the
+// former finder screen went with docs/decisions/cook-screen.md. No arithmetic here: statuses and numbers are the engine's.
 import { loadNames } from '../../classics/names';
 import { dishEntriesByKey } from '../../browse/entries';
 import { shippedNow } from '../../cook/entries';
@@ -67,7 +67,10 @@ export const cookScreen = (ingredientId?: string): HTMLElement => {
   const today = cookToday();
   const chosen =
     ingredientId === undefined ? undefined : source.ingredients.find((i) => i.id === ingredientId);
-  pageHead({ title: chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)) });
+  pageHead({
+    title: chosen === undefined ? t.title : t.withHeading(ingredientName(chosen)),
+    back: { label: strings.cooking.backToHave, href: hashFor('cook', undefined, 'have') },
+  });
   const problem = storeProblem();
   if (problem !== undefined) {
     section.append(el('p', 'note-quiet', storeText(problem)));

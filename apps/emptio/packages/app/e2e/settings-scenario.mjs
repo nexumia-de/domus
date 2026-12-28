@@ -28,6 +28,14 @@ export async function screensStage(run, { page }) {
         await page.waitForSelector('.category-rename');
       },
     ],
+    [
+      'words',
+      '#/words',
+      async () => {
+        await page.waitForSelector('.word');
+        await page.locator('.built-in summary').first().click();
+      },
+    ],
     ['settings', '#/settings', async () => page.waitForSelector('.choice')],
   ];
   for (const [name, hash, prepare] of screens) {

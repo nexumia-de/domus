@@ -2,6 +2,7 @@
 // the name in place, an own one can be removed, and a new one added.
 import Adw from 'gi://Adw?version=1';
 import Gtk from 'gi://Gtk?version=4.0';
+import { TOAST_ROOM } from '@nexumia-de/gjs';
 import {
   addCategory,
   categoriesOf,
@@ -12,6 +13,7 @@ import {
 } from '@emptio/app/core';
 import type { Page, Ui } from './context';
 import { editInPlace, keepScroll } from './edit-in-place';
+import { wordsPage } from './words-page';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export function categoriesPage(ui: Ui): Page {
@@ -26,6 +28,7 @@ export function categoriesPage(ui: Ui): Page {
     margin_bottom: 24,
     margin_start: 12,
     margin_end: 12,
+    css_classes: [TOAST_ROOM],
   });
   view.set_content(
     new Gtk.ScrolledWindow({
@@ -155,14 +158,25 @@ export function categoriesPage(ui: Ui): Page {
     for (let child = body.get_first_child(); child !== null; child = body.get_first_child()) {
       body.remove(child);
     }
+    // First, because the list below is longer than a phone's screen (issue 163).
+    const words = new Adw.ActionRow({
+      title: n.words.title,
+      subtitle: n.words.subtitle,
+      activatable: true,
+    });
+    words.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic' }));
+    words.connect('activated', () => ui.push(wordsPage(ui)));
+    const recognised = new Adw.PreferencesGroup();
+    recognised.add(words);
+    body.append(recognised);
     const group = new Adw.PreferencesGroup({ description: t.categories.intro });
     for (const category of categories) group.add(row(category));
     body.append(group);
 
-    const fresh = new Adw.ButtonRow({
-      title: n.categories.add,
-      start_icon_name: 'list-add-symbolic',
-    });
+    // No `Adw.ButtonRow`: it came with libadwaita 1.6, and on 1.5, which the app supports, the
+    // whole page did not open (issue 202).
+    const fresh = new Adw.ActionRow({ title: n.categories.add, activatable: true });
+    fresh.add_prefix(new Gtk.Image({ icon_name: 'list-add-symbolic' }));
     fresh.connect('activated', () => {
       const field = new Adw.EntryRow({ title: t.categories.addLabel, show_apply_button: true });
       editInPlace(

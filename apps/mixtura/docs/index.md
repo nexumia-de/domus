@@ -6,7 +6,8 @@ okf_version: '0.2'
 
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF v0.2) bundle. One file per concept, YAML frontmatter, plain markdown
-links. Change history is in [log.md](log.md).
+links. Change history is in [log.md](log.md), from 2026-12-23 on in `log.d/`, one
+file per change.
 
 # Plan
 
@@ -45,7 +46,7 @@ links. Change history is in [log.md](log.md).
 - [Hosting](decisions/hosting.md) - Proposed on the owner's direction: Cloudflare Workers static assets at mixtura.nexumia.de instead of GitHub Pages; real headers, correct caching, a preview per pull request.
 - [PWA with own local data](decisions/pwa-own-data.md) - One web build installed on Android and Linux; data stays on the device, seeded from open data, no server.
 - [Six roots with optional slots](decisions/six-roots-optional-slots.md) - Accepted 2026-11-18: the six roots of Cocktail Codex stay, what the book files as variation becomes optional slots with bands chosen here, no seventh root; the Sidecar takes the book's ratio; supersedes the Collins root proposal (#114).
-- [Where the shared model lives](decisions/shared-model.md) - Accepted 2026-11-18: the repository nexumia-de/materia with an npm package consumed by git tag and built by `prepare`; no unit system in its first version; phosh-toolkit, monorepo, GitHub Packages, npmjs and submodules weighed.
+- [Where the shared model lives](decisions/shared-model.md) - Accepted 2026-11-18: the repository nexumia-de/materia with an npm package consumed by git tag (since 2026-11-19 from this repository, without tags) and built by `prepare`; no unit system in its first version; phosh-toolkit, monorepo, GitHub Packages, npmjs and submodules weighed.
 - [Stock sync](decisions/stock-sync.md) - Replaced on 2026-11-20 by "Stock in spaces" for everything about places, storages, passphrases, invites and the sync file; kept as history: stock per place, synced to WebDAV storage the user configured, encrypted per place in the browser, joined by invite link or QR code.
 - [Stock in spaces](decisions/stock-in-spaces.md) - Decided 2026-11-20: stock is the collection `stock` of a space in the database all apps share, synced by the host package; Mixtura has no places, storages, passphrases, invites or sync screens of its own; a device without sync keeps its stock in a space on this device only; the export file holds no stock; what is lost and what is not verified.
 
@@ -69,13 +70,13 @@ links. Change history is in [log.md](log.md).
 - [Screens: own specs](screens-specs.md) - Spec editor, ingredient picker, prepared ingredients, save with note, versions and diff, riffs and family; "As built" sections say what #25, #26 and #27 do.
 - [Screens: stock and settings](screens-stock-settings.md) - Stock, Buy Next, the Spaces sheet (which spaces count, where new entries go, the sync status of each, the link to the Household app), settings with the Household row, export and import, About; the sections "As built" say what #30, #33 and #101 do.
 - [Design](design.md) - Layout rules, colour tokens with computed contrast and the proposed accent, type scale, how balance is drawn, copy rules, open questions and the review checklist.
-- [UI strings](ui-strings.md) - Every fixed text of the app, including empty, error and offline states and the sync status words of a space.
+- [UI strings](ui-strings.md) - Every fixed text of the app in English, including empty, error and offline states and the sync status words of a space; how the German set is made and its words.
 
 # Development
 
 - [Accessibility pass](accessibility.md) - The browser checks on every screen at both sizes in light and dark (names, focus, order, headings, landmarks, fields, targets, contrast, reduced motion, 200 % zoom), what they found and fixed, the open findings.
 - [Screenshots](screenshots.md) - The current screens at 360x720 and 1200x800 in light and dark, how to regenerate them, and the mock-up pictures kept apart.
 - [Development](development.md) - Setup, commands, layout, the app shell and how to add a screen, service worker and update flow, e2e test, the engine's purity rule, the CI jobs and the hosts the research needed.
-- [Deployment](deployment.md) - Where the app is hosted (Cloudflare Workers static assets at mixtura.nexumia.de; live since 2026-11-18; the only host), the `_headers` file and the caching of each file, the deploy job with and without secrets, the owner's one-time steps with the exact token permission, what was verified.
+- [Deployment](deployment.md) - Where the app is hosted (Cloudflare Workers static assets, at domus.nexumia.de/mixtura/ with the other apps; the only host), the `_headers` file and the caching of each file, the deploy job with and without secrets, the owner's one-time steps with the exact token permission, what was verified.
 - [Install](install.md) - Public address, how to install on Android, Linux desktop and a Phosh phone (browser support from MDN, device steps marked as unchecked), updates, offline use, where the data lives, removal (mixtura.nexumia.de).
-- [Dependencies](dependencies.md) - Every dependency with exact version, licence and use.
+- [Dependencies](dependencies.md) - Every dependency with licence and use, and where its version is pinned.

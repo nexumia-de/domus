@@ -902,6 +902,27 @@ line's own, never to top up a short amount.
   percent line of a made sub-component, has no `need` and cannot be short.
   An always-there item covers a line the other items cannot, without an
   amount flag.
+- **Each line is judged against the whole stock**, not against what the
+  lines before it leave: butter 50 g and 80 g with 100 g in stock are both
+  `have`. Why: the finder answers whether the food is there, and the daily
+  flow keeps no amounts; sharing the stock out would need an order of the
+  lines the recipe does not give. What reads the report must not take the
+  same stock off twice: `foodNeeds` (`src/makeable/food-need.ts`) adds the
+  needs of the lacking lines of one food in one unit and counts each stock
+  item once (issue 331), by the line's `holds`: per item that fits, what it
+  is and what it holds in the line's unit. An item two foods could use
+  (salted butter for butter and for salted butter) is taken off **one food
+  only**, first the food the item is itself, then the first in the order of
+  the lines (issue 336): butter 50 g and salted butter 80 g with 20 g of
+  salted butter in stock lack 50 g and 60 g. Once a line is `short`, the
+  need of a required `have` or `have-by-substitution` line that takes from
+  the same item counts too, with the food the item went to, also in the
+  `parts` of a component that is made (issue 334): butter 10 g and 80 g with
+  20 g in stock need 90 g, and so does the salted butter when only the 80 g
+  are salted. Such a line uses up first what no short line wants.
+  `lackingItems` (the hand-over to the shopping list) and `lackingFoods` (the
+  rows) both read it. Not covered: lines in different units, which are each
+  asked less the whole stock within one food, and not added to each other.
 - **Nested components.** A line that refers to a component is satisfied
   either by a stock item that is that prepared component (`source:
 'stock'`) or, when there is none, by making it from its own lines
@@ -913,7 +934,13 @@ line's own, never to top up a short amount.
 - **Optional lines** never count as lacking and add no role.
 
 **Partial matches.** `options.maxMissing` (default 0) is the number of
-required lines that may be `missing` or `short`. A candidate is listed when
+foods that may lack: the ingredients and components whose required lines are
+`missing` or `short`, each counted once however many lines name it
+(`lackingFoods`, issue 302: breadcrumbs in a meat loaf and as its coating are
+one thing to get). `lacking` is that number, and the app names the same list;
+a `short` food has the need and the stock of all its lines in that unit
+together (`foodNeed`, above); a component that cannot be made is named itself,
+without its lines. A candidate is listed when
 it lacks at most that many and at least one required line is there;
 `complete` means none lacking, `have-amount-unknown` counts as there.
 
@@ -1010,7 +1037,7 @@ classic it calls `deriveClassic` (portions default 2, `lang` default `en`),
 writes the dish out as slots (every classic component is expanded into its
 own lines, so the finder names the ingredient that lacks, not the component;
 a line takes the role of the slot that names its component; the line's state
-is not asked) and hands the dish to `makeable`. Only the components a slot
+is not asked) and hands the dish to `makeable`'s rule for dishes (`dishCandidates`). Only the components a slot
 reaches count: the alternatives of a base are neither lacking nor named in
 `notInCatalogue` (`test/classics-base.test.ts`). The input is `makeable`'s
 (`ingredients`, `stock`, `today`, `facts`, `substitutes`, `options`) with
@@ -1040,6 +1067,14 @@ listed, as for an own dish.
 - A line without an amount is only asked for by presence; an amount in a unit
   the stock cannot be converted to is `have-amount-unknown`, as for any dish.
 - A component that names itself is expanded once.
+
+`classicsFinder(input)` is the same question for classics asked a few at a
+time ("What it can become" works in steps): it takes the input without
+`classics` and returns a function from classics to the result of
+`classicsMakeable`. The ingredient tree and the stock are read once, on the
+first classic, which takes far longer than judging one; `classicsMakeable` is
+one call of it (`test/classics-finder.test.ts`: the same answers and errors, and
+the tree read as often for four classics as for one).
 
 Vectors: `packages/engine/vectors/classics-makeable/`, kind
 `classics_makeable` ([vector format](vectors.md#kind-of-the-classics-in-the-finder)),

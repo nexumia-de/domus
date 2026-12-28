@@ -1,0 +1,11 @@
+{
+  "kind": "new-entry-category",
+  "title": "A party in the yard (\"Hoffeier\", two f) is no eggs",
+  "input": {
+    "name": "Hoffeier",
+    "earlier": []
+  },
+  "expected": {
+    "categoryId": "other"
+  }
+}

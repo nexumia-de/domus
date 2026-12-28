@@ -104,9 +104,9 @@ apps together.
 One Cloudflare Worker with static assets, `domus` (`wrangler.jsonc` at
 the root, `not_found_handling: "none"`, custom domain
 `domus.nexumia.de`). The CI job `site-deploy` runs on `main` after
-`site-check`, `mixtura-check` and `culina-check`: it builds the site,
+`site-check` and the check jobs of the four apps: it builds the site,
 deploys with the wrangler version pinned in `tools/wrangler/package.json`
-and then asks the address for `/`, `/mixtura/` and `/culina/`. Without
+and then asks the address for `/`, `/mixtura/`, `/culina/` and `/emptio/`. Without
 the secrets it says so and stays green.
 
 ### The earlier addresses

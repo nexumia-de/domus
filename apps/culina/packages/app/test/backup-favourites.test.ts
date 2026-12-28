@@ -56,7 +56,7 @@ describe('the favourites in the backup', () => {
     await setFavourite('shipped', SHIPPED, true);
     const text = await exportText();
     expect(JSON.parse(text)).toMatchObject({
-      formatVersion: 6,
+      formatVersion: 7,
       favourites: expect.arrayContaining([
         { id: `favourite-own-${DISH}`, origin: 'own', dish: DISH },
         { id: `favourite-shipped-${SHIPPED}`, origin: 'shipped', dish: SHIPPED },

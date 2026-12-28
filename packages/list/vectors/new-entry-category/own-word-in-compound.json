@@ -1,0 +1,17 @@
+{
+  "kind": "new-entry-category",
+  "title": "The household's word is found inside a compound and beside other words, like a usual item",
+  "input": {
+    "name": "Bio-Räuchertofu 200 g",
+    "earlier": [],
+    "words": [
+      {
+        "categoryId": "produce",
+        "words": ["Tofu"]
+      }
+    ]
+  },
+  "expected": {
+    "categoryId": "produce"
+  }
+}

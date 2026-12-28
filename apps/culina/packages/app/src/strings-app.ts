@@ -8,6 +8,7 @@ import { cooktoolsStrings } from './strings-cooktools';
 import { stockStrings } from './strings-stock';
 import { tasteStrings } from './strings-taste';
 import { handOverStrings } from './strings-handover';
+import { unitNamesEn } from './shared/unit-names';
 
 export const appStrings = {
   appName: "Cook's Workbench",
@@ -33,8 +34,9 @@ export const appStrings = {
       guidanceSummary: 'What belongs here',
       guidance: 'Parts you make once and use in many dishes, with their yield.',
     },
+    // The tab of Mine; "Dishes" is the destination with the one list.
     dishes: {
-      title: 'Dishes',
+      title: 'My dishes',
       empty: 'No dish has that name.',
       guidanceSummary: 'What belongs here',
       guidance: 'A dish is a set of components and parts, with tasting notes on each version.',
@@ -74,12 +76,11 @@ export const appStrings = {
     starch: 'a starch',
   },
   notebook: {
-    sectionsLabel: 'Parts of the Notebook',
+    sectionsLabel: 'Parts of Mine',
     backToMine: 'Back to Mine',
-    /** The tab of the notebook's own dishes; "Dishes" is the navigation entry of the one list. */
-    tabDishes: 'My dishes',
     searchLabel: 'Search by name',
-    /** The two groups of a Notebook list (Components, Dishes): the user's own, then the shipped ones. */
+    /** The groups of the lists of Mine: the favourites (My dishes), the own, the shipped ones (Components). */
+    groupFavourites: 'Favourites',
     groupOwn: 'In my notebook',
     groupShipped: 'Shipped with the app',
     toTaste: 'to taste',
@@ -219,6 +220,10 @@ export const appStrings = {
     verdictNoteLabel: 'A line about it (optional)',
     verdictSkip: 'Skip',
     verdictSaved: 'Kept.',
+    // Given on the dish page: the toast with Undo; the first when the dish was marked for today with it.
+    verdictKeptToday: 'Kept, and marked as cooked today.',
+    verdictKept: 'Verdict kept.',
+    verdictUndone: 'Undone.',
     verdictLast: (label: string, note?: string): string =>
       note === undefined ? `Last time: ${label}` : `Last time: ${label} – ${note}`,
     lastNote: (note: string): string => `Last time: ${note}`,
@@ -431,7 +436,7 @@ export const appStrings = {
   },
   empty: {
     components: 'Nothing here yet. Write your first component, or start from a ratio.',
-    dishes: 'Nothing of yours yet. Write a dish, or keep one from Cook to change it.',
+    dishes: 'Nothing of yours yet. Write a dish, or keep one from Dishes to change it.',
     addExamples: 'Add example data',
     examplesHint: 'Example records, marked as examples; edit or delete them like your own.',
   },
@@ -1032,15 +1037,15 @@ export const appStrings = {
     count: (n: number): string => (n === 1 ? '1 dish' : `${n} dishes`),
     /** Where a row's dish comes from, said when the list holds both. */
     rowOrigin: { own: 'My dish', shipped: 'Shipped' },
-    /** Cook's one list of every dish under the one filter (docs/decisions/cook-screen.md). */
+    /** Dishes: the one list of every dish under the one filter (docs/decisions/cook-screen.md). */
     startListLabel: 'Dishes that fit',
-    /** The heading of Cook's group of frames, the app's own compositions (tacos, ramen, pizza). */
+    /** The heading of the group of frames, the app's own compositions (tacos, ramen, pizza). */
     groupFrames: 'Put together',
-    /** The heading of Cook's group of dishes that state no course. */
+    /** The heading of the group of dishes that state no course. */
     groupNoCourse: 'No course given',
     /** The origin as the select offers it, short enough for half a phone's width. */
     originChoice: { own: 'Mine', shipped: 'Shipped' },
-    /** Cook's list: the button that opens the sheet with the filter and the order. */
+    /** The list of Dishes: the button that opens the sheet with the filter and the order. */
     filterButton: 'Filter',
     /** Its name for assistive technology, with the number of active choices. */
     filterButtonLabel: (n: number): string => (n === 0 ? 'Filter' : `Filter, ${n} chosen`),
@@ -1073,26 +1078,7 @@ export const appStrings = {
     invalidRecord: 'This entry has a value that is not allowed, so it was not saved.',
     notFound: 'That entry no longer exists.',
   },
-  /** The name of every unit where one is shown or chosen; percent is written as %. */
-  units: {
-    g: 'g',
-    kg: 'kg',
-    oz: 'oz',
-    lb: 'lb',
-    ml: 'ml',
-    l: 'l',
-    tsp: 'tsp',
-    tbsp: 'tbsp',
-    cup: 'cup',
-    'imp-floz': 'fl oz (UK)',
-    'imp-gill': 'gill (UK)',
-    'imp-pint': 'pint (UK)',
-    'imp-quart': 'quart (UK)',
-    count: 'pcs',
-    /** One piece, where a text says how many to buy (the shopping list): "1 pc". */
-    'count-one': 'pc',
-    percent: '%',
-  },
+  units: unitNamesEn,
   /** A piece count below an eighth: "a little onion"; with no noun the amount is this alone. */
   aLittle: 'a little',
   /** An amount rounded for display with the exact figure quietly beside: "¼ tsp (1.6 ml)". */

@@ -167,7 +167,7 @@ function figureVM(
   if (figure && !figure.known) {
     vm.missing = figure.missingIds.length
       ? strings.balance.noFigureNamed(names(figure.missingIds, nameOf), spec.property)
-      : `${strings.balance.noFigure}: ${figure.reason}`;
+      : `${strings.balance.noFigure}: ${strings.balance.noFigureReason(figure.reason)}`;
   }
   return vm;
 }
@@ -194,7 +194,7 @@ function ratioMissing(value: BalanceFigures, nameOf: (id: string) => string | un
     lacking.push(
       total.missingIds.length
         ? strings.balance.lacks(names(total.missingIds, nameOf), property)
-        : total.reason,
+        : strings.balance.noFigureReason(total.reason),
     );
   }
   return `${strings.balance.noFigure}: ${lacking.join('; ')}`;
@@ -220,7 +220,7 @@ export function balanceVM(
       notes: [],
       notCounted: [],
       details: [],
-      failure: `${strings.balance.noFigure}: ${result.errors[0]?.message ?? ''}`.trim(),
+      failure: strings.balance.failure(result.errors[0]?.message ?? ''),
     };
   }
   const value: BalanceFigures = result.value;
