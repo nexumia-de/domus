@@ -350,7 +350,6 @@ jobs:
           arch: ${{ matrix.arch }}
           bundle-artifact: emptio-linux-bundle
           licence-dirs: 'emptio noble-ciphers noble-hashes'
-          toolkit-ref: v0.7.2
 
   # A tag emptio-v<version> releases the native app: the version must be the
   # newest stable <release> in the metainfo (release.toml), and both bundles
@@ -424,7 +423,6 @@ jobs:
           arch: ${{ matrix.arch }}
           bundle-artifact: mixtura-linux-bundle
           licence-dirs: 'mixtura noble-ciphers noble-hashes ajv fast-deep-equal bar-assistant'
-          toolkit-ref: v0.7.2
 
   # A tag mixtura-v<version> releases the native app: the version must be the
   # newest stable <release> in the metainfo (release.toml), and both bundles
@@ -498,7 +496,6 @@ jobs:
           arch: ${{ matrix.arch }}
           bundle-artifact: culina-linux-bundle
           licence-dirs: 'culina noble-ciphers noble-hashes ajv fast-deep-equal culina-data'
-          toolkit-ref: v0.7.2
 
   # A tag culina-v<version> releases the native app: the version must be the
   # newest stable <release> in the metainfo (release.toml), and both bundles
@@ -615,6 +612,14 @@ jobs:
         if: steps.secrets.outputs.configured == 'true'
         id: wrangler
         run: echo "version=$(node -p "require('./tools/wrangler/package.json').devDependencies.wrangler")" >> "$GITHUB_OUTPUT"
+      # Nothing goes out unless the built site is whole and wrangler accepts it.
+      - name: Check before the deploy
+        if: steps.secrets.outputs.configured == 'true'
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          node scripts/check-deploy.mjs dist
+          npx --yes "wrangler@${{ steps.wrangler.outputs.version }}" deploy --dry-run
       - name: Deploy to Cloudflare
         if: steps.secrets.outputs.configured == 'true'
         env:
@@ -622,15 +627,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
         run: npx --yes "wrangler@${{ steps.wrangler.outputs.version }}" deploy
-      # The address must answer with the root page and every app.
+      # The address must serve this build, the root page and every app.
       - name: Check the address
         if: steps.secrets.outputs.configured == 'true'
-        run: |
-          agent="domus-deploy-check"
-          for path in / /mixtura/ /culina/ /emptio/; do
-            curl -fsS -A "$agent" --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null "https://domus.nexumia.de$path"
-            echo "https://domus.nexumia.de$path answers"
-          done
+        run: node scripts/check-deploy.mjs dist https://domus.nexumia.de
 
   # mixtura.nexumia.de and culina.nexumia.de were the apps' own addresses.
   # Each is now a worker that redirects to the app's folder under the one

@@ -2,7 +2,7 @@
 # reusable workflow of phosh-toolkit is not used: it checks the repository out
 # and builds in it, with no step before it, so a bundle that npm builds cannot
 # reach the offline build, and its REUSE gate needs files this repository does
-# not have (no REUSE.toml, no docs/dependencies.md). Same tooling and steps
+# not have (no REUSE.toml). Same tooling and steps
 # otherwise, including the screenshots: the x86_64 build takes the shots of
 # the app's release.toml from the built Flatpak with the toolkit's release.py
 # (docs/releases.md in phosh-toolkit) and uploads them as
@@ -25,9 +25,6 @@ inputs:
     required: true
   licence-dirs:
     description: Space-separated folders under /app/share/licenses/<app id> that must hold a licence file.
-    required: true
-  toolkit-ref:
-    description: Tag of phosh-toolkit whose release.py and screenshot.sh take the screenshots.
     required: true
 runs:
   using: composite
@@ -92,11 +89,19 @@ runs:
           repo "$APP_ID-${{ inputs.arch }}.flatpak" "$APP_ID"
         flatpak build-bundle --arch=${{ inputs.arch }} --runtime \
           repo "$APP_ID-sources-${{ inputs.arch }}.flatpak" "$APP_ID.Sources"
+    # release.py and screenshot.sh from the commit release.yml pins.
+    - name: phosh-toolkit commit
+      id: toolkit
+      if: inputs.arch == 'x86_64'
+      shell: bash
+      run: |
+        commit=$(scripts/toolkit-commit.sh)
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       if: inputs.arch == 'x86_64'
       with:
         repository: nexumia-de/phosh-toolkit
-        ref: ${{ inputs.toolkit-ref }}
+        ref: ${{ steps.toolkit.outputs.commit }}
         path: .phosh-toolkit
     - name: Screenshots
       if: inputs.arch == 'x86_64'

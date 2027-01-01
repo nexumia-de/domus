@@ -90,22 +90,23 @@ Arguments after `e2e` go to the browser script
 
 The npm scripts it runs, also to be used alone:
 
-| Command                 | What                                                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm run check:root`    | the five below, in this order                                                                                                        |
-| `npm run format:check`  | Prettier on the root files (not `apps/`, not `packages/`)                                                                            |
-| `npm run boundaries`    | no app imports another app, no shared package imports an app, no pure part (`model`, `list`, an app's engine) imports a host package |
-| `npm run words`         | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                                        |
-| `npm run gtk-classes`   | no native source (`apps/<app>/packages/linux/src`, `packages/gjs/src`) uses a GTK style class libadwaita deprecated                  |
-| `npm run check-command` | the tests of `scripts/check.sh`                                                                                                      |
-| `npm run check:model`   | materia: format, lint, typecheck, tests, build                                                                                       |
-| `npm run check:host`    | hospes: format, lint, typecheck, tests                                                                                               |
-| `npm run check:list`    | the list package: format, lint, typecheck, tests                                                                                     |
-| `npm run check:gjs`     | gjs: format, lint, typecheck, tests                                                                                                  |
-| `npm run check:mixtura` | Mixtura: format, lint, typecheck, tests, build (native app too)                                                                      |
-| `npm run check:culina`  | Culina: format, lint, typecheck, tests                                                                                               |
-| `npm run check:emptio`  | Emptio: format, lint, typecheck, tests                                                                                               |
-| `npm run check:domus`   | Household: format, lint, typecheck, tests                                                                                            |
+| Command                  | What                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run check:root`     | the six below, in this order                                                                                                         |
+| `npm run format:check`   | Prettier on the root files (not `apps/`, not `packages/`)                                                                            |
+| `npm run boundaries`     | no app imports another app, no shared package imports an app, no pure part (`model`, `list`, an app's engine) imports a host package |
+| `npm run words`          | no text of an app or shared package uses a spelling the [glossary](design.md#words) rules out                                        |
+| `npm run gtk-classes`    | no native source (`apps/<app>/packages/linux/src`, `packages/gjs/src`) uses a GTK style class libadwaita deprecated                  |
+| `npm run check-command`  | the tests of `scripts/check.sh`                                                                                                      |
+| `npm run deploy-scripts` | the tests of the [deploy checks](deployment.md#checks-around-the-deploy) and of `scripts/toolkit-commit.sh`                          |
+| `npm run check:model`    | materia: format, lint, typecheck, tests, build                                                                                       |
+| `npm run check:host`     | hospes: format, lint, typecheck, tests                                                                                               |
+| `npm run check:list`     | the list package: format, lint, typecheck, tests                                                                                     |
+| `npm run check:gjs`      | gjs: format, lint, typecheck, tests                                                                                                  |
+| `npm run check:mixtura`  | Mixtura: format, lint, typecheck, tests, build (native app too)                                                                      |
+| `npm run check:culina`   | Culina: format, lint, typecheck, tests                                                                                               |
+| `npm run check:emptio`   | Emptio: format, lint, typecheck, tests                                                                                               |
+| `npm run check:domus`    | Household: format, lint, typecheck, tests                                                                                            |
 
 `npm run build:site` and `npm run e2e:site` build and check the whole
 address ([deployment](deployment.md)). The browser checks of Household
@@ -144,7 +145,9 @@ under `packages/gjs` runs both apps' checks.
 **Screenshots.** The x86_64 run of `native-flatpak` takes the shots of the
 app's `release.toml` (`[[screenshots.shot]]`) from the built Flatpak with
 phosh-toolkit's `release.py screenshots` and `screenshot.sh`, checked out
-at the tag in the job's `toolkit-ref`, and uploads them as the artifact
+at the commit [`release.yml`](../.github/workflows/release.yml) pins its
+reusable release workflow to (`scripts/toolkit-commit.sh`; Dependabot
+updates that one pin), and uploads them as the artifact
 `<app id>-screenshots` (phone 360 x 720 and desktop 1000 x 700, light and
 dark). The data is the app's recorded data: `native-linux-check` runs
 `scripts/seed.mjs` into `dist/screenshot-data` and ships it with the bundle,

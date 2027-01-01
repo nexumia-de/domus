@@ -48,7 +48,6 @@ jobs:
     with:
       version: ${{ inputs.version }}
       release-config: apps/emptio/packages/linux/release.toml
-      toolkit-ref: v0.6.0
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
 
@@ -61,7 +60,6 @@ jobs:
     with:
       version: ${{ inputs.version }}
       release-config: apps/mixtura/packages/linux/release.toml
-      toolkit-ref: v0.6.0
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
 
@@ -74,6 +72,5 @@ jobs:
     with:
       version: ${{ inputs.version }}
       release-config: apps/culina/packages/linux/release.toml
-      toolkit-ref: v0.6.0
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
