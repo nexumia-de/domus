@@ -2,7 +2,7 @@
 # reusable workflow of phosh-toolkit is not used: it checks the repository out
 # and builds in it, with no step before it, so a bundle that npm builds cannot
 # reach the offline build, and its REUSE gate needs files this repository does
-# not have (no REUSE.toml, no docs/dependencies.md). Same tooling and steps
+# not have (no REUSE.toml). Same tooling and steps
 # otherwise, including the screenshots: the x86_64 build takes the shots of
 # the app's release.toml from the built Flatpak with the toolkit's release.py
 # (docs/releases.md in phosh-toolkit) and uploads them as

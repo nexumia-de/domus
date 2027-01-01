@@ -1,0 +1,1 @@
+- **Update** ([deployment](../deployment.md#the-deploy-job)): `site-deploy` checks the built site before it deploys and compares the address with the build afterwards, in place of the `curl` that only asked whether the pages answer.

@@ -116,12 +116,18 @@ dist` (every page has a title and a script, every file it names is
   there, every app has its `sw.js`) and `wrangler deploy --dry-run`
   (reads the configuration and the assets; needs no token and asks
   Cloudflare nothing).
-- **After** (a failure turns the run red, the new version stays live):
-  `node scripts/check-deploy.mjs dist https://domus.nexumia.de` asks for
-  `/`, `/mixtura/`, `/culina/` and `/emptio/`, compares title and
-  references of each page with the build and the scripts, stylesheets,
-  icons, manifests and service workers byte by byte, for up to a minute.
-  It does not run the apps in a browser (`site-check` does, before).
+- **After** (a failure turns the run red, the new version stays live,
+  and `forward-old-addresses` is skipped, because it needs `site-deploy`):
+  `node scripts/check-deploy.mjs dist https://domus.nexumia.de`. It
+  compares `/`, `/mixtura/`, `/culina/` and `/emptio/` by title and
+  references, and byte by byte the local files their `<script>` and
+  `<link>` tags name (scripts, stylesheets, icons, manifests) and each
+  app's `sw.js`. It tries again every 10 s, at most 7 times and 4 minutes
+  in all.
+  **Not compared:** every other file of the site, such as the data files,
+  further workers, screenshots and `_headers`; what Cloudflare adds from
+  `/cdn-cgi/` is ignored. The apps are not run in a browser (`site-check`
+  does that before).
 
 The tests of the script (`npm run deploy-scripts`, part of
 `check:root`) use a made-up site on a local server. Nothing of this has

@@ -21,6 +21,14 @@ who checked it, so a reader can tell a checked claim from an unchecked
 one. "Lead" is the agent that held the task and committed; the others
 were given one part each and reported back.
 
+## 2027-01-01: review of the deploy checks and the one toolkit pin
+
+- **Written by**: one agent (Claude Code): `scripts/check-deploy.mjs` and `scripts/toolkit-commit.sh` with their tests, the workflow and action changes, `dependencies.md`, docs.
+- **Reviewed by**: an independent review run that wrote none of it, on commit `ac4cb6b`. Verdict: REQUEST CHANGES.
+- **Findings, fixed** (by the writer, 6 required, 5 optional): the check after the deploy failed all four pages when Cloudflare injects a script from `/cdn-cgi/`; the log said the old check did not ask for `/emptio/`, which it did; Mixtura's `deployment.md` still described the old check; the root `dependencies.md` repeated versions against issue 290; a comment in `native-flatpak` said there is no `dependencies.md`; this entry was missing. Optional: `toolkit-commit.sh` accepted a pin beside a job on `@main` or a tag; an empty `DEPLOY_CHECK_TRIES` reported success without a request (the variable is gone); the total time of the requests had no bound; `deployment.md` did not say which files are compared or that a red check skips the redirects; an unrelated entry in Culina's index.
+- **Findings, left**: none.
+- **Not verified by anyone**: the changed workflows and the screenshot step on GitHub; the check after the deploy and the rollback against Cloudflare. The fixes themselves had no second review when this was written.
+
 ## 2026-12-24: review of pull request 320 (Native apps: the Undo button of a toast is whole, issue 316)
 
 - **Written by**: one agent (Claude Code): the height request in `packages/gjs/src/toasts.ts`, the `next-toast` cases, docs.

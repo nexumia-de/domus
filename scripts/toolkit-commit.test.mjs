@@ -24,7 +24,8 @@ test('the release workflow of this repository pins one commit', () => {
 
 test('a tag, no pin and two different pins fail', () => {
   assert.equal(run('a'.repeat(40), 'a'.repeat(40)).status, 0);
-  for (const refs of [['v1.0.0'], [], ['a'.repeat(40), 'b'.repeat(40)]]) {
+  const sha = 'a'.repeat(40);
+  for (const refs of [['v1.0.0'], [], [sha, 'b'.repeat(40)], [sha, 'main'], [sha, 'v1.0.0']]) {
     assert.equal(run(...refs).status, 1);
   }
 });

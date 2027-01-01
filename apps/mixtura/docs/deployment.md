@@ -164,15 +164,19 @@ Mixtura that means:
   deploy skipped" and skips the steps below.
 - **With them** it runs `npm ci` and `npm run build:site`, which builds
   Mixtura again into the site's folder `mixtura/` (no artifact of another job
-  is used), reads the wrangler version from `tools/wrangler/package.json` and
-  runs `npx --yes wrangler@<version> deploy`[^cf-wrangler] with the root
+  is used) and reads the wrangler version from `tools/wrangler/package.json`.
+- **Check before.** `node scripts/check-deploy.mjs dist` and
+  `wrangler deploy --dry-run`; when one fails, nothing is deployed.
+- **Deploy.** It runs `npx --yes wrangler@<version> deploy`[^cf-wrangler] with the root
   `wrangler.jsonc`. No action deploys: `npx` fetches wrangler from the npm
   registry, the two secrets reach it as environment variables, and its usage
   telemetry is off (`WRANGLER_SEND_METRICS=false`).
-- **Check.** `curl` with the `User-Agent` `domus-deploy-check` and retries
-  asks `https://domus.nexumia.de` for `/` and every app's folder, `/mixtura/`
-  among them; the job fails when one does not answer. It does not look at the
-  page or its headers.
+- **Check after.** `node scripts/check-deploy.mjs dist
+https://domus.nexumia.de` compares the root page and every app's, `/mixtura/`
+  among them, and the files they name with the build; the job fails on a
+  difference, with the new version already live
+  ([what is compared](../../../docs/deployment.md#checks-around-the-deploy)).
+  It does not look at headers.
 - Then `forward-old-addresses` deploys the redirect of `mixtura.nexumia.de`
   with the same `npx` command from `tools/forward` and fails unless `/`
   redirects to `https://domus.nexumia.de/mixtura/`.

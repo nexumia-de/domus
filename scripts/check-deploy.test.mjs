@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { checkAddress, checkBuild, pages } from './check-deploy.mjs';
+import { checkAddress, checkBuild, pages, waitForAddress } from './check-deploy.mjs';
 
 const folders = [];
 after(() => folders.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
@@ -76,4 +76,27 @@ test('an older script and a missing app at the address are named', async () => {
   assert.equal(problems.length, 2);
   assert.match(problems[0], /mixtura\/main\.js differs from the build$/);
   assert.match(problems[1], /emptio\/ answers 404$/);
+});
+
+test("Cloudflare's own scripts in a served page are ignored", async () => {
+  const dir = site();
+  const live = site();
+  for (const page of pages) {
+    const index = join(live, page, 'index.html');
+    writeFileSync(
+      index,
+      `${readFileSync(index, 'utf8')}<script data-cfasync="false" src="/cdn-cgi/scripts/x/email-decode.min.js"></script><script src="/cdn-cgi/scripts/x/rocket-loader.min.js" defer></script>`,
+    );
+  }
+  assert.deepEqual(await serve(live, (base) => checkAddress(dir, base)), []);
+});
+
+test('no try and no time left never count as success', async () => {
+  const dir = site();
+  const other = site();
+  writeFileSync(join(other, 'main.js'), '// old');
+  await serve(other, async (base) => {
+    assert.equal((await waitForAddress(dir, base, { tries: 0 })).length, 1);
+    assert.notDeepEqual(await waitForAddress(dir, base, { seconds: 0.05, pause: 1000 }), []);
+  });
 });
