@@ -1,0 +1,1 @@
+- **Update** ([issue 345](https://github.com/nexumia-de/domus/issues/345), [dependencies](../dependencies.md#deploy-ci-and-builds)): Dependabot's weekly run skips releases younger than three days; `.github/dependabot.yml` now lets new phosh-toolkit tags through at once. Third-party actions keep the wait. Not verified: a Dependabot run with the exception.
