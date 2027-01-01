@@ -80,6 +80,13 @@ phosh-toolkit is used in CI only: its release workflow, and `release.py`
 and `screenshot.sh` for the screenshots, at the one commit `release.yml`
 pins.
 
+Dependabot skips releases younger than three days by default. Third-party
+actions keep that wait; [`dependabot.yml`](../.github/dependabot.yml)
+excludes phosh-toolkit from it, because the toolkit is our own and is
+tagged more often than that (issue 345;
+[why](https://github.com/nexumia-de/phosh-toolkit/blob/main/docs/dependency-updates.md#dependabots-waiting-time)).
+Not verified: a Dependabot run with this exception.
+
 [^wrangler]:
     The `license` field of the published package, read from an
     install; `tools/wrangler` has no lockfile, so what wrangler itself
