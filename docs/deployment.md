@@ -105,9 +105,36 @@ One Cloudflare Worker with static assets, `domus` (`wrangler.jsonc` at
 the root, `not_found_handling: "none"`, custom domain
 `domus.nexumia.de`). The CI job `site-deploy` runs on `main` after
 `site-check` and the check jobs of the four apps: it builds the site,
-deploys with the wrangler version pinned in `tools/wrangler/package.json`
-and then asks the address for `/`, `/mixtura/`, `/culina/` and `/emptio/`. Without
-the secrets it says so and stays green.
+checks the result, deploys with the wrangler version pinned in
+`tools/wrangler/package.json` and checks the address. Without the
+secrets it says so and stays green.
+
+### Checks around the deploy
+
+- **Before** (a failure deploys nothing): `node scripts/check-deploy.mjs
+dist` (every page has a title and a script, every file it names is
+  there, every app has its `sw.js`) and `wrangler deploy --dry-run`
+  (reads the configuration and the assets; needs no token and asks
+  Cloudflare nothing).
+- **After** (a failure turns the run red, the new version stays live):
+  `node scripts/check-deploy.mjs dist https://domus.nexumia.de` asks for
+  `/`, `/mixtura/`, `/culina/` and `/emptio/`, compares title and
+  references of each page with the build and the scripts, stylesheets,
+  icons, manifests and service workers byte by byte, for up to a minute.
+  It does not run the apps in a browser (`site-check` does, before).
+
+The tests of the script (`npm run deploy-scripts`, part of
+`check:root`) use a made-up site on a local server. Nothing of this has
+run against the real address or Cloudflare yet.
+
+### Rolling back
+
+Nothing rolls back by itself. To put the previous version back: in the
+Cloudflare dashboard _Workers & Pages → domus → Deployments_, the menu of
+the earlier version, _Rollback_; or, from the repository root with the
+token in the environment, `npx wrangler@<version> rollback`. Neither was
+tried. Then revert the commit on `main`, or the next push deploys it
+again.
 
 ### The earlier addresses
 
